@@ -1,0 +1,281 @@
+% What the failure case forces, and what the tools that give it can see.
+
+\subsection{The shape of a polygon without a \texorpdfstring{$\rho$}{rho}-large
+square}\label{fail:sec}
+
+Suppose that $P$, a simple $n$-gon with $n\ge5$ satisfying
+\textup{(Z1)--(Z3)}, is an example for Problem~\ref{wind:prob}: every cyclic
+square has a $\rho$-small marking. This subsection lists what the
+theorems of Section~\ref{sec:point} and of this appendix then force, and observes that almost all of it
+follows from the sizes of the squares alone, which is why it cannot decide the
+problem. Write $S_{\mathrm{cyc}}$ for the largest side of a cyclic square.
+
+\begin{proposition}[Deep points]\label{fail:deep}
+Let $P$ be a simple $n$-gon, $n\ge5$, satisfying \textup{(Z1)--(Z3)}, and let
+$c\in D$ with $\operatorname{dist}(c,P)>S_{\mathrm{cyc}}/\sqrt2$. Then $c$
+lies on the short base of a special trapezoid of convex type, and for it
+$a>b\ge2\operatorname{dist}(c,P)$. If $P$ has no $\rho$-large cyclic square,
+this holds for every $c\in D$ with $\operatorname{dist}(c,P)\ge\rho/2$; the
+special trapezoid then has all its sides at least $\rho$, and for almost every
+such $c$ the number of these special trapezoids is odd.
+\end{proposition}
+
+\begin{proof}
+A square whose closed region contains $c$ has a corner within $s/\sqrt2$ of
+$c$, the centre being the point farthest from the corners; the corner is on
+$P$, so $s\ge\sqrt2\operatorname{dist}(c,P)$. Hence no cyclic square surrounds
+$c$ or has $c$ on a side, and Theorem~\ref{wind:point} gives the special
+trapezoid; the ends of its short base are points of $P$ on opposite sides of
+$c$, so $b\ge2\operatorname{dist}(c,P)$, and $a>b$. Without a $\rho$-large
+square, $S_{\mathrm{cyc}}<\rho/\sqrt2$ by Lemma~\ref{nb:half}. The parity is
+Theorem~\ref{wind:point2} with $N_c=0$.
+\end{proof}
+
+\begin{proposition}[An elementary annulus statement]\label{fail:annulus}
+Let $J$ be a Jordan curve with inradius $\rho$ that lies in the closed disc of
+radius $\sqrt5\,\rho$ about one of its incentres $c_0$. Then $J$ has an
+inscribed square, with corners in cyclic order, whose closed region contains
+$c_0$, of side at least $\sqrt2\,\rho$. It is $\rho$-large in both directions
+and non-local, and $S(J)\ge\sqrt2\,\rho\ge g(J)$.
+\end{proposition}
+
+\begin{proof}
+In alternative (b) of Theorem~\ref{wind:jordan} a corner is farther than
+$\sqrt5\,\rho$ from $c_0$: in the coordinates of the proof of Lemma~\ref{fail:disc} let
+$c_0=(e,0)$, $|e|\le b/2$; the farther of $x_2,x_3$ is at squared distance
+$h^2+(a/2+|e|)^2\ge a^2-(a-b)^2/4+a^2/4=:q(a,b)$, and
+$\partial q/\partial a=2a+b/2>0$, $\partial q/\partial b=(a-b)/2\ge0$,
+so $a>b\ge2\rho$ gives $q>q(2\rho,2\rho)=5\rho^2$. So (a) holds.
+The rest is Lemma~\ref{nb:half} and Lemma~\ref{cls:trivial}.
+\end{proof}
+
+The same computation with $d=\operatorname{dist}(c,J)$ in place of $\rho$
+gives: if $J$ lies in the closed disc of radius $\sqrt5\,d$ about an
+interior point $c$, then alternative \textup{(a)} of
+Theorem~\ref{wind:jordan} holds at $c$. This is the same statement at
+another centre, with another disc and another square; the two hypotheses are
+not comparable. The constant $\sqrt5$ is the best this argument gives: the bound is approached
+by a square of side $2\rho$ with $c_0$ at the midpoint of a side.
+Theorem~\ref{cls:annulus} of Matschke gives $S\ge\sqrt2\,\rho$ for the larger
+radius $(1+\sqrt2)\,\rho$; what the statement above adds is the elementary
+proof, the cyclic order and the position of the square around the incentre
+(we have not checked whether Matschke's square has these two properties).
+
+\begin{remark}[The statement as a comparison of two radii]\label{fail:rR}
+For a direction along $P$, the number $\phi(P)\rho$ of
+Definition~\ref{def:large} ($\phi^+$ or $\phi^-$ according to the direction) is the largest, over the cyclic
+squares $Q$, of the least height $\mu(Q)$. A
+square is $r$-large exactly when $\mu(Q)\ge r$, so
+$P$ has a $\rho$-large cyclic square in that direction if and only if
+$\phi(P)\ge1$. Three lower bounds for $\phi\rho$ are proved:
+\begin{itemize}
+\item $\phi\rho\ge\sqrt2\,S_{\mathrm{cyc}}$ (the proof of Lemma~\ref{nb:half});
+\item $\phi\rho\ge r$ for every $r\le\rho$ with $g_r=r$ (Theorem~\ref{nb:main}, whose
+square is $r$-large by Remark~\ref{nb:Ularge});
+\item $\phi\rho\ge r$ for every $r<2\rho$ at which
+\textup{(G2)--(G4)} hold and the bridges carry an even number of special
+trapezoids (Corollary~\ref{law:even}).
+\end{itemize}
+The third does reach the scale of the
+inradius in a hub: for $H(135)$ the bridges at $r=0.999\,\rho$ carry two
+special trapezoids in each direction (Table~\ref{tab:bridgex}), an even
+number. In a polygon without a $\rho$-large square in that direction $\phi<1$, and for every
+$r$ between $\phi\rho$ and $2\rho$ at which \textup{(G2)--(G4)} hold each square
+has exactly one $r$-small marking (Corollary~\ref{nb:W1}(3)), so the number
+of special trapezoids on the bridges at radius $r$ is odd
+(Theorem~\ref{law:L}).
+\end{remark}
+
+\begin{remark}[What the tools that see only sizes cannot do]\label{fail:size}
+Let $(F_{\mathrm{size}})$ be the statement that every cyclic square
+has side less than $\rho/\sqrt2$. In a polygon without a $\rho$-large square,
+everything that can be concluded from Theorem~\ref{wind:jordan}, from the
+point law (Theorem~\ref{wind:point}), from the law for the side
+(Remark~\ref{wind:side}), from Lemma~\ref{fail:disc} and from cutting the
+polygon off at a circle about an incentre and applying these to the curve cut
+off, follows from $(F_{\mathrm{size}})$ alone: none of these statements
+mentions reach, heights or markings. But $(F_{\mathrm{size}})$ holds in
+$P(40)$ of Section~\ref{sec:earlier}, which has a $\rho$-large square: its single inscribed
+square has side $0.27346\,\rho$ and all its heights are $3.26\,\rho$, in both
+directions (exact; $\rho\in[120.891437,\,120.891450]$).
+
+So a proof that
+every polygon has a $\rho$-large square cannot use the hypothesis of
+Problem~\ref{wind:prob} only through the sizes of the squares together with
+these statements; it must use that each square lies, with three of its short arcs,
+within $\rho$ of one corner. This does not say that no proof exists, nor that
+these statements are useless in one: only that they have to be combined with
+something that sees reach. The statements of this paper that do are: the value
+of the winding number at markings (Lemma~\ref{wind:zero}), with
+Theorems~\ref{wind:arc} and~\ref{wind:exact}; the parity law for first exit
+(Theorem~\ref{law:L}); Lemma~\ref{nb:S}; and the criterion for squares in a
+core (Proposition~\ref{hub:core}). The first group led to bad arcs, which
+exist (Proposition~\ref{ctr:fifteen}); the last tells a square in a pocket
+from a square at a hub, but gives no existence. What is missing is a statement
+of the form: a polygon cannot have only squares in pockets.
+\end{remark}
+
+\begin{remark}[A question: depth at the scale of the gap]\label{fail:depth}
+For a simple polygon $P$ let $\delta(P)$ be the largest distance from $P$ of a
+point in the closed region of a cyclic square.
+Question: is there a constant $\kappa>0$ such that
+$\delta(P)\ge\kappa\,g(P)$ for every simple polygon $P$? Since a square whose
+closed region contains a point at distance $\delta$ from the curve has side at
+least $\sqrt2\,\delta$, a positive answer would give
+$S\ge\sqrt2\,\kappa\,g$, that is, Conjecture~\ref{conj:gap}; the question asks
+in addition that some cyclic square is not threaded by the curve down to
+depth $\kappa g$. We state it as a question and not as a conjecture. It is a
+restatement and not a tool: by the point law (Theorem~\ref{wind:point2}),
+for a polygon satisfying \textup{(Z1)--(Z3)}, ``some generic point at distance
+more than $\kappa g$ from $P$ has $T_c$ even'' is the same as ``some generic
+point at that depth lies in an odd number of open cyclic squares'', with the
+same meaning of generic on both sides; the special trapezoids add no
+information about where such a point is, because the parity of $T_c$ is
+constant on each component of the complement of $P$ and of the sides of the
+cyclic squares.
+
+What is known is the following, all of it certified in exact rational arithmetic
+(program \file{depthcert}; results in \file{results/depthcert}, with the
+validation included in the output of every run).
+\begin{itemize}
+\item The value $\kappa=1/\sqrt2$, which
+$S/g<1.00002$ (Proposition~\ref{prop:constant}) would still allow, fails.
+For the $67$-gon of the file \file{results/depthg/record_b3.poly}, which
+has $19$ inscribed squares, no one-parameter family of inscribed squares, $11$ of the squares cyclic,
+every point of every inscribed square is at distance at most $0.6696\,g$ from
+the polygon, and some point of a cyclic square is at distance at least
+$0.66958\,g$; here $g\in[13.847546,\,13.847893]$. So
+$\delta/g\in[0.66958,\,0.66960]$, and the answer is negative for every
+$\kappa$ above $0.6696$.
+\item For the integer $41$-gon of Proposition~\ref{prop:constant} the largest cyclic
+square has side $S$ with $S^2=184609714$ and its centre is at distance exactly
+$S/\sqrt2$ from the polygon; $\delta/g$ lies in $[0.70710,\,0.70712]$, and
+$\delta/g\ge1/\sqrt2$ is certified. (Equality would need $g=S$, which is open.
+That polygon is not in general position: one of its inscribed squares has a
+corner at a vertex of the polygon.)
+\item On $480$ polygons ($76$ collected examples, $380$ polygons with spikes
+added, $24$ polygons from a descent of $\delta/g$) $\delta\ge0.66958\,g$ is certified; $479$
+by the program above and one, for which it could not enclose the inradius,
+with a separately computed enclosure of $g$ (file \file{depth_K2best.txt} in
+\file{results/audit1}).
+The lowest value is that of the $67$-gon. These are lower bounds of
+$\delta/g$; upper bounds were certified for a few polygons only, among them
+those of the first two items.
+\item Three further batches of the
+descent give the lower certified values
+$0.65645$, $0.65187$ and $0.64797$. For the $88$-gon of the file
+\file{results/depthg/inf/record_b6.poly} the complete list of $43$
+inscribed squares ($29$ cyclic) was computed in rational arithmetic;
+$0.64797\le\delta/g\le0.64801$, where the upper bound holds for the largest
+depth over all $43$ squares, and $g$ lies in $[14.017403,\,14.018105]$
+(certified). So the answer is negative for every $\kappa$ above $0.64801$.
+\item Three vertices hold the deep point. In each of the seven polygons
+from the descent (and in the integer $41$-gon of
+Proposition~\ref{prop:constant}) there are three vertices $A$, $B$, $C$ of the
+polygon, every two of which form an admissible pair, whose circumcentre $c$ lies
+in the closed region of a cyclic square and satisfies
+$\operatorname{dist}(c,P)=|c-A|$ exactly (rational arithmetic, program \file{lemmat}, whose validation includes
+negative cases; the certified
+enclosure of $\rho$ is used for the admissible pairs). Hence
+$\delta\ge|c-A|\ge g/\sqrt3$ for these polygons by Lemma~\ref{fail:T}. For the
+$88$-gon the vertices are $v_0$, $v_{10}$, $v_{76}$, $|c-A|=9.08332\ldots$,
+and the triangle has sides $14.128$, $14.719$, $17.534$. In six of the seven
+there are two such discs, on two triangles with a common side, of radii
+within $0.01$ to $1.1$ per cent of each other. The lemma gives only
+$0.577\,g$ here, less than the certified values; what it shows is the
+mechanism. Along the descent $S_{\mathrm{cyc}}/g$ did not fall; what fell is
+the circumradius of a triangle of three vertices that are pairwise at
+distance at least $g$, and for such a triangle $g/\sqrt3$ is a lower bound. The
+certificate says nothing about other polygons, and it does not prove
+that $\delta$ equals that circumradius.
+\item Polygons built by design do not go lower. Three families were
+built on the polygons of the descent: thin fingers pushed from one wall into the deep square
+($67$ rows finished, three undecided), the contact vertices pulled towards the
+deep point, and the contact triangle made more nearly equilateral ($10$ and
+$18$ rows). In the finger family $g$ falls faster than $\delta$ and the
+lowest certified lower bound of $\delta/g$ is $1.081$; in the $20$ rows where
+a one-parameter family of inscribed squares occurs only a lower bound is certified, the
+upper bound being undecided. One designed polygon is below the polygon it was
+built on, a pull by two per cent on the polygon with value $0.65187$, with
+$\delta/g$ in $[0.64926,\,0.64961]$ against $[0.65187,\,0.65192]$; none is
+below $0.64797$.
+\end{itemize}
+The steps of the descent decrease ($0.0131$, $0.0046$ and $0.0039$ in the
+last three batches), but it has not stopped; we have no evidence that $0.648$ is
+the infimum, and the infimum is not located. We do not claim that
+$\kappa\ge0.648$ holds,
+nor state any parity for the polygons with spikes, which are not in general
+position.
+\end{remark}
+
+\begin{lemma}[Three points in a disc]\label{fail:T}
+If three points lie in a closed disc of radius $R$ and their pairwise
+distances are at least $g$, then $R\ge g/\sqrt3$, with equality only for an
+equilateral triangle of side $g$ inscribed in the boundary circle.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be the centre. If one of the points is $x$, another is within $R$ of
+it and $g\le R$. Otherwise the three directions from $x$ cut the full angle
+into three angles with sum $2\pi$, so two of the points, $a$ and $b$, subtend
+an angle $\alpha\le2\pi/3$ at $x$. With $u=|a-x|\le R$, $v=|b-x|\le R$ and
+$\cos\alpha\ge-\frac12$,
+$|a-b|^2=u^2+v^2-2uv\cos\alpha\le u^2+v^2+uv\le3R^2$.
+\end{proof}
+
+So if a point $x$ of a cyclic square has
+$\operatorname{dist}(x,P)=d$ and three points of $P$, pairwise admissible pairs,
+lie within $d$ of $x$, then $\delta\ge d\ge g/\sqrt3$; with two such points
+only, $d\ge g/2$. Nothing follows without that hypothesis: the largest depth
+over a closed square may be attained on its boundary, with one or two nearest
+points.
+
+\begin{lemma}[Shallow sets see one arc]\label{fail:U}
+Let $J$ be a Jordan curve, $t>0$, and $K$ a compact connected set contained in
+the closed disc of radius $R$ about $x_0$, every point of which is at distance
+less than $g_t/2$ from $J$. Let $B$ be the open disc of centre $x_0$ and
+radius $R+g_t/2+t$. Then there is one component $A$ of $J\cap B$, an open arc
+of $J$ or $J$ itself, such that every point of $J$ within $g_t/2$ of a point
+of $K$ lies on $A$. For $t=\rho$, $g_t=g$.
+\end{lemma}
+
+\begin{proof}
+Let $a,b\in J\cap B$ lie in different components of $J\cap B$, with
+$|a-x_0|<R+g_t/2$. Neither arc of $J$ from $a$ to $b$ stays in $B$, so each
+contains a point outside $B$, at distance more than $t$ from $a$. So
+$\reach(a,b)\ge t$ and $|a-b|\ge g_t$. For a component $A_i$ of $J\cap B$ let
+$U_i$ be the set of $x\in K$ with $\operatorname{dist}(x,A_i)<g_t/2$, an open
+subset of $K$. These sets cover $K$: a point $x$ of $K$ has a point $p$ of
+$J$ with $|x-p|<g_t/2$, and $|p-x_0|<R+g_t/2$, so $p\in B$. They are pairwise
+disjoint: if $x\in U_i\cap U_j$ with $i\ne j$, there are $a\in A_i$ and
+$b\in A_j$ within $g_t/2$ of $x$, so $|a-b|<g_t$ while $|a-x_0|<R+g_t/2$,
+against the first step. As $K$ is connected, $K=U_i$ for one $i$. A point $p$
+of $J$ within $g_t/2$ of a point $x$ of $K$ lies in $B$, on some $A_j$; then
+$x\in U_j$ and $j=i$.
+\end{proof}
+
+\begin{corollary}[Depth below half the gap confines a square to one arc]\label{fail:Ucor}
+Let $Q$ be a cyclic square of $J$, of side $s$ and centre $x_0$,
+every point of whose closed region is at distance less than $g/2$ from $J$.
+Then the four corners lie on one arc $A$ of $J$ inside
+$B(x_0,\ s/\sqrt2+g/2+\rho)$, the arc $A$ contains some $T_i$, and so
+$\mu(Q)<\sqrt2\,s+g/2+\rho$ in both directions.
+Hence, if some cyclic square of $J$ has
+$\mu(Q)\ge\sqrt2\,s(Q)+g/2+\rho$ in one direction, then $\delta(J)\ge g/2$,
+with $\delta$ defined for $J$ as for polygons.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{fail:U} with $K$ the closed square, $R=s/\sqrt2$ and $t=\rho$. The
+corners are points of $J$ at distance $0$ from $K$, so they lie on $A$. An
+arc that contains four points of $J$ contains three of the four arcs between
+consecutive ones, that is, some $T_i$. Every point of $A$ is within
+$R+g/2+\rho$ of $x_0$, and $x_0$ is within $R$ of each corner.
+\end{proof}
+
+So a value of $\delta/g$ below $\frac12$ would need every cyclic square to
+lie, with three of its four arcs, on a single arc of the curve at the scale
+$s/\sqrt2+g/2+\rho$. This contradicts nothing: a $\rho$-large square has
+$\mu\ge\rho$ and the bound allows $\mu$ up to $\rho+g/2+\sqrt2\,s$, so no
+lower bound for $\delta/g$ follows. In the polygons of the descent the squares
+rest on three or four teeth that are far apart along the curve.

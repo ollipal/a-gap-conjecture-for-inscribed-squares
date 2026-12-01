@@ -1,0 +1,12 @@
+VALIDATION: 3-4-5 triangle, rho enclosure contains 1: true.  Triangle (0,0),(4,0),(1,3): squares 3 (want 3), families 0 (want 0), cyclic 3 (want 3), base square of side 12/7 found: true, its forward squared thresholds = {576, 522, 400, 720}/49: true  => PASS
+== probe best_r: exact squares and thresholds; rho proved to relative 1e-5; phi printed as threshold / rho_lo (upper end of its enclosure)
+step	phi_fwd	rho/rho_start	carrier side/rho	carrier edges	labelling	threshold vertex	second square (theta/phi, side/rho, edges)	cyclic	event
+0	1.430740	1.000000	0.80168	[5, 21, 37, 84]	m_3	v36 (next v29 at 1.0000 of it)		1	
+1	2.988664	1.000000	1.94178	[4, 35, 54, 63]	m_3	v29 (next v28 at 0.9997 of it)	0.9994, 1.9469, [5, 35, 54, 63]	5	CARRIER CHANGED (another square, or the same one on other edges)
+2	2.987782	1.000000	1.94178	[4, 35, 54, 63]	m_3	v28 (next v30 at 0.9960 of it)	0.9994, 1.9469, [5, 35, 54, 63]	9	threshold vertex changed
+3	2.975965	1.000000	1.94178	[4, 35, 54, 63]	m_3	v30 (next v29 at 0.9992 of it)	0.9994, 1.9469, [5, 35, 54, 63]	9	threshold vertex changed
+4	2.973721	1.000000	1.94178	[4, 35, 54, 63]	m_3	v29 (next v28 at 0.9997 of it)	0.9994, 1.9469, [5, 35, 54, 63]	11	threshold vertex changed
+5	2.972843	1.000000	1.94178	[4, 35, 54, 63]	m_3	v28 (next v30 at 0.9960 of it)	0.9994, 1.9469, [5, 35, 54, 63]	15	threshold vertex changed
+6	2.961085	1.000000	1.94178	[4, 35, 54, 63]	m_3	v30 (next v27 at 0.9997 of it)	0.9994, 1.9469, [5, 35, 54, 63]	15	threshold vertex changed
+7	2.960321	1.000000	1.94178	[4, 35, 54, 63]	m_3	v27 (next v33 at 1.0000 of it)	0.9994, 1.9469, [5, 35, 54, 63]	15	threshold vertex changed
+8	2.960219	1.000000	1.94178	[4, 35, 54, 63]	m_3	v33 (next v29 at 0.9995 of it)	0.9994, 1.9469, [5, 35, 54, 63]	15	threshold vertex changed

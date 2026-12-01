@@ -1,0 +1,19 @@
+POLYGON H(135)  vertices 16  squares 7  sliding families 0   Area/(pi rho^2) = 4.5153   rho in [402.638503469, 402.678767319] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     0.10112   3.18109 0.2782677     1.25647      A     1   1   1  +0.2782677  0.12417
+WROW	H(135)	0	F	0.101124	3.181089	0.27826768	1.256475	A	1	1	1	0.27826768	0.124166
+   1 F     0.09688   3.18135 0.2782672     1.25647      A     1   1   1  +0.2782672  0.12415
+WROW	H(135)	1	F	0.096878	3.181351	0.27826716	1.256472	A	1	1	1	0.27826716	0.124145
+   2 F     0.09683   3.18130 0.2782672     1.25647      A     1   1   1  +0.2782672  0.12415
+WROW	H(135)	2	F	0.096827	3.181300	0.27826716	1.256472	A	1	1	1	0.27826716	0.124149
+   3 R     0.08711   0.43311 0.0002745     0.00124      b     1   1   1  +1.0002745  0.00661
+WROW	H(135)	3	R	0.087107	0.433114	0.00027452	0.001240	b	1	1	1	1.00027452	0.006608
+   4 R     0.07351   0.27413 0.0001946     0.00088      b     1   1   1  -0.0001946  0.01170
+WROW	H(135)	4	R	0.073508	0.274130	0.00019464	0.000879	b	1	1	1	-0.00019464	0.011695
+   5 R     0.04351   1.95218 0.0000647     0.00029      b     1   1   1  +1.0000647  0.00008
+WROW	H(135)	5	R	0.043505	1.952177	0.00006475	0.000292	b	1	1	1	1.00006475	0.000077
+   6 R     0.03517   1.94933 0.0000426     0.00019      b     1   1   1  -0.0000426  0.00005
+WROW	H(135)	6	R	0.035167	1.949328	0.00004257	0.000192	b	1	1	1	-0.00004257	0.000051
+  largest dist among the 7 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 1.25647 (> 1/2 PROVED), W = 1, mu/rho = 3.18109
+WPOLY	H(135)	16	7	7	0	0	1.256475	A	1	3.181089	0.278268	top_is_cyclic

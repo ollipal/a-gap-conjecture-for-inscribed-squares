@@ -1,0 +1,12 @@
+## pentagon (1,2),(3,5),(8,0),(7,7),(0,8) [rev]  n = 5  squares 1 (cyclic 1, families 0)  labellings 4  r = 1.883732138 (r <= rho proved by bridgex), rho <= 1.886560892
+ARC sq0 lab0 threshold 5.6661 r  -> TOP (triangle; t4 < 9.4e-5 certified)  | reach/r in [6.0059, 6.0059]  tubes 210 walls 0  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 4.6946 r  -> TOP (triangle; t4 < 8.4e-5 certified)  | reach/r in [4.8511, 4.8530]  tubes 614 walls 3  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 2.2550 r  -> TOP (triangle; t4 < 8.3e-5 certified)  | reach/r in [6.0059, 6.0059]  tubes 585 walls 2  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 4.9128 r  -> TOP (triangle; t4 < 9.3e-5 certified)  | reach/r in [4.9128, 4.9128]  tubes 725 walls 3  type convex (certified at every tube end)
+ends: 4 labellings: 0 end at a labelled square (0 arcs square-square, 0 of the ends at the same square), 4 at the top, 0 undecided; symmetry failures 0
+bridgex: T = 0, B = 0; r-small labellings here: 0 (agrees); parity T = B: holds
+level 1: T(r) = 0 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): 
+SATURATION (level 1, square-ended arcs only): nothing swallowed: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.1 s

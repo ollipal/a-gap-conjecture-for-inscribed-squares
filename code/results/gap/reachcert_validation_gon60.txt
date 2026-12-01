@@ -1,0 +1,257 @@
+validation: reachcert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (4, 0) (joined by a straight piece of length 1; the other arc passes (0, 3)): expected 1, got 1: PASS
+validation: reach^2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2) (one arc passes (0, 0) at distance 2, the other (4, 0) at distance 2; |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (0, 0) given as the end of side 2 (straight piece of length 3; the other arc passes (0, 3) at distance sqrt 18): expected 9, got 9: PASS
+validation: reach^2 on the triangle 3-4-5, a = (4, 0), b = (0, 3) (the two ends of the hypotenuse: both arcs give |a - b| = 5): expected 25, got 25: PASS
+validation: largest k with (k/10^6)^2 <= 2 (sqrt 2 = 1.4142135...): expected 1414213, got 1414213: PASS
+validation: smallest k with (k/10^6)^2 >= 2 (sqrt 2 = 1.4142135...): expected 1414214, got 1414214: PASS
+validation: lower and upper bound of sqrt(9/4) = 3/2 (exact: both 1500000): expected 1500000 1500000, got 1500000 1500000: PASS
+validation: reachcert: 13 of 13 cases PASS
+REACHCERT polygon gon60  vertices 60   (rational arithmetic; every printed bound is an exact comparison)
+simple: yes (exact)
+inscribed squares 39   sliding families 0   (list complete)
+inradius: lo2 <= rho^2 <= hi2 = lo2 (1 + eps)^2, eps = 1/100000  (PROVED: witness and covering);  rho in [4000000000e-6, 4000000000e-6] (exact bounds of sqrt)
+square #0  side/rho in [0.915998, 0.916008]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.915998, 0.916008]   reach(1->0)/rho in [1.051536, 1.051548]
+    corners 1,2:  reach(1->2)/rho in [0.915998, 0.916008]   reach(2->1)/rho in [0.915998, 0.916008]
+    corners 2,3:  reach(2->3)/rho in [0.992510, 0.992521]   reach(3->2)/rho in [0.915998, 0.916008]
+    corners 3,0:  reach(3->0)/rho in [1.396692, 1.396707]   reach(0->3)/rho in [1.586550, 1.586567]
+    largest neighbouring reach / rho in [1.586550, 1.586567]
+square #1  side/rho in [0.902004, 0.902014]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.902004, 0.902014]   reach(1->0)/rho in [0.902004, 0.902014]
+    corners 1,2:  reach(1->2)/rho in [0.902004, 0.902014]   reach(2->1)/rho in [0.902004, 0.902014]
+    corners 2,3:  reach(2->3)/rho in [0.985446, 0.985457]   reach(3->2)/rho in [0.902004, 0.902014]
+    corners 3,0:  reach(3->0)/rho in [1.396940, 1.396955]   reach(0->3)/rho in [1.557422, 1.557438]
+    largest neighbouring reach / rho in [1.557422, 1.557438]
+square #2  side/rho in [0.876869, 0.876879]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.876869, 0.876879]   reach(1->0)/rho in [1.032116, 1.032127]
+    corners 1,2:  reach(1->2)/rho in [0.876869, 0.876879]   reach(2->1)/rho in [0.876869, 0.876879]
+    corners 2,3:  reach(2->3)/rho in [0.876869, 0.876879]   reach(3->2)/rho in [0.876869, 0.876879]
+    corners 3,0:  reach(3->0)/rho in [1.315401, 1.315416]   reach(0->3)/rho in [1.589487, 1.589504]
+    largest neighbouring reach / rho in [1.589487, 1.589504]
+square #3  side/rho in [0.859591, 0.859601]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.859591, 0.859601]   reach(1->0)/rho in [0.859591, 0.859601]
+    corners 1,2:  reach(1->2)/rho in [0.859591, 0.859601]   reach(2->1)/rho in [0.859591, 0.859601]
+    corners 2,3:  reach(2->3)/rho in [0.859591, 0.859601]   reach(3->2)/rho in [0.859591, 0.859601]
+    corners 3,0:  reach(3->0)/rho in [1.316080, 1.316095]   reach(0->3)/rho in [1.559426, 1.559442]
+    largest neighbouring reach / rho in [1.559426, 1.559442]
+square #4  side/rho in [0.599953, 0.599960]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.272973, 1.272986]   reach(1->0)/rho in [1.080883, 1.080895]
+    corners 1,2:  reach(1->2)/rho in [0.599953, 0.599960]   reach(2->1)/rho in [0.619330, 0.619337]
+    corners 2,3:  reach(2->3)/rho in [0.599953, 0.599960]   reach(3->2)/rho in [0.852229, 0.852238]
+    corners 3,0:  reach(3->0)/rho in [0.601024, 0.601031]   reach(0->3)/rho in [0.599953, 0.599960]
+    largest neighbouring reach / rho in [1.272973, 1.272986]
+square #5  side/rho in [0.599525, 0.599532]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.273430, 1.273444]   reach(1->0)/rho in [1.082299, 1.082311]
+    corners 1,2:  reach(1->2)/rho in [0.599525, 0.599532]   reach(2->1)/rho in [0.599525, 0.599532]
+    corners 2,3:  reach(2->3)/rho in [0.599525, 0.599532]   reach(3->2)/rho in [0.851969, 0.851979]
+    corners 3,0:  reach(3->0)/rho in [0.601177, 0.601184]   reach(0->3)/rho in [0.599525, 0.599532]
+    largest neighbouring reach / rho in [1.273430, 1.273444]
+square #6  side/rho in [0.596982, 0.596989]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.455502, 1.455518]   reach(1->0)/rho in [1.325056, 1.325070]
+    corners 1,2:  reach(1->2)/rho in [1.789159, 1.789178]   reach(2->1)/rho in [1.788800, 1.788819]
+    corners 2,3:  reach(2->3)/rho in [1.064943, 1.064954]   reach(3->2)/rho in [1.272037, 1.272050]
+    corners 3,0:  reach(3->0)/rho in [1.163132, 1.163144]   reach(0->3)/rho in [1.320719, 1.320733]
+    largest neighbouring reach / rho in [1.789159, 1.789178]
+square #7  side/rho in [0.585339, 0.585346]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.617265, 0.617272]   reach(1->0)/rho in [0.854287, 0.854296]
+    corners 1,2:  reach(1->2)/rho in [0.599594, 0.599601]   reach(2->1)/rho in [0.585339, 0.585346]
+    corners 2,3:  reach(2->3)/rho in [1.172174, 1.172186]   reach(3->2)/rho in [1.067939, 1.067951]
+    corners 3,0:  reach(3->0)/rho in [0.585339, 0.585346]   reach(0->3)/rho in [0.585339, 0.585346]
+    largest neighbouring reach / rho in [1.172174, 1.172186]
+square #8  side/rho in [0.583688, 0.583695]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.615150, 0.615157]   reach(1->0)/rho in [0.854329, 0.854338]
+    corners 1,2:  reach(1->2)/rho in [0.600878, 0.600885]   reach(2->1)/rho in [0.583688, 0.583695]
+    corners 2,3:  reach(2->3)/rho in [1.170752, 1.170765]   reach(3->2)/rho in [1.067975, 1.067986]
+    corners 3,0:  reach(3->0)/rho in [0.583688, 0.583695]   reach(0->3)/rho in [0.615150, 0.615157]
+    largest neighbouring reach / rho in [1.170752, 1.170765]
+square #9  side/rho in [0.555844, 0.555850]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.555844, 0.555850]   reach(1->0)/rho in [0.644888, 0.644896]
+    corners 1,2:  reach(1->2)/rho in [0.555844, 0.555850]   reach(2->1)/rho in [0.794093, 0.794102]
+    corners 2,3:  reach(2->3)/rho in [0.555844, 0.555850]   reach(3->2)/rho in [0.555844, 0.555850]
+    corners 3,0:  reach(3->0)/rho in [1.186260, 1.186272]   reach(0->3)/rho in [1.011545, 1.011556]
+    largest neighbouring reach / rho in [1.186260, 1.186272]
+square #10  side/rho in [0.553456, 0.553463]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.553456, 0.553463]   reach(1->0)/rho in [0.553456, 0.553463]
+    corners 1,2:  reach(1->2)/rho in [0.553456, 0.553463]   reach(2->1)/rho in [0.791496, 0.791505]
+    corners 2,3:  reach(2->3)/rho in [0.553456, 0.553463]   reach(3->2)/rho in [0.553456, 0.553463]
+    corners 3,0:  reach(3->0)/rho in [1.184235, 1.184248]   reach(0->3)/rho in [1.012186, 1.012197]
+    largest neighbouring reach / rho in [1.184235, 1.184248]
+square #11  side/rho in [0.531548, 0.531554]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.645297, 0.645305]   reach(1->0)/rho in [0.861709, 0.861719]
+    corners 1,2:  reach(1->2)/rho in [0.631287, 0.631294]   reach(2->1)/rho in [0.531548, 0.531554]
+    corners 2,3:  reach(2->3)/rho in [1.053351, 1.053362]   reach(3->2)/rho in [0.982376, 0.982387]
+    corners 3,0:  reach(3->0)/rho in [0.531548, 0.531554]   reach(0->3)/rho in [0.645297, 0.645305]
+    largest neighbouring reach / rho in [1.053351, 1.053362]
+square #12  side/rho in [0.531153, 0.531159]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.649370, 0.649378]   reach(1->0)/rho in [0.861998, 0.862007]
+    corners 1,2:  reach(1->2)/rho in [0.633422, 0.633429]   reach(2->1)/rho in [0.531153, 0.531159]
+    corners 2,3:  reach(2->3)/rho in [1.049902, 1.049914]   reach(3->2)/rho in [0.978477, 0.978488]
+    corners 3,0:  reach(3->0)/rho in [0.531153, 0.531159]   reach(0->3)/rho in [0.531153, 0.531159]
+    largest neighbouring reach / rho in [1.049902, 1.049914]
+square #13  side/rho in [0.497031, 0.497037]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.670094, 0.670102]   reach(1->0)/rho in [0.872391, 0.872401]
+    corners 1,2:  reach(1->2)/rho in [0.694290, 0.694298]   reach(2->1)/rho in [0.497031, 0.497037]
+    corners 2,3:  reach(2->3)/rho in [0.970426, 0.970436]   reach(3->2)/rho in [0.926294, 0.926304]
+    corners 3,0:  reach(3->0)/rho in [0.497031, 0.497037]   reach(0->3)/rho in [0.497031, 0.497037]
+    largest neighbouring reach / rho in [0.970426, 0.970436]
+square #14  side/rho in [0.494595, 0.494601]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.667699, 0.667706]   reach(1->0)/rho in [0.873058, 0.873068]
+    corners 1,2:  reach(1->2)/rho in [0.697522, 0.697530]   reach(2->1)/rho in [0.494595, 0.494601]
+    corners 2,3:  reach(2->3)/rho in [0.966979, 0.966990]   reach(3->2)/rho in [0.920835, 0.920845]
+    corners 3,0:  reach(3->0)/rho in [0.494595, 0.494601]   reach(0->3)/rho in [0.667699, 0.667706]
+    largest neighbouring reach / rho in [0.966979, 0.966990]
+square #15  side/rho in [0.471681, 0.471687]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.471681, 0.471687]   reach(1->0)/rho in [0.471681, 0.471687]
+    corners 1,2:  reach(1->2)/rho in [0.471681, 0.471687]   reach(2->1)/rho in [0.683377, 0.683384]
+    corners 2,3:  reach(2->3)/rho in [0.566646, 0.566653]   reach(3->2)/rho in [0.471681, 0.471687]
+    corners 3,0:  reach(3->0)/rho in [1.024956, 1.024967]   reach(0->3)/rho in [0.910360, 0.910371]
+    largest neighbouring reach / rho in [1.024956, 1.024967]
+square #16  side/rho in [0.469183, 0.469189]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.469183, 0.469189]   reach(1->0)/rho in [0.702795, 0.702803]
+    corners 1,2:  reach(1->2)/rho in [0.469183, 0.469189]   reach(2->1)/rho in [0.678714, 0.678722]
+    corners 2,3:  reach(2->3)/rho in [0.571372, 0.571378]   reach(3->2)/rho in [0.469183, 0.469189]
+    corners 3,0:  reach(3->0)/rho in [1.010837, 1.010848]   reach(0->3)/rho in [0.923032, 0.923042]
+    largest neighbouring reach / rho in [1.010837, 1.010848]
+square #17  side/rho in [0.440270, 0.440276]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.440270, 0.440276]   reach(1->0)/rho in [0.732766, 0.732774]
+    corners 1,2:  reach(1->2)/rho in [0.440270, 0.440276]   reach(2->1)/rho in [0.639097, 0.639105]
+    corners 2,3:  reach(2->3)/rho in [0.611564, 0.611571]   reach(3->2)/rho in [0.486929, 0.486935]
+    corners 3,0:  reach(3->0)/rho in [0.945714, 0.945725]   reach(0->3)/rho in [0.925151, 0.925161]
+    largest neighbouring reach / rho in [0.945714, 0.945725]
+square #18  side/rho in [0.436257, 0.436262]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.436257, 0.436262]   reach(1->0)/rho in [0.436257, 0.436262]
+    corners 1,2:  reach(1->2)/rho in [0.436257, 0.436262]   reach(2->1)/rho in [0.636100, 0.636107]
+    corners 2,3:  reach(2->3)/rho in [0.614608, 0.614615]   reach(3->2)/rho in [0.459164, 0.459170]
+    corners 3,0:  reach(3->0)/rho in [0.955412, 0.955422]   reach(0->3)/rho in [0.895039, 0.895049]
+    largest neighbouring reach / rho in [0.955412, 0.955422]
+square #19  side/rho in [0.339791, 0.339796]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.339791, 0.339796]   reach(1->0)/rho in [0.339791, 0.339796]
+    corners 1,2:  reach(1->2)/rho in [0.362639, 0.362644]   reach(2->1)/rho in [0.340248, 0.340253]
+    corners 2,3:  reach(2->3)/rho in [0.419609, 0.419615]   reach(3->2)/rho in [0.339791, 0.339796]
+    corners 3,0:  reach(3->0)/rho in [0.501371, 0.501378]   reach(0->3)/rho in [0.593249, 0.593256]
+    largest neighbouring reach / rho in [0.593249, 0.593256]
+square #20  side/rho in [0.285637, 0.285641]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.285637, 0.285641]   reach(1->0)/rho in [0.285637, 0.285641]
+    corners 1,2:  reach(1->2)/rho in [0.306351, 0.306355]   reach(2->1)/rho in [0.316649, 0.316653]
+    corners 2,3:  reach(2->3)/rho in [0.285637, 0.285641]   reach(3->2)/rho in [0.285637, 0.285641]
+    corners 3,0:  reach(3->0)/rho in [0.420738, 0.420743]   reach(0->3)/rho in [0.502536, 0.502542]
+    largest neighbouring reach / rho in [0.502536, 0.502542]
+square #21  side/rho in [0.285081, 0.285085]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.292586, 0.292590]   reach(1->0)/rho in [0.285081, 0.285085]
+    corners 1,2:  reach(1->2)/rho in [0.287706, 0.287710]   reach(2->1)/rho in [0.316605, 0.316609]
+    corners 2,3:  reach(2->3)/rho in [0.285081, 0.285085]   reach(3->2)/rho in [0.285081, 0.285085]
+    corners 3,0:  reach(3->0)/rho in [0.434051, 0.434057]   reach(0->3)/rho in [0.498032, 0.498038]
+    largest neighbouring reach / rho in [0.498032, 0.498038]
+square #22  side/rho in [0.280354, 0.280358]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.306138, 0.306142]   reach(1->0)/rho in [0.280354, 0.280358]
+    corners 1,2:  reach(1->2)/rho in [0.282221, 0.282225]   reach(2->1)/rho in [0.298870, 0.298874]
+    corners 2,3:  reach(2->3)/rho in [0.280354, 0.280358]   reach(3->2)/rho in [0.280354, 0.280358]
+    corners 3,0:  reach(3->0)/rho in [0.469719, 0.469724]   reach(0->3)/rho in [0.508445, 0.508451]
+    largest neighbouring reach / rho in [0.508445, 0.508451]
+square #23  side/rho in [0.274017, 0.274020]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.274017, 0.274020]   reach(1->0)/rho in [0.274017, 0.274020]
+    corners 1,2:  reach(1->2)/rho in [0.541463, 0.541469]   reach(2->1)/rho in [0.376990, 0.376995]
+    corners 2,3:  reach(2->3)/rho in [0.376990, 0.376995]   reach(3->2)/rho in [0.319403, 0.319407]
+    corners 3,0:  reach(3->0)/rho in [0.417716, 0.417721]   reach(0->3)/rho in [0.315280, 0.315284]
+    largest neighbouring reach / rho in [0.541463, 0.541469]
+square #24  side/rho in [0.271882, 0.271886]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.271882, 0.271886]   reach(1->0)/rho in [0.271882, 0.271886]
+    corners 1,2:  reach(1->2)/rho in [0.539556, 0.539562]   reach(2->1)/rho in [0.375042, 0.375047]
+    corners 2,3:  reach(2->3)/rho in [0.375042, 0.375047]   reach(3->2)/rho in [0.271882, 0.271886]
+    corners 3,0:  reach(3->0)/rho in [0.416939, 0.416944]   reach(0->3)/rho in [0.316098, 0.316102]
+    largest neighbouring reach / rho in [0.539556, 0.539562]
+square #25  side/rho in [0.258009, 0.258013]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.926851, 0.926861]   reach(1->0)/rho in [0.886601, 0.886611]
+    corners 1,2:  reach(1->2)/rho in [0.258009, 0.258013]   reach(2->1)/rho in [0.258009, 0.258013]
+    corners 2,3:  reach(2->3)/rho in [0.628618, 0.628626]   reach(3->2)/rho in [0.685824, 0.685831]
+    corners 3,0:  reach(3->0)/rho in [0.271719, 0.271723]   reach(0->3)/rho in [0.258009, 0.258013]
+    largest neighbouring reach / rho in [0.926851, 0.926861]
+square #26  side/rho in [0.257367, 0.257371]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.288248, 0.288252]   reach(1->0)/rho in [0.257367, 0.257371]
+    corners 1,2:  reach(1->2)/rho in [0.527866, 0.527873]   reach(2->1)/rho in [0.357977, 0.357982]
+    corners 2,3:  reach(2->3)/rho in [0.357977, 0.357982]   reach(3->2)/rho in [0.317902, 0.317906]
+    corners 3,0:  reach(3->0)/rho in [0.405521, 0.405526]   reach(0->3)/rho in [0.288248, 0.288252]
+    largest neighbouring reach / rho in [0.527866, 0.527873]
+square #27  side/rho in [0.257263, 0.257266]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.924241, 0.924251]   reach(1->0)/rho in [0.884706, 0.884716]
+    corners 1,2:  reach(1->2)/rho in [0.257263, 0.257266]   reach(2->1)/rho in [0.257263, 0.257266]
+    corners 2,3:  reach(2->3)/rho in [0.627483, 0.627490]   reach(3->2)/rho in [0.683653, 0.683661]
+    corners 3,0:  reach(3->0)/rho in [0.257263, 0.257266]   reach(0->3)/rho in [0.257263, 0.257266]
+    largest neighbouring reach / rho in [0.924241, 0.924251]
+square #28  side/rho in [0.252777, 0.252781]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.283107, 0.283111]   reach(1->0)/rho in [0.252777, 0.252781]
+    corners 1,2:  reach(1->2)/rho in [0.528600, 0.528607]   reach(2->1)/rho in [0.360807, 0.360812]
+    corners 2,3:  reach(2->3)/rho in [0.360807, 0.360812]   reach(3->2)/rho in [0.252777, 0.252781]
+    corners 3,0:  reach(3->0)/rho in [0.398289, 0.398294]   reach(0->3)/rho in [0.283107, 0.283111]
+    largest neighbouring reach / rho in [0.528600, 0.528607]
+square #29  side/rho in [0.212495, 0.212498]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.280182, 0.280186]   reach(1->0)/rho in [0.386286, 0.386291]
+    corners 1,2:  reach(1->2)/rho in [0.212495, 0.212498]   reach(2->1)/rho in [0.212495, 0.212498]
+    corners 2,3:  reach(2->3)/rho in [0.244298, 0.244301]   reach(3->2)/rho in [0.340644, 0.340648]
+    corners 3,0:  reach(3->0)/rho in [0.212495, 0.212498]   reach(0->3)/rho in [0.280182, 0.280186]
+    largest neighbouring reach / rho in [0.386286, 0.386291]
+square #30  side/rho in [0.209985, 0.209989]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.278487, 0.278491]   reach(1->0)/rho in [0.384084, 0.384089]
+    corners 1,2:  reach(1->2)/rho in [0.209985, 0.209989]   reach(2->1)/rho in [0.241780, 0.241784]
+    corners 2,3:  reach(2->3)/rho in [0.241780, 0.241784]   reach(3->2)/rho in [0.339298, 0.339303]
+    corners 3,0:  reach(3->0)/rho in [0.209985, 0.209989]   reach(0->3)/rho in [0.278487, 0.278491]
+    largest neighbouring reach / rho in [0.384084, 0.384089]
+square #31  side/rho in [0.143323, 0.143326]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.161233, 0.161236]   reach(1->0)/rho in [0.143323, 0.143326]
+    corners 1,2:  reach(1->2)/rho in [0.237517, 0.237521]   reach(2->1)/rho in [0.189401, 0.189404]
+    corners 2,3:  reach(2->3)/rho in [0.143323, 0.143326]   reach(3->2)/rho in [0.143323, 0.143326]
+    corners 3,0:  reach(3->0)/rho in [0.242913, 0.242916]   reach(0->3)/rho in [0.171082, 0.171085]
+    largest neighbouring reach / rho in [0.242913, 0.242916]
+square #32  side/rho in [0.141460, 0.141462]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.159670, 0.159673]   reach(1->0)/rho in [0.141460, 0.141462]
+    corners 1,2:  reach(1->2)/rho in [0.235965, 0.235969]   reach(2->1)/rho in [0.186094, 0.186097]
+    corners 2,3:  reach(2->3)/rho in [0.186094, 0.186097]   reach(3->2)/rho in [0.141460, 0.141462]
+    corners 3,0:  reach(3->0)/rho in [0.241690, 0.241694]   reach(0->3)/rho in [0.170936, 0.170939]
+    largest neighbouring reach / rho in [0.241690, 0.241694]
+square #33  side/rho in [0.128556, 0.128558]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.128556, 0.128558]   reach(1->0)/rho in [0.128556, 0.128558]
+    corners 1,2:  reach(1->2)/rho in [0.128556, 0.128558]   reach(2->1)/rho in [0.134572, 0.134575]
+    corners 2,3:  reach(2->3)/rho in [0.183414, 0.183416]   reach(3->2)/rho in [0.128556, 0.128558]
+    corners 3,0:  reach(3->0)/rho in [0.233186, 0.233189]   reach(0->3)/rho in [0.224348, 0.224351]
+    largest neighbouring reach / rho in [0.233186, 0.233189]
+square #34  side/rho in [0.126553, 0.126555]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.126553, 0.126555]   reach(1->0)/rho in [0.126553, 0.126555]
+    corners 1,2:  reach(1->2)/rho in [0.126553, 0.126555]   reach(2->1)/rho in [0.131998, 0.132001]
+    corners 2,3:  reach(2->3)/rho in [0.126553, 0.126555]   reach(3->2)/rho in [0.126553, 0.126555]
+    corners 3,0:  reach(3->0)/rho in [0.228490, 0.228493]   reach(0->3)/rho in [0.220183, 0.220186]
+    largest neighbouring reach / rho in [0.228490, 0.228493]
+square #35  side/rho in [0.028490, 0.028491]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.028490, 0.028491]   reach(1->0)/rho in [0.028490, 0.028491]
+    corners 1,2:  reach(1->2)/rho in [0.175084, 0.175087]   reach(2->1)/rho in [0.177387, 0.177390]
+    corners 2,3:  reach(2->3)/rho in [0.047202, 0.047204]   reach(3->2)/rho in [0.028490, 0.028491]
+    corners 3,0:  reach(3->0)/rho in [0.205558, 0.205561]   reach(0->3)/rho in [0.203574, 0.203577]
+    largest neighbouring reach / rho in [0.205558, 0.205561]
+square #36  side/rho in [0.015816, 0.015818]  corners in cyclic order along the polygon: no
+    corners 0,1:  reach(0->1)/rho in [0.080695, 0.080697]   reach(1->0)/rho in [0.068732, 0.068734]
+    corners 1,2:  reach(1->2)/rho in [0.155648, 0.155650]   reach(2->1)/rho in [0.144896, 0.144898]
+    corners 2,3:  reach(2->3)/rho in [0.144896, 0.144898]   reach(3->2)/rho in [0.133279, 0.133281]
+    corners 3,0:  reach(3->0)/rho in [0.091101, 0.091102]   reach(0->3)/rho in [0.080695, 0.080697]
+    largest neighbouring reach / rho in [0.155648, 0.155650]
+square #37  side/rho in [0.011185, 0.011186]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.011185, 0.011186]   reach(1->0)/rho in [0.011185, 0.011186]
+    corners 1,2:  reach(1->2)/rho in [0.144426, 0.144429]   reach(2->1)/rho in [0.144859, 0.144861]
+    corners 2,3:  reach(2->3)/rho in [0.011185, 0.011186]   reach(3->2)/rho in [0.011185, 0.011186]
+    corners 3,0:  reach(3->0)/rho in [0.133709, 0.133712]   reach(0->3)/rho in [0.133241, 0.133243]
+    largest neighbouring reach / rho in [0.144859, 0.144861]
+square #38  side/rho in [0.009151, 0.009152]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [0.222454, 0.222457]   reach(1->0)/rho in [0.222900, 0.222903]
+    corners 1,2:  reach(1->2)/rho in [0.009151, 0.009152]   reach(2->1)/rho in [0.009151, 0.009152]
+    corners 2,3:  reach(2->3)/rho in [0.213772, 0.213775]   reach(3->2)/rho in [0.213306, 0.213310]
+    corners 3,0:  reach(3->0)/rho in [0.011073, 0.011074]   reach(0->3)/rho in [0.009151, 0.009152]
+    largest neighbouring reach / rho in [0.222900, 0.222903]
+c_min = min over squares of the largest neighbouring reach / rho  in [0.144859, 0.144861]
+tau2  = max over squares of the largest neighbouring reach / rho  in [1.789159, 1.789178]
+tau_all = largest reach over all pairs of corners / rho            in [1.793500, 1.793519]
+VERDICT|gon60|60|squares 39|families 0|every square has a neighbouring pair of reach >= 0.144859 rho|tau2 in [1.789159, 1.789178]|tau_all in [1.793500, 1.793519]

@@ -1,0 +1,13 @@
+Integer 41-gon (descent_41.poly): a counted pair closer than the side of the largest square.
+
+gapx "<poly>" --rho-eps 1/1000000000 :
+  inradius rho in [17788.805722945, 17788.805740733]   (PROVED: witness and covering, eps = 1/1000000000)
+
+Rational arithmetic (python fractions, not a committed program; done twice independently):
+  v32 = (-3134, -11741), v33 = (7122, -28338), v36 = (10409, -18194)
+  a = v32 + t (v33 - v32), t = 64381569642/729717029329   (a ~ (-2229.1323, -13205.3223))
+  b = v36
+  |a - b|^2 < 184609714 = S^2            (|a - b| ~ 13587.100244, S ~ 13587.115735)
+  |a - v33|^2 >= 17788.805741^2 > rho^2  (v33 lies on the arc a -> v33 -> v34 -> v35 -> v36)
+  the other arc from a to b contains corners at distance > 46000 from a
+So reach(a, b) >= rho, g <= |a - b| < S, and S/g >= 1.000001.

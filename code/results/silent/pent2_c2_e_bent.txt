@@ -1,0 +1,123 @@
+VALIDATION t=0 (pent2_c2_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c2_e_bent): P_1 equals the filed polygon pent2_sq0_c2_w20_bent exactly: true; filed: 37 squares, 0 families, phi 3.3121/3.3121; got: 37 squares, 0 families, phi 3.31213/3.31213, cyclic/big/large_f/large_b (23, 9, 23, 23) -> PASS
+DEFORMATION pent2_c2_e_bent  rule TRUNC (corridor cut at a growing length, walls fixed)  final polygon 19 vertices  evaluated times 593 (201 grid + 392 bisection)
+simple (exact) at 593 of 593 evaluated times
+rho(P_t) enclosure [lo, lo(1+1e-4)] (PROVED) meets the enclosure of rho(M) at 11 of 11 checked grid times
+sliding families reported at 0 evaluated times
+total number of squares: range 1..39; EVEN at 0 evaluated times
+events (between consecutive evaluated times): 34 transits, 21 birth pairs, 3 death pairs, 0 unpaired (0 of them of side >= rho/sqrt2), 2 linked by side only
+branches (continuation components on the evaluated times) reaching side >= rho/sqrt2:
+  t 0.000000..1.000000  side/rho from 1.724787 to 1.771765, min 1.724787 max 2.147453  corners on W 2..4 (first 4, last 2)  cyclic at 615/615  rho-large: yes 615 no 0 undecided 0  walls [[0, 0, 100000, 17], [0, 0, 9, 17], [0, 0, 9, 16], [0, 1, 9, 16], [0, 1, 9, 17], [0, 2, 9, 17], [0, 2, 9, 18], [0, 3, 8, 18]] ...
+  t 0.679180..1.000000  side/rho from 1.019883 to 1.019867, min 1.019867 max 1.029794  corners on W 2..2 (first 2, last 2)  cyclic at 444/444  rho-large: yes 444 no 0 undecided 0  walls [[2, 6, 9, 16], [2, 6, 11, 16], [2, 6, 9, 16], [2, 6, 11, 16], [2, 6, 9, 16], [2, 6, 11, 16], [2, 6, 9, 16], [2, 6, 11, 16]] ...
+  t 0.687383..1.000000  side/rho from 1.002655 to 1.002646, min 1.002646 max 1.012573  corners on W 2..2 (first 2, last 2)  cyclic at 0/414  rho-large: yes 0 no 414 undecided 0  walls [[2, 12, 9, 16], [2, 12, 11, 16], [2, 12, 9, 16], [2, 12, 11, 16], [2, 12, 9, 16], [2, 12, 11, 16], [2, 12, 9, 16], [2, 12, 11, 16]] ...
+  t 0.708945..1.000000  side/rho from 0.964251 to 0.964066, min 0.964066 max 0.982853  corners on W 1..1 (first 1, last 1)  cyclic at 376/376  rho-large: yes 376 no 0 undecided 0  walls [[3, 6, 9, 16], [3, 6, 11, 16], [3, 6, 9, 16], [3, 6, 11, 16], [3, 6, 9, 16], [3, 6, 11, 16], [3, 6, 9, 16], [3, 6, 11, 16]] ...
+  t 0.709727..1.000000  side/rho from 0.959697 to 0.959535, min 0.959535 max 0.978952  corners on W 1..1 (first 1, last 1)  cyclic at 0/364  rho-large: yes 0 no 364 undecided 0  walls [[3, 12, 9, 16], [3, 12, 11, 16], [3, 12, 9, 16], [3, 12, 11, 16], [3, 12, 9, 16], [3, 12, 11, 16], [3, 12, 9, 16], [3, 12, 11, 16]] ...
+  t 0.716270..1.000000  side/rho from 0.952683 to 0.952512, min 0.952512 max 0.970587  corners on W 1..1 (first 1, last 1)  cyclic at 0/326  rho-large: yes 0 no 326 undecided 0  walls [[6, 9, 16, 15], [6, 11, 16, 15], [6, 9, 16, 15], [6, 11, 16, 15], [6, 9, 16, 15], [6, 11, 16, 15], [6, 9, 16, 15], [6, 11, 16, 15]] ...
+  t 0.717070..1.000000  side/rho from 0.947154 to 0.947085, min 0.947085 max 0.965806  corners on W 1..1 (first 1, last 1)  cyclic at 310/310  rho-large: yes 310 no 0 undecided 0  walls [[9, 16, 15, 12], [11, 16, 15, 12], [9, 16, 15, 12], [11, 16, 15, 12], [9, 16, 15, 12], [11, 16, 15, 12], [9, 16, 15, 12], [11, 16, 15, 12]] ...
+  t 0.914902..1.000000  side/rho from 2.319223 to 2.319173, min 2.319173 max 2.335635  corners on W 2..2 (first 2, last 2)  cyclic at 146/146  rho-large: yes 146 no 0 undecided 0  walls [[0, 0, 5, 9], [0, 0, 5, 10], [0, 0, 5, 9], [0, 0, 5, 10], [0, 0, 5, 9], [0, 0, 5, 10], [0, 0, 5, 9], [0, 0, 5, 10]] ...
+  t 0.918906..1.000000  side/rho from 2.306643 to 2.306638, min 2.306638 max 2.323099  corners on W 2..2 (first 2, last 2)  cyclic at 0/118  rho-large: yes 0 no 118 undecided 0  walls [[0, 0, 13, 9], [0, 0, 13, 10], [0, 0, 13, 9], [0, 0, 13, 10], [0, 0, 13, 9], [0, 0, 13, 10], [0, 0, 13, 9], [0, 0, 13, 10]] ...
+side values swept (side/rho, union of intervals; GRID STATEMENT): [0.000021,0.108580] [0.261326,0.285352] [0.947085,0.982853] [1.002646,1.012573] [1.019867,1.029794] [1.724787,2.147453] [2.306638,2.335635]
+range of levels: s0/rho in [0.707107, 1.724787] (rho/sqrt2 .. side of Q)
+SILENT WINDOW s0/rho in (0.707107, 0.947084)  width 0.239977 rho  N_t(s0) over the evaluated times: 1..19, odd throughout: true  at t=1: 17 squares above (cyclic 9, rho-large yes 9 / no 8 / undecided 0; corners on W [2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1])
+SILENT WINDOW s0/rho in (0.982853, 1.002645)  width 0.019791 rho  N_t(s0) over the evaluated times: 1..11, odd throughout: true  at t=1: 9 squares above (cyclic 5, rho-large yes 5 / no 4 / undecided 0; corners on W [2, 2, 2, 2, 2, 2, 2, 2, 2])
+SILENT WINDOW s0/rho in (1.012573, 1.019866)  width 0.007293 rho  N_t(s0) over the evaluated times: 1..9, odd throughout: true  at t=1: 7 squares above (cyclic 5, rho-large yes 5 / no 2 / undecided 0; corners on W [2, 2, 2, 2, 2, 2, 2])
+SILENT WINDOW s0/rho in (1.029794, 1.724786)  width 0.694992 rho  N_t(s0) over the evaluated times: 1..7, odd throughout: true  at t=1: 5 squares above (cyclic 3, rho-large yes 3 / no 2 / undecided 0; corners on W [2, 2, 2, 2, 2])
+FILTER (i) squares with c0 in the closed square: count range 0..7, at t=0: 1, at t=1: 5; odd at every evaluated time: false; parity changes 2 at t = 0.23500:1->0, 0.34000:0->1
+FILTER (ii) squares with centre within rho/2 of c0 (proved): count range 0..3, at t=0: 1, at t=1: 1; odd at every evaluated time: false; parity changes 2 at t = 0.09500:1->0, 0.77000:0->1; times with an undecided square: 0
+event list:
+  t in [0.0000000,0.0000195] TRANSIT [0, 0, 100000, 17] side/rho 1.724787 onW 4 -> [0, 0, 9, 17] side/rho 1.724825 onW 3
+  t in [0.0000000,0.0000195] BIRTH PAIR [2, 9, 9, 3] side/rho 0.000061 onW 1 + [2, 3, 9, 3] side/rho 0.000057 onW 1
+  t in [0.0135742,0.0135937] BIRTH PAIR [2, 2, 9, 15] side/rho 0.042584 onW 2 + [2, 9, 15, 3] side/rho 0.042582 onW 1
+  t in [0.0141992,0.0142188] DEATH PAIR [2, 9, 15, 3] side/rho 0.044342 onW 1 + [2, 9, 9, 3] side/rho 0.044340 onW 1
+  t in [0.0150195,0.0150391] TRANSIT [2, 3, 9, 3] side/rho 0.045663 onW 1 -> [2, 3, 15, 3] side/rho 0.045700 onW 1
+  t in [0.0159766,0.0159961] TRANSIT [2, 2, 9, 15] side/rho 0.049687 onW 2 -> [2, 2, 3, 15] side/rho 0.049705 onW 2
+  t in [0.2000000,0.2000195] TRANSIT [0, 0, 9, 17] side/rho 2.106305 onW 3 -> [0, 0, 9, 16] side/rho 2.106269 onW 3
+  t in [0.2000195,0.2000391] BIRTH PAIR [3, 4, 15, 15] side/rho 0.030091 onW 0 + [3, 9, 15, 15] side/rho 0.030091 onW 0
+  t in [0.2025781,0.2025977] BIRTH PAIR [3, 4, 9, 15] side/rho 0.031600 onW 0 + [3, 9, 9, 15] side/rho 0.031592 onW 0
+  t in [0.2028711,0.2028906] TRANSIT [3, 9, 15, 15] side/rho 0.030058 onW 0 -> [3, 9, 14, 15] side/rho 0.030058 onW 0
+  t in [0.2033203,0.2033398] DEATH PAIR [3, 9, 9, 15] side/rho 0.031321 onW 0 + [3, 9, 14, 15] side/rho 0.031305 onW 0
+  t in [0.2049805,0.2050000] TRANSIT [3, 4, 9, 15] side/rho 0.032831 onW 0 -> [3, 4, 14, 15] side/rho 0.032840 onW 0
+  t in [0.2599805,0.2600000] TRANSIT [0, 0, 9, 16] side/rho 1.996585 onW 3 -> [0, 1, 9, 16] side/rho 1.996549 onW 3
+  t in [0.2600000,0.2600195] BIRTH PAIR [4, 4, 13, 14] side/rho 0.030000 onW 0 + [4, 4, 9, 14] side/rho 0.030000 onW 0
+  t in [0.2600000,0.2600195] BIRTH PAIR [9, 13, 14, 14] side/rho 0.000026 onW 0 + [9, 13, 14, 13] side/rho 0.000021 onW 0
+  t in [0.2668555,0.2668750] TRANSIT [4, 4, 9, 14] side/rho 0.030000 onW 0 -> [4, 4, 9, 13] side/rho 0.030011 onW 0
+  t in [0.2749414,0.2749609] BIRTH PAIR [4, 14, 13, 14] side/rho 0.042426 onW 0 + [4, 14, 9, 14] side/rho 0.042426 onW 0
+  t in [0.2779883,0.2780078] TRANSIT [4, 14, 9, 14] side/rho 0.042426 onW 0 -> [4, 13, 9, 14] side/rho 0.042439 onW 0
+  t in [0.2817578,0.2817773] TRANSIT [4, 4, 9, 13] side/rho 0.056473 onW 0 -> [4, 4, 5, 13] side/rho 0.056489 onW 0
+  t in [0.2838281,0.2838477] TRANSIT [4, 13, 9, 14] side/rho 0.056456 onW 0 -> [4, 13, 13, 14] side/rho 0.056489 onW 0
+  t in [0.2874805,0.2875000] BIRTH PAIR (walls not adjacent) [5, 5, 13, 14] side/rho 0.030000 onW 0 + [5, 9, 13, 13] side/rho 0.030000 onW 0
+  t in [0.2900000,0.2900195] BIRTH PAIR [4, 5, 9, 14] side/rho 0.056539 onW 0 + [4, 5, 5, 14] side/rho 0.056489 onW 0
+  t in [0.2911328,0.2911523] TRANSIT [9, 13, 14, 13] side/rho 0.042400 onW 0 -> [5, 13, 14, 13] side/rho 0.042426 onW 0
+  t in [0.2933203,0.2933398] TRANSIT [9, 13, 14, 14] side/rho 0.056479 onW 0 -> [5, 13, 14, 14] side/rho 0.056489 onW 0
+  t in [0.3119727,0.3119922] TRANSIT [4, 5, 9, 14] side/rho 0.108565 onW 0 -> [4, 5, 13, 14] side/rho 0.108580 onW 0
+  t in [0.3542773,0.3542969] TRANSIT [5, 9, 13, 13] side/rho 0.030000 onW 0 -> [5, 5, 9, 13] side/rho 0.030000 onW 0
+  t in [0.3599805,0.3600000] TRANSIT [0, 1, 9, 16] side/rho 2.121521 onW 3 -> [0, 1, 9, 17] side/rho 2.121548 onW 3
+  t in [0.3612695,0.3612891] TRANSIT [5, 5, 9, 13] side/rho 0.030000 onW 0 -> [5, 6, 9, 13] side/rho 0.030000 onW 0
+  t in [0.3631641,0.3631836] TRANSIT [5, 6, 9, 13] side/rho 0.030658 onW 0 -> [5, 6, 12, 13] side/rho 0.030659 onW 0
+  t in [0.5999805,0.6000000] TRANSIT [0, 1, 9, 17] side/rho 2.147426 onW 3 -> [0, 2, 9, 17] side/rho 2.147453 onW 3
+  t in [0.6000000,0.6000195] BIRTH PAIR [6, 6, 11, 12] side/rho 0.030000 onW 0 + [6, 6, 9, 12] side/rho 0.030000 onW 0
+  t in [0.6026367,0.6026563] TRANSIT [6, 6, 9, 12] side/rho 0.030000 onW 0 -> [6, 7, 9, 12] side/rho 0.030001 onW 0
+  t in [0.6038672,0.6038867] TRANSIT [6, 7, 9, 12] side/rho 0.032284 onW 0 -> [6, 7, 11, 12] side/rho 0.032296 onW 0
+  t in [0.6090234,0.6090430] BIRTH PAIR (walls not adjacent) [7, 7, 11, 12] side/rho 0.030000 onW 0 + [7, 9, 11, 11] side/rho 0.030000 onW 0
+  t in [0.6782812,0.6783008] TRANSIT [7, 9, 11, 11] side/rho 0.030000 onW 0 -> [7, 7, 9, 11] side/rho 0.030000 onW 0
+  t in [0.6791602,0.6791797] BIRTH PAIR [2, 6, 9, 16] side/rho 1.019883 onW 2 + [2, 6, 11, 16] side/rho 1.019867 onW 2
+  t in [0.6867773,0.6867969] TRANSIT [2, 6, 9, 16] side/rho 1.029777 onW 2 -> [2, 6, 7, 16] side/rho 1.029794 onW 2
+  t in [0.6873633,0.6873828] BIRTH PAIR [2, 12, 9, 16] side/rho 1.002655 onW 2 + [2, 12, 11, 16] side/rho 1.002646 onW 2
+  t in [0.6947266,0.6947461] TRANSIT [2, 12, 9, 16] side/rho 1.012569 onW 2 -> [2, 12, 7, 16] side/rho 1.012573 onW 2
+  t in [0.7089258,0.7089453] BIRTH PAIR [3, 6, 9, 16] side/rho 0.964251 onW 1 + [3, 6, 11, 16] side/rho 0.964066 onW 1
+  t in [0.7097070,0.7097266] BIRTH PAIR [3, 12, 9, 16] side/rho 0.959697 onW 1 + [3, 12, 11, 16] side/rho 0.959535 onW 1
+  t in [0.7104492,0.7104687] TRANSIT [3, 6, 9, 16] side/rho 0.982760 onW 1 -> [3, 6, 7, 16] side/rho 0.982853 onW 1
+  t in [0.7112109,0.7112305] TRANSIT [3, 12, 9, 16] side/rho 0.978902 onW 1 -> [3, 12, 7, 16] side/rho 0.978952 onW 1
+  t in [0.7162500,0.7162695] BIRTH PAIR [6, 9, 16, 15] side/rho 0.952683 onW 1 + [6, 11, 16, 15] side/rho 0.952512 onW 1
+  t in [0.7170508,0.7170703] BIRTH PAIR [9, 16, 15, 12] side/rho 0.947154 onW 1 + [11, 16, 15, 12] side/rho 0.947085 onW 1
+  t in [0.7175586,0.7175781] TRANSIT [6, 9, 16, 15] side/rho 0.970570 onW 1 -> [6, 7, 16, 15] side/rho 0.970587 onW 1
+  t in [0.7183398,0.7183594] TRANSIT [9, 16, 15, 12] side/rho 0.965775 onW 1 -> [7, 16, 15, 12] side/rho 0.965806 onW 1
+  t in [0.7300000,0.7300195] TRANSIT [0, 2, 9, 17] side/rho 2.058591 onW 3 -> [0, 2, 9, 18] side/rho 2.058549 onW 3
+  t in [0.7316016,0.7316211] TRANSIT [7, 7, 9, 11] side/rho 0.030000 onW 0 -> [7, 8, 9, 11] side/rho 0.030000 onW 0
+  t in [0.7332617,0.7332812] TRANSIT [7, 8, 9, 11] side/rho 0.031001 onW 0 -> [7, 8, 10, 11] side/rho 0.031022 onW 0
+  t in [0.9148828,0.9149023] BIRTH PAIR [0, 0, 5, 9] side/rho 2.319223 onW 2 + [0, 0, 5, 10] side/rho 2.319173 onW 2
+  t in [0.9175000,0.9175195] TRANSIT [0, 0, 5, 9] side/rho 2.335606 onW 2 -> [0, 0, 5, 8] side/rho 2.335635 onW 2
+  t in [0.9188867,0.9189063] BIRTH PAIR [0, 0, 13, 9] side/rho 2.306643 onW 2 + [0, 0, 13, 10] side/rho 2.306638 onW 2
+  t in [0.9214844,0.9215039] TRANSIT [0, 0, 13, 9] side/rho 2.323052 onW 2 -> [0, 0, 13, 8] side/rho 2.323099 onW 2
+  t in [0.9666602,0.9666797] BIRTH PAIR [8, 17, 16, 10] side/rho 0.285352 onW 2 + [9, 17, 16, 10] side/rho 0.285305 onW 2
+  t in [0.9682617,0.9682812] TRANSIT [9, 17, 16, 10] side/rho 0.271971 onW 2 -> [9, 17, 17, 10] side/rho 0.271904 onW 2
+  t in [0.9906445,0.9906641] BIRTH PAIR [0, 3, 8, 18] side/rho 1.771765 onW 2 + [0, 3, 9, 18] side/rho 1.771739 onW 2
+  t in [0.9984570,0.9984766] DEATH PAIR [0, 3, 9, 18] side/rho 1.753020 onW 2 + [0, 2, 9, 18] side/rho 1.752985 onW 3
+squares at t = 1:
+  side/rho in [2.335632,2.335635]  cyclic  rho-large yes  corners on W 2  c0 inside true  walls [0, 0, 5, 8]
+  side/rho in [2.323097,2.323099]  CROSSED  rho-large no  corners on W 2  c0 inside true  walls [0, 0, 13, 8]
+  side/rho in [2.319171,2.319173]  cyclic  rho-large yes  corners on W 2  c0 inside true  walls [0, 0, 5, 10]
+  side/rho in [2.306636,2.306638]  CROSSED  rho-large no  corners on W 2  c0 inside true  walls [0, 0, 13, 10]
+  side/rho in [1.771763,1.771765]  cyclic  rho-large yes  corners on W 2  c0 inside true  walls [0, 3, 8, 18]
+  side/rho in [1.029793,1.029794]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [2, 6, 7, 16]
+  side/rho in [1.019866,1.019867]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [2, 6, 11, 16]
+  side/rho in [1.012572,1.012573]  CROSSED  rho-large no  corners on W 2  c0 inside false  walls [2, 12, 7, 16]
+  side/rho in [1.002645,1.002646]  CROSSED  rho-large no  corners on W 2  c0 inside false  walls [2, 12, 11, 16]
+  side/rho in [0.982852,0.982853]  cyclic  rho-large yes  corners on W 1  c0 inside false  walls [3, 6, 7, 16]
+  side/rho in [0.978951,0.978952]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [3, 12, 7, 16]
+  side/rho in [0.970586,0.970587]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [6, 7, 16, 15]
+  side/rho in [0.965805,0.965806]  cyclic  rho-large yes  corners on W 1  c0 inside false  walls [7, 16, 15, 12]
+  side/rho in [0.964066,0.964066]  cyclic  rho-large yes  corners on W 1  c0 inside false  walls [3, 6, 11, 16]
+  side/rho in [0.959534,0.959535]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [3, 12, 11, 16]
+  side/rho in [0.952512,0.952512]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [6, 11, 16, 15]
+  side/rho in [0.947084,0.947085]  cyclic  rho-large yes  corners on W 1  c0 inside false  walls [11, 16, 15, 12]
+  side/rho in [0.285352,0.285352]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [8, 17, 16, 10]
+  side/rho in [0.261326,0.261326]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [9, 17, 17, 10]
+  side/rho in [0.108580,0.108580]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [4, 5, 13, 14]
+  side/rho in [0.056489,0.056489]  CROSSED  rho-large no  corners on W 0  c0 inside false  walls [5, 13, 14, 14]
+  side/rho in [0.056489,0.056489]  CROSSED  rho-large no  corners on W 0  c0 inside false  walls [4, 13, 13, 14]
+  side/rho in [0.056489,0.056489]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [4, 4, 5, 13]
+  side/rho in [0.056489,0.056489]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [4, 5, 5, 14]
+  side/rho in [0.049705,0.049705]  CROSSED  rho-large no  corners on W 2  c0 inside false  walls [2, 2, 3, 15]
+  side/rho in [0.045700,0.045700]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [2, 3, 15, 3]
+  side/rho in [0.042426,0.042426]  CROSSED  rho-large no  corners on W 0  c0 inside false  walls [5, 13, 14, 13]
+  side/rho in [0.042426,0.042426]  CROSSED  rho-large no  corners on W 0  c0 inside false  walls [4, 14, 13, 14]
+  side/rho in [0.032840,0.032840]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [3, 4, 14, 15]
+  side/rho in [0.032295,0.032296]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [6, 7, 11, 12]
+  side/rho in [0.031022,0.031022]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [7, 8, 10, 11]
+  side/rho in [0.030659,0.030659]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [5, 6, 12, 13]
+  side/rho in [0.030091,0.030091]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [3, 4, 15, 15]
+  side/rho in [0.030000,0.030000]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [5, 5, 13, 14]
+  side/rho in [0.030000,0.030000]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [4, 4, 13, 14]
+  side/rho in [0.030000,0.030000]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [7, 7, 11, 12]
+  side/rho in [0.030000,0.030000]  cyclic  rho-large yes  corners on W 0  c0 inside false  walls [6, 6, 11, 12]

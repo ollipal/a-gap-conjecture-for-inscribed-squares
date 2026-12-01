@@ -1,0 +1,107 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, sides 1.348666847/1.333419658/1.316460864, rho 1.2415473, phi 3.622/3.622): got 3 squares, 3 cyclic, sides 1.348666847/1.333419658/1.316460864, rho 1.2415473, phi 3.6220/3.6220  -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, 0 families, all cyclic, sides^2 exactly 4, 8100/1849, 4212/961, rho = 18/(11+sqrt13) = 1.2324081): got 3 squares, 0 families, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081 -> PASS
+VALIDATION 3 (same triangle, base declared not a wall of M: no square has all corners on M): PASS
+VALIDATION 4 (trace direction of the corner (10/3,2) is +-(0.857493, 0.514496)): got (0.857493, 0.514496) -> PASS
+VALIDATION ALL PASS
+polygon hept1 (closed room M)  vertices 7  simple true
+inscribed squares 1  sliding families 0  rho in [1.085589678, 1.085600534] (PROVED enclosure)
+  #0 side/rho 1.947802 (BIG)  cyclic  theta_f/rho 3.994829  theta_b/rho 3.994829  all corners on M: true  edges [0, 0, 3, 4]
+cyclic 1  cyclic of side >= rho/sqrt2: 1 (with all corners on M: 1)  rho-large fwd 1 bwd 1  phi fwd 3.994829 bwd 3.994829
+(E) holds   (E') holds
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_on_M	large_f	large_b	phi_f	phi_b	Smax_cyc/rho	rho_P/rho_M	door/rho	(E)	(E')
+ROW	hept1_sq0_c0_w10_chamber	15	5	0	5	1	0	1	1	4.04512	4.04512	1.95010	0.9999999	0.09990	FAILS	holds
+ROW	hept1_sq0_c0_w10_corridor	11	3	0	3	3	0	3	3	4.99088	4.99088	2.76037	0.9999992	0.09990	FAILS	holds
+SKIP	hept1_sq0_c0_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w10_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w10_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w10_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w10_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w10_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c0_w20_chamber	15	9	0	9	1	0	1	1	4.01997	4.01997	1.94895	1.0000003	0.04995	FAILS	holds
+ROW	hept1_sq0_c0_w20_corridor	11	5	0	5	3	0	4	4	4.98885	4.98885	2.75749	0.9999979	0.04995	FAILS	holds
+SKIP	hept1_sq0_c0_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w20_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w20_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w20_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w20_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w20_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c0_w50_chamber	15	10	2	10	1	0	1	1	4.00489	4.00489	1.94826	0.9999981	0.01998	UNDECIDED	holds
+ROW	hept1_sq0_c0_w50_corridor	11	3	0	3	3	0	3	3	4.98762	4.98762	2.75576	0.9999991	0.01998	FAILS	holds
+SKIP	hept1_sq0_c0_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w50_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w50_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w50_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w50_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c0_w50_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c1_w10_chamber	15	5	0	5	1	0	1	1	3.95018	3.95018	1.95208	0.9999986	0.09990	FAILS	holds
+ROW	hept1_sq0_c1_w10_corridor	11	3	0	3	3	0	3	3	4.05948	4.05948	2.55143	0.9999981	0.09990	FAILS	holds
+SKIP	hept1_sq0_c1_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w10_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w10_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w10_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w10_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w10_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c1_w20_chamber	15	9	0	9	1	0	1	1	3.97251	3.97251	1.94994	0.9999980	0.04995	FAILS	holds
+ROW	hept1_sq0_c1_w20_corridor	11	5	0	5	3	0	4	4	4.03459	4.03459	2.54187	1.0000004	0.04995	FAILS	holds
+SKIP	hept1_sq0_c1_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w20_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w20_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w20_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w20_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w20_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c1_w50_chamber	15	10	2	10	1	0	1	1	3.98590	3.98590	1.94866	0.9999993	0.01998	UNDECIDED	holds
+ROW	hept1_sq0_c1_w50_corridor	11	3	0	3	3	0	3	3	4.01966	4.01966	2.53616	1.0000001	0.01998	FAILS	holds
+SKIP	hept1_sq0_c1_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w50_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w50_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w50_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w50_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c1_w50_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c2_w10_chamber	15	7	2	7	1	0	1	1	3.94950	3.94950	1.95158	0.9999998	0.09990	UNDECIDED	holds
+ROW	hept1_sq0_c2_w10_corridor	11	3	0	3	3	0	3	3	4.04654	4.04654	2.49290	0.9999989	0.09990	FAILS	holds
+SKIP	hept1_sq0_c2_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w10_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w10_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w10_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w10_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w10_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c2_w20_chamber	15	8	2	8	1	0	1	1	3.97217	3.97217	1.94969	0.9999981	0.04995	UNDECIDED	holds
+ROW	hept1_sq0_c2_w20_corridor	11	5	0	5	3	0	4	4	4.03797	4.03797	2.48451	0.9999983	0.04995	FAILS	holds
+SKIP	hept1_sq0_c2_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w20_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w20_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w20_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w20_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w20_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c2_w50_chamber	15	8	2	8	1	0	1	1	3.98576	3.98576	1.94856	0.9999994	0.01998	UNDECIDED	holds
+ROW	hept1_sq0_c2_w50_corridor	11	5	0	5	3	0	4	4	4.05104	4.05104	2.47951	0.9999993	0.01998	FAILS	holds
+SKIP	hept1_sq0_c2_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w50_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w50_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w50_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w50_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c2_w50_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c3_w10_chamber	15	5	2	5	1	0	1	1	4.04400	4.04400	1.94983	0.9999988	0.09990	UNDECIDED	holds
+ROW	hept1_sq0_c3_w10_corridor	11	5	0	5	3	0	4	4	4.98560	4.98560	2.65083	0.9999976	0.09990	FAILS	holds
+SKIP	hept1_sq0_c3_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w10_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w10_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w10_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w10_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w10_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c3_w20_chamber	15	9	0	9	1	0	1	1	4.01942	4.01942	1.94882	0.9999984	0.04995	FAILS	holds
+ROW	hept1_sq0_c3_w20_corridor	11	3	0	3	3	0	3	3	4.96672	4.96672	2.65029	0.9999989	0.04995	FAILS	holds
+SKIP	hept1_sq0_c3_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w20_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w20_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w20_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w20_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w20_L8	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	hept1_sq0_c3_w50_chamber	15	9	0	9	1	0	1	1	4.00466	4.00466	1.94821	1.0000004	0.01998	FAILS	holds
+ROW	hept1_sq0_c3_w50_corridor	11	3	0	3	3	0	3	3	4.95285	4.95285	2.64998	0.9999990	0.01998	FAILS	holds
+SKIP	hept1_sq0_c3_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w50_L0.5	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w50_L1	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w50_L2	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w50_L4	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	hept1_sq0_c3_w50_L8	no simple attachment (edge too short, corridor too flat, or collision)

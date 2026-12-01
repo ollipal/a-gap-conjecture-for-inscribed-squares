@@ -1,0 +1,27 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS
+chain 3 mode 0 cap 27 start nbig 3 S_cyc/rho 1.15958 sin2min 0.08604
+chain 1 mode 0 cap 27 start nbig 3 S_cyc/rho 1.15958 sin2min 0.08604
+chain 0 mode 0 cap 27 start nbig 3 S_cyc/rho 1.08628 sin2min 0.09864
+chain 2 mode 0 cap 27 start nbig 3 S_cyc/rho 1.08628 sin2min 0.09864
+TRAJ chain 1 t 29 it 751 exact 23 acc 20 n 25 nbig 3 S_cyc/rho 1.15714 sin2min 1.697e-1
+TRAJ chain 2 t 49 it 2409 exact 36 acc 20 n 27 nbig 3 S_cyc/rho 1.08607 sin2min 9.864e-2
+TRAJ chain 0 t 56 it 4935 exact 36 acc 20 n 26 nbig 3 S_cyc/rho 1.08542 sin2min 9.890e-2
+TRAJ chain 3 t 62 it 306 exact 50 acc 20 n 25 nbig 3 S_cyc/rho 1.15778 sin2min 1.686e-1
+TRAJ chain 1 t 110 it 10933 exact 74 acc 40 n 25 nbig 3 S_cyc/rho 1.15548 sin2min 1.700e-1
+TRAJ chain 3 t 118 it 3325 exact 86 acc 40 n 25 nbig 3 S_cyc/rho 1.15667 sin2min 1.675e-1
+TRAJ chain 2 t 168 it 18821 exact 102 acc 40 n 27 nbig 3 S_cyc/rho 1.08569 sin2min 9.866e-2
+TRAJ chain 3 t 188 it 7932 exact 130 acc 60 n 25 nbig 3 S_cyc/rho 1.15417 sin2min 1.684e-1
+TRAJ chain 3 t 234 it 12126 exact 177 acc 80 n 25 nbig 3 S_cyc/rho 1.15134 sin2min 1.676e-1
+TRAJ chain 3 t 253 it 15278 exact 205 acc 100 n 25 nbig 3 S_cyc/rho 1.14940 sin2min 1.677e-1
+TRAJ chain 2 t 291 it 55734 exact 206 acc 60 n 27 nbig 3 S_cyc/rho 1.08546 sin2min 9.895e-2
+TRAJ chain 3 t 303 it 23256 exact 247 acc 120 n 25 nbig 3 S_cyc/rho 1.14875 sin2min 1.676e-1
+END	chain 3	mode 0	cap 27	n 25	nbig 3	S_cyc/rho 1.148638	S_any/rho 1.148638	sin2min 1.679545e-1	kappa 1.568	squares 3 cyclic 3	it 28405 exact 267 acc 127	2.961860,3.209025;1.979937,3.453976;1.817228,3.241304;1.478374,2.071199;1.045693,1.779289;0.919697,1.777544;0.866887,1.730268;0.801296,0.962561;0.481592,1.129985;0.144044,1.424675;-0.200858,1.620446;-0.438742,0.508115;-3.976189,1.220921;-4.475164,0.242912;-3.844044,-0.302710;-0.068603,-0.769132;-0.070788,-1.726227;1.127329,-1.845310;1.288911,-1.512903;1.246098,-0.347277;2.996177,-0.193015;3.225324,0.819883;3.197382,1.499380;3.115528,1.958443;3.415672,2.605769
+END	chain 1	mode 0	cap 27	n 25	nbig 3	S_cyc/rho 1.154982	S_any/rho 1.154982	sin2min 1.829947e-1	kappa 1.554	squares 3 cyclic 3	it 11929 exact 297 acc 49	3.019537,3.195214;1.991784,3.433777;1.824109,3.245404;1.487182,2.051364;1.059629,1.777694;0.903894,1.760097;0.859337,1.712758;0.803853,0.971650;0.371346,1.224579;0.145162,1.424118;-0.199316,1.619615;-0.447755,0.516363;-3.969606,1.208356;-4.439033,0.245185;-3.843284,-0.313119;-0.073564,-0.765047;-0.061294,-1.714134;1.111045,-1.839199;1.246592,-1.277945;1.246125,-0.347384;3.012503,-0.159026;3.220851,0.852247;3.191048,1.472419;3.107447,2.014665;3.261786,2.650108
+END	chain 0	mode 0	cap 27	n 26	nbig 3	S_cyc/rho 1.085230	S_any/rho 1.085230	sin2min 9.889305e-2	kappa 1.558	squares 3 cyclic 3	it 103273 exact 179 acc 38	1.982549,3.141266;1.922276,2.122246;0.967763,1.696924;0.852777,0.933192;0.598451,1.105711;0.265724,1.469638;0.053833,1.632999;-0.099233,1.722614;-0.423547,0.529675;-0.539578,0.605460;-0.715906,0.652559;-4.427261,0.530326;-4.606028,-0.564286;-4.295452,-0.833268;-1.113922,-0.641620;-0.540985,-0.886757;-0.039776,-0.750122;-0.108108,-1.614110;0.924031,-1.825359;1.148261,-1.708553;1.248810,-0.355004;1.462263,-0.288342;2.306856,-0.496939;3.458834,-0.048462;3.324937,1.004669;3.259218,3.090785
+END	chain 2	mode 0	cap 27	n 27	nbig 3	S_cyc/rho 1.085457	S_any/rho 1.085457	sin2min 9.895220e-2	kappa 1.559	squares 3 cyclic 3	it 70454 exact 230 acc 63	1.981939,3.134147;1.924172,2.121051;0.969588,1.693406;0.853228,0.933693;0.600031,1.106792;0.265624,1.468609;0.055998,1.630912;-0.099233,1.722614;-0.422385,0.528945;-0.527749,0.599978;-0.715126,0.654409;-4.424416,0.529322;-4.601876,-0.559335;-4.296352,-0.832757;-1.115469,-0.640932;-0.540985,-0.886757;-0.039532,-0.750439;-0.108108,-1.614110;0.931177,-1.832190;1.150051,-1.706213;1.249184,-0.355006;1.345725,-0.313032;1.469450,-0.288789;2.288295,-0.493767;3.460286,-0.044282;3.326231,0.996365;3.261658,3.097784

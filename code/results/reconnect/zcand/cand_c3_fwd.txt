@@ -1,0 +1,20 @@
+## cand_c3 [fwd]  n = 13  squares 3 (cyclic 3, families 0)  labellings 12  r = 383.866231065 (r <= rho proved by bridgex), rho <= 384.442693320
+ARC sq0 lab0 threshold 5.8381 r  -> TOP (sharp vertex; t4 < 9.9e-5 certified)  | reach/r in [6.0977, 6.0977]  tubes 1420 walls 4  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 5.6676 r  -> TOP (triangle; t4 < 9.5e-5 certified)  | reach/r in [6.4965, 6.4965]  tubes 344 walls 1  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 3.6485 r  -> SQUARE sq2 lab2 (threshold 5.7990 r)  | reach/r in [5.8828, 5.8828]  tubes 931 walls 5  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 4.2791 r  -> TOP (triangle; t4 < 9.2e-5 certified)  | reach/r in [4.2791, 4.2795]  tubes 119 walls 0  type convex (certified at every tube end)
+ARC sq1 lab0 threshold 1.1028 r  -> TOP (triangle; t4 < 9.9e-5 certified)  | reach/r in [6.4965, 6.4966]  tubes 2892 walls 15  type convex (certified at every tube end)
+ARC sq1 lab1 threshold 6.4749 r  -> TOP (triangle; t4 < 9.9e-5 certified)  | reach/r in [6.4965, 6.4969]  tubes 802 walls 2  type convex (certified at every tube end)
+ARC sq1 lab2 threshold 6.0044 r  -> TOP (triangle; t4 < 9.1e-5 certified)  | reach/r in [6.1758, 6.1758]  tubes 732 walls 2  type convex (certified at every tube end)
+ARC sq1 lab3 threshold 5.5524 r  -> TOP (triangle; t4 < 9.9e-5 certified)  | reach/r in [5.7418, 5.7418]  tubes 960 walls 0  type convex (certified at every tube end)
+ARC sq2 lab0 threshold 4.8848 r  -> TOP (triangle; t4 < 9.2e-5 certified)  | reach/r in [6.4965, 6.4966]  tubes 2313 walls 8  type convex (certified at every tube end)
+ARC sq2 lab1 threshold 5.9461 r  -> TOP (triangle; t4 < 9.6e-5 certified)  | reach/r in [5.9461, 5.9466]  tubes 174 walls 0  type convex (certified at every tube end)
+ARC sq2 lab2 threshold 5.7990 r  -> SQUARE sq0 lab2 (threshold 3.6485 r)  | reach/r in [5.8828, 5.8828]  tubes 933 walls 5  type convex (certified at every tube end)
+ARC sq2 lab3 threshold 5.6232 r  -> TOP (triangle; t4 < 9.7e-5 certified)  | reach/r in [5.8827, 5.8827]  tubes 547 walls 2  type convex (certified at every tube end)
+ends: 12 labellings: 2 end at a labelled square (1 arcs square-square, 0 of the ends at the same square), 10 at the top, 0 undecided; symmetry failures 0
+bridgex: T = 0, B = 0; r-small labellings here: 0 (agrees); parity T = B: holds
+level 1: T(r) = 0 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): 
+SATURATION (level 1, square-ended arcs only): nothing swallowed: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.1 s

@@ -1,0 +1,530 @@
+% gap_evidence.tex -- appendix G: searches and data.
+\section{Searches and data}\label{sec:evidence}
+
+This appendix records the certified values of $S/g$, the searches for a
+counterexample and the constructions, with what each established and in which
+arithmetic; the computations for Sections~\ref{sec:law} and~\ref{sec:point};
+and the polygons of three propositions. Figures are floating point,
+unconfirmed, unless a certification is named: ``exact'' means rational
+arithmetic, and ``certified enclosure'' an interval with both ends proved in
+rational or outward-rounded interval arithmetic.
+
+Three words of the searches are used in this appendix only. A \emph{chain} is
+one run of a search from one start. A \emph{lineage} is the set of polygons
+obtained from one start by successive searches. A \emph{floor} is an apparent
+lower bound: a value of the objective at which the chains of a search stop. A
+floor is a property of the search until an argument shows otherwise; several
+floors reported below were passed by a search of another kind.
+
+\subsection{Certified values of \texorpdfstring{$S/g$}{S/g}}
+
+This subsection gives the polygons for which $S/g$ is enclosed, and the
+method.
+
+Table~\ref{tab:gap} gives certified values for seventeen polygons. The gap is
+enclosed as in the proof of Proposition~\ref{prop:constant}: an explicit admissible pair
+gives the upper bound, and a covering of all pairs by cells, each closed by an
+exact distance or by an exact bound on the reach, gives the lower bound. The
+same was done for $52$ polygons in all: those collected for \cite{conj} with at
+most $60$ sides, $H(135)$ and $H(1000)$, and two polygons from the searches
+below. Over these $52$, $S/g$ lies between $1.0055$ and $28.7$.
+\begin{itemize}
+\item Three of the $52$ have $S/g<\sqrt2$ certified: the decimal $41$-gon,
+the $40$-gon and the $29$-gon of Table~\ref{tab:gap}.
+\item The table has a fourth row below $\sqrt2$, its first: the integer
+$41$-gon of Proposition~\ref{prop:constant}, with $S/g\in[1.000,\,1.002]$ in
+the table and $S/g<1.00002$ by the proposition. It comes from the descent
+described in Section~\ref{ev:constr} and is listed in addition to the $52$.
+\item Some of the $52$, and four more polygons from searches against
+Conjecture~2 of \cite{conj}, have an enclosure of $S/g$ that contains
+$\sqrt2$. Two further polygons from those searches have $S/g>\sqrt2$
+certified, by less than $0.12$ per cent.
+\item Every one of the $70$ collected polygons has a non-local inscribed
+square (Remark~\ref{rem:nonlocal}); this is floating point, unconfirmed.
+\end{itemize}
+
+\input{gap_table}
+
+\subsection{The counterexamples to the bottleneck conjecture}\label{ev:bottle}
+
+This subsection records $S/g$ on the polygons of the retracted bottleneck
+conjecture \cite{devigili} (Section~\ref{sec:intro}) and on polygons built
+to attack $S\ge g$ by the same mechanism, a long arm. Program
+\file{armtest}, result files \file{results/armtest/}. The inscribed squares
+are listed exactly, so $S$ is exact; $\rho$, $g$ and $\nu$ are enclosed as in
+Table~\ref{tab:gap} (cells of size $\varepsilon=1/100$). Every polygon below
+also has a $\rho$-large cyclic square in each direction.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Polygon & squares & $S$ & $g$ & $S/g\ge$ & $\nu$\\
+\midrule
+$G(100)$ & 5 & $68.9956$ & $[6.493,\,6.500]$ & $10.61$ & $[141.08,\,141.23]$\\
+$G(300)$ & 5 & $68.9751$ & $[10.360,\,10.371]$ & $6.65$ & $[691.9,\,692.7]$\\
+$G(1000)$ & 5 & $68.9683$ & $[10.368,\,10.379]$ & $6.645$ & $[2619.1,\,2621.8]$\\
+$G(10^4)$ & 5 & $68.9658$ & $[10.371,\,10.382]$ & $6.643$ & $[27397,\,27425]$\\
+$G(10^6)$ & 5 & $68.9655$ & $[10.278,\,10.382]$ & $6.642$ & $[2.728,\,2.756]\cdot10^6$\\
+$21$-gon \file{hub3} & 1 & $68749.59$ & $[24713,\,24964]$ & $2.75$ & $[444643,\,449135]$\\
+Pochuev's $10$-gon \cite{pochuev} & 1 & $1692.471$ & $[827.16,\,835.52]$ & $2.025$ & \\
+$H(m)$, $m=30,100,1000,10^4$ & 7--15 & & & $2.90$ & \\
+$P(m)$, $m=30,100,1000,10^4$ & 1 & & & $25.10$ & \\
+\bottomrule
+\end{tabular}
+\caption{$S/g$ on the polygons of the bottleneck conjecture; for $H(m)$ and
+$P(m)$ the smallest value over the four parameters is given. The decimals are
+rounded outward from the printed enclosures. The $16$-gon \file{arm16}, with
+$S/\nu<0.0066$, is missing: its computation did not finish.}\label{tab:bottle}
+\end{table}
+
+\emph{A designed attack.} An arm longer than $\rho$ attached to a polygon
+through a cross section of width $w<\rho$ makes $g\le w$ when the rest of the
+polygon contains a disc of radius $\rho$, so it can lower $S/g$ only if every
+square is smaller than the arm. An arm shorter than $\rho$ does not count
+through its own cross sections, but it can destroy a square at the corner
+where it is attached. We built $515$ polygons of this kind: arms of length
+$0.1\rho$ to $3\rho$, width $0.02\rho$ to $0.3\rho$ and several tapers, at
+the corners of the only inscribed square and elsewhere on two one-square
+polygons, dumbbells, and $52$ simple variants of a third one-square polygon
+whose square corners lie just after sharp reflex vertices. On all $515$,
+$S\ge g$ is proved in exact arithmetic (here only the upper bound of $g$ is
+computed, so $S/g$ below is a lower bound); the smallest certified bound is
+$S/g\ge1.1998$, for an arm of length $0.3\rho$ and width $0.02\rho$ on the
+third polygon.
+
+\subsection{Searches for a small value of \texorpdfstring{$S/g$}{S/g}}
+
+This subsection describes the searches that minimise $S/g$; none reached
+$S/g<1$.
+
+The method is simulated annealing over polygons with at most $80$ sides,
+minimising $S/g$, with $S$ from a floating-point enumeration of all inscribed
+squares and $g$ evaluated at $24$ points per side. Every polygon reported was
+re-evaluated at $200$ points per side, and the two in Table~\ref{tab:gap}
+exactly. A coarser evaluation of $g$ overestimates it and reports ratios that
+are too small; such values are not reported. Table~\ref{tab:searches} lists
+the searches.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{p{7.3cm}rp{4.6cm}}
+\toprule
+Starts & chains & final $S/g$ (floating point, unconfirmed)\\
+\midrule
+random polygons, stars, hubs with three to five rooms; at most $60$ sides & $16$ & $1.4143$ to $1.44$\\
+the $29$-gon of Table~\ref{tab:gap} and other collected polygons with small $S/g$ & $14$ & $1.0056$ to $1.11$\\
+the decimal $41$-gon, random polygons and hubs; at most $80$ sides & $20$ & from the decimal $41$-gon: $1.0056$ to $1.008$\\
+the three lowest polygons of the rows above; at most $70$ sides & $9$ & $1.004$ to $1.008$\\
+random polygons, stars, hubs, spirals; at most $20$ and at most $40$ sides (log \path{results/gap/campaign_six_hour.txt}) & $72$ & round shapes, $S/(\sqrt2\,g)$ from $1.00001$ to $1.0007$ with the coarse sampling of $g$\\
+\bottomrule
+\end{tabular}
+\caption{Searches minimising $S/g$ by simulated annealing. All values are
+floating point, unconfirmed; the certified values of the two polygons kept
+from these searches are in Table~\ref{tab:gap}.}\label{tab:searches}
+\end{table}
+
+\begin{itemize}
+\item In the first row, the final polygons have $g=\rho$ and their largest
+square is that of the inscribed circle.
+\item The lowest polygon of the second row is the decimal $41$-gon of
+Table~\ref{tab:gap}. In the final polygons of that row the largest square is
+non-local and its side exceeds the distance of the closest admissible pair by
+less than one per cent.
+\item In the third row the chains from the decimal $41$-gon returned to it or
+ended within one per cent of it; none went lower.
+\item In the fourth row no polygon was kept or certified, and the low end
+$1.004$ is below the certified value $1.0055$ of the decimal $41$-gon.
+\item The fifth row says nothing about the conjecture: at the temperature
+used the chains drift to round shapes and could not have found a polygon with
+small $S/g$. One final polygon re-evaluated finely has
+$S/(\sqrt2\,g)=1.015$.
+\end{itemize}
+
+\subsection{Constructions}\label{ev:constr}
+
+This subsection describes polygons built so that every inscribed square
+should be local, and the descent that gave the integer $41$-gon.
+
+A counterexample to Conjecture~\ref{conj:sharp} needs a polygon all of whose
+inscribed squares are local, that is, not non-local
+(Remark~\ref{rem:nonlocal}). Table~\ref{tab:attacks} summarises $53$
+parametrised families built with that aim, $5928$ polygons in all, each
+evaluated in floating point with all its squares; for the best member of each
+family $S/g$ was then enclosed exactly. Here $\vartheta$ is the largest value
+of $\reach(a,b)/\rho$ over pairs of corners of inscribed squares, so that
+every square is local when $\vartheta<1$; the square of an inscribed circle
+has $\vartheta=2$. Among these constructions no polygon had $\vartheta<2$
+(floating point, unconfirmed), and none had $S/g<1$.
+
+The failures have a common pattern. A part of the polygon that carries the
+inradius keeps a square of about its own size, which is non-local. A hub
+removes the squares of its rooms only when the rooms are balanced, and then
+the necks between the hub and the rooms are admissible pairs. Acute vertices,
+slits and wedges lower $g$ but not $S$.
+
+A greedy descent of $S/g$ from the decimal $41$-gon ended at the integer
+$41$-gon of Proposition~\ref{prop:constant}. Two neighbouring corners of its
+largest square are vertices of the polygon and form an admissible pair, so
+that $g\le S$ holds there, with $S/g\in[1,\,1.00002]$. They are not the
+closest admissible pair: a point of the side from $(-3134,-11741)$ to
+$(7122,-28338)$ and the vertex $(10409,-18194)$ are at a distance smaller by
+about $0.016$, one part in a million, and have reach at least $\rho_+$ for
+the enclosure $\rho\le\rho_+=17788.805740733$ that \file{gapx} certifies
+with a finer tolerance. So $S>g$ there, with $S/g\ge1.000001140$, and the
+gap is not attained at the hub. The comparison of that distance and reach is
+made in rational arithmetic by \file{gapx --pair}; its result file is
+\path{results/gap/descent_41_closer_pair_repro.txt}.
+
+\input{gap_attacks}
+
+No search or construction gave $S/g<1$. This floor, unlike the others of this
+appendix, was reached by greedy descents as well as by annealing.
+
+\subsection{Searches on other objectives}
+
+This subsection describes five searches aimed at statements stronger than
+$S\ge g$. The quantities $\mu(Q)$ and $\phi$ are those of
+Definition~\ref{def:large}; $\phi^+$ and $\phi^-$ refer to the two directions
+along the curve. Figures are floating point, unconfirmed, unless a
+certification is named.
+
+\paragraph{All squares local.} Annealing on $\vartheta$ itself, $21$ chains
+with at most $60$ sides from seven starts (a hub $16$-gon, the long-arm
+$16$-gon, a three-room hub polygon, $P(40)$, a polygon close to a circle, a
+comb with three flared teeth, the decimal $41$-gon of Table~\ref{tab:gap}):
+every chain ended with $\vartheta$ between $2.002$ and $2.009$. A
+counterexample needs $\vartheta<1$; the circle has $\vartheta=2$, attained by
+opposite corners. The floor at $2$ is an effect of the schedule: annealing at
+the temperature used ($0.02$) lets the chains drift to round shapes, where
+$\vartheta=2$. A nearly greedy descent from the decimal $41$-gon reached a
+$69$-gon with $\vartheta\le1.744465$, certified in rational arithmetic (end
+of Section~\ref{str:thresholds}).
+
+\paragraph{No neck.} Annealing on $S/\rho$ under the constraint
+$g\ge0.98\,\rho$, fifteen chains: all ended at $\sqrt2$ from above
+(Table~\ref{nb:tab}). This floor too is not a property of such polygons: the
+chains did not leave the polygons that have a square around an incentre,
+where $S\ge\sqrt2\,\rho$ always. A search that drives the squares off the
+incentre, with the constraint decided exactly, found a $26$-gon with $g=\rho$
+and $S=1.0863\,\rho$, certified in rational arithmetic
+(Proposition~\ref{nb:25}, Remark~\ref{nb:incentre}).
+
+\paragraph{No $\rho$-large square.} A polygon has a $\rho$-large square in
+both directions exactly when $\phi^+\ge1$ and $\phi^-\ge1$
+(Section~\ref{nb:missing}). Table~\ref{tab:rlarge} lists the searches that
+minimise $\min(\phi^+,\phi^-)$. The first three are annealing, so their
+floors may be effects of the schedule, and the fall from $1.68$ to $1.449$
+shows that the first was not a floor. The annealing and the greedy descents,
+from different starts, stop within $0.02$ of each other, at polygons in which
+a single square of side about $\rho$ remains.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{lp{6.6cm}rp{4.6cm}}
+\toprule
+ & Search & evaluations & lowest $\min(\phi^+,\phi^-)$\\
+\midrule
+1 & annealing from $375$ starts, among them the shapes for which Theorem~\ref{nb:U} fails & $6.2$ million & $1.68$\\
+2 & the constructions of Table~\ref{tab:attacks} & about $6000$ & $1.71$\\
+3 & annealing, longer chains from $90$ of the best polygons & $15.7$ million & $1.4488$ ($1.4607$, $1.4630$ next)\\
+4 & annealing from the ten best & $3.9$ million & $1.4471$, a $52$-gon with one cyclic square, of side $1.0035\,\rho$\\
+5 & nearly greedy descents from hub polygons, two stages & $3.9$ million & $1.4324$, then $1.430740$, an $85$-gon\\
+\bottomrule
+\end{tabular}
+\caption{Searches minimising $\min(\phi^+,\phi^-)$. The searches are floating
+point; the values of rows 1 and 2 are unconfirmed. The values of rows 3 to 5
+are confirmed by exact checks, in which the squares and their heights are
+computed in rational arithmetic and the inradius has a certified enclosure:
+files \file{check_B1.txt} to \file{check_B3.txt} and \file{check_C1.txt} in
+\file{results/rlarge}, and \file{check_round1_best_r.txt} and
+\file{check_best_r.txt} in \file{results/greedy}. Each of the three polygons of
+row 3 has a cyclic square that is $\rho$-large in both directions. The $85$-gon
+has $15$ inscribed squares, no one-parameter family of inscribed squares, and
+its single cyclic square is $\rho$-large.}\label{tab:rlarge}
+\end{table}
+
+By Lemma~\ref{nb:half} a cyclic square of side at least $\rho/\sqrt2$ is
+$\rho$-large. The polygons of Table~\ref{tab:rlarge} keep a square of side
+about $\rho$; the next search makes the last $\rho$-large square much smaller
+than $\rho/\sqrt2$, and it stays $\rho$-large.
+
+\paragraph{The number of $\rho$-large squares.} The program \file{nsmall}
+minimises the number of $\rho$-large cyclic squares, counted in both
+directions, with a secondary objective made of the least height of each such
+square, the depth of the incentre in a square around it, the distance to the
+nearest other square and, in part of the chains, the side. It ran $44$ chains
+with at most $90$ vertices, about nine million evaluations. The search is
+floating point; the squares were enumerated exactly whenever the count
+dropped and at the end of every chain, and no drop proposed in floating point
+was refused by the exact enumeration. The $20$ starts were hub polygons
+($P(40)$, $P(171)$, $H(135)$, $D_{15}$, polygons with one room $3$ to $6$
+times the others), final polygons of the searches above, a $13$-gon, a
+$15$-gon, a $59$-gon and a $69$-gon from other searches, and a gear; one
+start, a spiral, was refused by the exact enumeration (not simple, or with
+one-parameter families of inscribed squares).
+\begin{itemize}
+\item In $18$ of the $19$ chains of the first stage the count fell to exactly
+one $\rho$-large cyclic square in each direction, the same square in both,
+and in no chain to zero. It fell from $87$ in the $59$-gon, and from $9$ and
+$5$ in two hub polygons. That the one square is $\rho$-large rests on exact
+heights for the two final polygons named below, and on heights in floating
+point, unconfirmed, for the other sixteen.
+\item The remaining chain, from the $69$-gon, ended at three in each
+direction. Six chains continued from its final polygon (about $4.3$ million
+evaluations; all $19$ states checked with exact squares, exact heights and a
+certified enclosure of the inradius, in \path{results/nsmall/chain69/}) and
+never reached zero. Searching one direction at a time, three of four chains
+reached exactly one $\rho$-large square in that direction, and the fourth
+stayed at three. Searching both directions at once, both chains stopped at
+three in the positive and one in the negative direction, held by a pair of
+nearly equal squares at a hub with $\mu^+\ge\rho$ and $\mu^-$ between
+$0.980\,\rho$ and $0.998\,\rho$. So this is the one lineage in which the
+count did not come down to one square common to both directions.
+\item In about six million further evaluations from the final polygons of the
+first stage, eight of the chains counting one direction only, the count did
+not drop again: no chain reached zero in the direction it searched.
+\item Two final polygons were checked with exact heights and a certified
+enclosure of the inradius. An $88$-gon descended from $P(40)$ has five cyclic
+squares, and exactly one $\rho$-large cyclic square in each direction, of
+side $0.377\,\rho$ and least height $2.464\,\rho$
+(file \path{results/nsmall/b1/check_hub_P40.txt}). An $89$-gon has $33$ cyclic
+squares, and exactly one $\rho$-large cyclic square in each direction, of
+side $0.487\,\rho$ and least heights $1.5618\,\rho$ and $2.0146\,\rho$ in the
+two directions (file \path{results/nsmall/b3/check_best_C1_lineage.txt}).
+\end{itemize}
+So the last $\rho$-large square can be smaller than $\rho/\sqrt2$ in polygons
+that are not hub polygons by design, and what does not come down is its least
+height.
+
+In floating point (unconfirmed, for the heights and depths) the last
+$\rho$-large square is not of one type by size or depth. Without the term for
+the side in the objective it stays where it began: around the incentre or
+with the incentre on a side (side $1.6$ to $2.0\,\rho$), across the main
+room, or at a hub (side $0.13$ to $0.5\,\rho$). With that term it becomes, in
+seven of eight lineages, a square of side $0.11$ to $0.83\,\rho$ whose closed
+region has no point deeper than $0.46\,\rho$ inside the polygon, with its
+four corners on four different sides far apart along the boundary, and all
+its heights stay between $1.56\,\rho$ and $3.4\,\rho$. The events by which
+the number could go from one to zero, and the conditions under which a fold
+is not one of them, are in Section~\ref{last:sec}.
+
+\paragraph{The value of $\phi$.} By Definition~\ref{def:large} a polygon has
+a $\rho$-large square in a given direction exactly when $\phi\ge1$ for that
+direction; $\phi\ge2$ for convex curves (Remark~\ref{fail:rR},
+Proposition~\ref{last:closed}). Three programs minimise $\phi^+$.
+\begin{itemize}
+\item \file{phimin}: nearly greedy, at most $90$ vertices; heights and
+inradius in floating point, squares enumerated exactly at every new lowest
+value. It ran from $21$ starts (the polygons of Table~\ref{tab:rlarge}, the
+final polygons of \file{nsmall} and hub polygons), and was continued from
+the eight and then the seven lowest final polygons.
+\item \file{flooranat}: from the $89$-gon of \file{phimin}, with moves
+aimed at the vertex that realises the height (pull that vertex towards the
+corner, insert a vertex next to it or next to a corner of the square, move
+the ends of the sides that carry the square), at most $140$ vertices; two
+chains of about $3800$ and $3500$ evaluations.
+\item \file{floor2} (files in \file{results/flooranat/run2}): in
+addition, moves that clip or rescale the arc on which the height is realised,
+move or insert vertices at the sides that carry the squares born at the fold
+described below, and reshape the part of the polygon about the incircle; four
+runs of $12\,000$ to $50\,000$ evaluations per chain.
+\end{itemize}
+Table~\ref{tab:phi} gives the certified values. No chain went below $\sqrt2$.
+The lowest certified value of $\phi^+$ is in $[1.4220274,\,1.4220275]$, which
+is $0.55$ per cent above $\sqrt2$, and no polygon of these searches has
+$\phi$ below $\sqrt2$ in either direction. Everything inside the searches is
+floating point, unconfirmed; only the polygons of the table were evaluated
+exactly.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.4cm}rrlp{3.3cm}ll}
+\toprule
+Polygon (program) & squares & cyclic & $\rho\in$ & $\phi^+$ & $\phi^-$ & side\\
+\midrule
+$89$-gon (\file{phimin}) & $31$ & $23$ & $[21.708493403,\,21.708495574]$ & $1.430718$ & $1.902$ & $0.4734\,\rho$\\
+$85$-gon (Table~\ref{tab:rlarge}) & $15$ & $1$ & & $1.430740$ & & \\
+$89$-gon, third (\file{phimin}) & & & & $1.43134$ & & \\
+four further (\file{phimin}) & & & & \raggedright $1.43640$, $1.43661$, $1.44231$, $1.44375$ & & \\
+$140$-gon (\file{flooranat}) & $49$ & $33$ & $[21.722234365,\,21.722236537]$ & $[1.42610,\,1.42611]$ & $1.892$ & \\
+$140$-gon (\file{flooranat}) & & & & $[1.42751,\,1.42752]$ & $1.899$ & \\
+$139$-gon (\file{floor2}) & & & & $1.422445$ & & \\
+$198$-gon (\file{floor2}) & & & & $1.422350$ & & \\
+$140$-gon (\file{floor2}) & $43$ & $27$ & $[21.533025331,\,21.533027484]$ & $[1.4220274,\,1.4220275]$ & $1.90286$ & $0.4834\,\rho$\\
+\bottomrule
+\end{tabular}
+\caption{Certified values of $\phi$: complete lists of inscribed squares and
+heights in rational arithmetic, with a certified enclosure of the inradius;
+no polygon of the table has a one-parameter family of inscribed squares. The
+column ``side'' is the side of the square that carries $\phi^+$. An empty
+cell means that the figure is not quoted here. Files:
+\file{results/phimin/check_b3_best.txt} (first row),
+\file{results/audit1/phimin/} (third and fourth rows),
+\file{results/flooranat/check_targeted_b3best_b.txt} and
+\file{_a.txt} (the two $140$-gons of \file{flooranat}),
+\file{results/flooranat/run2} (last three rows; the last row was
+evaluated a second time by the program \file{rlarge}, and the value
+$1.4261$ was reproduced by a second program). The result files for the two
+$140$-gons of \file{flooranat} come from a mode of \file{rlarge} that
+does not print its validation, and their digits are not rounded outward; at a
+relative width of $10^{-7}$ this does not affect the fifth
+decimal.}\label{tab:phi}
+\end{table}
+
+Further facts on these polygons, exact where a certification is named:
+\begin{itemize}
+\item In the first $89$-gon the largest least height is $31.058732592$ in the
+positive direction, and ten of its cyclic squares are $\rho$-large in that
+direction.
+\item The three lowest polygons of \file{phimin} carry the value on
+different squares, of side $0.473$, $0.802$ and $0.993\,\rho$. The $85$-gon
+comes from the greedy descents from hub polygons, and the other two descend,
+by different searches, from the annealed $52$-gon of Table~\ref{tab:rlarge},
+so they are not three independent starts. In the search, two corners of the
+one cyclic square of the $85$-gon lie at or next to vertices of the polygon
+(floating point, unconfirmed), and \file{phimin} did not lower its value.
+\item The hub polygons stay high under \file{phimin}: $P(40)$ at $2.46$,
+$H(135)$ and the $15$-gon at $2.16$ (floating point, unconfirmed).
+\item In the final polygons of \file{phimin} the value is realised by the
+distance from a corner of the square to a far vertex on its arc and not by
+the diagonal, except in one lineage where the square has side $0.993\,\rho$
+and the height is within two per cent of its diagonal (floating point,
+unconfirmed).
+\item The moves of \file{flooranat} gave no lower value from the $85$-gon
+or from the third polygon, in so few evaluations that this decides nothing.
+With \file{floor2}, a limit of $200$ vertices in place of $140$ gave no
+advantage from the same start, and an acceptance tolerance of the search three
+times smaller did not change the level within one run. All the low values belong to the lineage of
+the one $89$-gon.
+\end{itemize}
+This is evidence, and we state no conjecture on it. There is no argument for
+any floor: the bound $\phi\ge\sqrt2\,S_{\mathrm{cyc}}/\rho$ says only that
+$\phi<\sqrt2$ needs every cyclic square to have side less than $\rho$. The
+value $1.4307$, at which \file{phimin} stopped, was not a floor but an
+effect of the moves of that search.
+
+\paragraph{The fold that stops the descents.} In the first $89$-gon, move the
+vertex that realises the height towards the corner of the square from which
+it is measured, by a fraction $t$ of their distance. Table~\ref{tab:fold}
+gives the exact enumeration. So there are two births: a pair of squares of
+side about $1.25\,\rho$ for $t$ between $0.2$ and $0.3$ per cent, and a pair
+of side $2.14\,\rho$ between $0.4$ and $0.5$ per cent. The first pair already
+raises $\phi$: every height of a cyclic square is at least its diagonal, here
+about $1.74\,\rho$. So the descent of $\phi$ on a fixed square is stopped
+where the arc, pulled in, gives birth to larger squares that take over the
+maximum, which a search by small moves cannot detect beforehand. This is
+computed for the first $89$-gon only, for one vertex and one direction of
+pull; for the two other polygons at $1.43$ it is not certified.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{lp{10cm}}
+\toprule
+$t$ (per cent) & inscribed squares (exact enumeration; sides rounded)\\
+\midrule
+$0.1$, $0.2$ & unchanged: $31$, of which $23$ cyclic\\
+$0.3$ & two new cyclic squares, of side $1.23$ and $1.26\,\rho$\\
+$0.5$ & two more, of side $2.1431$ and $2.1436\,\rho$, whose corners differ by $0.0004$ of the side and lie on either side of one vertex of the polygon; $\phi^+\in[3.03246,\,3.03250]$\\
+\bottomrule
+\end{tabular}
+\caption{The first $89$-gon of Table~\ref{tab:phi} with the vertex that
+realises the height pulled towards the corner by the fraction
+$t$.}\label{tab:fold}
+\end{table}
+
+The descent of \file{floor2} approaches the fold. For each polygon of the
+lineage the program locates the fold along a pull of the whole arc: every
+vertex of the arc beyond a fraction $1-t$ of the height is put at that
+fraction. Table~\ref{tab:fold2} gives a bracket for the value of $t$ at which
+a pair of squares is born. The two ends of each bracket are exact
+evaluations, with complete lists of squares; the scan between them is
+floating point, and a birth and death below the bracket that the scan missed
+is not excluded. The distance to the fold fell from $0.15$ per cent to about
+$10^{-5}$ per cent while $\phi^+$ fell by $0.6$ per cent, and the least
+height of the newborn pair, which is its diagonal to $0.1$ per cent, stays
+near $3.0\,\rho$: the two values did not approach each other along the
+descent.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{llll}
+\toprule
+Polygon & $\phi^+$ & fold at $t\in$ (per cent) & least height of the newborn pair\\
+\midrule
+$89$-gon & $1.430718$ & $(0.15095,\,0.15098]$ & $3.034\,\rho$\\
+$140$-gon & $1.4261$ & $(0.01211,\,0.01212]$ & $3.015\,\rho$\\
+$139$-gon & $1.422445$ & $(0.00106,\,0.00107]$ & $2.995\,\rho$\\
+$140$-gon & $1.4220$ & $(0.00001,\,0.00002]$ & $3.001\,\rho$\\
+\bottomrule
+\end{tabular}
+\caption{The fold along the lineage of the $89$-gon, for a pull of the whole
+arc. The side of the newborn pair is $2.12$ to $2.14\,\rho$; its least height
+is exact, at the upper end of the bracket. The fold of the $198$-gon was not
+decided.}\label{tab:fold2}
+\end{table}
+
+Three chains that crossed the fold on purpose and then minimised the least
+height of the newborn pair, with the old square held, ended between $2.72$
+and $2.94\,\rho$, still falling (floating point, unconfirmed), against $1.39$
+to $1.42\,\rho$ for the held square; the balanced configuration was not
+reached, and these chains were not run to their end. There are at least two
+families of folds: pulling the one vertex that realises the height in the
+$89$-gon meets first, at $t$ in $(0.23320,\,0.23325]$ per cent, the birth of
+a pair of side $1.233\,\rho$ and least height $1.774\,\rho$ (exact ends).
+
+\paragraph{The three polygons at $1.43$.} For the $85$-gon, the first
+$89$-gon and the third polygon of Table~\ref{tab:phi} the complete list of
+inscribed squares was computed in rational arithmetic, and the following are
+exact comparisons. The maximum defining $\phi^+$ is attained by one cyclic
+square and one marking; no other cyclic square has a height within $5$ per
+cent of it, no other marking of that square is within $1$ per cent, and $9$,
+$8$ and $12$ further vertices of the arc $T_i$ lie within $1$ per cent of the
+distance that realises the height. This is not so in the $140$-gon at
+$1.4261$: there two other cyclic squares are within $5$ per cent and $41$
+other vertices of the arc within $1$ per cent, while the single square and
+the single marking remain. In the $139$-gon, $15$ other vertices of the arc
+are tied with the vertex that realises the height to within $10^{-6}$, and
+$47$ lie within $1$ per cent: the arc has become a polygonal circle about the
+corner.
+
+\paragraph{Both directions at once.} The lowest certified value of
+$\max(\phi^+,\phi^-)$ is $1.60523$, for a $98$-gon with $23$ inscribed
+squares found by \file{floor2} from the $87$-gon below: $\phi^+=1.605217$
+and $\phi^-=1.605227$ (exact heights over a certified enclosure of the
+inradius, program \file{rlarge}; file \path{run4_max_best.poly} in
+\path{results/flooranat/run2}). For the $87$-gon at the end of
+Section~\ref{str:thresholds}, $\max(\phi^+,\phi^-)$ lies in
+$[1.6054406,\,1.6054409]$ and $\phi^+$ in $[1.6052822,\,1.6052825]$ (file
+\file{check_best_q.txt} in \file{results/greedy}). This is the same
+number as the largest reach of neighbouring corners reported for that polygon
+in Section~\ref{str:thresholds}; the two quantities are defined differently
+and coincide on this polygon, as is said there, not in general. That no
+other of the $99$ polygons compared has a lower value than the $87$-gon is
+floating point, unconfirmed.
+
+\paragraph{The infimum of $\phi$ is not located.} No chain went below
+$\sqrt2$, and $1.4220$ is $0.55$ per cent above it. Whether the infimum is
+$\sqrt2$, a constant near it or lower is not decided. Every floor that a
+search of this appendix reported for a quantity of this kind was an effect of
+the search, and the level $1.4220$ is no more a constant of the problem than
+$1.4307$ was. Whether $1.4220$ is a local minimum of this one lineage, and
+whether the fold with the small pair can be made the first one, are open.
+The statement $\phi\ge\sqrt2$ would be the open statement at the radius
+$\sqrt2\,\rho$, which is stronger than the statement at $\rho$.
+
+\subsection{A certified test of the count on general loops}
+
+This subsection records a test, in interval arithmetic, of the parity count
+for general loops. The parity of
+Theorems~\ref{law:count} and~\ref{law:countJ}, the number of special
+trapezoids on a loop plus the number of cyclic squares outside it being odd,
+was tested on about $3100$ pairs of a polygon and a loop (constant loops,
+trigonometric loops, first exits, in several parametrisations; $91$ polygons).
+A floating-point count agreed in $2956$ cases and disagreed in $89$, all in
+$12$ polygons with thin slits or wedges. The $89$ were recounted with interval
+arithmetic (boxes excluded by an interval evaluation or certified to contain
+exactly one solution by the Krawczyk test; program \file{mprimex}): all $89$
+were miscounts of the floating-point search, which loses a pair of crossings
+when a corner of the quadruple passes both walls of a thin slit within one step, and in all
+$201$ cases counted in this way the parity is as the theorems say. The interval
+program has not been formally verified. What this tests is the parity
+count, which is stronger than Theorem~\ref{loc:Mprime}; the conclusion of
+Theorem~\ref{loc:Mprime} itself is tested only in the cases with no trapezoid
+on the loop. The test of Section~\ref{law:data} (program \file{lawcheck})
+tests a consequence, Theorem~\ref{law:L}. Both are tests on polygons, and
+neither tests the theorem for a general Jordan curve.

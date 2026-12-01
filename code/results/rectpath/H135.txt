@@ -1,0 +1,36 @@
+polygon: -1084,15;15,15;-128,-21;-771,-2;-804,-794;39,-797;12,-95;41,-12;55,-941;859,-1083;848,14;71,11;-10,101;25,816;-948,800;-1075,402
+== H135: 16 vertices, simple
+squares (exact enumerator): 7 (7 cyclic, 0 not cyclic)
+rho in [402.643728823, 402.647755260] (proved)
+candidates tested exactly: only those passing the local-extremum criterion (n > 12)
+thin chords: 52 (VE 25, VV 27); criterion 'vertex is a strict local extremum' disagrees with the exact start test in 0 cases; chords with more than one start: 0; start errors: 0
+number of thin chords is EVEN
+g in [13.814526148, 13.828354502] (proved).  the gap pair IS the thin chord VE(v5,e7) (it is counted, and no counted pair is shorter than (1 - 1/1000) of it: proved)
+  path from VE(v5,e7) (length 13.828355):
+    piece   1 edges [4, 5, 7, 7] L tau 0.000000: sides 2.742271 x 13.892491  diag 14.160557  cyclic
+    piece   1 edges [4, 5, 7, 7] L tau 0.000000: sides 5.484541 x 13.956628  diag 14.995588  cyclic
+    piece   1 edges [4, 5, 7, 7] L tau 0.000000: sides 8.226812 x 14.020765  diag 16.256146  cyclic
+    SQUARE at tau about 0.000000000: square #6 of the exact list, side 14.159520
+    piece   2 edges [4, 5, 7, 7] L tau 0.000000: sides 191.958939 x 18.317930  diag 192.830964  cyclic
+    piece   2 edges [4, 5, 7, 7] L tau 0.000000: sides 361.979713 x 22.294411  diag 362.665622  cyclic
+    piece   2 edges [4, 5, 7, 7] L tau 0.000000: sides 532.000488 x 26.270892  diag 532.648738  cyclic
+    piece   3 edges [4, 6, 7, 7] L tau 0.000000: sides 713.300763 x 26.142618  diag 713.779669  cyclic
+    piece   3 edges [4, 6, 7, 7] L tau 0.000000: sides 724.580265 x 22.037864  diag 724.915324  cyclic
+    piece   3 edges [4, 6, 7, 7] L tau 0.000000: sides 735.859766 x 17.933109  diag 736.078251  cyclic
+    piece   4 edges [5, 6, 7, 7] L tau 0.000000: sides 572.028502 x 17.676562  diag 572.301553  cyclic
+    piece   4 edges [5, 6, 7, 7] L tau 0.000000: sides 396.917736 x 21.524769  diag 397.500949  cyclic
+    piece   4 edges [5, 6, 7, 7] L tau 0.000000: sides 221.806970 x 25.372977  diag 223.253488  cyclic
+    SQUARE at tau about 0.000000000: square #4 of the exact list, side 29.596955
+    piece   5 edges [5, 6, 7, 7] L tau 0.000000: sides 17.511077 x 29.862552  diag 34.618056  cyclic
+    piece   5 edges [5, 6, 7, 7] L tau 0.000000: sides 11.674051 x 29.990826  diag 32.182807  cyclic
+    piece   5 edges [5, 6, 7, 7] L tau 0.000000: sides 5.837026 x 30.119099  diag 30.679488  cyclic
+arcs 26, loops 0 (0 with an odd number of squares); squares on arcs 7, on loops 0, enumerator 7: every square on exactly one component: yes
+checks: paths undecided 0, loops undecided 0, pairing failures 0, parity failures 0, cyclicity changes 0, squares on paths not in the exact list 0
+  thin chords (shortest first; all listed if few):
+   VE(v5,e7) len 13.828355 len/g [1.00000, 1.00100] counted yes GAP CHORD | 5 pieces, cyclic | squares [#6 side/g [1.02395, 1.02497] cyclic large f:yes b:yes; #4 side/g [2.14031, 2.14245] cyclic large f:no b:no] | min across/g until first square (exact samples) [1.00464, 1.00564] | ends at chord VE(v6,e7) length/g [2.18734, 2.18953] counted no
+   VE(v3,e0) len 17.000000 len/g [1.22936, 1.23059] counted yes  | 5 pieces, cyclic | squares [#5 side/g [1.26674, 1.26801] cyclic large f:yes b:yes; #3 side/g [2.53627, 2.53881] cyclic large f:no b:no] | min across/g until first square (exact samples) [1.23473, 1.23596] | ends at chord VE(v2,e0) length/g [2.60335, 2.60595] counted no
+   VV(v1,v7) len 37.483330 len/g [2.71061, 2.71333] counted yes  | 20 pieces, cyclic | squares [] | min across/g until first square (exact samples) [3.77428, 3.77806] | ends at chord VV(v2,v5) length/g [57.40136, 57.45882] counted yes
+   VE(v7,e11) len 37.685013 len/g [2.72520, 2.72793] counted yes  | 14 pieces, cyclic | squares [] | min across/g until first square (exact samples) [2.77213, 2.77490] | ends at chord VV(v7,v10) length/g [58.38863, 58.44708] counted yes
+   VE(v1,e11) len 38.948613 len/g [2.81658, 2.81940] counted yes  | 15 pieces, cyclic | squares [] | min across/g until first square (exact samples) [4.43659, 4.44103] | ends at chord VV(v1,v13) length/g [57.92898, 57.98696] counted yes
+GAP PATH: 2 squares on it; first square #6 side/g [1.02395, 1.02497] cyclic largest:false; min across/g [1.00464, 1.00564]; far end VE(v6,e7) len/g [2.18734, 2.18953] counted no
+ROW	H135	16	7 (7 cyc)	52 (50 counted)	even	26/0	[13.814526, 13.828355]	thin chord	first square #6 side/g [1.02395, 1.02497] cyclic largest:false	[1.00464, 1.00564]	VE(v6,e7) len/g [2.18734, 2.18953] counted no	checks ok

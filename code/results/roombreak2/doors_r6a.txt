@@ -1,0 +1,278 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS
+ROOM r6a: 6 vertices, 1 squares, 0 families, 1 cyclic, 1 cyclic of side >= rho/sqrt2, largest cyclic/rho 1.416336, rho in [1.368863113, 1.368999999], g = rho PROVED
+CORNER sq0 c0 on side 0 at (3.564954,-0.233047); angle between L and the wall 6.100 deg (rendering of the exact direction)
+CORNER sq0 c1 on side 3 at (4.455701,1.488987); angle between L and the wall 6.822 deg (rendering of the exact direction)
+CORNER sq0 c2 on side 4 at (2.733667,2.379734); angle between L and the wall 6.077 deg (rendering of the exact direction)
+CORNER sq0 c3 on side 5 at (1.842920,0.657700); angle between L and the wall 5.496 deg (rendering of the exact direction)
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_4onM	large_f	large_b	phi_f	phi_b	Smax_cyc/rho	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	r6a_sq0_c0_w10_chamber	14	9	0	9	3	0	3	3	2.65813	2.65813	1.78261	1.78261	3	0.9999914	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_bigch1.9	14	11	0	11	7	0	9	9	2.91570	2.91570	2.00009	2.00009	3	0.9999987	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_bigch1.7	14	9	0	9	5	0	7	7	2.92178	2.92178	2.00127	2.00127	3	0.9999955	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan1p	10	3	0	1	1	0	1	1	2.25632	2.25729	1.41702	1.41702	3	0.9999881	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan2p	10	5	0	3	1	0	2	2	2.25737	2.25789	1.41773	1.41773	3	0.9999704	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan5p	10	3	0	1	1	0	1	1	2.26059	2.25965	1.41992	1.41992	3	0.9999879	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan5pch	14	5	0	3	1	0	1	1	2.26062	2.25968	1.41993	1.41993	3	0.9999776	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan10p	10	5	0	3	1	0	2	2	2.26688	2.26919	1.42418	1.42418	3	0.9999990	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan2m	10	7	0	5	3	0	4	4	2.84633	2.84633	1.93332	1.93332	3	0.9999816	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan5m	10	5	0	3	3	0	3	3	2.88982	2.88982	1.98707	1.98707	3	0.9999866	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan1m	10	7	0	5	3	0	4	4	2.83196	2.83196	1.91580	1.91580	3	0.9999880	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan5mch	14	7	0	5	3	0	4	4	2.88979	2.88979	1.98705	1.98705	3	0.9999965	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_L3	10	7	0	5	3	0	4	4	2.90204	2.90204	2.00186	2.00186	3	0.9999874	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_L4ch	14	7	0	5	3	0	4	4	2.90204	3.07045	2.00185	2.00185	3	0.9999890	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_tan10m	10	7	0	5	3	0	4	4	2.90643	2.90643	2.00011	1.99983	3	0.9999925	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_bent2a	12	7	0	5	3	0	5	5	2.80691	2.80691	1.95406	1.95406	3	0.9999854	0.09990	true	in class	holds
+SKIP	r6a_sq0_c0_w10_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w10_L1big	14	17	0	11	7	0	9	9	2.90560	2.90560	1.99999	1.99999	3	0.9999952	0.09990	true	in class	holds
+SKIP	r6a_sq0_c0_w10_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w10_L1ch	14	15	0	9	3	0	4	4	2.87658	2.87658	2.00000	2.00000	3	0.9999882	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_bent3	14	11	0	9	3	0	9	9	2.77860	2.77860	1.91426	1.91426	3	0.9999918	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w10_bentN	14	13	0	11	3	0	9	9	2.60704	2.60704	1.70039	1.70039	3	0.9999909	0.09990	true	in class	holds
+ROW	r6a_sq0_c0_w20_bigch1.7	14	9	0	9	5	0	7	7	2.92183	2.92183	2.00131	2.00131	3	0.9999755	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan1p	10	5	0	3	1	0	2	2	2.25584	2.25704	1.41669	1.41669	3	0.9999806	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan2p	10	3	0	1	1	0	1	1	2.25635	2.25732	1.41704	1.41704	3	0.9999769	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_bigch1.9	14	11	0	11	7	0	9	9	2.91578	2.91578	2.00014	2.00014	3	0.9999784	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_chamber	14	13	0	13	5	0	5	5	2.65884	2.65884	1.78311	1.78311	3	0.9999834	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan10p	10	3	0	1	1	0	1	1	2.26110	2.25994	1.42026	1.42026	3	0.9999866	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan5p	10	3	0	1	1	0	1	1	2.25798	2.25822	1.41815	1.41815	3	0.9999754	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan5pch	14	5	0	3	1	0	2	2	2.25798	2.25798	1.41815	1.41815	3	0.9999749	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan2m	10	7	0	5	3	0	4	4	2.84565	2.84565	1.93251	1.93251	3	0.9999922	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan5m	10	5	0	3	3	0	3	3	2.88819	2.88819	1.98503	1.98503	3	0.9999806	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan1m	10	7	0	5	3	0	4	4	2.83161	2.83161	1.91539	1.91539	3	0.9999975	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan10m	10	7	0	5	3	0	4	4	2.90609	2.90609	2.00003	1.99989	3	0.9999925	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_tan5mch	14	7	0	5	3	0	3	3	2.88816	2.88816	1.98501	1.98501	3	0.9999907	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_L3	10	5	0	3	3	0	3	3	2.90195	2.90195	2.00198	2.00198	3	0.9999827	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_L1ch	14	15	0	9	3	0	4	4	2.87664	2.87664	1.99998	1.99998	3	0.9999973	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_L4ch	14	7	0	5	3	0	3	3	2.90196	3.07232	2.00199	2.00199	3	0.9999800	0.04995	true	in class	holds
+SKIP	r6a_sq0_c0_w20_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w20_bent3	14	13	0	11	3	0	10	10	2.77744	2.77744	1.91263	1.91263	3	0.9999821	0.04995	true	in class	holds
+SKIP	r6a_sq0_c0_w20_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w20_L1big	14	17	0	11	7	0	9	10	2.90562	2.90562	2.00000	2.00000	3	0.9999901	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_bent2a	12	7	0	5	3	0	5	5	2.80568	2.80568	1.95233	1.95233	3	0.9999920	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w20_bentN	14	7	0	7	3	0	7	7	2.68528	2.68528	1.71191	1.71191	3	1.0000007	0.04995	true	in class	holds
+ROW	r6a_sq0_c0_w50_bigch1.7	14	9	0	9	5	0	7	7	2.92182	2.92182	2.00131	2.00131	3	0.9999779	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_bigch1.9	14	11	0	11	7	0	9	9	2.91577	2.91577	2.00012	2.00012	3	0.9999888	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_chamber	14	13	0	13	5	0	5	5	2.65926	2.65926	1.78340	1.78340	3	0.9999832	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan1p	10	5	0	3	1	0	2	2	2.25555	2.25688	1.41650	1.41650	3	0.9999760	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan2p	10	5	0	3	1	0	2	2	2.25575	2.25699	1.41663	1.41663	3	0.9999779	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan5p	10	5	0	3	1	0	2	2	2.25635	2.25730	1.41704	1.41704	3	0.9999968	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan5pch	14	5	0	3	1	0	2	2	2.25640	2.25640	1.41708	1.41708	3	0.9999733	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan10p	10	3	0	1	1	0	1	1	2.25759	2.25799	1.41788	1.41788	3	0.9999989	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan1m	10	7	0	5	3	0	4	4	2.83145	2.83145	1.91517	1.91517	3	0.9999865	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan2m	10	5	0	3	3	0	3	3	2.84527	2.84527	1.93204	1.93204	3	0.9999882	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan5m	10	7	0	5	3	0	4	4	2.88719	2.88719	1.98380	1.98380	3	0.9999840	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan5mch	14	7	0	5	3	0	3	3	2.88719	2.88719	1.98380	1.98380	3	0.9999831	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_L3	10	5	0	3	3	0	3	3	2.90187	2.90187	2.00204	2.00204	3	0.9999893	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_tan10m	10	5	0	3	3	0	3	3	2.90587	2.90587	1.99997	1.99992	3	1.0000004	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_L4ch	14	7	0	5	3	0	4	4	2.90185	3.07337	2.00202	2.00202	3	0.9999979	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_L1ch	14	15	0	9	3	0	5	5	2.87669	2.87669	1.99998	1.99998	3	0.9999987	0.01998	true	in class	holds
+SKIP	r6a_sq0_c0_w50_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w50_bent2a	12	9	0	7	3	0	6	6	2.80494	2.80494	1.95128	1.95128	3	0.9999991	0.01998	true	in class	holds
+SKIP	r6a_sq0_c0_w50_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c0_w50_L1big	14	17	0	11	7	0	9	10	2.90565	2.90565	2.00001	2.00001	3	0.9999845	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_bentN	14	9	0	9	3	0	8	8	2.66516	2.66516	1.69792	1.69792	3	0.9999856	0.01998	true	in class	holds
+ROW	r6a_sq0_c0_w50_bent3	14	13	0	11	3	0	10	10	2.77668	2.77668	1.91161	1.91161	3	1.0000009	0.01998	true	in class	holds
+ROW	r6a_sq0_c1_w10_bigch1.7_x0.125	14	15	0	13	3	1	3	3	2.25524	2.25524	1.42930	1.41633	4	1.0000060	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_chamber_x0.25	14	11	0	9	3	1	3	3	2.25524	2.25524	1.42930	1.41633	4	1.0000060	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_tan1p	10	7	0	5	3	1	4	4	2.98598	2.98554	1.96149	1.96111	3	1.0000098	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_bigch1.9_x0.0625	14	7	0	5	3	1	3	3	2.25524	2.25524	1.42930	1.41633	4	1.0000060	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_tan2p	10	5	0	3	3	1	3	3	2.98088	2.98007	1.95716	1.95648	3	1.0000004	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_tan10p	10	9	0	7	7	1	7	7	2.95579	2.95415	1.93680	1.93680	3	0.9999932	0.09990	false	in class	holds
+SKIP	r6a_sq0_c1_w10_tan1m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w10_tan2m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w10_tan5m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w10_tan5mch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w10_tan10m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w10_tan5pch	14	7	0	5	3	1	3	3	2.96027	2.95469	1.94689	1.94567	3	1.0000068	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_tan5p	10	7	0	5	3	1	4	4	2.96028	2.95469	1.94689	1.94568	3	1.0000042	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_L1ch	14	17	0	11	3	1	4	4	2.85899	2.85899	1.97218	1.93279	3	0.9999936	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_L3	10	5	0	3	3	1	3	3	2.96295	2.96129	1.94235	1.94103	3	1.0000006	0.09990	false	in class	holds
+SKIP	r6a_sq0_c1_w10_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w10_L4ch	14	7	0	5	3	1	4	4	2.96292	2.96126	1.94234	1.94102	3	1.0000086	0.09990	false	in class	holds
+SKIP	r6a_sq0_c1_w10_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w10_L1big	14	15	0	11	5	1	7	7	3.04787	3.04787	1.93273	1.84919	2	1.0000170	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w10_bent2b	12	9	0	7	3	1	6	6	2.51350	2.51350	1.66620	1.66620	3	1.0000155	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w20_chamber_x0.125	14	13	0	11	3	1	3	3	2.25526	2.25526	1.42021	1.41634	4	1.0000000	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w10_bent3ch	18	11	0	9	3	1	8	8	2.61007	2.53830	1.59344	1.59344	3	1.0000140	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w20_bigch1.7_x0.0625	14	11	0	9	3	1	3	3	2.25526	2.25526	1.42021	1.41634	4	1.0000000	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w10_bentN	14	21	0	17	5	1	15	15	2.95008	2.95008	1.93650	1.93650	3	1.0000106	0.09990	false	in class	holds
+ROW	r6a_sq0_c1_w20_tan1p	10	7	0	5	3	1	4	4	2.98580	2.98558	1.96132	1.96113	3	0.9999864	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_bigch1.9_x0.0625	14	11	0	9	3	1	3	3	2.25526	2.25526	1.42021	1.41634	4	1.0000000	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_tan5p	10	7	0	5	3	1	4	4	2.95713	2.95434	1.94623	1.94563	3	0.9999818	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_tan2p	10	7	0	5	3	1	4	4	2.98041	2.98001	1.95676	1.95642	3	1.0000029	0.04995	false	in class	holds
+SKIP	r6a_sq0_c1_w20_tan1m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w20_tan2m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w20_tan5m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w20_tan5mch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w20_tan10m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w20_tan10p	10	11	0	9	7	1	8	8	2.95487	2.95408	1.93611	1.93611	3	0.9999769	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_L3	10	7	0	5	3	1	4	4	2.94655	2.94266	1.94158	1.94093	3	1.0000026	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_tan5pch	14	7	0	5	3	1	4	4	2.95710	2.95431	1.94621	1.94561	3	0.9999938	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_L1ch_x0.5	14	15	0	9	3	1	4	3	2.84664	2.84664	1.94746	1.93345	3	1.0000036	0.04995	false	in class	holds
+SKIP	r6a_sq0_c1_w20_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w20_L4ch	14	7	0	5	3	1	4	4	2.96197	2.96116	1.94158	1.94093	3	1.0000040	0.04995	false	in class	holds
+SKIP	r6a_sq0_c1_w20_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w20_L1big_x0.125	14	15	0	9	3	1	4	3	2.86155	2.86155	1.94963	1.93322	3	0.9999976	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_bent2b	12	9	0	7	3	1	6	6	2.48904	2.48904	1.63757	1.63757	3	1.0000076	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w20_bentN	14	13	0	11	5	1	9	9	2.95210	2.95210	1.93901	1.93901	3	0.9999979	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w50_chamber_x0.0625	14	11	0	9	3	1	3	3	2.25526	2.25526	1.41726	1.41634	4	1.0000000	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w20_bent3ch	18	13	0	11	3	1	9	9	2.60856	2.51020	1.56837	0.00593	0	0.9999933	0.04995	false	in class	holds
+ROW	r6a_sq0_c1_w50_bigch1.7_x0.0625	14	15	0	11	3	1	3	3	2.25526	2.25526	1.41726	1.41634	4	1.0000000	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_bigch1.9_x0.0625	14	15	0	11	3	1	3	3	2.25526	2.25526	1.41726	1.41634	4	1.0000000	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_tan1p	10	5	0	3	3	1	3	3	2.98564	2.98555	1.96118	1.96111	3	0.9999879	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_tan2p	10	7	0	5	3	1	4	4	2.98017	2.98002	1.95656	1.95642	3	0.9999881	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_tan5p	10	7	0	5	3	1	4	4	2.95518	2.95407	1.94580	1.94556	3	0.9999893	0.01998	false	in class	holds
+SKIP	r6a_sq0_c1_w50_tan1m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w50_tan2m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w50_tan5m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w50_tan5mch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+SKIP	r6a_sq0_c1_w50_tan10m	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w50_tan5pch	14	7	0	5	3	1	4	4	2.95523	2.95412	1.94583	1.94560	3	0.9999736	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_tan10p	10	11	0	9	7	1	8	8	2.95430	2.95400	1.93570	1.93570	3	0.9999829	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_L3	10	5	0	3	3	1	3	3	2.93179	2.93022	1.94114	1.94088	3	0.9999982	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_L1ch_x0.5	14	17	0	11	3	1	7	8	2.83285	2.83285	1.94464	1.93336	3	0.9999837	0.01998	false	in class	holds
+SKIP	r6a_sq0_c1_w50_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w50_L4ch	14	7	0	5	3	1	4	4	2.96148	2.96115	1.94117	1.94092	3	0.9999805	0.01998	false	in class	holds
+SKIP	r6a_sq0_c1_w50_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c1_w50_bent2b	12	7	0	5	3	1	5	5	2.47454	2.47454	1.62108	1.62108	3	0.9999900	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_L1big_x0.125	14	15	0	9	3	1	5	6	2.84773	2.84773	1.94660	1.93312	3	0.9999838	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_bentN	14	9	0	7	3	1	7	7	2.28705	2.25527	1.41726	1.41634	4	0.9999951	0.01998	false	in class	holds
+ROW	r6a_sq0_c1_w50_bent3ch	18	29	0	19	3	1	18	18	2.60761	2.49349	1.55408	0.00237	0	0.9999985	0.01998	false	in class	holds
+ROW	r6a_sq0_c2_w10_chamber	14	9	0	9	3	0	3	3	2.45068	2.45068	1.57524	1.57524	3	0.9999981	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan1p	10	3	0	1	1	0	1	1	2.50676	2.43584	1.41696	1.41696	3	0.9999943	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_bigch1.9	14	11	0	11	7	0	9	9	2.99314	2.99314	1.96759	1.96759	3	0.9999851	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_bigch1.7	14	9	0	9	5	0	7	7	2.98574	2.98574	1.95168	1.95168	3	1.0000055	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan2p	10	5	0	3	1	0	2	2	2.50728	2.46484	1.41756	0.00349	1	0.9999910	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan5p	10	3	0	1	1	0	1	1	2.50868	2.43664	1.41921	1.41921	3	0.9999910	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan10p	10	3	0	1	1	0	1	1	2.51066	2.43744	1.42157	1.42157	3	1.0000101	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan5pch	14	5	0	3	1	0	2	2	2.45534	2.43660	1.41919	1.41919	3	1.0000091	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan2m	10	7	0	5	3	0	4	4	2.94945	2.95102	1.93378	1.93378	3	1.0000099	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan1m	10	5	0	3	3	0	3	3	2.95029	2.95029	1.93300	1.93300	3	0.9999987	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan5mch	14	7	0	5	3	0	3	3	2.92202	2.92567	1.93736	1.93736	3	0.9999985	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan5m	10	5	0	3	3	0	3	3	2.92196	2.92562	1.93733	1.93733	3	1.0000168	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_L3	10	7	0	5	3	0	4	4	2.91304	2.91715	1.93899	1.93818	3	1.0000103	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_tan10m	10	7	0	5	3	0	4	4	2.88857	2.88857	1.94638	1.94456	3	1.0000118	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_L1ch	14	15	0	9	3	0	3	3	2.83819	2.83819	1.96257	1.96257	3	0.9999980	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_L4ch	14	7	0	5	3	0	4	4	2.95865	2.95760	1.93898	1.93817	3	1.0000156	0.09990	true	in class	holds
+SKIP	r6a_sq0_c2_w10_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w10_L1big	14	17	0	11	7	0	9	9	2.99034	2.83250	1.96520	1.96520	3	1.0000031	0.09990	true	in class	holds
+SKIP	r6a_sq0_c2_w10_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w10_bent3	14	11	0	9	3	0	8	8	2.69360	2.69360	1.80677	1.80677	3	1.0000015	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_bentN	14	11	0	9	1	0	7	7	2.44627	2.44627	1.44509	1.44509	3	1.0000080	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w10_bent2a	12	9	0	7	3	0	6	6	2.86798	2.86798	1.82723	1.82723	3	1.0000156	0.09990	true	in class	holds
+ROW	r6a_sq0_c2_w20_chamber	14	9	0	9	3	0	3	3	2.45113	2.45113	1.57564	1.57564	3	0.9999955	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan1p	10	3	0	1	1	0	1	1	2.50651	2.43573	1.41666	1.41666	3	0.9999906	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_bigch1.9	14	11	0	11	7	0	9	9	2.99307	2.99307	1.96753	1.96753	3	1.0000015	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_bigch1.7	14	9	0	9	5	0	7	7	2.98594	2.98594	1.95188	1.95188	3	0.9999803	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan2p	10	5	0	3	1	0	2	2	2.50680	2.45020	1.41698	0.00174	1	0.9999751	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan5p	10	3	0	1	1	0	1	1	2.50748	2.43615	1.41779	1.41779	3	0.9999821	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan5pch	14	5	0	3	1	0	1	1	2.45288	2.43615	1.41778	1.41778	3	0.9999832	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan1m	10	7	0	5	3	0	4	4	2.95029	2.95029	1.93300	1.93300	3	0.9999916	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan10p	10	3	0	1	1	0	1	1	2.50845	2.43653	1.41895	1.41895	3	0.9999987	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan2m	10	7	0	5	3	0	4	4	2.94992	2.95071	1.93380	1.93380	3	0.9999810	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan5mch	14	7	0	5	3	0	4	4	2.92300	2.92482	1.93725	1.93725	3	0.9999757	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan10m	10	7	0	5	3	0	4	4	2.88705	2.88705	1.94599	1.94508	3	0.9999708	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_tan5m	10	5	0	3	3	0	3	3	2.92295	2.92478	1.93723	1.93723	3	0.9999903	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_L3	10	7	0	5	3	0	4	4	2.91445	2.91613	1.93883	1.93842	3	0.9999872	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_L4ch	14	7	0	5	3	0	4	4	2.95847	2.95794	1.93883	1.93842	3	0.9999870	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_L1ch	14	15	0	9	3	0	4	5	2.83819	2.83819	1.96257	1.96257	3	0.9999980	0.04995	true	in class	holds
+SKIP	r6a_sq0_c2_w20_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w20_L1big	14	17	0	11	7	0	9	10	2.99043	2.83246	1.96527	1.96527	3	0.9999895	0.04995	true	in class	holds
+SKIP	r6a_sq0_c2_w20_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w20_bent2a	12	9	0	7	3	0	6	6	2.86670	2.86670	1.82615	1.82615	3	0.9999975	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_bentN	14	7	0	7	1	0	5	5	2.44078	2.44078	1.43054	1.43054	3	0.9999820	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w20_bent3	14	13	0	11	3	0	10	10	2.69290	2.69290	1.80585	1.80585	3	0.9999844	0.04995	true	in class	holds
+ROW	r6a_sq0_c2_w50_chamber	14	9	0	9	3	0	3	3	2.45141	2.45141	1.57588	1.57588	3	0.9999911	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_bigch1.7	14	9	0	9	5	0	7	7	2.98599	2.98599	1.95195	1.95195	3	0.9999872	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan1p	10	3	0	1	1	0	1	1	2.50637	2.43569	1.41648	1.41648	3	0.9999819	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_bigch1.9	14	11	0	11	7	0	9	9	2.99310	2.99310	1.96755	1.96755	3	0.9999866	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan5p	10	5	0	3	1	0	2	2	2.50675	2.44294	1.41693	0.00174	1	0.9999804	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan2p	10	3	0	1	1	0	1	1	2.50648	2.43574	1.41660	1.41660	3	0.9999801	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan10p	10	3	0	1	1	0	1	1	2.50714	2.43601	1.41739	1.41739	3	0.9999844	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan5pch	14	5	0	3	1	0	1	1	2.45135	2.43584	1.41692	1.41692	3	0.9999855	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan1m	10	7	0	5	3	0	4	4	2.95026	2.95026	1.93298	1.93298	3	0.9999975	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan5m	10	5	0	3	3	0	3	3	2.92348	2.92421	1.93712	1.93712	3	0.9999973	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan2m	10	7	0	5	3	0	4	4	2.95018	2.95049	1.93379	1.93379	3	0.9999743	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan5mch	14	7	0	5	3	0	4	4	2.92348	2.92422	1.93713	1.93713	3	0.9999960	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_tan10m	10	7	0	5	3	0	4	4	2.88602	2.88602	1.94568	1.94531	3	0.9999897	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_L3	10	7	0	5	3	0	4	4	2.91527	2.91549	1.93871	1.93855	3	0.9999824	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_L1ch	14	15	0	9	3	0	4	5	2.83822	2.83822	1.96259	1.96259	3	0.9999865	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_L4ch	14	7	0	5	3	0	4	4	2.95834	2.95813	1.93872	1.93856	3	0.9999776	0.01998	true	in class	holds
+SKIP	r6a_sq0_c2_w50_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w50_bent2a	12	7	0	5	3	0	5	5	2.86590	2.86590	1.82549	1.82549	3	0.9999991	0.01998	true	in class	holds
+SKIP	r6a_sq0_c2_w50_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c2_w50_L1big	14	17	0	11	7	0	9	10	2.99047	2.83244	1.96530	1.96530	3	0.9999834	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_bent3	14	11	0	9	3	0	9	9	2.69245	2.69245	1.80528	1.80528	3	0.9999906	0.01998	true	in class	holds
+ROW	r6a_sq0_c2_w50_bentN	14	5	0	5	1	0	5	5	2.43761	2.43761	1.42193	1.42193	3	0.9999930	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w10_bigch1.7	14	7	0	7	3	0	5	5	2.62798	2.50387	1.67954	1.67954	2	0.9999806	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_chamber	14	7	0	7	1	0	1	1	2.24216	2.24216	1.41854	1.41854	3	0.9999979	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan2p	10	5	0	3	3	0	3	3	2.87907	2.87907	2.00000	1.99994	3	0.9999881	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_bigch1.9	14	9	0	9	5	0	7	7	2.83984	2.82714	1.87505	1.87505	2	0.9999915	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan1p	10	5	0	3	3	0	3	3	2.89293	2.89293	1.99972	1.99970	3	0.9999827	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan5pch	14	7	0	5	3	0	4	4	2.84062	2.84062	2.00189	2.00153	3	0.9999836	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan10p	10	3	0	1	1	0	1	1	2.46608	2.49031	1.42539	1.42539	3	0.9999856	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan5p	10	7	0	5	3	0	4	4	2.87592	2.87592	2.00188	2.00151	3	0.9999917	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan1m	10	5	0	3	1	0	2	2	2.53235	2.53084	1.41647	0.00174	1	0.9999960	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan5m	10	3	0	1	1	0	1	1	2.44723	2.44723	1.41702	1.41702	3	0.9999734	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan2m	10	5	0	3	1	0	2	2	2.53475	2.53176	1.41662	0.00349	1	0.9999952	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan5mch	14	5	0	3	1	0	2	2	2.44717	2.44717	1.41698	1.41698	3	1.0000000	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_L3	10	5	0	3	1	0	2	2	2.88850	2.88850	2.00190	2.00190	3	0.9999777	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_tan10m	10	3	0	1	1	0	1	1	2.49392	2.45133	1.41739	1.41739	3	1.0000025	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_L1ch	14	15	0	9	1	0	1	1	2.91976	2.91976	2.00085	2.00085	3	0.9999825	0.09990	true	in class	holds
+SKIP	r6a_sq0_c3_w10_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w10_L4ch	14	5	0	3	1	0	2	2	2.90198	3.07085	2.00186	2.00186	3	0.9999993	0.09990	true	in class	holds
+SKIP	r6a_sq0_c3_w10_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w10_bent2b	12	7	0	5	1	0	4	4	2.51758	2.51758	1.57539	1.57539	3	0.9999966	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_L1big	14	15	0	9	3	0	6	6	2.90762	2.90762	1.85517	1.85517	1	1.0000016	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_bentN	14	11	0	9	1	0	7	7	2.48743	2.46005	1.41855	1.41855	3	0.9999885	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w10_bent3ch	18	11	0	9	1	0	7	7	2.47994	2.48859	1.52160	0.00957	0	0.9999876	0.09990	true	in class	holds
+ROW	r6a_sq0_c3_w20_chamber	14	7	0	7	1	0	1	1	2.24853	2.24853	1.41704	1.41704	3	0.9999968	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_bigch1.7	14	7	0	7	3	0	5	5	2.62713	2.50358	1.67888	1.67888	2	0.9999984	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan1p	10	5	0	3	3	0	3	3	2.89262	2.89262	1.99972	1.99971	3	0.9999768	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_bigch1.9	14	9	0	9	5	0	7	7	2.84178	2.82815	1.87432	1.87432	2	0.9999871	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan5p	10	5	0	3	3	0	3	3	2.87613	2.87613	2.00182	2.00164	3	0.9999712	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan5pch	14	7	0	5	3	0	3	3	2.83910	2.83910	2.00178	2.00160	3	0.9999922	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan2p	10	5	0	3	3	0	3	3	2.87839	2.87839	1.99996	1.99993	3	1.0000008	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan1m	10	5	0	3	1	0	2	2	2.51919	2.51843	1.41641	0.00087	1	0.9999838	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan10p	10	3	0	1	1	0	1	1	2.47792	2.46250	1.41893	1.41893	3	1.0000024	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan5m	10	3	0	1	1	0	1	1	2.44140	2.44140	1.41658	1.41658	3	0.9999960	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan2m	10	5	0	3	1	0	2	2	2.52036	2.51886	1.41646	0.00174	1	0.9999926	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan10m	10	5	0	3	1	0	2	2	2.53020	2.52342	1.41673	0.00867	1	0.9999787	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_tan5mch	14	5	0	3	1	0	2	2	2.44141	2.44141	1.41658	1.41658	3	0.9999946	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_L3	10	3	0	1	1	0	1	1	2.88860	2.88860	2.00196	2.00196	3	0.9999985	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_L1ch	14	17	0	9	1	0	1	1	2.91973	2.91973	2.00084	2.00084	3	0.9999845	0.04995	true	in class	holds
+SKIP	r6a_sq0_c3_w20_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w20_L4ch	14	5	0	3	1	0	1	1	2.90190	3.07253	2.00197	2.00197	3	0.9999972	0.04995	true	in class	holds
+SKIP	r6a_sq0_c3_w20_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w20_L1big	14	17	0	9	3	0	6	6	2.90919	2.90919	1.85602	1.85602	1	0.9999987	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_bent2b	12	7	0	5	1	0	4	4	2.51584	2.51584	1.57384	1.57384	3	0.9999968	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w20_bent3ch	18	11	0	9	1	0	7	7	2.47495	2.47659	1.52025	0.00478	0	0.9999902	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w50_bigch1.7	14	7	0	7	3	0	5	5	2.62671	2.50348	1.67853	1.67853	2	0.9999770	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_chamber	14	7	0	7	1	0	1	1	2.25339	2.25339	1.41652	1.41652	3	0.9999992	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w20_bentN	14	5	0	5	1	0	5	5	2.49666	2.44774	1.41703	1.41703	3	1.0000023	0.04995	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan2p	10	5	0	3	3	0	3	3	2.87802	2.87802	1.99996	1.99995	3	0.9999962	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_bigch1.9	14	9	0	9	5	0	7	7	2.84291	2.82873	1.87386	1.87386	2	0.9999954	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan1p	10	5	0	3	3	0	3	3	2.89242	2.89242	1.99972	1.99971	3	0.9999790	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan5p	10	5	0	3	3	0	3	3	2.87612	2.87612	2.00170	2.00163	3	1.0000029	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan5pch	14	7	0	5	3	0	3	3	2.83823	2.83823	2.00174	2.00167	3	0.9999828	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan1m	10	5	0	3	1	0	2	2	2.51135	2.51105	1.41637	0.00035	1	0.9999896	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan2m	10	5	0	3	1	0	2	2	2.51183	2.51123	1.41639	0.00070	1	0.9999893	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan10p	10	3	0	1	1	0	1	1	2.46340	2.44634	1.41694	1.41694	3	0.9999790	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan5mch	14	5	0	3	1	0	2	2	2.44033	2.44021	1.41641	0.00174	1	0.9999980	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan5m	10	3	0	1	1	0	1	1	2.44351	2.43796	1.41641	1.41641	3	0.9999982	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_L3	10	3	0	1	1	0	1	1	2.88874	2.88874	2.00206	2.00206	3	0.9999838	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_tan10m	10	5	0	3	1	0	2	2	2.51576	2.51303	1.41646	0.00347	1	0.9999855	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_L1ch	14	17	0	9	1	0	3	3	2.91969	2.91969	2.00082	2.00082	3	0.9999930	0.01998	true	in class	holds
+SKIP	r6a_sq0_c3_w50_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w50_L4ch	14	5	0	3	1	0	2	2	2.90183	3.07352	2.00202	2.00202	3	1.0000003	0.01998	true	in class	holds
+SKIP	r6a_sq0_c3_w50_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	r6a_sq0_c3_w50_L1big	14	17	0	9	3	0	6	6	2.91012	2.91012	1.85653	1.85653	1	1.0000020	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_bent2b	12	5	0	3	1	0	3	3	2.51483	2.51483	1.57293	1.57293	3	0.9999880	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_bent3ch	18	11	0	9	1	0	7	7	2.47200	2.47265	1.51946	0.00191	0	0.9999791	0.01998	true	in class	holds
+ROW	r6a_sq0_c3_w50_bentN	14	5	0	5	1	0	5	5	2.50238	2.44052	1.41655	1.41655	3	0.9999804	0.01998	true	in class	holds
+DONE 264 polygons

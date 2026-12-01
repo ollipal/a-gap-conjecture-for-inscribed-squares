@@ -1,0 +1,63 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (convexity, exact: unit square 0 reflex vertices, L-shape 1): got (0, 0), (1, 0) -> PASS
+VALIDATION 6 (incentre enclosure of the triangle (0,0),(6,0),(2,3): one box round (2.3027756, 1.2324081)): got 1 box(es), [2.3027744, 2.3027773] x [1.2324071, 1.2324085] -> PASS
+VALIDATION 6b (4 x 2 rectangle, incentres = segment (1,1)-(3,1): one box containing the segment): PASS
+VALIDATION 7 (box in square, exact three states, expect [1, -1, 0, 1, -1]): got [1, -1, 0, 1, -1] -> PASS
+VALIDATION ALL PASS
+TABLE  eps 1/10000000.  Columns are exact unless marked; decimals are renderings.
+ROOM r9a  n 9  reflex vertices 1  straight 0  => NOT CONVEX  rho in [1.469037026, 1.469037172]  g = rho PROVED (13 pieces, depth 3)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [3.343310278, 3.343311133] x [1.083037012, 1.083038508]  (width/rho 5.82e-7, 1.02e-6; 11 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.414215657  side^2 >= 2 rho^2 PROVED  edges [1, 4, 6, 8]  incentre box 0: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+ROOM r7a  n 7  reflex vertices 1  straight 0  => NOT CONVEX  rho in [1.468511636, 1.468511783]  g = rho PROVED (12 pieces, depth 1)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [3.899281900, 3.899282123] x [1.208516536, 1.208516759]  (width/rho 1.52e-7, 1.52e-7; 1 cells)  every incentre is in one of the 5 box(es) (PROVED)
+  incentre box 1: [3.899281454, 3.899281677] x [1.208516759, 1.208516982]  (width/rho 1.52e-7, 1.52e-7; 1 cells)  every incentre is in one of the 5 box(es) (PROVED)
+  incentre box 2: [3.899281007, 3.899281230] x [1.208516982, 1.208517205]  (width/rho 1.52e-7, 1.52e-7; 1 cells)  every incentre is in one of the 5 box(es) (PROVED)
+  incentre box 3: [3.899280561, 3.899280784] x [1.208517205, 1.208517429]  (width/rho 1.52e-7, 1.52e-7; 1 cells)  every incentre is in one of the 5 box(es) (PROVED)
+  incentre box 4: [3.899276766, 3.899280338] x [1.208517429, 1.208519438]  (width/rho 2.43e-6, 1.37e-6; 19 cells)  every incentre is in one of the 5 box(es) (PROVED)
+  square #0 cyclic side/rho 1.414793636  side^2 >= 2 rho^2 PROVED  edges [0, 1, 2, 5]  incentre box 0: IN the open square (PROVED); box 1: IN the open square (PROVED); box 2: IN the open square (PROVED); box 3: IN the open square (PROVED); box 4: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 1): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 2): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 3): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 4): 1 (exact)
+ROOM r6a  n 6  reflex vertices 1  straight 0  => NOT CONVEX  rho in [1.368867022, 1.368867159]  g = rho PROVED (25 pieces, depth 9)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [3.149785139, 3.149787660] x [1.074384379, 1.074385295]  (width/rho 1.84e-6, 6.70e-7; 14 cells)  every incentre is in one of the 2 box(es) (PROVED)
+  incentre box 1: [3.149784680, 3.149784909] x [1.074384149, 1.074384379]  (width/rho 1.67e-7, 1.67e-7; 1 cells)  every incentre is in one of the 2 box(es) (PROVED)
+  square #0 cyclic side/rho 1.416332274  side^2 >= 2 rho^2 PROVED  edges [0, 3, 4, 5]  incentre box 0: IN the open square (PROVED); box 1: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 1): 1 (exact)
+ROOM r13a  n 13  reflex vertices 4  straight 0  => NOT CONVEX  rho in [1.604713614, 1.604713774]  g = rho PROVED (38 pieces, depth 9)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [2.118838935, 2.118839809] x [-0.447615470, -0.447614160]  (width/rho 5.44e-7, 8.16e-7; 8 cells)  every incentre is in one of the 2 box(es) (PROVED)
+  incentre box 1: [2.118838717, 2.118838935] x [-0.447615907, -0.447615689]  (width/rho 1.36e-7, 1.36e-7; 1 cells)  every incentre is in one of the 2 box(es) (PROVED)
+  square #0 cyclic side/rho 1.425147152  side^2 >= 2 rho^2 PROVED  edges [0, 1, 5, 9]  incentre box 0: IN the open square (PROVED); box 1: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+  N_c0 (cyclic squares surrounding every point of box 1): 1 (exact)
+ROOM r7deg  n 7  reflex vertices 0  straight 0  => CONVEX  rho in [1.267181984, 1.267182111]  g = rho PROVED (21 pieces, depth 3)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [2.230365989, 2.230370387] x [-0.221369717, -0.221369277]  (width/rho 3.47e-6, 3.47e-7; 24 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.908082210  side^2 >= 2 rho^2 PROVED  edges [0, 1, 2, 3]  incentre box 0: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+ROOM pent2  n 5  reflex vertices 0  straight 0  => CONVEX  rho in [1.043255673, 1.043255777]  g = rho PROVED (14 pieces, depth 2)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [3.190878404, 3.190879656] x [1.046414411, 1.046414828]  (width/rho 1.20e-6, 4.00e-7; 8 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.724787477  side^2 >= 2 rho^2 PROVED  edges [0, 0, 2, 3]  incentre box 0: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+ROOM hept1  n 7  reflex vertices 0  straight 0  => CONVEX  rho in [1.085590284, 1.085590392]  g = rho PROVED (22 pieces, depth 3)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [0.203295526, 0.203299996] x [0.032352636, 0.032352859]  (width/rho 4.12e-6, 2.06e-7; 52 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.947801301  side^2 >= 2 rho^2 PROVED  edges [0, 0, 3, 4]  incentre box 0: IN the open square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 1 (exact)
+ROOM nonarrow_26b  n 26  reflex vertices 9  straight 0  => NOT CONVEX  rho in [1.241547310, 1.241547434]  g = rho PROVED (101 pieces, depth 9)  squares 3 (families 0)  cyclic 3
+  incentre box 0: [2.094324694, 2.094325174] x [0.836405928, 0.836406649]  (width/rho 3.87e-7, 5.80e-7; 5 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.086279061  side^2 < 2 rho^2 PROVED  edges [3, 8, 16, 20]  incentre box 0: OUTSIDE the closed square (PROVED)
+  square #1 cyclic side/rho 1.073998266  side^2 < 2 rho^2 PROVED  edges [10, 10, 12, 13]  incentre box 0: OUTSIDE the closed square (PROVED)
+  square #2 cyclic side/rho 1.060338864  side^2 < 2 rho^2 PROVED  edges [10, 10, 13, 14]  incentre box 0: OUTSIDE the closed square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 0 (exact)
+ROOM nonarrow_25  n 25  reflex vertices 8  straight 0  => NOT CONVEX  rho in [1.201399500, 1.201399620]  g = rho PROVED (66 pieces, depth 6)  squares 3 (families 0)  cyclic 3
+  incentre box 0: [2.009129261, 2.009129724] x [0.949723918, 0.949727622]  (width/rho 3.85e-7, 3.08e-6; 17 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.159481240  side^2 < 2 rho^2 PROVED  edges [7, 11, 15, 18]  incentre box 0: OUTSIDE the closed square (PROVED)
+  square #1 cyclic side/rho 1.145782108  side^2 < 2 rho^2 PROVED  edges [11, 11, 13, 14]  incentre box 0: OUTSIDE the closed square (PROVED)
+  square #2 cyclic side/rho 1.103530346  side^2 < 2 rho^2 PROVED  edges [10, 11, 14, 14]  incentre box 0: OUTSIDE the closed square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 0 (exact)

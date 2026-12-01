@@ -1,0 +1,59 @@
+VALIDATION lib (triangle (0,0),(6,0),(2,3): exactly 3 squares, side^2 = 4, 8100/1849, 4212/961, no family): got 3 squares, side^2 ["4212/961", "8100/1849", "4"], 0 families -> PASS
+ROOM hept1: 7 vertices, 1 inscribed squares, 0 families; rho in [1.0855902,1.0855913] (PROVED, relative 1e-6); c0 = (0.203296736,0.032352788) (floating-point proposal, rational), depth of c0 / rho_lo = 1.000000094 (exact depth; VALIDATION c0: depth >= (1 - 1e-6) rho_lo PASS)
+deformations: 16; grid 200 steps, bisection depth 8, rho every 20 steps (eps 1e-4), threads 12
+grid done in 88 s
+bisection done at 115 s
+SUMMARY	name	n_final	times	not_simple	rho_ok	family_times	squares	transit/birth/death/unpaired(big unpaired)	even_total_times	windows	widest window (s0/rho)	total silent width/rho	N odd throughout	(i) odd always	(i) parity changes	(i) at t=1	(ii) odd always	(ii) parity changes	(ii) at t=1
+VALIDATION t=0 (hept1_c0_a_pocket): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.40e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c0_a_pocket): no filed list for this final polygon (not validated at t = 1); P_1 built as intended: true
+SUMMARY	hept1_c0_a_pocket	11	225	0	11/11	0	1..3	2/1/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c0_b_chamber): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.40e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c0_b_chamber): P_1 equals the filed polygon hept1_sq0_c0_w20_chamber exactly: true; filed: 9 squares, 0 families, phi 4.01997/4.01997, cyclic/big/large_f/large_b (9, 1, 1, 1); got: 9 squares, 0 families, phi 4.01997/4.01997, cyclic/big/large_f/large_b (9, 1, 1, 1) -> PASS
+SUMMARY	hept1_c0_b_chamber	15	395	0	11/11	0	1..13	15/8/5/2(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c0_n_normalcorr): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.40e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c0_n_normalcorr): P_1 equals the filed polygon hept1_sq0_c0_w20_corridor exactly: true; filed: 5 squares, 0 families, phi 4.98885/4.98885, cyclic/big/large_f/large_b (5, 3, 4, 4); got: 5 squares, 0 families, phi 4.98883/4.98883, cyclic/big/large_f/large_b (5, 3, 4, 4) -> PASS
+SUMMARY	hept1_c0_n_normalcorr	11	238	0	11/11	0	1..5	3/2/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	3	true	0	1
+VALIDATION t=0 (hept1_c0_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c0_e_bent): P_1 equals the filed polygon hept1_sq0_c0_w20_bent exactly: true; filed: 7 squares, 0 families, phi 3.0749/3.1303; got: 7 squares, 0 families, phi 3.07494/3.13032, cyclic/big/large_f/large_b (5, 1, 4, 4) -> PASS
+SUMMARY	hept1_c0_e_bent	13	329	0	11/11	0	1..7	9/6/3/0(0)	0	1	(0.707107,1.943400) w=1.236292	1.236292	true	false	1	0	false	1	0
+VALIDATION t=0 (hept1_c1_a_pocket): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.41e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c1_a_pocket): no filed list for this final polygon (not validated at t = 1); P_1 built as intended: true
+SUMMARY	hept1_c1_a_pocket	11	225	0	11/11	0	1..3	2/1/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c1_b_chamber): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.41e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c1_b_chamber): P_1 equals the filed polygon hept1_sq0_c1_w20_chamber exactly: true; filed: 9 squares, 0 families, phi 3.97251/3.97251, cyclic/big/large_f/large_b (9, 1, 1, 1); got: 9 squares, 0 families, phi 3.97250/3.97250, cyclic/big/large_f/large_b (9, 1, 1, 1) -> PASS
+SUMMARY	hept1_c1_b_chamber	15	395	0	11/11	0	1..15	15/8/5/2(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c1_n_normalcorr): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.41e-10 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c1_n_normalcorr): P_1 equals the filed polygon hept1_sq0_c1_w20_corridor exactly: true; filed: 5 squares, 0 families, phi 4.03459/4.03459, cyclic/big/large_f/large_b (5, 3, 4, 4); got: 5 squares, 0 families, phi 4.03459/4.03459, cyclic/big/large_f/large_b (5, 3, 4, 4) -> PASS
+SUMMARY	hept1_c1_n_normalcorr	11	238	0	11/11	0	1..5	3/2/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c1_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c1_e_bent): P_1 equals the filed polygon hept1_sq0_c1_w20_bent exactly: true; filed: 23 squares, 0 families, phi 4.1177/4.1177; got: 23 squares, 0 families, phi 4.11768/4.11768, cyclic/big/large_f/large_b (17, 1, 14, 14) -> PASS
+SUMMARY	hept1_c1_e_bent	21	466	0	11/11	0	1..25	25/15/4/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	false	2	3	false	1	0
+VALIDATION t=0 (hept1_c2_a_pocket): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.98e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c2_a_pocket): no filed list for this final polygon (not validated at t = 1); P_1 built as intended: true
+SUMMARY	hept1_c2_a_pocket	11	225	0	11/11	0	1..3	2/1/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c2_b_chamber): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.98e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c2_b_chamber): P_1 equals the filed polygon hept1_sq0_c2_w20_chamber exactly: true; filed: 8 squares, 2 families, phi 3.97217/3.97217, cyclic/big/large_f/large_b (8, 1, 1, 1); got: 8 squares, 2 families, phi 3.97216/3.97216, cyclic/big/large_f/large_b (8, 1, 1, 1) -> PASS
+SUMMARY	hept1_c2_b_chamber	15	395	0	11/11	394	1..11	17/6/4/3(0)	5	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c2_n_normalcorr): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.98e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c2_n_normalcorr): P_1 equals the filed polygon hept1_sq0_c2_w20_corridor exactly: true; filed: 5 squares, 0 families, phi 4.03797/4.03797, cyclic/big/large_f/large_b (5, 3, 4, 4); got: 5 squares, 0 families, phi 4.03796/4.03796, cyclic/big/large_f/large_b (5, 3, 4, 4) -> PASS
+SUMMARY	hept1_c2_n_normalcorr	11	236	0	11/11	0	1..5	3/2/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c2_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c2_e_bent): P_1 equals the filed polygon hept1_sq0_c2_w20_bent exactly: true; filed: 23 squares, 0 families, phi 3.9797/3.9797; got: 23 squares, 0 families, phi 3.97974/3.97974, cyclic/big/large_f/large_b (17, 1, 15, 15) -> PASS
+SUMMARY	hept1_c2_e_bent	21	493	0	11/11	0	1..25	26/15/4/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	false	2	3	false	1	0
+VALIDATION t=0 (hept1_c3_a_pocket): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 1.20e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c3_a_pocket): no filed list for this final polygon (not validated at t = 1); P_1 built as intended: true
+SUMMARY	hept1_c3_a_pocket	11	217	0	11/11	0	1..1	2/0/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c3_b_chamber): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 1.20e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c3_b_chamber): P_1 equals the filed polygon hept1_sq0_c3_w20_chamber exactly: true; filed: 9 squares, 0 families, phi 4.01942/4.01942, cyclic/big/large_f/large_b (9, 1, 1, 1); got: 9 squares, 0 families, phi 4.01941/4.01941, cyclic/big/large_f/large_b (9, 1, 1, 1) -> PASS
+SUMMARY	hept1_c3_b_chamber	15	395	0	11/11	0	1..15	15/8/5/2(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	1	true	0	1
+VALIDATION t=0 (hept1_c3_n_normalcorr): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 1.20e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c3_n_normalcorr): P_1 equals the filed polygon hept1_sq0_c3_w20_corridor exactly: true; filed: 3 squares, 0 families, phi 4.96672/4.96672, cyclic/big/large_f/large_b (3, 3, 3, 3); got: 3 squares, 0 families, phi 4.96671/4.96671, cyclic/big/large_f/large_b (3, 3, 3, 3) -> PASS
+SUMMARY	hept1_c3_n_normalcorr	11	230	0	11/11	0	1..3	3/1/0/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	true	0	3	true	0	1
+VALIDATION t=0 (hept1_c3_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c3_e_bent): P_1 equals the filed polygon hept1_sq0_c3_w20_bent exactly: true; filed: 7 squares, 0 families, phi 3.227/3.1298; got: 7 squares, 0 families, phi 3.22702/3.12981, cyclic/big/large_f/large_b (5, 1, 4, 4) -> PASS
+SUMMARY	hept1_c3_e_bent	13	329	0	11/11	0	1..7	9/6/3/0(0)	0	1	(0.707107,1.947800) w=1.240692	1.240692	true	false	1	0	false	1	0
+total 116 s
+
+real	1m59.596s
+user	14m58.684s
+sys	0m3.433s

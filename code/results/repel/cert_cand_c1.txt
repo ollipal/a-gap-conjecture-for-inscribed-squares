@@ -1,0 +1,25 @@
+# cert59: exact check (rational arithmetic throughout; decimals below are formatting only)
+vertices 15   simple true   twice signed area 1747680.903 (counterclockwise as given)
+inscribed squares 3   sliding families 0
+squares: all corners strictly inside their sides and all 4x4 systems nonsingular: true   (smallest distance of a corner parameter from 0 or 1: 5.859e-2)
+witness point (-1088.750350952, -238.225448608) inside P with exact depth^2 = 4461476468006220527293816379581369 / 45393767109217170227200000000
+inradius rho in [313.502631597, 313.503642309]   (lower: exact depth of the witness; upper: covering, 441 cells examined)
+every point of depth >= rho_lo (so every incentre) lies in the box x in [-1088.753616, -1088.742188], y in [-238.227081, -238.223816]  (10 cells of half-width 0.000977 kept; box 0.011429 x 0.003265)
+inscribed squares whose region contains the whole incentre box: 1
+
+## direction fwd: cyclic squares 3, labellings 12
+  sq2 (index 2 in this direction) lab0  side 180.947604 = 0.5772 rho  threshold 305.645443 = 0.974937 rho_lo  SMALL (threshold < rho_lo, exact)  W about the incentre box: 0   x1 = (-450.573448, 993.870095)  x4 = (-609.023096, 906.487348)
+  sq2 (index 2 in this direction) lab1  side 180.947604 = 0.5772 rho  threshold 1863.314387 = 5.943537 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-537.956196, 1152.319743)  x4 = (-450.573448, 993.870095)
+  sq2 (index 2 in this direction) lab2  side 180.947604 = 0.5772 rho  threshold 1722.902926 = 5.495657 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-696.405843, 1064.936996)  x4 = (-537.956196, 1152.319743)
+  sq2 (index 2 in this direction) lab3  side 180.947604 = 0.5772 rho  threshold 1610.076764 = 5.135768 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-609.023096, 906.487348)  x4 = (-696.405843, 1064.936996)
+  [fwd] rho-small labellings (exact): 1   undecided: 0   cyclic squares with no small labelling (rho-large, exact): 2 of 3
+
+## direction rev: cyclic squares 3, labellings 12
+  sq2 (index 2 in this direction) lab0  side 180.947604 = 0.5772 rho  threshold 266.144336 = 0.848938 rho_lo  SMALL (threshold < rho_lo, exact)  W about the incentre box: 0   x1 = (-609.023096, 906.487348)  x4 = (-450.573448, 993.870095)
+  sq2 (index 2 in this direction) lab1  side 180.947604 = 0.5772 rho  threshold 1722.902926 = 5.495657 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-696.405843, 1064.936996)  x4 = (-609.023096, 906.487348)
+  sq2 (index 2 in this direction) lab2  side 180.947604 = 0.5772 rho  threshold 1863.314387 = 5.943537 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-537.956196, 1152.319743)  x4 = (-696.405843, 1064.936996)
+  sq2 (index 2 in this direction) lab3  side 180.947604 = 0.5772 rho  threshold 1759.515047 = 5.612441 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-450.573448, 993.870095)  x4 = (-537.956196, 1152.319743)
+  [rev] rho-small labellings (exact): 1   undecided: 0   cyclic squares with no small labelling (rho-large, exact): 2 of 3
+
+## the claimed arc (reversed direction): start sq71 lab0, end sq19 lab1
+labellings not found under these indices

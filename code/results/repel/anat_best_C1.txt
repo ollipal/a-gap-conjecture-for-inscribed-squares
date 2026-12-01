@@ -1,0 +1,36 @@
+# repel anat best_C1: EXACT (rational arithmetic; decimals are formatting only)
+vertices 52   simple true   counterclockwise as given
+inscribed squares 3   sliding families 0
+inradius rho in [17.999200, 17.999218]  (proved: witness and covering)
+deep point c = (-30.694455, -11.247993): inside true  exact depth 17.998304 = 0.99995025 rho_lo  (an incentre lies within the box given by cert59 where that was run; all windings below are about this point c)
+
+square #0  side 18.062674 = 1.0035 rho  cyclic  sides [17, 26, 32, 34]  winding about c: 0
+    corners (-8.7698, -2.3766) (6.8381, 6.7148) (-2.2533, 22.3227) (-17.8612, 13.2313)
+    fwd lab0  x1 (-8.77, -2.38) x4 (-17.86, 13.23)  threshold 26.047211 = 1.4471 rho  not small  W_c = 0
+    fwd lab1  x1 (6.84, 6.71) x4 (-8.77, -2.38)  threshold 70.991794 = 3.9442 rho  not small  W_c = 1
+    fwd lab2  x1 (-2.25, 22.32) x4 (6.84, 6.71)  threshold 78.472417 = 4.3598 rho  not small  W_c = 1
+    fwd lab3  x1 (-17.86, 13.23) x4 (-2.25, 22.32)  threshold 63.599344 = 3.5335 rho  not small  W_c = 1
+    rev lab0  x1 (-17.86, 13.23) x4 (-8.77, -2.38)  threshold 42.859877 = 2.3812 rho  not small  W_c = 0
+    rev lab1  x1 (-2.25, 22.32) x4 (-17.86, 13.23)  threshold 78.472417 = 4.3598 rho  not small  W_c = -1
+    rev lab2  x1 (6.84, 6.71) x4 (-2.25, 22.32)  threshold 70.991794 = 3.9442 rho  not small  W_c = -1
+    rev lab3  x1 (-8.77, -2.38) x4 (6.84, 6.71)  threshold 54.099826 = 3.0057 rho  not small  W_c = -1
+
+square #1  side 1.613131 = 0.0896 rho  crossed (not cyclic)  sides [0, 2, 3, 3]  winding about c: 0
+    corners (-42.0534, -40.7339) (-40.9751, -41.9337) (-39.7753, -40.8553) (-40.8536, -39.6556)
+
+square #2  side 1.340264 = 0.0745 rho  crossed (not cyclic)  sides [0, 2, 3, 2]  winding about c: 0
+    corners (-42.0847, -40.6001) (-41.0336, -41.4317) (-40.2020, -40.3806) (-41.2531, -39.5490)
+
+SUMMARY best_C1: squares 3 cyclic 1  winding round c: 0  rho-large (no small labelling) fwd 1 rev 1  largest cyclic side 1.0035 rho
+
+## map of the interior (exact, point by point; forward labellings): for inside points p of a 40 x 40 grid,
+## depth class, N_p = number of cyclic squares winding round p, and the set E_p of labellings (square.lab) with W_p even
+  N_p = 0  deep(>=rho/2)   E_p = [0.0]   grid points 122   deepest: depth 0.983 rho at (-30.9, -11.0)
+  N_p = 0  deep(>=rho/2)   E_p = [0.1]   grid points 13   deepest: depth 0.602 rho at (1.6, -9.3)
+  N_p = 0  shallow         E_p = [0.0]   grid points 366   deepest: depth 0.498 rho at (-18.3, -5.8)
+  N_p = 0  shallow         E_p = [0.1]   grid points 171   deepest: depth 0.499 rho at (-0.2, 1.0)
+  N_p = 0  shallow         E_p = [0.2]   grid points 15   deepest: depth 0.244 rho at (1.6, 16.5)
+  N_p = 0  shallow         E_p = [0.3]   grid points 4   deepest: depth 0.043 rho at (-3.8, 21.6)
+  N_p = 1  deep(>=rho/2)   E_p = []   grid points 7   deepest: depth 0.575 rho at (-7.4, 7.9)
+  N_p = 1  shallow         E_p = []   grid points 98   deepest: depth 0.491 rho at (-11.0, 6.2)
+(point law, proved in the paper: N_p + T_p is odd for p inside off a null set, T_p = number of special trapezoids with p on the short base; so T_p is odd where N_p is even)

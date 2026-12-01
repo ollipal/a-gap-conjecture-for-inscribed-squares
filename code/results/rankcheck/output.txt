@@ -1,0 +1,27 @@
+rankcheck: exact arithmetic in F_p, p = 2^61 - 1; 3 samples per type and kind
+
+VALIDATION
+  generated trapezoids are zeros of F, squares are zeros of H: yes (200 each)
+  Lemma 0.2: rank dF = 3 at trapezoids 200/200, at arbitrary configurations in O 200/200; rank dH = 4 at squares 200/200
+  gradients agree with exact central differences: yes
+
+n = 5: types 10000, feasible on O (no vertex with two corners, no closed side with three) 5520, of type (2,2): 270
+  F at trapezoid zeros     types realised 5430 (not realised 90); rank histogram 0..4 = [0, 0, 0, 16290, 0]; full rank = 3: ALL
+  F at arbitrary X in O    types realised 5520 (not realised 0); rank histogram 0..4 = [0, 0, 0, 16560, 0]; full rank = 3: ALL
+  H at squares             types realised 5340 (not realised 180); rank histogram 0..4 = [0, 0, 0, 0, 16020]; full rank = 4: ALL
+  weight matrix C: rank < 4 exactly in type (2,2)? mismatches 0 (samples with rank C < 4 in type (2,2): 540)
+  rank with vertex variations only < 3 (at trapezoid zeros): in type (2,2) 540 samples, elsewhere 0 samples
+
+n = 6: types 20736, feasible on O (no vertex with two corners, no closed side with three) 13266, of type (2,2): 324
+  F at trapezoid zeros     types realised 13158 (not realised 108); rank histogram 0..4 = [0, 0, 0, 39474, 0]; full rank = 3: ALL
+  F at arbitrary X in O    types realised 13266 (not realised 0); rank histogram 0..4 = [0, 0, 0, 39798, 0]; full rank = 3: ALL
+  H at squares             types realised 13050 (not realised 216); rank histogram 0..4 = [0, 0, 0, 0, 39150]; full rank = 4: ALL
+  weight matrix C: rank < 4 exactly in type (2,2)? mismatches 0 (samples with rank C < 4 in type (2,2): 648)
+  rank with vertex variations only < 3 (at trapezoid zeros): in type (2,2) 648 samples, elsewhere 0 samples
+
+n = 7: types 38416, feasible on O (no vertex with two corners, no closed side with three) 26922, of type (2,2): 378
+  F at trapezoid zeros     types realised 26796 (not realised 126); rank histogram 0..4 = [0, 0, 0, 80388, 0]; full rank = 3: ALL
+  F at arbitrary X in O    types realised 26922 (not realised 0); rank histogram 0..4 = [0, 0, 0, 80766, 0]; full rank = 3: ALL
+  H at squares             types realised 26670 (not realised 252); rank histogram 0..4 = [0, 0, 0, 0, 80010]; full rank = 4: ALL
+  weight matrix C: rank < 4 exactly in type (2,2)? mismatches 0 (samples with rank C < 4 in type (2,2): 756)
+  rank with vertex variations only < 3 (at trapezoid zeros): in type (2,2) 756 samples, elsewhere 0 samples

@@ -1,0 +1,10 @@
+signed area x 2 (scaled by 100): 162800  (counterclockwise)
+simple: true
+squared depth of (0,0), scaled by 100: 1398760000/462400  (= 55^2 = 3025 iff depth 11/2): true
+(0,0) inside: true
+for T = 10t = -300..60: corners on sides 1, 5, 7, 11 (increasing: cyclic order), a^2 = 625, b^2 = 121, diagonals^2 = 900, convex counterclockwise: true
+  (the squared distances do not depend on t: (25/2 - 11/2)^2 + 24^2 = 625, 25^2 = 625, 11^2 = 121, (25/2 + 11/2)^2 + 24^2 = 900; corners on the sides iff -36 <= t <= 32 and -8 <= t + 24 <= 34, i.e. -32 <= t <= 10)
+t = 0: (0,0) on the base [x4, x1]: true;  t = -24: (0,0) on the long side [x2, x3]: true
+  t = 3: (0,0) strictly inside the quadrilateral: false; side of base line: -1; side of line x2x3: 1
+  t = -12: (0,0) strictly inside the quadrilateral: true; side of base line: 1; side of line x2x3: 1
+  t = -27: (0,0) strictly inside the quadrilateral: false; side of base line: 1; side of line x2x3: -1

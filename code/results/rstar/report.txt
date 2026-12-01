@@ -1,0 +1,362 @@
+rstar: the trapped-ball radius r* of conjecture.tex and its two conjectures on the later polygons
+rational arithmetic; every verdict is an exact comparison; decimals are renderings (x.. is rounded down, intervals are rounded outwards)
+
+VALIDATION against the values printed in conjecture.tex (Table 1, Table 2, Appendix A)
+  a printed decimal is matched if it differs from the exact value by at most one unit of its last digit (exact test)
+  PASS regular pentagon: note S 1.2467, rho >= 0.80901, r* = rho, S/r* -; got S 1.24668.., rho_lo 0.80901, no pinch, r* = rho in [0.80901, 0.80910]
+  PASS a kite: note S 0.77479, rho >= 0.51862, r* = rho, S/r* -; got S 0.77479.., rho_lo 0.51860, no pinch, r* = rho in [0.51860, 0.51867]
+  PASS extremal 8-gon from a search: note S 114.78, rho >= 81.163, r* = rho, S/r* -; got S 114.78702.., rho_lo 81.16359, no pinch, r* = rho in [81.16359, 81.17172]
+  PASS Pochuev's 10-gon: note S 1692.4, rho >= 1201.2, r* 840.31, S/r* 2.014; got S 1692.47113.., rho_lo 1201.20063, r* = 840.31889.. exact, S/r* = 2.0140..
+  PASS a pentagon of [ss]: note S 0.33396, rho >= 0.29297, r* 0.16698, S/r* 2.000; got S 0.33396.., rho_lo 0.29297, r* = 0.16698.. exact, S/r* = 2.0000..
+  PASS pentagon of [small, Appendix]: note S 2.5686, rho >= 1.8856, r* 1.2727, S/r* 2.018; got S 2.56863.., rho_lo 1.88561, r* = 1.27279.. exact, S/r* = 2.0181..
+  PASS ring octagon of [annulus]: note S 7.2801, rho >= 5.2564, r* 3.6400, S/r* 2.000; got S 7.28010.., rho_lo 5.25645, r* = 3.64005.. exact, S/r* = 2.0000
+  PASS two rooms, corridor (Fig. 2): note S 2.5842, rho >= 1.1158, r* 0.34161, S/r* 7.565; got S 2.58424.., rho_lo 1.11584, r* = 0.34161.. exact, S/r* = 7.5648..
+  PASS three rooms, P(40): note S 33.058, rho >= 120.88, r* 5.3033, S/r* 6.234; got S 33.05897.., rho_lo 120.88815, r* = 5.30330.. exact, S/r* = 6.2336..
+  PASS three rooms, P(640): note S 30.630, rho >= 1920.8, r* 5.3033, S/r* 5.776; got S 30.63054.., rho_lo 1920.85034, r* = 5.30330.. exact, S/r* = 5.7757..
+  PASS three rooms, P(5000): note S 30.498, rho >= 15000, r* 5.3033, S/r* 5.751; got S 30.49876.., rho_lo 15000.72068, r* = 5.30330.. exact, S/r* = 5.7509..
+  PASS hub 16-gon, m = 1: note S 40.716, rho >= 1540.4, r* 18.741, S/r* 2.173; got S 40.71651.., rho_lo 1540.44918, r* = 18.74166.. exact, S/r* = 2.1725..
+  PASS hub 16-gon, m = 1000: note S 40.716, rho >= -, r* 18.741, S/r* 2.173; got S 40.71651.., rho_lo 1542997.43493, r* = 18.74166.. exact, S/r* = 2.1725..
+  PASS 30-gon, wide doorway: note S 0.70521, rho >= 107.76, r* 0.27269, S/r* 2.586; got S 0.70521.., rho_lo 107.76558, r* = 0.27269.. exact, S/r* = 2.5860..
+  PASS P(20) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(40) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(80) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(100) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(171) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(640) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS P(5000) built from the corner table of Appendix A: r*^2 = 225/8 (note: r* = 5.30 for every m; 225/8 exactly)
+  PASS Koch family 1, level 1 (12 sides): note r* = 3.1349; got r* = 3.13490.. exact
+  PASS Koch family 1, level 2 (48 sides): note r* = 1.0141; got r* = 1.01412.. exact
+  PASS Koch family 1, level 3 (192 sides): note r* = 0.2843; got r* = 0.28437.. exact
+  PASS 10 x 1 rectangle: explicit pair gives T^2 >= 26 (note: T = sqrt 26)
+  PASS L-shape (convex corner pocket, true r* = rho): reported as the interval r* in [0.500000, 0.585846], not as a value (undecided is reported as undecided)
+  PASS nonarrow_26b: certificate says 3 squares, 0 families, S/rho in [1.086278, 1.086279], S < sqrt2 rho; got 3 squares, 0 families, S/rho in [1.086277, 1.086280], S < sqrt2 rho TRUE
+VALIDATION ALL PASS
+
+TARGET POLYGONS  (rho enclosed with eps = 1/1000000)
+POLYGON nonarrow_26b (results/gap/nonarrow_26b.poly)  vertices 26  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.241547310, 1.241548552]  (witness and covering)
+  saddle chords with level <= rho_hi: 6   chords with a proved deeper point on each side: 12   lowest saddle chord level 0.627836045..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.627836045..  r^2 = 80618398643253116729521/204522774737000000000000
+    ends (-4979/125000, -750603/1000000) and (15497750083271219/12782673421062500, -172504332474842669/204522774737000000)
+    witness (71311/125000, -200659/200000)  d^2 = 0.394809360727 > r^2 (exact)  d/r >= 1.000800
+    witness (83773/40000, 418203/500000)  d^2 = 1.541439601926 > r^2 (exact)  d/r >= 1.977502
+  pinch #1  level 0.641806368..  r^2 = 56791365770634395194449/137871426362690000000000
+    ends (-557487/500000, -641707/1000000) and (-7983653464223757663/6893571318134500000, 8840040880653354517/13787142636269000000)
+    witness (83773/40000, 418203/500000)  d^2 = 1.541439601926 > r^2 (exact)  d/r >= 1.934457
+    witness (-3615471/1000000, -5813/50000)  d^2 = 0.454806440791 > r^2 (exact)  d/r >= 1.050773
+  pinch #2  level 0.668047452..  r^2 = 30090062220761818131921/67423060281250000000000
+    ends (-423547/1000000, 21187/40000) and (-19755594290319199/269692241125000000, -204880528499134157/269692241125000000)
+    witness (-807419/1000000, -1027/31250)  d^2 = 0.463361407704 > r^2 (exact)  d/r >= 1.018949
+    witness (83773/40000, 418203/500000)  d^2 = 1.541439601926 > r^2 (exact)  d/r >= 1.858471
+  ... 9 further witnessed chords, levels 0.668271, 0.674248, 0.674280, 0.674396, 0.680111, 0.682817, 0.799430, 0.819949, 0.945992
+  r* = 0.627836045..  EXACT: r*^2 = 80618398643253116729521/204522774737000000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 1.348666846..  S^2 = 48367107722658071919055475502738511070046291716724169/26591372544987180183300712402702216476390760000000000
+  S / rho in [1.086277, 1.086280]   S < sqrt2 rho: TRUE
+  S / r* = 2.148119..   S / (sqrt2 r*) = 1.518949..   S / (2 r*) = 1.074059..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.419613  (exact pair (-4979/125000, -750603/1000000) , (-423547/1000000, 21187/40000))
+  S T / rho >= 3.714650   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON nonarrow_26a (results/sqrt2n/certified_26gon.poly)  vertices 26  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.222198640, 1.222199863]  (witness and covering)
+  saddle chords with level <= rho_hi: 5   chords with a proved deeper point on each side: 10   lowest saddle chord level 0.618981904..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.618981904..  r^2 = 192776312156684049811161/503150330770250000000000
+    ends (21683/500000, -723843/1000000) and (257749624226798663/201260132308100000, -1537586189025156663/2012601323081000000)
+    witness (648901/1000000, -25239/25000)  d^2 = 0.388732049397 > r^2 (exact)  d/r >= 1.007273
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.974529
+  pinch #1  level 0.622818067..  r^2 = 1754542072088665801976241/4523154072004000000000000
+    ends (-820241/200000, 1212777/1000000) and (-12276538115423312563/2826971295002500000, -52218472067654847/5653942590005000000)
+    witness (-5016993/1000000, 1012791/1000000)  d^2 = 0.760271002684 > r^2 (exact)  d/r >= 1.399983
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.962367
+  pinch #2  level 0.640100508..  r^2 = 3428900082517702268529/8368709376250000000000
+    ends (-40811/100000, 524267/1000000) and (-5118155480560933/16737418752500000, -25167675018355573/33474837505000000)
+    witness (-5016993/1000000, 1012791/1000000)  d^2 = 0.760271002684 > r^2 (exact)  d/r >= 1.362184
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.909384
+  ... 7 further witnessed chords, levels 0.643008, 0.663628, 0.665974, 0.727106, 0.749720, 0.819830, 0.939473
+  r* = 0.618981904..  EXACT: r*^2 = 192776312156684049811161/503150330770250000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 1.332234708..  S^2 = 611508030192471064286838200738721000701289812752606029109/344540814576019559306962938565885125815249550612500000000
+  S / rho in [1.090030, 1.090032]   S < sqrt2 rho: TRUE
+  S / r* = 2.152299..   S / (sqrt2 r*) = 1.521905..   S / (2 r*) = 1.076149..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 4.304718  (exact pair (-251881/500000, -23991/31250) , (-40811/100000, 524267/1000000))
+  S T / rho >= 4.692273   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON nonarrow_25 (results/gap/nonarrow_25.poly)  vertices 25  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.201399445, 1.201400647]  (witness and covering)
+  saddle chords with level <= rho_hi: 4   chords with a proved deeper point on each side: 6   lowest saddle chord level 0.614160746..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.614160746..  r^2 = 147401014256736399721/390783628061767578125
+    ends (-222481/500000, 516197/1000000) and (-473246275806997837/800324870270500000, -1125855588548779183/1600649740541000000)
+    witness (-353/100, 761/2000)  d^2 = 0.527084505246 > r^2 (exact)  d/r >= 1.182110
+    witness (2007737/1000000, 940961/1000000)  d^2 = 1.441828217007 > r^2 (exact)  d/r >= 1.955125
+  pinch #1 (not a saddle)  level 0.666968233..  r^2 = 355877299073/800000000000
+    ends (-222481/500000, 516197/1000000) and (-74819/1000000, -765357/1000000)
+    witness (-3382977/1000000, 89329/250000)  d^2 = 0.519127386587 > r^2 (exact)  d/r >= 1.080268
+    witness (401719/200000, 946363/1000000)  d^2 = 1.442771938592 > r^2 (exact)  d/r >= 1.800916
+  pinch #2  level 0.675347835..  r^2 = 2956515644236240127898649/6482240753000000000000000
+    ends (-74819/1000000, -765357/1000000) and (2060407651114539013/1620560188250000000, -1062579352978063009/1620560188250000000)
+    witness (617331/1000000, -1095481/1000000)  d^2 = 0.472841950099 > r^2 (exact)  d/r >= 1.018193
+    witness (502183/250000, 947223/1000000)  d^2 = 1.442923180001 > r^2 (exact)  d/r >= 1.778664
+  ... 3 further witnessed chords, levels 0.695625, 0.899556, 0.949507
+  r* = 0.614160746..  EXACT: r*^2 = 147401014256736399721/390783628061767578125  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 1.393000181..  S^2 = 109976617386980651088837070641436456554939877714387385452757/56675845997920913798661543601897933842317114190250000000000
+  S / rho in [1.159480, 1.159482]   S < sqrt2 rho: TRUE
+  S / r* = 2.268136..   S / (sqrt2 r*) = 1.603814..   S / (2 r*) = 1.134068..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.388119  (exact pair (-74819/1000000, -765357/1000000) , (-222481/500000, 516197/1000000))
+  S T / rho >= 3.928457   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON descent_41 (results/gap/descent_41.poly)  vertices 41  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [17788.799285621, 17788.817074421]  (witness and covering)
+  saddle chords with level <= rho_hi: 6   chords with a proved deeper point on each side: 11   lowest saddle chord level 6793.557867568..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 6793.557867568..  r^2 = 92304857/2
+    ends (8520, -1441) and (4355, 11492)
+    witness (1328994323/100000, 6338638889/1000000)  d^2 = 78123418.368772624289 > r^2 (exact)  d/r >= 1.301048
+    witness (-6606013869/250000, -8314397313/1000000)  d^2 = 301037179.612251535074 > r^2 (exact)  d/r >= 2.553952
+  pinch #1  level 6793.557867568..  r^2 = 92304857/2
+    ends (8520, -1441) and (-4413, -5606)
+    witness (-26309916219/1000000, -7910166819/1000000)  d^2 = 305004231.756751096102 > r^2 (exact)  d/r >= 2.570725
+    witness (159629563/40000, -1791862747/200000)  d^2 = 56598160.201494326983 > r^2 (exact)  d/r >= 1.107398
+  pinch #2  level 6793.557867568..  r^2 = 92304857/2
+    ends (4355, 11492) and (-8578, 7327)
+    witness (-2023845519/500000, 939273579/50000)  d^2 = 84191260.142908337152 > r^2 (exact)  d/r >= 1.350629
+    witness (-2598493989/100000, -3379622589/500000)  d^2 = 316441411.753154825189 > r^2 (exact)  d/r >= 2.618480
+  ... 8 further witnessed chords, levels 6793.557867, 7387.656028, 7398.194982, 7586.108399, 7607.254580, 7662.230109, 7942.835907, 8837.966924
+  r* = 6793.557867568..  EXACT: r*^2 = 92304857/2  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 7  sliding families 0  (list complete)  S = 13587.115735136..  S^2 = 184609714
+  S / rho in [0.763800, 0.763802]   S < sqrt2 rho: TRUE
+  S / r* = 2.000000   S / (sqrt2 r*) = 1.414213..   S / (2 r*) = 1.000000
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE   (S^2 = 4 r*^2 EXACTLY: the square is as wide as the pinch)
+  T >= 7.534907  (exact pair (10864, -17782) , (37191570049/3443093, -61043991244/3443093))
+  S T / rho >= 5.755169   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON broken1 (results/onesq/broken1.poly)  vertices 27  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.242149147, 1.242150391]  (witness and covering)
+  saddle chords with level <= rho_hi: 5   chords with a proved deeper point on each side: 8   lowest saddle chord level 0.628492868..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.628492868..  r^2 = 727888785647464802951209/1842741090445000000000000
+    ends (-40013/1000000, -375159/500000) and (2236255667868318083/1842741090445000000, -194187266938154337/230342636305625000)
+    witness (571077/1000000, -1002113/1000000)  d^2 = 0.395625137746 > r^2 (exact)  d/r >= 1.000786
+    witness (130869/62500, 835477/1000000)  d^2 = 1.542933314684 > r^2 (exact)  d/r >= 1.976392
+  pinch #1  level 0.668074182..  r^2 = 1785292453453/4000000000000
+    ends (-85771/200000, 527999/1000000) and (-40013/1000000, -375159/500000)
+    witness (-653769/1000000, -174001/1000000)  d^2 = 0.543389891279 > r^2 (exact)  d/r >= 1.103395
+    witness (130869/62500, 835477/1000000)  d^2 = 1.542933314684 > r^2 (exact)  d/r >= 1.859297
+  pinch #2  level 0.674637288..  r^2 = 364108377161/800000000000
+    ends (851941/1000000, 29193/31250) and (624817/500000, -177579/500000)
+    witness (81951/200000, 42607/500000)  d^2 = 0.899324233025 > r^2 (exact)  d/r >= 1.405684
+    witness (130869/62500, 835477/1000000)  d^2 = 1.542933314684 > r^2 (exact)  d/r >= 1.841209
+  ... 5 further witnessed chords, levels 0.684132, 0.707922, 0.797802, 0.818930, 0.948326
+  r* = 0.628492868..  EXACT: r*^2 = 727888785647464802951209/1842741090445000000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 1  sliding families 0  (list complete)  S = 1.350763532..  S^2 = 13813164843181980608694654837714100390925328671777/7570673912091563176497462301180741785800000000000
+  S / rho in [1.087439, 1.087441]   S < sqrt2 rho: TRUE
+  S / r* = 2.149210..   S / (sqrt2 r*) = 1.519721..   S / (2 r*) = 1.074605..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.406705  (exact pair (-40013/1000000, -375159/500000) , (-85771/200000, 527999/1000000))
+  S T / rho >= 3.704586   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON broken2 (results/onesq/broken2.poly)  vertices 27  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.212784312, 1.212785526]  (witness and covering)
+  saddle chords with level <= rho_hi: 3   chords with a proved deeper point on each side: 5   lowest saddle chord level 0.703069228..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.703069228..  r^2 = 1977225362137/4000000000000
+    ends (785839/1000000, 24523/25000) and (124437/100000, -87089/250000)
+    witness (36999/125000, -24171/200000)  d^2 = 0.951176989012 > r^2 (exact)  d/r >= 1.387179
+    witness (2008787/1000000, 471979/500000)  d^2 = 1.470837016965 > r^2 (exact)  d/r >= 1.724980
+  pinch #1 (not a saddle)  level 0.831249791..  r^2 = 2763904861373/4000000000000
+    ends (820823/1000000, 629643/500000) and (124437/100000, -87089/250000)
+    witness (36999/125000, -24171/200000)  d^2 = 0.951176989012 > r^2 (exact)  d/r >= 1.173273
+    witness (2511/1250, 943963/1000000)  d^2 = 1.470845412663 > r^2 (exact)  d/r >= 1.458988
+  pinch #2 (not a saddle)  level 0.898223988..  r^2 = 201701583601/250000000000
+    ends (187233/500000, 19116/15625) and (124437/100000, -87089/250000)
+    witness (36999/125000, -24171/200000)  d^2 = 0.951176989012 > r^2 (exact)  d/r >= 1.085790
+    witness (1002951/500000, 942903/1000000)  d^2 = 1.468963293731 > r^2 (exact)  d/r >= 1.349338
+  ... 2 further witnessed chords, levels 0.944527, 0.947766
+  r* = 0.703069228..  EXACT: r*^2 = 1977225362137/4000000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 1  sliding families 0  (list complete)  S = 1.611340857..  S^2 = 79780552937047694495648133680199793188693525872352748023877/30727144542610598352856398259394257184052969025000000000000
+  S / rho in [1.328628, 1.328630]   S < sqrt2 rho: TRUE
+  S / r* = 2.291866..   S / (sqrt2 r*) = 1.620594..   S / (2 r*) = 1.145933..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 2.891963  (exact pair (-25107/250000, -505969/500000) , (-110643/250000, 516091/1000000))
+  S T / rho >= 3.842343   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON broken3 (results/onesq/broken3.poly)  vertices 25  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.249279206, 1.249280457]  (witness and covering)
+  saddle chords with level <= rho_hi: 3   chords with a proved deeper point on each side: 10   lowest saddle chord level 0.683342761..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.683342761..  r^2 = 288664977579691397622921/618182774600000000000000
+    ends (-108351/250000, 53379/100000) and (-90696600259194801/154545693650000000, -127384749016558557/154545693650000000)
+    witness (-427653/500000, -49/625)  d^2 = 0.524129418707 > r^2 (exact)  d/r >= 1.059450
+    witness (2105147/1000000, 801009/1000000)  d^2 = 1.560698066028 > r^2 (exact)  d/r >= 1.828187
+  pinch #1 (not a saddle)  level 0.683390766..  r^2 = 373618351597/800000000000
+    ends (-108351/250000, 53379/100000) and (-602957/1000000, -411217/500000)
+    witness (-427653/500000, -49/625)  d^2 = 0.524129418707 > r^2 (exact)  d/r >= 1.059376
+    witness (2105147/1000000, 801009/1000000)  d^2 = 1.560698066028 > r^2 (exact)  d/r >= 1.828059
+  pinch #2 (not a saddle)  level 0.708854757..  r^2 = 2009900268281/4000000000000
+    ends (-108351/250000, 53379/100000) and (-1327/6250, -34663/40000)
+    witness (-427653/500000, -49/625)  d^2 = 0.524129418707 > r^2 (exact)  d/r >= 1.021320
+    witness (2105147/1000000, 801009/1000000)  d^2 = 1.560698066028 > r^2 (exact)  d/r >= 1.762390
+  ... 7 further witnessed chords, levels 0.712311, 0.712697, 0.719482, 0.843867, 0.844016, 0.850865, 0.972560
+  r* = 0.683342761..  EXACT: r*^2 = 288664977579691397622921/618182774600000000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 1  sliding families 0  (list complete)  S = 1.508724915..  S^2 = 461823309664631713336624917125992970603306902253496241/202887702699141968250688257400707735350529000000000000
+  S / rho in [1.207675, 1.207677]   S < sqrt2 rho: TRUE
+  S / r* = 2.207859..   S / (sqrt2 r*) = 1.561192..   S / (2 r*) = 1.103929..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.144169  (exact pair (-108351/250000, 53379/100000) , (-90696600259194801/154545693650000000, -127384749016558557/154545693650000000))
+  S T / rho >= 3.797134   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON best_gap_40 (results/gap/best_gap_40.poly)  vertices 40  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [15.470227957, 15.470243428]  (witness and covering)
+  saddle chords with level <= rho_hi: 7   chords with a proved deeper point on each side: 13   lowest saddle chord level 6.192686585..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 6.192686585..  r^2 = 766987342841/20000000000
+    ends (-75261/20000, -145513/25000) and (99287/12500, -177493/100000)
+    witness (50977/12500, -1831291/200000)  d^2 = 39.830783845625 > r^2 (exact)  d/r >= 1.019131
+    witness (-2371541/100000, -22549/4000)  d^2 = 237.194501687559 > r^2 (exact)  d/r >= 2.486985
+  pinch #1  level 6.194197346..  r^2 = 191840403841/5000000000
+    ends (-75261/20000, -145513/25000) and (-782143/100000, 294213/50000)
+    witness (64741/1000000, 32232/15625)  d^2 = 76.794874589245 > r^2 (exact)  d/r >= 1.414754
+    witness (-23403343/1000000, -514221/100000)  d^2 = 239.300377172292 > r^2 (exact)  d/r >= 2.497391
+  pinch #2  level 6.198853782..  r^2 = 3074063057/80000000
+    ends (389191/100000, 497319/50000) and (-782143/100000, 294213/50000)
+    witness (-531123/200000, 5091203/250000)  d^2 = 67.858791706152 > r^2 (exact)  d/r >= 1.328898
+    witness (-3028883/125000, -1291049/200000)  d^2 = 233.735176259935 > r^2 (exact)  d/r >= 2.466326
+  ... 10 further witnessed chords, levels 6.200808, 6.222737, 6.277468, 6.293591, 6.412738, 6.648330, 6.695033, 7.176985, 7.624027, 8.444212
+  r* = 6.192686585..  EXACT: r*^2 = 766987342841/20000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 12.402601698..  S^2 = 6221210723977320977180172809684078305807438861857806777/40443554544184431019702014292527787808273405000000000
+  S / rho in [0.801706, 0.801708]   S < sqrt2 rho: TRUE
+  S / r* = 2.002782..   S / (sqrt2 r*) = 1.416180..   S / (2 r*) = 1.001391..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.534279  (exact pair (2496501/100000, -706987/100000) , (339160068138417397/13181793079780000, -468693403600180903/65908965398900000))
+  S T / rho >= 2.833456   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON best_gap_41 (results/gap/best_gap_41.poly)  vertices 41  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [17.804470307, 17.804488113]  (witness and covering)
+  saddle chords with level <= rho_hi: 4   chords with a proved deeper point on each side: 12   lowest saddle chord level 6.806078953..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 6.806078953..  r^2 = 1852908428709/40000000000
+    ends (42549/5000, -73469/50000) and (-17781/4000, -14119/2500)
+    witness (-26018491/1000000, -3383963/500000)  d^2 = 316.999147339561 > r^2 (exact)  d/r >= 2.615965
+    witness (3991763/1000000, -4471497/500000)  d^2 = 56.222540199465 > r^2 (exact)  d/r >= 1.101687
+  pinch #1  level 6.807189179..  r^2 = 370702596181/8000000000
+    ends (42549/5000, -73469/50000) and (27149/6250, 229839/20000)
+    witness (6603763/500000, 1270991/200000)  d^2 = 78.150573743104 > r^2 (exact)  d/r >= 1.298668
+    witness (-26018491/1000000, -3383963/500000)  d^2 = 316.999147339561 > r^2 (exact)  d/r >= 2.615539
+  pinch #2  level 6.812878836..  r^2 = 37132254433/800000000
+    ends (-431773/50000, 731787/100000) and (-17781/4000, -14119/2500)
+    witness (-26018491/1000000, -3383963/500000)  d^2 = 316.999147339561 > r^2 (exact)  d/r >= 2.613354
+    witness (-60071/1000000, 1463489/500000)  d^2 = 92.753177456705 > r^2 (exact)  d/r >= 1.413623
+  ... 9 further witnessed chords, levels 6.816985, 7.001685, 7.438681, 7.444575, 7.466744, 7.600196, 7.610300, 7.707339, 7.949480
+  r* = 6.806078953..  EXACT: r*^2 = 1852908428709/40000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 7  sliding families 0  (list complete)  S = 13.638360505..  S^2 = 19792039921785543742613261729943915572353161864350038633/106406026610426181921106527475266638960896090000000000
+  S / rho in [0.766006, 0.766008]   S < sqrt2 rho: TRUE
+  S / r* = 2.003849..   S / (sqrt2 r*) = 1.416935..   S / (2 r*) = 1.001924..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 6.174385  (exact pair (70537/6250, -871391/50000) , (8714734900288703/782521969662500, -54163908903864011/3130087878650000))
+  S T / rho >= 4.729621   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON cand_b (results/sqrt2n/cand_b.poly)  vertices 25  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.201399445, 1.201400647]  (witness and covering)
+  saddle chords with level <= rho_hi: 4   chords with a proved deeper point on each side: 6   lowest saddle chord level 0.614160746..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.614160746..  r^2 = 147401014256736399721/390783628061767578125
+    ends (-222481/500000, 516197/1000000) and (-473246275806997837/800324870270500000, -1125855588548779183/1600649740541000000)
+    witness (-353/100, 761/2000)  d^2 = 0.527084505246 > r^2 (exact)  d/r >= 1.182110
+    witness (2007737/1000000, 940961/1000000)  d^2 = 1.441828217007 > r^2 (exact)  d/r >= 1.955125
+  pinch #1 (not a saddle)  level 0.666968233..  r^2 = 355877299073/800000000000
+    ends (-222481/500000, 516197/1000000) and (-74819/1000000, -765357/1000000)
+    witness (-3382977/1000000, 89329/250000)  d^2 = 0.519127386587 > r^2 (exact)  d/r >= 1.080268
+    witness (401719/200000, 946363/1000000)  d^2 = 1.442771938592 > r^2 (exact)  d/r >= 1.800916
+  pinch #2  level 0.675347835..  r^2 = 2956515644236240127898649/6482240753000000000000000
+    ends (-74819/1000000, -765357/1000000) and (2060407651114539013/1620560188250000000, -1062579352978063009/1620560188250000000)
+    witness (617331/1000000, -1095481/1000000)  d^2 = 0.472841950099 > r^2 (exact)  d/r >= 1.018193
+    witness (502183/250000, 947223/1000000)  d^2 = 1.442923180001 > r^2 (exact)  d/r >= 1.778664
+  ... 3 further witnessed chords, levels 0.695625, 0.899556, 0.949507
+  r* = 0.614160746..  EXACT: r*^2 = 147401014256736399721/390783628061767578125  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 1.393000181..  S^2 = 109976617386980651088837070641436456554939877714387385452757/56675845997920913798661543601897933842317114190250000000000
+  S / rho in [1.159480, 1.159482]   S < sqrt2 rho: TRUE
+  S / r* = 2.268136..   S / (sqrt2 r*) = 1.603814..   S / (2 r*) = 1.134068..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 3.388119  (exact pair (-74819/1000000, -765357/1000000) , (-222481/500000, 516197/1000000))
+  S T / rho >= 3.928457   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON cand_c1 (results/sqrt2n/cand_c1.poly)  vertices 26  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.222198640, 1.222199863]  (witness and covering)
+  saddle chords with level <= rho_hi: 5   chords with a proved deeper point on each side: 10   lowest saddle chord level 0.618981904..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.618981904..  r^2 = 192776312156684049811161/503150330770250000000000
+    ends (21683/500000, -723843/1000000) and (257749624226798663/201260132308100000, -1537586189025156663/2012601323081000000)
+    witness (648901/1000000, -25239/25000)  d^2 = 0.388732049397 > r^2 (exact)  d/r >= 1.007273
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.974529
+  pinch #1  level 0.622818067..  r^2 = 1754542072088665801976241/4523154072004000000000000
+    ends (-820241/200000, 1212777/1000000) and (-12276538115423312563/2826971295002500000, -52218472067654847/5653942590005000000)
+    witness (-5016993/1000000, 1012791/1000000)  d^2 = 0.760271002684 > r^2 (exact)  d/r >= 1.399983
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.962367
+  pinch #2  level 0.640100508..  r^2 = 3428900082517702268529/8368709376250000000000
+    ends (-40811/100000, 524267/1000000) and (-5118155480560933/16737418752500000, -25167675018355573/33474837505000000)
+    witness (-5016993/1000000, 1012791/1000000)  d^2 = 0.760271002684 > r^2 (exact)  d/r >= 1.362184
+    witness (2061761/1000000, 26709/31250)  d^2 = 1.493768349917 > r^2 (exact)  d/r >= 1.909384
+  ... 7 further witnessed chords, levels 0.643008, 0.663628, 0.665974, 0.727106, 0.749720, 0.819830, 0.939473
+  r* = 0.618981904..  EXACT: r*^2 = 192776312156684049811161/503150330770250000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 3  sliding families 0  (list complete)  S = 1.332234708..  S^2 = 611508030192471064286838200738721000701289812752606029109/344540814576019559306962938565885125815249550612500000000
+  S / rho in [1.090030, 1.090032]   S < sqrt2 rho: TRUE
+  S / r* = 2.152299..   S / (sqrt2 r*) = 1.521905..   S / (2 r*) = 1.076149..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 4.304718  (exact pair (-251881/500000, -23991/31250) , (-40811/100000, 524267/1000000))
+  S T / rho >= 4.692273   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+POLYGON quick_6_best (results/sqrt2n/quick_6_best.poly)  vertices 39  simple yes (exact)  exactly parallel edge pairs 0
+  rho in [1.186943619, 1.186944807]  (witness and covering)
+  saddle chords with level <= rho_hi: 4   chords with a proved deeper point on each side: 19   lowest saddle chord level 0.581642376..
+  saddle chords below the lowest witnessed chord (and below rho_lo) without witnesses: 0   witnessed non-saddle chords below the lowest saddle chord: 0 (the characterisation of the note predicts 0)
+  pinch #0  level 0.581642376..  r^2 = 851924510550528580224081/2518193122202000000000000
+    ends (-136193/250000, 21497/50000) and (-493576165589150453/1259096561101000000, -910667495660346311/1259096561101000000)
+    witness (-286347/200000, -29483/250000)  d^2 = 0.526459449357 > r^2 (exact)  d/r >= 1.247459
+    witness (995687/500000, 101367/100000)  d^2 = 1.408834258520 > r^2 (exact)  d/r >= 2.040675
+  pinch #1 (not a saddle)  level 0.582082016..  r^2 = 34128514804042172793409/100727724888080000000000
+    ends (-181343/200000, 382881/1000000) and (-9491519666062991/12590965611010000, -485508416676907177/629548280550500000)
+    witness (-1476449/1000000, -12023/200000)  d^2 = 0.519202116230 > r^2 (exact)  d/r >= 1.237895
+    witness (1991481/1000000, 126739/125000)  d^2 = 1.408654572528 > r^2 (exact)  d/r >= 2.039003
+  pinch #2 (not a saddle)  level 0.591423030..  r^2 = 69956240229/200000000000
+    ends (-136193/250000, 21497/50000) and (-44909/250000, -347569/500000)
+    witness (-306957/200000, 8049/500000)  d^2 = 0.510430834644 > r^2 (exact)  d/r >= 1.208009
+    witness (995687/500000, 101367/100000)  d^2 = 1.408834258520 > r^2 (exact)  d/r >= 2.006927
+  ... 16 further witnessed chords, levels 0.615872, 0.617598, 0.642598, 0.650147, 0.677355, 0.677753, 0.688640, 0.698249, 0.711375, 0.781943, 0.784042, 0.809313, 0.838075, 0.915135, 0.931083, 0.931454
+  r* = 0.581642376..  EXACT: r*^2 = 851924510550528580224081/2518193122202000000000000  (upper bound proved by the witnesses; lower bound: lowest saddle chord, by the note's pinch characterisation)
+  inscribed squares 1  sliding families 0  (list complete)  S = 1.356941158..  S^2 = 57564203371604900954032841810909422240778934448557644809/31262986818557949365701841787760440313794578000000000000
+  S / rho in [1.143221, 1.143223]   S < sqrt2 rho: TRUE
+  S / r* = 2.332947..   S / (sqrt2 r*) = 1.649643..   S / (2 r*) = 1.166473..
+  CONJECTURE 1  S >= sqrt2 r*  (compared: S^2 against 2 r*^2, exact): TRUE
+  REMARK 3      S >= min(sqrt2 rho, 2 r*): TRUE
+  T >= 4.119889  (exact pair (-3010227/8000000, -1153899/1600000) , (-136193/250000, 21497/50000))
+  S T / rho >= 4.709947   CONJECTURE 3 (sharp)  S >= sqrt2 rho / T  (compared: S^2 T_lo^2 against 2 rho_hi^2): TRUE
+
+TABLE
+| polygon | n | rho in | r* | S | S/rho in | S/(sqrt2 r*) | Conj. 1: S >= sqrt2 r* | Remark 3: S >= min(sqrt2 rho, 2 r*) | Conj. 3: S >= sqrt2 rho/T |
+|---|---|---|---|---|---|---|---|---|---|
+| nonarrow_26b | 26 | [1.241547, 1.241549] | 0.627836.. | 1.348666.. | [1.086277, 1.086280] | 1.518949.. | TRUE | TRUE | TRUE |
+| nonarrow_26a | 26 | [1.222198, 1.222200] | 0.618981.. | 1.332234.. | [1.090030, 1.090032] | 1.521905.. | TRUE | TRUE | TRUE |
+| nonarrow_25 | 25 | [1.201399, 1.201401] | 0.614160.. | 1.393000.. | [1.159480, 1.159482] | 1.603814.. | TRUE | TRUE | TRUE |
+| descent_41 | 41 | [17788.799285, 17788.817075] | 6793.557867.. | 13587.115735.. | [0.763800, 0.763802] | 1.414213.. | TRUE | TRUE | TRUE |
+| broken1 | 27 | [1.242149, 1.242151] | 0.628492.. | 1.350763.. | [1.087439, 1.087441] | 1.519721.. | TRUE | TRUE | TRUE |
+| broken2 | 27 | [1.212784, 1.212786] | 0.703069.. | 1.611340.. | [1.328628, 1.328630] | 1.620594.. | TRUE | TRUE | TRUE |
+| broken3 | 25 | [1.249279, 1.249281] | 0.683342.. | 1.508724.. | [1.207675, 1.207677] | 1.561192.. | TRUE | TRUE | TRUE |
+| best_gap_40 | 40 | [15.470227, 15.470244] | 6.192686.. | 12.402601.. | [0.801706, 0.801708] | 1.416180.. | TRUE | TRUE | TRUE |
+| best_gap_41 | 41 | [17.804470, 17.804489] | 6.806078.. | 13.638360.. | [0.766006, 0.766008] | 1.416935.. | TRUE | TRUE | TRUE |
+| cand_b | 25 | [1.201399, 1.201401] | 0.614160.. | 1.393000.. | [1.159480, 1.159482] | 1.603814.. | TRUE | TRUE | TRUE |
+| cand_c1 | 26 | [1.222198, 1.222200] | 0.618981.. | 1.332234.. | [1.090030, 1.090032] | 1.521905.. | TRUE | TRUE | TRUE |
+| quick_6_best | 39 | [1.186943, 1.186945] | 0.581642.. | 1.356941.. | [1.143221, 1.143223] | 1.649643.. | TRUE | TRUE | TRUE |

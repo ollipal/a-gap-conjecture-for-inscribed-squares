@@ -1,0 +1,21 @@
+## flared L (neck-idea) [rev]  n = 6  squares 4 (cyclic 3, families 1)  labellings 12  r = 0.908901080 (r <= rho proved by bridgex), rho <= 0.910849891
+NOT GENERIC: square 1 has a corner at a vertex
+NOT GENERIC: sliding families of squares
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 0, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001815 r = 0.999672 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) squares with no rho-small labelling (rho-large, exact): 3; with a neighbouring pair of reach >= rho_hi (exact): 3
+(K-min)   sq0: side^2 = 5199028926677/1082515393600 (side 2.411168 r), largest reach of a neighbouring pair 3.2103 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 401750586881/182982895225 (side 1.630258 r), largest reach of a neighbouring pair 3.2011 rho_hi: NON-LOCAL (exact)
+(K-min)   sq3: side^2 = 3927183508897/1810552263200 (side 1.620386 r), largest reach of a neighbouring pair 2.4121 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis NOT GENERIC; rho-large squares 3
+bridgex: T = 0, B = 0; r-small labellings 0; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): ; reach <= 0.0000 r
+SATURATION: rounds 0; stable yes; other trapezoids in the raised region: none (certified); boxes 0; fat tubes failed 0, smallest fat radius inf
+FINAL LOOP: nothing taken in: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+Theorem 7 data: interior point c of exact depth >= 1.0018 r; W_c at the ends of taken-in arcs: (none)
+  closing side b along taken-in arcs <= 0.0000 r; 2 depth(c) >= 2.0036 r: nothing taken in
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: NOT GENERIC
+time 0.1 s

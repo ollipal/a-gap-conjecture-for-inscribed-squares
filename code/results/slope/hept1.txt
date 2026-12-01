@@ -1,0 +1,15 @@
+== hept1: 7 vertices, simple; samples per stretch 48
+Area = 14.095500 (exact rational); rho^2 in [1.178460, 1.178695] (proved); Area/(pi rho^2) = 3.8073; squares (exact enumerator): 1
+thin chords: 2 (even); candidates tested exactly: all
+components: 1 arcs, 0 loops; undecided paths 0, undecided loops 0, pairing failures 0; every square on exactly one component: yes
+exact checks at 289 samples: duality A_0 + A_1 = Area fails 0; derivative identity dA/dtheta = R^2 (rational functions, 288 samples) fails 0; monotone (Delta x > 0 and Delta A > 0 on every branch) fails 0; samples with k != 0: 0
+floating diagnostic (unconfirmed): finite difference Delta A / Delta theta leaves the interval of the two end values of R^2 by at most 0.000e0 (relative) over 576 pairs
+Gamma: 2 branches (monotone in theta, both readings); crossings certified by exact samples and monotonicity: 0 (each an odd number of crossings in its window, counted as one); undecided windows flanked by equal order (0 or 2 crossings): 0; undecided at a common end (expected: common node or fold): 0; undecided at an end, unexplained: 0; crossings within 1e-6 of pi/2 (floating): 0; further crossings proposed by floating linear interpolation inside undecided windows, NOT in the graph (unconfirmed; cusp-adjacent pairs excluded): 0
+selection graph: 4 nodes, acyclic: true; order ties of stations on a branch (floating order): 0
+SELECTIONS (monotone continuous paths in Gamma from (0,0) to (pi,Area), switching only at crossings): 2  [all crossings decided at the sampling resolution; uniqueness of the crossing inside each window is not certified]
+  labelled squares at theta = pi/2 (value, slope = R^2 = side^2/2; left and right slopes are equal unless a crossing sits at pi/2):
+   sq#   A/Area        A/(pi rho^2)  slope/rho^2   selections through it   admissible (A >= Area/2)
+     0   0.162991947      0.62056     1.897040                        1   no
+     0   0.837008053      3.18673     1.897040                        1   yes
+  mean slope Area/pi = 3.80729 rho^2.  MIN over selections of the slope at pi/2: 1.897040 rho^2;  over selections with value >= Area/2: 1.897040 rho^2
+SROW	hept1	7	1	1/0	2	0	0	0	0	2	1.897040	1.897040	3.80729	checks ok

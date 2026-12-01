@@ -1,0 +1,7 @@
+POLYGON hept1  vertices 7  squares 1  sliding families 0   Area/(pi rho^2) = 3.8073   rho in [1.085568858, 1.085677415] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     1.94784   3.99491 0.1629919     0.62056      A     1   1   1  +0.1629919  0.03888
+WROW	hept1	0	F	1.947840	3.994906	0.16299195	0.620557	A	1	1	1	0.16299195	0.038884
+  largest dist among the 1 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 0.62056 (> 1/2 PROVED), W = 1, mu/rho = 3.99491
+WPOLY	hept1	7	1	1	0	0	0.620557	A	1	3.994906	0.162992	top_is_cyclic

@@ -1,0 +1,147 @@
+% gap_m08_hubs.tex -- main part, Section 8: the hub families and the constant.
+\section{The conjecture for the families $H(m)$ and $P(m)$, and an upper bound for the constant}\label{sec:hubs}
+
+The polygons $H(m)$ and $P(m)$ of Section~\ref{sec:earlier} are the examples in which the
+largest inscribed square stays bounded while the inradius grows without bound.
+For them Conjecture~\ref{conj:sharp} holds for every real $m\ge28$,
+respectively $m\ge6$, at once, by an
+argument that uses none of Sections~\ref{sec:elem} to~\ref{sec:point}: no
+special trapezoids, no loop and no parity. The proofs are computations in
+exact rational arithmetic. The area of the polygon bounds its inradius, and
+the square at the hub has neighbouring corners between which both arcs of the
+polygon run round a room.
+
+\begin{lemma}[Area and two far points]\label{hub:far}
+Let $J$ be a Jordan curve with inradius $\rho$ that bounds a region of area
+$A$.
+\begin{enumerate}
+\item $\rho^2\le A/\pi<A/3$.
+\item Let $a,b\in J$, $a\ne b$, and suppose that each of the two arcs of $J$
+between $a$ and $b$ contains a point $x$ with $3\,|x-a|^2>A$. Then
+$\reach(a,b)>\sqrt{A/3}>\rho$. If $a$ and $b$ are neighbouring corners of an
+inscribed square, that square is non-local, and its side is at least $g(J)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An inscribed disc, of area $\pi\rho^2$, lies in the region bounded by $J$.
+(2) $\reach(a,b)$ is the smaller of the two maxima of $|x-a|$ over the two
+arcs, and each maximum exceeds $\sqrt{A/3}$. The rest is
+Remark~\ref{rem:nonlocal}.
+\end{proof}
+
+The vertices and sides of $H(m)$ and $P(m)$ are numbered as in
+Table~\ref{sm:tabhub}; vertex $i$ is $m\,(x_i,y_i)+(d_i,e_i)$ with integers
+$x_i,y_i,d_i,e_i$.
+
+\begin{theorem}[$H(m)$; computer-assisted]\label{hub:H}
+For every real $m\ge28$ the polygon $H(m)$ is simple, and the square with
+corners
+\[
+\Bigl(\tfrac{19576}{1551},\,15\Bigr),\quad
+\Bigl(\tfrac{61822}{1551},\,-\tfrac{23675}{1551}\Bigr),\quad
+\Bigl(\tfrac{108762}{1551},\,\tfrac{18571}{1551}\Bigr),\quad
+\Bigl(\tfrac{66516}{1551},\,\tfrac{65511}{1551}\Bigr),
+\]
+of side $\sqrt{3988088116}/1551=40.7165\ldots$, is inscribed in it: the corners
+lie in the open sides $0$, $6$, $11$, $11$ and are met in this order
+along the polygon. This square is non-local: for three of its four pairs of
+neighbouring corners $a,b$,
+\[
+\reach(a,b)>\sqrt{\operatorname{Area}(H(m))/3}>\rho(H(m)).
+\]
+Hence $S(H(m))\ge g(H(m))$ for every real $m\ge28$.
+\end{theorem}
+
+\begin{theorem}[$P(m)$; computer-assisted]\label{hub:P}
+For every real $m\ge6$ the polygon $P(m)$ is simple and has an inscribed square
+whose corners lie in the open sides $1$, $5$, $8$, $10$ and are met in
+this order along the polygon; and this square is non-local: three of its four
+pairs of neighbouring corners, taken in a suitable order $(a,b)$, have
+$\reach(a,b)>\sqrt{\operatorname{Area}(P(m))/3}>\rho(P(m))$. Hence
+$S(P(m))\ge g(P(m))$ for every real $m\ge6$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{hub:H} and~\ref{hub:P}]
+The proof is a computation in exact rational arithmetic (program
+\file{hubproof}; result files in \file{results/hubproof/}). Every
+quantity is a polynomial or a rational function of $m$ with rational
+coefficients, and every condition is the statement that a polynomial
+$f\in\mathbb Q[m]$ has no zero on a half-line $[m_0,\infty)$ and a given sign
+there. This is decided exactly: $f(m_0)\ne0$ is evaluated, and the number of
+distinct real zeros of $f$ in $(m_0,\infty)$ is the difference of the numbers
+of sign changes of a Sturm chain of $f$ at $m_0$ and at $+\infty$, which is
+valid also when $f$ has multiple zeros, because $f(m_0)\ne0$.
+
+For $m_0=28$ and the table of $H(m)$, and for $m_0=6$ and the table of $P(m)$,
+the program verifies four groups of conditions, which are listed in full in
+Appendix~\ref{app:C}, Section~\ref{hub:details}:
+\begin{enumerate}
+\item the polygon is simple (a sign condition for each pair of non-adjacent
+sides, $104$ pairs for $H(m)$ and $65$ for $P(m)$, and for each three
+consecutive vertices);
+\item the square with corners on the lines of the four named sides, found by
+Cramer's rule, is nondegenerate, has each corner in its open side, and
+has its corners in the stated order along the polygon;
+\item twice the area is $255m^2-412m+7648$ for $H(m)$ and $252m^2+127m+117$
+for $P(m)$, and positive;
+\item for each of the three pairs of neighbouring corners $a,b$ named in
+Section~\ref{hub:details}, each of the two arcs of the polygon between them
+contains a vertex $v$ with $3\,|v-a|^2-\operatorname{Area}>0$ for all
+$m\ge m_0$.
+\end{enumerate}
+By Lemma~\ref{hub:far} the square is non-local and its side is at least $g$.
+\end{proof}
+
+These two theorems do not depend on Theorems~\ref{sm:hub}
+and~\ref{sm:rooms}, and they use nothing about the number of inscribed
+squares. By Theorems~\ref{sm:hub} and~\ref{sm:rooms}, for the values of $m$
+treated there (the integers $m\ge135$ and the real $m\ge12711$ for $H(m)$;
+the real $m\ge171$ and $m\in\{20,40,80,100\}$ for $P(m)$) the
+square of Theorem~\ref{hub:H} is the largest inscribed square of $H(m)$ and the
+square of Theorem~\ref{hub:P} is the only inscribed square of $P(m)$; for other
+$m$ we do not claim that. The
+bounds $28$ and $6$ are not sharp: they are where the fixed tests of the
+program first succeed for an integer start (at $m=27$ two sides of
+$H(27)$ meet, and between $5$ and $6$ a corner of the square of $P(m)$ reaches
+the end of its side), and nothing is claimed below them.
+
+Both theorems have been formalised in Lean~4 for every real $m$ in their
+range. The formal statements differ from the ones above in the definition of
+the inradius and in the way it is bounded (by half the height of the polygon,
+not by the area); the differences are listed in Section~\ref{sec:comp} and in
+Appendix~\ref{sec:lean}. The validation of the program is described in
+Section~\ref{hub:details}.
+
+\begin{proposition}[computer-assisted]\label{prop:constant}
+There is a simple $41$-gon $P$ with integer vertices and
+\[
+1\le\frac{S(P)}{g(P)}<1.00002 .
+\]
+Hence the constant in Conjecture~\ref{conj:gap} is at most $1.00002$.
+\end{proposition}
+
+\begin{proof}
+The proof is a computation in exact rational arithmetic (program \file{gapx}; result file
+\file{results/gap/descent_41_fine.txt}). The polygon, called the
+\emph{integer $41$-gon} in this paper, is listed in Section~\ref{app:poly}. It
+has seven inscribed squares, no choice of four sides leaves a one-parameter
+family of inscribed squares, and the largest has side $S=13587.1157\ldots$ Two
+of its neighbouring corners are the vertices $a=(8520,-1441)$ and
+$b=(4355,11492)$ of the polygon, so $S=|a-b|$. The inradius is enclosed by
+$\rho_-\le\rho\le\rho_+$ with $\rho_-=17788.755\ldots$ and
+$\rho_+=17788.933\ldots$ The reach of the pair $(a,b)$ is
+$21832.1\ldots\ge\rho_+$, so the pair is admissible and $g\le|a-b|=S$. A covering
+of all pairs of points on different sides by $3698$ cells shows that every
+such pair at distance less than $13586.9798$ has reach less than
+$\rho_-\le\rho$; for two points on one side the reach equals the distance,
+which is then less than $\rho_-$; so
+$g\ge13586.9798$ and $S/g<1.00002$. (The program is run with
+\texttt{--eps 1/100000}. A coarser covering, by $3438$ cells,
+gives $S/g<1.0011$; report in
+\file{results/attack2/proved_F51_descent_from_41gon.txt}.)
+\end{proof}
+
+The computation does not decide whether $S=g$ for this polygon. We know of
+no polygon for which $S<g$ is proved, and of none for which $S=g$ is
+proved.

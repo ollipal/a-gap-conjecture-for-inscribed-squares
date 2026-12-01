@@ -1,0 +1,229 @@
+% gap_x_point.tex -- material moved from the main part (Sections 7 and 8) in the wording pass.
+\subsection{Proofs for the dichotomy at an interior point}\label{wind:moreproofs}
+
+This subsection contains the proof of Lemma~\ref{wind:basic}, the proof of part (2) of the point law
+(Theorem~\ref{wind:point}) and the proof of Lemma~\ref{fail:inside}, which
+are stated in Section~\ref{sec:point}, with a lemma on the disc inscribed in a
+special trapezoid, an example and a corollary. The notation is that of
+Section~\ref{sec:point}.
+
+\begin{proof}[Proof of Lemma~\ref{wind:basic}]
+(1) The closed curve depends continuously on the pair, and it avoids $c$ as
+long as $c$ is not on the chord, because the arc lies on $P$. (2) $c$ lies on
+the segment and both ends are on $P$. (3) As cycles, the two closed curves add
+up to $P$: the chord is traversed once in each direction. (4) The chord lies in
+$C$ too. If $c\notin C$, a line separates $c$ from the curve. If $c$ is an
+extreme point of $C$, some ray from $c$ meets $C$ only in $c$, and $c$ is not
+on the curve: not on the arc, which is on $P$, and not on the chord, where it
+could only be an end point. So that ray does not meet the curve, and the
+winding number is $0$. (5) By (4), applied to the short arc and its closed
+curve, $w=0$; then (3). When $u\to1$ the short arc shrinks to a point of $P$
+uniformly, so for $u>1-\eta$ the short arc and the chord lie in a disc about a
+point of $P$ of radius less than $\operatorname{dist}(c,P)$. (6) For a point
+$z\ne x$ of $A(x,y)$ the point $c$ lies on $[x,z]$ exactly when $z$ is on that
+ray. So the pairs $(x,z)$, $z\in A(x,y)\setminus\{x\}$, form a connected set
+outside $\Delta_c$; for $z$ near $x$ the arc $A(x,z)$ lies in a small disc
+about $x$ that does not contain $c$, and $W_c(x,z)=0$ by (4). Now (1).
+\end{proof}
+
+\begin{theorem}[Point law for almost every point]\label{wind:point2}
+Let $P$ be a simple $n$-gon, $n\ge5$, in general position.
+Let $c$ be a point not on $P$ and on no side of a cyclic square, such that the special trapezoids of convex type with $c$ on the short
+base are finitely many and at each of them $W_c$ takes values of different
+parity on the two sides along the curve of special trapezoids; let $T_c$ be
+their number. Then
+\[
+N_c+T_c\equiv1\pmod2\quad\text{for }c\in D,\qquad
+N_c+T_c\equiv0\pmod2\quad\text{for }c\text{ outside }P .
+\]
+The same holds with the special trapezoids of both types counted. The
+condition on $c$ holds for all $c$ outside a set of measure zero.
+\end{theorem}
+
+\begin{proof}
+Let $c\in D$ and let $\Omega$ be the set of pairs outside $\Delta_c$ with
+$W_c$ even, as in the proof of (1); it is open, its boundary lies in
+$\Delta_c$, and it contains no pair with $u>1-\eta$.
+Proposition~\ref{wind:region}(2) gives that the number of marked squares
+with $W_c$ even has the parity of $T_c$; by Lemma~\ref{wind:count} it has the
+parity of $N-N_c$, and $N$ is odd. For $c$ outside $P$ take instead the set of
+pairs with $W_c$ odd; near $u=1$ now $W_c=0$, so this set also contains no
+pair with $u>1-\eta$, and a square contributes an odd number of markings with
+$W_c$ odd exactly when it surrounds $c$; so $N_c\equiv T_c$. The crossed type
+adds an even number.
+
+For the last statement consider, on each of the finitely many pieces of the
+curve $Z$ on which the four corners stay on fixed sides, the map
+$(s,\lambda)\mapsto(1-\lambda)\,x_4(s)+\lambda\,x_1(s)$, $0\le\lambda\le1$, where
+$s$ is a parameter on the piece; it is
+smooth on a set of dimension $2$. For a point $c$ at positive distance from
+$P$ the set of $(s,\lambda)$ mapped to $c$ is compact, because where $t_4\to0$ the
+bases are short and close to $P$ (Theorem~\ref{el:structure}(3)). By Sard's
+theorem almost every $c$ is a regular value of all these maps; if moreover $c$
+is not on a side of a square and not on the base of one of the finitely many
+special trapezoids with a corner at a vertex, the preimage of $c$ is finite and
+at each of its points the base passes over $c$ with non-zero speed, so that
+$W_c$ changes by $\pm1$.
+\end{proof}
+
+In terms of a picture, Theorem~\ref{wind:point2} says the following. For a
+polygon as in the theorem, the $N$ open squares and the strips swept by the
+short bases of the special trapezoids of convex type cover almost every point
+of the interior of $P$ an odd number of times and almost every point outside an even
+number of times; in the interior of $P$ the set of points with $T_c$ even is, up to a set
+of measure zero, the set of points that lie in an odd number of the squares.
+The identity cannot give a bound better than the squares that exist.
+
+
+\begin{lemma}[Tangent disc]\label{fail:disc}
+A special trapezoid of convex type, with sides $a,a,a$ and short base $b=qa$,
+contains an open disc of radius
+\[
+r_Y=\frac a2\sqrt{\frac{1+q}{3-q}}\,,\qquad\text{and }b<2r_Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x_1=(b/2,0)$, $x_4=(-b/2,0)$, $x_2=(a/2,h)$, $x_3=(-a/2,h)$, with
+$h^2=a^2-(a-b)^2/4=\frac{a^2}4(3-q)(1+q)$. The disc tangent to the long base
+and to the two legs has its centre on the axis at height $h-r$, and the
+distance from that point to a leg is $\bigl(hb/2+\frac{a-b}2(h-r)\bigr)/a$;
+equating it to $r$ gives $r=h/(3-q)=r_Y$. It lies in the trapezoid because
+$2r_Y\le h$ for $q\le1$. And $b<2r_Y$ is $q^2(3-q)<1+q$, that is
+$(q-1)(-q^2+2q+1)<0$, which holds for $0<q<1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{fail:inside}]
+Use the coordinates of the proof of Lemma~\ref{fail:disc}, so that $H=\{y>0\}$, and let
+$c=(e,0)$. The ends $x_4,x_1$ of the base are points of $J$, at distance at
+least $d$ from $c$; so $b\ge2d$ and $|e|\le b/2-d$. Also $h^2=a^2-(a-b)^2/4
+>3a^2/4$ and $a>b\ge2d$, so $h>\sqrt3\,d$. At height $0<y<h$ the open
+trapezoid is the interval $|x|<b/2+y(a-b)/(2h)$.
+
+(1) Let $|z-c|\le d$ and $z_y>0$. Then $|z_x|\le|e|+d\le b/2$, and
+$z_y\le d<h$; so $z$ is in the open trapezoid.
+
+(2) Suppose no nearest point of $c$ is in $\Pi$. Then all of them lie in
+$\{y\le0\}$, and a convex combination of them that equals $c$, a point of the
+line $y=0$, has all its weight on that line. The points of the line at
+distance $d$ from $c$ are $(e\pm d,0)$; $c$ is in the hull only if both
+occur, and they lie in $[x_4,x_1]$ because $|e|\le b/2-d$.
+
+(3) Here $d=\rho$. For small $\varepsilon>0$ let $c'=c+(0,\varepsilon)$ and
+let $K_\varepsilon$ be the closed disc of radius $\rho$ about $c'$. For
+$q\in K_\varepsilon$ we have $|q-c|^2=|q-c'|^2+2\varepsilon q_y-\varepsilon^2
+\le\rho^2+2\varepsilon q_y-\varepsilon^2$; so a point $q\in K_\varepsilon$
+with $q_y<\varepsilon/2$ lies in the open disc $B(c,\rho)$, which contains no
+point of $J$. A point $q\in K_\varepsilon$ with $q_y\ge\varepsilon/2$ has
+$|q_x|\le|e|+\rho\le b/2$ and $\varepsilon/2\le q_y\le\rho+\varepsilon<h$, so
+it lies in the open trapezoid. If $J$ did not meet $K_\varepsilon$, then
+$K_\varepsilon$, which is connected and contains points of $B(c,\rho)$, would
+lie in the interior of $J$, and $c'$ would be an interior point at distance more than $\rho$
+from $J$. So $J$ has a point $q_\varepsilon$ in $K_\varepsilon\cap
+\{y\ge\varepsilon/2\}$, a point of the open trapezoid. For $\varepsilon\to0$
+a limit point $p$ of the $q_\varepsilon$ is a point of $J$ with $|p-c|\le\rho$,
+hence $=\rho$, and $p_y\ge0$. If no nearest point is in $\Pi$, then $p$ is on
+the line of the base, so $p$ is $u$ or $v$.
+\end{proof}
+
+Part (1) and part (2) use no maximality: (1) is a fact about a trapezoid and
+any point of its base at distance at least $d$ from both ends. In (3) the
+point $p$ itself may lie on the line of the base; what is claimed is a
+sequence of points of $J$ in the open trapezoid that converges to it. Outside
+the second case of (2), part (1) is the stronger statement, since the nearest
+point itself is in the open trapezoid.
+
+\begin{example}\label{fail:example}
+The second case of Lemma~\ref{fail:inside}\textup{(2)} cannot be dropped, and
+\textup{(3)} has no analogue at critical points that are not incentres. Take
+a special trapezoid $Y$ of convex type with its short base on $y=0$ and $Y$
+in $\{y\ge0\}$, and the rectangle $R=[-w_1,w_1]\times[-w_2,0]$ with $w_1>a$, $w_2>b$.
+Let $J$ be the boundary of $Y\cup R$: it runs from $x_1$ along a leg, the long
+base and the other leg to $x_4$, and then round the rectangle. $Y$ is
+inscribed in $J$ with its corners in cyclic order. The midpoint $c$ of the
+short base has exactly the two nearest points $x_4$ and $x_1$ (the legs are
+farther, by (1)), so $d=b/2$ and $c$ is critical; it is not an incentre, as
+$r_Y>b/2$ by Lemma~\ref{fail:disc}. The open trapezoid contains no point of
+$J$. The example also shows that $b\ge2d$ in Theorem~\ref{wind:jordan}(b) is
+sharp. ($J$ is not a polygon in general position; the statements concerned
+are for Jordan curves.)
+\end{example}
+
+\begin{corollary}\label{fail:through}
+If an incentre of a Jordan curve $J$ lies on the short base of an inscribed
+special trapezoid of convex type, then $J$ passes through the open trapezoid.
+If a critical point $c$ of a simple $n$-gon, $n\ge5$, satisfying
+\textup{(Z1)--(Z3)} lies in an even number of open cyclic squares,
+then $c$ is on a side of a cyclic square, or on the short base of a special
+trapezoid of convex type which either has a nearest point of $c$ in its open
+region or contains two antipodal nearest points of $c$ on its base.
+\end{corollary}
+
+\begin{proof}
+The first statement is Lemma~\ref{fail:inside}(3). It also has a short proof
+that gives no location: $b\ge2\rho$ and so $r_Y>\rho$ by
+Lemma~\ref{fail:disc}; points of the open trapezoid near the incentre are
+in the interior of $J$; if $J$ did not meet the open trapezoid, the open trapezoid, being
+connected, would lie in the interior of $J$, and with it a disc of radius more than
+$\rho$. The second statement is Theorem~\ref{wind:point} with
+Lemma~\ref{fail:inside}(1) and (2).
+\end{proof}
+
+
+\subsection{The hub families: verification of the conditions}\label{hub:details}
+
+This subsection lists the conditions that the program \file{hubproof}
+verifies in the proof of Theorems~\ref{hub:H} and~\ref{hub:P}, and the
+validation of the program. The vertices and sides of $H(m)$ and $P(m)$ are
+numbered as in Section~\ref{sec:hubs}, and $m_0=28$ for $H(m)$, $m_0=6$ for
+$P(m)$.
+
+\begin{enumerate}
+\item \emph{The polygon is simple.} For each pair of non-adjacent sides ($104$
+pairs for $H(m)$, $65$ for $P(m)$), the two ends of one of them lie strictly on
+one side of the line of the other for all $m\ge m_0$: a product of two
+orientation determinants is positive on the half-line. So two non-adjacent
+closed sides are disjoint. The orientation determinant of each three
+consecutive vertices keeps a sign, so two adjacent sides are not collinear and
+meet only in their common vertex.
+\item \emph{The square.} The corners $z+w$, $z+\mathrm iw$, $z-w$, $z-\mathrm iw$
+of a square lie on the lines of four given sides exactly when $(z,w)$ solves a
+system of four linear equations, which is solved by Cramer's rule. Its
+determinant keeps a sign; $|w|^2>0$; each corner has its parameter on its side
+strictly between $0$ and $1$; and the four corners are met in the stated order
+along the polygon. For $H(m)$ the corners and the side do not depend on $m$:
+sides $6$ and $11$ join vertices of the hub, which do not move, and side $0$
+lies on the line $y=15$. For $P(m)$ the square depends on $m$; its side is
+$31.05\ldots$ at $m=171$.
+\item \emph{The area.} Twice the area is $255m^2-412m+7648$ for $H(m)$ and
+$252m^2+127m+117$ for $P(m)$, by the shoelace formula, and positive.
+\item \emph{Two far vertices.} For a pair of neighbouring corners $a,b$ of the
+square, on sides $e$ and $e'$ in this order along the polygon, one arc between
+them contains the vertices $e+1,\dots,e'$ of the polygon and the other arc the
+remaining ones. On each arc there is a vertex $v$ of the polygon with
+$3\,|v-a|^2-\operatorname{Area}>0$ for all $m\ge m_0$. For $H(m)$ this holds
+for the pairs on sides $(0,6)$, $(6,11)$ and $(11,0)$, measured from either
+corner, with the vertices $4$ and $0$, $8$ or $9$ and $0$, $14$ and $4$ of the
+polygon as far points. For $P(m)$ it holds for the pair on sides $(1,5)$
+measured from the corner on side $5$, for the pair on sides $(5,8)$ measured
+from the corner on side $8$, and for the pair on sides $(10,1)$ measured from
+either corner, with the vertices $3$ and $0$, $6$ and $0$, and $12$ and $3$ or
+$6$ of the polygon as far points. (For $m\ge171$ it holds for these three
+pairs measured from either corner.)
+\end{enumerate}
+
+\paragraph{Validation.} The Sturm routine of the program was tested with polynomials having a
+double zero in the half-line and a zero at its end. The conditions were
+confirmed at sampled values of $m$, among them $28$, $28.5$, $50.25$ and
+$10^8/7$, by a separate program in integer arithmetic that tests the
+intersection of all pairs of sides directly, and the squares agree with the
+exact enumeration of all inscribed squares at $m=135$, $200$, $1000$ for
+$H(m)$ and at $m=40$, $171$, $1000$ for $P(m)$.
+
+The inequalities hold with room to spare: by an exact computation of the reach against a certified
+enclosure of the inradius, the three pairs have reach between $2.85\,\rho$ and
+$3.20\,\rho$ in $H(135)$, between $2.84\,\rho$ and $3.16\,\rho$ in $H(200)$ and
+between $2.67\,\rho$ and $3.22\,\rho$ in $P(40)$, while
+$\sqrt{\operatorname{Area}/3}=2.17\,\rho$ in $H(135)$; the fourth pair, whose
+two corners have only vertices of the hub between them, has reach equal to the
+side (files \file{results/hubproof/}).

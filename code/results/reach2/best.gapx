@@ -1,0 +1,10 @@
+best: vertices 69  simple true
+inscribed squares 29   edge quadruples leaving a family of squares 0   largest side 14.842414724   (side^2 = 3609565717760934441606187534819180268985853310134500677/16384976710689401292954845550548047983921610000000000)
+inradius rho in [16.373099552, 16.373263283]   (PROVED: witness and covering, eps = 1/100000)
+g <= 2.323865365   PROVED: a = (-6.675200, -22.008950) on edge 29, b = (-8.539833, -20.622050) on edge 14, reach(a, b) = 18.043000736 >= rho_hi (exact comparison)
+g >= 2.321541500   PROVED: every pair closer than this has reach < rho_lo (4728 cells, deepest 2, 1 round(s), eps = 1/1000)
+g in [2.321541500, 2.323865365]   g / rho in [0.141789, 0.141932]
+S / g in [6.386951, 6.393345]   S / (sqrt2 g) in [4.516257, 4.520777]
+S < sqrt2 * g PROVED: no
+floating-point g (search gap, 2000 samples per edge) 2.323865365: inside the enclosure
+ROW	best	69	0	14.842414724	16.373099552	16.373263283	2.321541500	2.323865365	6.386951	6.393345	no	2.323865365	in

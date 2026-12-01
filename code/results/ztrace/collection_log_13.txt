@@ -1,0 +1,24 @@
+## three rooms P(20), 13-gon [fwd]  n = 13  squares 1 (cyclic 1, families 0)  labellings 4  r = 60.653358312 (r <= rho proved by bridgex), rho <= 60.935874957
+ARC sq0 lab0 threshold 3.5773 r  -> TOP (triangle; t4 < 8.7e-5 certified)  | reach/r in [6.4703, 6.4703]  tubes 3474 walls 18  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 3.4859 r  -> TOP (triangle; t4 < 9.3e-5 certified)  | reach/r in [4.7256, 4.7256]  tubes 957 walls 4  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 3.5110 r  -> TOP (triangle; t4 < 8.9e-5 certified)  | reach/r in [6.4703, 6.4703]  tubes 1597 walls 10  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 3.6656 r  -> UNDECIDED: step underflow (start enclosure not in tube) at cell [9, 2, 3, 9] s = (0.332640142, 0.248298938, 0.751701062, 0.332514469)  | reach/r in [5.0045, 5.0047]  tubes 1377 walls 5  type convex (certified at every tube end)
+ends: 4 labellings: 0 end at a labelled square (0 arcs square-square, 0 of the ends at the same square), 3 at the top, 1 undecided; symmetry failures 0
+bridgex: T = 0, B = 0; r-small labellings here: 0 (agrees); parity T = B: holds
+level 1: T(r) = 0 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): 
+SATURATION (level 1, square-ended arcs only): nothing swallowed: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.4 s
+## three rooms P(20), 13-gon [rev]  n = 13  squares 1 (cyclic 1, families 0)  labellings 4  r = 60.653358312 (r <= rho proved by bridgex), rho <= 60.935874957
+ARC sq0 lab0 threshold 3.6656 r  -> TOP (triangle; t4 < 8.7e-5 certified)  | reach/r in [6.4703, 6.4703]  tubes 3473 walls 18  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 3.5110 r  -> UNDECIDED: step underflow (start enclosure not in tube) at cell [2, 8, 9, 2] s = (0.667485531, 0.248298938, 0.751701062, 0.667359858)  | reach/r in [4.8863, 4.8864]  tubes 1377 walls 5  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 3.4859 r  -> TOP (triangle; t4 < 8.9e-5 certified)  | reach/r in [6.4703, 6.4703]  tubes 1596 walls 10  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 3.5773 r  -> TOP (triangle; t4 < 9.3e-5 certified)  | reach/r in [4.7976, 4.7976]  tubes 958 walls 4  type convex (certified at every tube end)
+ends: 4 labellings: 0 end at a labelled square (0 arcs square-square, 0 of the ends at the same square), 3 at the top, 1 undecided; symmetry failures 0
+bridgex: T = 0, B = 0; r-small labellings here: 0 (agrees); parity T = B: holds
+level 1: T(r) = 0 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): 
+SATURATION (level 1, square-ended arcs only): nothing swallowed: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.5 s

@@ -1,0 +1,82 @@
+VALIDATION 1 (triangle (0,0),(6,0),(2,3): 3 squares, side^2 4, 8100/1849, 4212/961, no family): 3 squares ["4", "4212/961", "8100/1849"] -> PASS
+VALIDATION 2 (convex pentagon, outward convex move: valid outward move; s = 0 and s = 1 rows equal the direct exact evaluation of the typed pentagon and hexagon; phi >= 2 at every scanned s as (C2) demands): kind Some(false); phi_f/b start 2.374658/2.374658 end 2.251406/2.251406; squares 1 -> 3; rows 57; all phi >= 2: true -> PASS
+VALIDATION 2b (square: apex (2,1) inward, apex (2,5) and (2,4) refused): Some(true) None None -> PASS
+VALIDATION 2c (rho shortcut: pentagon, small notch on a side away from the incircle: shortcut taken, enclosure meets the full one, same squares; deep notch to (2,2): shortcut refused, row equal to the full one): small: short true rho [2.2708170, 2.2708196] full [2.2708173, 2.2708196]; deep: short false rho 1.3624904 full 1.3624904 -> PASS
+VALIDATION 3 (broken1 at s = 0: filed by rlarge check: squares 1, cyclic 1, phi_f NaN, phi_b NaN): squares 1 cyclic 1 families 0 phi_f 3.622276914 phi_b 3.622276914 -> PASS
+VALIDATION 3f (broken1: float evaluator agrees with the exact one to 1e-5): float squares 1 phi_f 3.6222769 phi_b 3.6222769 -> PASS
+PULL results/trimove/polys/b3_best.poly (89 vertices), direction f: carrier [2, 41, 57, 76] side 0.47338 rho, phi 1.4307180; threshold vertex v69; corner y = (-8.995258, -0.251556); the vertex goes from v69 to v69 + 0.005 (y - v69); the scan parameter s in [0, 1] is the fraction of that way, so the pull is t = 0.005 s
+FACTS (exact): vertex v69 is a CONVEX vertex of the polygon. End point in the open triangle (v-, v, v+): true; start point in the open triangle (v-, end, v+): false. Relative to the polygon B with v69 deleted (side [v-, v+]; B simple: true): the start position is an OUTWARD triangle-move apex, the end position is an OUTWARD triangle-move apex. Reading: the pull runs an OUTWARD nested path of B BACKWARDS (the inside shrinks, the moving vertex is convex). It is NOT an inward triangle move of route1-second.md: Proposition 3 and Theorem 4 do not apply to it, and the height from a corner off the moving sides falls.
+the inside shrinks along the pull (exact test: v69 is an ear tip and the end point lies in the open ear): true
+ROWS (all EXACT; 47 rows; 24 grid steps, bisection of every change of the square list, the cyclic list or a carrier, up to 12 halvings, STOPPED after 5 halvings by the time budget; refinement round the minimum of phi). Edge names are those of N_s for s > 0. thr = vertex realising the carrier's threshold (* = the moving vertex); con = carrier corners on the moving sides; large = squares proved rho-large (?: undecided against the rho enclosure); on-moving = large or undecided squares with a corner on the moving sides; ALL = every one of them.
+0              | sq 31 cyc 23 | rho 21.708493 | f phi 1.4307180 car [2, 41, 57, 76] side 0.4734 con 0 thr v69* large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/384          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306994 car [2, 41, 57, 76] side 0.4734 con 0 thr v69* large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/192          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.0078125      | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/96           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+5/384          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.015625       | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+7/384          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/48           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.03125        | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/24           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+5/96           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.0625         | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+7/96           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/12           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.125          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/6            | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+5/24           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.25           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+7/24           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+1/3            | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+0.375          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+5/12           | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+11/24          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+89/192         | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+179/384        | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+359/768        | sq 33 cyc 25 | rho 21.708493 | f phi 1.7739308 car [39, 55, 68, 87] side 1.2332 con 1 thr v71 large 12 on-moving 7 | b phi 2.3560104 car [39, 56, 68, 87] side 1.2330 con 1 thr v50 large 13 on-moving 7
+0.46875        | sq 33 cyc 25 | rho 21.708493 | f phi 1.7744424 car [39, 55, 68, 87] side 1.2335 con 1 thr v71 large 12 on-moving 7 | b phi 2.3560067 car [39, 56, 68, 87] side 1.2330 con 1 thr v50 large 13 on-moving 7
+23/48          | sq 33 cyc 25 | rho 21.708493 | f phi 1.7784793 car [39, 55, 68, 87] side 1.2356 con 1 thr v71 large 12 on-moving 7 | b phi 2.3559765 car [39, 56, 68, 87] side 1.2329 con 1 thr v50 large 13 on-moving 7
+0.5            | sq 33 cyc 25 | rho 21.708493 | f phi 1.7862640 car [39, 55, 68, 87] side 1.2396 con 1 thr v71 large 12 on-moving 7 | b phi 2.3559163 car [39, 56, 68, 87] side 1.2328 con 1 thr v50 large 13 on-moving 7
+13/24          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8007692 car [39, 55, 68, 87] side 1.2472 con 1 thr v71 large 12 on-moving 7 | b phi 2.3557958 car [39, 56, 68, 87] side 1.2326 con 1 thr v50 large 13 on-moving 7
+7/12           | sq 33 cyc 25 | rho 21.708493 | f phi 1.8140099 car [39, 55, 68, 87] side 1.2541 con 1 thr v71 large 12 on-moving 7 | b phi 2.3556752 car [39, 56, 68, 87] side 1.2323 con 1 thr v50 large 13 on-moving 7
+0.625          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8261446 car [39, 55, 68, 87] side 1.2605 con 1 thr v71 large 12 on-moving 7 | b phi 2.3555545 car [39, 56, 68, 87] side 1.2321 con 1 thr v50 large 13 on-moving 7
+2/3            | sq 33 cyc 25 | rho 21.708493 | f phi 1.8373061 car [39, 55, 68, 87] side 1.2664 con 1 thr v71 large 12 on-moving 7 | b phi 2.3554338 car [39, 56, 68, 87] side 1.2318 con 1 thr v50 large 13 on-moving 7
+17/24          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8476071 car [39, 55, 68, 87] side 1.2718 con 1 thr v71 large 12 on-moving 7 | b phi 2.3553130 car [39, 56, 68, 87] side 1.2316 con 1 thr v50 large 13 on-moving 7
+0.75           | sq 33 cyc 25 | rho 21.708493 | f phi 1.8571432 car [39, 55, 68, 87] side 1.2769 con 1 thr v71 large 12 on-moving 7 | b phi 2.3551922 car [39, 56, 68, 87] side 1.2314 con 1 thr v50 large 13 on-moving 7
+19/24          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8659966 car [39, 55, 68, 87] side 1.2816 con 1 thr v71 large 12 on-moving 7 | b phi 2.3550713 car [39, 56, 68, 87] side 1.2311 con 1 thr v50 large 13 on-moving 7
+5/6            | sq 33 cyc 25 | rho 21.708493 | f phi 1.8742381 car [39, 55, 68, 87] side 1.2860 con 1 thr v71 large 12 on-moving 7 | b phi 2.3549503 car [39, 56, 68, 87] side 1.2309 con 1 thr v50 large 13 on-moving 7
+0.875          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8819290 car [39, 55, 68, 87] side 1.2901 con 1 thr v71 large 12 on-moving 7 | b phi 2.3548292 car [39, 56, 68, 87] side 1.2306 con 1 thr v50 large 13 on-moving 7
+11/12          | sq 33 cyc 25 | rho 21.708493 | f phi 1.8891226 car [39, 55, 68, 87] side 1.2940 con 1 thr v71 large 12 on-moving 7 | b phi 2.3547081 car [39, 56, 68, 87] side 1.2304 con 1 thr v50 large 13 on-moving 7
+0.9375         | sq 33 cyc 25 | rho 21.708493 | f phi 1.8925478 car [39, 55, 68, 87] side 1.2958 con 1 thr v71 large 12 on-moving 7 | b phi 2.3546475 car [39, 56, 68, 87] side 1.2303 con 1 thr v50 large 13 on-moving 7
+181/192        | sq 33 cyc 25 | rho 21.708493 | f phi 1.8933871 car [39, 55, 68, 87] side 1.2963 con 1 thr v71 large 12 on-moving 7 | b phi 2.3546324 car [39, 56, 68, 87] side 1.2302 con 1 thr v50 large 13 on-moving 7
+725/768        | sq 33 cyc 25 | rho 21.708493 | f phi 1.8935959 car [39, 55, 68, 87] side 1.2964 con 1 thr v71 large 12 on-moving 7 | b phi 2.3546286 car [39, 56, 68, 87] side 1.2302 con 1 thr v50 large 13 on-moving 7
+0.9453125      | sq 35 cyc 27 | rho 21.708493 | f phi 3.0327576 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 14 on-moving 9 | b phi 3.0327576 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 15 on-moving 9
+91/96          | sq 35 cyc 27 | rho 21.708493 | f phi 3.0327451 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 14 on-moving 9 | b phi 3.0327451 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 15 on-moving 9
+23/24          | sq 35 cyc 27 | rho 21.708493 | f phi 3.0326950 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 14 on-moving 9 | b phi 3.0326950 car [10, 32, 50, 69] side 2.1437 con 1 thr v69* large 15 on-moving 9
+1              | sq 35 cyc 27 | rho 21.708493 | f phi 3.0324946 car [10, 32, 50, 69] side 2.1436 con 1 thr v69* large 14 on-moving 9 | b phi 3.0324946 car [10, 32, 50, 69] side 2.1436 con 1 thr v69* large 15 on-moving 9
+EVENT TABLE (between consecutive exact rows; an interval holds at least the changes listed, grid statement)
+EVENT 1: s in (179/384, 359/768), width 1.302e-3
+   BIRTH OF A PAIR
+   born (as in the row after):  [39, 55, 68, 87] side 1.23320 mu_f 1.773931L mu_b 2.355854L corners-on-moving 1
+   born (as in the row after):  [39, 56, 68, 87] side 1.23300 mu_f 1.773544L mu_b 2.356010L corners-on-moving 1
+   CARRIER CHANGE f: [2, 41, 57, 76] (phi 1.4306919) -> [39, 55, 68, 87] (phi 1.7739308)
+   f: phi 1.4306919 -> 1.7739308; large 10(+0?) -> 12(+0?); large with a corner on the moving sides 5 -> 7
+   CARRIER CHANGE b: [2, 41, 57, 76] (phi 1.9023886) -> [39, 56, 68, 87] (phi 2.3560104)
+   b: phi 1.9023886 -> 2.3560104; large 11(+0?) -> 13(+0?); large with a corner on the moving sides 5 -> 7
+EVENT 2: s in (725/768, 0.9453125), width 1.302e-3
+   BIRTH OF A PAIR
+   born (as in the row after):  [9, 32, 50, 69] side 2.14370 mu_f 3.032746L mu_b 3.032746L corners-on-moving 1
+   born (as in the row after):  [10, 32, 50, 69] side 2.14371 mu_f 3.032758L mu_b 3.032758L corners-on-moving 1
+   CARRIER CHANGE f: [39, 55, 68, 87] (phi 1.8935959) -> [10, 32, 50, 69] (phi 3.0327576)
+   f: phi 1.8935959 -> 3.0327576; large 12(+0?) -> 14(+0?); large with a corner on the moving sides 7 -> 9
+   CARRIER CHANGE b: [39, 56, 68, 87] (phi 2.3546286) -> [10, 32, 50, 69] (phi 3.0327576)
+   b: phi 2.3546286 -> 3.0327576; large 13(+0?) -> 15(+0?); large with a corner on the moving sides 7 -> 9
+EVENTS: 2 intervals with a change; births of a pair 2, deaths of a pair 0, transits 0, even changes 0, ODD changes 0; carrier changes f 2 b 2
+UNDECIDED rows (not simple, rho not enclosed, or a sliding family): 0
+SUMMARY phi_f: start 1.4307180, end 3.0324946, MIN over the 47 exact rows 1.4306919 at s = 1/192 (ratio to start 0.9999817); at the minimum: 1/192          | sq 31 cyc 23 | rho 21.708493 | f phi 1.4306919 car [2, 41, 57, 76] side 0.4734 con 0 thr v51 large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+PRECONDITION f: at no row
+SUMMARY phi_b: start 1.9023886, end 3.0324946, MIN over the 47 exact rows 1.9023886 at s = 0 (ratio to start 1.0000000); at the minimum: 0              | sq 31 cyc 23 | rho 21.708493 | f phi 1.4307180 car [2, 41, 57, 76] side 0.4734 con 0 thr v69* large 10 on-moving 5 | b phi 1.9023886 car [2, 41, 57, 76] side 0.4734 con 0 thr v50 large 11 on-moving 5
+PRECONDITION b: at no row
+rho: 46 rows by the shortcut (PROVED: an exact witness point from below, the upper end of the enclosure of rho(N_0) from above, valid because the inside of N_s lies in the inside of N_0; relative width at most 2e-6), 1 rows by the full enclosure (relative width 1e-6)
+elapsed 671 s, 47 exact rows; parameters NOT EVALUATED because the time budget ran out: 0

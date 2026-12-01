@@ -1,0 +1,14 @@
+VALIDATION ok: Sturm: m^2 - 2 has 1 root in (1, 2], 2 in (-5, inf); isolated root in [1.4142131, 1.4142142] contains sqrt 2 (exact test a^2 < 2 <= b^2)
+VALIDATION ok: Sturm: (m-1)(m-2)(m-3) has 3 roots in (0, 10], 1 in (3/2, 5/2], 0 in (4, inf)
+VALIDATION ok: P(40), quarter turn +1: corners of the polynomial square at m = 40 EQUAL the exact enumerator's square on sides [1, 5, 8, 10] (exact equality of rationals)
+VALIDATION --: P(40), quarter turn -1: corners of the polynomial square at m = 40 differ from the exact enumerator's square on sides [1, 5, 8, 10] (exact equality of rationals)
+P(m): corner i = m (x, y) + (dx, dy), table of handover.rs / hubproof.  Height h(m) = y(corner 11) - y(corner 7) = -1 + (14) m^1 (the Lean file uses 14 m - 1).
+VALIDATION ok: corner 11 is a highest and corner 7 a lowest corner for every m > 6 (Sturm, sign at m = 7)
+D(m) = 1664 + (-3416) m^1 + (1296) m^2 + (-216) m^3
+b0 = corner of the square on side 1 = (X/D, Y/D), X = -7488 + (17568) m^1 + (-12384) m^2 + (4320) m^3;  Y = -5824 + (11856) m^1 + (-5112) m^2 + (648) m^3
+F(m) = 4 |D v6 - (X, Y)|^2 - h^2 D^2 = 1531199488 + (-6929721344) m^1 + (11826914240) m^2 + (-10099772928) m^3 + (5026045824) m^4 + (-1387010304) m^5 + (198583488) m^6 + (-3919104) m^7
+D has 0 roots in (6, inf), D(6) = -18832
+sign F(6) = +1; leading coefficient sign -1; distinct real roots of F in (6, inf): 1
+RESULT: for real m >= 6 the pair passes the height bound |v6 - b0| > h/2 exactly for m < m*, and fails for m > m*, where m* is the only root of F in (6, inf):
+        m* in (361732023/8388608, 1446928117/33554432]  = (43.1218174, 43.1218183]  (width <= 1e-6; exact rational ends, Sturm bisection)
+        F(43.1218174) sign +1, F(43.1218183) sign -1;  largest integer m that passes: 43, smallest integer m that fails: 44

@@ -1,0 +1,32 @@
+validation: hubproof: cases with answers known independently, run before anything else
+validation: sign on [3, inf) of (m - 1)(m - 2) = m^2 - 3m + 2 (both roots below 3): expected sign +, got sign +: PASS
+validation: sign on [6, inf) of 5 - m (root 5 below 6): expected sign -, got sign -: PASS
+validation: sign on [0, inf) of m^2 + 1 (no real root): expected sign +, got sign +: PASS
+validation: NEGATIVE sign on [0, inf) of (m - 1)(m - 2) (two roots on the ray: no constant sign): expected undecided, got undecided: PASS
+validation: NEGATIVE sign on [3, inf) of (m - 3)^2 (zero at the start of the ray): expected undecided, got undecided: PASS
+validation: NEGATIVE sign on [0, inf) of (m - 4)^2 (double root on the ray): expected undecided, got undecided: PASS
+validation: family m (0,0), m (4,0), m (0,3), sides 0,1,1,2, m >= 1 (the square on the hypotenuse of the 3-4-5 triangle, side 60 m / 37): expected all items pass, side^2 at m0 = 3600/1369 (depends on m), got failed items: none; side^2 at m0 = 3600/1369  (depends on m): PASS
+validation: NEGATIVE family m (unit square), sides 0,1,2,3 (a sliding family of squares: singular system, must fail item 2a): expected failed items: 2a, got failed items: 2a: PASS
+validation: NEGATIVE control 1 of results/hubproof/controls.txt: data/hub16.txt, a local square, sides 0,0,2,1, m0 = 12711 (must fail item 4): expected failed items: 2d 4, got failed items: 2d 4: PASS
+validation: NEGATIVE control 2 of results/hubproof/controls.txt: data/hub16.txt, wrong sides 0,6,11,12, m0 = 135 (must fail item 2c): expected failed items: 2c, got failed items: 2c: PASS
+validation: hubproof: 10 of 10 cases PASS
+hubproof: family data/rooms13.txt (13 corners), sides [1, 5, 8, 10]
+exact rational arithmetic; signs on [m0, infinity) by Sturm sequences
+m0 = 171
+  [PASS] 1. simple for every real m >= m0 (65 pairs of non-adjacent sides, 13 corners)
+  [PASS] 3. twice the signed area A2(m) = 117 + (127)m^1 + (252)m^2 keeps sign Some(1)
+  [PASS] 2a. determinant of the system (degree 3) keeps sign Some(-1)
+  [PASS] 2b. the square does not degenerate (|w|^2 > 0)
+         side^2 at m0 = 255950125203262493/265451519338489  (depends on m)
+  [PASS] 2c. each corner lies strictly inside its side [1, 5, 8, 10]
+  [PASS] 2d. the corners are met in this order along the polygon (cyclic order)
+  [PASS] 4. neighbouring corners (a, b) with reach(a, b) > sqrt(Area/3) > rho: 6 ordered pairs
+         a = corner on side 1, b = corner on side 5: vertex 3 on one arc and vertex 0 on the other satisfy 3|w - a|^2 > Area
+         a = corner on side 5, b = corner on side 1: vertex 3 on one arc and vertex 0 on the other satisfy 3|w - a|^2 > Area
+         a = corner on side 5, b = corner on side 8: vertex 6 on one arc and vertex 0 on the other satisfy 3|w - a|^2 > Area
+         a = corner on side 8, b = corner on side 5: vertex 6 on one arc and vertex 0 on the other satisfy 3|w - a|^2 > Area
+         a = corner on side 10, b = corner on side 1: vertex 12 on one arc and vertex 3 on the other satisfy 3|w - a|^2 > Area
+         a = corner on side 1, b = corner on side 10: vertex 12 on one arc and vertex 3 on the other satisfy 3|w - a|^2 > Area
+         corners at m = m0: (-663805863/32585366, -193292393/65170732)  (98570141/32585366, -1523831125/65170732)  (763839507/32585366, 920883/65170732)  (1463503/32585366, 1331459615/65170732)
+ALL ITEMS PASS: for every real m >= 171 the polygon is simple and has a non-local inscribed square on sides [1, 5, 8, 10]
+scan: everything passes for every integer start m0 from 6 to 171; fails at m0 = 5

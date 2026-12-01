@@ -1,0 +1,41 @@
+VALIDATION ok  : order test: 0123, 1230, 3210, 2103, 0321 cyclic; 0132, 0213, 0231, 0312 crossed; a repeated position undecided
+VALIDATION ok  : decimals: 2/3 down 0.66666, up 0.66667; -2/3 down -0.66667
+VALIDATION ok  : unit square: a sliding family is reported (9 quadruples), so upper bounds must come out UNDECIDED
+VALIDATION ok  : unit square: exact lower bound of delta is 1/2 = rho (dist^2 = 1/4 at a point of a cyclic square)
+VALIDATION ok  : unit square: upper bound of delta over the listed squares in [1/2, 1/2 + 1e-4]
+VALIDATION ok  : unit square: rho in [0.500000, 0.500006] contains 1/2; g in [0.499500, 0.500006] contains 1/2 (g = rho)
+VALIDATION ok  : right triangle 4,4: squares 2 (cyclic 2), families 1; delta in [1.171569, 1.171584] contains 4 - 2 sqrt2 = 1.171572... (exact comparison)
+VALIDATION ok  : H(135): squares 7 cyclic 7 families 0 (filed: 7, all cyclic, none)
+VALIDATION ok  : integer 41-gon: squares 7 families 0 cyclic 3 (filed 7, 0, 3); largest square cyclic, side^2 = 184609714 (filed 184609714)
+VALIDATION ok  : integer 41-gon: dist(centre of the largest square)^2 == side^2 / 2 exactly (the square is empty: delta = S / sqrt2)
+VALIDATION ok  : integer 41-gon: branch and bound gives lower bound^2 == side^2/2 and S/sqrt2 <= upper bound <= S/sqrt2 + 1e-4 S
+VALIDATION ok  : integer 41-gon: g in [13586.979863, 13587.115736] (filed [13586.979863, 13587.115736])
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the enclosure of delta/g; '>= 1/sqrt2' is PROVED (2 delta^2 = S^2 >= g_hi^2, exact), '< 1/sqrt2' is not, upper bound 0.70712
+           row: 41	7	0	3	0	17788.755158	17788.933047	13586.979863	13587.115736	pair	0.70710	0.70712	0.70712	delta/g < 1/sqrt2: not proved	delta/g >= 1/sqrt2: PROVED	tolerance met: true	cells 1007	g_lo: proved	deep point (-29.000000000, 2943.000000000) in square #0
+VALIDATION PASSED
+name	n	squares	families	cyclic (exact)	cyclic undecided	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >= (cyclic squares)	verdict
+area_cont_theta0.12_P40_best [best 0.81951]	30	5	0	5	0	123.902827	124.026731	-	0.157092	pair	0.81946	LOWER BOUND CERTIFIED
+widest_best_K3 [best 0.78411]	59	7	0	7	0	106.893088	106.999982	-	0.495285	pair	0.78405	LOWER BOUND CERTIFIED
+area_cont_theta0.12_P40_best b1 [best 0.81547]	69	15	0	5	0	123.969718	124.093689	-	0.157872	pair	0.75097	LOWER BOUND CERTIFIED
+widest_best_K3 b1 [best 0.77477]	68	15	0	7	0	109.811423	109.921236	-	0.495285	pair	0.75542	LOWER BOUND CERTIFIED
+nonarrow 25 b1 [best 0.73258]	70	3	0	3	0	1.266181	1.267448	-	1.222528	pair	0.73251	LOWER BOUND CERTIFIED
+nonarrow 25 [best 0.74838]	58	3	0	3	0	1.261801	1.263064	-	1.251946	pair	0.74776	LOWER BOUND CERTIFIED
+nonarrow 26a [best 0.69489]	53	11	0	11	0	1.237414	1.238653	-	1.181925	pair	0.69362	LOWER BOUND CERTIFIED
+nonarrow 26b b1 [best 0.72116]	69	5	0	5	0	1.290111	1.291402	-	1.266116	pair	0.72109	LOWER BOUND CERTIFIED
+nonarrow 26a b1 [best 0.68126]	67	21	0	17	0	1.238812	1.240052	-	1.178538	pair	0.68117	LOWER BOUND CERTIFIED
+area_cont_theta0.12_P40_best b12 [best 0.79011]	67	23	0	5	0	130.318792	130.449112	-	0.157872	pair	0.75722	LOWER BOUND CERTIFIED
+nonarrow 26b [best 0.73188]	60	5	0	5	0	1.281561	1.282844	-	1.268016	pair	0.73114	LOWER BOUND CERTIFIED
+nonarrow 26b b12 [best 0.71417]	69	11	0	11	0	1.283568	1.284852	-	1.263189	pair	0.71341	LOWER BOUND CERTIFIED
+decimal 41-gon (best_gap_41) [best 0.68453]	60	19	0	11	0	17.700887	17.718588	-	13.618311	pair	0.68447	LOWER BOUND CERTIFIED
+nonarrow 25 b12 [best 0.71494]	69	5	0	5	0	1.264594	1.265860	-	1.227732	pair	0.71403	LOWER BOUND CERTIFIED
+decimal 41-gon (best_gap_41) b1 [best 0.68166]	65	19	0	11	0	17.759698	17.777459	-	13.647008	pair	0.68055	LOWER BOUND CERTIFIED
+sharp_g24_best b1 [best 0.72328]	68	23	0	13	0	13.756671	13.770429	-	9.628032	pair	0.72324	LOWER BOUND CERTIFIED
+widest_best_K3 b12 [best 0.77185]	69	17	0	7	0	103.833453	103.937287	-	0.496897	pair	0.75619	LOWER BOUND CERTIFIED
+sharp_g24_best b12 [best 0.71836]	70	21	0	13	0	13.731367	13.745100	-	9.700302	pair	0.71831	LOWER BOUND CERTIFIED
+sharp_g24_best [best 0.73941]	57	15	0	13	0	13.807028	13.820836	-	9.567190	pair	0.73872	LOWER BOUND CERTIFIED
+nonarrow 26a b12 [best 0.68218]	68	17	0	17	0	1.253741	1.254996	-	1.165256	pair	0.68197	LOWER BOUND CERTIFIED
+decimal 41-gon (best_gap_41) b12 [best 0.66959]	67	19	0	11	0	17.912679	17.930592	-	13.868835	pair	0.66853	LOWER BOUND CERTIFIED
+integer 41-gon (descent_41) b1 [best 0.67807]	66	21	0	9	0	17844.637812	17862.482451	-	13778.510851	pair	0.67802	LOWER BOUND CERTIFIED
+integer 41-gon (descent_41) [best 0.68847]	57	11	0	9	0	17696.475102	17714.171578	-	13705.315710	pair	0.68844	LOWER BOUND CERTIFIED
+integer 41-gon (descent_41) b12 [best 0.67207]	69	43	0	29	0	17660.946113	17678.607060	-	13588.581058	pair	0.67204	LOWER BOUND CERTIFIED
+ROWS 24 of 24

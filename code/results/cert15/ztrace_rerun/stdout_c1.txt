@@ -1,0 +1,62 @@
+validation: ztrace: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: interval of the rational 1/3 (exact comparison of the two f64 ends with 1/3): expected lo < 1/3 < hi, hi - lo < 1e-15, got [3.333333333333332e-1, 3.333333333333334e-1]: PASS
+validation: outward rounding: [1/10] + [2/10] contains 3/10 (exact comparison): expected lo < 3/10 < hi, got [2.999999999999999e-1, 3.0000000000000016e-1]: PASS
+validation: [1, 2] * [-1, 3] = [-2, 6], rounded outwards: expected lo <= -2, hi >= 6, width < 8 + 1e-14, got [-2.0000000000000004, 6.000000000000001]: PASS
+validation: [-1, 2]^2 = [0, 4]: expected lo = 0, 4 <= hi < 4 + 1e-14, got [0, 4.000000000000001]: PASS
+validation: inverse of the diagonal matrix (2, 4, 5): expected diagonal (0.5, 0.25, 0.2), got Some([0.5, 0.25, 0.2]): PASS
+validation: NEGATIVE inverse of a matrix with two equal rows: none may be returned: expected none, got none: PASS
+validation: squared reach of the loop arc from (3, 0) forward to (0, 3/2), triangle 3-4-5 (passes (4, 0) at distance 1 and (0, 3) at distance sqrt 18): expected 18, got 18: PASS
+validation: squared reach of the loop arc from (1, 0) forward to (3, 0), same side (the straight piece of length 2): expected 4, got 4: PASS
+validation: squared reach of the loop arc from (3, 0) forward to (1, 0), once round the triangle (farthest corner (0, 3)): expected 18, got 18: PASS
+validation: labellings of the triangle 13-14-15, r = 1 (below every side: none small): expected squares 3, cyclic 3, labellings 12, small 0, got squares 3, cyclic 3, labellings 12, small 0: PASS
+validation: labellings of the triangle 13-14-15, r = 100 (above the diameter: all small): expected squares 3, cyclic 3, labellings 12, small 12, got squares 3, cyclic 3, labellings 12, small 12: PASS
+validation: NEGATIVE labellings of the triangle 3-4-5: the square with a corner at the vertex (0, 0) must be reported as not generic and left out: expected 1 square not generic, 4 labellings (of the other square), got 1 not generic, 4 labellings: PASS
+validation: ztrace: 18 of 18 cases PASS
+## cand_c1 [fwd]  n = 15  squares 3 (cyclic 3, families 0)  labellings 12  r = 313.189534113 (r <= rho proved by bridgex), rho <= 313.659828897
+ARC sq0 lab0 threshold 5.4405 r  -> TOP (triangle; t4 < 8.0e-5 certified)  | reach/r in [5.9689, 5.9689]  tubes 317 walls 1  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 3.0625 r  -> SQUARE sq1 lab2 (threshold 4.7846 r)  | reach/r in [5.2654, 5.2654]  tubes 1695 walls 12  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 4.1396 r  -> TOP (triangle; t4 < 9.2e-5 certified)  | reach/r in [4.1396, 4.1396]  tubes 129 walls 0  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 5.5884 r  -> TOP (sharp vertex; t4 < 9.3e-5 certified)  | reach/r in [5.5884, 5.5889]  tubes 740 walls 2  type convex (certified at every tube end)
+ARC sq1 lab0 threshold 4.7841 r  -> TOP (triangle; t4 < 8.8e-5 certified)  | reach/r in [5.9689, 5.9696]  tubes 1751 walls 10  type convex (certified at every tube end)
+ARC sq1 lab1 threshold 5.4165 r  -> TOP (triangle; t4 < 9.4e-5 certified)  | reach/r in [5.4165, 5.4165]  tubes 872 walls 7  type convex (certified at every tube end)
+ARC sq1 lab2 threshold 4.7846 r  -> SQUARE sq0 lab1 (threshold 3.0625 r)  | reach/r in [5.2654, 5.2654]  tubes 1695 walls 12  type convex (certified at every tube end)
+ARC sq1 lab3 threshold 4.4738 r  -> TOP (triangle; t4 < 9.7e-5 certified)  | reach/r in [5.2653, 5.2653]  tubes 364 walls 1  type convex (certified at every tube end)
+ARC sq2 lab0 threshold 0.9759 r (r-small) -> TOP (triangle; t4 < 9.8e-5 certified)  | reach/r in [5.9689, 5.9704]  tubes 3496 walls 19  type convex (certified at every tube end)
+ARC sq2 lab1 threshold 5.9495 r  -> TOP (triangle; t4 < 1.0e-4 certified)  | reach/r in [5.9689, 5.9692]  tubes 1160 walls 2  type convex (certified at every tube end)
+ARC sq2 lab2 threshold 5.5012 r  -> TOP (triangle; t4 < 9.3e-5 certified)  | reach/r in [5.6402, 5.6402]  tubes 520 walls 1  type convex (certified at every tube end)
+ARC sq2 lab3 threshold 5.1409 r  -> TOP (triangle; t4 < 9.6e-5 certified)  | reach/r in [5.2930, 5.2930]  tubes 207 walls 0  type convex (certified at every tube end)
+ends: 12 labellings: 2 end at a labelled square (1 arcs square-square, 0 of the ends at the same square), 10 at the top, 0 undecided; symmetry failures 0
+bridgex: T = 1, B = 1; r-small labellings here: 1 (agrees); parity T = B: holds
+SMALL sq2 lab0 (threshold 0.9759 r): its arc ends at the TOP (O1)
+level 1: T(r) = 1 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): sq0 lab3, sq1 lab0, sq2 lab0
+SATURATION (level 1, square-ended arcs only): NOT ADMISSIBLE (O1): a swallowed arc runs to the top (t4 < eta certified), so the saturated loop has an arc missing less than eta of the curve
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.2 s
+## cand_c1 [rev]  n = 15  squares 3 (cyclic 3, families 0)  labellings 12  r = 313.189534113 (r <= rho proved by bridgex), rho <= 313.659828897
+ARC sq0 lab0 threshold 5.5884 r  -> TOP (triangle; t4 < 8.0e-5 certified)  | reach/r in [5.9689, 5.9689]  tubes 317 walls 1  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 4.1396 r  -> TOP (sharp vertex; t4 < 9.3e-5 certified)  | reach/r in [5.5166, 5.5166]  tubes 740 walls 2  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 3.7731 r  -> TOP (triangle; t4 < 9.2e-5 certified)  | reach/r in [3.7854, 3.7854]  tubes 129 walls 0  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 3.4894 r  -> SQUARE sq1 lab2 (threshold 5.4165 r)  | reach/r in [5.4165, 5.4171]  tubes 1695 walls 12  type convex (certified at every tube end)
+ARC sq1 lab0 threshold 4.1916 r  -> TOP (triangle; t4 < 8.8e-5 certified)  | reach/r in [5.5166, 5.5166]  tubes 1751 walls 10  type convex (certified at every tube end)
+ARC sq1 lab1 threshold 4.7846 r  -> TOP (triangle; t4 < 9.7e-5 certified)  | reach/r in [5.2653, 5.2653]  tubes 364 walls 1  type convex (certified at every tube end)
+ARC sq1 lab2 threshold 5.4165 r  -> SQUARE sq0 lab3 (threshold 3.4894 r)  | reach/r in [5.4165, 5.4166]  tubes 1695 walls 12  type convex (certified at every tube end)
+ARC sq1 lab3 threshold 5.1440 r  -> TOP (triangle; t4 < 9.4e-5 certified)  | reach/r in [5.1450, 5.1451]  tubes 872 walls 7  type convex (certified at every tube end)
+ARC sq2 lab0 threshold 0.8498 r (r-small) -> TOP (triangle; t4 < 9.8e-5 certified)  | reach/r in [5.5167, 5.5167]  tubes 3496 walls 19  type convex (certified at every tube end)
+ARC sq2 lab1 threshold 5.5012 r  -> TOP (triangle; t4 < 9.6e-5 certified)  | reach/r in [5.5012, 5.5016]  tubes 207 walls 0  type convex (certified at every tube end)
+ARC sq2 lab2 threshold 5.9495 r  -> TOP (triangle; t4 < 9.3e-5 certified)  | reach/r in [5.9495, 5.9495]  tubes 520 walls 1  type convex (certified at every tube end)
+ARC sq2 lab3 threshold 5.6181 r  -> TOP (triangle; t4 < 1.0e-4 certified)  | reach/r in [5.8833, 5.8833]  tubes 1160 walls 2  type convex (certified at every tube end)
+ends: 12 labellings: 2 end at a labelled square (1 arcs square-square, 0 of the ends at the same square), 10 at the top, 0 undecided; symmetry failures 0
+bridgex: T = 1, B = 1; r-small labellings here: 1 (agrees); parity T = B: holds
+SMALL sq2 lab0 (threshold 0.8498 r): its arc ends at the TOP (O1)
+level 1: T(r) = 1 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): sq0 lab1, sq1 lab0, sq2 lab0
+SATURATION (level 1, square-ended arcs only): NOT ADMISSIBLE (O1): a swallowed arc runs to the top (t4 < eta certified), so the saturated loop has an arc missing less than eta of the curve
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.2 s

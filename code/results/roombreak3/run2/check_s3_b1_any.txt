@@ -1,0 +1,46 @@
+CHECK results/roombreak3/run2/s3_b1_F1_f_c0_best.poly: 43 vertices; eps 1/10000000
+  polygon 1.983040000000,3.140100000000;1.922077000000,2.125358000000;0.972678000000,1.698350000000;0.851941000000,0.934176000000;0.603472000000,1.103755000000;0.263844000000,1.472435000000;0.053199000000,1.632840000000;-0.099233000000,1.722614000000;-0.428855000000,0.527999000000;-0.531383000000,0.598907000000;-0.722025000000,0.654725000000;-4.419115000000,0.491831000000;-4.475461000000,-0.605974000000;-4.373181000000,-0.755428000000;-3.403650000000,-0.741174000000;-1.219626000000,-0.646437000000;-1.170361000000,-1.115680000000;-0.040013000000,-0.750318000000;-2009175239283843/50000000000000000,-11757513602281139/15625000000000000;-0.672239000000,-0.958344000000;-1.140989000000,-1.634966000000;-1.416196000000,-0.657147000000;-4.018905000000,-2.043304000000;-3.987312000000,-2.072600000000;-2.471529000000,-2.904686000000;-2.349454000000,-2.935606000000;-1.723000000000,-2.381688000000;-1.752827000000,-2.296738000000;-1.747928000000,-2.293605000000;-1.735232000000,-2.286629000000;-1.407085000000,-1.957090000000;-0.391852000000,-2.014198000000;-0.190601000000,-0.958227000000;-8426786601567069/200000000000000000,-48576390680945837/62500000000000000;-0.108108000000,-1.614110000000;0.902374000000,-1.838509000000;1.149503000000,-1.708936000000;1.249634000000,-0.355158000000;1.466291000000,-0.288413000000;2.304794000000,-0.496973000000;3.449287000000,-0.055667000000;3.326814000000,0.986839000000;3.247264000000,3.114271000000
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.242149148, 1.242149272]  rho(P) in [1.242149148, 1.242149272]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.087430 rho) is on the door side at parameter 0.005007850; door [0.002503925, 0.031146678]; in the open door (exact): true
+  inscribed squares 31  sliding families 0 (list complete)
+  #0 cyclic  side/rho 2.077760  theta_f/rho 2.938410 (LARGE)  theta_b/rho 3.124960 (LARGE)  corners on M 2  edges [10, 10, 22, 29]
+  #1 cyclic  side/rho 2.054910  theta_f/rho 2.909930 (LARGE)  theta_b/rho 3.697930 (LARGE)  corners on M 2  edges [10, 13, 24, 31]
+  #2 CROSSED side/rho 1.892250  edges [10, 13, 23, 19]
+  #3 CROSSED side/rho 1.814650  edges [10, 12, 23, 20]
+  #4 CROSSED side/rho 1.805600  edges [10, 10, 21, 20]
+  #5 CROSSED side/rho 1.743010  edges [10, 10, 21, 19]
+  #6 cyclic  side/rho 1.664780  theta_f/rho 2.936620 (LARGE)  theta_b/rho 3.601810 (LARGE)  corners on M 2  edges [10, 14, 26, 32]
+  #7 CROSSED side/rho 1.568900  edges [10, 14, 29, 18]
+  #8 CROSSED side/rho 1.567410  edges [10, 14, 29, 16]
+  #9 CROSSED side/rho 1.424360  edges [10, 11, 21, 21]
+  #10 CROSSED side/rho 1.333230  edges [13, 23, 26, 14]
+  #11 CROSSED side/rho 1.317040  edges [14, 23, 25, 21]
+  #12 CROSSED side/rho 1.298660  edges [10, 11, 21, 14]
+  #13 CROSSED side/rho 1.204750  edges [7, 10, 21, 18]
+  #14 CROSSED side/rho 1.203210  edges [7, 10, 21, 16]
+  #15 cyclic  side/rho 1.197070  theta_f/rho 2.333170 (LARGE)  theta_b/rho 2.622350 (LARGE)  corners on M 0  edges [21, 21, 25, 30]
+  #16 cyclic  side/rho 1.191160  theta_f/rho 2.370150 (LARGE)  theta_b/rho 2.644760 (LARGE)  corners on M 0  edges [20, 21, 25, 30]
+  #17 cyclic  side/rho 1.171180  theta_f/rho 2.511760 (LARGE)  theta_b/rho 2.729950 (LARGE)  corners on M 1  edges [15, 21, 25, 30]
+  #18 cyclic  side/rho 1.001450  theta_f/rho 1.646620 (LARGE)  theta_b/rho 1.927250 (LARGE)  corners on M 0  edges [21, 21, 23, 29]
+  #19 CROSSED side/rho 0.796290  edges [16, 30, 34, 18]
+  #20 CROSSED side/rho 0.794820  edges [16, 16, 30, 34]
+  #21 CROSSED side/rho 0.687300  edges [19, 30, 34, 33]
+  #22 CROSSED side/rho 0.633970  edges [19, 30, 34, 32]
+  #23 cyclic  side/rho 0.605760  theta_f/rho 2.785970 (LARGE)  theta_b/rho 3.210050 (LARGE)  corners on M 2  edges [16, 19, 30, 33]
+  #24 cyclic  side/rho 0.589340  theta_f/rho 2.808490 (LARGE)  theta_b/rho 3.202990 (LARGE)  corners on M 1  edges [19, 19, 30, 33]
+  #25 cyclic  side/rho 0.254640  theta_f/rho 0.938720 (small)  theta_b/rho 1.056120 (LARGE)  corners on M 2  edges [15, 20, 19, 16]
+  #26 cyclic  side/rho 0.226690  theta_f/rho 0.820020 (small)  theta_b/rho 1.046600 (LARGE)  corners on M 1  edges [16, 20, 20, 19]
+  #27 cyclic  side/rho 0.212810  theta_f/rho 0.882720 (small)  theta_b/rho 1.059750 (LARGE)  corners on M 1  edges [16, 20, 19, 19]
+  #28 cyclic  side/rho 0.132770  theta_f/rho 0.975610 (small)  theta_b/rho 1.100910 (LARGE)  corners on M 2  edges [14, 20, 20, 15]
+  #29 cyclic  side/rho 0.109350  theta_f/rho 0.939640 (small)  theta_b/rho 1.048710 (LARGE)  corners on M 2  edges [15, 20, 20, 16]
+  #30 cyclic  side/rho 0.003060  theta_f/rho 1.113370 (LARGE)  theta_b/rho 1.113030 (LARGE)  corners on M 2  edges [14, 14, 21, 20]
+  CARRIER forward: #0  side/rho 2.077760  threshold/rho 2.938410 (proved lower bound)  corners on walls of M 2  edges [10, 10, 22, 29]  corners (-1.522548,0.619454) (-4.100959,0.505849) (-3.987354,-2.072561) (-1.408943,-1.958956)
+  CARRIER backward: #1  side/rho 2.054910  threshold/rho 3.697930 (proved lower bound)  corners on walls of M 2  edges [10, 13, 24, 31]  corners (-1.663292,0.613253) (-3.822959,-0.747339) (-2.462368,-2.907006) (-0.302700,-1.546415)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.077760  threshold/rho 2.938410 (proved lower bound)  corners on walls of M 2  edges [10, 10, 22, 29]  corners (-1.522548,0.619454) (-4.100959,0.505849) (-3.987354,-2.072561) (-1.408943,-1.958956)
+  COUNT cyclic 15; of side >= rho/sqrt2 7 (undecided 0); rho-large forward 10 (undecided 0), backward 15 (undecided 0); large both ways (one square) 10
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_undecided	cyc_big_4onM	large_f	large_b	large_f_undecided	large_b_undecided	phi_f (proved lower bound)	phi_b (proved lower bound)	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	s3_b1_F1_f_c0_best.poly	43	31	0	15	7	0	0	10	15	0	0	2.93841	3.69793	2.07776	2	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds

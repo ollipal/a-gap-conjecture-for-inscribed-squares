@@ -1,0 +1,9 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON hept1  vertices 7  squares 1  sliding families 0
+  Area = 14.095500 (exact rational)   rho in [1.085590199, 1.085591285] (proved)   Area/(pi rho^2) = 3.8071
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    1.94780   3.99483   3.99483   L,L        3.20961  +0.1629919  +0.8370081   0  0  0.1629919     0.62053        0.03888 <1 proved  -0.151779  -0.143000
+ROW	hept1	0	F	1.947801	3.99483	3.99483	L	L	3.209607	L	0.16299195	0.83700805	0.16299195	0.620533	s	0.03888	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 1 of 1   PREDICTION HOLDS (exact)
+POLY	hept1	7	1	0	1

@@ -1,0 +1,193 @@
+% gap_wind_data.tex -- computations for the arcs from small markings; appendix G.
+\subsection{Computations for the arcs from small markings}\label{wind:data}
+
+This subsection records how the arcs of special trapezoids that start at
+$r$-small marked squares were followed with certified interval arithmetic, in
+which polygons the hypothesis of Theorem~\ref{wind:arc} is certified in this
+way, and what the certificates cover.
+
+For one polygon nothing in Section~\ref{sec:wind} is needed to decide whether it has a
+$\rho$-large square: the exact list of its squares decides that
+(Lemma~\ref{wind:zero}(3)), and in the scan of Section~\ref{nb:missing} all
+$172$ polygons have an $r$-large square for $r=0.999\,\rho$. The value of Theorem~\ref{wind:arc} is general: it
+gives a condition on finitely many arcs. What a computation can do is test
+that condition, and for this the arcs have to be followed with certified
+arithmetic. The condition is not a law (Section~\ref{ctr:sec}); the counts
+below describe polygons that were not built to violate it.
+
+A program (\file{ztrace}) follows the arc of special trapezoids from a
+marked square as a chain of tubes. The squares, their markings and their
+heights are computed in rational arithmetic. In each tube one of the four side
+parameters runs over an interval, and a Krawczyk test in outward-rounded
+interval arithmetic proves that for each of its values the three equations
+have exactly one solution in a box for the other three parameters; consecutive
+tubes are linked by inclusion of the end enclosure and a certified sign that
+excludes turning back; a corner of the trapezoid passes a vertex at the parameter value exactly
+$0$ or $1$; an end at a marked square is certified by the exact square lying
+in a tube that contains one arc; a non-compact end ($t_4\to0$) is recorded when $t_4$ is
+certified below $10^{-4}$ in side parameters (the limit point itself is not
+certified). The convex type is certified at every end of a tube, and the height
+is bounded above on every tube. The program works at the radius
+$r=0.999\,\rho$ of Table~\ref{tab:bridgex}, with $r\le\rho$ proved; so it tests
+the statement of Remark~\ref{wind:other} for that $r$, with ``$r$-small'' in
+place of ``$\rho$-small''. The program was validated on known answers: it reproduces the
+exact numbers of $r$-small markings and the parity of
+Table~\ref{tab:bridgex} in every run, the pairing is symmetric (the arc from
+the far end comes back), and for convex polygons with one and with three
+squares it finds four and six non-compact ends, as it must. Every failure of
+a test ends as ``undecided''; in particular, if two marked squares on the same
+four sides lie in one tube, the arc ends as undecided. A report is accepted
+only if the check that the arc from the far end comes back has passed, and in
+the reports used here it always does. The verdict on the raised loop, below,
+states how many arcs that were not absorbed into the loop are undecided. The
+program has not been formally verified.
+
+In $38$ polygons ($26$ of the collection and $12$ others, among them the hub
+polygons $H(135)$ and $P(40)$ of Section~\ref{sec:earlier}, $D_{15}$, the comb, a $30$-gon
+with nearly parallel walls, and probes built to provoke a bad arc, one of them
+a bulb beside a wedge of $20^\circ$), in both directions, the program followed $164$ arcs from
+$r$-small marked squares:
+\begin{quote}
+$112$ end at another $r$-small marked square, $50$ at a marking of another
+square, none at $t_4\to0$, none at another marking of the same square, and $2$
+are undecided (a hub $16$-gon with very different scales, where the
+step limit was reached).
+\end{quote}
+So no bad arc was found in these polygons, among the endings that the
+program decides; the $15$-gon of Proposition~\ref{ctr:fifteen}, found
+by a search aimed at it, has one. For
+$H(135)$, in the counterclockwise direction, the two arcs from $r$-small
+marked squares end at markings of two squares that have no $r$-small
+marking, and the height along both arcs is certified to be at most
+$1.9578\,r<2r$; so the hypothesis of Theorem~\ref{wind:arc}, in the
+form of Remark~\ref{wind:other}, is certified for $H(135)$ in that direction.
+For $D_{15}$ the one arc from an $r$-small marked square ends at a marking,
+of height $2.4293\,r$, of a square without $r$-small marking; here the height
+exceeds $2r$, so the bound on the height does not show that no base passes
+through the chosen interior point. A second program (\file{satcheck}) bounds
+the short base itself along each certified tube: for $D_{15}$, $b\le0.6320\,r$
+along that arc, in both directions, against chords through the chosen interior
+point of length at least $2.002\,r$; so the hypothesis of
+Theorem~\ref{wind:arc}, in the form of Remark~\ref{wind:other}, is certified
+for $D_{15}$ in both directions, and its two squares without small marking
+have neighbouring corners of reach more than $2.4\,\rho$ (exact). A second
+tracer gives the same bound for $D_{15}$ ($b\le0.63\,\rho$; floating point,
+unconfirmed).
+
+\paragraph{The check arc by arc.} The second program was run on
+$47$ entries (some polygons are entered twice), in both directions; the
+figures are those of its report
+(\file{results/satcheck/SUMMARY.md}). In each run it takes an interior point $c$ with an exact
+lower bound for $\operatorname{dist}(c,P)$, and tests, for every arc from an
+$r$-small marked square, that $b<2\operatorname{dist}(c,P)$ on every tube,
+so that no short base passes through $c$.
+\begin{itemize}
+\item Of $138$ distinct arcs from $r$-small marked squares, $136$ pass. The
+largest value of the ratio of $b$ to $2\operatorname{dist}(c,P)$ is $0.3157$,
+for $D_{15}$. No arc needed a finer test.
+\item These $136$ arcs end: $102$ at the $r$-small marking of another
+square, $34$ at a marking of a square that has no $r$-small marking, none
+at $t_4\to0$, none at another marking of the same square. The other $2$ arcs
+are undecided: they are one arc, in the two directions, of a hub $16$-gon
+with very different scales, where the step limit of the
+tracer was reached.
+\item $W_c=0$ at both ends of each of the $136$ arcs, and the convex type holds
+at every end of a tube.
+\item The hypothesis is certified in both directions for $41$ entries, among
+them $D_{15}$, the comb, the $30$-gon with nearly parallel walls, the long-arm
+$16$-gon, the polygons $H(135)$, $H(200)$, $H(1000)$ and $P(40)$, $P(171)$ of
+Section~\ref{sec:earlier} (the $P(m)$ have no $r$-small marking), the $60$-gon and
+$69$-gon of Section~\ref{str:thresholds}, a $52$-gon from the searches, and
+the probes. Five entries are not in general position (a square with a corner
+at a vertex, or a one-parameter family of inscribed squares) and nothing is claimed for them: the integer
+$41$-gon, a flared $\mathsf L$, a row of three rooms, the ring octagon and
+the pentagon of Schwartz and Szab\'o. One is undecided, as above.
+\item Every certified entry has squares without $r$-small marking, each with
+two neighbouring corners of reach at least the upper bound for $\rho$, by
+exact comparison.
+\end{itemize}
+\paragraph{What the certificates cover.} The radius is
+$r=0.999\,\rho$ computed in floating point, with $r\le\rho$ proved, and no
+marking has its height between $r$ and the certified upper bound for $\rho$, so
+the $r$-small markings are the $\rho$-small ones. The point $c$ is not
+always an incentre, and need not be: in every run
+$\operatorname{dist}(c,P)\ge1.0003\,r$ (exact), so $c$ and $r$ satisfy the
+hypotheses of Remark~\ref{wind:other} as they stand, $0<r\le\rho$ and
+$\operatorname{dist}(c,P)\ge r$; a marked square with $T_i\subset B(p_i,r)$
+has $W_c$ even and the other three markings of its square have $W_c$ odd,
+because $c$ is outside the disc $B(p_i,r)$ that contains $T_i$, its chord and
+the three short arcs with their sides (Remark~\ref{bad:marked}). So each of
+the $41$ certificates is a certificate of the hypothesis of that remark, for
+its polygon, direction and $r$. (Against the certified upper bound $\rho_+$ for
+the inradius the depth of $c$ is at least $0.9988\,\rho_+$ in most runs,
+$0.996\,\rho_+$ for the comb and $0.915\,\rho_+$ for the long-arm $16$-gon;
+in the last case it is the bound $\rho_+$ that is far from $\rho$, not the
+point from an incentre.) For a single polygon the conclusion, a $\rho$-large
+square, is in any case read off from the exact list of squares; the
+certificates show that in these polygons the arcs behave as
+Theorem~\ref{wind:arc} supposes. They describe these polygons and are not a
+law: in the $59$-gon of Remark~\ref{ctr:59} the short base on an arc from a
+small marked square reaches $2.16\,\rho$, and in the $15$-gon of
+Proposition~\ref{ctr:fifteen} such an arc leaves every compact set ($t_4\to0$).
+
+Two statements suggested by floating-point data were tested with these
+certified arcs. That no arc from a small marking ends at $t_4\to0$ or at its
+own square: true in all decided cases of these polygons, as above,
+and false in general (Proposition~\ref{ctr:fifteen}). That the height
+along such an arc never exceeds the larger of the heights of its two ends:
+false. In one of the probes, arcs between two $r$-small marked squares
+of heights at most $0.3733\,r$ rise to at least $0.5686\,r$ (certified bounds);
+smaller excesses occur in two other probes and in the comb. All these arcs
+join two small markings and stay below $r$. For the arcs that end at a
+marking that is not small, the height stayed within the width of the tubes,
+at most $0.2$ per cent, of the height of that end; whether this is a law we do
+not know.
+
+The program also raises the loop of first exits over the arcs it has followed
+and tests whether two arcs of the raised loop cover the polygon; for $H(135)$,
+$D_{15}$, the comb, the $30$-gon and the probes they do not. By
+Remark~\ref{wind:glue} this alone says nothing about Problem~\ref{nb:K}. The
+verdict concerns the arcs absorbed into the loop only. For the comb the program
+leaves two arcs undecided in one direction and three in the other; none
+starts at a small marking (they start at markings of height $6.0\,r$ to
+$9.0\,r$ and stop where a step becomes too short), and their untraced parts
+were not tested by this program. The same holds for $P(40)$ (one arc in each
+direction) and for three of the probes (two arcs in each direction). $D_{15}$ and
+$H(135)$ have no undecided arc.
+
+\paragraph{The raised region.} For some polygons the second program settles
+what the undecided arcs leave open. It searches the whole region between the loop of first exits at
+radius $r$ and the raised loop for special trapezoids that are not on an arc
+it has followed, of either type, on arcs with or without an end at a square,
+by covering the region with boxes that are excluded by interval evaluation or
+recognised as lying in a tube of a followed arc; and it compares the number of
+followed arcs that leave the small set with the exact number of special
+trapezoids on the bridges. For $D_{15}$, for $H(135)$ and $H(200)$ of
+Section~\ref{sec:earlier}, for the comb and for four of the probes, in both directions,
+nothing else is found and nothing is left undecided: the raised loop is the
+saturated loop of first exit at radius $r$, and no two of its arcs cover the
+polygon (reach at most $2.44\,r$, $1.96\,r$, $1.98\,r$, $2.61\,r$ and
+$0.57\,r$). So for these polygons the question of Problem~\ref{nb:K}, asked at
+the radius $r=0.999\,\rho$ in place of $\rho$, has a positive answer in both
+directions, and no pair in the raised region carries a second special
+trapezoid. ``Nothing is left undecided'' refers to the boxes of this search.
+For the comb and for three of the four probes the first program leaves arcs
+undecided, as said above; they are not arcs from small markings, and a part
+of one of them inside the raised region would be a special trapezoid not on a
+followed arc, which the search of the boxes excludes. So for these polygons
+the certificate rests on the second program's search of the region and its
+count on the bridges (rational arithmetic with numerical separation and not a
+certified enclosure, as said at Table~\ref{tab:bridgex}), and not on every arc of the polygon having been
+followed to its end. For the $60$-gon and the $69$-gon the search finds nothing else
+either, but there is no count of that kind of the trapezoids on the bridges for more
+than $45$ sides, so only the first level is certified. The search did not
+finish within its time limit for the $30$-gon, $H(1000)$, the long-arm
+$16$-gon and the hub $16$-gons with very different scales. In all other runs no arc from a small
+marking leaves the small set and the loop is first exit itself. Of the two
+hypotheses of Theorem~\ref{wind:class}, the one on winding numbers holds in
+every run; the one on the bases at the ends fails for $H(135)$ and $H(200)$
+(one base lies outside the polygon and one meets it), so that theorem does not
+apply to $H(m)$, where no two arcs cover because the reach stays below $2r$
+(Corollary~\ref{nb:W1}). The same qualifications hold: the radius is $r$, not
+$\rho$, and the programs have not been formally verified. In the $15$-gon of Proposition~\ref{ctr:fifteen} the
+answer is negative.

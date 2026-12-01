@@ -1,0 +1,20 @@
+D in local coordinates: corner k moves with velocity p_k (towards corner k+1) + q_k (towards corner k-1); unit square, counterclockwise
+D is linear in (p_k, q_k) for each k; coefficients of the 16 monomials:
+    -2  q1p2p3p4
+     2  p1q2p3p4
+     2  q1q2p3p4
+    -2  p1p2q3p4
+    -2  p1q2q3p4
+    -2  q1q2q3p4
+     2  p1p2p3q4
+    -2  q1p2p3q4
+     2  q1q2p3q4
+     2  p1p2q3q4
+    -2  q1p2q3q4
+     2  p1q2q3q4
+checks on integer instances (p_k, q_k), k = 1..4:
+  [(3, -1), (2, -5), (7, -2), (1, -4)]: D = -968, shifted labelling D = 968, reversed direction D = -968
+  [(1, -1), (2, -1), (1, -3), (5, -2)]: D = 96, shifted labelling D = -96, reversed direction D = 96
+  [(-2, 3), (4, 1), (1, -6), (3, -2)]: D = -778, shifted labelling D = 778, reversed direction D = -778
+  [(5, 2), (-1, -3), (2, -7), (4, 9)]: D = 184, shifted labelling D = -184, reversed direction D = 184
+cyclic shift of the labelling: D -> -D in every instance (asserted)

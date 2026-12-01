@@ -1,0 +1,41 @@
+validation: reachcert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (4, 0) (joined by a straight piece of length 1; the other arc passes (0, 3)): expected 1, got 1: PASS
+validation: reach^2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2) (one arc passes (0, 0) at distance 2, the other (4, 0) at distance 2; |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (0, 0) given as the end of side 2 (straight piece of length 3; the other arc passes (0, 3) at distance sqrt 18): expected 9, got 9: PASS
+validation: reach^2 on the triangle 3-4-5, a = (4, 0), b = (0, 3) (the two ends of the hypotenuse: both arcs give |a - b| = 5): expected 25, got 25: PASS
+validation: largest k with (k/10^6)^2 <= 2 (sqrt 2 = 1.4142135...): expected 1414213, got 1414213: PASS
+validation: smallest k with (k/10^6)^2 >= 2 (sqrt 2 = 1.4142135...): expected 1414214, got 1414214: PASS
+validation: lower and upper bound of sqrt(9/4) = 3/2 (exact: both 1500000): expected 1500000 1500000, got 1500000 1500000: PASS
+validation: reachcert: 13 of 13 cases PASS
+REACHCERT polygon nonarrow_25  vertices 25   (rational arithmetic; every printed bound is an exact comparison)
+simple: yes (exact)
+inscribed squares 3   sliding families 0   (list complete)
+inradius: lo2 <= rho^2 <= hi2 = lo2 (1 + eps)^2, eps = 1/1000000  (PROVED: witness and covering);  rho in [1201399e-6, 1201401e-6] (exact bounds of sqrt)
+square #0  side/rho in [1.159480, 1.159482]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.159480, 1.159482]   reach(1->0)/rho in [1.159480, 1.159482]
+    corners 1,2:  reach(1->2)/rho in [3.307844, 3.307848]   reach(2->1)/rho in [3.766887, 3.766892]
+    corners 2,3:  reach(2->3)/rho in [1.370251, 1.370253]   reach(3->2)/rho in [1.578348, 1.578351]
+    corners 3,0:  reach(3->0)/rho in [3.301245, 3.301249]   reach(0->3)/rho in [2.614424, 2.614428]
+    largest neighbouring reach / rho in [3.766887, 3.766892]
+square #1  side/rho in [1.145781, 1.145783]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.145781, 1.145783]   reach(1->0)/rho in [1.145781, 1.145783]
+    corners 1,2:  reach(1->2)/rho in [1.145781, 1.145783]   reach(2->1)/rho in [1.165772, 1.165774]
+    corners 2,3:  reach(2->3)/rho in [1.145781, 1.145783]   reach(3->2)/rho in [1.145781, 1.145783]
+    corners 3,0:  reach(3->0)/rho in [1.778889, 1.778891]   reach(0->3)/rho in [1.842814, 1.842816]
+    largest neighbouring reach / rho in [1.842814, 1.842816]
+square #2  side/rho in [1.103529, 1.103531]  corners in cyclic order along the polygon: yes
+    corners 0,1:  reach(0->1)/rho in [1.103529, 1.103531]   reach(1->0)/rho in [1.103529, 1.103531]
+    corners 1,2:  reach(1->2)/rho in [2.323272, 2.323275]   reach(2->1)/rho in [2.258200, 2.258204]
+    corners 2,3:  reach(2->3)/rho in [1.103529, 1.103531]   reach(3->2)/rho in [1.103529, 1.103531]
+    corners 3,0:  reach(3->0)/rho in [3.339856, 3.339861]   reach(0->3)/rho in [3.391042, 3.391046]
+    largest neighbouring reach / rho in [3.391042, 3.391046]
+c_min = min over squares of the largest neighbouring reach / rho  in [1.842814, 1.842816]
+tau2  = max over squares of the largest neighbouring reach / rho  in [3.766887, 3.766892]
+tau_all = largest reach over all pairs of corners / rho            in [3.766887, 3.766892]
+VERDICT|nonarrow_25|25|squares 3|families 0|every square has a neighbouring pair of reach >= 1.842814 rho|tau2 in [3.766887, 3.766892]|tau_all in [3.766887, 3.766892]

@@ -1,0 +1,47 @@
+validation: greedy cert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (4, 0) (joined by a straight piece of length 1; the other arc passes (0, 3)): expected 1, got 1: PASS
+validation: reach^2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2) (one arc passes (0, 0) at distance 2, the other (4, 0) at distance 2; |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (0, 0) given as the end of side 2 (straight piece of length 3; the other arc passes (0, 3) at distance sqrt 18): expected 9, got 9: PASS
+validation: reach^2 on the triangle 3-4-5, a = (4, 0), b = (0, 3) (the two ends of the hypotenuse: both arcs give |a - b| = 5): expected 25, got 25: PASS
+validation: qreach2 on the triangle 3-4-5, a = (3, 0), b = (4, 0): expected 1, got 1: PASS
+validation: qreach2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2): expected 25/4, got 25/4: PASS
+validation: greedy cert: 12 of 12 cases PASS
+CERT polygon round1_best_q  vertices 80   (rational arithmetic throughout; decimals are displays)
+simple: yes (exact)
+inscribed squares 23   sliding families 0
+inradius rho in [16.748845227, 16.749012715]  (PROVED: witness and covering)
+  #0 side 15.592891060  largest reach: neighbouring 27.424416950  any pair 27.424416950
+  #1 side 15.177255619  largest reach: neighbouring 26.983761051  any pair 26.983761051
+  #2 side 14.466762743  largest reach: neighbouring 26.942120216  any pair 27.333018900
+  #3 side 14.463573630  largest reach: neighbouring 27.764438647  any pair 27.824347064
+  #4 side 9.752954785  largest reach: neighbouring 18.588586512  any pair 18.588586512
+  #5 side 9.648801020  largest reach: neighbouring 19.640074692  any pair 19.640074692
+  #6 side 9.609707587  largest reach: neighbouring 18.579169856  any pair 18.579169856
+  #7 side 9.607607047  largest reach: neighbouring 19.888721858  any pair 19.888721858
+  #8 side 9.135890939  largest reach: neighbouring 28.137291143  any pair 31.453206639
+  #9 side 8.936344661  largest reach: neighbouring 19.239588417  any pair 19.239588417
+  #10 side 8.837656356  largest reach: neighbouring 19.470788048  any pair 19.470788048
+  #11 side 8.745904205  largest reach: neighbouring 17.752615857  any pair 17.752615857
+  #12 side 8.560597016  largest reach: neighbouring 16.571975178  any pair 16.571975178
+  #13 side 1.307482831  largest reach: neighbouring 2.234472216  any pair 2.234472216
+  #14 side 1.136836478  largest reach: neighbouring 2.308941004  any pair 2.308941004
+  #15 side 1.032155671  largest reach: neighbouring 9.871900982  any pair 9.871900982
+  #16 side 0.958008660  largest reach: neighbouring 11.747373263  any pair 11.747373263
+  #17 side 0.885182291  largest reach: neighbouring 2.228925541  any pair 2.228925541
+  #18 side 0.598484268  largest reach: neighbouring 6.253865312  any pair 6.253865312
+  #19 side 0.591885068  largest reach: neighbouring 6.979417502  any pair 6.979417502
+  #20 side 0.550832955  largest reach: neighbouring 4.602878385  any pair 4.602878385
+  #21 side 0.497479191  largest reach: neighbouring 2.134735055  any pair 2.134735055
+  #22 side 0.169368741  largest reach: neighbouring 6.084001714  any pair 6.084001714
+largest reach, neighbouring corners: 28.137291143 at square #8 corners 1->0;  tau2 in [1.679937, 1.679954]
+largest reach, any two corners:      31.453206639 at square #8 corners 2->0 (opposite);  tau_all in [1.877914, 1.877933]
+(Q)  a neighbouring pair of reach >= sqrt2 rho: HOLDS (proved)
+(T2) a pair of corners of reach >= 2 rho:      FAILS (proved)
+(N)  a neighbouring pair of reach >= rho (a non-local square): HOLDS (proved)
+VERDICT|round1_best_q|80|squares 23|families 0|tau2 <= 1.679954|tau_all <= 1.877933|Q HOLDS|T2 FAILS

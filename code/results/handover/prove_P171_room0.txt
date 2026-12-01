@@ -1,0 +1,42 @@
+VALIDATION psign  k-3 on [4, inf): expected +1 (positive on [4, inf)), got +1: ok
+VALIDATION psign  k-3 on [0, 2]: expected -1 (negative on [0, 2]), got -1: ok
+VALIDATION psign  k-3 on [2, 4]: expected +0 (root inside), got +0: ok
+VALIDATION psign  k-3 on [3, 5]: expected +0 (root at the left end), got +0: ok
+VALIDATION psign  k-3 on [1, 3]: expected +0 (root at the right end), got +0: ok
+VALIDATION psign  k-3 on [3, inf): expected +0 (root at the end of [3, inf)), got +0: ok
+VALIDATION psign  k-3 on [0, inf): expected +0 (root inside [0, inf)), got +0: ok
+VALIDATION psign  5-k^2 on [0, 2]: expected +1 (positive on [0, 2]), got +1: ok
+VALIDATION psign  5-k^2 on [3, inf): expected -1 (negative on [3, inf)), got -1: ok
+VALIDATION psign  5-k^2 on [2, 3]: expected +0 (root inside), got +0: ok
+VALIDATION psign  (k-1)(k-2) on [3, inf): expected +1 (positive on [3, inf)), got +1: ok
+VALIDATION psign  (k-1)(k-2) on [5/4, 7/4]: expected -1 (negative between the roots), got -1: ok
+VALIDATION psign  (k-1)(k-2) on [0, 3]: expected +0 (two roots inside, equal end signs), got +0: ok
+VALIDATION psign  (k-1)(k-2) on [0, 1/2]: expected +1 (positive on [0, 1/2]), got +1: ok
+VALIDATION psign  14 of 14 correct (0 = not proved is the expected answer whenever the interval contains a root)
+VALIDATION negative control  P(40) room 2 on [11/5, 3] (the polygon stops being simple): pieces proved 6, not proved 16321: GAP, as it must: ok  (first: [2.203076, 2.203125] NOT PROVED: FAILED: simplicity on the interval not proved)
+VALIDATION negative control  P(40) room 1 on [13/4, 4] (the polygon stops being simple): pieces proved 7, not proved 15682: GAP, as it must: ok  (first: [3.282135, 3.282181] NOT PROVED: FAILED: simplicity on the interval not proved)
+VALIDATION passed
+family P m 171 big room 0, k in [1, inf], class A
+[1.000000, 1.125000] PROVED  square on sides [1, 5, 8, 10] (rooms [0, 1, 1, 2]), class H, at k_ref: side/rho 0.0604 theta_f/rho 3.1159 theta_b/rho 3.1152 (rho FP)
+[1.125000, 1.156250] PROVED  square on sides [2, 4, 7, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6826 theta_f/rho 4.2900 theta_b/rho 4.2900 (rho FP)
+[1.156250, 1.164062] PROVED  square on sides [2, 4, 7, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6508 theta_f/rho 4.2471 theta_b/rho 4.2471 (rho FP)
+[1.164062, 1.165039] PROVED  square on sides [2, 4, 7, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6432 theta_f/rho 4.2368 theta_b/rho 4.2368 (rho FP)
+[1.165039, 1.165527] PROVED  square on sides [2, 4, 7, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6423 theta_f/rho 4.2349 theta_b/rho 4.2349 (rho FP)
+[1.165527, 1.166016] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6407 theta_f/rho 4.2334 theta_b/rho 4.2334 (rho FP)
+[1.166016, 1.167969] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6403 theta_f/rho 4.2320 theta_b/rho 4.2320 (rho FP)
+[1.167969, 1.171875] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6384 theta_f/rho 4.2263 theta_b/rho 4.2263 (rho FP)
+[1.171875, 1.187500] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6347 theta_f/rho 4.2149 theta_b/rho 4.2149 (rho FP)
+[1.187500, 1.250000] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.6202 theta_f/rho 4.1705 theta_b/rho 4.1705 (rho FP)
+[1.250000, 1.312500] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5667 theta_f/rho 4.0067 theta_b/rho 4.0067 (rho FP)
+[1.312500, 1.328125] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5198 theta_f/rho 3.8627 theta_b/rho 3.8627 (rho FP)
+[1.328125, 1.335938] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5089 theta_f/rho 3.8295 theta_b/rho 3.8295 (rho FP)
+[1.335938, 1.336426] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5036 theta_f/rho 3.8132 theta_b/rho 3.8132 (rho FP)
+[1.336426, 1.336914] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5033 theta_f/rho 3.8122 theta_b/rho 3.8122 (rho FP)
+[1.336914, 1.337891] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5030 theta_f/rho 3.8112 theta_b/rho 3.8112 (rho FP)
+[1.337891, 1.339844] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5023 theta_f/rho 3.8092 theta_b/rho 3.8092 (rho FP)
+[1.339844, 1.343750] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.5010 theta_f/rho 3.8052 theta_b/rho 3.8052 (rho FP)
+[1.343750, 1.375000] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.4984 theta_f/rho 3.7973 theta_b/rho 3.7973 (rho FP)
+[1.375000, 1.500000] PROVED  square on sides [2, 4, 8, 11] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 2.4783 theta_f/rho 3.7357 theta_b/rho 3.7357 (rho FP)
+[1.500000, 2.000000] PROVED  square on sides [1, 4, 7, 10] (rooms [0, 0, 1, 2]), class H, at k_ref: side/rho 1.8896 theta_f/rho 3.1024 theta_b/rho 3.1024 (rho FP)
+[2.000000, inf] PROVED  square on sides [0, 2, 3, 4] (rooms [2, 0, 0, 0]), class R, at k_ref: side/rho 1.4612 theta_f/rho 2.3647 theta_b/rho 2.3647 (rho FP)
+pieces proved 22, not proved 0: PROVED on the whole range: a rho-large square (both directions) for every k

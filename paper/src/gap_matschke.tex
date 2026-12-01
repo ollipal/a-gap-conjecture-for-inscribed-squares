@@ -1,0 +1,218 @@
+% gap_matschke.tex -- appendix A: Matschke's theorem on special trapezoids, and the proof of
+% Theorem loc:Mprime after his proof (first ending).
+\subsection{Matschke's theorem and the statement for general loops}\label{loc:msec}
+
+This subsection states Matschke's theorem on special trapezoids with its
+sources, compares his statements with Theorem~\ref{loc:Mprime}, and proves
+Theorem~\ref{loc:Mprime} by obstruction theory along the lines of his proof.
+
+\begin{theorem}[Matschke; part \textup{(2)} in this form is the case of constant $\ell$ of Theorem~\ref{el:main}]\label{loc:matschke}
+Let $\gamma\colon S^1\to\mathbb R^2$ be injective and continuous.
+\begin{enumerate}
+\item If some loop carries no special trapezoid, then $\gamma$ has a cyclic
+square.
+\item Let $0<\varepsilon<1/2$. If $\gamma$ has no special trapezoid of size
+$\varepsilon$, then $\gamma$ has a cyclic square all of whose parameter
+lengths $t_i$ are at most $1-\varepsilon$; that is, one whose four corners do not lie in an
+open parameter arc of length $\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Source.} (1) is \cite[Theorem~2.8 and Corollary~2.9]{matschke}.
+(2) is by \cite[Theorem~2.8 and Remark~2.4.2(1)]{matschke}. The remark states
+it as a parity: generically, the number of cyclic squares with all $t_i$ at
+most $1-\varepsilon$ and the number of special trapezoids of size $\varepsilon$
+have different parities. The form (2), without genericity, is not stated in \cite{matschke}. It is
+proved in this paper as the case of constant $\ell$ of Theorem~\ref{el:main}.
+It also follows from the proof of \cite[Theorem~2.8]{matschke} for
+$\omega_\varepsilon$, as follows.
+If there is a cyclic square of size $\varepsilon$, it has $t_4=1-\varepsilon$
+and $t_1,t_2,t_3\le\varepsilon<1-\varepsilon$, and we are done. Otherwise $f$
+maps the quadruples of size $\varepsilon$ outside $V$. In the notation of that
+proof, the boundary section $u_1$ induced by $f$ is then nowhere zero, and it
+is nowhere positively proportional to the reference section $t$: on the facets
+$t_i=1-\varepsilon$ by the hypothesis and equivariance, on the facets $t_i=0$
+by the argument given there. Hence the intersection number $i(t,u_1)$ is $0$
+with no perturbation, the relative class $w_4(u_1)$ is $1$, and every
+extension of $u_1$ has a zero; in particular the section induced by $f$ has
+one, which is a cyclic square with all $t_i$ at most $1-\varepsilon$. The same
+reasoning is written out in the proof of Theorem~\ref{loc:Mprime} below. By
+\cite[Remark~2.4.2(5)]{matschke} only the function
+$(x,y)\mapsto|\gamma(x)-\gamma(y)|$ is used, so $\gamma$ may be reparametrised
+freely, and ``size'' refers to the parametrisation chosen.
+
+\paragraph{His statements as a group, and what Theorem~\ref{loc:Mprime} adds.}
+The numbers are those of version~2 of \cite{matschke}. Theorem~2.8: for a loop $\omega$ of pairs of
+parameters that generates the fundamental group, if $\gamma$ inscribes no
+square, the number of special trapezoids on $\omega$ is odd. Corollary~2.9:
+if $\omega$ carries no special trapezoid, $\gamma$ has a square.
+Corollary~2.10: the case $\omega(t)=(t,t+\varepsilon)$, ``no (or generically
+an even number of) special trapezoid of size $\varepsilon$''.
+Corollary~2.12: the curves of Corollary~2.10 form an open and dense
+neighbourhood, in the $C^0$ topology, of Stromquist's locally monotone
+curves. Corollary~2.13: every continuously embedded curve in the
+$\frac1{4k}$-neighbourhood, in the $C^0$ metric, of a $C^2$ embedding with
+curvature bounded above by $k$ has an inscribed square (his proof shows that
+such a curve has no special trapezoid of size $2\arccos\frac13$ in the
+parameter of the base curve; a remark says that $\frac1{3k}$ would do).
+Remark~2.11 and Remark~2.4.2(1): for the constant loop, the parity of the
+special trapezoids of size $\varepsilon$ differs from that of the squares not
+contained in a parameter arc of length $\varepsilon$, and ``an analog
+statement holds for arbitrary $\omega$''.
+
+Lemma~2.5, which proves his annulus
+theorem, is a different argument: it counts modulo $2$ the squares with
+corners in a region of the plane that lie in a component without degenerate
+squares, along a homotopy of the curve in the region; no loop and no
+trapezoid occurs in it.
+
+So the existence of a square under ``some loop
+carries no special trapezoid'' is his (Corollary~2.9), for every loop, and
+so is every consequence of it for curves $C^0$-close to a tame curve
+(Corollaries~2.12 and~2.13). Theorem~\ref{loc:Mprime} adds to
+Corollary~2.9 one thing: where the square is with respect to the loop (it is
+not contained in the arc $[y,y+\ell(y))$ of any of its corners), which is his
+Remark~2.4.2(1) for the constant loop and the ``analog statement'' that he
+asserts without proof for a general one; the sizes of squares in this paper
+come from that position. It is an extension of his Theorem~2.8, not of his
+annulus argument, and it gives no curve with a square that
+Corollary~2.9 does not give. A quantitative form of Corollary~2.13, with an
+explicit condition on the base curve, which may have corners, an explicit
+distance and a lower bound for the side of the square, is
+Proposition~\ref{nb:R} in Appendix~\ref{app:C}; in existence it adds
+nothing to his corollaries (Remark~\ref{nb:Rnew}).
+
+
+For a general loop, \cite{matschke} says that ``an analog statement holds''
+and sketches a reduction to $\omega_\varepsilon$ by a map $h$. For the loops
+used in this paper the statement is Theorem~\ref{loc:Mprime} of
+Section~\ref{sec:elem}, which is proved there by an elementary argument, in
+the stronger form of Theorem~\ref{el:main}. This appendix proves
+Theorem~\ref{loc:Mprime} again, by obstruction theory, with two endings. They
+share the parameter space $\cP^\varepsilon$, the map $h$, the computations on
+the facets $F_4$ and $H_4$ and the reference section of Lemma~\ref{hom:t}; so
+they are not independent of each other, and an error in one of the shared
+steps would affect both. The first ending, in this subsection, takes from
+\cite[proof of Theorem~2.8]{matschke} the relative obstruction class and the
+difference formula. The second, in Section~\ref{hom:sec}, replaces these by a
+count of zeros that is proved there, and takes nothing from that proof.
+Neither shares a nontrivial step with the elementary proof of
+Section~\ref{sec:elem}.
+
+\begin{remark}[Two slips in formulas of \cite{matschke}, with their repairs]\label{loc:misprint}
+Two explicit formulas in Section~2 of \cite{matschke} (version~2 of the arXiv
+source) contain a slip; in both cases the repair is one line and his theorem
+is not affected. (1) On the facet $H_4$ the reference section is defined with
+a function $r$ that equals $1$ on $[0,\tfrac12]$. At the points
+$(x;0,\tfrac12,\tfrac12,0)$ and their two permutations it then takes the
+value $(1,1,1,1,0,0)$, which is zero modulo $\Delta$, so the stated property
+$a_4>\min(a_1,a_2,a_3)$ does not hold on these three circles. Taking $r=1$ only
+on $[0,\tfrac13]$ repairs it; we use the section of Lemma~\ref{hom:t}.
+(2) In the map $h$ sketched for a general loop after his Theorem~2.8 the two
+ends of the homotopy are interchanged (an indexing slip); the map $h$ defined
+in the proof below has the properties (h1)--(h3). We include proofs of the facts about the ellipse used in his proof
+(Lemma~\ref{hom:ellipse}).
+\end{remark}
+
+The notation is that of Section~\ref{sec:elem}: cyclic quadruples, the
+parameter lengths $t_i$, the map $f$ of the six distances, the set $V$, and special trapezoids.
+
+\begin{proof}[Proof of Theorem~\ref{loc:Mprime} after Matschke]
+For a cyclic quadruple $q$ with corners $y_1,\dots,y_4$ write
+$a_i(q)=1-t_{i-1}$ (indices modulo $4$) for the length of the arc from $y_i$
+through the other three corners. Let $W$ be the set of cyclic quadruples with
+$a_i(q)\ge\ell(y_i)$ for all $i$.
+
+If $\gamma$ has a cyclic square with $x_4=x_1+\ell(x_1)$, it lies in $W$:
+$a_1=\ell(x_1)$, and $a_i=1-t_{i-1}\ge1-\ell(x_1)>1/2>\ell(y_i)$ for $i=2,3,4$.
+So assume there is none. Then, with the hypothesis,
+\begin{equation}\label{loc:missV}
+f(x_1,x_2,x_3,x_4)\notin V\quad\text{whenever }x_4=x_1+\ell(x_1)
+\end{equation}
+and $x_1,x_2,x_3,x_4$ are in counterclockwise order, $x_2=x_1$, $x_3=x_2$ or
+$x_4=x_3$ allowed (if two neighbours coincide, a side is $0<b$).
+
+\emph{The parameter space.} As in \cite[Section~2.1]{matschke} let
+$\cP=S^1\times\sigma^3$, where $\sigma^3=\{(t_1,\dots,t_4):t_i\ge0,\ \sum
+t_i=1\}$; the point $(x;t_1,\dots,t_4)$ stands for the quadruple
+$x,\ x+t_1,\ x+t_1+t_2,\ x+t_1+t_2+t_3$, and $\mathbb Z/4$ acts freely by
+$(x;t_1,t_2,t_3,t_4)\mapsto(x+t_1;t_2,t_3,t_4,t_1)$, which relabels the
+corners. Fix $\varepsilon,\varepsilon'$ with
+$0<\varepsilon<\min\ell\le\max\ell<\varepsilon'<1/2$ and let
+\[
+\cP^\varepsilon=\{(x;t)\in\cP:\ t_1,\dots,t_4\le1-\varepsilon\},
+\]
+with facets $F_i=\{t_i=1-\varepsilon\}$ and $H_i=\{t_i=0\}$, whose union is
+$\partial\cP^\varepsilon$.
+
+\emph{The map $h$.} On the collar $C_4=\{p\in\cP^\varepsilon:t_4\ge1-\varepsilon'\}$
+write $a=1-t_4=t_1+t_2+t_3\in[\varepsilon,\varepsilon']$, let
+$A_x\colon[\varepsilon,\varepsilon']\to[\ell(x),\varepsilon']$ be the increasing
+affine bijection, and put
+\[
+h(x;t_1,t_2,t_3,t_4)=\Bigl(x;\ \tfrac Aa\,t_1,\ \tfrac Aa\,t_2,\ \tfrac Aa\,t_3,\ 1-A\Bigr),
+\qquad A=A_x(a).
+\]
+The collars $C_i=\{t_i\ge1-\varepsilon'\}$ are pairwise disjoint, because
+$2(1-\varepsilon')>1$. Define $h$ on $C_1,C_2,C_3$ by $\mathbb Z/4$-equivariance
+and let $h$ be the identity where all $t_i\le1-\varepsilon'$. On
+$t_4=1-\varepsilon'$ we have $a=\varepsilon'=A$, so $h$ is continuous, and it is
+$\mathbb Z/4$-equivariant. It has the following properties.
+\begin{itemize}
+\item[(h1)] $h$ maps the interior of $\cP^\varepsilon$ into $W$. Indeed, on
+$C_4$ the image has $a_1=A\ge\ell(x)$, and its other three $a_i$ are at least
+$1-\varepsilon'>1/2$; where $h$ is the identity all $a_i\ge\varepsilon'$.
+Points of the interior have all $t_i>0$, and so do their images.
+\item[(h2)] $h$ maps $F_4$ into the quadruples with $x_4=x_1+\ell(x_1)$ (there
+$a=\varepsilon$, $A=\ell(x)$), neighbours possibly coinciding.
+\item[(h3)] $h$ maps each $H_i$ into $\{t_i=0\}$.
+\end{itemize}
+
+\emph{The obstruction.} Let $\Delta=\{(a,a,a,a,e,e)\}\subset\mathbb R^6$. The
+group $\mathbb Z/4$ acts on $\mathbb R^6$ by the permutation of the six
+distances that corresponds to relabelling, $f$ is equivariant, and
+$E=\cP^\varepsilon\times_{\mathbb Z/4}(\mathbb R^6/\Delta)$ is a vector bundle of
+rank $4$ over the $4$-manifold with boundary $B=\cP^\varepsilon/(\mathbb Z/4)$.
+The map $f\circ h$ induces a section $s$ of $E$, with $s([p])=0$ exactly when
+$h(p)$ is a cyclic square (for $p\in\cP^\varepsilon$ the four points of $h(p)$
+are not all equal, since no $t_i$ equals $1$). Put $u=s|_{\partial B}$.
+
+Let $t$ be a nowhere vanishing section of $E|_{\partial B}$ that comes from an
+equivariant map $t'$ with $t'(p)=(1,1,1,0,0,0)+\Delta$ for $p\in F_4$ and
+$t'(p)=(c_1,c_2,c_3,c_4,0,0)+\Delta$ with $c_4>\min(c_1,c_2,c_3)$ for $p\in
+H_4$. Such a section is used in \cite[proof of Theorem~2.8]{matschke}; for the explicit
+formula given there see Remark~\ref{loc:misprint}(1); we take the
+$t'$ of Lemma~\ref{hom:t}, which has both properties. We claim that $u$ is nowhere zero and nowhere a positive multiple of $t$.
+\begin{itemize}
+\item On $F_4$: $f(h(p))$ is, modulo $\Delta$, a nonnegative multiple of
+$(1,1,1,0,0,0)$ if and only if $f(h(p))=(a,a,a,b,e,e)$ with $a\ge b$, that is,
+$f(h(p))\in V$. By (h2) and \eqref{loc:missV} this does not happen.
+\item On $H_4$: by (h3) the fourth side of $h(p)$ is degenerate, $d_{41}=0$.
+Suppose that, modulo $\Delta$,
+\[
+f(h(p))\equiv\lambda\,(c_1,c_2,c_3,c_4,0,0)\qquad\text{with }\lambda>0 .
+\]
+Comparing coordinates gives $d_{i,i+1}=\lambda(c_i-c_4)\ge0$ for $i\le3$, so
+$c_4\le\min(c_1,c_2,c_3)$, a contradiction. And $f(h(p))\in\Delta$ would force
+all four sides to vanish, which is impossible.
+\item On the other $F_i$ and $H_i$ the same holds by equivariance.
+\end{itemize}
+Two sections of the sphere bundle of $E|_{\partial B}$ that never coincide have
+mod-$2$ intersection number $i(t,u)=0$. Let $u_0$ be the boundary section
+obtained in the same way from $f_0$, the test map of an ellipse, with the
+identity in place of $h$. By \cite[proof of Theorem~2.8]{matschke}, $u_0$ is
+nowhere zero, $i(t,u_0)=0$ and the relative Stiefel--Whitney class
+$w_4(u_0)\in H^4(B,\partial B;\mathbb F_2)=\mathbb F_2$ is $1$. We include a proof of these facts. For every $\varepsilon<1/2$ the first two
+follow from Lemma~\ref{hom:ellipse}(3) and the computation on $H_4$ above, and
+the third from Lemma~\ref{hom:ellipse}(1),(2): the section of the ellipse has
+one zero, and it is transversal. By the same source, for any two
+nowhere vanishing boundary sections
+\[
+w_4(u)-w_4(u_0)=i(t,u)-i(t,u_0).
+\]
+Hence $w_4(u)=1$. This class is the obstruction to extending $u$ to a nowhere
+vanishing section over $B$, so the extension $s$ has a zero, and not on
+$\partial B$. Thus there is $p$ in the interior of $\cP^\varepsilon$ with $h(p)$
+a cyclic square, and $h(p)\in W$ by (h1).
+\end{proof}
+

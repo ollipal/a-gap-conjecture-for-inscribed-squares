@@ -1,0 +1,42 @@
+VALIDATION t=0 (hept1_c3_e_bent): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (hept1_c3_e_bent): P_1 equals the filed polygon hept1_sq0_c3_w20_bent exactly: true; filed: 7 squares, 0 families, phi 3.227/3.1298; got: 7 squares, 0 families, phi 3.22702/3.12981, cyclic/big/large_f/large_b (5, 1, 4, 4) -> PASS
+DEFORMATION hept1_c3_e_bent  rule TRUNC (corridor cut at a growing length, walls fixed)  final polygon 13 vertices  evaluated times 329 (201 grid + 128 bisection)
+simple (exact) at 329 of 329 evaluated times
+rho(P_t) enclosure [lo, lo(1+1e-4)] (PROVED) meets the enclosure of rho(M) at 11 of 11 checked grid times
+sliding families reported at 0 evaluated times
+total number of squares: range 1..7; EVEN at 0 evaluated times
+events (between consecutive evaluated times): 9 transits, 6 birth pairs, 3 death pairs, 0 unpaired (0 of them of side >= rho/sqrt2), 0 linked by side only
+branches (continuation components on the evaluated times) reaching side >= rho/sqrt2:
+  t 0.000000..1.000000  side/rho from 1.947801 to 1.950184, min 1.947801 max 2.001705  corners on W 2..4 (first 4, last 2)  cyclic at 329/329  rho-large: yes 329 no 0 undecided 0  walls [[0, 0, 3, 100000], [0, 0, 3, 7], [0, 0, 4, 7], [0, 0, 5, 7]]
+side values swept (side/rho, union of intervals; GRID STATEMENT): [0.000003,0.176329] [1.947801,2.001705]
+range of levels: s0/rho in [0.707107, 1.947801] (rho/sqrt2 .. side of Q)
+SILENT WINDOW s0/rho in (0.707107, 1.947800)  width 1.240692 rho  N_t(s0) over the evaluated times: 1..1, odd throughout: true  at t=1: 1 squares above (cyclic 1, rho-large yes 1 / no 0 / undecided 0; corners on W [2])
+FILTER (i) squares with c0 in the closed square: count range 0..1, at t=0: 1, at t=1: 0; odd at every evaluated time: false; parity changes 1 at t = 0.69000:1->0
+FILTER (ii) squares with centre within rho/2 of c0 (proved): count range 0..1, at t=0: 1, at t=1: 0; odd at every evaluated time: false; parity changes 1 at t = 0.42500:1->0; times with an undecided square: 0
+event list:
+  t in [0.0000000,0.0000195] TRANSIT [0, 0, 3, 100000] side/rho 1.947801 onW 4 -> [0, 0, 3, 7] side/rho 1.947803 onW 3
+  t in [0.0000000,0.0000195] BIRTH PAIR [7, 7, 10, 9] side/rho 0.000004 onW 1 + [7, 9, 10, 9] side/rho 0.000003 onW 1
+  t in [0.0263281,0.0263477] BIRTH PAIR [5, 7, 10, 10] side/rho 0.006552 onW 2 + [5, 7, 10, 9] side/rho 0.006551 onW 1
+  t in [0.0266016,0.0266211] DEATH PAIR [5, 7, 10, 9] side/rho 0.006593 onW 1 + [7, 7, 10, 9] side/rho 0.006591 onW 1
+  t in [0.0283789,0.0283984] BIRTH PAIR [5, 7, 9, 10] side/rho 0.006495 onW 1 + [5, 7, 9, 9] side/rho 0.006495 onW 0
+  t in [0.0293164,0.0293359] TRANSIT [5, 7, 9, 10] side/rho 0.006630 onW 1 -> [5, 5, 9, 10] side/rho 0.006631 onW 1
+  t in [0.0604492,0.0604688] TRANSIT [7, 9, 10, 9] side/rho 0.010909 onW 1 -> [5, 9, 10, 9] side/rho 0.010912 onW 1
+  t in [0.6703125,0.6703320] BIRTH PAIR [5, 7, 7, 9] side/rho 0.028478 onW 0 + [5, 5, 7, 9] side/rho 0.028478 onW 0
+  t in [0.6773633,0.6773828] DEATH PAIR [5, 7, 7, 9] side/rho 0.028714 onW 0 + [5, 7, 9, 9] side/rho 0.028714 onW 0
+  t in [0.6999805,0.7000000] TRANSIT [0, 0, 3, 7] side/rho 2.001704 onW 3 -> [0, 0, 4, 7] side/rho 2.001705 onW 3
+  t in [0.7010742,0.7010937] TRANSIT [5, 5, 7, 9] side/rho 0.029494 onW 0 -> [5, 6, 7, 9] side/rho 0.029494 onW 0
+  t in [0.7071484,0.7071680] BIRTH PAIR [5, 7, 8, 9] side/rho 0.029785 onW 0 + [5, 7, 7, 9] side/rho 0.029785 onW 0
+  t in [0.7081836,0.7082031] DEATH PAIR [5, 7, 7, 9] side/rho 0.029821 onW 0 + [5, 6, 7, 9] side/rho 0.029821 onW 0
+  t in [0.7117383,0.7117578] TRANSIT [5, 7, 8, 9] side/rho 0.030014 onW 0 -> [5, 6, 8, 9] side/rho 0.030014 onW 0
+  t in [0.7696094,0.7696289] BIRTH PAIR [7, 10, 10, 9] side/rho 0.146530 onW 2 + [8, 10, 10, 9] side/rho 0.146527 onW 2
+  t in [0.7745508,0.7745703] TRANSIT [7, 10, 10, 9] side/rho 0.147514 onW 2 -> [7, 10, 10, 8] side/rho 0.147515 onW 2
+  t in [0.7841797,0.7841992] TRANSIT [5, 7, 10, 10] side/rho 0.176325 onW 2 -> [5, 6, 10, 10] side/rho 0.176329 onW 2
+  t in [0.9962109,0.9962305] TRANSIT [0, 0, 4, 7] side/rho 1.949832 onW 3 -> [0, 0, 5, 7] side/rho 1.949833 onW 2
+squares at t = 1:
+  side/rho in [1.950182,1.950184]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [0, 0, 5, 7]
+  side/rho in [0.176329,0.176329]  CROSSED  rho-large no  corners on W 2  c0 inside false  walls [5, 6, 10, 10]
+  side/rho in [0.146527,0.146527]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [8, 10, 10, 9]
+  side/rho in [0.144291,0.144291]  cyclic  rho-large yes  corners on W 2  c0 inside false  walls [7, 10, 10, 8]
+  side/rho in [0.030014,0.030014]  cyclic  rho-large no  corners on W 0  c0 inside false  walls [5, 6, 8, 9]
+  side/rho in [0.010912,0.010912]  CROSSED  rho-large no  corners on W 1  c0 inside false  walls [5, 9, 10, 9]
+  side/rho in [0.006631,0.006631]  cyclic  rho-large yes  corners on W 1  c0 inside false  walls [5, 5, 9, 10]

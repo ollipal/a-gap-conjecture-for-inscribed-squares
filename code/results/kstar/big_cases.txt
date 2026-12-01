@@ -1,0 +1,39 @@
+== reach2_69 fwd
+   n 69  rho 16.373099  r/rho 0.999  perimeter 17.41 rho  grid 4000  jump points 22  bridge trapezoids 1
+   arc 0 (bridge): 80 points, reach 1.0152 rho, max lambda 0.1448 perimeter, a >= 0.2299 rho, b >= 0.1431 rho; ends Bottom[x1 14.63771, a 0.23849 rho, b/a 0.6373792] / Square[x1 14.47497, a 0.22993 rho, b/a 1.0000000]
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.9065[....] 0.8797[....] 0.8526[....] 0.8485[....] 0.7598[....] 0.7346[....] 0.5658[....] 0.4612[*...] 0.4465[*...] 0.2299[E...] 0.2044[*...] 0.1108[*...] 0.0969[*...] 0.0746[...*] 0.0745[...*] 0.0736[..*.] 0.0727[..*.] 0.0717[*...] 0.0317[*...] 0.0082[*...] 0.0049[*...]
+   first exit: reach 1.0034 rho, cover margin 0.5451 of the perimeter;  saturated loop: reach 1.0160 rho, longest arc 0.2370 of the perimeter, cover margin 0.5451
+   reach2_69	fwd	n 69	J 22	T 1	K-arcs 1	ends sq 1 bottom 1 top 0 closed 0 bad 0	rounds 2	cols 8	harmless 0	verify 0/4	reach/rho 1.0034 -> 1.0160	maxlam 0.2370	margin 0.5451 -> 0.5451	squares 21 outside 7 below 14 amb 0	ADMISSIBLE
+   VERDICT reach2_69 fwd: ADMISSIBLE   (4.7 s)
+== reach2_69 rev
+   n 69  rho 16.373099  r/rho 0.999  perimeter 17.41 rho  grid 4000  jump points 14  bridge trapezoids 0
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.9065[....] 0.8797[....] 0.8526[....] 0.8485[....] 0.7598[....] 0.7346[....] 0.5658[....] 0.4612[....] 0.4465[....] 0.2299[....] 0.2044[....] 0.1108[*...] 0.0969[*...] 0.0746[.*..] 0.0745[.*..] 0.0736[..*.] 0.0727[..*.] 0.0717[*...] 0.0317[*...] 0.0082[*...] 0.0049[*...]
+   first exit: reach 1.0034 rho, cover margin 0.6891 of the perimeter;  saturated loop: reach 1.0034 rho, longest arc 0.2151 of the perimeter, cover margin 0.6891
+   reach2_69	rev	n 69	J 14	T 0	K-arcs 0	ends sq 0 bottom 0 top 0 closed 0 bad 0	rounds 0	cols 0	harmless 0	verify 0/0	reach/rho 1.0034 -> 1.0034	maxlam 0.2151	margin 0.6891 -> 0.6891	squares 21 outside 11 below 10 amb 0	ADMISSIBLE
+   VERDICT reach2_69 rev: ADMISSIBLE   (6.9 s)
+== reach2_60 fwd
+   n 60  rho 21880.141673  r/rho 0.999  perimeter 17.90 rho  grid 4000  jump points 19  bridge trapezoids 0
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.9160[....] 0.9020[....] 0.8769[....] 0.8596[....] 0.6000[....] 0.5995[....] 0.5970[....] 0.5558[....] 0.5535[....] 0.4717[*...] 0.4692[*...] 0.4403[*...] 0.4363[*...] 0.3398[..*.] 0.2856[.*..] 0.2851[.*..] 0.2804[.*..] 0.2580[*...] 0.2573[*...] 0.1286[..*.] 0.1266[..*.] 0.0112[*...] 0.0092[*...]
+   first exit: reach 1.0035 rho, cover margin 0.6259 of the perimeter;  saturated loop: reach 1.0035 rho, longest arc 0.2596 of the perimeter, cover margin 0.6259
+   reach2_60	fwd	n 60	J 19	T 0	K-arcs 0	ends sq 0 bottom 0 top 0 closed 0 bad 0	rounds 0	cols 0	harmless 0	verify 0/0	reach/rho 1.0035 -> 1.0035	maxlam 0.2596	margin 0.6259 -> 0.6259	squares 23 outside 9 below 14 amb 0	ADMISSIBLE
+   VERDICT reach2_60 fwd: ADMISSIBLE   (2.3 s)
+== reach2_60 rev
+   n 60  rho 21880.141673  r/rho 0.999  perimeter 17.90 rho  grid 4000  jump points 17  bridge trapezoids 2
+   arc 0 (bridge): 31 points, reach 1.0250 rho, max lambda 0.1632 perimeter, a >= 0.4663 rho, b >= 0.4317 rho; ends Bottom[x1 2.75940, a 0.46633 rho, b/a 0.9258380] / Square[x1 2.67132, a 0.47169 rho, b/a 1.0000000]
+   arc 1 (bridge): 22 points, reach 1.0108 rho, max lambda 0.1875 perimeter, a >= 0.4667 rho, b >= 0.4527 rho; ends Square[x1 2.71455, a 0.46919 rho, b/a 1.0000000] / Bottom[x1 2.75894, a 0.46674 rho, b/a 0.9700050]
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.9160[....] 0.9020[....] 0.8769[....] 0.8596[....] 0.6000[....] 0.5995[....] 0.5970[....] 0.5558[....] 0.5535[....] 0.4717[E...] 0.4692[E...] 0.4403[*...] 0.4363[*...] 0.3398[..*.] 0.2856[..*.] 0.2851[...*] 0.2804[...*] 0.2580[*...] 0.2573[*...] 0.1286[..*.] 0.1266[..*.] 0.0112[*...] 0.0092[*...]
+   first exit: reach 1.0035 rho, cover margin 0.6463 of the perimeter;  saturated loop: reach 1.0276 rho, longest arc 0.2295 of the perimeter, cover margin 0.6463
+   reach2_60	rev	n 60	J 17	T 2	K-arcs 2	ends sq 2 bottom 2 top 0 closed 0 bad 0	rounds 2	cols 16	harmless 0	verify 0/8	reach/rho 1.0035 -> 1.0276	maxlam 0.2295	margin 0.6463 -> 0.6463	squares 23 outside 9 below 14 amb 0	ADMISSIBLE
+   VERDICT reach2_60 rev: ADMISSIBLE   (1.9 s)
+== descent_41 fwd
+   n 41  rho 17788.805134  r/rho 0.999  perimeter 19.03 rho  grid 4000  jump points 13  bridge trapezoids 0
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.7638[....] 0.1330[*...] 0.1263[*...]
+   first exit: reach 1.0038 rho, cover margin 0.7490 of the perimeter;  saturated loop: reach 1.0038 rho, longest arc 0.1747 of the perimeter, cover margin 0.7490
+   descent_41	fwd	n 41	J 13	T 0	K-arcs 0	ends sq 0 bottom 0 top 0 closed 0 bad 0	rounds 0	cols 0	harmless 0	verify 0/0	reach/rho 1.0038 -> 1.0038	maxlam 0.1747	margin 0.7490 -> 0.7490	squares 3 outside 1 below 2 amb 0	ADMISSIBLE
+   VERDICT descent_41 fwd: ADMISSIBLE   (0.5 s)
+== descent_41 rev
+   n 41  rho 17788.805134  r/rho 0.999  perimeter 19.03 rho  grid 4000  jump points 13  bridge trapezoids 0
+   cyclic squares (side/rho; per corner: * arc T_i under the loop, E end of a followed piece, ? at grid resolution, . outside): 0.7638[....] 0.1330[*...] 0.1263[*...]
+   first exit: reach 1.0038 rho, cover margin 0.7584 of the perimeter;  saturated loop: reach 1.0038 rho, longest arc 0.1363 of the perimeter, cover margin 0.7584
+   descent_41	rev	n 41	J 13	T 0	K-arcs 0	ends sq 0 bottom 0 top 0 closed 0 bad 0	rounds 0	cols 0	harmless 0	verify 0/0	reach/rho 1.0038 -> 1.0038	maxlam 0.1363	margin 0.7584 -> 0.7584	squares 3 outside 1 below 2 amb 0	ADMISSIBLE
+   VERDICT descent_41 rev: ADMISSIBLE   (0.5 s)

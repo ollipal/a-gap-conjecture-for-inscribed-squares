@@ -1,0 +1,19 @@
+## pentagon [fwd]  n = 5  squares 3 (cyclic 3, families 0)  labellings 12  r = 4.159226264 (r <= rho proved by bridgex), rho <= 4.165471937
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 0, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001001 r = 0.999500 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) squares with no rho-small labelling (rho-large, exact): 3; with a neighbouring pair of reach >= rho_hi (exact): 3
+(K-min)   sq0: side^2 = 48997/1156 (side 1.565284 r), largest reach of a neighbouring pair 1.5629 rho_hi: NON-LOCAL (exact)
+(K-min)   sq1: side^2 = 77608/1849 (side 1.557658 r), largest reach of a neighbouring pair 1.5553 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 116968/2809 (side 1.551476 r), largest reach of a neighbouring pair 1.5491 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis CERTIFIED; rho-large squares 3
+bridgex: T = 0, B = 0; r-small labellings 0; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): ; reach <= 0.0000 r
+SATURATION: rounds 0; stable yes; other trapezoids in the raised region: none (certified); boxes 0; fat tubes failed 0, smallest fat radius inf
+FINAL LOOP: nothing taken in: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+Theorem 7 data: interior point c of exact depth >= 1.0010 r; W_c at the ends of taken-in arcs: (none)
+  closing side b along taken-in arcs <= 0.0000 r; 2 depth(c) >= 2.0020 r: nothing taken in
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: K* CERTIFIED (at radius r): true saturation computed and admissible
+time 0.0 s

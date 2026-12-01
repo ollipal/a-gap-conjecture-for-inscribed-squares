@@ -1,0 +1,25 @@
+## P3 wedge bulb [rev]  n = 10  squares 7 (cyclic 7, families 0)  labellings 28  r = 8.812769212 (r <= rho proved by bridgex), rho <= 8.826003651
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 2, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001001 r = 0.999500 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) ARC sq5 lab0 (threshold 0.4449 r): b <= 0.3098 r = 0.1548 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq6 lab0 (threshold 0.3045 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.4452 r; type convex
+(K-min) ARC sq6 lab0 (threshold 0.3045 r): b <= 0.3127 r = 0.1562 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq5 lab0 (threshold 0.4449 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.4458 r; type convex
+(K-min) squares with no rho-small labelling (rho-large, exact): 5; with a neighbouring pair of reach >= rho_hi (exact): 5
+(K-min)   sq0: side^2 = 7941982782702056297156000137/32784780402487098834038450 (side 1.766103 r), largest reach of a neighbouring pair 2.7499 rho_hi: NON-LOCAL (exact)
+(K-min)   sq1: side^2 = 2420437020258200804282446073/10103276859509185352766720 (side 1.756319 r), largest reach of a neighbouring pair 2.8796 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 5436501470112832207552890209/22863181158232108517838400 (side 1.749762 r), largest reach of a neighbouring pair 2.7245 rho_hi: NON-LOCAL (exact)
+(K-min)   sq3: side^2 = 15758822214285474658064/224226755634951030025 (side 0.951274 r), largest reach of a neighbouring pair 2.6442 rho_hi: NON-LOCAL (exact)
+(K-min)   sq4: side^2 = 406003159515884839934129/7929404802906869975625 (side 0.811955 r), largest reach of a neighbouring pair 2.2568 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis CERTIFIED; rho-large squares 5
+bridgex: T = 0, B = 2; r-small labellings 2; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): sq5 lab0, sq6 lab0; reach <= 0.4458 r
+round 1: cells 253  boxes 817  excluded 535  inside fat tubes of taken-in arcs 0  left over 0
+round 1: left-over boxes: 0 recognised as taken-in arcs by a local tube, 0 undecided
+SATURATION: rounds 1; stable yes; other trapezoids in the raised region: none (certified); boxes 817; fat tubes failed 329, smallest fat radius 7.8e-4
+FINAL LOOP: ADMISSIBLE by Corollary nb:W1: every raised arc has reach <= 0.4458 r < 2 r
+Theorem 7 data: interior point c of exact depth >= 1.0010 r; W_c at the ends of taken-in arcs: sq5 lab0: W = 0; sq6 lab0: W = 0
+  closing side b along taken-in arcs <= 0.3127 r; 2 depth(c) >= 2.0020 r: b < 2 depth(c) on every taken-in arc: no closing side passes through c (certified); W_c is constant on each of these arcs
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: K* CERTIFIED (at radius r): true saturation computed and admissible
+time 0.4 s

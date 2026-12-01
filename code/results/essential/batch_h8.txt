@@ -1,0 +1,105 @@
+VALIDATION (known answers first)
+16-gon (rational, 6 decimals): 0.998984,0.100233;0.875156,0.469837;0.634627,0.776180;0.290846,0.965128;-0.099564,0.992318;-0.476127,0.886874;-0.767974,0.627917;-0.958713,0.288913;-1.005551,-0.100892;-0.877535,-0.471114;-0.636336,-0.778270;-0.286979,-0.952298;0.099833,-0.995004;0.477405,-0.889253;0.773083,-0.632095;0.961298,-0.289692
+polygon validation 16-gon: vertices 16  simple true
+inscribed squares 3 (exact)   sliding families 0
+ROW|validation 16-gon|#0|side 1.403630|edges [2, 6, 10, 14]|eps = 1/5 g = 0.200000|ESSENTIAL (exact)|component inside 54733 cubes, 99855 OUT cubes re-checked exactly; |w| >= 0.682170 in the component (so side >= 0.964734)
+ROW|validation 16-gon|#0|side 1.403630|edges [2, 6, 10, 14]|eps = 3/5 g = 0.600000|CONTRACTIBLE (exact)|path 13 nodes, all re-checked exactly; search popped 140; float, informational: excursion D = 2.4593, largest |w| on path 0.9925
+ROW|validation 16-gon|#1|side 1.391468|edges [0, 4, 8, 12]|eps = 1/5 g = 0.200000|ESSENTIAL (exact)|component inside 53938 cubes, 99901 OUT cubes re-checked exactly; |w| >= 0.679103 in the component (so side >= 0.960397)
+ROW|validation 16-gon|#1|side 1.391468|edges [0, 4, 8, 12]|eps = 3/5 g = 0.600000|CONTRACTIBLE (exact)|path 17 nodes, all re-checked exactly; search popped 232; float, informational: excursion D = 2.4717, largest |w| on path 0.9839
+ROW|validation 16-gon|#2|side 1.388595|edges [1, 5, 9, 13]|eps = 1/5 g = 0.200000|ESSENTIAL (exact)|component inside 54503 cubes, 100083 OUT cubes re-checked exactly; |w| >= 0.681487 in the component (so side >= 0.963768)
+ROW|validation 16-gon|#2|side 1.388595|edges [1, 5, 9, 13]|eps = 3/5 g = 0.600000|CONTRACTIBLE (exact)|path 20 nodes, all re-checked exactly; search popped 163; float, informational: excursion D = 2.4142, largest |w| on path 0.9819
+  16-gon square #0 eps 1/5: got E, expected E: PASS
+  16-gon square #0 eps 3/5: got C, expected C: PASS
+  16-gon square #1 eps 1/5: got E, expected E: PASS
+  16-gon square #1 eps 3/5: got C, expected C: PASS
+  16-gon square #2 eps 1/5: got E, expected E: PASS
+  16-gon square #2 eps 3/5: got C, expected C: PASS
+polygon validation triangle: vertices 3  simple true
+inscribed squares 1 (exact)   sliding families 0
+ROW|validation triangle|#0|side 1.152747|edges [0, 0, 1, 2]|eps = 1/200 g = 0.005000|ESSENTIAL (exact)|component inside 6295 cubes, 13688 OUT cubes re-checked exactly; |w| >= 0.806236 in the component (so side >= 1.140190)
+ROW|validation triangle|#0|side 1.152747|edges [0, 0, 1, 2]|eps = 1 g = 1.000000|CONTRACTIBLE (exact)|path 4 nodes, all re-checked exactly; search popped 4; float, informational: excursion D = 1.6302, largest |w| on path 0.8151
+  triangle square #0 eps 1/200: got E, expected E: PASS
+  triangle square #0 eps 1: got C, expected C: PASS
+VALIDATION PASSED
+g (filed lower end) = 1.253472006   h = eps / 8   budgets: contraction 1500000 pops, cover 1500000 cubes
+polygon P(40): vertices 13  simple true
+inscribed squares 1 (exact)   sliding families 0
+ROW|P(40)|#0|side 33.058980|edges [1, 5, 8, 10]|eps = 1/8 g = 0.156684|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|P(40)|#0|side 33.058980|edges [1, 5, 8, 10]|eps = 1/4 g = 0.313368|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|P(40)|#0|side 33.058980|edges [1, 5, 8, 10]|eps = 1/3 g = 0.417824|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+g (filed lower end) = 13.814526148   h = eps / 8   budgets: contraction 1500000 pops, cover 1500000 cubes
+polygon H(135): vertices 16  simple true
+inscribed squares 7 (exact)   sliding families 0
+ROW|H(135)|#0|side 40.716513|edges [0, 6, 11, 11]|eps = 1/8 g = 1.726816|ESSENTIAL (exact)|component inside 584554 cubes, 734776 OUT cubes re-checked exactly; |w| >= 24.736674 in the component (so side >= 34.982940)
+ROW|H(135)|#0|side 40.716513|edges [0, 6, 11, 11]|eps = 1/4 g = 3.453632|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 930280
+ROW|H(135)|#0|side 40.716513|edges [0, 6, 11, 11]|eps = 1/3 g = 4.604842|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 947979
+ROW|H(135)|#1|side 39.006951|edges [1, 7, 11, 11]|eps = 1/8 g = 1.726816|ESSENTIAL (exact)|component inside 594035 cubes, 737030 OUT cubes re-checked exactly; |w| >= 24.807991 in the component (so side >= 35.083798)
+ROW|H(135)|#1|side 39.006951|edges [1, 7, 11, 11]|eps = 1/4 g = 3.453632|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 930717
+ROW|H(135)|#1|side 39.006951|edges [1, 7, 11, 11]|eps = 1/3 g = 4.604842|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 948362
+ROW|H(135)|#2|side 38.986220|edges [0, 7, 11, 11]|eps = 1/8 g = 1.726816|ESSENTIAL (exact)|component inside 592908 cubes, 737652 OUT cubes re-checked exactly; |w| >= 24.793337 in the component (so side >= 35.063074)
+ROW|H(135)|#2|side 38.986220|edges [0, 7, 11, 11]|eps = 1/4 g = 3.453632|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 929865
+ROW|H(135)|#2|side 38.986220|edges [0, 7, 11, 11]|eps = 1/3 g = 4.604842|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 948303
+ROW|H(135)|#3|side 35.072507|edges [0, 0, 2, 1]|eps = 1/8 g = 1.726816|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|H(135)|#3|side 35.072507|edges [0, 0, 2, 1]|eps = 1/4 g = 3.453632|CONTRACTIBLE (exact)|path 415 nodes, all re-checked exactly; search popped 1111414; float, informational: excursion D = 153.4571, largest |w| on path 24.8000
+ROW|H(135)|#3|side 35.072507|edges [0, 0, 2, 1]|eps = 1/3 g = 4.604842|CONTRACTIBLE (exact)|path 288 nodes, all re-checked exactly; search popped 303; float, informational: excursion D = 145.8104, largest |w| on path 24.8000
+ROW|H(135)|#4|side 29.596955|edges [5, 7, 7, 6]|eps = 1/8 g = 1.726816|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|H(135)|#4|side 29.596955|edges [5, 7, 7, 6]|eps = 1/4 g = 3.453632|CONTRACTIBLE (exact)|path 281 nodes, all re-checked exactly; search popped 1175033; float, informational: excursion D = 96.3237, largest |w| on path 20.9282
+ROW|H(135)|#4|side 29.596955|edges [5, 7, 7, 6]|eps = 1/3 g = 4.604842|CONTRACTIBLE (exact)|path 198 nodes, all re-checked exactly; search popped 202; float, informational: excursion D = 90.4190, largest |w| on path 20.9282
+ROW|H(135)|#5|side 17.516972|edges [0, 0, 3, 2]|eps = 1/8 g = 1.726816|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|H(135)|#5|side 17.516972|edges [0, 0, 3, 2]|eps = 1/4 g = 3.453632|CONTRACTIBLE (exact)|path 1918 nodes, all re-checked exactly; search popped 1127643; float, informational: excursion D = 762.7236, largest |w| on path 21.2937
+ROW|H(135)|#5|side 17.516972|edges [0, 0, 3, 2]|eps = 1/3 g = 4.604842|CONTRACTIBLE (exact)|path 1411 nodes, all re-checked exactly; search popped 690930; float, informational: excursion D = 754.9255, largest |w| on path 19.7126
+ROW|H(135)|#6|side 14.159520|edges [4, 7, 7, 5]|eps = 1/8 g = 1.726816|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover over budget (1500000 cubes); contraction search popped 1500000
+ROW|H(135)|#6|side 14.159520|edges [4, 7, 7, 5]|eps = 1/4 g = 3.453632|CONTRACTIBLE (exact)|path 1978 nodes, all re-checked exactly; search popped 1195546; float, informational: excursion D = 767.0497, largest |w| on path 17.4187
+ROW|H(135)|#6|side 14.159520|edges [4, 7, 7, 5]|eps = 1/3 g = 4.604842|CONTRACTIBLE (exact)|path 1475 nodes, all re-checked exactly; search popped 681598; float, informational: excursion D = 760.9333, largest |w| on path 15.7101
+g (filed lower end) = 1.240305763   h = eps / 8   budgets: contraction 1500000 pops, cover 1500000 cubes
+polygon nonarrow_26b: vertices 26  simple true
+inscribed squares 3 (exact)   sliding families 0
+ROW|nonarrow_26b|#0|side 1.348667|edges [3, 8, 16, 20]|eps = 1/8 g = 0.155038|ESSENTIAL (exact)|component inside 537952 cubes, 510307 OUT cubes re-checked exactly; |w| >= 0.766622 in the component (so side >= 1.084168)
+ROW|nonarrow_26b|#0|side 1.348667|edges [3, 8, 16, 20]|eps = 1/4 g = 0.310076|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 476791 cubes (not a proof of contractible); contraction search popped 159059
+ROW|nonarrow_26b|#0|side 1.348667|edges [3, 8, 16, 20]|eps = 1/3 g = 0.413435|CONTRACTIBLE (exact)|path 226 nodes, all re-checked exactly; search popped 36961; float, informational: excursion D = 4.9229, largest |w| on path 1.4092
+ROW|nonarrow_26b|#1|side 1.333420|edges [10, 10, 12, 13]|eps = 1/8 g = 0.155038|ESSENTIAL (exact)|component inside 359720 cubes, 313360 OUT cubes re-checked exactly; |w| >= 0.668503 in the component (so side >= 0.945406)
+ROW|nonarrow_26b|#1|side 1.333420|edges [10, 10, 12, 13]|eps = 1/4 g = 0.310076|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 146750 cubes (not a proof of contractible); contraction search popped 102614
+ROW|nonarrow_26b|#1|side 1.333420|edges [10, 10, 12, 13]|eps = 1/3 g = 0.413435|CONTRACTIBLE (exact)|path 33 nodes, all re-checked exactly; search popped 162; float, informational: excursion D = 2.0006, largest |w| on path 0.9429
+ROW|nonarrow_26b|#2|side 1.316461|edges [10, 10, 13, 14]|eps = 1/8 g = 0.155038|ESSENTIAL (exact)|component inside 361099 cubes, 313499 OUT cubes re-checked exactly; |w| >= 0.670700 in the component (so side >= 0.948513)
+ROW|nonarrow_26b|#2|side 1.316461|edges [10, 10, 13, 14]|eps = 1/4 g = 0.310076|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 293643 cubes (not a proof of contractible); contraction search popped 102589
+ROW|nonarrow_26b|#2|side 1.316461|edges [10, 10, 13, 14]|eps = 1/3 g = 0.413435|CONTRACTIBLE (exact)|path 79 nodes, all re-checked exactly; search popped 304; float, informational: excursion D = 3.8609, largest |w| on path 0.9309
+g (filed lower end) = 13586.979863979   h = eps / 8   budgets: contraction 1500000 pops, cover 1500000 cubes
+polygon int41: vertices 41  simple true
+inscribed squares 7 (exact)   sliding families 0
+ROW|int41|#0|side 13587.115735|edges [0, 4, 13, 30]|eps = 1/8 g = 1698.372483|ESSENTIAL (exact)|component inside 1029550 cubes, 1112856 OUT cubes re-checked exactly; |w| >= 7558.710142 in the component (so side >= 10689.630397)
+ROW|int41|#0|side 13587.115735|edges [0, 4, 13, 30]|eps = 1/4 g = 3396.744966|ESSENTIAL (exact)|component inside 773088 cubes, 830602 OUT cubes re-checked exactly; |w| >= 5509.958984 in the component (so side >= 7792.258723)
+ROW|int41|#0|side 13587.115735|edges [0, 4, 13, 30]|eps = 1/3 g = 4528.993288|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 724058 cubes (not a proof of contractible); contraction search popped 299670
+ROW|int41|#1|side 2365.168160|edges [4, 4, 6, 5]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 7 nodes, all re-checked exactly; search popped 7; float, informational: excursion D = 3344.8529, largest |w| on path 1672.4264
+ROW|int41|#1|side 2365.168160|edges [4, 4, 6, 5]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 3344.8529, largest |w| on path 1672.4264
+ROW|int41|#1|side 2365.168160|edges [4, 4, 6, 5]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 3344.8529, largest |w| on path 1672.4264
+ROW|int41|#2|side 2245.881339|edges [4, 4, 7, 6]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 5 nodes, all re-checked exactly; search popped 5; float, informational: excursion D = 3176.1559, largest |w| on path 1588.0779
+ROW|int41|#2|side 2245.881339|edges [4, 4, 7, 6]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 3176.1559, largest |w| on path 1588.0779
+ROW|int41|#2|side 2245.881339|edges [4, 4, 7, 6]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 3176.1559, largest |w| on path 1588.0779
+ROW|int41|#3|side 964.788778|edges [37, 37, 38, 39]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1364.4174, largest |w| on path 682.2087
+ROW|int41|#3|side 964.788778|edges [37, 37, 38, 39]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1364.4174, largest |w| on path 682.2087
+ROW|int41|#3|side 964.788778|edges [37, 37, 38, 39]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1364.4174, largest |w| on path 682.2087
+ROW|int41|#4|side 723.837109|edges [37, 38, 40, 38]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1023.6603, largest |w| on path 511.8301
+ROW|int41|#4|side 723.837109|edges [37, 38, 40, 38]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1023.6603, largest |w| on path 511.8301
+ROW|int41|#4|side 723.837109|edges [37, 38, 40, 38]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 1023.6603, largest |w| on path 511.8301
+ROW|int41|#5|side 266.947786|edges [33, 33, 36, 34]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 377.5212, largest |w| on path 188.7606
+ROW|int41|#5|side 266.947786|edges [33, 33, 36, 34]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 377.5212, largest |w| on path 188.7606
+ROW|int41|#5|side 266.947786|edges [33, 33, 36, 34]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 377.5212, largest |w| on path 188.7606
+ROW|int41|#6|side 204.173586|edges [33, 34, 36, 34]|eps = 1/8 g = 1698.372483|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 288.7451, largest |w| on path 144.3725
+ROW|int41|#6|side 204.173586|edges [33, 34, 36, 34]|eps = 1/4 g = 3396.744966|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 288.7451, largest |w| on path 144.3725
+ROW|int41|#6|side 204.173586|edges [33, 34, 36, 34]|eps = 1/3 g = 4528.993288|CONTRACTIBLE (exact)|path 1 nodes, all re-checked exactly; search popped 1; float, informational: excursion D = 288.7451, largest |w| on path 144.3725
+g (filed lower end) = 1.220976442   h = eps / 8   budgets: contraction 1500000 pops, cover 1500000 cubes
+polygon cand_c1: vertices 26  simple true
+inscribed squares 3 (exact)   sliding families 0
+ROW|cand_c1|#0|side 1.332235|edges [6, 12, 18, 21]|eps = 1/8 g = 0.152622|ESSENTIAL (exact)|component inside 424307 cubes, 435379 OUT cubes re-checked exactly; |w| >= 0.757900 in the component (so side >= 1.071832)
+ROW|cand_c1|#0|side 1.332235|edges [6, 12, 18, 21]|eps = 1/4 g = 0.305244|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 449490 cubes (not a proof of contractible); contraction search popped 141047
+ROW|cand_c1|#0|side 1.332235|edges [6, 12, 18, 21]|eps = 1/3 g = 0.406992|CONTRACTIBLE (exact)|path 246 nodes, all re-checked exactly; search popped 41618; float, informational: excursion D = 5.2111, largest |w| on path 1.5266
+ROW|cand_c1|#1|side 1.327354|edges [12, 14, 15, 16]|eps = 1/8 g = 0.152622|ESSENTIAL (exact)|component inside 122234 cubes, 144416 OUT cubes re-checked exactly; |w| >= 0.735680 in the component (so side >= 1.040409)
+ROW|cand_c1|#1|side 1.327354|edges [12, 14, 15, 16]|eps = 1/4 g = 0.305244|ESSENTIAL (exact)|component inside 318933 cubes, 325157 OUT cubes re-checked exactly; |w| >= 0.378700 in the component (so side >= 0.535563)
+ROW|cand_c1|#1|side 1.327354|edges [12, 14, 15, 16]|eps = 1/3 g = 0.406992|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 136345 cubes (not a proof of contractible); contraction search popped 124311
+ROW|cand_c1|#2|side 1.259026|edges [12, 13, 16, 16]|eps = 1/8 g = 0.152622|ESSENTIAL (exact)|component inside 370477 cubes, 350054 OUT cubes re-checked exactly; |w| >= 0.628128 in the component (so side >= 0.888308)
+ROW|cand_c1|#2|side 1.259026|edges [12, 13, 16, 16]|eps = 1/4 g = 0.305244|ESSENTIAL (exact)|component inside 319605 cubes, 325692 OUT cubes re-checked exactly; |w| >= 0.366113 in the component (so side >= 0.517762)
+ROW|cand_c1|#2|side 1.259026|edges [12, 13, 16, 16]|eps = 1/3 g = 0.406992|NO CONTRACTION FOUND (undecided)|no contraction found; cube cover reaches w = 0 after 230975 cubes (not a proof of contractible); contraction search popped 124413
+
+real	2m20.437s
+user	3m30.741s
+sys	0m3.131s

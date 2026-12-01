@@ -1,0 +1,23 @@
+% generated from results/bridgex/rows.tsv (bridgex.rs): certified counts of special trapezoids on bridges
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{9.6cm}rr}
+\toprule
+ & exact & floating point\\
+\midrule
+polygons tested (at most $45$ sides), $r=0.999\,\rho$, both directions & $172$ & $172$\\
+no special trapezoid on a bridge in at least one direction (Theorem~\ref{nb:U} applies) & $134$ & $138$\\
+otherwise: an even number in some direction & $27$ & $25$\\
+an odd number in both directions & $9$ & $9$\\
+not generic (a square with a corner at a jump point; a tangential touch) & $2$ & --\\
+\midrule
+polygons without an $r$-large cyclic square & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Special trapezoids on the bridges of first exit at radius $r=0.999\,\rho$ (program
+\file{bridgex}; $r\le\rho$ is certified for each polygon by an exact point of depth at least $r$).
+Squares, their cyclic order and the $r$-large squares are exact; the trapezoids are counted
+exactly for a rational point within $2^{-190}$ of each jump point, and the smallest margin of
+any deciding inequality in the $170$ generic polygons is $2.9\cdot10^{-6}$. The floating-point
+column is a floating-point scan of the same polygons, which missed special trapezoids in two hub $16$-gons of a
+family other than $H(m)$. The $9$ polygons of the fourth row are $7$ distinct shapes.}\label{tab:bridgex}
+\end{table}

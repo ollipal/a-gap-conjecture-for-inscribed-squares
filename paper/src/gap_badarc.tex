@@ -1,0 +1,259 @@
+% gap_badarc.tex -- input in gap_winding.tex after Remark wind:other.
+% What cannot prove "no bad arc", the geometry of a crossing, a class, and remarks.
+
+\subsection{Arguments that cannot exclude bad arcs}\label{bad:sec}
+
+This subsection shows which kinds of argument cannot prove that there is no
+bad arc in the sense of Theorem~\ref{wind:exact}, or that a polygon has a
+$\rho$-large square, and gives one class of polygons in which there is no bad
+arc. That there is no bad arc in general is false
+(Proposition~\ref{ctr:fifteen}).
+
+\begin{remark}[The value of $W$ at the start does not suffice]\label{bad:W}
+Let $c\in D$ be on no side of a cyclic square, and suppose no
+cyclic square surrounds $c$. Then there is a marked square with $W_c$ even
+whose arc of special trapezoids leaves every compact set ($t_4\to0$) or ends at a marked square with
+$W_c$ odd, and that arc carries a special trapezoid with $c$ on its short
+base. Indeed by Lemma~\ref{wind:count} each cyclic square has an odd number of
+markings with $W_c$ even, so these markings are odd in number, $N$ being
+odd (Theorem~\ref{el:odd}). An arc that joins two of them pairs them. So an odd
+number of them, hence at least one, has an arc that leaves every compact set, where
+$W_c=1$ in the limit, or that ends at a marking with $W_c$ odd; $W_c$ changes along that arc, so
+some short base on it passes through $c$ (Lemma~\ref{wind:basic}). So
+``$W_{c_0}=0$ at the start'' does not keep the base away from the incentre:
+the smallness of the square at the start must enter beyond the value of $W$.
+The polygon $P(40)$ is an instance: its one inscribed square has side
+$33.06<\sqrt2\,\rho$, $\rho>120.89$, and does not surround the incentre.
+\end{remark}
+
+\begin{remark}[No window of base lengths]\label{bad:window}
+By the parity law for the side (Remark~\ref{wind:side}, which holds for
+$r<2\rho$ in the form: the number of cyclic squares of side at least $r$ or
+surrounding $c_0$, plus the number of special trapezoids with $b=r$ and
+$W_{c_0}$ even, is odd), a value $t<2\rho$ at which no special trapezoid with
+$W_{c_0}$ even has short base $t$ gives a cyclic square of side at least $t$.
+So such a ``window'' proves the existence of a $\rho$-large square only when
+$t\ge\rho/\sqrt2$, that is, only when a square of side at least $\rho/\sqrt2$
+exists, and then Lemma~\ref{nb:half} gives it at once. When every cyclic
+square has side less than $\rho/\sqrt2$, special trapezoids with $W_{c_0}$
+even and short base $t$ exist for every $t$ between the largest side of a
+cyclic square and $2\rho$. And if $P$ has no $\rho$-large square, then for
+every $t\in[\rho/\sqrt2,2\rho)$ an odd number of $\rho$-small marked squares
+have an arc that reaches short base $t$ with $W_{c_0}=0$. So no bound on the
+size of all special trapezoids with $W_{c_0}$ even can settle the problem: a
+proof has to say on which arc of the curve they lie. In the polygons of
+Section~\ref{wind:data} the short base stays short along the arcs from small
+marked squares, and the long special trapezoids lie on other arcs; this is
+not so in general (Remark~\ref{ctr:59}, Proposition~\ref{ctr:fifteen}).
+\end{remark}
+
+\begin{remark}[The geometry of a crossing]\label{bad:cross}
+Let a special trapezoid of convex type have the incentre $c_0$ on its short
+base. Then $b\ge2\rho$, because both ends of the base are at distance at least
+$\rho$ from $c_0$; $a>b$; the distance between its parallel sides is
+$\sqrt{a^2-(a-b)^2/4}>\tfrac{\sqrt3}2\,a>\sqrt3\,\rho$; its circumradius
+$a/(2\sin(\theta/2))$, $\tfrac\pi2<\theta<\tfrac{2\pi}3$, is more than
+$2\rho/\sqrt3$; and the half of the inscribed disc that lies on the trapezoid's
+side of the base lies in the trapezoid, which contains the rectangle over its
+short base. When $W_{c_0}$ goes from $0$ to $1$ along the curve, the incentre
+passes into the trapezoid if the quadrilateral $x_1x_2x_3x_4$ is
+counterclockwise and out of it if it is clockwise; the orientation is constant
+along an arc and is not determined by the order of the corners along a polygon
+that is not convex. None of this is contradictory.
+\end{remark}
+
+\begin{lemma}[Convex position]\label{bad:convex}
+Let $K$ be a convex set containing the interior $D$ of $P$, and let
+$(x_1,x_2,x_3,x_4)$ be a special trapezoid of convex type or a square, with
+$x_1,x_4$ on the boundary of $K$ and $x_2,x_3\in K$. If $c_0$ lies on the
+closed side of the line $x_1x_4$ away from the trapezoid, then $b\ge2\rho$.
+\end{lemma}
+
+\begin{proof}
+Take coordinates with $x_1=(-\tfrac b2,0)$, $x_4=(\tfrac b2,0)$,
+$x_2=(-\tfrac a2,h)$, $x_3=(\tfrac a2,h)$, $h>0$, $a\ge b$, and
+$c_0=(e,-\delta)$, $\delta\ge0$. Let $H=\{z:\langle z-x_1,\nu\rangle\le0\}$
+be a supporting half-plane of $K$ at $x_1$, $|\nu|=1$. From $x_4\in H$,
+$b\,\nu_x\le0$. From $x_2\in H$, $-\tfrac{a-b}2\nu_x+h\,\nu_y\le0$, so
+$\nu_y\le0$. The inscribed disc lies in $D\subset H$, so
+$\langle c_0-x_1,\nu\rangle\le-\rho$, that is,
+$(e+\tfrac b2)\nu_x-\delta\,\nu_y\le-\rho$; as $-\delta\,\nu_y\ge0$ this gives
+$(e+\tfrac b2)\nu_x\le-\rho$, and with $-1\le\nu_x\le0$, $e+\tfrac b2\ge\rho$.
+The mirror argument at $x_4$, with $x_3$, gives $\tfrac b2-e\ge\rho$. Add.
+\end{proof}
+
+For a convex curve this says that every special trapezoid with $W_{c_0}$ even
+has $b\ge2\rho$, and that every inscribed square of side less than $2\rho$
+contains $c_0$ and so has side at least $\sqrt2\,\rho$ (Remark~\ref{nb:incentre}):
+Theorem~\ref{cls:convex} again.
+
+\begin{lemma}[Nearly convex position]\label{bad:near}
+Let $K=\operatorname{conv}P$, let $\Lambda$ be the diameter of $P$, and suppose
+that every point of $P$ is within $\varepsilon\le\rho^2/(12\Lambda)$ of the
+boundary of $K$. Let $(x_1,\dots,x_4)$ be a special trapezoid of convex type
+or a square with corners on $P$ and $b\ge\rho/2$. If $c_0$ lies on the closed
+side of the line $x_1x_4$ away from the trapezoid, then
+\[
+b\ \ge\ 2\rho-2\varepsilon-4.62\,\Lambda\varepsilon/\rho\ \ge\ 1.53\,\rho .
+\]
+\end{lemma}
+
+\begin{proof}
+Coordinates as before. Let $x_1'$ be a nearest point to $x_1$ of the boundary
+of $K$, $x_1'=x_1+\eta$, $|\eta|\le\varepsilon$, and let
+$H=\{z:\langle z-x_1',\nu\rangle\le0\}$ be a supporting half-plane of $K$ at
+$x_1'$; it contains $P$ and the inscribed disc. Then
+\[
+\text{(i) } b\,\nu_x\le\varepsilon,\qquad
+\text{(ii) } -\tfrac{a-b}2\nu_x+h\,\nu_y\le\varepsilon,\qquad
+\text{(iii) } (e+\tfrac b2)\nu_x-\delta\,\nu_y\le-\rho+\varepsilon ,
+\]
+from $x_4\in H$, $x_2\in H$ and the disc. Also $|e+\tfrac b2|\le\Lambda$ and
+$0\le\delta\le\Lambda$, because $c_0$ and $x_1$ lie in $K$, and
+$h\ge\tfrac{\sqrt3}2a$. If $\nu_x\ge0$, then $\nu_x\le\varepsilon/b$ by (i) and
+$\nu_y\le\varepsilon(a+b)/(2bh)\le1.155\,\varepsilon/b$ by (ii), so the left
+side of (iii) is at least
+$-2.155\,\Lambda\varepsilon/b\ge-4.31\,\Lambda\varepsilon/\rho\ge-0.36\,\rho$,
+which is more than $-\rho+\varepsilon$. So $\nu_x<0$. Then (ii) gives
+$h\,\nu_y\le\varepsilon$, so $\nu_y\le1.155\,\varepsilon/b$, and (iii) gives
+$(e+\tfrac b2)|\nu_x|\ge\rho-\varepsilon-1.155\,\Lambda\varepsilon/b>0$, hence
+$e+\tfrac b2\ge\rho-\varepsilon-2.31\,\Lambda\varepsilon/\rho$. The mirror
+argument at $x_4$ gives the same for $\tfrac b2-e$; add. Finally
+$\Lambda\ge2\rho$ gives $2\varepsilon\le\rho/12$ and
+$4.62\,\Lambda\varepsilon/\rho\le0.385\,\rho$.
+\end{proof}
+
+\begin{corollary}\label{bad:nosq}
+Under the hypothesis of Lemma~\ref{bad:near}, $P$ has no inscribed square, in
+any order of its corners along $P$, of side in $[\rho/2,\sqrt2\,\rho)$.
+\end{corollary}
+
+\begin{proof}
+Apply the lemma to each of the four sides as base. If the side is less than
+$1.53\,\rho$, the incentre lies strictly on the square's side of all four
+lines, so inside the square, and then the side is at least $\sqrt2\,\rho$
+(Remark~\ref{nb:incentre}).
+\end{proof}
+
+\begin{proposition}[Nearly convex star-shaped polygons]\label{bad:class}
+Let $P$ be a simple $n$-gon, $n\ge5$, satisfying \textup{(Z1)--(Z3)}, such that
+every ray from the incentre $c_0$ meets $P$ once, and every point of $P$ is
+within $\varepsilon\le\rho^3/(40\Lambda^2)$ of the boundary of
+$\operatorname{conv}P$. Then
+\begin{enumerate}
+\item along every arc of special trapezoids from a $\rho$-small marked
+square, $b<\rho/2$; so no short base passes through $c_0$ and no arc is bad;
+\item $P$ has a cyclic square of side at least $\sqrt2\,\rho$; it is
+$\rho$-large and non-local, and $S\ge\sqrt2\,\rho\ge g$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: orientation.} Let $(x_1,\dots,x_4)$ be a special trapezoid of
+convex type with $b\ge\rho/2$ and corners on $P$. The polar angle about $c_0$
+increases along $P$, so the angles of $x_1,\dots,x_4$ increase and stay within
+one turn. The radial function $r$ of $K=\operatorname{conv}P$ about $c_0$
+satisfies $r\le\Lambda$ and $|r'|\le r^2/\rho$, since $K$ contains the
+inscribed disc; so two boundary points of $K$ whose polar angles differ by
+$\alpha$ are at distance at most $1.12\,\alpha\Lambda^2/\rho$. The corners are
+pairwise at least $b\ge\rho/2$ apart, so their nearest points $x_i'$ on the
+boundary of $K$ are pairwise at least $\rho/2-2\varepsilon$ apart, and their
+polar angles differ pairwise by at least $0.435\,\rho^2/\Lambda^2$, while the
+polar angle of $x_i'$ differs from that of $x_i$ by at most
+$\arcsin(\varepsilon/\rho)\le0.026\,\rho^2/\Lambda^2$. So the $x_i'$ are met in
+the same cyclic order, which is the counterclockwise order on the boundary of
+$K$, and the quadrilateral $x_1'x_2'x_3'x_4'$ has signed area at least $0$. The
+signed areas of the two quadrilaterals differ by at most
+$4\Lambda\varepsilon+2\varepsilon^2\le0.06\,\rho^2$, and the trapezoid has area
+at least $\tfrac{\sqrt3}2b^2\ge0.216\,\rho^2$. So $x_1x_2x_3x_4$ is
+counterclockwise: the trapezoid lies to the left of the base directed from
+$x_4$ to $x_1$.
+
+\emph{Step 2: $W$ and the side.} As every ray from $c_0$ meets $P$ once,
+$W_{c_0}(x_1,x_4)=1$ if the polar angle increases by more than $\pi$ from $x_1$
+to $x_4$, and $0$ if by less; the first holds exactly when $c_0$ is strictly to
+the left of the base directed from $x_4$ to $x_1$. So, by Step 1, for such a
+trapezoid $W_{c_0}$ is even exactly when $c_0$ lies on the closed side of the
+line $x_1x_4$ away from the trapezoid.
+
+\emph{Step 3.} Hence, by Lemma~\ref{bad:near} (note
+$\rho^3/(40\Lambda^2)\le\rho^2/(80\Lambda)$), a special trapezoid of convex
+type with $\rho/2\le b<1.53\,\rho$ has $W_{c_0}=1$.
+
+(1) A $\rho$-small marked square has $W_{c_0}=0$ (Lemma~\ref{wind:zero}) and
+diagonal less than $\rho$, so its side is less than $\rho/2$ by
+Corollary~\ref{bad:nosq}. Along its arc $W_{c_0}=0$ as long as $b<2\rho$
+(Lemma~\ref{wind:basic}). If $b$ reached $\rho/2$, at the first such moment
+there would be a special trapezoid with $b=\rho/2$ and $W_{c_0}=0$, against
+Step~3. So $b<\rho/2$ on the whole arc, and Theorem~\ref{wind:arc} applies.
+
+(2) For $r\in[\rho/2,\sqrt2\,\rho)$ as in Remark~\ref{wind:side} no special
+trapezoid with $b=r$ has $W_{c_0}$ even, by Step~3; so the number of cyclic
+squares of side at least $r$ is odd. Letting $r$ tend to $\sqrt2\,\rho$ gives a
+cyclic square of side at least $\sqrt2\,\rho$. It is $\rho$-large by
+Lemma~\ref{nb:half} and non-local by Lemma~\ref{cls:trivial}.
+\end{proof}
+
+The class contains convex polygons with shallow dents, of depth up to about
+$\rho/160$ for a round shape; it contains no hub, no comb with long teeth and
+no polygon with $S<\sqrt2\,\rho$. In this class the existence of a $\rho$-large square is
+not in question: part (2) gives it directly, and part (1) is stated only
+because it is the absence of bad arcs. Star-shapedness is
+used only in Step~2.
+
+\begin{remark}[Evenness is the statement itself; the two directions]\label{bad:even}
+One may ask only that the number $\beta$ of bad arcs be even. By Theorem~\ref{wind:exact}(2), $\beta\equiv|\Sigma|+k$
+modulo $2$, where $k$ is the number of arcs from small markings that end
+at markings of $\rho$-large squares. If there is no $\rho$-large square,
+then $k=0$, $|\Sigma|=N$ is odd and $\beta$ is odd by counting; so in
+the only case that matters ``$\beta$ is even'' is the statement that the case
+does not occur, with nothing in between. We found no pairing of bad arcs for a
+polygon without symmetry: the reversal of direction acts as the identity on
+the curve of special trapezoids, the cyclic renumbering of the corners gives the same curve
+read four ways, and $\beta$ modulo $2$ is not invariant under deformation of
+the polygon when $\rho$-large squares are present. A symmetry of the polygon
+does give one: for a centrally symmetric curve the conclusion holds outright
+(Theorem~\ref{cls:symsharp}), and for a mirror symmetry
+Proposition~\ref{cls:mirror} reduces it to squares symmetric about the axis.
+
+For the two directions along $P$: if $T_i$ lies in $B(p_i,\rho)$ or in
+$B(p_{i-1},\rho)$, then $W_{c_0}(Q,i)=0$ and $W_{c_0}(Q,j)=1$ for $j\ne i$, by
+the proof of Lemma~\ref{wind:zero}(2). So a square that has a marking small
+for one direction and a marking small for the other has them at the same
+marking. A square that is $\rho$-large for at least one direction is
+non-local (Lemma~\ref{nb:S}). Hence $P$ can fail to have a non-local
+square only if every cyclic square has a marking $i$ with $T_i$ within
+$\rho$ of both its end corners $p_i$ and $p_{i-1}$.
+\end{remark}
+
+\begin{remark}[Other marked families and other points]\label{bad:marked}
+The proof of Theorem~\ref{wind:arc} uses the incentre only through parities
+of the winding number. Let $c\in D$, and let $\mathcal M$ be a set of
+marked squares such that for each $(Q,i)\in\mathcal M$ the number
+$W_c(Q,i)$ is even, $W_c(Q,j)$ is odd for $j\ne i$, and $c$ is on no side of
+$Q$. If no arc from a member of $\mathcal M$ carries a special trapezoid
+with $c$ on its short base, then each such arc ends at another member of
+$\mathcal M$ or at a marking of a square with no marking in $\mathcal M$,
+and some cyclic square has no marking in $\mathcal M$. Indeed, $W_c$ is constant on
+the arc, it is $1$ for $t_4$ near $0$ and odd at the other markings of the
+squares of $\mathcal M$, and if every square had a marking in $\mathcal M$
+the arcs would pair the $N$ members, $N$ being odd. The $\rho$-small marked
+squares are such a family for every point $c$ of $D$ outside the convex hulls
+of their arcs $T_i$: the arc $T_i$ and its chord, and the other three short arcs
+with their sides, lie in $\operatorname{conv}T_i$. Write $\mathrm N(c)$ for ``no arc
+from a $\rho$-small marked square carries a special trapezoid with $c$ on
+its short base''. Then
+\[
+\mathrm N(c_0)\ \Rightarrow\ \mathrm N(c)\text{ for some such }c\ \Rightarrow\ \text{no bad
+arc}\ \Rightarrow\ \beta\text{ even}\ \Rightarrow\ P\text{ has a
+$\rho$-large square;}
+\]
+for the second implication, a bad arc starts with $W_c=0$ and ends with $W_c$
+odd for every such $c$, so its short base passes through every such point. So
+moving the point weakens the hypothesis of Corollary~\ref{wind:Kmin}, but it
+still asks for more than the absence of bad arcs; and if $P$ has no
+$\rho$-large square, the bases of the arcs from small marked squares pass
+through every point of $D$ outside those hulls. One point missed by them
+proves the statement; we found no geometric reason why such a point should
+exist.
+\end{remark}

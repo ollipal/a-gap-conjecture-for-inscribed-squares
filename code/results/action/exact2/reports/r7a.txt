@@ -1,0 +1,7 @@
+POLYGON r7a  vertices 7  squares 1  sliding families 0   Area/(pi rho^2) = 1.1994   rho in [1.468511344, 1.468658195] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     1.41479   2.10813 0.4827464     0.57901      A     1   1   1  +0.4827464  0.13028
+WROW	r7a	0	F	1.414794	2.108127	0.48274639	0.579007	A	1	1	1	0.48274639	0.130284
+  largest dist among the 1 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 0.57901 (> 1/2 PROVED), W = 1, mu/rho = 2.10813
+WPOLY	r7a	7	1	1	0	0	0.579007	A	1	2.108127	0.482746	top_is_cyclic

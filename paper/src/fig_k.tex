@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,line join=round]
+\path[draw=curveC, line width=0.8pt, fill=black!5] (0,0) -- (10,0) -- (10,1) -- (0,1) -- cycle;
+\draw[looseC, line width=3pt, opacity=0.55] (5,1) -- (10,1) -- (10,0) -- (5,0);
+\draw[looseC, line width=1.2pt] (5,1) -- (5,0);
+\draw[looseC, dashed, line width=0.9pt] (5,1) -- (10,0);
+\fill (5,1) circle (1.8pt) node[above] {$a$};
+\fill (5,0) circle (1.8pt) node[below] {$b$};
+\fill[looseC] (10,0) circle (1.8pt) node[below right, font=\small] {$x$};
+\node[looseC, anchor=east, font=\small] at (4.9,0.5) {gap $|a-b|=1$};
+\node[looseC, font=\small, fill=black!5, inner sep=1pt] at (7.3,0.38) {reach $|a-x|=\sqrt{26}$};
+\node[looseC, anchor=south east, font=\small] at (10,1.05) {one way round from $a$ to $b$};
+\end{tikzpicture}

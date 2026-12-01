@@ -1,0 +1,23 @@
+# Certificate items for the bad arc of best_badarc_59.poly (59-gon), direction: reversed boundary order
+## 1. exact squares and inradius (rlarge check: rational arithmetic; rho proved by witness and covering)
+polygon cand59  vertices 59
+inscribed squares 111   sliding families 0
+inradius rho in [471.124342733, 471.124389846]  (PROVED: witness and covering)
+  #19 side 1018.361910023  cyclic  theta_f 1792.241863023 (LARGE)  theta_b 1752.127917464 (LARGE)  largest neighbour reach 1792.241863023 (non-local)  edges [0, 19, 31, 54]
+  #71 side 313.876868607  cyclic  theta_f 719.222125715 (LARGE)  theta_b 463.042114862 (small)  largest neighbour reach 719.222125715 (non-local)  edges [8, 13, 17, 26]
+cyclic squares 95   rho-large forward 87   backward 83
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(N) a non-local square HOLDS (proved)
+VERDICT|cand59|59|squares 111|families 0|cyclic 95|Rf 1|Rb 1|R2 1|N 1
+## 2. certified arcs (ztrace --dir rev: exact squares, interval tubes with Krawczyk tests; r = 0.999 rho_float, r <= rho proved by bridgex)
+## cand59 [rev]  n = 59  squares 111 (cyclic 95, families 0)  labellings 380  r = 470.653218390 (r <= rho proved by bridgex), rho <= 471.359904905
+ARC sq19 lab1 threshold 3.7228 r  -> SQUARE sq71 lab0 (threshold 0.9838 r, r-small)  | reach/r in [3.7228, 3.7228]  tubes 6871 walls 43  type convex (certified at every tube end)
+ARC sq71 lab0 threshold 0.9838 r (r-small) -> SQUARE sq19 lab1 (threshold 3.7228 r)  | reach/r in [3.7228, 3.7228]  tubes 6872 walls 43  type convex (certified at every tube end)
+SMALL sq71 lab0 (threshold 0.9838 r): its arc ends at a labelling of another square, threshold 3.7228 r
+## 3. end square #19, labelling 1 (reversed direction): base [x4, x1] and incentre (badarc eval, floating point; base end points agree with the exact corners of #19 to 1e-6)
+  end base x1 = (-272.327571, -982.996196)  x4 = (186.662838, -73.936911)   c0 = (-35.896362, -509.400700)
+  dir rev  square 71 lab 0  side 0.6662 rho  threshold 0.9828  W0 +0.00  ->  square (side 2.1616 rho, threshold 3.7190, not small, W -1.00, c0 at 0.0051 rho from its base)   height 3.7190  b/(2 rho) 1.0855  D 0.0000  sweeps 1  steps 5156   <== BAD ARC
+## 4. every point of depth >= rho_lo lies in this box (badarc incentre: subdivision with the Lipschitz bound, f64 with safety margin)
+points with depth >= 471.124342: 12 cells of half-width <= 0.002; bounding box x in [-35.904089, -35.890368], y in [-509.407168, -509.393447]
+## 5. signed distance of the box from the line of the base: 2.40 +- 0.01 (0.0051 rho), foot at parameter 0.48 of the base; so every incentre is on one side of the base, and the winding number of (arc x1 -> x4) + (chord x4 x1) about it is -1 (W = 1 up to orientation), against W = 0 at the small labelling sq71 lab0.

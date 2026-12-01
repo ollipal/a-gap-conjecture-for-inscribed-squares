@@ -1,0 +1,7 @@
+POLYGON r9a  vertices 9  squares 1  sliding families 0   Area/(pi rho^2) = 1.2469   rho in [1.469037026, 1.469183929] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     1.41422   2.15266 0.4850139     0.60478      A     1   1   1  +0.5149861  0.13051
+WROW	r9a	0	F	1.414216	2.152660	0.48501388	0.604779	A	1	1	1	0.51498612	0.130511
+  largest dist among the 1 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 0.60478 (> 1/2 PROVED), W = 1, mu/rho = 2.15266
+WPOLY	r9a	9	1	1	0	0	0.604779	A	1	2.152660	0.485014	top_is_cyclic

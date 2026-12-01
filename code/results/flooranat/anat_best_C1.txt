@@ -1,0 +1,38 @@
+VALIDATION: 3-4-5 triangle, rho enclosure contains 1: true.  Triangle (0,0),(4,0),(1,3): squares 3 (want 3), families 0 (want 0), cyclic 3 (want 3), base square of side 12/7 found: true, its forward squared thresholds = {576, 522, 400, 720}/49: true  => PASS
+== best_C1: 52 vertices (cap of the search 90: below the cap)
+inscribed squares 3, sliding families 0, cyclic 1   (EXACT)
+rho in [17.999201988, 17.999203788] (PROVED).  Lengths below are sqrt(exact rational) / rho_lo, rounded; relative width of rho 1e-7.
+-- direction forward: phi in [1.4471313, 1.4471314] (exact threshold, proved rho); carrier #0 
+   #0  side 1.00353  edges [17, 26, 32, 34]  m_0..3 = 1.447131 3.944163 4.359772 3.533454  at vertices [32, 2, 2, 2]  min = m_0 = 1.447131  (1.0000 of phi)
+   TIES (exact comparison of rational squares; nothing undecided): other squares within 1e-6 of phi: 0; within 1%: 0; within 5%: 0; within 10%: 0
+   CARRIER #0: side 1.003526 rho, diagonal 1.419201 rho; minimising labelling i = 0; other labellings tied at 1e-6: 0, within 1%: 0
+      threshold point: vertex 32 at distance 1.4471314 rho from corner y_0 = (-8.769805, -2.376599); m / diagonal = 1.01968; m / side = 1.44205
+      vertices of the arc T_0: 17; other vertices tied with the threshold vertex at 1e-6: 0; within 1%: 5; within 5%: 10; the farthest five: v32 1.44713, v21 1.44601, v31 1.44388, v22 1.44045, v23 1.43880
+      threshold vertex 32 is an end of the carrier's own edges: [2] (indices of corners); it is a convex corner of the polygon (exact turn sign)
+      corner y_0 = (-8.769805, -2.376599) on edge 17; nearest end of that edge: vertex 18 at 0.000330 rho
+      corner y_1 = (6.838111, 6.714780) on edge 26; nearest end of that edge: vertex 27 at 0.301229 rho
+      corner y_2 = (-2.253269, 22.322696) on edge 32; nearest end of that edge: vertex 32 at 0.118028 rho
+      corner y_3 = (-17.861184, 13.231316) on edge 34; nearest end of that edge: vertex 34 at 0.020302 rho
+-- direction backward: phi in [2.3812096, 2.3812098] (exact threshold, proved rho); carrier #0 
+   #0  side 1.00353  edges [17, 26, 32, 34]  m_0..3 = 2.381210 3.005679 3.944163 4.359772  at vertices [21, 2, 2, 2]  min = m_0 = 2.381210  (1.0000 of phi)
+   TIES (exact comparison of rational squares; nothing undecided): other squares within 1e-6 of phi: 0; within 1%: 0; within 5%: 0; within 10%: 0
+   CARRIER #0: side 1.003526 rho, diagonal 1.419201 rho; minimising labelling i = 0; other labellings tied at 1e-6: 0, within 1%: 0
+      threshold point: vertex 21 at distance 2.3812098 rho from corner y_3 = (-17.861184, 13.231316); m / diagonal = 1.67785; m / side = 2.37284
+      vertices of the arc T_0: 17; other vertices tied with the threshold vertex at 1e-6: 0; within 1%: 1; within 5%: 4; the farthest five: v21 2.38121, v20 2.36339, v22 2.35328, v23 2.33925, v24 2.31644
+      threshold vertex 21 is an end of the carrier's own edges: [] (indices of corners); it is a convex corner of the polygon (exact turn sign)
+      corner y_0 = (-8.769805, -2.376599) on edge 17; nearest end of that edge: vertex 18 at 0.000330 rho
+      corner y_1 = (6.838111, 6.714780) on edge 26; nearest end of that edge: vertex 27 at 0.301229 rho
+      corner y_2 = (-2.253269, 22.322696) on edge 32; nearest end of that edge: vertex 32 at 0.118028 rho
+      corner y_3 = (-17.861184, 13.231316) on edge 34; nearest end of that edge: vertex 34 at 0.020302 rho
+INCIRCLE.  Rational point p = (-30.694454653, -11.247992965) with exact depth d(p) = 17.998304011 = 0.999950110 rho_lo.  The contact set below is read off p with tolerance 1e-4 d(p): exact distances from p, NOT a proof that p is the incentre.
+   contacts (2): edge 14 (in its interior, 1.0000000 d(p)); edge 45 (in its interior, 1.0000000 d(p))
+   forward carrier #0: |centre - p| = 1.82963 rho; p inside the square: false; distance from p to the closed square 1.30063 rho => the incircle does NOT meet the square (margin 0.301 rho; p is the incentre only to the tolerance above); threshold vertex 32 is at 2.51708 rho from p; contact edges that are carrier edges: []
+      corner distances from p: 1.3140, 2.3117, 2.4445, 1.5356
+   backward carrier #0: |centre - p| = 1.82963 rho; p inside the square: false; distance from p to the closed square 1.30063 rho => the incircle does NOT meet the square (margin 0.301 rho; p is the incentre only to the tolerance above); threshold vertex 21 is at 2.45758 rho from p; contact edges that are carrier edges: []
+      corner distances from p: 1.3140, 2.3117, 2.4445, 1.5356
+CONSTRAINTS (exact comparisons).  size (larger side of the bounding box) = 4.0149 rho.  The search refuses edges and vertex-to-edge distances below 3e-4 size = 0.00120 rho.
+   shortest edge 0.00755 rho; smallest vertex-to-other-edge distance 0.00085 rho
+   edges shorter than 1e-3 rho: 0 []
+   edges shorter than twice the search limit: 0 []
+   (vertex, non-neighbouring edge) pairs closer than twice the search limit: 0 []
+   vertices collinear with their neighbours to 1e-3 (sine of the turn): 1 [38]

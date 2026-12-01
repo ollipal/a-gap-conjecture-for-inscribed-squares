@@ -1,0 +1,18 @@
+VALIDATION ok  : order test: 0123, 1230, 3210, 2103, 0321 cyclic; 0132, 0213, 0231, 0312 crossed; a repeated position undecided
+VALIDATION ok  : decimals: 2/3 down 0.66666, up 0.66667; -2/3 down -0.66667
+VALIDATION ok  : unit square: a sliding family is reported (9 quadruples), so upper bounds must come out UNDECIDED
+VALIDATION ok  : unit square: exact lower bound of delta is 1/2 = rho (dist^2 = 1/4 at a point of a cyclic square)
+VALIDATION ok  : unit square: upper bound of delta over the listed squares in [1/2, 1/2 + 1e-4]
+VALIDATION ok  : unit square: rho in [0.500000, 0.500006] contains 1/2; g in [0.499500, 0.500006] contains 1/2 (g = rho)
+VALIDATION ok  : right triangle 4,4: squares 2 (cyclic 2), families 1; delta in [1.171569, 1.171584] contains 4 - 2 sqrt2 = 1.171572... (exact comparison)
+VALIDATION ok  : H(135): squares 7 cyclic 7 families 0 (filed: 7, all cyclic, none)
+VALIDATION ok  : integer 41-gon: squares 7 families 0 cyclic 3 (filed 7, 0, 3); largest square cyclic, side^2 = 184609714 (filed 184609714)
+VALIDATION ok  : integer 41-gon: dist(centre of the largest square)^2 == side^2 / 2 exactly (the square is empty: delta = S / sqrt2)
+VALIDATION ok  : integer 41-gon: branch and bound gives lower bound^2 == side^2/2 and S/sqrt2 <= upper bound <= S/sqrt2 + 1e-4 S
+VALIDATION ok  : integer 41-gon: g in [13586.979863, 13587.115736] (filed [13586.979863, 13587.115736])
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the enclosure of delta/g; '>= 1/sqrt2' is PROVED (2 delta^2 = S^2 >= g_hi^2, exact), '< 1/sqrt2' is not, upper bound 0.70712
+           row: 41	7	0	3	0	17788.755158	17788.933047	13586.979863	13587.115736	pair	0.70710	0.70712	0.70712	delta/g < 1/sqrt2: not proved	delta/g >= 1/sqrt2: PROVED	tolerance met: true	cells 1007	g_lo: proved	deep point (-29.000000000, 2943.000000000) in square #0
+VALIDATION PASSED
+name	n	squares	families	cyclic (exact)	cyclic undecided	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >= (cyclic squares)	verdict
+quasi_prod_K2best_best	16	3	0	3	0	UNDECIDED: gap: could not enclose the inradius; raise eps
+ROWS 1 of 1

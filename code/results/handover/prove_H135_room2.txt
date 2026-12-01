@@ -1,0 +1,24 @@
+VALIDATION psign  k-3 on [4, inf): expected +1 (positive on [4, inf)), got +1: ok
+VALIDATION psign  k-3 on [0, 2]: expected -1 (negative on [0, 2]), got -1: ok
+VALIDATION psign  k-3 on [2, 4]: expected +0 (root inside), got +0: ok
+VALIDATION psign  k-3 on [3, 5]: expected +0 (root at the left end), got +0: ok
+VALIDATION psign  k-3 on [1, 3]: expected +0 (root at the right end), got +0: ok
+VALIDATION psign  k-3 on [3, inf): expected +0 (root at the end of [3, inf)), got +0: ok
+VALIDATION psign  k-3 on [0, inf): expected +0 (root inside [0, inf)), got +0: ok
+VALIDATION psign  5-k^2 on [0, 2]: expected +1 (positive on [0, 2]), got +1: ok
+VALIDATION psign  5-k^2 on [3, inf): expected -1 (negative on [3, inf)), got -1: ok
+VALIDATION psign  5-k^2 on [2, 3]: expected +0 (root inside), got +0: ok
+VALIDATION psign  (k-1)(k-2) on [3, inf): expected +1 (positive on [3, inf)), got +1: ok
+VALIDATION psign  (k-1)(k-2) on [5/4, 7/4]: expected -1 (negative between the roots), got -1: ok
+VALIDATION psign  (k-1)(k-2) on [0, 3]: expected +0 (two roots inside, equal end signs), got +0: ok
+VALIDATION psign  (k-1)(k-2) on [0, 1/2]: expected +1 (positive on [0, 1/2]), got +1: ok
+VALIDATION psign  14 of 14 correct (0 = not proved is the expected answer whenever the interval contains a root)
+VALIDATION negative control  P(40) room 2 on [11/5, 3] (the polygon stops being simple): pieces proved 6, not proved 16321: GAP, as it must: ok  (first: [2.203076, 2.203125] NOT PROVED: FAILED: simplicity on the interval not proved)
+VALIDATION negative control  P(40) room 1 on [13/4, 4] (the polygon stops being simple): pieces proved 7, not proved 15682: GAP, as it must: ok  (first: [3.282135, 3.282181] NOT PROVED: FAILED: simplicity on the interval not proved)
+VALIDATION passed
+family H m 135 big room 2, k in [1, inf], class A
+[1.000000, 2.000000] PROVED  square on sides [1, 7, 11, 11] (rooms [9, 1, 9, 9]), class D, at k_ref: side/rho 0.0970 theta_f/rho 3.2003 theta_b/rho 3.1845 (rho FP)
+[2.000000, 3.000000] PROVED  square on sides [0, 4, 10, 12] (rooms [2, 0, 1, 2]), class H, at k_ref: side/rho 1.4305 theta_f/rho 2.4859 theta_b/rho 2.4859 (rho FP)
+[3.000000, 4.000000] PROVED  square on sides [0, 4, 12, 13] (rooms [2, 0, 2, 2]), class R, at k_ref: side/rho 2.1041 theta_f/rho 3.0055 theta_b/rho 3.0055 (rho FP)
+[4.000000, inf] PROVED  square on sides [0, 4, 12, 13] (rooms [2, 0, 2, 2]), class R, at k_ref: side/rho 2.0580 theta_f/rho 3.0789 theta_b/rho 3.0789 (rho FP)
+pieces proved 4, not proved 0: PROVED on the whole range: a rho-large square (both directions) for every k

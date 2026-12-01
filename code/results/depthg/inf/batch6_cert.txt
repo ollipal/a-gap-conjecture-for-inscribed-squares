@@ -1,0 +1,21 @@
+VALIDATION ok  : order test: 0123, 1230, 3210, 2103, 0321 cyclic; 0132, 0213, 0231, 0312 crossed; a repeated position undecided
+VALIDATION ok  : decimals: 2/3 down 0.66666, up 0.66667; -2/3 down -0.66667
+VALIDATION ok  : unit square: a sliding family is reported (9 quadruples), so upper bounds must come out UNDECIDED
+VALIDATION ok  : unit square: exact lower bound of delta is 1/2 = rho (dist^2 = 1/4 at a point of a cyclic square)
+VALIDATION ok  : unit square: upper bound of delta over the listed squares in [1/2, 1/2 + 1e-4]
+VALIDATION ok  : unit square: rho in [0.500000, 0.500006] contains 1/2; g in [0.499500, 0.500006] contains 1/2 (g = rho)
+VALIDATION ok  : right triangle 4,4: squares 2 (cyclic 2), families 1; delta in [1.171569, 1.171584] contains 4 - 2 sqrt2 = 1.171572... (exact comparison)
+VALIDATION ok  : H(135): squares 7 cyclic 7 families 0 (filed: 7, all cyclic, none)
+VALIDATION ok  : integer 41-gon: squares 7 families 0 cyclic 3 (filed 7, 0, 3); largest square cyclic, side^2 = 184609714 (filed 184609714)
+VALIDATION ok  : integer 41-gon: dist(centre of the largest square)^2 == side^2 / 2 exactly (the square is empty: delta = S / sqrt2)
+VALIDATION ok  : integer 41-gon: branch and bound gives lower bound^2 == side^2/2 and S/sqrt2 <= upper bound <= S/sqrt2 + 1e-4 S
+VALIDATION ok  : integer 41-gon: g in [13586.979863, 13587.115736] (filed [13586.979863, 13587.115736])
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the enclosure of delta/g; '>= 1/sqrt2' is PROVED (2 delta^2 = S^2 >= g_hi^2, exact), '< 1/sqrt2' is not, upper bound 0.70712
+           row: 41	7	0	3	0	17788.755158	17788.933047	13586.979863	13587.115736	pair	0.70710	0.70712	0.70712	delta/g < 1/sqrt2: not proved	delta/g >= 1/sqrt2: PROVED	tolerance met: true	cells 1007	g_lo: proved	deep point (-29.000000000, 2943.000000000) in square #0
+VALIDATION PASSED
+name	n	squares	families	cyclic (exact)	cyclic undecided	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >= (cyclic squares)	delta/g <= (cyclic squares)	delta/g <= (all squares)	below	at least	tolerance	cells	g_lo	point
+b6 second: b3 c6.b1.a1 (0.64883 fp)	79	31	0	17	0	17.976179	17.976360	13.971267	13.971966	pair	0.64882	0.64886	0.64886	delta/g < 1/sqrt2: PROVED (all squares)	delta/g >= 1/sqrt2: not proved	tolerance met: true	cells 6687	g_lo: proved	deep point (-2.285444297, 3.560988475) in square #2
+b6 26a-lineage best: 26a-b2 c2.b1 (0.66875 fp, unchanged from b5)	82	23	0	15	0	1.242134	1.242147	1.184099	1.184159	pair	0.66874	0.66879	0.66879	delta/g < 1/sqrt2: PROVED (all squares)	delta/g >= 1/sqrt2: not proved	tolerance met: true	cells 9303	g_lo: proved	deep point (0.601983158, 0.048296828) in square #0
+b6 best: b3 c3.b2.a2 (0.64797 fp)	88	43	0	29	0	18.460671	18.460856	14.017403	14.018105	pair	0.64797	0.64801	0.64801	delta/g < 1/sqrt2: PROVED (all squares)	delta/g >= 1/sqrt2: not proved	tolerance met: true	cells 15927	g_lo: proved	deep point (1.654835851, 1.377797427) in square #4
+b6 b2-lineage best: b2 c1.a1.b1 (0.66246 fp)	86	35	0	23	0	17995.540507	17995.720463	13991.393769	13992.093374	pair	0.66245	0.66250	0.66250	delta/g < 1/sqrt2: PROVED (all squares)	delta/g >= 1/sqrt2: not proved	tolerance met: true	cells 19711	g_lo: proved	deep point (-1133.717562711, 1441.454424989) in square #14
+ROWS 4 of 4

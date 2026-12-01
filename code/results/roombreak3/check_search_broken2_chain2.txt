@@ -1,0 +1,28 @@
+CHECK search/a2_chain2.poly: 38 vertices; eps 1/10000000
+  polygon 3.018471000000,3.212790000000;1.996177000000,3.423507000000;1.817618000000,3.264396000000;1.476950000000,2.050676000000;1.049054000000,1.754832000000;0.899878000000,1.770138000000;0.856927000000,1.704620000000;0.820823000000,1.259286000000;0.785839000000,0.980920000000;0.374466000000,1.223424000000;0.135841000000,1.436544000000;-0.216340000000,1.632319000000;-0.442572000000,0.516091000000;-3.969818000000,1.206121000000;-4.456220000000,0.226497000000;-4.022022000000,-0.188792000000;-157281567622680603/500000000000000000,-483495424199358973/500000000000000000;-2.501599000000,-0.871745000000;-2.672562000000,-0.781988000000;-2.874810000000,-0.613131000000;-3.242632000000,-0.976260000000;-3.925794000000,-1.349428000000;-3.636021000000,-1.654422000000;-3.064245000000,-2.221766000000;-1.809637000000,-2.133478000000;-1.225720000000,-1.714551000000;-145424244141588153/500000000000000000,-485984286736931023/500000000000000000;-0.100428000000,-1.011938000000;-0.065326000000,-1.720023000000;1.148230000000,-1.686527000000;1.241953000000,-1.282738000000;1.244370000000,-0.348356000000;2.995345000000,-0.179122000000;3.206184000000,0.598188000000;3.221941000000,0.844923000000;3.220256000000,1.323067000000;3.833498000000,1.947368000000;3.330956000000,2.622378000000
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.212784313, 1.212784434]  rho(P) in [1.212784280, 1.212784401]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.328610 rho) is on the door side at parameter 0.948419492; door [0.945395894, 0.951443090]; in the open door (exact): true
+  inscribed squares 17  sliding families 0 (list complete)
+  #0 cyclic  side/rho 2.078150  theta_f/rho 2.944050 (LARGE)  theta_b/rho 3.283740 (LARGE)  corners on M 2  edges [12, 12, 21, 24]
+  #1 cyclic  side/rho 1.750430  theta_f/rho 2.743360 (LARGE)  theta_b/rho 3.467240 (LARGE)  corners on M 2  edges [12, 15, 23, 25]
+  #2 cyclic  side/rho 1.661210  theta_f/rho 2.836300 (LARGE)  theta_b/rho 3.739320 (LARGE)  corners on M 3  edges [12, 15, 24, 27]
+  #3 CROSSED side/rho 1.638340  edges [12, 14, 22, 16]
+  #4 CROSSED side/rho 1.574820  edges [12, 13, 21, 16]
+  #5 CROSSED side/rho 1.537480  edges [12, 13, 20, 16]
+  #6 CROSSED side/rho 1.427340  edges [11, 12, 16, 16]
+  #7 CROSSED side/rho 1.426980  edges [11, 12, 16, 15]
+  #8 CROSSED side/rho 1.402800  edges [12, 13, 20, 15]
+  #9 CROSSED side/rho 1.304570  edges [12, 12, 19, 16]
+  #10 CROSSED side/rho 1.303040  edges [12, 12, 18, 16]
+  #11 CROSSED side/rho 1.234330  edges [15, 15, 22, 23]
+  #12 CROSSED side/rho 1.133870  edges [15, 21, 23, 16]
+  #13 cyclic  side/rho 1.110180  theta_f/rho 1.825530 (LARGE)  theta_b/rho 1.994370 (LARGE)  corners on M 1  edges [15, 19, 23, 24]
+  #14 cyclic  side/rho 1.025300  theta_f/rho 1.709590 (LARGE)  theta_b/rho 1.778350 (LARGE)  corners on M 0  edges [16, 19, 22, 23]
+  #15 cyclic  side/rho 0.265850  theta_f/rho 1.878650 (LARGE)  theta_b/rho 1.897370 (LARGE)  corners on M 2  edges [15, 15, 17, 16]
+  #16 cyclic  side/rho 0.244100  theta_f/rho 2.189530 (LARGE)  theta_b/rho 2.203100 (LARGE)  corners on M 2  edges [15, 15, 19, 18]
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_undecided	cyc_big_4onM	large_f	large_b	large_f_undecided	large_b_undecided	phi_f (proved lower bound)	phi_b (proved lower bound)	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	a2_chain2.poly	38	17	0	7	5	0	0	7	7	0	0	2.94405	3.73932	2.07815	2	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds

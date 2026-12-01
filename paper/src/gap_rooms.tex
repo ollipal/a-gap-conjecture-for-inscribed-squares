@@ -1,0 +1,389 @@
+% gap_rooms.tex -- \input from gap_structure.tex, after gap_floor.tex.
+
+\subsection{Rooms and necks}\label{str:rooms}
+
+A natural plan for a proof is to cut the interior of the curve along its
+necks into rooms, to find a square in a room, and to carry it back to
+the curve. This subsection records what of that plan can be proved, and which
+forms of it are false.
+
+\begin{lemma}[The main room]\label{str:mainroom}
+Let $c_0$ be the centre of a maximal inscribed disc of $J$ (an incentre). Every segment $[p,q]$ with $p,q\in J$ and
+$|p-q|<\rho$ is at distance more than $\tfrac{\sqrt3}{2}\,\rho$ from $c_0$.
+\end{lemma}
+
+\begin{proof}
+We have $|p-c_0|\ge\rho$ and $|q-c_0|\ge\rho$. If the foot $f$ of the perpendicular
+from $c_0$ to the line $pq$ is not on the segment, the distance from $c_0$ to the
+segment is $|p-c_0|$ or $|q-c_0|$. Otherwise one of $|p-f|$, $|q-f|$ is at most
+$|p-q|/2<\rho/2$, say the first, and
+$|c_0-f|^2=|c_0-p|^2-|p-f|^2>\tfrac34\rho^2$.
+\end{proof}
+
+\begin{lemma}[Chords]\label{str:chord}
+Let $A_1,\dots,A_k$ be arcs of $J$ with pairwise disjoint interiors, and
+suppose that the open segments between the ends of each $A_i$ are disjoint from
+$J$ and from each other. Let $J'$ be obtained from $J$ by replacing each $A_i$
+by the segment between its ends. Then $J'$ is a Jordan curve, and
+\begin{enumerate}
+\item $\reach_{J'}(a,b)\le\reach_J(a,b)$ for all $a\ne b$ in $J\cap J'$;
+\item a square inscribed in $J'$ with no corner in one of the open segments is
+inscribed in $J$, and if its corners are in cyclic order along $J'$ they are in
+cyclic order along $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The points of $J\cap J'$ occur along $J'$ in their order along $J$. Each arc of
+$J'$ from $a$ to $b$ is an arc of $J$ in which some of the $A_i$ are replaced
+by their segments; on a segment the distance from $a$ is largest at an end,
+and the ends lie on $A_i$. So the largest distance from $a$ over an arc of $J$
+is at least that over the corresponding arc of $J'$, as in the proof of
+Lemma~\ref{str:fill}(1).
+\end{proof}
+
+By (1), a pair of points of $J\cap J'$ with reach at least $r$ in $J'$ has
+reach at least $r$ in $J$, for the same $r$. The inradius of $J'$ is in general
+not that of $J$, so a square that is non-local for $J'$ need not be non-local
+for $J$.
+
+\paragraph{Cuts.} Let $P$ be a simple polygon with $n$ sides, no two of them
+parallel. Call a pair $a\ne b$ of points of $P$ \emph{locally shortest} if it is a local
+minimum of $|a-b|$ on $P\times P$, and a \emph{cut} if moreover it is a neck
+($\reach(a,b)\ge\rho$ and $|a-b|<\rho$), the open segment from $a$ to $b$ lies
+in the interior of $P$, and this open segment meets the open segment of no other locally shortest pair with
+these properties.
+
+\begin{lemma}[Cuts and rooms]\label{str:cuts}
+A polygon with $n$ sides, no two parallel, has at most $n(n-3)/2$ locally shortest pairs. The
+open segments of its cuts are pairwise disjoint; if there are $k$ cuts, they
+divide the interior of $P$ into $k+1$ regions, the \emph{rooms}, and the graph
+whose vertices are the rooms and whose edges are the cuts is a tree. One room
+contains the open disc of radius $\tfrac{\sqrt3}2\,\rho$ about an incentre.
+\end{lemma}
+
+\begin{proof}
+On the product of two closed sides the distance is the norm of an affine map,
+hence convex, so a locally shortest pair in that product is a minimum of the distance on it.
+For equal or adjacent sides the minimum is $0$, which is not attained by a pair of distinct points. For two
+other sides the affine map is injective, because they are not parallel, and
+the minimum is attained at one pair only: if it were attained at two, it would
+be attained on the segment between them, whose image is a segment with three
+points at the same distance from the origin. So there is at most one locally shortest pair for
+each of the $n(n-3)/2$ pairs of non-adjacent sides. Two locally shortest pairs whose open
+segments lie in the interior of $P$ cannot overlap in a segment or meet in the shape of a
+letter T: an end of one, a point of $P$, would lie in the open segment of the other.
+So two such segments are disjoint or cross, and those of two cuts do not
+cross. Each open cut is a cross-cut of a Jordan domain and divides the region
+that contains it into two; by induction $k$ cuts give $k+1$ regions and a
+connected graph with $k$ edges on $k+1$ vertices, a tree. The last statement
+is Lemma~\ref{str:mainroom}.
+\end{proof}
+
+Without the last condition in the definition, cuts can cross: in a hub with
+four rooms the two diagonals of the hub can be locally shortest pairs of the kind described.
+With two parallel sides facing each other there is a continuum of locally shortest pairs
+between them, which is why parallel sides are excluded. For a room $R$ the
+boundary $\partial R$ is a Jordan curve of the kind of Lemma~\ref{str:chord},
+made of pieces of $P$, the \emph{walls} of the room, and of cuts; its inradius is at most $\rho(P)$.
+
+\begin{theorem}[Relative form of Theorem~\ref{nb:main}]\label{str:relative}
+Let $J'$ be obtained from $J$ as in
+Lemma~\ref{str:chord}, and let $0<r\le\rho(J')$ with $g_r(J')=r$. Then $J'$ has
+an inscribed square, with corners in cyclic order, of side at least $r$, and
+one of the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] No corner of it lies in one of the open segments. Then it
+is an inscribed square of $J$, and $S(J)\ge r$.
+\item[\textup{(b)}] A corner of it lies in one of the open segments.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{nb:main} for $J'$, and Lemma~\ref{str:chord}(2).
+\end{proof}
+
+The segments may be inside $J$ (a room closed by its cuts), outside (a filled
+dent, as in Lemma~\ref{str:fill}), or both. An instance that needs no
+hypothesis and does not use Theorem~\ref{loc:Mprime}: for a polygon $P$
+let $J'$ be the boundary of its convex hull, so that the segments are the lids
+of the pockets of $P$. By Emch's theorem and Theorem~\ref{cls:convex}, $J'$ has
+an inscribed square of side at least
+$\sqrt2\,\rho(J')\ge\sqrt2\,\rho(P)$; either none of its corners lies in an
+open lid, and then $S(P)\ge\sqrt2\,\rho(P)$, or one does. (A convex curve need
+not have $g=\rho$: an equilateral triangle has $g<\rho$ by
+Lemma~\ref{str:corner}.)
+
+\begin{remark}[Curves with $g_g=g$]\label{str:gg}
+Theorem~\ref{nb:main} with $r=g\le\rho$ says: \emph{if $g_g(J)=g(J)$, that is, if any two points of
+$J$ closer than $g$ are joined by an arc inside the open disc of radius $g$
+about the first, then $S(J)\ge g(J)$.} The hypothesis is an exact equality.
+The following is floating point, unconfirmed. The hypothesis holds for the rectilinear dumbbell with vertices
+$(0,0)$, $(4,0)$, $(4,1.5)$, $(5,1.5)$, $(5,0)$, $(9,0)$, $(9,4)$, $(5,4)$,
+$(5,2.5)$, $(4,2.5)$, $(4,4)$, $(0,4)$, two rooms of side $4$ joined by a neck
+of width $1$ in a wall of thickness $1$ ($\rho=2$, $g=1$), for the octagon of
+two overlapping squares after Corollary~\ref{nb:poly}, and for a rectilinear
+comb. It fails as soon as a wall is thinner than the neck is wide (with a wall of
+thickness $0.5$ in the dumbbell, $g_g=0.5$), and, by the argument of
+Remark~\ref{nb:scope}, for a polygon with a convex vertex of less than
+$90^\circ$ whose sides are longer than $g$. The dumbbell has sides shorter than
+$\rho$ and is not covered by Corollary~\ref{nb:poly}; on the other hand this
+statement gives a square of side at least $g$ and not a non-local one.
+\end{remark}
+
+\paragraph{What the rooms of the examples look like (floating point, unconfirmed).}
+The cuts and rooms of the examples were computed in floating point (program
+\file{decomp}); nothing in this paragraph is proved. $H(135)$, $P(40)$ and
+$G(10^4)$ each have three cuts, the openings of the hub, and four rooms: the
+hub and three large rooms. The $41$-gons of Table~\ref{tab:gap} have a hub with
+four cuts. Table~\ref{str:candtab} lists statements that would make the plan
+work, each with the polygon in which it fails.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{6.4cm}p{8.2cm}}
+\toprule
+Statement & Fails in\\
+\midrule
+Every closed room has no neck at the scale of its own inradius
+& $H(135)$: its three large rooms, closed, have $g/\rho=0.949$, $0.983$,
+$0.889$ (each has a vertex of less than $90^\circ$)\\[2pt]
+Some closed room has an inscribed square with no corner in a cut
+& $H(135)$, $P(40)$, $P(171)$, $G(10^4)$: every inscribed square of every
+closed room has a corner in a cut\\[2pt]
+A square of a closed region with a corner in a chord $\sigma$ forces a square of
+$J$ of side comparable to $|\sigma|$, for every chord $\sigma$
+& $H(1000)$: a room cut further by a chord of length $1441$ has an inscribed
+square of side $5990$ with a corner in that chord, and $S=40.72$\\[2pt]
+The gap is attained at a cut when there is one
+& $H(135)$ and $G(10^4)$: $g=13.83$ and $10.38$, across an exterior
+wedge, the cuts being at least $37.5$ long; $P(40)$: $g=1.25$, a tight
+pair, the cuts at least $10.6$ long\\[2pt]
+Rooms and hubs account for every polygon with $g<\rho$
+& the kite, Pochuev's $10$-gon, the ring octagon: $g/\rho=0.88$, $0.70$,
+$0.73$, and no cut at all\\
+\bottomrule
+\end{tabular}
+\caption{Candidate statements for a decomposition, and polygons in which they
+fail (floating point, unconfirmed).}\label{str:candtab}
+\end{table}
+
+So Theorem~\ref{str:relative} cannot be improved to alternative (a), and it is
+alternative (b) that occurs in the hub polygons: the theorem applies, for
+example, to the closed hub of $H(135)$, which has no neck at the scale of its inradius $18.7$ (floating point, unconfirmed), and gives a square of the hub with a
+corner in a cut.
+
+\begin{remark}[What would suffice at a cut]\label{str:Hprime}
+Consider the following statement \textup{(H$'$)}: \emph{there is
+$\kappa\in(0,1]$ such that, if a closed room of a polygon $P$ has an inscribed
+square of side at least $r$ with a corner in an open cut, then $P$ has an
+inscribed square of side at least $\kappa\min(r,w)$, where $w$ is the length of
+the shortest cut of that room.} If \textup{(H$'$)} holds, then every polygon $P$ with no two sides parallel that
+has a room $R$ with $g_r(\partial R)=r$ for some $r\le\rho(\partial R)$
+satisfies
+\[
+S(P)\ \ge\ \kappa\,\min\bigl(r,\ g(P)\bigr),
+\]
+by Theorem~\ref{str:relative} and because every cut is an admissible pair,
+so that $w\ge g$. We have not proved \textup{(H$'$)}; for a hub polygon it is
+the conjecture again, stated at a cut. In the seven hub polygons we examined,
+$S$ is at least the length of the longest cut of the hub (floating point, unconfirmed). For
+chords that are not cuts the statement is false (Table~\ref{str:candtab}, third
+row). And the bound is in terms of $\min(r,g)$: at the $41$-gons the hub is the
+room without neck, and $r$ is about $g/2$.
+\end{remark}
+
+\paragraph{The step after it.} What Theorem~\ref{str:relative} leaves open is
+therefore not a statement about rooms but the step after it. Take an inscribed
+square of a closed room with one corner in an open cut and three on the walls.
+The squares with three corners on the curve form a one-parameter family through
+it; the fourth corner starts inside the curve, and each time it meets the curve
+there is an inscribed square of the curve. In the seven hub polygons we
+examined, for at least one room, this family reaches an inscribed square of the
+polygon before its side has fallen below the length of the cut; from other
+rooms it does not, the family shrinking to a point in a vertex of less than
+$90^\circ$ in both directions ($P(40)$, $H(135)$). This is the observation of
+Remark~\ref{sm:why} that a second room behind an opening lets a corner of the square
+pass through, here as a computation in seven polygons (floating point, unconfirmed).
+
+It is not a theorem, and in its literal form it is false: a square of a
+closed room with a corner in a cut need not continue to a square of the
+polygon with three corners on the walls of that room and the fourth beyond the
+cut, not even for two convex rooms joined by one opening
+(Remark~\ref{door:limits}, an example in exact arithmetic). A form in which the
+other corners may pass from room to room along the family is neither proved
+nor refuted. Lemma~\ref{str:floorlem} is one case in which the passage is
+proved: there the family is parametrised by the height over a straight segment, and the
+passage is an intermediate value. For convex rooms the step is not needed at
+all, as the next subsection shows: there every inscribed square is large. So
+nothing is lost at an opening between convex rooms, and the difficulty of
+Conjecture~\ref{conj:sharp} is elsewhere: to single out one non-local square
+when small local squares exist. That is what the count of
+Section~\ref{sec:law} and Problem~\ref{wind:prob} are about.
+
+\subsection{Convex rooms}\label{door:sec}
+
+This subsection treats two convex polygons that share a segment, the
+\emph{opening} between them. For such rooms the passage through the opening needs no continuation
+argument: every inscribed square of the union is large, by an elementary
+lemma. The statements of this subsection are unconditional.
+
+\begin{lemma}[Horns]\label{door:horn}
+Let $V$ be a point, $e$ a unit vector and $e^\perp$ the vector $e$ turned by
+$+90^\circ$; write $x''=(z-V)\cdot e$ and $y''=(z-V)\cdot e^\perp$. Let
+$\Gamma^+$ and $\Gamma^-$ be polygonal arcs starting at $V$ such that along
+$\Gamma^+$ both $x''$ and $y''$ are nondecreasing, along $\Gamma^-$ the
+function $x''$ is nondecreasing and $y''$ is nonincreasing, and neither arc
+contains a segment parallel to $e$ other than, possibly, its first segment.
+Then no four points of $\Gamma^+\cup\Gamma^-$ are the corners of a square.
+\end{lemma}
+
+\begin{proof}
+We have $y''\ge0$ on $\Gamma^+$ and $y''\le0$ on $\Gamma^-$, and on either arc
+a point with strictly larger $x''$ comes later.
+
+Suppose first that no side of the square is parallel to $e$. Then none is
+perpendicular to $e$ either, and the corner $z_1$ of greatest $x''$, the corner
+of greatest $y''$ and the corner of smallest $y''$ are unique and are three
+different corners. If $z_1\in\Gamma^+$, every other corner on $\Gamma^+$ comes
+earlier and has $y''\le y''(z_1)$, and every corner on $\Gamma^-$ has
+$y''\le0\le y''(z_1)$; so $z_1$ is the corner of greatest $y''$, a
+contradiction. If $z_1\in\Gamma^-$ it is in the same way the corner of
+smallest $y''$.
+
+Suppose now that a side is parallel to $e$. Two corners have $y''=t$ and two
+have $y''=b<t$, and the two at each level differ in $x''$. Two points of one
+arc at the same level $y''=y_0\ne0$ with different $x''$ force the arc to run
+along the line $y''=y_0$ between them, since $y''$ is monotone along it; that is
+a segment parallel to $e$ which is not the first, the first lying in
+$\{y''=0\}$. If $t>0$ the two corners at level $t$ are on $\Gamma^+$; if
+$t\le0$ then $b<0$ and the two corners at level $b$ are on $\Gamma^-$. Both
+are excluded.
+\end{proof}
+
+Two rays from a point are a horn, and the lemma contains the fact that they
+carry no square. A convex arc that carries a square is not one: on one side of
+any of its points it turns through more than a right angle.
+
+Let now $A\subset\{y\le0\}$ and $B\subset\{y\ge0\}$ be convex polygons with
+$A\cap B=d=[p,q]$, $p=(0,0)$, $q=(w,0)$, $w>0$, and let $J$ be the boundary of
+$A\cup B$, a simple polygon. Write $\Gamma_A$ for $\partial A$ without the open
+segment $d$, and $\Gamma_B$ likewise, so that $J=\Gamma_A\cup\Gamma_B$ and
+$\Gamma_A\cap\Gamma_B=\{p,q\}$. Let $E_A^-$ be the lowest of the points of $A$
+with smallest $x$ and $E_A^+$ the lowest of those with greatest $x$; they cut
+$\Gamma_A$ into an arc $\Gamma_A^-$ from $p$ to $E_A^-$, the \emph{outer arc}
+$O_A$ from $E_A^-$ to $E_A^+$, and an arc $\Gamma_A^+$ from $E_A^+$ to $q$.
+Define $\Gamma_B^\pm$ and $O_B$ in the same way with ``highest'', and put
+\[
+\delta_A=\operatorname{dist}(O_A,\Gamma_B),\qquad
+\delta_B=\operatorname{dist}(O_B,\Gamma_A).
+\]
+These are positive when every wall at an end of the opening $d$ makes an angle of at
+least $90^\circ$ with it and the rooms have points off the line of $d$ on
+both sides of it; if a wall leans over the opening, $\delta_A=0$ or $\delta_B=0$ and the next theorem
+says nothing about squares with corners on both rooms.
+
+\begin{theorem}[Two convex rooms]\label{door:two}
+In this situation:
+\begin{enumerate}
+\item every inscribed square of $J$ with its four corners on $\Gamma_A$ has
+side at least $\sqrt2\,\rho(A)$, and likewise for $B$;
+\item every other inscribed square of $J$ has side at least
+$\min(w,\delta_A,\delta_B)/\sqrt2$;
+\item consequently every inscribed square of $J$, and in particular the
+largest, has side at least
+$\min\bigl(\sqrt2\,\rho(A),\ \sqrt2\,\rho(B),\ w/\sqrt2,\ \delta_A/\sqrt2,\
+\delta_B/\sqrt2\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Such a square is inscribed in the convex curve $\partial A$;
+Theorem~\ref{cls:convex}.
+
+(2) Going from $p$ along $\Gamma_A^-$, the direction of travel lies between
+$180^\circ$ and $270^\circ$ and turns monotonically, and along $\Gamma_B^-$
+between $180^\circ$ and $90^\circ$; a segment of direction $180^\circ$ can only
+be the first. So $\Gamma_A^-$ and $\Gamma_B^-$ satisfy the hypotheses of
+Lemma~\ref{door:horn} with $V=p$ and $e=(-1,0)$, and their union
+$\mathcal L$ lies in $\{x\le0\}$. In the same way
+$\mathcal R=\Gamma_A^+\cup\Gamma_B^+$ is a horn at $q$ and lies in
+$\{x\ge w\}$. Let $Q$ be a square of side $s$ as in (2). It has a corner
+$z_1\in\Gamma_B\setminus\Gamma_A$ and a corner $z_2\in\Gamma_A\setminus\Gamma_B$.
+If some corner lies on $O_A$, its distance from $z_1$ is at least $\delta_A$,
+and two corners of a square are at most $\sqrt2\,s$ apart; likewise with $O_B$
+and $z_2$. Otherwise all corners lie in $\mathcal L\cup\mathcal R$; by
+Lemma~\ref{door:horn} they are not all in $\mathcal L$ and not all in
+$\mathcal R$; so two of them are at least $w$ apart.
+
+(3) By (1) and (2), and because a simple polygon has an inscribed square (Pak \cite[Theorem~5.12]{pak-book}; the result goes back to Emch \cite{emch16}).
+\end{proof}
+
+\begin{corollary}\label{door:cor}
+If moreover $\delta_A,\delta_B\ge w$ and $\rho(A),\rho(B)\ge w/2$, every inscribed
+square of $J$ has side at least $w/\sqrt2$. If also
+$\rho(J)\le2\min(\rho(A),\rho(B))$, then $g(J)\le w$ and
+$S(J)\ge g(J)/\sqrt2$.
+\end{corollary}
+
+\begin{proof}
+The first statement is Theorem~\ref{door:two}. For the second, $A$ contains a
+disc of radius $\rho(A)$, and the point of that disc opposite to $p$ is at
+distance at least $2\rho(A)$ from $p$; so some point of $\partial A$ is, and it
+is not in the open segment $d$ because $2\rho(A)\ge w$. Hence $\Gamma_A$ reaches
+distance at least $2\rho(A)\ge\rho(J)$ from $p$, and so does $\Gamma_B$:
+$\reach(p,q)\ge\rho(J)$.
+\end{proof}
+
+\begin{remark}[Hubs of convex rooms, and the general form]\label{door:hub}
+The same proof gives the following. Let $H$ be a convex polygon with vertices
+$V_1,\dots,V_k$, $k\ge3$, and $A_1,\dots,A_k$ convex polygons with
+$A_i\cap H=[V_i,V_{i+1}]$, any two of which meet at most in a vertex of $H$,
+such that the angles of $A_i$ at $V_i$ and $V_{i+1}$ are at least $90^\circ$;
+let $J$ be the boundary of the union. Then the two walls that leave $V_i$ into
+the rooms $A_{i-1}$ and $A_i$, each continued to the extreme point of its room
+in the direction of its opening $[V_i,V_{i+1}]$, form a horn, and every inscribed square of $J$
+either has its four corners on the walls of one room $A_i$, and side at least
+$\sqrt2\,\rho(A_i)$, or has side at least $\min(w^*,\delta)/\sqrt2$, where
+$w^*$ is the least distance between two horns (for $k=3$, the length of the
+shortest opening) and $\delta$ the least distance from the outer arc of a room to
+the walls of the other rooms. More generally, if the region bounded by a
+simple polygon $J$ is a union of convex polygons $C_j$ with disjoint
+interiors, then for any choice of pairwise disjoint horns at the finitely many
+points of $J$ where two cells meet there is a $\lambda>0$ such that every
+inscribed square of $J$ has side at least $\lambda/\sqrt2$ or lies on the
+boundary of one cell and has side at least $\sqrt2\,\rho(C_j)$. The polygons
+$P(m)$ of Section~\ref{sec:earlier} are of this kind: a convex quadrilateral hub that does
+not depend on $m$, three of whose sides are openings, and three convex rooms with
+obtuse angles at the ends of the openings.
+\end{remark}
+
+\begin{remark}[What this does and does not give]\label{door:limits}
+Theorem~\ref{door:two} bounds every inscribed square, so it is a statement of
+the same local kind as those of Section~\ref{sec:local}: a polygon with one
+small square tooth of side $\varepsilon$ has an inscribed square of side
+$\varepsilon$ while its gap need not be small, and no bound of this kind can
+reach past such a square. The difficulty of Conjecture~\ref{conj:sharp} is
+therefore not at the openings between convex rooms; it is to single out one
+non-local square when small local ones exist.
+
+The continuation described at the end of Section~\ref{str:rooms} fails in its
+literal form even here. Let the opening be $[(0,0),(231,0)]$ and
+\begin{align*}
+A&=(231,0),(0,0),(-24,-459),(802,-531),(675,-22),\\
+B&=(0,0),(231,0),(328,17),(441,49),(928,434),(1079,1070),\\
+&\qquad(40,1928),(-37,1919),(-98,1907).
+\end{align*}
+Both rooms are convex, with obtuse angles at the ends of the opening, and
+$\rho(A)=1.05935\ldots\,w$, $\rho(B)=2.29680\ldots\,w$ (certified enclosures). In exact arithmetic,
+$\partial A$ has a single inscribed square, of side $477.11\ldots$, with a
+corner in the open segment $d$; $\partial B$ has a single one, of side $890.56\ldots$,
+with no corner in $d$; and $J$ has a single inscribed square, that of $B$.
+So no inscribed square of $J$ has corners on both rooms, and the square of $A$
+that rests on the opening continues to no square of $J$ with three corners on
+$A$. In $24\,918$ random pairs of convex rooms without a corner of a square at
+a vertex (exact enumeration of all squares), the number of inscribed squares
+with corners on both rooms was odd exactly when the numbers of squares of the
+two rooms with a corner in the opening had the same parity; this is what the
+oddness of the number of inscribed squares of a generic polygon would give,
+and we state it as an observation.
+\end{remark}

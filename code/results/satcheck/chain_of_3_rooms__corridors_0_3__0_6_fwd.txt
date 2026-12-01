@@ -1,0 +1,34 @@
+## chain of 3 rooms, corridors 0.3, 0.6 [fwd]  n = 20  squares 15 (cyclic 15, families 14)  labellings 60  r = 0.506688931 (r <= rho proved by bridgex), rho <= 0.507698490
+NOT GENERIC: sliding families of squares
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 2, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001398 r = 0.999406 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) ARC sq13 lab0 (threshold 0.8950 r): b <= 0.5897 r = 0.2944 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq14 lab0 (threshold 0.8251 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.8950 r; type convex
+(K-min) ARC sq14 lab0 (threshold 0.8251 r): b <= 0.5908 r = 0.2950 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq13 lab0 (threshold 0.8950 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.8955 r; type convex
+(K-min) squares with no rho-small labelling (rho-large, exact): 13; with a neighbouring pair of reach >= rho_hi (exact): 13
+(K-min)   sq0: side^2 = 27062758287097/26844369553800 (side 1.981609 r), largest reach of a neighbouring pair 3.2424 rho_hi: NON-LOCAL (exact)
+(K-min)   sq1: side^2 = 140843005304131597/140822200261620000 (side 1.973743 r), largest reach of a neighbouring pair 3.2346 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 254780645433466789/259635999194045000 (side 1.955057 r), largest reach of a neighbouring pair 2.7726 rho_hi: NON-LOCAL (exact)
+(K-min)   sq3: side^2 = 499521904524622889/509041295923690000 (side 1.955057 r), largest reach of a neighbouring pair 2.7724 rho_hi: NON-LOCAL (exact)
+(K-min)   sq4: side^2 = 104060401/106110601 (side 1.954438 r), largest reach of a neighbouring pair 2.7722 rho_hi: NON-LOCAL (exact)
+(K-min)   sq5: side^2 = 1061624211002/1082642331001 (side 1.954346 r), largest reach of a neighbouring pair 2.7721 rho_hi: NON-LOCAL (exact)
+(K-min)   sq6: side^2 = 104078897/106832896 (side 1.947993 r), largest reach of a neighbouring pair 2.7811 rho_hi: NON-LOCAL (exact)
+(K-min)   sq7: side^2 = 5217844955840641/7203360392000000 (side 1.679719 r), largest reach of a neighbouring pair 2.5659 rho_hi: NON-LOCAL (exact)
+(K-min)   sq8: side^2 = 5205769530791941/7323936803280000 (side 1.663906 r), largest reach of a neighbouring pair 2.5531 rho_hi: NON-LOCAL (exact)
+(K-min)   sq9: side^2 = 110774182502408573/155872503642845000 (side 1.663769 r), largest reach of a neighbouring pair 3.5865 rho_hi: NON-LOCAL (exact)
+(K-min)   sq10: side^2 = 3214096825039875001/4810024552848080000 (side 1.613297 r), largest reach of a neighbouring pair 2.5102 rho_hi: NON-LOCAL (exact)
+(K-min)   sq11: side^2 = 23410462049/42733158400 (side 1.460767 r), largest reach of a neighbouring pair 2.3599 rho_hi: NON-LOCAL (exact)
+(K-min)   sq12: side^2 = 209040387565/382069861924 (side 1.459830 r), largest reach of a neighbouring pair 2.3586 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis NOT GENERIC; rho-large squares 13
+bridgex: T = 0, B = 2; r-small labellings 2; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): sq13 lab0, sq14 lab0; reach <= 0.8955 r
+round 1: cells 26  boxes 140  excluded 83  inside fat tubes of taken-in arcs 0  left over 0
+round 1: left-over boxes: 0 recognised as taken-in arcs by a local tube, 0 undecided
+SATURATION: rounds 1; stable yes; other trapezoids in the raised region: none (certified); boxes 140; fat tubes failed 0, smallest fat radius 5.0e-2
+FINAL LOOP: ADMISSIBLE by Corollary nb:W1: every raised arc has reach <= 0.8955 r < 2 r
+Theorem 7 data: interior point c of exact depth >= 1.0014 r; W_c at the ends of taken-in arcs: sq13 lab0: W = 0; sq14 lab0: W = 0
+  closing side b along taken-in arcs <= 0.5908 r; 2 depth(c) >= 2.0028 r: b < 2 depth(c) on every taken-in arc: no closing side passes through c (certified); W_c is constant on each of these arcs
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: NOT GENERIC
+time 0.3 s

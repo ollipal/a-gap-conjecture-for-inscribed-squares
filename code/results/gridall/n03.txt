@@ -1,0 +1,22 @@
+fixed polyominoes 6, with simple boundary 6, free 2 (enumeration 0.0 s, analysis 0.0 s)
+n = 3: curves 2   [no, yes, undecided]  (for G2, G3 'no' means: no LATTICE square is a witness)
+  (G1) S >= g: [0, 2, 0]   (G2) forward [0, 2, 0] backward [0, 2, 0] each direction [0, 2, 0] one square both [0, 2, 0]   (G3) non-local [0, 2, 0]
+  rho exact 1  g exact 1  narrow place (g < rho proved) 0  g = rho proved 1  unresolved (g within the enclosure of rho) 1  S >= rho 2
+  g/rho of the narrow ones, bins of width 0.1 from 0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   Conjecture C [fails, holds] [0, 2]   gap nodes/curve 520
+  min S/g (lower end): 2.000000000  (ratio of squares 1099511627776/274877906944)
+      cells 3 perim 8 | lattice squares 3 cyclic 3 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  min g/rho (upper end): 1.000000000  (ratio of squares 274877906944/274877906944)
+      cells 3 perim 8 | lattice squares 3 cyclic 3 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  min S/rho (lower end): 2.000000000  (ratio of squares 1099511627776/274877906944)
+      cells 3 perim 8 | lattice squares 3 cyclic 3 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  min phi = min over directions of max theta/rho (lower end): 3.817198105  (ratio of squares 5497558138880/377294463049)
+      cells 3 perim 8 | lattice squares 4 cyclic 4 | S^2 2 | rho^2 [0.343145118,0.343147315] | g^2 [0.343145081,0.343147315] | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  min phi2 = max over squares of min(theta_f,theta_b)/rho: 3.817198105  (ratio of squares 5497558138880/377294463049)
+      cells 3 perim 8 | lattice squares 4 cyclic 4 | S^2 2 | rho^2 [0.343145118,0.343147315] | g^2 [0.343145081,0.343147315] | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  min NL = max reach/rho: 2.414208058  (ratio of squares 2199023255552/377294463049)
+      cells 3 perim 8 | lattice squares 4 cyclic 4 | S^2 2 | rho^2 [0.343145118,0.343147315] | g^2 [0.343145081,0.343147315] | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  among the unresolved: min (lower end of g)/(upper end of rho): 0.999996744  (ratio of squares 377292006081/377294463049)
+      cells 3 perim 8 | lattice squares 4 cyclic 4 | S^2 2 | rho^2 [0.343145118,0.343147315] | g^2 [0.343145081,0.343147315] | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  min sqrt2 S/i(J): 1.414213562  (ratio of squares 2/1)
+      cells 3 perim 8 | lattice squares 3 cyclic 3 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  listed curves (failures, no lattice witness, undecided): 0

@@ -1,0 +1,13 @@
+polygon: -320,3;-3,-3;-237,-1;-242,-239;4,-242;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+== P40: 13 vertices, simple
+squares (exact enumerator): 1 (1 cyclic, 0 not cyclic)
+rho in [120.891334534, 120.892543447] (proved)
+candidates tested exactly: only those passing the local-extremum criterion (n > 12)
+thin chords: 48 (VE 18, VV 30); criterion 'vertex is a strict local extremum' disagrees with the exact start test in 0 cases; chords with more than one start: 0; start errors: 0
+number of thin chords is EVEN
+certified gap pair (not a thin chord): a on edge 1 at t = 0.516616, b on edge 0 at t = 0.618724, length 1.254646790; reach(a,b)/rho_hi = 1.000000, reach(b,a)/rho_hi = 0.999946 (a value close to 1 means the pair sits on the constraint reach = rho); shortest counted thin chord: VE(v1,e9) length 10.606601718
+g in [1.253392143, 1.254646790] (proved).  the gap pair is NOT a thin chord: it is a pair constrained by reach = rho (found by branch and bound, exact reach)
+arcs 24, loops 0 (0 with an odd number of squares); squares on arcs 1, on loops 0, enumerator 1: every square on exactly one component: yes
+checks: paths undecided 0, loops undecided 0, pairing failures 0, parity failures 0, cyclicity changes 0, squares on paths not in the exact list 0
+  thin chords (shortest first; all listed if few):
+ROW	P40	13	1 (1 cyc)	48 (48 counted)	even	24/0	[1.253392, 1.254647]	reach = rho	-	-	-	checks ok

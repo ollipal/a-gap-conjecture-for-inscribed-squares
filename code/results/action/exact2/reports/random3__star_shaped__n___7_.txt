@@ -1,0 +1,15 @@
+POLYGON random3 (star-shaped, n = 7)  vertices 7  squares 5  sliding families 0   Area/(pi rho^2) = 2.8073   rho in [320.041157222, 320.073161337] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     2.04404   3.19501 0.1906685     0.53525      A     1   1   1  +0.8093315  0.05243
+WROW	random3 (star-shaped, n = 7)	0	F	2.044042	3.195009	0.19066850	0.535254	A	1	1	1	0.80933150	0.052434
+   1 F     2.04201   3.22384 0.1906465     0.53519      A     1   1   1  +0.8093535  0.05149
+WROW	random3 (star-shaped, n = 7)	1	F	2.042011	3.223838	0.19064653	0.535193	A	1	1	1	0.80935347	0.051495
+   2 F     1.95843   2.81935 0.2243372     0.62977      A     1   1   1  +0.2243372  0.07923
+WROW	random3 (star-shaped, n = 7)	2	F	1.958432	2.819351	0.22433724	0.629771	A	1	1	1	0.22433724	0.079229
+   3 F     1.68509   2.79733 0.1891498     0.53099      A     1   1   1  +0.8108502  0.06786
+WROW	random3 (star-shaped, n = 7)	3	F	1.685087	2.797326	0.18914980	0.530991	A	1	1	1	0.81085020	0.067858
+   4 F     1.65374   2.76222 0.1891617     0.53102      A     1   1   1  +0.1891617  0.06960
+WROW	random3 (star-shaped, n = 7)	4	F	1.653743	2.762224	0.18916170	0.531024	A	1	1	1	0.18916170	0.069598
+  largest dist among the 5 cyclic squares (exact comparison): square 2, dist/(pi rho^2) = 0.62977 (> 1/2 PROVED), W = 1, mu/rho = 2.81935
+WPOLY	random3 (star-shaped, n = 7)	7	5	5	0	2	0.629771	A	1	2.819351	0.224337	top_is_cyclic

@@ -1,0 +1,13 @@
+VALIDATION ok     (a) square polygon: 1 isolated squares, 9 sliding families reported (expected: at least one family; families are REPORTED, not evaluated)
+VALIDATION ok     (a') square polygon, member (1,0),(4,1),(3,4),(0,3) of the sliding family: A_0 = 8, A_1 = 8, k = 0,0 (expected 8, 8 by symmetry: Area/2; exact)
+VALIDATION ok     (c) triangle (0,0),(4,0),(1,3): 3 squares; the square of side 12/7 on the base has actions Some(("18/7", "24/7")) (by hand: 18/7 and 24/7, Area 6; exact equality)
+VALIDATION ok     (c) triangle: all 3 squares cyclic, k = 0, 0 < A < Area (a convex curve: every inscription elegant): [0.5454545454545454, 0.42857142857142855, 0.6]
+VALIDATION ok     (b) regular 12-gon (rational, 9 decimals; an approximation of the unit circle, NOT the circle): 3 squares, 27 families; largest side 1.414214 (circle: 1.414214); its A_0 = 1.500000, circle closed form pi/2 = 1.570796, difference 0.070796 <= polygonal error pi - Area = 0.141593; A_0/Area = 1/2 up to 0.00e0; all squares have 0 < A < Area: true
+VALIDATION ok     (b) regular 16-gon (rational, 9 decimals; an approximation of the unit circle, NOT the circle): 4 squares, 36 families; largest side 1.414214 (circle: 1.414214); its A_0 = 1.530734, circle closed form pi/2 = 1.570796, difference 0.040063 <= polygonal error pi - Area = 0.080125; A_0/Area = 1/2 up to 0.00e0; all squares have 0 < A < Area: true
+VALIDATION ok     (b) regular 64-gon (rational, 9 decimals; an approximation of the unit circle, NOT the circle): 16 squares, 144 families; largest side 1.414214 (circle: 1.414214); its A_0 = 1.568274, circle closed form pi/2 = 1.570796, difference 0.002522 <= polygonal error pi - Area = 0.005044; A_0/Area = 1/2 up to 0.00e0; all squares have 0 < A < Area: true
+VALIDATION ok     (d) octagon 0,0;7,1;9,5;6,4;5,9;3,5;-2,6;1,3: 1 squares (kinds "F"); the multiset of (side^2, {A_0, A_1}) is the same from each of the 8 starting vertices (exact)
+VALIDATION ok     (d) reversed vertex order: same multiset (exact)
+VALIDATION ok     (d) mirror image x -> -x: same multiset (exact): the pair {A_0, A_1} does not depend on the sense of rotation
+VALIDATION ok     (d) relabelling the corners c_j -> c_{j+1}: A_0 -> A_1 = Area - A_0, A_1 -> A_0 (checked exactly inside every run: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area); candidate (B) = A_0 - A_1 changes sign; candidate (C) = Area - side^2 is invariant and carries no information; candidate (A) X_0 -> X_1 -> -X_0 -> -X_1
+VALIDATION ok     (e) octagon: 0 reversed-cyclic squares; for each the program verified short arcs sum to -Area and A_0 + A_1 = +Area (so k_0 + k_1 = -1)
+VALIDATION SUMMARY: all ok

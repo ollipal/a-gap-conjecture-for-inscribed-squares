@@ -1,0 +1,22 @@
+VALIDATION t=0 (pent2_c0_c_Lcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.36e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c0_c_Lcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c0_w20_tracecorr exactly: true; filed: 1 squares, 0 families, phi 3.422/3.422, cyclic/big/large_f/large_b (1, 1, 1, 1); got: 1 squares, 0 families, phi 3.42200/3.42200, cyclic/big/large_f/large_b (1, 1, 1, 1) -> PASS
+DEFORMATION pent2_c0_c_Lcorr_WIDEN  rule WIDEN (full length, width growing from 0)  final polygon 9 vertices  evaluated times 217 (201 grid + 16 bisection)
+simple (exact) at 217 of 217 evaluated times
+rho(P_t) enclosure [lo, lo(1+1e-4)] (PROVED) meets the enclosure of rho(M) at 11 of 11 checked grid times
+sliding families reported at 0 evaluated times
+total number of squares: range 1..1; EVEN at 0 evaluated times
+events (between consecutive evaluated times): 1 transits, 0 birth pairs, 0 death pairs, 2 unpaired (2 of them of side >= rho/sqrt2), 0 linked by side only
+branches (continuation components on the evaluated times) reaching side >= rho/sqrt2:
+  t 0.000000..1.000000  side/rho from 1.724787 to 1.863690, min 1.724787 max 1.863690  corners on W 3..4 (first 4, last 3)  cyclic at 217/217  rho-large: yes 217 no 0 undecided 0  walls [[4, 6, 7, 100000], [4, 4, 6, 7], [3, 4, 6, 8]]
+side values swept (side/rho, union of intervals; GRID STATEMENT): [1.724787,1.863690]
+range of levels: s0/rho in [0.707107, 1.724787] (rho/sqrt2 .. side of Q)
+SILENT WINDOW s0/rho in (0.707107, 1.724786)  width 1.017678 rho  N_t(s0) over the evaluated times: 1..1, odd throughout: true  at t=1: 1 squares above (cyclic 1, rho-large yes 1 / no 0 / undecided 0; corners on W [3])
+FILTER (i) squares with c0 in the closed square: count range 1..1, at t=0: 1, at t=1: 1; odd at every evaluated time: true; parity changes 0
+FILTER (ii) squares with centre within rho/2 of c0 (proved): count range 1..1, at t=0: 1, at t=1: 1; odd at every evaluated time: true; parity changes 0; times with an undecided square: 0
+event list:
+  t in [0.0000000,0.0000195] TRANSIT [4, 6, 7, 100000] side/rho 1.724787 onW 4 -> [4, 4, 6, 7] side/rho 1.724787 onW 4
+  t in [0.5000000,0.5000195] UNPAIRED DISAPPEARS [4, 4, 6, 7] side/rho 1.724787 onW 4
+  t in [0.5000000,0.5000195] UNPAIRED APPEARS [3, 4, 6, 8] side/rho 1.859260 onW 3
+  t in [0.5000000,0.5000195] the 2 unpaired squares above are joined: sides 1.724787..1.859260 rho counted as swept
+squares at t = 1:
+  side/rho in [1.863688,1.863690]  cyclic  rho-large yes  corners on W 3  c0 inside true  walls [3, 4, 6, 8]

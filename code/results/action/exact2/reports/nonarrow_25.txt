@@ -1,0 +1,11 @@
+POLYGON nonarrow_25  vertices 25  squares 3  sliding families 0   Area/(pi rho^2) = 3.6278   rho in [1.201380251, 1.201500389] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     1.15950   3.68770 0.1967275     0.71369      A     1   1   1  +0.1967275  0.05248
+WROW	nonarrow_25	0	F	1.159500	3.687698	0.19672753	0.713694	A	1	1	1	0.19672753	0.052481
+   1 F     1.14580   1.77892 0.0613765     0.22266      b     1   1   1  +0.0613765  0.07036
+WROW	nonarrow_25	1	F	1.145800	1.778919	0.06137652	0.222664	b	1	1	1	0.06137652	0.070362
+   2 F     1.10355   3.33991 0.0494989     0.17957      b     1   1   1  +0.0494989  0.01610
+WROW	nonarrow_25	2	F	1.103548	3.339914	0.04949894	0.179574	b	1	1	1	0.04949894	0.016098
+  largest dist among the 3 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 0.71369 (> 1/2 PROVED), W = 1, mu/rho = 3.68770
+WPOLY	nonarrow_25	25	3	3	0	0	0.713694	A	1	3.687698	0.196728	top_is_cyclic

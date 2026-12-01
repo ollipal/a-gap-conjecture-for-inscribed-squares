@@ -1,0 +1,18 @@
+VALIDATION ok: square of side 2: rho in [1.0000000, 1.0000011] contains 1; incentre box [0.9990, 1.0010] x [0.9990, 1.0010] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: triangle 3-4-5: rho in [1.0000000, 1.0000011] contains 1; incentre box [0.9990, 1.0020] x [0.9990, 1.0010] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: rectangle 6 x 2 (incentres: the segment from (1,1) to (5,1); rho to 1e-3 only, the ridge is a segment): rho in [1.0000000, 1.0010001] contains 1; incentre box [0.9997, 5.0003] x [0.9992, 1.0008] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: distance from (0,0) to the box [3,4] x [-1,4]: min^2 = 9 (9), max^2 = 32 (32)
+VALIDATION ok: H(135) room 0, k = 88/25: cyclic 13, rho-large forward 8, backward 8, undecided 0 (filed by rlarge check: 13, 8, 8)
+VALIDATION ok: integer 41-gon: squares 7, families 0, cyclic 3 (filed 7, 0, 3); lattice lower bound of delta^2 = 92304857 ; 2 delta^2 == 184609714 = S^2 (filed: delta = S / sqrt2 exactly)
+VALIDATION ok: Sturm: m^2 - 2 has 1 root in (1, 2], 2 in (-5, inf); isolated root in [1.4142131, 1.4142142] contains sqrt 2 (exact test a^2 < 2 <= b^2)
+VALIDATION ok: Sturm: (m-1)(m-2)(m-3) has 3 roots in (0, 10], 1 in (3/2, 5/2], 0 in (4, inf)
+VALIDATION PASSED
+vertices 8  simple true  inscribed squares 8  sliding families 54 [[0, 0, 2, 2], [0, 0, 4, 4], [0, 0, 6, 6], [0, 1, 0, 1], [0, 1, 6, 7], [0, 2, 2, 0], [0, 2, 4, 6], [0, 3, 0, 3], [0, 3, 2, 1], [0, 3, 4, 7], [0, 3, 6, 5], [0, 4, 4, 0], [0, 5, 0, 5], [0, 5, 2, 7], [0, 6, 4, 2], [0, 6, 6, 0], [0, 7, 0, 7], [1, 1, 3, 3], [1, 1, 5, 5], [1, 1, 7, 7], [1, 2, 1, 2], [1, 3, 3, 1], [1, 3, 5, 7], [1, 4, 1, 4], [1, 4, 7, 2], [1, 5, 5, 1], [1, 6, 1, 6], [1, 6, 3, 4], [1, 6, 5, 2], [1, 7, 5, 3], [1, 7, 7, 1], [2, 2, 4, 4], [2, 2, 6, 6], [2, 3, 2, 3], [2, 3, 4, 5], [2, 4, 4, 2], [2, 5, 2, 5], [2, 6, 6, 2], [2, 7, 2, 7], [3, 3, 5, 5], [3, 3, 7, 7], [3, 4, 3, 4], [3, 5, 5, 3], [3, 6, 3, 6], [3, 7, 7, 3], [4, 4, 6, 6], [4, 5, 4, 5], [4, 6, 6, 4], [4, 7, 4, 7], [4, 7, 6, 5], [5, 5, 7, 7], [5, 6, 5, 6], [5, 7, 7, 5], [6, 7, 6, 7]]  (the list is NOT complete: members of the families are not listed, so the largest side below is a LOWER bound)
+  #0 side^2 = 689/100 (exact)  side in [2.624880, 2.624881]  sides [0, 2, 4, 7]  cyclic
+  #1 side^2 = 689/100 (exact)  side in [2.624880, 2.624881]  sides [0, 3, 5, 7]  cyclic
+  #2 side^2 = 289/50 (exact)  side in [2.404163, 2.404164]  sides [0, 2, 5, 7]  cyclic
+  #3 side^2 = 289/50 (exact)  side in [2.404163, 2.404164]  sides [1, 3, 4, 6]  cyclic
+  #4 side^2 = 149/50 (exact)  side in [1.726267, 1.726268]  sides [0, 1, 5, 7]  cyclic
+  #5 side^2 = 149/50 (exact)  side in [1.726267, 1.726268]  sides [0, 2, 6, 7]  cyclic
+  #6 side^2 = 149/50 (exact)  side in [1.726267, 1.726268]  sides [1, 3, 4, 5]  cyclic
+  #7 side^2 = 149/50 (exact)  side in [1.726267, 1.726268]  sides [2, 3, 4, 6]  cyclic

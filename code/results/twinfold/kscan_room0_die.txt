@@ -1,0 +1,184 @@
+VALIDATION P(40): cyclic 1 n_L f/b 1 / 1 (filed, oddfold census: 1 1 / 1): ok
+VALIDATION P(40) room 1 k = 3.23: cyclic 3 n_L f/b 3 / 3 (filed, handover scan: 3 3 / 3): ok
+VALIDATION P(40) room 1 k = 3.24: cyclic 3 n_L f/b 1 / 1 (filed, handover scan: 3 1 / 1): ok
+VALIDATION P(40) room 0 k = 4.72: cyclic 7 n_L f/b 3 / 6 (filed, handover scan: 7 3 / 6): ok
+VALIDATION H(135): cyclic 7 n_L f/b 5 / 5 (filed, oddfold census: 7 5 / 5): ok
+VALIDATION H(135) room 1 k = 4.66: cyclic 11 n_L f/b 4 / 2 (filed, handover scan: 11 4 / 2): ok
+VALIDATION D15: cyclic 3 n_L f/b 2 / 2 (filed, oddfold census: 3 2 / 2): ok
+VALIDATION twin test: [9,13,17,21]~[9,13,18,21] true ; [1,42,58,77]~[2,42,58,77] true ; [0,5,5,9]~[0,5,6,9] true ; [1,2,28,28]~[2,3,28,28] false (want true true true false)
+VALIDATION PASSED
+kscan P(40) base k = (1, 1, 1), room 0 varies
+GRID (exact rows; statements hold at the listed parameters only)
+t = 4.600000	squares 11 cyclic 7 families 0 n_L f/b 6 / 6 class(law) ODD / ODD twin pairs among large 4 / 4 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 6 nLb 6 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]LL [1, 4, 7, 10]LL [1, 4, 7, 11]LL [1, 4, 8, 11]LL [1, 5, 7, 10]LL
+t = 4.685000	squares 11 cyclic 7 families 0 n_L f/b 5 / 6 class(law) even / ODD twin pairs among large 3 / 4 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 5 nLb 6 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]sL [1, 4, 7, 10]LL [1, 4, 7, 11]LL [1, 4, 8, 11]LL [1, 5, 7, 10]LL
+t = 4.715000	squares 11 cyclic 7 families 0 n_L f/b 3 / 6 class(law) even / ODD twin pairs among large 1 / 4 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 3 nLb 6 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]sL [1, 4, 7, 10]LL [1, 4, 7, 11]LL [1, 4, 8, 11]sL [1, 5, 7, 10]sL
+t = 4.725000	squares 11 cyclic 7 families 0 n_L f/b 1 / 6 class(law) even / ODD twin pairs among large 0 / 4 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 1 nLb 6 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]sL [1, 4, 7, 10]sL [1, 4, 7, 11]sL [1, 4, 8, 11]sL [1, 5, 7, 10]sL
+t = 4.815000	squares 11 cyclic 7 families 0 n_L f/b 1 / 5 class(law) even / even twin pairs among large 0 / 3 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 1 nLb 5 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]sL [1, 4, 7, 10]sL [1, 4, 7, 11]sL [1, 4, 8, 11]sL [1, 5, 7, 10]ss
+t = 4.835000	squares 11 cyclic 7 families 0 n_L f/b 1 / 4 class(law) even / ODD twin pairs among large 0 / 2 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 1 nLb 4 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]sL [1, 4, 7, 10]ss [1, 4, 7, 11]sL [1, 4, 8, 11]sL [1, 5, 7, 10]ss
+t = 4.845000	squares 11 cyclic 7 families 0 n_L f/b 1 / 3 class(law) even / even twin pairs among large 0 / 1 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 1 nLb 3 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]ss [1, 4, 7, 10]ss [1, 4, 7, 11]sL [1, 4, 8, 11]sL [1, 5, 7, 10]ss
+t = 4.855000	squares 11 cyclic 7 families 0 n_L f/b 1 / 1 class(law) even / even twin pairs among large 0 / 0 multi 0 decided
+      sq 11 cyc 7 fam 0 nLf 1 nLb 1 | [0, 2, 3, 4]LL [0, 4, 8, 10]ss [0, 4, 8, 11]ss [1, 4, 7, 10]ss [1, 4, 7, 11]ss [1, 4, 8, 11]ss [1, 5, 7, 10]ss
+EVENTS (each change of signature bisected 7 times; the event lies between the two parameters)
+EVENT between t = 7491/1600 (4.681875000) and t = 119857/25600 (4.681914062)
+  before: squares 11 cyclic 7 families 0 n_L f/b 6 / 6 class(law) ODD / ODD twin pairs among large 4 / 4 multi 0 decided
+  rho in [561.074071233, 561.074076844] PROVED (eps 1/100000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5843 fwd LARGE [2.5090 2.5089 2.8584 2.5009] bwd LARGE [2.5009 2.8584 2.5089 2.5090] twin of [] at (-279.242,2.229)
+  #1 sides [0, 4, 8, 10] side/rho 0.1435 fwd small [2.7623 0.7434 2.9089 2.9058] bwd small [2.9058 2.9089 2.7656 0.7802] twin of [2] at (-54.988,-2.016)
+  #2 sides [0, 4, 8, 11] side/rho 0.6044 fwd LARGE [2.5545 1.0000 3.1564 3.1556] bwd LARGE [3.1556 3.1564 2.5555 1.0341] twin of [1, 5] at (-236.382,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6086 fwd LARGE [2.5473 1.0089 3.1540 3.1526] bwd LARGE [3.1526 3.1540 2.5491 1.0325] twin of [4, 6] at (-237.878,-2.580)
+  #4 sides [1, 4, 7, 11] side/rho 0.6117 fwd LARGE [2.5446 1.0089 3.1569 3.1531] bwd LARGE [3.1531 3.1569 2.5492 1.0362] twin of [3, 5] at (-240.369,-2.575)
+  #5 sides [1, 4, 8, 11] side/rho 0.6095 fwd LARGE [2.5446 1.0061 3.1564 3.1511] bwd LARGE [3.1511 3.1564 2.5511 1.0362] twin of [2, 4] at (-240.371,-2.575)
+  #6 sides [1, 5, 7, 10] side/rho 0.6045 fwd LARGE [2.5509 1.0069 3.1576 3.1525] bwd LARGE [3.1525 3.1576 2.5571 1.0276] twin of [3] at (-234.655,-2.585)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 5 / 6 class(law) even / ODD twin pairs among large 3 / 4 multi 0 decided
+  rho in [561.078309671, 561.134417502] PROVED (eps 1/10000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5843 fwd LARGE [2.5090 2.5089 2.8584 2.5009] bwd LARGE [2.5009 2.8584 2.5089 2.5090] twin of [] at (-279.242,2.229)
+  #1 sides [0, 4, 8, 10] side/rho 0.1435 fwd small [2.7624 0.7434 2.9089 2.9058] bwd small [2.9058 2.9089 2.7656 0.7802] twin of [2] at (-54.988,-2.016)
+  #2 sides [0, 4, 8, 11] side/rho 0.6044 fwd small [2.5546 1.0000 3.1564 3.1556] bwd LARGE [3.1556 3.1564 2.5555 1.0341] twin of [1, 5] at (-236.382,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6086 fwd LARGE [2.5473 1.0089 3.1540 3.1526] bwd LARGE [3.1526 3.1540 2.5491 1.0324] twin of [4, 6] at (-237.878,-2.580)
+  #4 sides [1, 4, 7, 11] side/rho 0.6117 fwd LARGE [2.5446 1.0088 3.1569 3.1531] bwd LARGE [3.1531 3.1569 2.5492 1.0362] twin of [3, 5] at (-240.369,-2.575)
+  #5 sides [1, 4, 8, 11] side/rho 0.6095 fwd LARGE [2.5446 1.0061 3.1564 3.1511] bwd LARGE [3.1511 3.1564 2.5511 1.0362] twin of [2, 4] at (-240.371,-2.575)
+  #6 sides [1, 5, 7, 10] side/rho 0.6045 fwd LARGE [2.5509 1.0069 3.1576 3.1525] bwd LARGE [3.1525 3.1576 2.5571 1.0276] twin of [3] at (-234.655,-2.585)
+
+  polygon before|-320,3;-3,-3;-22413/20,-1;-22513/20,-22453/20;4,-22513/20;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-358611/320,-1;-360211/320,-359251/320;4,-360211/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  (more than one event between 4.710000000 and 4.715000000; following the first)
+EVENT between t = 24117/5120 (4.710351562) and t = 60293/12800 (4.710390625)
+  before: squares 11 cyclic 7 families 0 n_L f/b 5 / 6 class(law) even / ODD twin pairs among large 3 / 4 multi 0 decided
+  rho in [564.491236992, 564.491801484] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5863 fwd LARGE [2.5109 2.5107 2.8578 2.5028] bwd LARGE [2.5028 2.8578 2.5107 2.5109] twin of [] at (-279.163,2.227)
+  #1 sides [0, 4, 8, 10] side/rho 0.1423 fwd small [2.7629 0.7388 2.9083 2.9052] bwd small [2.9052 2.9083 2.7661 0.7754] twin of [2] at (-54.880,-2.018)
+  #2 sides [0, 4, 8, 11] side/rho 0.6008 fwd small [2.5561 0.9939 3.1543 3.1536] bwd LARGE [3.1536 3.1543 2.5570 1.0279] twin of [1, 5] at (-236.383,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6049 fwd LARGE [2.5489 1.0028 3.1520 3.1505] bwd LARGE [3.1505 3.1520 2.5507 1.0262] twin of [4, 6] at (-237.879,-2.582)
+  #4 sides [1, 4, 7, 11] side/rho 0.6080 fwd LARGE [2.5462 1.0027 3.1548 3.1511] bwd LARGE [3.1511 3.1548 2.5507 1.0299] twin of [3, 5] at (-240.373,-2.578)
+  #5 sides [1, 4, 8, 11] side/rho 0.6058 fwd LARGE [2.5462 1.0000 3.1543 3.1491] bwd LARGE [3.1491 3.1543 2.5527 1.0299] twin of [2, 4] at (-240.375,-2.578)
+  #6 sides [1, 5, 7, 10] side/rho 0.6009 fwd LARGE [2.5524 1.0008 3.1555 3.1505] bwd LARGE [3.1505 3.1555 2.5587 1.0214] twin of [3] at (-234.655,-2.588)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 4 / 6 class(law) ODD / ODD twin pairs among large 2 / 4 multi 0 decided
+  rho in [564.495948344, 564.552397939] PROVED (eps 1/10000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5863 fwd LARGE [2.5109 2.5107 2.8578 2.5028] bwd LARGE [2.5028 2.8578 2.5107 2.5109] twin of [] at (-279.163,2.227)
+  #1 sides [0, 4, 8, 10] side/rho 0.1423 fwd small [2.7629 0.7388 2.9083 2.9052] bwd small [2.9052 2.9083 2.7661 0.7754] twin of [2] at (-54.879,-2.018)
+  #2 sides [0, 4, 8, 11] side/rho 0.6008 fwd small [2.5561 0.9939 3.1543 3.1536] bwd LARGE [3.1536 3.1543 2.5570 1.0279] twin of [1, 5] at (-236.383,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6049 fwd LARGE [2.5489 1.0028 3.1520 3.1505] bwd LARGE [3.1505 3.1520 2.5507 1.0262] twin of [4, 6] at (-237.879,-2.582)
+  #4 sides [1, 4, 7, 11] side/rho 0.6080 fwd LARGE [2.5462 1.0027 3.1548 3.1511] bwd LARGE [3.1511 3.1548 2.5507 1.0299] twin of [3, 5] at (-240.373,-2.578)
+  #5 sides [1, 4, 8, 11] side/rho 0.6058 fwd small [2.5462 1.0000 3.1543 3.1491] bwd LARGE [3.1491 3.1543 2.5527 1.0299] twin of [2, 4] at (-240.375,-2.578)
+  #6 sides [1, 5, 7, 10] side/rho 0.6009 fwd LARGE [2.5524 1.0008 3.1555 3.1505] bwd LARGE [3.1505 3.1555 2.5587 1.0214] twin of [3] at (-234.655,-2.588)
+
+  polygon before|-320,3;-3,-3;-72159/64,-1;-72479/64,-72287/64;4,-72479/64;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-180399/160,-1;-181199/160,-180719/160;4,-181199/160;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  (more than one event between 4.723125000 and 4.723750000; following the first)
+EVENT between t = 30229/6400 (4.723281250) and t = 120917/25600 (4.723320313)
+  before: squares 11 cyclic 7 families 0 n_L f/b 3 / 6 class(law) even / ODD twin pairs among large 1 / 4 multi 0 decided
+  rho in [566.042778024, 566.043344067] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5871 fwd LARGE [2.5117 2.5115 2.8576 2.5036] bwd LARGE [2.5036 2.8576 2.5115 2.5117] twin of [] at (-279.128,2.226)
+  #1 sides [0, 4, 8, 10] side/rho 0.1418 fwd small [2.7631 0.7367 2.9080 2.9049] bwd small [2.9049 2.9080 2.7663 0.7732] twin of [2] at (-54.831,-2.019)
+  #2 sides [0, 4, 8, 11] side/rho 0.5991 fwd small [2.5568 0.9912 3.1534 3.1526] bwd LARGE [3.1526 3.1534 2.5577 1.0250] twin of [1, 5] at (-236.384,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6033 fwd LARGE [2.5496 1.0000 3.1511 3.1496] bwd LARGE [3.1496 3.1511 2.5514 1.0234] twin of [4, 6] at (-237.880,-2.583)
+  #4 sides [1, 4, 7, 11] side/rho 0.6064 fwd LARGE [2.5469 1.0000 3.1538 3.1502] bwd LARGE [3.1502 3.1538 2.5514 1.0271] twin of [3, 5] at (-240.375,-2.579)
+  #5 sides [1, 4, 8, 11] side/rho 0.6041 fwd small [2.5469 0.9973 3.1534 3.1481] bwd LARGE [3.1481 3.1534 2.5534 1.0271] twin of [2, 4] at (-240.377,-2.579)
+  #6 sides [1, 5, 7, 10] side/rho 0.5992 fwd small [2.5531 0.9981 3.1546 3.1496] bwd LARGE [3.1496 3.1546 2.5593 1.0186] twin of [3] at (-234.655,-2.589)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 2 / 6 class(law) ODD / ODD twin pairs among large 0 / 4 multi 0 decided
+  rho in [566.047501126, 566.048067173] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5871 fwd LARGE [2.5117 2.5115 2.8576 2.5036] bwd LARGE [2.5036 2.8576 2.5115 2.5117] twin of [] at (-279.128,2.226)
+  #1 sides [0, 4, 8, 10] side/rho 0.1418 fwd small [2.7631 0.7367 2.9080 2.9049] bwd small [2.9049 2.9080 2.7663 0.7732] twin of [2] at (-54.831,-2.019)
+  #2 sides [0, 4, 8, 11] side/rho 0.5991 fwd small [2.5568 0.9912 3.1534 3.1526] bwd LARGE [3.1526 3.1534 2.5577 1.0250] twin of [1, 5] at (-236.384,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.6033 fwd LARGE [2.5496 1.0000 3.1511 3.1496] bwd LARGE [3.1496 3.1511 2.5514 1.0234] twin of [4, 6] at (-237.880,-2.583)
+  #4 sides [1, 4, 7, 11] side/rho 0.6064 fwd small [2.5469 1.0000 3.1538 3.1502] bwd LARGE [3.1502 3.1538 2.5514 1.0271] twin of [3, 5] at (-240.375,-2.579)
+  #5 sides [1, 4, 8, 11] side/rho 0.6041 fwd small [2.5469 0.9973 3.1534 3.1481] bwd LARGE [3.1481 3.1534 2.5534 1.0271] twin of [2, 4] at (-240.377,-2.579)
+  #6 sides [1, 5, 7, 10] side/rho 0.5992 fwd small [2.5531 0.9981 3.1546 3.1496] bwd LARGE [3.1496 3.1546 2.5593 1.0186] twin of [3] at (-234.655,-2.589)
+
+  polygon before|-320,3;-3,-3;-90447/80,-1;-90847/80,-90607/80;4,-90847/80;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-361791/320,-1;-363391/320,-362431/320;4,-363391/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+EVENT between t = 61581/12800 (4.811015625) and t = 123163/25600 (4.811054688)
+  before: squares 11 cyclic 7 families 0 n_L f/b 1 / 6 class(law) even / ODD twin pairs among large 0 / 4 multi 0 decided
+  rho in [576.570920057, 576.571496628] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5931 fwd LARGE [2.5172 2.5170 2.8559 2.5093] bwd LARGE [2.5093 2.8559 2.5170 2.5172] twin of [] at (-278.893,2.222)
+  #1 sides [0, 4, 8, 10] side/rho 0.1384 fwd small [2.7647 0.7229 2.9061 2.9031] bwd small [2.9031 2.9061 2.7678 0.7587] twin of [2] at (-54.510,-2.025)
+  #2 sides [0, 4, 8, 11] side/rho 0.5882 fwd small [2.5614 0.9731 3.1472 3.1465] bwd LARGE [3.1465 3.1472 2.5623 1.0063] twin of [1, 5] at (-236.387,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5923 fwd small [2.5544 0.9818 3.1449 3.1435] bwd LARGE [3.1435 3.1449 2.5560 1.0047] twin of [4, 6] at (-237.884,-2.591)
+  #4 sides [1, 4, 7, 11] side/rho 0.5953 fwd small [2.5517 0.9818 3.1477 3.1441] bwd LARGE [3.1441 3.1477 2.5561 1.0083] twin of [3, 5] at (-240.386,-2.587)
+  #5 sides [1, 4, 8, 11] side/rho 0.5931 fwd small [2.5517 0.9791 3.1472 3.1421] bwd LARGE [3.1421 3.1472 2.5580 1.0083] twin of [2, 4] at (-240.388,-2.587)
+  #6 sides [1, 5, 7, 10] side/rho 0.5883 fwd small [2.5578 0.9799 3.1484 3.1435] bwd LARGE [3.1435 3.1484 2.5639 1.0000] twin of [3] at (-234.655,-2.597)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 1 / 5 class(law) even / even twin pairs among large 0 / 3 multi 0 decided
+  rho in [576.575507276, 576.633164827] PROVED (eps 1/10000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5931 fwd LARGE [2.5172 2.5170 2.8559 2.5093] bwd LARGE [2.5093 2.8559 2.5170 2.5172] twin of [] at (-278.893,2.222)
+  #1 sides [0, 4, 8, 10] side/rho 0.1384 fwd small [2.7647 0.7229 2.9061 2.9031] bwd small [2.9031 2.9061 2.7678 0.7587] twin of [2] at (-54.510,-2.025)
+  #2 sides [0, 4, 8, 11] side/rho 0.5882 fwd small [2.5614 0.9731 3.1472 3.1465] bwd LARGE [3.1465 3.1472 2.5623 1.0063] twin of [1, 5] at (-236.387,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5923 fwd small [2.5544 0.9818 3.1449 3.1435] bwd LARGE [3.1435 3.1449 2.5560 1.0047] twin of [4, 6] at (-237.884,-2.591)
+  #4 sides [1, 4, 7, 11] side/rho 0.5953 fwd small [2.5517 0.9817 3.1477 3.1441] bwd LARGE [3.1441 3.1477 2.5561 1.0083] twin of [3, 5] at (-240.386,-2.587)
+  #5 sides [1, 4, 8, 11] side/rho 0.5931 fwd small [2.5517 0.9791 3.1472 3.1421] bwd LARGE [3.1421 3.1472 2.5580 1.0083] twin of [2, 4] at (-240.388,-2.587)
+  #6 sides [1, 5, 7, 10] side/rho 0.5883 fwd small [2.5578 0.9799 3.1484 3.1435] bwd small [3.1435 3.1484 2.5639 1.0000] twin of [3] at (-234.655,-2.597)
+
+  polygon before|-320,3;-3,-3;-184263/160,-1;-185063/160,-184583/160;4,-185063/160;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-368529/320,-1;-370129/320,-369169/320;4,-370129/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+EVENT between t = 123739/25600 (4.833554688) and t = 6187/1280 (4.833593750)
+  before: squares 11 cyclic 7 families 0 n_L f/b 1 / 5 class(law) even / even twin pairs among large 0 / 3 multi 0 decided
+  rho in [579.275643577, 579.276222852] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5946 fwd LARGE [2.5186 2.5184 2.8555 2.5107] bwd LARGE [2.5107 2.8555 2.5184 2.5186] twin of [] at (-278.835,2.221)
+  #1 sides [0, 4, 8, 10] side/rho 0.1376 fwd small [2.7651 0.7194 2.9057 2.9027] bwd small [2.9027 2.9057 2.7682 0.7551] twin of [2] at (-54.430,-2.027)
+  #2 sides [0, 4, 8, 11] side/rho 0.5854 fwd small [2.5626 0.9686 3.1457 3.1450] bwd LARGE [3.1450 3.1457 2.5634 1.0016] twin of [1, 5] at (-236.388,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5895 fwd small [2.5555 0.9772 3.1434 3.1420] bwd LARGE [3.1420 3.1434 2.5572 1.0000] twin of [4, 6] at (-237.885,-2.593)
+  #4 sides [1, 4, 7, 11] side/rho 0.5925 fwd small [2.5529 0.9772 3.1461 3.1425] bwd LARGE [3.1425 3.1461 2.5572 1.0036] twin of [3, 5] at (-240.389,-2.589)
+  #5 sides [1, 4, 8, 11] side/rho 0.5903 fwd small [2.5529 0.9745 3.1457 3.1405] bwd LARGE [3.1405 3.1457 2.5592 1.0036] twin of [2, 4] at (-240.391,-2.589)
+  #6 sides [1, 5, 7, 10] side/rho 0.5855 fwd small [2.5590 0.9753 3.1468 3.1420] bwd small [3.1420 3.1468 2.5650 0.9953] twin of [3] at (-234.655,-2.599)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 1 / 4 class(law) even / ODD twin pairs among large 0 / 2 multi 0 decided
+  rho in [579.280327006, 579.280906286] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5946 fwd LARGE [2.5186 2.5184 2.8555 2.5107] bwd LARGE [2.5107 2.8555 2.5184 2.5186] twin of [] at (-278.834,2.221)
+  #1 sides [0, 4, 8, 10] side/rho 0.1376 fwd small [2.7651 0.7194 2.9056 2.9026] bwd small [2.9026 2.9056 2.7682 0.7550] twin of [2] at (-54.430,-2.027)
+  #2 sides [0, 4, 8, 11] side/rho 0.5854 fwd small [2.5626 0.9686 3.1457 3.1450] bwd LARGE [3.1450 3.1457 2.5634 1.0016] twin of [1, 5] at (-236.388,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5895 fwd small [2.5556 0.9772 3.1434 3.1420] bwd small [3.1420 3.1434 2.5572 1.0000] twin of [4, 6] at (-237.885,-2.593)
+  #4 sides [1, 4, 7, 11] side/rho 0.5925 fwd small [2.5529 0.9772 3.1461 3.1425] bwd LARGE [3.1425 3.1461 2.5572 1.0036] twin of [3, 5] at (-240.389,-2.589)
+  #5 sides [1, 4, 8, 11] side/rho 0.5903 fwd small [2.5529 0.9745 3.1457 3.1405] bwd LARGE [3.1405 3.1457 2.5592 1.0036] twin of [2, 4] at (-240.391,-2.589)
+  #6 sides [1, 5, 7, 10] side/rho 0.5855 fwd small [2.5590 0.9753 3.1468 3.1420] bwd small [3.1420 3.1468 2.5650 0.9953] twin of [3] at (-234.655,-2.599)
+
+  polygon before|-320,3;-3,-3;-370257/320,-1;-371857/320,-370897/320;4,-371857/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-18513/16,-1;-18593/16,-18545/16;4,-18593/16;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+EVENT between t = 123941/25600 (4.841445313) and t = 61971/12800 (4.841484375)
+  before: squares 11 cyclic 7 families 0 n_L f/b 1 / 4 class(law) even / ODD twin pairs among large 0 / 2 multi 0 decided
+  rho in [580.222507676, 580.223087898] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5951 fwd LARGE [2.5191 2.5189 2.8553 2.5112] bwd LARGE [2.5112 2.8553 2.5189 2.5191] twin of [] at (-278.814,2.220)
+  #1 sides [0, 4, 8, 10] side/rho 0.1373 fwd small [2.7652 0.7182 2.9055 2.9025] bwd small [2.9025 2.9055 2.7683 0.7538] twin of [2] at (-54.403,-2.027)
+  #2 sides [0, 4, 8, 11] side/rho 0.5845 fwd small [2.5630 0.9670 3.1451 3.1444] bwd LARGE [3.1444 3.1451 2.5638 1.0000] twin of [1, 5] at (-236.389,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5885 fwd small [2.5560 0.9756 3.1428 3.1415] bwd small [3.1415 3.1428 2.5576 0.9984] twin of [4, 6] at (-237.885,-2.594)
+  #4 sides [1, 4, 7, 11] side/rho 0.5916 fwd small [2.5533 0.9756 3.1456 3.1420] bwd LARGE [3.1420 3.1456 2.5576 1.0020] twin of [3, 5] at (-240.390,-2.589)
+  #5 sides [1, 4, 8, 11] side/rho 0.5894 fwd small [2.5533 0.9729 3.1451 3.1400] bwd LARGE [3.1400 3.1451 2.5596 1.0020] twin of [2, 4] at (-240.392,-2.589)
+  #6 sides [1, 5, 7, 10] side/rho 0.5846 fwd small [2.5594 0.9737 3.1463 3.1414] bwd small [3.1414 3.1463 2.5654 0.9937] twin of [3] at (-234.655,-2.599)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 1 / 3 class(law) even / even twin pairs among large 0 / 1 multi 0 decided
+  rho in [580.225807940, 580.283830521] PROVED (eps 1/10000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5951 fwd LARGE [2.5191 2.5189 2.8553 2.5112] bwd LARGE [2.5112 2.8553 2.5189 2.5191] twin of [] at (-278.814,2.220)
+  #1 sides [0, 4, 8, 10] side/rho 0.1373 fwd small [2.7652 0.7182 2.9055 2.9025] bwd small [2.9025 2.9055 2.7683 0.7538] twin of [2] at (-54.403,-2.027)
+  #2 sides [0, 4, 8, 11] side/rho 0.5845 fwd small [2.5630 0.9670 3.1451 3.1444] bwd small [3.1444 3.1451 2.5639 1.0000] twin of [1, 5] at (-236.389,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5885 fwd small [2.5560 0.9756 3.1428 3.1415] bwd small [3.1415 3.1428 2.5576 0.9984] twin of [4, 6] at (-237.885,-2.594)
+  #4 sides [1, 4, 7, 11] side/rho 0.5916 fwd small [2.5533 0.9756 3.1456 3.1420] bwd LARGE [3.1420 3.1456 2.5577 1.0020] twin of [3, 5] at (-240.390,-2.589)
+  #5 sides [1, 4, 8, 11] side/rho 0.5894 fwd small [2.5533 0.9729 3.1451 3.1400] bwd LARGE [3.1400 3.1451 2.5596 1.0020] twin of [2, 4] at (-240.392,-2.589)
+  #6 sides [1, 5, 7, 10] side/rho 0.5846 fwd small [2.5594 0.9737 3.1463 3.1414] bwd small [3.1414 3.1463 2.5654 0.9937] twin of [3] at (-234.655,-2.599)
+
+  polygon before|-320,3;-3,-3;-370863/320,-1;-372463/320,-371503/320;4,-372463/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-185433/160,-1;-186233/160,-185753/160;4,-186233/160;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+EVENT between t = 124189/25600 (4.851132813) and t = 12419/2560 (4.851171875)
+  before: squares 11 cyclic 7 families 0 n_L f/b 1 / 3 class(law) even / even twin pairs among large 0 / 1 multi 0 decided
+  rho in [581.384993286, 581.385574671] PROVED (eps 1/1000000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5958 fwd LARGE [2.5197 2.5195 2.8551 2.5118] bwd LARGE [2.5118 2.8551 2.5195 2.5197] twin of [] at (-278.789,2.220)
+  #1 sides [0, 4, 8, 10] side/rho 0.1369 fwd small [2.7654 0.7167 2.9053 2.9023] bwd small [2.9023 2.9053 2.7685 0.7522] twin of [2] at (-54.369,-2.028)
+  #2 sides [0, 4, 8, 11] side/rho 0.5833 fwd small [2.5635 0.9651 3.1445 3.1438] bwd small [3.1438 3.1445 2.5643 0.9980] twin of [1, 5] at (-236.389,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5874 fwd small [2.5565 0.9737 3.1422 3.1408] bwd small [3.1408 3.1422 2.5581 0.9964] twin of [4, 6] at (-237.886,-2.594)
+  #4 sides [1, 4, 7, 11] side/rho 0.5904 fwd small [2.5538 0.9736 3.1449 3.1414] bwd LARGE [3.1414 3.1449 2.5581 1.0000] twin of [3, 5] at (-240.392,-2.590)
+  #5 sides [1, 4, 8, 11] side/rho 0.5882 fwd small [2.5538 0.9710 3.1445 3.1394] bwd LARGE [3.1394 3.1445 2.5601 1.0000] twin of [2, 4] at (-240.393,-2.590)
+  #6 sides [1, 5, 7, 10] side/rho 0.5834 fwd small [2.5599 0.9718 3.1456 3.1408] bwd small [3.1408 3.1456 2.5659 0.9917] twin of [3] at (-234.655,-2.600)
+  after:  squares 11 cyclic 7 families 0 n_L f/b 1 / 1 class(law) even / even twin pairs among large 0 / 0 multi 0 decided
+  rho in [581.389698689, 581.447837659] PROVED (eps 1/10000)
+  #0 sides [0, 2, 3, 4] side/rho 1.5958 fwd LARGE [2.5197 2.5195 2.8551 2.5118] bwd LARGE [2.5118 2.8551 2.5195 2.5197] twin of [] at (-278.789,2.220)
+  #1 sides [0, 4, 8, 10] side/rho 0.1369 fwd small [2.7654 0.7167 2.9053 2.9023] bwd small [2.9023 2.9053 2.7685 0.7522] twin of [2] at (-54.369,-2.028)
+  #2 sides [0, 4, 8, 11] side/rho 0.5833 fwd small [2.5635 0.9651 3.1445 3.1438] bwd small [3.1438 3.1445 2.5643 0.9980] twin of [1, 5] at (-236.389,1.417)
+  #3 sides [1, 4, 7, 10] side/rho 0.5874 fwd small [2.5565 0.9737 3.1422 3.1408] bwd small [3.1408 3.1422 2.5581 0.9964] twin of [4, 6] at (-237.886,-2.594)
+  #4 sides [1, 4, 7, 11] side/rho 0.5904 fwd small [2.5538 0.9736 3.1449 3.1413] bwd small [3.1413 3.1449 2.5582 1.0000] twin of [3, 5] at (-240.392,-2.590)
+  #5 sides [1, 4, 8, 11] side/rho 0.5882 fwd small [2.5538 0.9710 3.1445 3.1394] bwd small [3.1394 3.1445 2.5601 1.0000] twin of [2, 4] at (-240.393,-2.590)
+  #6 sides [1, 5, 7, 10] side/rho 0.5834 fwd small [2.5599 0.9718 3.1456 3.1408] bwd small [3.1408 3.1456 2.5659 0.9917] twin of [3] at (-234.655,-2.600)
+
+  polygon before|-320,3;-3,-3;-371607/320,-1;-373207/320,-372247/320;4,-373207/320;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241
+  polygon after|-320,3;-3,-3;-37161/32,-1;-37321/32,-37225/32;4,-37321/32;3,-16;7,-281;248,-318;245,1;9,0;0,9;4,241;-288,241

@@ -1,0 +1,53 @@
+validation: rlarge check: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (4, 0) (joined by a straight piece of length 1; the other arc passes (0, 3)): expected 1, got 1: PASS
+validation: reach^2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2) (one arc passes (0, 0) at distance 2, the other (4, 0) at distance 2; |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (0, 0) given as the end of side 2 (straight piece of length 3; the other arc passes (0, 3) at distance sqrt 18): expected 9, got 9: PASS
+validation: reach^2 on the triangle 3-4-5, a = (4, 0), b = (0, 3) (the two ends of the hypotenuse: both arcs give |a - b| = 5): expected 25, got 25: PASS
+validation: rlarge check: 10 of 10 cases PASS
+polygon polygon  vertices 89
+inscribed squares 31   sliding families 0
+inradius rho in [21.708493403, 21.708495574]  (PROVED: witness and covering)
+  #0 side 20.565488935  cyclic  theta_f 29.575000949 (LARGE)  theta_b 35.884034127 (LARGE)  largest neighbour reach 35.884034127 (non-local)  edges [1, 57, 68, 79]
+  #1 side 19.899032159  cyclic  theta_f 28.204576605 (LARGE)  theta_b 36.846429854 (LARGE)  largest neighbour reach 36.846429854 (non-local)  edges [0, 57, 68, 79]
+  #2 side 19.835179826  cyclic  theta_f 28.249525992 (LARGE)  theta_b 36.707923788 (LARGE)  largest neighbour reach 36.707923788 (non-local)  edges [0, 57, 68, 78]
+  #3 side 19.768485698  cyclic  theta_f 29.241121037 (LARGE)  theta_b 35.427407744 (LARGE)  largest neighbour reach 35.427407744 (non-local)  edges [1, 57, 68, 78]
+  #4 side 16.995051967  cyclic  theta_f 25.113755793 (LARGE)  theta_b 30.356172334 (LARGE)  largest neighbour reach 30.356172334 (non-local)  edges [57, 66, 71, 76]
+  #5 side 16.431812716  cyclic  theta_f 24.710794693 (LARGE)  theta_b 30.032874237 (LARGE)  largest neighbour reach 30.032874237 (non-local)  edges [57, 66, 69, 75]
+  #6 side 15.563492634  cyclic  theta_f 22.729939698 (LARGE)  theta_b 30.114302748 (LARGE)  largest neighbour reach 30.114302748 (non-local)  edges [61, 67, 71, 76]
+  #7 side 15.352837495  cyclic  theta_f 22.561618466 (LARGE)  theta_b 29.976404104 (LARGE)  largest neighbour reach 29.976404104 (non-local)  edges [61, 67, 70, 75]
+  #8 side 10.276372687  cyclic  theta_f 31.058732592 (LARGE)  theta_b 41.297990796 (LARGE)  largest neighbour reach 41.297990796 (non-local)  edges [2, 41, 57, 76]
+  #9 side 9.989437806  CROSSED  largest neighbour reach 17.231129197 (local)
+  #10 side 7.990393744  CROSSED  largest neighbour reach 16.363769781 (local)
+  #11 side 7.545258344  cyclic  theta_f 15.266250368 (small)  theta_b 19.160502021 (small)  largest neighbour reach 19.160502021 (local)  edges [1, 76, 78, 85]
+  #12 side 7.302096492  cyclic  theta_f 17.099547388 (small)  theta_b 20.241947980 (small)  largest neighbour reach 20.241947980 (local)  edges [0, 77, 78, 86]
+  #13 side 5.297745936  cyclic  theta_f 12.331855948 (small)  theta_b 13.421653517 (small)  largest neighbour reach 13.421653517 (local)  edges [78, 78, 81, 84]
+  #14 side 4.431076683  cyclic  theta_f 8.949918895 (small)  theta_b 9.986765682 (small)  largest neighbour reach 9.986765682 (local)  edges [78, 78, 80, 81]
+  #15 side 3.932326906  cyclic  theta_f 5.917347518 (small)  theta_b 6.430310633 (small)  largest neighbour reach 6.430310633 (local)  edges [57, 57, 60, 59]
+  #16 side 3.642987712  cyclic  theta_f 18.866239981 (small)  theta_b 19.445527160 (small)  largest neighbour reach 19.445527160 (local)  edges [55, 63, 63, 56]
+  #17 side 3.631144890  cyclic  theta_f 15.526386865 (small)  theta_b 15.969999093 (small)  largest neighbour reach 15.969999093 (local)  edges [56, 56, 63, 62]
+  #18 side 2.862110592  CROSSED  largest neighbour reach 5.486583699 (local)
+  #19 side 2.527171204  cyclic  theta_f 4.450160592 (small)  theta_b 5.308416832 (small)  largest neighbour reach 5.308416832 (local)  edges [0, 88, 5, 1]
+  #20 side 2.335057827  cyclic  theta_f 21.963508457 (LARGE)  theta_b 22.796787962 (LARGE)  largest neighbour reach 22.796787962 (non-local)  edges [35, 46, 45, 36]
+  #21 side 2.286285495  cyclic  theta_f 21.296967958 (small)  theta_b 22.228310215 (LARGE)  largest neighbour reach 22.228310215 (non-local)  edges [35, 45, 45, 36]
+  #22 side 2.273430425  cyclic  theta_f 4.530190983 (small)  theta_b 5.068640473 (small)  largest neighbour reach 5.068640473 (local)  edges [0, 0, 5, 1]
+  #23 side 2.150999828  CROSSED  largest neighbour reach 5.142809251 (local)
+  #24 side 1.981815491  cyclic  theta_f 11.708254376 (small)  theta_b 11.726726110 (small)  largest neighbour reach 11.726726110 (local)  edges [56, 62, 61, 57]
+  #25 side 1.264710663  cyclic  theta_f 14.519262791 (small)  theta_b 14.461933954 (small)  largest neighbour reach 14.519262791 (local)  edges [37, 44, 44, 39]
+  #26 side 1.257011615  cyclic  theta_f 14.431019060 (small)  theta_b 14.374026746 (small)  largest neighbour reach 14.431019060 (local)  edges [38, 44, 44, 39]
+  #27 side 0.439670880  CROSSED  largest neighbour reach 0.970224092 (local)
+  #28 side 0.327998014  CROSSED  largest neighbour reach 1.097994303 (local)
+  #29 side 0.089247353  CROSSED  largest neighbour reach 0.313028287 (local)
+  #30 side 0.051684833  CROSSED  largest neighbour reach 0.360364272 (local)
+cyclic squares 23   rho-large forward 10   backward 11
+Lf +0.430718015  Lb +0.902388620  NL +0.902388620  (max threshold / rho_lo - 1)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+(N) a non-local square HOLDS (proved)
+VERDICT|polygon|89|squares 31|families 0|cyclic 23|Rf 1|Rb 1|R2 1|N 1

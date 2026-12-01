@@ -1,0 +1,242 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (convexity, exact: unit square 0 reflex vertices, L-shape 1): got (0, 0), (1, 0) -> PASS
+VALIDATION 6 (incentre enclosure of the triangle (0,0),(6,0),(2,3): one box round (2.3027756, 1.2324081)): got 1 box(es), [2.3027744, 2.3027773] x [1.2324071, 1.2324085] -> PASS
+VALIDATION 6b (4 x 2 rectangle, incentres = segment (1,1)-(3,1): one box containing the segment): PASS
+VALIDATION 7 (box in square, exact three states, expect [1, -1, 0, 1, -1]): got [1, -1, 0, 1, -1] -> PASS
+VALIDATION ALL PASS
+chain 1 cap 16 start n 7 cyclic 1 objective 5.674739 largest/rho 1.414794 reflex 1
+chain 5 cap 16 start n 5 cyclic 1 objective 2.257403 largest/rho 1.724787 reflex 0
+chain 2 cap 16 start n 6 cyclic 1 objective 3.180921 largest/rho 1.416336 reflex 1
+chain 3 cap 16 start n 13 cyclic 1 objective 2.451337 largest/rho 1.425149 reflex 4
+chain 0 cap 16 start n 9 cyclic 1 objective 6.571040 largest/rho 1.414216 reflex 1
+chain 7 cap 16 start n 13 cyclic 1 objective 2.451337 largest/rho 1.425149 reflex 4
+chain 6 cap 16 start n 7 cyclic 1 objective 2.023026 largest/rho 1.947958 reflex 0
+chain 4 cap 16 start n 7 cyclic 1 objective 2.041530 largest/rho 1.908196 reflex 0
+TRAJ chain 0 t 3 it 56 exact 11 acc 10 n 9 cyclic 1 objective 6.383362 largest/rho 1.417175 reflex 1
+TRAJ chain 0 t 6 it 98 exact 22 acc 20 n 9 cyclic 1 objective 6.234269 largest/rho 1.414288 reflex 1
+TRAJ chain 7 t 6 it 29 exact 10 acc 10 n 13 cyclic 1 objective 2.384110 largest/rho 1.451833 reflex 3
+TRAJ chain 5 t 7 it 53 exact 11 acc 10 n 6 cyclic 1 objective 2.210949 largest/rho 1.733925 reflex 0
+TRAJ chain 2 t 7 it 39 exact 20 acc 10 n 7 cyclic 1 objective 3.026544 largest/rho 1.427991 reflex 1
+TRAJ chain 1 t 8 it 346 exact 30 acc 10 n 7 cyclic 1 objective 5.656987 largest/rho 1.415427 reflex 1
+TRAJ chain 3 t 8 it 31 exact 10 acc 10 n 13 cyclic 1 objective 2.397400 largest/rho 1.454212 reflex 2
+TRAJ chain 2 t 9 it 64 exact 32 acc 20 n 7 cyclic 1 objective 2.951014 largest/rho 1.417400 reflex 1
+TRAJ chain 7 t 10 it 53 exact 20 acc 20 n 12 cyclic 1 objective 2.296408 largest/rho 1.495493 reflex 3
+TRAJ chain 2 t 11 it 93 exact 43 acc 30 n 7 cyclic 1 objective 2.852699 largest/rho 1.425786 reflex 1
+TRAJ chain 0 t 12 it 133 exact 36 acc 30 n 9 cyclic 1 objective 5.350849 largest/rho 1.528754 reflex 1
+TRAJ chain 3 t 12 it 60 exact 20 acc 20 n 13 cyclic 1 objective 2.272480 largest/rho 1.492163 reflex 2
+TRAJ chain 5 t 13 it 105 exact 24 acc 20 n 6 cyclic 1 objective 2.114715 largest/rho 1.801305 reflex 0
+TRAJ chain 7 t 14 it 91 exact 30 acc 30 n 12 cyclic 1 objective 2.196495 largest/rho 1.520194 reflex 4
+TRAJ chain 4 t 13 it 26 exact 10 acc 10 n 7 cyclic 1 objective 2.026287 largest/rho 1.950510 reflex 0
+TRAJ chain 3 t 16 it 92 exact 30 acc 30 n 14 cyclic 1 objective 2.162591 largest/rho 1.529466 reflex 3
+TRAJ chain 2 t 16 it 133 exact 57 acc 40 n 7 cyclic 1 objective 2.811894 largest/rho 1.419886 reflex 1
+TRAJ chain 1 t 16 it 823 exact 77 acc 20 n 7 cyclic 1 objective 5.552934 largest/rho 1.415167 reflex 1
+TRAJ chain 1 t 19 it 892 exact 87 acc 30 n 8 cyclic 1 objective 5.479589 largest/rho 1.415152 reflex 1
+TRAJ chain 7 t 18 it 114 exact 41 acc 40 n 12 cyclic 1 objective 2.156582 largest/rho 1.540882 reflex 3
+TRAJ chain 5 t 19 it 135 exact 35 acc 30 n 6 cyclic 1 objective 2.090373 largest/rho 1.823164 reflex 0
+TRAJ chain 2 t 19 it 183 exact 69 acc 50 n 7 cyclic 1 objective 2.784030 largest/rho 1.424828 reflex 1
+TRAJ chain 0 t 20 it 189 exact 48 acc 40 n 9 cyclic 1 objective 4.228299 largest/rho 1.477414 reflex 1
+TRAJ chain 1 t 21 it 928 exact 97 acc 40 n 9 cyclic 1 objective 4.508926 largest/rho 1.417247 reflex 2
+TRAJ chain 3 t 21 it 129 exact 40 acc 40 n 13 cyclic 1 objective 2.028979 largest/rho 1.550261 reflex 2
+TRAJ chain 1 t 23 it 966 exact 109 acc 50 n 9 cyclic 1 objective 4.310043 largest/rho 1.439727 reflex 2
+TRAJ chain 5 t 26 it 172 exact 45 acc 40 n 6 cyclic 1 objective 2.055004 largest/rho 1.870716 reflex 0
+TRAJ chain 6 t 27 it 37 exact 10 acc 10 n 7 cyclic 1 objective 2.008633 largest/rho 1.976349 reflex 0
+TRAJ chain 7 t 28 it 147 exact 54 acc 50 n 12 cyclic 1 objective 2.143368 largest/rho 1.549458 reflex 3
+TRAJ chain 0 t 30 it 223 exact 58 acc 50 n 9 cyclic 1 objective 3.938161 largest/rho 1.450730 reflex 2
+TRAJ chain 2 t 32 it 247 exact 84 acc 60 n 7 cyclic 1 objective 2.755246 largest/rho 1.427410 reflex 1
+TRAJ chain 1 t 32 it 989 exact 119 acc 60 n 9 cyclic 1 objective 4.040252 largest/rho 1.432764 reflex 2
+TRAJ chain 1 t 39 it 1020 exact 132 acc 70 n 9 cyclic 1 objective 3.877892 largest/rho 1.435328 reflex 1
+TRAJ chain 3 t 39 it 157 exact 51 acc 50 n 13 cyclic 1 objective 2.015251 largest/rho 1.541860 reflex 2
+TRAJ chain 0 t 40 it 259 exact 68 acc 60 n 10 cyclic 1 objective 2.903913 largest/rho 1.508166 reflex 2
+TRAJ chain 7 t 39 it 179 exact 66 acc 60 n 12 cyclic 1 objective 2.087687 largest/rho 1.569107 reflex 2
+TRAJ chain 2 t 40 it 290 exact 95 acc 70 n 7 cyclic 1 objective 2.726300 largest/rho 1.424667 reflex 1
+TRAJ chain 1 t 42 it 1041 exact 142 acc 80 n 10 cyclic 1 objective 3.775434 largest/rho 1.429200 reflex 1
+TRAJ chain 3 t 43 it 196 exact 61 acc 60 n 13 cyclic 1 objective 1.990250 largest/rho 1.613109 reflex 2
+TRAJ chain 0 t 44 it 299 exact 79 acc 70 n 10 cyclic 1 objective 2.406635 largest/rho 1.482492 reflex 3
+TRAJ chain 1 t 45 it 1071 exact 152 acc 90 n 10 cyclic 1 objective 3.726044 largest/rho 1.426746 reflex 1
+TRAJ chain 2 t 45 it 330 exact 108 acc 80 n 7 cyclic 1 objective 2.681202 largest/rho 1.429958 reflex 1
+TRAJ chain 7 t 44 it 201 exact 76 acc 70 n 12 cyclic 1 objective 2.074284 largest/rho 1.592462 reflex 3
+TRAJ chain 0 t 49 it 314 exact 89 acc 80 n 10 cyclic 1 objective 2.351768 largest/rho 1.479732 reflex 3
+TRAJ chain 7 t 49 it 247 exact 87 acc 80 n 12 cyclic 1 objective 2.065088 largest/rho 1.599121 reflex 3
+TRAJ chain 1 t 50 it 1102 exact 162 acc 100 n 10 cyclic 1 objective 3.533491 largest/rho 1.430575 reflex 1
+TRAJ chain 3 t 51 it 228 exact 71 acc 70 n 14 cyclic 1 objective 1.963587 largest/rho 1.610499 reflex 3
+TRAJ chain 2 t 53 it 400 exact 123 acc 90 n 7 cyclic 1 objective 2.593006 largest/rho 1.429252 reflex 1
+TRAJ chain 1 t 54 it 1147 exact 173 acc 110 n 10 cyclic 1 objective 3.371660 largest/rho 1.440183 reflex 1
+TRAJ chain 0 t 55 it 350 exact 99 acc 90 n 11 cyclic 1 objective 2.289485 largest/rho 1.489611 reflex 3
+TRAJ chain 2 t 56 it 424 exact 133 acc 100 n 7 cyclic 1 objective 2.557460 largest/rho 1.426818 reflex 1
+TRAJ chain 0 t 57 it 381 exact 109 acc 100 n 11 cyclic 1 objective 2.243986 largest/rho 1.504479 reflex 3
+TRAJ chain 3 t 58 it 269 exact 82 acc 80 n 15 cyclic 1 objective 1.875565 largest/rho 1.595389 reflex 4
+TRAJ chain 1 t 59 it 1210 exact 185 acc 120 n 11 cyclic 1 objective 3.255678 largest/rho 1.436101 reflex 1
+TRAJ chain 2 t 59 it 461 exact 146 acc 110 n 7 cyclic 1 objective 2.528767 largest/rho 1.425364 reflex 1
+TRAJ chain 7 t 59 it 309 exact 103 acc 90 n 12 cyclic 1 objective 2.054285 largest/rho 1.611094 reflex 3
+TRAJ chain 2 t 61 it 556 exact 157 acc 120 n 7 cyclic 1 objective 2.517234 largest/rho 1.421565 reflex 1
+TRAJ chain 0 t 61 it 414 exact 120 acc 110 n 12 cyclic 1 objective 2.156552 largest/rho 1.529497 reflex 3
+TRAJ chain 1 t 62 it 1247 exact 196 acc 130 n 11 cyclic 1 objective 3.210973 largest/rho 1.443120 reflex 1
+TRAJ chain 2 t 64 it 632 exact 170 acc 130 n 7 cyclic 1 objective 2.508227 largest/rho 1.422519 reflex 1
+TRAJ chain 3 t 64 it 334 exact 94 acc 90 n 14 cyclic 1 objective 1.859712 largest/rho 1.594355 reflex 3
+TRAJ chain 0 t 66 it 442 exact 130 acc 120 n 12 cyclic 1 objective 2.148394 largest/rho 1.525574 reflex 3
+TRAJ chain 7 t 67 it 398 exact 118 acc 100 n 12 cyclic 1 objective 2.053247 largest/rho 1.610272 reflex 3
+TRAJ chain 1 t 69 it 1323 exact 208 acc 140 n 11 cyclic 1 objective 3.193093 largest/rho 1.444733 reflex 1
+TRAJ chain 0 t 71 it 469 exact 140 acc 130 n 12 cyclic 1 objective 2.142912 largest/rho 1.529789 reflex 3
+TRAJ chain 2 t 73 it 737 exact 186 acc 140 n 7 cyclic 1 objective 2.495484 largest/rho 1.425470 reflex 1
+TRAJ chain 5 t 75 it 232 exact 56 acc 50 n 6 cyclic 1 objective 2.003461 largest/rho 1.993226 reflex 0
+TRAJ chain 1 t 78 it 1371 exact 219 acc 150 n 11 cyclic 1 objective 3.106604 largest/rho 1.452508 reflex 1
+TRAJ chain 2 t 78 it 769 exact 196 acc 150 n 8 cyclic 1 objective 2.486902 largest/rho 1.426255 reflex 1
+TRAJ chain 3 t 78 it 418 exact 105 acc 100 n 15 cyclic 1 objective 1.855254 largest/rho 1.607220 reflex 4
+TRAJ chain 4 t 76 it 106 exact 20 acc 20 n 8 cyclic 1 objective 2.000536 largest/rho 1.992888 reflex 1
+TRAJ chain 7 t 78 it 455 exact 129 acc 110 n 12 cyclic 1 objective 2.049865 largest/rho 1.622834 reflex 3
+TRAJ chain 0 t 78 it 514 exact 151 acc 140 n 12 cyclic 1 objective 2.096613 largest/rho 1.522523 reflex 4
+TRAJ chain 3 t 85 it 457 exact 115 acc 110 n 16 cyclic 1 objective 1.844503 largest/rho 1.605136 reflex 4
+TRAJ chain 1 t 86 it 1419 exact 229 acc 160 n 11 cyclic 1 objective 3.080762 largest/rho 1.456852 reflex 1
+TRAJ chain 0 t 88 it 544 exact 161 acc 150 n 12 cyclic 1 objective 2.065395 largest/rho 1.541414 reflex 4
+TRAJ chain 2 t 89 it 814 exact 207 acc 160 n 10 cyclic 1 objective 2.482217 largest/rho 1.426118 reflex 1
+TRAJ chain 1 t 94 it 1469 exact 239 acc 170 n 11 cyclic 1 objective 3.044609 largest/rho 1.458453 reflex 1
+TRAJ chain 7 t 94 it 507 exact 147 acc 120 n 12 cyclic 1 objective 2.045340 largest/rho 1.624829 reflex 2
+TRAJ chain 2 t 96 it 844 exact 218 acc 170 n 10 cyclic 1 objective 2.444684 largest/rho 1.431886 reflex 2
+TRAJ chain 3 t 97 it 527 exact 125 acc 120 n 16 cyclic 1 objective 1.837824 largest/rho 1.581413 reflex 3
+TRAJ chain 0 t 99 it 572 exact 171 acc 160 n 12 cyclic 1 objective 2.054012 largest/rho 1.720444 reflex 3
+TRAJ chain 1 t 100 it 1521 exact 249 acc 180 n 11 cyclic 1 objective 2.923159 largest/rho 1.444773 reflex 1
+TRAJ chain 7 t 100 it 557 exact 159 acc 130 n 12 cyclic 1 objective 2.029265 largest/rho 1.628930 reflex 2
+TRAJ chain 2 t 101 it 893 exact 232 acc 180 n 11 cyclic 1 objective 2.411366 largest/rho 1.434295 reflex 3
+TRAJ chain 3 t 103 it 671 exact 135 acc 130 n 16 cyclic 1 objective 1.832486 largest/rho 1.586666 reflex 3
+TRAJ chain 0 t 103 it 606 exact 182 acc 170 n 13 cyclic 1 objective 1.989191 largest/rho 1.693062 reflex 2
+TRAJ chain 7 t 103 it 590 exact 169 acc 140 n 12 cyclic 1 objective 2.024970 largest/rho 1.629157 reflex 2
+TRAJ chain 1 t 104 it 1578 exact 259 acc 190 n 12 cyclic 1 objective 2.804486 largest/rho 1.501220 reflex 1
+TRAJ chain 2 t 105 it 952 exact 242 acc 190 n 11 cyclic 1 objective 2.400837 largest/rho 1.454075 reflex 3
+TRAJ chain 0 t 107 it 633 exact 193 acc 180 n 12 cyclic 1 objective 1.961683 largest/rho 1.716987 reflex 1
+TRAJ chain 7 t 106 it 687 exact 181 acc 150 n 12 cyclic 1 objective 2.023704 largest/rho 1.637162 reflex 2
+TRAJ chain 1 t 109 it 1624 exact 270 acc 200 n 14 cyclic 1 objective 2.691921 largest/rho 1.478242 reflex 2
+TRAJ chain 3 t 109 it 731 exact 145 acc 140 n 15 cyclic 1 objective 1.826056 largest/rho 1.612344 reflex 3
+TRAJ chain 0 t 110 it 654 exact 203 acc 190 n 13 cyclic 1 objective 1.818813 largest/rho 1.608486 reflex 3
+TRAJ chain 2 t 110 it 991 exact 255 acc 200 n 11 cyclic 1 objective 2.363584 largest/rho 1.518790 reflex 3
+TRAJ chain 7 t 112 it 797 exact 194 acc 160 n 12 cyclic 1 objective 2.021738 largest/rho 1.634096 reflex 2
+TRAJ chain 0 t 115 it 692 exact 213 acc 200 n 13 cyclic 1 objective 1.787161 largest/rho 1.583440 reflex 3
+TRAJ chain 1 t 115 it 1683 exact 280 acc 210 n 14 cyclic 1 objective 2.628822 largest/rho 1.483383 reflex 2
+TRAJ chain 2 t 115 it 1028 exact 266 acc 210 n 12 cyclic 1 objective 2.347174 largest/rho 1.534143 reflex 4
+TRAJ chain 7 t 115 it 896 exact 205 acc 170 n 12 cyclic 1 objective 2.020332 largest/rho 1.633519 reflex 3
+TRAJ chain 3 t 116 it 984 exact 156 acc 150 n 15 cyclic 1 objective 1.824506 largest/rho 1.616374 reflex 3
+TRAJ chain 0 t 119 it 773 exact 224 acc 210 n 15 cyclic 1 objective 1.774662 largest/rho 1.587572 reflex 3
+TRAJ chain 7 t 120 it 971 exact 217 acc 180 n 13 cyclic 1 objective 2.004407 largest/rho 1.654246 reflex 3
+TRAJ chain 0 t 123 it 800 exact 234 acc 220 n 15 cyclic 1 objective 1.766301 largest/rho 1.587138 reflex 3
+TRAJ chain 2 t 123 it 1085 exact 279 acc 220 n 12 cyclic 1 objective 2.330191 largest/rho 1.540083 reflex 4
+TRAJ chain 1 t 123 it 1730 exact 290 acc 220 n 15 cyclic 1 objective 2.548189 largest/rho 1.495389 reflex 1
+TRAJ chain 3 t 123 it 1079 exact 167 acc 160 n 15 cyclic 1 objective 1.819549 largest/rho 1.613760 reflex 3
+TRAJ chain 7 t 128 it 1049 exact 229 acc 190 n 12 cyclic 1 objective 2.002089 largest/rho 1.618078 reflex 4
+TRAJ chain 2 t 131 it 1121 exact 292 acc 230 n 12 cyclic 1 objective 2.277620 largest/rho 1.571020 reflex 4
+TRAJ chain 1 t 133 it 1779 exact 300 acc 230 n 15 cyclic 1 objective 2.481821 largest/rho 1.478605 reflex 1
+TRAJ chain 3 t 134 it 1200 exact 177 acc 170 n 15 cyclic 1 objective 1.817070 largest/rho 1.616120 reflex 3
+TRAJ chain 0 t 135 it 908 exact 248 acc 230 n 16 cyclic 1 objective 1.758553 largest/rho 1.583665 reflex 4
+TRAJ chain 7 t 137 it 1098 exact 239 acc 200 n 12 cyclic 1 objective 1.999478 largest/rho 1.619645 reflex 4
+TRAJ chain 1 t 138 it 1813 exact 310 acc 240 n 15 cyclic 1 objective 2.297155 largest/rho 1.473317 reflex 2
+TRAJ chain 3 t 144 it 1262 exact 187 acc 180 n 15 cyclic 1 objective 1.766975 largest/rho 1.618068 reflex 3
+TRAJ chain 1 t 145 it 1868 exact 320 acc 250 n 15 cyclic 1 objective 2.275500 largest/rho 1.465646 reflex 2
+TRAJ chain 7 t 150 it 1217 exact 251 acc 210 n 13 cyclic 1 objective 1.990733 largest/rho 1.641321 reflex 5
+TRAJ chain 0 t 151 it 975 exact 262 acc 240 n 16 cyclic 1 objective 1.741048 largest/rho 1.581870 reflex 4
+TRAJ chain 6 t 151 it 118 exact 21 acc 20 n 7 cyclic 1 objective 2.000200 largest/rho 1.999484 reflex 0
+TRAJ chain 3 t 155 it 1356 exact 197 acc 190 n 15 cyclic 1 objective 1.756191 largest/rho 1.619469 reflex 3
+TRAJ chain 7 t 159 it 1334 exact 261 acc 220 n 13 cyclic 1 objective 1.988982 largest/rho 1.661926 reflex 5
+TRAJ chain 1 t 161 it 1903 exact 330 acc 260 n 14 cyclic 1 objective 2.154780 largest/rho 1.508037 reflex 2
+TRAJ chain 2 t 162 it 1180 exact 306 acc 240 n 12 cyclic 1 objective 2.210416 largest/rho 1.578795 reflex 4
+TRAJ chain 3 t 165 it 1458 exact 207 acc 200 n 14 cyclic 1 objective 1.754871 largest/rho 1.619157 reflex 2
+TRAJ chain 1 t 166 it 1944 exact 341 acc 270 n 14 cyclic 1 objective 2.144402 largest/rho 1.498932 reflex 2
+TRAJ chain 7 t 167 it 1456 exact 274 acc 230 n 12 cyclic 1 objective 1.980590 largest/rho 1.674767 reflex 3
+TRAJ chain 0 t 172 it 1150 exact 282 acc 250 n 16 cyclic 1 objective 1.719126 largest/rho 1.581820 reflex 4
+TRAJ chain 3 t 175 it 1688 exact 217 acc 210 n 14 cyclic 1 objective 1.752642 largest/rho 1.619673 reflex 3
+TRAJ chain 7 t 179 it 1685 exact 287 acc 240 n 12 cyclic 1 objective 1.975244 largest/rho 1.700690 reflex 3
+TRAJ chain 1 t 181 it 1984 exact 351 acc 280 n 13 cyclic 1 objective 2.048954 largest/rho 1.820396 reflex 1
+TRAJ chain 3 t 188 it 1766 exact 228 acc 220 n 14 cyclic 1 objective 1.717117 largest/rho 1.638119 reflex 3
+TRAJ chain 0 t 189 it 1245 exact 295 acc 260 n 16 cyclic 1 objective 1.672565 largest/rho 1.580222 reflex 5
+TRAJ chain 2 t 196 it 1218 exact 323 acc 250 n 12 cyclic 1 objective 2.087575 largest/rho 1.565647 reflex 4
+TRAJ chain 7 t 196 it 1841 exact 299 acc 250 n 11 cyclic 1 objective 1.923345 largest/rho 1.894113 reflex 2
+TRAJ chain 3 t 206 it 1868 exact 240 acc 230 n 14 cyclic 1 objective 1.711591 largest/rho 1.638142 reflex 2
+TRAJ chain 0 t 207 it 1346 exact 310 acc 270 n 15 cyclic 1 objective 1.664669 largest/rho 1.579523 reflex 4
+TRAJ chain 7 t 209 it 1891 exact 309 acc 260 n 11 cyclic 1 objective 1.916636 largest/rho 1.890213 reflex 2
+TRAJ chain 2 t 216 it 1266 exact 339 acc 260 n 11 cyclic 1 objective 2.065030 largest/rho 1.744055 reflex 4
+TRAJ chain 7 t 217 it 1963 exact 319 acc 270 n 11 cyclic 1 objective 1.898582 largest/rho 1.797310 reflex 2
+TRAJ chain 3 t 218 it 1972 exact 250 acc 240 n 14 cyclic 1 objective 1.707131 largest/rho 1.639075 reflex 2
+TRAJ chain 5 t 220 it 272 exact 66 acc 60 n 6 cyclic 1 objective 2.000077 largest/rho 1.999884 reflex 0
+TRAJ chain 7 t 221 it 2019 exact 329 acc 280 n 11 cyclic 1 objective 1.845872 largest/rho 1.652781 reflex 2
+TRAJ chain 0 t 222 it 1413 exact 324 acc 280 n 15 cyclic 1 objective 1.639912 largest/rho 1.596947 reflex 3
+TRAJ chain 2 t 223 it 1309 exact 354 acc 270 n 11 cyclic 1 objective 1.899820 largest/rho 1.708716 reflex 4
+TRAJ chain 3 t 224 it 2052 exact 261 acc 250 n 14 cyclic 1 objective 1.696750 largest/rho 1.636649 reflex 3
+TRAJ chain 1 t 226 it 2032 exact 362 acc 290 n 13 cyclic 1 objective 1.963308 largest/rho 1.825869 reflex 3
+TRAJ chain 0 t 228 it 1465 exact 336 acc 290 n 16 cyclic 1 objective 1.628635 largest/rho 1.589456 reflex 4
+TRAJ chain 7 t 228 it 2050 exact 339 acc 290 n 11 cyclic 1 objective 1.832908 largest/rho 1.647268 reflex 2
+TRAJ chain 2 t 230 it 1358 exact 364 acc 280 n 11 cyclic 1 objective 1.853701 largest/rho 1.716683 reflex 3
+TRAJ chain 3 t 239 it 2137 exact 273 acc 260 n 15 cyclic 1 objective 1.619821 largest/rho 1.619195 reflex 2
+TRAJ chain 1 t 240 it 2080 exact 372 acc 300 n 13 cyclic 1 objective 1.898337 largest/rho 1.798602 reflex 3
+TRAJ chain 7 t 243 it 2084 exact 349 acc 300 n 11 cyclic 1 objective 1.758778 largest/rho 1.640551 reflex 2
+TRAJ chain 2 t 244 it 1383 exact 376 acc 290 n 11 cyclic 1 objective 1.838465 largest/rho 1.716130 reflex 3
+TRAJ chain 0 t 252 it 1568 exact 355 acc 300 n 16 cyclic 1 objective 1.625113 largest/rho 1.589689 reflex 4
+TRAJ chain 2 t 257 it 1435 exact 387 acc 300 n 10 cyclic 1 objective 1.816499 largest/rho 1.716873 reflex 2
+TRAJ chain 7 t 261 it 2323 exact 359 acc 310 n 11 cyclic 1 objective 1.753754 largest/rho 1.643889 reflex 2
+TRAJ chain 1 t 263 it 2106 exact 382 acc 310 n 15 cyclic 1 objective 1.853618 largest/rho 1.790245 reflex 5
+TRAJ chain 2 t 269 it 1533 exact 398 acc 310 n 10 cyclic 1 objective 1.811899 largest/rho 1.712407 reflex 2
+TRAJ chain 3 t 269 it 2173 exact 284 acc 270 n 13 cyclic 1 objective 1.602213 largest/rho 1.602067 reflex 1
+TRAJ chain 0 t 271 it 1599 exact 367 acc 310 n 16 cyclic 1 objective 1.615006 largest/rho 1.593356 reflex 4
+TRAJ chain 3 t 278 it 2209 exact 294 acc 280 n 13 cyclic 1 objective 1.595861 largest/rho 1.595870 reflex 1
+TRAJ chain 4 t 279 it 152 exact 31 acc 30 n 8 cyclic 1 objective 1.998866 largest/rho 1.996623 reflex 1
+TRAJ chain 7 t 282 it 2522 exact 369 acc 320 n 11 cyclic 1 objective 1.742859 largest/rho 1.639089 reflex 2
+TRAJ chain 2 t 284 it 1601 exact 409 acc 320 n 11 cyclic 1 objective 1.789880 largest/rho 1.726163 reflex 3
+TRAJ chain 1 t 285 it 2147 exact 392 acc 320 n 15 cyclic 1 objective 1.829505 largest/rho 1.796976 reflex 5
+TRAJ chain 2 t 289 it 1729 exact 419 acc 330 n 12 cyclic 1 objective 1.725716 largest/rho 1.725899 reflex 4
+TRAJ chain 3 t 291 it 2246 exact 306 acc 290 n 13 cyclic 1 objective 1.586694 largest/rho 1.586691 reflex 1
+TRAJ chain 7 t 294 it 2718 exact 379 acc 330 n 11 cyclic 1 objective 1.739460 largest/rho 1.638784 reflex 2
+TRAJ chain 0 t 294 it 1742 exact 382 acc 320 n 16 cyclic 1 objective 1.606858 largest/rho 1.593076 reflex 4
+TRAJ chain 6 t 299 it 615 exact 31 acc 30 n 8 cyclic 1 objective 1.995000 largest/rho 1.965918 reflex 1
+TRAJ chain 3 t 302 it 2277 exact 318 acc 300 n 13 cyclic 1 objective 1.584297 largest/rho 1.584303 reflex 1
+TRAJ chain 1 t 302 it 2192 exact 403 acc 330 n 15 cyclic 1 objective 1.805780 largest/rho 1.763823 reflex 4
+TRAJ chain 2 t 303 it 1786 exact 430 acc 340 n 13 cyclic 1 objective 1.717515 largest/rho 1.717726 reflex 5
+TRAJ chain 7 t 311 it 2927 exact 389 acc 340 n 12 cyclic 1 objective 1.711607 largest/rho 1.637095 reflex 2
+TRAJ chain 3 t 314 it 2348 exact 328 acc 310 n 13 cyclic 1 objective 1.573885 largest/rho 1.573488 reflex 1
+TRAJ chain 1 t 315 it 2243 exact 413 acc 340 n 15 cyclic 1 objective 1.792942 largest/rho 1.748025 reflex 4
+TRAJ chain 2 t 317 it 1874 exact 440 acc 350 n 13 cyclic 1 objective 1.711304 largest/rho 1.711456 reflex 5
+TRAJ chain 0 t 321 it 1908 exact 399 acc 330 n 16 cyclic 1 objective 1.599296 largest/rho 1.593669 reflex 4
+TRAJ chain 7 t 324 it 3062 exact 399 acc 350 n 12 cyclic 1 objective 1.709624 largest/rho 1.637083 reflex 2
+TRAJ chain 1 t 325 it 2309 exact 423 acc 350 n 15 cyclic 1 objective 1.777885 largest/rho 1.740312 reflex 5
+TRAJ chain 3 t 325 it 2899 exact 338 acc 320 n 13 cyclic 1 objective 1.572610 largest/rho 1.572777 reflex 1
+TRAJ chain 2 t 327 it 2077 exact 452 acc 360 n 13 cyclic 1 objective 1.692966 largest/rho 1.692955 reflex 5
+TRAJ chain 0 t 329 it 1998 exact 411 acc 340 n 16 cyclic 1 objective 1.595973 largest/rho 1.585929 reflex 4
+TRAJ chain 3 t 330 it 3971 exact 348 acc 330 n 14 cyclic 1 objective 1.570738 largest/rho 1.570738 reflex 1
+TRAJ chain 7 t 330 it 3291 exact 409 acc 360 n 14 cyclic 1 objective 1.700319 largest/rho 1.639075 reflex 3
+TRAJ chain 1 t 331 it 2379 exact 433 acc 360 n 15 cyclic 1 objective 1.739114 largest/rho 1.659839 reflex 5
+TRAJ chain 6 t 331 it 648 exact 42 acc 40 n 9 cyclic 1 objective 1.989034 largest/rho 1.978636 reflex 1
+TRAJ chain 2 t 333 it 2290 exact 462 acc 370 n 13 cyclic 1 objective 1.686711 largest/rho 1.686894 reflex 4
+TRAJ chain 1 t 337 it 2445 exact 444 acc 370 n 16 cyclic 1 objective 1.722892 largest/rho 1.628089 reflex 5
+TRAJ chain 3 t 338 it 4206 exact 359 acc 340 n 14 cyclic 1 objective 1.568263 largest/rho 1.568263 reflex 1
+TRAJ chain 0 t 339 it 2150 exact 425 acc 350 n 16 cyclic 1 objective 1.594287 largest/rho 1.585293 reflex 4
+TRAJ chain 7 t 340 it 3439 exact 419 acc 370 n 13 cyclic 1 objective 1.678224 largest/rho 1.640242 reflex 3
+TRAJ chain 1 t 345 it 2488 exact 454 acc 380 n 16 cyclic 1 objective 1.703082 largest/rho 1.620805 reflex 5
+TRAJ chain 2 t 345 it 2590 exact 472 acc 380 n 13 cyclic 1 objective 1.684588 largest/rho 1.684579 reflex 4
+TRAJ chain 1 t 356 it 2611 exact 465 acc 390 n 16 cyclic 1 objective 1.694314 largest/rho 1.620716 reflex 5
+TRAJ chain 3 t 357 it 4848 exact 369 acc 350 n 14 cyclic 1 objective 1.566472 largest/rho 1.566470 reflex 1
+TRAJ chain 2 t 358 it 2944 exact 483 acc 390 n 13 cyclic 1 objective 1.681979 largest/rho 1.681566 reflex 4
+TRAJ chain 7 t 357 it 3584 exact 429 acc 380 n 13 cyclic 1 objective 1.665156 largest/rho 1.640979 reflex 3
+TRAJ chain 0 t 359 it 2290 exact 438 acc 360 n 16 cyclic 1 objective 1.592668 largest/rho 1.585776 reflex 4
+TRAJ chain 1 t 369 it 2724 exact 475 acc 400 n 16 cyclic 1 objective 1.691688 largest/rho 1.628652 reflex 5
+TRAJ chain 3 t 373 it 4925 exact 379 acc 360 n 14 cyclic 1 objective 1.564540 largest/rho 1.564663 reflex 1
+TRAJ chain 2 t 374 it 3512 exact 493 acc 400 n 13 cyclic 1 objective 1.679720 largest/rho 1.680118 reflex 3
+TRAJ chain 7 t 374 it 3849 exact 439 acc 390 n 13 cyclic 1 objective 1.661596 largest/rho 1.641408 reflex 3
+TRAJ chain 1 t 382 it 2959 exact 485 acc 410 n 16 cyclic 1 objective 1.689898 largest/rho 1.630769 reflex 5
+TRAJ chain 3 t 388 it 5029 exact 389 acc 370 n 14 cyclic 1 objective 1.561766 largest/rho 1.561766 reflex 1
+TRAJ chain 2 t 389 it 4787 exact 503 acc 410 n 13 cyclic 1 objective 1.678657 largest/rho 1.678910 reflex 3
+TRAJ chain 0 t 391 it 2735 exact 461 acc 370 n 15 cyclic 1 objective 1.588040 largest/rho 1.588100 reflex 2
+TRAJ chain 6 t 392 it 702 exact 52 acc 50 n 10 cyclic 1 objective 1.986898 largest/rho 1.982911 reflex 2
+TRAJ chain 7 t 394 it 5028 exact 449 acc 400 n 13 cyclic 1 objective 1.659915 largest/rho 1.641430 reflex 3
+TRAJ chain 1 t 396 it 3174 exact 495 acc 420 n 16 cyclic 1 objective 1.684708 largest/rho 1.622746 reflex 5
+TRAJ chain 3 t 403 it 5952 exact 399 acc 380 n 14 cyclic 1 objective 1.559955 largest/rho 1.559953 reflex 1
+TRAJ chain 2 t 405 it 7761 exact 513 acc 420 n 13 cyclic 1 objective 1.678142 largest/rho 1.678434 reflex 3
+TRAJ chain 1 t 407 it 3480 exact 508 acc 430 n 16 cyclic 1 objective 1.683971 largest/rho 1.622746 reflex 5
+TRAJ chain 3 t 408 it 6397 exact 409 acc 390 n 15 cyclic 1 objective 1.558221 largest/rho 1.558221 reflex 2
+TRAJ chain 7 t 417 it 6632 exact 460 acc 410 n 13 cyclic 1 objective 1.658007 largest/rho 1.641378 reflex 3
+END	chain 1	cap 16	n 16	cyclic 1	squares 1	objective 1.683429	largest/rho 1.622716	below_sqrt2 DISPROVED	reflex 5	it 6926 exact 517 acc 439	1.972054,0.263830;5.556108,0.659206;5.667821,1.020334;5.522234,1.678067;5.081643,1.660923;4.343849,2.101597;3.717017,2.228947;3.352669,1.756542;2.974208,1.872261;2.768327,1.930726;2.360484,1.953418;2.223663,1.861335;2.101004,1.690689;1.743408,1.295594;1.757406,1.264443;1.919848,0.662494
+END	chain 5	cap 16	n 6	cyclic 1	squares 1	objective 2.000000	largest/rho 1.999999	below_sqrt2 DISPROVED	reflex 0	it 75299 exact 71 acc 65	2.253135,0.460892;5.316991,-0.100951;5.467581,0.540580;5.541943,1.420438;2.826334,1.918422;2.028227,1.562469
+END	chain 2	cap 16	n 13	cyclic 1	squares 1	objective 1.678091	largest/rho 1.678287	below_sqrt2 DISPROVED	reflex 3	it 16160 exact 519 acc 425	1.811794,0.209552;5.384817,-0.043237;5.623077,0.685047;5.345197,1.610131;4.761289,1.931425;4.356676,1.988184;3.860317,1.664119;2.446373,2.223119;2.209943,1.629146;2.060609,1.561423;1.970868,1.468509;1.817202,1.103333;1.599189,0.673725
+END	chain 0	cap 16	n 15	cyclic 1	squares 1	objective 1.587829	largest/rho 1.587889	below_sqrt2 DISPROVED	reflex 2	it 3687 exact 491 acc 373	2.823463,-0.047584;5.167374,-0.729859;6.069807,-0.146319;6.141044,1.224986;5.126783,1.287292;4.579991,1.238811;4.065223,1.173998;3.969697,2.044743;3.907308,2.250811;3.896947,2.269181;3.270568,2.262315;3.109832,2.069032;2.445877,1.552742;1.878030,0.465044;2.104240,0.272317
+END	chain 7	cap 16	n 13	cyclic 1	squares 1	objective 1.658007	largest/rho 1.641378	below_sqrt2 DISPROVED	reflex 3	it 7781 exact 460 acc 410	-3.389317,-0.899423;2.619446,-2.059945;2.760930,-1.985323;3.690709,-0.850729;2.732792,0.522789;1.482660,0.861337;1.139098,0.530877;0.936791,0.441473;0.221203,1.007733;-0.632118,1.234067;-1.292645,0.750616;-3.116664,0.808768;-3.635007,0.238266
+END	chain 3	cap 16	n 15	cyclic 1	squares 1	objective 1.551815	largest/rho 1.551713	below_sqrt2 DISPROVED	reflex 2	it 6534 exact 418 acc 399	-3.401994,-0.537517;-1.110995,-1.910088;2.650705,-1.979852;2.987651,-1.839841;3.367993,-1.580592;3.430170,-1.403978;3.377199,-1.168301;3.223470,-0.339947;2.558171,0.906487;2.360380,1.182162;0.674867,0.243012;-0.107561,0.813209;-0.399539,0.924085;-3.134640,0.769049;-3.531389,-0.177523
+END	chain 6	cap 16	n 10	cyclic 1	squares 1	objective 1.981259	largest/rho 1.977275	below_sqrt2 DISPROVED	reflex 3	it 743 exact 57 acc 54	-2.929655,-0.909442;0.900219,-0.959053;3.604473,-1.123881;3.779736,-0.251047;3.251211,0.510401;3.070581,0.969605;0.263668,1.092685;-1.595305,1.000756;-3.257402,0.969192;-3.423538,-0.795743
+END	chain 4	cap 16	n 8	cyclic 1	squares 1	objective 1.998695	largest/rho 1.996648	below_sqrt2 DISPROVED	reflex 1	it 198 exact 37 acc 36	-2.992392,-1.473379;0.030179,-1.458431;2.933216,-1.529576;3.611309,0.052921;2.900362,1.017040;0.165356,1.086255;-3.229912,1.077369;-3.780180,-0.605567

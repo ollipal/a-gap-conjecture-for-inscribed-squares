@@ -1,0 +1,17 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON random3 (star-shaped, n = 7)  vertices 7  squares 5  sliding families 0
+  Area = 903322.500000 (exact rational)   rho in [320.045470991, 320.045791036] (proved)   Area/(pi rho^2) = 2.8072
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    2.04401   3.19497   3.19497   L,L        3.19610  +0.8093315  +0.1906685   0  0  0.1906685     0.53524        0.05243 <1 proved  -0.301898  +0.310798
+ROW	random3 (star-shaped, n = 7)	0	F	2.044014	3.19497	3.19497	L	L	3.196098	L	0.80933150	0.19066850	0.19066850	0.535240	s	0.05243	<1_proved	0	0	in
+   1 F    2.04198   3.22380   3.22380   L,L        3.16187  +0.8093535  +0.1906465   0  0  0.1906465     0.53518        0.05149 <1 proved  -0.286528  +0.291439
+ROW	random3 (star-shaped, n = 7)	1	F	2.041983	3.22380	3.22380	L	L	3.161866	L	0.80935347	0.19064653	0.19064653	0.535178	s	0.05149	<1_proved	0	0	in
+   2 F    1.95841   2.81931   2.81931   L,L        3.14451  +0.2243372  +0.7756628   0  0  0.2243372     0.62975        0.07923 <1 proved  -0.461652  -0.434670
+ROW	random3 (star-shaped, n = 7)	2	F	1.958406	2.81931	2.81931	L	L	3.144509	L	0.22433724	0.77566276	0.22433724	0.629754	s	0.07923	<1_proved	0	0	in
+   3 F    1.68506   2.79729   2.79729   L,L        3.28032  +0.8108502  +0.1891498   0  0  0.1891498     0.53098        0.06786 <1 proved  -0.473379  +0.401379
+ROW	random3 (star-shaped, n = 7)	3	F	1.685064	2.79729	2.79729	L	L	3.280318	L	0.81085020	0.18914980	0.18914980	0.530977	s	0.06786	<1_proved	0	0	in
+   4 F    1.65372   2.76219   2.76219   L,L        3.22829  +0.1891617  +0.8108383   0  0  0.1891617     0.53101        0.06960 <1 proved  -0.409129  -0.486751
+ROW	random3 (star-shaped, n = 7)	4	F	1.653721	2.76219	2.76219	L	L	3.228290	L	0.18916170	0.81083830	0.18916170	0.531010	s	0.06960	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 5 of 5   PREDICTION HOLDS (exact)
+POLY	random3 (star-shaped, n = 7)	7	5	0	5

@@ -1,0 +1,20 @@
+POLY 0.000000,0.000000;1.001000,-0.001000;1.000000,1.000000;0.000000,1.000000;0.666700,0.333300
+n 5  rho 0.292979  g 0.131270  g/rho 0.44805
+a = (0.26206,0.13101) on edge 4 at t = 0.6069   b = (0.26193,-0.00026) on edge 0 at t = 0.2617
+forward arc a -> b : max distance from a 0.292979 = 1.00000 rho, attained at corner 0 (0.0000,0.0000)
+backward arc a -> b: max distance from a 1.140047 = 3.89122 rho, attained at corner 2 (1.0000,1.0000)
+angle(ab, wall of a) 63.381 deg   angle(ab, wall of b) 90.000 deg   angle between the two walls 153.381 deg
+wall of a: corner 4 (0.6667,0.3333) -> corner 0 (0.0000,0.0000), length 0.7454
+wall of b: corner 0 (0.0000,0.0000) -> corner 1 (1.0010,-0.0010), length 1.0010
+orientation counterclockwise
+inscribed squares 1
+  side 0.333966 = 2.54411 g  edges [0, 1, 1, 4]  nearest corner to a 0.4258, to b 0.4051  corners (0.667,-0.001) (1.001,-0.000) (1.001,0.334) (0.667,0.333)
+largest square: nearest polygon corner to each of its corners: [4, 1, 4, 4], at distances ["0.3340", "0.0007", "0.3340", "0.0000"]
+  hub corners 4 (turn -108.4) and 1 (turn 90.1): distance 0.47277 = 1.41563 S;  reach forward 2.544 rho, backward 3.218 rho  => QUALIFIES, so g <= this distance
+  hub corners 1 (turn 90.1) and 4 (turn -108.4): distance 0.47277 = 1.41563 S;  reach forward 4.832 rho, backward 3.417 rho  => QUALIFIES, so g <= this distance
+corners (index: x, y, interior angle on the left side in degrees):
+   0: (    0.0000,    0.0000)  turn   153.38  |a-c| 0.2930  |b-c| 0.2619
+   1: (    1.0010,   -0.0010)  turn    90.11  |a-c| 0.7506  |b-c| 0.7391
+   2: (    1.0000,    1.0000)  turn    89.94  |a-c| 1.1400  |b-c| 1.2431
+   3: (    0.0000,    1.0000)  turn   135.00  |a-c| 0.9076  |b-c| 1.0340
+   4: (    0.6667,    0.3333)  turn  -108.44  |a-c| 0.4524  |b-c| 0.5245

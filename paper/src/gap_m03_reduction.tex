@@ -1,0 +1,492 @@
+% gap_m03_reduction.tex -- main part, Section 3: reach, gap, reduction.
+\section{Reach, gap and the reduction}\label{sec:gap}
+
+Throughout, a \emph{Jordan curve} is the image $J=\gamma(S^1)$ of an injective
+continuous map $\gamma\colon S^1\to\mathbb R^2$; $D$ is the bounded component of
+$\mathbb R^2\setminus J$, and
+\[
+\rho(J)=\max_{x\in\overline D}\operatorname{dist}(x,J)
+\]
+is the inradius. We call $D$ the \emph{interior} of $J$, and write $B(p,r)$
+for the open disc of radius $r$ about $p$. A point $c_0\in D$ with
+$\operatorname{dist}(c_0,J)=\rho(J)$, the centre of a maximal inscribed disc,
+is called an \emph{incentre}; it need not be unique. Two points $a\ne b$ of
+$J$ divide $J$ into two closed arcs $A_1,A_2$ with endpoints $a$ and $b$.
+
+\begin{definition}
+For $a\ne b$ in $J$ put
+\[
+\reach(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-a| .
+\]
+The \emph{gap} of $J$ is
+\[
+g(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reach(a,b)\ge\rho(J)\,\bigr\}.
+\]
+\end{definition}
+
+So $\reach(a,b)\ge r$ means that each of the two arcs from $a$ to $b$ contains a
+point at distance at least $r$ from $a$: neither arc stays in the open disc
+$B(a,r)$. The quantity $\reach(a,b)$ is measured from its first argument $a$
+and is not symmetric in $a$ and $b$; pairs are ordered pairs throughout. The
+word \emph{reach} is used in this paper in this sense only; it is unrelated to
+Federer's reach of a set.
+
+For $r>0$ an ordered pair $(a,b)$ of distinct points of $J$ is an
+\emph{admissible pair at radius $r$} if $\reach(a,b)\ge r$; without mention of
+a radius, $r=\rho(J)$ is meant. So $g(J)$ is the least distance $|a-b|$ over
+the admissible pairs. An admissible pair with $|a-b|<\rho(J)$ is a \emph{neck}
+of $J$, of width $|a-b|$. By Lemma~\ref{lem:basic}(2) below, $J$ has no neck
+exactly when $g(J)=\rho(J)$, and otherwise $g(J)$ is the least width of a
+neck.
+
+The three-point constant of \cite{conj}, written $T$ there, is
+\[
+\Theta(J)=\sup_{a\ne b}\reach(a,b)/|a-b| ;
+\]
+it is a variant of the bounded turning constant of Ahlfors, with the distance
+from $a$ in place of the diameter of the arc.
+
+More generally, for a radius $r>0$ put
+\[
+g_r(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reach(a,b)\ge r\,\bigr\}
+\qquad(\inf\emptyset=+\infty),
+\]
+so that $g=g_\rho$, and $g_r$ is nondecreasing in $r$.
+
+\begin{lemma}\label{lem:basic}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item $\diam J\ge2\rho$.
+\item $0<g(J)\le\rho$, and the infimum is attained.
+\item $g(\lambda J)=\lambda\,g(J)$ for every similarity of ratio $\lambda$.
+\item $g(J)\ge\rho/\Theta(J)$.
+\item For a circle, $g=\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $c_0$ be an incentre. A line through $c_0$ meets
+$J$ on both sides of $c_0$, since $D$ is bounded, in points $p,q$ with
+$|p-c_0|\ge\rho$ and $|q-c_0|\ge\rho$; so $|p-q|\ge2\rho$.
+
+(2) \emph{Upper bound.} Let $a\in J$. By (1) there is a point of $J$ at distance
+at least $\rho$ from $a$ (one of $p,q$), and $J$ is connected, so there is
+$b\in J$ with $|a-b|=\rho$. Both arcs from $a$ to $b$ contain $b$, hence
+$\reach(a,b)\ge\rho$ and $g(J)\le\rho$.
+
+\emph{Positivity.} Suppose $a_n\ne b_n$ in $J$ with $\reach(a_n,b_n)\ge\rho$ and
+$|a_n-b_n|\to0$. Write $a_n=\gamma(s_n)$, $b_n=\gamma(t_n)$. Since $\gamma$ is a
+homeomorphism onto $J$, its inverse is uniformly continuous, so the distance
+between $s_n$ and $t_n$ on $S^1$ tends to $0$. The image of the shorter
+parameter arc from $s_n$ to $t_n$ is one of the two arcs from $a_n$ to $b_n$,
+and by uniform continuity of $\gamma$ its diameter tends to $0$. So
+$\reach(a_n,b_n)\to0$, a contradiction.
+
+\emph{Attained.} Take $a_n\ne b_n$ with $\reach(a_n,b_n)\ge\rho$ and
+$|a_n-b_n|\to g(J)>0$. Pass to a subsequence with $s_n\to s$, $t_n\to t$; then
+$s\ne t$, because $|\gamma(s)-\gamma(t)|=g(J)>0$. The two parameter arcs from $s_n$ to $t_n$ converge to those from $s$
+to $t$, so $\reach(\gamma(s_n),\gamma(t_n))\to\reach(\gamma(s),\gamma(t))$, which
+is therefore at least $\rho$.
+
+(3) is clear. (4) If $\Theta(J)=\infty$ the right-hand side is interpreted as $0$ and
+there is nothing to prove. Otherwise, if $\reach(a,b)\ge\rho$ then
+$\rho\le\reach(a,b)\le\Theta\,|a-b|$. (5) On a circle of radius $\rho$, if
+$|a-b|=d$ then the shorter arc lies in the closed disc of radius $d$ about $a$ and contains
+$b$, so $\reach(a,b)=d$; thus $\reach(a,b)\ge\rho$ exactly when $d\ge\rho$.
+\end{proof}
+
+\begin{remark}
+(4) says that a lower bound for inscribed squares in terms of $g$ is at least as
+strong as one in terms of $\rho/\Theta$. Unlike $\rho/\Theta$, the gap is positive for
+every Jordan curve. Unlike the radius $r^*$ of \cite{conj}, it is not made
+small by a small pocket: a pocket of diameter less than $\rho$ does not
+contribute, however narrow its opening.
+\end{remark}
+
+\subsection{Semicontinuity}\label{sec:semi}
+
+We say that Jordan curves $J_n$ \emph{converge uniformly} to a Jordan curve $J$
+if there are parametrisations $\gamma_n,\gamma\colon S^1\to\mathbb R^2$ of $J_n$
+and $J$ by injective continuous maps with $\gamma_n\to\gamma$ uniformly. This
+is convergence in the Fr\'echet distance of closed curves,
+$\inf\sup|\gamma-\gamma'|$ over pairs of parametrisations.
+
+\begin{lemma}\label{lem:semi}
+Let $J_n\to J$ uniformly. Then
+\begin{enumerate}
+\item $\rho(J_n)\to\rho(J)$;
+\item $\liminf_n g(J_n)\ge g(J)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon_n=\sup|\gamma_n-\gamma|\to0$; every point of $J_n$ is within
+$\varepsilon_n$ of $J$ and conversely.
+
+(1) Let $c_0$ be an incentre of $J$ and $\rho=\rho(J)$. Then
+$\operatorname{dist}(c_0,J_n)\ge\rho-\varepsilon_n$, and for $\varepsilon_n<\rho$
+the straight-line homotopy from $\gamma$ to $\gamma_n$ avoids $c_0$, so $\gamma_n$
+has the same winding number around $c_0$ as $\gamma$. Here we use that $J$ is a
+Jordan curve (for the converse inequality below, that $J_n$ is): by the Jordan curve theorem a point in the interior of a Jordan
+curve has winding number $\pm1$, and a point with non-zero winding number is not
+in the unbounded component of the complement. So $c_0$ lies in the interior of $J_n$. Hence
+$\rho(J_n)\ge\rho-\varepsilon_n$. Conversely let $c_n$ lie in the interior of $J_n$ with
+$\operatorname{dist}(c_n,J_n)=\rho(J_n)$. Then
+$\operatorname{dist}(c_n,J)\ge\rho(J_n)-\varepsilon_n$, and if
+$\varepsilon_n<\rho(J_n)$ the same homotopy shows that $c_n$ lies in the interior of $J$,
+so $\rho(J)\ge\rho(J_n)-\varepsilon_n$. (If $\varepsilon_n\ge\rho(J_n)$ this
+inequality is trivial.)
+
+(2) Let $\lambda=\liminf g(J_n)$ and pass to a subsequence along which
+$g(J_n)\to\lambda$. By Lemma~\ref{lem:basic} there are $s_n\ne t_n$ with
+$a_n=\gamma_n(s_n)$, $b_n=\gamma_n(t_n)$, $|a_n-b_n|=g(J_n)$ and
+$\reach_{J_n}(a_n,b_n)\ge\rho(J_n)$. Pass to a further subsequence with
+$s_n\to s$ and $t_n\to t$.
+
+Suppose $s=t$. The maps $\gamma_n$ converge uniformly, so they are
+equicontinuous; hence the image under $\gamma_n$ of the shorter parameter arc
+from $s_n$ to $t_n$, which is one of the two arcs of $J_n$ from $a_n$ to $b_n$,
+has diameter tending to $0$. Then $\reach_{J_n}(a_n,b_n)\to0$, while
+$\rho(J_n)\to\rho(J)>0$ by (1): a contradiction.
+
+So $s\ne t$. Put $a=\gamma(s)$, $b=\gamma(t)$; then $|a-b|=\lambda$. The two
+parameter arcs from $s_n$ to $t_n$ converge to the two parameter arcs from $s$
+to $t$, and $\gamma_n\to\gamma$ uniformly, so
+$\reach_{J_n}(a_n,b_n)\to\reach_J(a,b)$. With (1) this gives
+$\reach_J(a,b)\ge\rho(J)$, hence $\lambda=|a-b|\ge g(J)$.
+\end{proof}
+
+Write $S(J)$ for the supremum of the sides of the squares inscribed in $J$
+(four corners on $J$, in any order), and $S(J)=0$ if there is none.
+
+\begin{lemma}\label{lem:usc}
+If $J_n\to J$ uniformly and $\limsup S(J_n)=s>0$, then $J$ has an inscribed
+square of side $s$. In particular $S(J)\ge\limsup S(J_n)$.
+\end{lemma}
+
+\begin{proof}
+Since $S(J_n)$ is a supremum, take for each $n$ a square inscribed in $J_n$ of
+side at least $S(J_n)-1/n$. Along a subsequence their sides tend to $s$.
+Let them have corners $\gamma_n(u^1_n),\dots,\gamma_n(u^4_n)$. Pass to a subsequence
+with $u^i_n\to u^i$. The corners converge to $\gamma(u^i)$, and a limit of
+squares of sides tending to $s>0$ is a square of side $s$.
+\end{proof}
+
+\subsection{The reduction}\label{sec:reduction}
+
+\begin{lemma}[Approximation by polygons]\label{lem:polyapprox}
+Every Jordan curve is a uniform limit of simple polygons.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a conformal map of the unit disc onto $D$. By Carath\'eodory's
+theorem $f$ extends to a homeomorphism of the closed disc onto $\overline D$,
+so the maps $f_r(\theta)=f(re^{i\theta})$ are regular analytic embeddings of
+$S^1$ that converge uniformly to a parametrisation of $J$ as $r\to1$. It
+remains to approximate a regular $C^1$ embedding
+$\beta\colon S^1\to\mathbb R^2$ by simple polygons. Let $P_N$ be the polygon
+through the points $\beta(k/N)$, parametrised linearly on each interval
+$[k/N,(k+1)/N]$. Then $\sup|P_N-\beta|$ is at most the oscillation of $\beta$
+on intervals of length $1/N$, which tends to $0$.
+
+The map $P_N$ is injective for large $N$. By regularity there is $\delta>0$
+such that on every parameter interval of length $2\delta$ the tangent of
+$\beta$ stays within $30^\circ$ of a fixed direction, so that $\beta$ and
+$P_N$ restricted to it are graphs over that direction and $P_N$ is injective
+there; two parameters at distance less than $\delta$ lie, for $N>2/\delta$,
+in one such interval together with the break points next to them. Since
+$\beta$ is injective, points at parameter distance at least $\delta$ are at
+distance at least some $\kappa>0$, so they are not identified by $P_N$ once
+$\sup|P_N-\beta|<\kappa/2$. Choosing $r_n\to1$ and then $N_n$ large gives
+simple polygons converging uniformly to $J$.
+\end{proof}
+
+\begin{theorem}\label{thm:reduction}
+Suppose that there is a constant $c>0$ such that every simple polygon $P$ has
+an inscribed square of side at least $c\,g(P)$. Then every Jordan curve $J$
+has an inscribed square, of side at least $c\,g(J)$.
+\end{theorem}
+
+\begin{proof}
+Let $P_n$ be simple polygons converging uniformly to $J$
+(Lemma~\ref{lem:polyapprox}). By hypothesis $S(P_n)\ge c\,g(P_n)$, and by
+Lemma~\ref{lem:semi} $\liminf g(P_n)\ge g(J)>0$. So
+$\limsup S(P_n)\ge c\,g(J)>0$, and Lemma~\ref{lem:usc} gives a square of side
+at least $c\,g(J)$ inscribed in $J$.
+\end{proof}
+
+\begin{remark}
+The argument uses three properties of $g$: it is positive on every Jordan
+curve, it is lower semicontinuous under uniform convergence, and it is defined
+by the curve alone. The inradius has the three properties, but the hypothesis
+of the theorem is false for it (Corollary~\ref{sm:bigpeg}). The form of the
+argument is known; the sources are named after Theorem~\ref{main:A}. In
+\cite{pto} it is stated for grid curves with $i(J)/\sqrt2$ in place of $g$,
+in \cite[p.~346]{matschke-survey} for the inradius with the hypothesis ``at
+least $\varepsilon r$'', and in \cite{devigili} for the bottleneck width,
+where it is formalised in Lean for the conjecture on smooth curves, with the
+approximation of a Jordan curve by smooth ones taken as a hypothesis.
+\end{remark}
+
+\subsection{The conjecture}\label{sec:conj}
+
+We repeat the two conjectures of Section~\ref{sec:intro}.
+
+\begin{restated}{Conjecture~\ref{conj:gap}}
+There is a constant $c>0$ such that every simple polygon $P$ has an inscribed
+square of side at least $c\,g(P)$.
+\end{restated}
+
+\begin{restated}{Conjecture~\ref{conj:sharp} \textup{(sharp form)}}
+Every simple polygon $P$ has an inscribed square of side at least $g(P)$.
+\end{restated}
+
+Conjecture~\ref{conj:gap} implies, by Theorem~\ref{thm:reduction}, that every
+Jordan curve $J$ has an inscribed square of side at least $c\,g(J)$. With
+Lemma~\ref{lem:basic}(4), for $\Theta(J)<\infty$ that side is at least
+$c\,\rho(J)/\Theta(J)$; this is the weak form \cite[Conjecture~2]{conj}
+of the conjecture on the three-point constant, with the constant $c/\Theta$
+there. The constant $1$ in Conjecture~\ref{conj:sharp} is the value at
+which our searches stop (Appendix~\ref{sec:evidence}); we have no example in
+which it is attained and no argument that it is the right one.
+
+The squares that the results of this paper produce are of a particular kind,
+which we name now.
+
+\begin{definition}[Cyclic squares, heights, $r$-large and non-local squares]\label{def:large}
+Let $J$ be a Jordan curve with its positive (counterclockwise) orientation.
+\begin{enumerate}
+\item An inscribed square of $J$ is \emph{inscribed in cyclic order}, for
+short a \emph{cyclic square}, if its corners, taken in their order around the
+square in one of the two senses, follow one another in the positive direction
+along $J$.
+\item Let $Q$ be a cyclic square with corners $p_1,\dots,p_4$ in the positive
+order along $J$, indices modulo $4$. The \emph{short arc} $G_i$ is the closed
+arc of $J$ from $p_{i-1}$ in the positive direction to $p_i$; it contains no
+other corner. The arc $T_i$ is the closed arc from $p_i$ in the positive
+direction through the other three corners to $p_{i-1}$. So $T_i\cup G_i=J$ and
+$G_1\cup\dots\cup G_4=J$.
+\item A \emph{marking} of $Q$ is the choice of a first corner $p_i$, and the
+pair $(Q,i)$ is a \emph{marked square}. Its \emph{height} is
+\[
+h_i(Q)=\max_{x\in T_i}|x-p_i| ,
+\]
+and the \emph{least height} of $Q$ is $\mu(Q)=\min_i h_i(Q)$.
+\item For $r>0$ the square $Q$ is \emph{$r$-large} if $\mu(Q)\ge r$: no arc
+$T_i$ lies in the open disc $B(p_i,r)$.
+\item An inscribed square of $J$, cyclic or not, is \emph{non-local} if it has
+two neighbouring corners which, in one of the two orders, form an admissible
+pair $(a,b)$: both arcs of $J$ between them leave the open disc of radius
+$\rho(J)$ about $a$.
+\end{enumerate}
+The heights, and with them ``$r$-large'', refer to the positive direction
+along $J$; the same definitions with the negative direction are obtained by
+applying them to a mirror image of $J$.
+\end{definition}
+
+The notions ``$\rho$-large'' and ``non-local'' are related as follows: a $\rho$-large cyclic square is
+non-local, and more generally an $r$-large cyclic square with $r\le\rho$ has
+side at least $g_r$ (Lemma~\ref{nb:S}). The converse is not claimed: a
+non-local square is not required to be cyclic, and the definition asks for one
+admissible pair only. In Hugelmeyer's classification of inscribed squares by
+the order of their corners along the curve \cite{hugelmeyer-paths}, the
+cyclic squares are those of types~I and~III (Section~\ref{law:typesec});
+those of type~I are the gracefully inscribed squares of Schwartz
+\cite{schwartz-tri}. The word is not used here in the sense of ``cyclic
+quadrilateral''.
+
+\begin{remark}[Non-local squares]\label{rem:nonlocal}
+For a non-local square of side $s$, with admissible pair $(a,b)$ of
+neighbouring corners, the definition of the gap gives $g(J)\le|a-b|=s$. So
+Conjecture~\ref{conj:sharp} follows from, and is in practice the same as, the
+statement
+\begin{quote}
+every simple polygon has a non-local inscribed square.
+\end{quote}
+This form says what kind of square is claimed to exist. In every polygon we
+examined there is one, and with one exception it is the largest inscribed
+square (floating point, unconfirmed; Appendix~\ref{sec:evidence}); in the
+polygons at which the searches of Appendix~\ref{sec:evidence}
+stop, the largest square is non-local and its side exceeds $g$ by less than one
+per cent, which is why those searches stop at $S/g=1$.
+\end{remark}
+
+\begin{lemma}\label{cls:trivial}
+For all $a\ne b$ in $J$, $\reach(a,b)\ge|a-b|$. Hence every inscribed square of
+side at least $\rho$ is non-local, and if $S\ge\rho$ then $S\ge g$.
+\end{lemma}
+
+\begin{proof}
+The point $b$ belongs to both arcs from $a$ to $b$, so the largest distance from
+$a$ on either arc is at least $|a-b|$. If a square has side $s\ge\rho$, two
+neighbouring corners $a,b$ satisfy $\reach(a,b)\ge s\ge\rho$. The last statement
+holds because $g\le\rho$ (Lemma~\ref{lem:basic}(2)).
+\end{proof}
+
+So Conjecture~\ref{conj:sharp} concerns only curves all of whose inscribed
+squares are smaller than the inradius.
+
+\subsection{Non-local squares do not shrink}
+
+\begin{theorem}\label{str:limit}
+Let Jordan curves $J_n$ converge uniformly to a Jordan curve $J$. If every
+$J_n$ has a non-local inscribed square, then $J$ has a non-local inscribed
+square; its side is at least $g(J)$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma_n\to\gamma$ be the parametrisations. Let $Q_n$ be a non-local
+square inscribed in $J_n$, with corners $\gamma_n(u_n^1),\dots,\gamma_n(u_n^4)$
+in the cyclic order of the square, numbered so that
+$a_n=\gamma_n(u_n^1)$ and $b_n=\gamma_n(u_n^2)$ satisfy
+$\reach_{J_n}(a_n,b_n)\ge\rho(J_n)$. The side of $Q_n$ is
+$s_n=|a_n-b_n|\ge g(J_n)$ by the definition of the gap, and
+$s_n\le\diam J_n$. By Lemma~\ref{lem:semi}, $\liminf g(J_n)\ge g(J)>0$, and
+the diameters are bounded. Pass to a subsequence along which $u_n^i\to u^i$
+for each $i$ and $s_n\to s$; then $s\ge g(J)>0$. The points $\gamma(u^i)$ are
+the limits of the corners, so they are the corners of a square of side $s$
+inscribed in $J$, and $a=\gamma(u^1)$, $b=\gamma(u^2)$ are neighbouring
+corners. Since $|a-b|=s>0$ we have $u^1\ne u^2$, so the two parameter arcs
+from $u_n^1$ to $u_n^2$ converge to the two parameter arcs from $u^1$ to
+$u^2$; with the uniform convergence of $\gamma_n$ this gives
+$\reach_{J_n}(a_n,b_n)\to\reach_J(a,b)$, exactly as in the proof of
+Lemma~\ref{lem:semi}(2). Finally $\rho(J_n)\to\rho(J)$ by
+Lemma~\ref{lem:semi}(1). Hence $\reach_J(a,b)\ge\rho(J)$.
+\end{proof}
+
+The condition $\reach(a,b)\ge\rho$ is a non-strict inequality (each arc is
+asked to leave the open disc, not the closed one), and this is what makes the
+property pass to the limit. The same proof works with
+any radius $\lambda\rho$, $0<\lambda\le1$, in place of $\rho$.
+
+\begin{proposition}[Equivalent forms of the sharp conjecture]\label{str:dense}
+The following are equivalent.
+\begin{enumerate}
+\item Every simple polygon has a non-local inscribed square.
+\item Every Jordan curve has a non-local inscribed square.
+\item Every curve of some class $\mathcal C$ of Jordan curves that is dense for
+uniform convergence has a non-local inscribed square.
+\end{enumerate}
+Each of them implies $S(J)\ge g(J)$ for every Jordan curve $J$. Moreover the set
+of Jordan curves that have no non-local inscribed square is open for uniform
+convergence.
+\end{proposition}
+
+\begin{proof}
+(2) implies (1) and (3). Simple polygons are dense by
+Lemma~\ref{lem:polyapprox}, so (1) is an instance of (3). If (3)
+holds and $J$ is a Jordan curve, take
+$J_n\in\mathcal C$ converging uniformly to $J$ and apply
+Theorem~\ref{str:limit}; this gives (2). A non-local square has side at least
+$g$. Uniform convergence of Jordan curves is convergence for the Fr\'echet
+distance (Section~\ref{sec:semi}), so a set
+is closed as soon as it contains the limits of its convergent sequences; by
+Theorem~\ref{str:limit} the set of curves with a non-local inscribed square is
+closed, and its complement is open.
+\end{proof}
+
+\begin{remark}
+So the sharp form may be attacked on whatever dense class is convenient: simple
+polygons with rational vertices, smooth or real-analytic curves, curves made of
+finitely many circular arcs, curves with finite three-point constant. And a
+counterexample, if there is one, is not an isolated object: every curve
+uniformly close to it is a counterexample, among them simple polygons with
+rational vertices, for which the absence of a non-local square can in principle
+be certified by exact enumeration. This is the sense in which the searches of
+Appendix~\ref{sec:evidence} are meaningful attempts at refutation. Whether such a
+polygon can also be taken without one-parameter families of inscribed squares we have not
+proved, although a small rational perturbation should achieve it.
+\end{remark}
+
+\subsection{The grid form}\label{grid:sec}
+
+A \emph{grid curve} is a Jordan curve that is a union of unit edges of the
+integer grid, and a \emph{scaled grid curve} is $\frac1NJ$ for a grid curve
+$J$ and a positive integer $N$. Grid curves are simple polygons.
+
+\begin{lemma}[Approximation by grid curves]\label{grid:approx}
+Every Jordan curve is a uniform limit of scaled grid curves.
+\end{lemma}
+
+The proof replaces each side of a simple polygon with rational vertices by a
+staircase, the steps being put on the side of the edge that keeps the
+staircases of two neighbouring sides apart; it is given, with an explicit
+bound, in Appendix~\ref{sec:evidence} (Section~\ref{grid:proofs}).
+
+\begin{proposition}[Grid form of the conjecture]\label{grid:equiv}
+Let $c>0$. The following are equivalent.
+\begin{enumerate}
+\item Every simple polygon has an inscribed square of side at least $c\,g$.
+\item Every grid curve has an inscribed square of side at least $c\,g$.
+\item Every grid curve has an inscribed square with lattice corners of side
+at least $c\,g$.
+\item Every Jordan curve has an inscribed square of side at least $c\,g$.
+\end{enumerate}
+Moreover, if every grid curve has a non-local inscribed square, then every
+Jordan curve has one, and $S\ge g$ for every Jordan curve.
+\end{proposition}
+
+\begin{proof}
+(4) implies (1), and (1) implies (2), because polygons are Jordan curves and
+grid curves are simple polygons. (3) implies (2) trivially, and (2) implies
+(3) by \cite[Theorem~2]{pto}: for every square inscribed in a grid curve
+there is an inscribed square with lattice corners whose side is not smaller.
+(2) implies (4): let $J$ be a Jordan curve and $J_k\to J$ scaled grid curves
+(Lemma~\ref{grid:approx}). The quantities $S$ and $g$ are homogeneous of
+degree $1$ (Lemma~\ref{lem:basic}(3)), so $S(J_k)\ge c\,g(J_k)$ by (2); as in
+the proof of Theorem~\ref{thm:reduction}, Lemmas~\ref{lem:semi}
+and~\ref{lem:usc} give an inscribed square of $J$ of side at least
+$c\,g(J)$. For the last statement, the property of having a non-local
+inscribed square is invariant under scaling, and Lemma~\ref{grid:approx} and
+Theorem~\ref{str:limit} apply.
+\end{proof}
+
+In \cite{pto} the corresponding statement for $i(J)/\sqrt2$ is reduced
+further, to grid curves without chords \cite[Theorem~3]{pto}. We have no such
+reduction for $g$: the inequality it would need, that the gap of a piece is
+at least the gap of the curve, fails for an explicit grid curve
+(Section~\ref{grid:proofs}).
+
+\begin{proposition}[computer-assisted]\label{grid:small}
+Each of the $15\,335\,987$ grid curves with at most $16$ cells, counted up to
+rotation and reflection, has $S\ge1.6\,g$, has a $\rho$-large cyclic square
+in each of the two directions, and has a non-local inscribed square.
+\end{proposition}
+
+\begin{proof}
+Programs \file{gridall} and \file{gridall2}, integer and rational
+arithmetic, result files \file{results/gridall/} (curves with at most $15$
+cells) and \file{results/gridall/run2/} (curves with $16$ cells, and the
+checks below). The curves are the boundaries of the polyominoes without
+holes. For each curve the program lists all squares whose four corners are
+lattice points of the curve, encloses $\rho^2$ and $g^2$ between rational
+numbers, and compares; every comparison was decided. The squares tested are
+the lattice squares only. This decides $S$ by \cite[Theorem~2]{pto}, and for
+the other two properties a lattice square that has the property was found on
+every curve. That the lattice squares are all the inscribed squares was also
+checked by machine, against an exact enumeration of the inscribed squares
+over all quadruples of edges, on every curve with at most $10$ cells and on
+$9817$ sampled curves with $11$ to $15$ cells, with no exception
+(\file{run2/lemma_full_1_10.txt}, \file{run2/lemma_samples_11_15.txt}). The
+curves were enumerated by Redelmeier's algorithm and, for at most $15$
+cells, a second time by an independent enumeration (growth cell by cell
+with a canonical form, \file{run2/enum2.txt}); the two agree, in particular
+on the numbers of curves with $11$ to $15$ cells ($16\,094$, $58\,937$,
+$217\,117$, $805\,475$ and $3\,001\,127$). The $11\,230\,003$ curves with
+$16$ cells were obtained by one enumeration (\file{run2/n16.txt}).
+\end{proof}
+
+By \cite[Theorem~4]{pto}, a computer verification by those authors,
+Conjecture~C holds for every grid curve $J$ in a box of side at most $13$;
+for such a curve $S\ge i(J)/\sqrt2\ge\rho\ge g$, so
+Conjecture~\ref{conj:sharp} holds for it. Conjecture~C fails on Devigili's
+grid curve in a $22\times23$ box \cite{devigili-grid}. On that curve
+\file{gridall} confirms $S^2=41$ and $i=10$, and gives $\rho=5$ and
+$4.339393\le g^2\le4.339395$, so that $S/g>3.07$ (certified; for the value of
+$g$ on this curve there is no second, independent computation), a
+$\rho$-large cyclic square in each direction and a non-local square
+(\file{results/gridall/devigili.txt}). These curves are far from the
+polygons on which the conjecture is hard: the curves of
+Proposition~\ref{grid:small} have $g>0.59\,\rho$, and they satisfy even
+$S\ge1.6\,\rho$.
+

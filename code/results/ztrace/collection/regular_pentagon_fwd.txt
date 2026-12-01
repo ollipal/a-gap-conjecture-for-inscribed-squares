@@ -1,0 +1,28 @@
+## regular pentagon [fwd]  n = 5  squares 5 (cyclic 5, families 0)  labellings 20  r = 0.808207964 (r <= rho proved by bridgex), rho <= 0.809421503
+ARC sq0 lab0 threshold 2.2497 r  -> TOP (triangle; t4 < 9.0e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 285 walls 0  type convex (certified at every tube end)
+ARC sq0 lab1 threshold 2.3135 r  -> SQUARE sq1 lab1 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3536]  tubes 190 walls 1  type convex (certified at every tube end)
+ARC sq0 lab2 threshold 2.3135 r  -> SQUARE sq1 lab2 (threshold 2.2497 r)  | reach/r in [2.3535, 2.3535]  tubes 194 walls 1  type convex (certified at every tube end)
+ARC sq0 lab3 threshold 2.2497 r  -> SQUARE sq2 lab3 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3536]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq1 lab0 threshold 2.3135 r  -> TOP (triangle; t4 < 9.4e-5 certified)  | reach/r in [2.3535, 2.3536]  tubes 369 walls 1  type convex (certified at every tube end)
+ARC sq1 lab1 threshold 2.3135 r  -> SQUARE sq0 lab1 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3535]  tubes 190 walls 1  type convex (certified at every tube end)
+ARC sq1 lab2 threshold 2.2497 r  -> SQUARE sq0 lab2 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3535]  tubes 194 walls 1  type convex (certified at every tube end)
+ARC sq1 lab3 threshold 2.2497 r  -> TOP (triangle; t4 < 9.0e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 285 walls 0  type convex (certified at every tube end)
+ARC sq2 lab0 threshold 2.2497 r  -> TOP (triangle; t4 < 9.2e-5 certified)  | reach/r in [2.3535, 2.3536]  tubes 374 walls 1  type convex (certified at every tube end)
+ARC sq2 lab1 threshold 2.2497 r  -> TOP (triangle; t4 < 9.0e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 285 walls 0  type convex (certified at every tube end)
+ARC sq2 lab2 threshold 2.3135 r  -> TOP (triangle; t4 < 9.1e-5 certified)  | reach/r in [2.3535, 2.3536]  tubes 375 walls 1  type convex (certified at every tube end)
+ARC sq2 lab3 threshold 2.3135 r  -> SQUARE sq0 lab3 (threshold 2.2497 r)  | reach/r in [2.3535, 2.3536]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq3 lab0 threshold 2.3135 r  -> SQUARE sq4 lab1 (threshold 2.2497 r)  | reach/r in [2.3535, 2.3536]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq3 lab1 threshold 2.2497 r  -> TOP (triangle; t4 < 8.9e-5 certified)  | reach/r in [2.3535, 2.3537]  tubes 367 walls 1  type convex (certified at every tube end)
+ARC sq3 lab2 threshold 2.2497 r  -> TOP (triangle; t4 < 9.0e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 285 walls 0  type convex (certified at every tube end)
+ARC sq3 lab3 threshold 2.3135 r  -> SQUARE sq4 lab0 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3536]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq4 lab0 threshold 2.3135 r  -> SQUARE sq3 lab3 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3537]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq4 lab1 threshold 2.2497 r  -> SQUARE sq3 lab0 (threshold 2.3135 r)  | reach/r in [2.3535, 2.3536]  tubes 191 walls 1  type convex (certified at every tube end)
+ARC sq4 lab2 threshold 2.2497 r  -> TOP (triangle; t4 < 8.9e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 285 walls 0  type convex (certified at every tube end)
+ARC sq4 lab3 threshold 2.3135 r  -> TOP (triangle; t4 < 9.1e-5 certified)  | reach/r in [2.3535, 2.3535]  tubes 373 walls 1  type convex (certified at every tube end)
+ends: 20 labellings: 10 end at a labelled square (5 arcs square-square, 0 of the ends at the same square), 10 at the top, 0 undecided; symmetry failures 0
+bridgex: T = 0, B = 0; r-small labellings here: 0 (agrees); parity T = B: holds
+level 1: T(r) = 0 = number of r-small labellings whose arc ends outside the r-small labellings: every such arc crosses the bridged graph exactly once and NO other arc of Z crosses it (certified, given the exact count T)
+swallowed arcs (by start labelling): 
+SATURATION (level 1, square-ended arcs only): nothing swallowed: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+  not certified: that no arc without a square end (triangle-triangle arcs, closed curves) meets the raised part of the loop
+time 0.2 s

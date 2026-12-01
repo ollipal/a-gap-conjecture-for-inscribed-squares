@@ -1,0 +1,24 @@
+VALIDATION: 3-4-5 triangle, rho enclosure contains 1: true.  Triangle (0,0),(4,0),(1,3): squares 3 (want 3), families 0 (want 0), cyclic 3 (want 3), base square of side 12/7 found: true, its forward squared thresholds = {576, 522, 400, 720}/49: true  => PASS
+== fold run2_best, pull = arc.  The bracket is found in FLOATING point; its two ends are decided EXACTLY below.
+start (EXACT): 198 vertices, squares 57, cyclic 33; forward carrier side 10.398145 (absolute), edges [7, 80, 130, 183], labelling m_1, threshold vertex v165 at 30.613796 (absolute); arc T_1 has 125 vertices
+FLOATING scan (proposal): t, phi_fwd, squares
+   t 0.0005000  phi 3.008973  squares 61  JUMP
+   t 0.0002500  phi 3.008706  squares 61  JUMP
+   t 0.0001250  phi 3.008543  squares 63  JUMP
+   t 0.0000625  phi 3.002231  squares 61  JUMP
+   t 0.0000313  phi 2.999271  squares 61  JUMP
+   t 0.0000156  phi 2.996905  squares 59  JUMP
+   t 0.0000078  phi 2.996748  squares 59  JUMP
+   t 0.0000039  phi 1.422348  squares 57
+   t 0.0000059  phi 2.996709  squares 59  JUMP
+   t 0.0000049  phi 1.422347  squares 57
+   t 0.0000054  phi 1.422346  squares 57
+   t 0.0000056  phi 1.422346  squares 57
+   t 0.0000057  phi 1.422345  squares 57
+floating bracket of the jump: t in (0.0000057, 0.0000059]
+EXACT, start:
+   start: 198 vertices, inscribed squares 57, families 0, cyclic 33 (EXACT); rho in [21.523382415, 21.523403939] (PROVED); 371 s
+   forward: phi in [1.4223492, 1.4223506] (exact threshold, proved rho); carrier side 0.48311 rho, edges [7, 80, 130, 183], labelling m_1, threshold vertex v165; second square: theta ratio 0.79890, side 0.73650 rho, edges [124, 139, 151, 178]
+   backward: phi in [1.8968660, 1.8968679] (exact threshold, proved rho); carrier side 0.48311 rho, edges [7, 80, 130, 183], labelling m_1, threshold vertex v90; second square: theta ratio 0.75701, side 0.79508 rho, edges [124, 139, 173, 189]
+EXACT, lower end t_lo = 0.0000057 (polygon as printed in results/flooranat/run2/fold_run2best_arc_lo.poly):
+STOPPED by hand at 17:56 before the exact check of the lower and upper ends finished (machine load 200 to 270): the fold of run2_best is UNDECIDED; only the start line above is exact.

@@ -1,0 +1,65 @@
+VALIDATION
+  n=1: Redelmeier fixed 1, simple boundary 1, free 1; growth+flood fixed 1, hole-free 1 (of which pinched 0), free 1; from memory (OEIS A001168, A000104, unverified): 1 1
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=2: Redelmeier fixed 2, simple boundary 2, free 1; growth+flood fixed 2, hole-free 2 (of which pinched 0), free 1; from memory (OEIS A001168, A000104, unverified): 2 1
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=3: Redelmeier fixed 6, simple boundary 6, free 2; growth+flood fixed 6, hole-free 6 (of which pinched 0), free 2; from memory (OEIS A001168, A000104, unverified): 6 2
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=4: Redelmeier fixed 19, simple boundary 19, free 5; growth+flood fixed 19, hole-free 19 (of which pinched 0), free 5; from memory (OEIS A001168, A000104, unverified): 19 5
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=5: Redelmeier fixed 63, simple boundary 63, free 12; growth+flood fixed 63, hole-free 63 (of which pinched 0), free 12; from memory (OEIS A001168, A000104, unverified): 63 12
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=6: Redelmeier fixed 216, simple boundary 216, free 35; growth+flood fixed 216, hole-free 216 (of which pinched 0), free 35; from memory (OEIS A001168, A000104, unverified): 216 35
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=7: Redelmeier fixed 760, simple boundary 756, free 107; growth+flood fixed 760, hole-free 756 (of which pinched 0), free 107; from memory (OEIS A001168, A000104, unverified): 760 107
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=8: Redelmeier fixed 2725, simple boundary 2684, free 363; growth+flood fixed 2725, hole-free 2684 (of which pinched 0), free 363; from memory (OEIS A001168, A000104, unverified): 2725 363
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=9: Redelmeier fixed 9910, simple boundary 9638, free 1248; growth+flood fixed 9910, hole-free 9638 (of which pinched 0), free 1248; from memory (OEIS A001168, A000104, unverified): 9910 1248
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  n=10: Redelmeier fixed 36446, simple boundary 34930, free 4460; growth+flood fixed 36446, hole-free 34930 (of which pinched 0), free 4460; from memory (OEIS A001168, A000104, unverified): 36446 4460
+  [ok] two enumerations agree (fixed, simple, free)
+  [ok] hole-free implies no pinch point
+  [ok] agrees with the values from memory
+  by hand: free hole-free polyominoes n=1..5 are 1, 1, 2, 5, 12 (monomino; domino; I3, L3; I, L, T, S, O; the 12 pentominoes)
+    cells 1 perim 4 | lattice squares 1 cyclic 1 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 2 theta_b^2 2 both 2 | max reach^2 1 | i(J) 1 | poly 0,0;1,0;1,1;0,1 | cells [(0, 0)]
+  [ok] unit square: 1 lattice square, S^2 = 1, rho^2 = 1/4 exact, g^2 = 1/4 exact, cyclic 1
+  [ok] unit square: theta_f^2 = theta_b^2 = 2 (the far corner), reach^2 = 1
+    cells 2 perim 6 | lattice squares 2 cyclic 2 | S^2 1 | rho^2 [0.250000000,0.250000000] exact | g^2 [0.250000000,0.250000000] exact | max theta_f^2 2 theta_b^2 2 both 2 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;0,1 | cells [(0, 0), (1, 0)]
+  [ok] 2 x 1 rectangle: 2 lattice squares, S^2 = 1, rho^2 = 1/4 exact, g^2 = 1/4 exact
+    cells 3 perim 8 | lattice squares 4 cyclic 4 | S^2 2 | rho^2 [0.343145118,0.343147315] | g^2 [0.343145081,0.343147315] | max theta_f^2 5 theta_b^2 5 both 5 | max reach^2 2 | i(J) 1 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  [ok] L-tromino: 4 lattice squares, S^2 = 2; rho^2 = 6 - 4 sqrt2 (root of x^2 - 12x + 4) lies in the enclosure, width < 1e-5
+    cells 5 perim 12 | lattice squares 11 cyclic 11 | S^2 5 | rho^2 [0.500000000,0.500000000] exact | g^2 [0.499999730,0.500000000] | max theta_f^2 10 theta_b^2 10 both 10 | max reach^2 5 | i(J) 1 | poly 1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1 | cells [(0, 1), (1, 0), (1, 1), (1, 2), (2, 1)]
+  [ok] plus: S^2 = 5, rho^2 = 1/2 exact, g^2 in an enclosure of width < 1e-5 with upper end 1/2 (the breakpoints are irrational)
+    cells 4 perim 8 | lattice squares 2 cyclic 2 | S^2 4 | rho^2 [1.000000000,1.000000000] exact | g^2 [1.000000000,1.000000000] exact | max theta_f^2 8 theta_b^2 8 both 8 | max reach^2 4 | i(J) 2 | poly 0,0;2,0;2,2;0,2 | cells [(0, 0), (0, 1), (1, 0), (1, 1)]
+  [ok] 2 x 2 square: rho^2 = 1 exact, S^2 = 4, 2 lattice squares (the 2 x 2 and the sqrt2 diamond; the centre is not on the curve), g = rho
+    cells 9 perim 12 | lattice squares 3 cyclic 3 | S^2 9 | rho^2 [2.250000000,2.250000000] exact | g^2 [2.249998704,2.250000000] | max theta_f^2 18 theta_b^2 18 both 18 | max reach^2 9 | i(J) 3 | poly 0,0;3,0;3,3;0,3 | cells [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+  [ok] 3 x 3 square: rho^2 = 9/4 exact, S^2 = 9
+  against exact::inscribed_squares / enclose_rho on all 56 curves with n <= 6: isolated squares listed there 401
+  [ok] every square listed by exact::inscribed_squares has lattice corners and is in the lattice list
+  [ok] a lattice square missing from that list occurs only when it reports sliding families
+  [ok] no isolated square is larger than the largest lattice square
+  [ok] rho enclosure meets the enclosure of exact::enclose_rho (interval ends compared as decimals)
+VALIDATION PASSED
+
+real	0m9.625s
+user	0m7.261s
+sys	0m0.022s

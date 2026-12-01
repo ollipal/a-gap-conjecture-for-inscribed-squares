@@ -1,0 +1,9 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON P(40)  vertices 13  squares 1  sliding families 0
+  Area = 204198.500000 (exact rational)   rho in [120.891409312, 120.891530204] (proved)   Area/(pi rho^2) = 4.4475
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    0.27346   3.26046   3.26046   L,L        3.21320  +0.2840025  +0.7159975   0  0  0.2840025     1.26309        0.11882 <1 proved  +0.276907  -0.290353
+ROW	P(40)	0	F	0.273460	3.26046	3.26046	L	L	3.213204	L	0.28400251	0.71599749	0.28400251	1.263089	L	0.11882	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 1 of 1   PREDICTION HOLDS (exact)
+POLY	P(40)	13	1	0	1

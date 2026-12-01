@@ -1,0 +1,59 @@
+VALIDATION lib (triangle (0,0),(6,0),(2,3): exactly 3 squares, side^2 = 4, 8100/1849, 4212/961, no family): got 3 squares, side^2 ["4212/961", "8100/1849", "4"], 0 families -> PASS
+ROOM pent2: 5 vertices, 1 inscribed squares, 0 families; rho in [1.0432557,1.0432567] (PROVED, relative 1e-6); c0 = (3.190878789,1.046414641) (floating-point proposal, rational), depth of c0 / rho_lo = 1.000000000 (exact depth; VALIDATION c0: depth >= (1 - 1e-6) rho_lo PASS)
+deformations: 16; grid 200 steps, bisection depth 8, rho every 20 steps (eps 1e-4), threads 12
+grid done in 50 s
+bisection done at 86 s
+SUMMARY	name	n_final	times	not_simple	rho_ok	family_times	squares	transit/birth/death/unpaired(big unpaired)	even_total_times	windows	widest window (s0/rho)	total silent width/rho	N odd throughout	(i) odd always	(i) parity changes	(i) at t=1	(ii) odd always	(ii) parity changes	(ii) at t=1
+VALIDATION t=0 (pent2_c0_c_Lcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.36e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c0_c_Lcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c0_w20_tracecorr exactly: true; filed: 1 squares, 0 families, phi 3.422/3.422, cyclic/big/large_f/large_b (1, 1, 1, 1); got: 1 squares, 0 families, phi 3.42200/3.42200, cyclic/big/large_f/large_b (1, 1, 1, 1) -> PASS
+SUMMARY	pent2_c0_c_Lcorr_WIDEN	9	217	0	11/11	0	1..1	1/0/0/2(2)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	true	0	1
+VALIDATION t=0 (pent2_c0_n_normalcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 2.36e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c0_n_normalcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c0_w20_corridor exactly: true; filed: 1 squares, 0 families, phi 3.41711/3.41711, cyclic/big/large_f/large_b (1, 1, 1, 1); got: 1 squares, 0 families, phi 3.41711/3.41711, cyclic/big/large_f/large_b (1, 1, 1, 1) -> PASS
+SUMMARY	pent2_c0_n_normalcorr_WIDEN	9	225	0	11/11	0	1..3	1/1/1/0(0)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	true	0	1
+VALIDATION t=0 (pent2_c0_e_bent_SCALE): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c0_e_bent_SCALE): P_1 equals the filed polygon pent2_sq0_c0_w20_bent exactly: true; filed: 13 squares, 0 families, phi 3.2722/3.2722; got: 13 squares, 0 families, phi 3.27217/3.27217, cyclic/big/large_f/large_b (11, 3, 6, 6) -> PASS
+SUMMARY	pent2_c0_e_bent_SCALE	15	261	119	6/6	0	1..13	4/0/0/4(4)	0	INVALID(not simple)	(1.105240,1.724786) w=0.619546	0.619546	true	true	0	1	false	1	0
+VALIDATION t=0 (pent2_c0_e_bent_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c0_e_bent_WIDEN): P_1 equals the filed polygon pent2_sq0_c0_w20_bent exactly: true; filed: 13 squares, 0 families, phi 3.2722/3.2722; got: 13 squares, 0 families, phi 3.27217/3.27217, cyclic/big/large_f/large_b (11, 3, 6, 6) -> PASS
+SUMMARY	pent2_c0_e_bent_WIDEN	15	233	0	11/11	0	1..17	2/7/1/4(4)	0	2	(1.105240,1.724786) w=0.619546	0.989687	true	true	0	1	false	1	0
+VALIDATION t=0 (pent2_c1_c_Lcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 1.02e-12 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c1_c_Lcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c1_w20_tracecorr exactly: true; filed: 3 squares, 0 families, phi 3.3775/3.37478, cyclic/big/large_f/large_b (3, 3, 3, 3); got: 3 squares, 0 families, phi 3.37750/3.37478, cyclic/big/large_f/large_b (3, 3, 3, 3) -> PASS
+SUMMARY	pent2_c1_c_Lcorr_WIDEN	9	217	0	11/11	0	1..3	1/1/0/2(2)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	3	false	1	0
+VALIDATION t=0 (pent2_c1_n_normalcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 1.02e-12 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c1_n_normalcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c1_w20_corridor exactly: true; filed: 3 squares, 0 families, phi 3.50097/3.52781, cyclic/big/large_f/large_b (3, 3, 3, 3); got: 3 squares, 0 families, phi 3.50097/3.52781, cyclic/big/large_f/large_b (3, 3, 3, 3) -> PASS
+SUMMARY	pent2_c1_n_normalcorr_WIDEN	9	217	0	11/11	0	1..3	2/1/0/0(0)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	3	true	0	1
+VALIDATION t=0 (pent2_c1_e_bent_SCALE): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c1_e_bent_SCALE): P_1 equals the filed polygon pent2_sq0_c1_w20_bent exactly: true; filed: 33 squares, 0 families, phi 3.3142/3.3142; got: 33 squares, 0 families, phi 3.31423/3.31423, cyclic/big/large_f/large_b (23, 9, 19, 19) -> PASS
+SUMMARY	pent2_c1_e_bent_SCALE	19	324	138	5/5	0	1..33	6/3/0/10(10)	0	INVALID(not simple)	(1.105240,1.724786) w=0.619546	0.619546	true	false	2	3	false	2	1
+VALIDATION t=0 (pent2_c1_e_bent_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c1_e_bent_WIDEN): P_1 equals the filed polygon pent2_sq0_c1_w20_bent exactly: true; filed: 33 squares, 0 families, phi 3.3142/3.3142; got: 33 squares, 0 families, phi 3.31423/3.31423, cyclic/big/large_f/large_b (23, 9, 19, 19) -> PASS
+SUMMARY	pent2_c1_e_bent_WIDEN	19	257	0	11/11	0	1..35	5/16/1/6(4)	0	3	(1.105240,1.724786) w=0.619546	0.954618	true	false	2	3	false	2	1
+VALIDATION t=0 (pent2_c2_c_Lcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.30e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c2_c_Lcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c2_w20_tracecorr exactly: true; filed: 7 squares, 0 families, phi 3.52253/3.52849, cyclic/big/large_f/large_b (5, 3, 4, 4); got: 7 squares, 0 families, phi 3.52253/3.52849, cyclic/big/large_f/large_b (5, 3, 4, 4) -> PASS
+SUMMARY	pent2_c2_c_Lcorr_WIDEN	9	217	0	11/11	0	1..9	1/4/0/2(2)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	false	1	0
+VALIDATION t=0 (pent2_c2_n_normalcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 3.30e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c2_n_normalcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c2_w20_corridor exactly: true; filed: 5 squares, 0 families, phi 3.60478/3.61136, cyclic/big/large_f/large_b (5, 3, 4, 4); got: 5 squares, 0 families, phi 3.60478/3.61136, cyclic/big/large_f/large_b (5, 3, 4, 4) -> PASS
+SUMMARY	pent2_c2_n_normalcorr_WIDEN	9	217	0	11/11	0	1..7	1/3/1/0(0)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	3	true	0	1
+VALIDATION t=0 (pent2_c2_e_bent_SCALE): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c2_e_bent_SCALE): P_1 equals the filed polygon pent2_sq0_c2_w20_bent exactly: true; filed: 37 squares, 0 families, phi 3.3121/3.3121; got: 37 squares, 0 families, phi 3.31213/3.31213, cyclic/big/large_f/large_b (23, 9, 23, 23) -> PASS
+SUMMARY	pent2_c2_e_bent_SCALE	19	342	172	3/3	0	1..43	8/2/3/8(8)	0	INVALID(not simple)	(1.029794,1.724786) w=0.694992	0.748067	true	false	4	5	false	2	1
+VALIDATION t=0 (pent2_c2_e_bent_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c2_e_bent_WIDEN): P_1 equals the filed polygon pent2_sq0_c2_w20_bent exactly: true; filed: 37 squares, 0 families, phi 3.3121/3.3121; got: 37 squares, 0 families, phi 3.31213/3.31213, cyclic/big/large_f/large_b (23, 9, 23, 23) -> PASS
+SUMMARY	pent2_c2_e_bent_WIDEN	19	257	0	11/11	0	1..43	4/21/3/4(2)	0	3	(1.029794,1.724786) w=0.694992	0.954759	true	true	0	5	true	0	1
+VALIDATION t=0 (pent2_c3_c_Lcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 5.99e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c3_c_Lcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c3_w20_tracecorr exactly: true; filed: 1 squares, 0 families, phi 3.51393/3.59636, cyclic/big/large_f/large_b (1, 1, 1, 1); got: 1 squares, 0 families, phi 3.51393/3.59636, cyclic/big/large_f/large_b (1, 1, 1, 1) -> PASS
+SUMMARY	pent2_c3_c_Lcorr_WIDEN	9	217	0	11/11	0	1..3	1/1/0/2(2)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	true	0	1
+VALIDATION t=0 (pent2_c3_n_normalcorr_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 5.99e-11 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c3_n_normalcorr_WIDEN): P_1 equals the filed polygon pent2_sq0_c3_w20_corridor exactly: true; filed: 3 squares, 0 families, phi 3.5801/3.56488, cyclic/big/large_f/large_b (3, 3, 3, 3); got: 3 squares, 0 families, phi 3.58010/3.56488, cyclic/big/large_f/large_b (3, 3, 3, 3) -> PASS
+SUMMARY	pent2_c3_n_normalcorr_WIDEN	9	217	0	11/11	0	1..3	2/1/0/0(0)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	3	true	0	3
+VALIDATION t=0 (pent2_c3_e_bent_SCALE): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c3_e_bent_SCALE): P_1 equals the filed polygon pent2_sq0_c3_w20_bent exactly: true; filed: 15 squares, 0 families, phi 3.0575/3.0575; got: 15 squares, 0 families, phi 3.05753/3.05753, cyclic/big/large_f/large_b (13, 1, 8, 8) -> PASS
+SUMMARY	pent2_c3_e_bent_SCALE	15	273	134	5/5	0	1..15	2/1/1/6(6)	0	INVALID(not simple)	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	false	1	0
+VALIDATION t=0 (pent2_c3_e_bent_WIDEN): P_0 = M with the jambs as vertices must have exactly M's one square: 1 squares, 0 families, side^2 relative difference to M's square 0.00e0 (the jambs are 9-decimal points, not exactly on the wall) -> PASS
+VALIDATION t=1 (pent2_c3_e_bent_WIDEN): P_1 equals the filed polygon pent2_sq0_c3_w20_bent exactly: true; filed: 15 squares, 0 families, phi 3.0575/3.0575; got: 15 squares, 0 families, phi 3.05753/3.05753, cyclic/big/large_f/large_b (13, 1, 8, 8) -> PASS
+SUMMARY	pent2_c3_e_bent_WIDEN	15	281	0	11/11	0	1..17	6/6/2/6(2)	0	1	(0.707107,1.724786) w=1.017678	1.017678	true	true	0	1	false	1	0
+total 88 s
+
+real	1m28.105s
+user	11m8.416s
+sys	0m2.467s

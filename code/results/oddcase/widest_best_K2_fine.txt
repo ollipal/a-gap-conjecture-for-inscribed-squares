@@ -1,0 +1,22 @@
+== widest_best_K2 fwd: n 30  rho 111.710603  r/rho 0.999  g/rho 0.0069  perimeter 4326.8 g  grid 45216  samples/edge 100
+   squares: uncrossed 5 (crossed 2)
+   labelings (s small, g gap-local, U both arcs reach r, * below the raised loop): 0:1.4237g[UUgU] 1:1.2049g[UgUg] 2:1.0576g[s*ggg] 3:1.0027g[UgUg] 4:1.0010g[UgUg]
+   r-large squares 4 of 5;  small labelings B 1
+   Z above first exit: points 420151, arcs 3087, loose ends: square 16 bottom 1 top 233 unexplained 5088
+   arcs attached to the bridged loop (first round) 1 ; after saturation 1 (rounds 1)
+      arc (bridge): points 1, x1 in [5.498,5.498], max lambda 2.101 of 30, farthest point of its loop arcs 1.000 rho, a >= 1.0527 g, b >= 1.0526 g, max b/a 1.0000; nearest the loop: corners on sides 5,5,7,7, a 1.0527 g, b/a 1.0000 (two walls at 0.00 degrees: 1 - 2 sin(alpha/2) = 1.0000); ends: [x1 5.4981, 1.5998 above first exit, a 1.0527 g, b/a 0.99996] UNEXPLAINED, [x1 5.4981, 1.5998 above first exit, a 1.0527 g, b/a 0.99996] bridge
+   raised loop: 1 of 45216 grid points raised; farthest point of a loop arc 1.000 rho; two loop arcs cover the curve: first exit false / raised false
+   least possible largest mass of a loop arc (should be < 0.5): first exit 0.0447 / raised 0.0447
+   labelings below the raised loop 1 (parity ODD; includes 0 at squares missing from the list); squares with none below it 4, sides 1.0010 g .. 1.4237 g; ambiguous at grid resolution 0
+   VERDICT widest_best_K2 fwd: UNRESOLVED (an arc of K has an unexplained end)
+== widest_best_K2 rev: n 30  rho 111.710603  r/rho 0.999  g/rho 0.0069  perimeter 4326.8 g  grid 45339  samples/edge 100
+   squares: uncrossed 5 (crossed 2)
+   labelings (s small, g gap-local, U both arcs reach r, * below the raised loop): 0:1.4237g[UgUU] 1:1.2049g[UgUg] 2:1.0576g[s*ggg] 3:1.0027g[UgUg] 4:1.0010g[U*gUg]
+   r-large squares 4 of 5;  small labelings B 1
+   Z above first exit: points 399026, arcs 2464, loose ends: square 17 bottom 1 top 183 unexplained 3776
+   arcs attached to the bridged loop (first round) 1 ; after saturation 1 (rounds 1)
+      arc (bridge): points 23067, x1 in [20.009,21.402], max lambda 3.991 of 30, farthest point of its loop arcs 1.993 rho, a >= 1.0010 g, b >= 1.0000 g, max b/a 1.0000; nearest the loop: corners on sides 21,21,23,23, a 1.0527 g, b/a 1.0000 (two walls at 0.00 degrees: 1 - 2 sin(alpha/2) = 1.0000); ends: [x1 20.0091, 2.5955 above first exit, a 1.0010 g, b/a 0.99998] square 4 (side 1.0010 g, corner 0), [x1 21.4017, 0.5031 above first exit, a 1.0527 g, b/a 0.99996] bridge
+   raised loop: 23067 of 45339 grid points raised; farthest point of a loop arc 1.993 rho; two loop arcs cover the curve: first exit false / raised false
+   least possible largest mass of a loop arc (should be < 0.5): first exit 0.0451 / raised 0.0463
+   labelings below the raised loop 2 (parity even; includes 0 at squares missing from the list); squares with none below it 3, sides 1.0027 g .. 1.4237 g; ambiguous at grid resolution 0
+   VERDICT widest_best_K2 rev: trapezoid-free raised loop exists (numerically)

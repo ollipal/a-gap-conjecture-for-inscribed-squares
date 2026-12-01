@@ -1,0 +1,71 @@
+% gap_notation.tex -- last appendix: notation and terminology.
+\section{Notation and terminology}\label{app:notation}
+
+This appendix lists the symbols and terms that are used throughout the paper,
+with the place where each is defined. Symbols that occur in one proof or one
+subsection only are defined where they are used and are not listed.
+
+{\small
+\begin{longtable}{@{}p{3.3cm}p{8.2cm}p{3.1cm}@{}}
+\toprule
+Symbol or term & Meaning & Defined in\\
+\midrule
+\endhead
+$J$, $\gamma$, $D$ & Jordan curve; an injective continuous parametrisation by $S^1=\mathbb R/\mathbb Z$, positively oriented where an orientation matters; the interior of $J$ & Section~\ref{sec:gap}\\
+$[x,y]$, $y-x$ & the parameter arc from $x$ counterclockwise to $y$, and its length in $[0,1)$ & Section~\ref{sec:elem}\\
+$B(a,r)$, $\cl B(a,r)$ & open and closed disc & Section~\ref{sec:nobottle}\\
+$\rho(J)$ & inradius: the largest distance from a point of $\cl D$ to $J$ & Section~\ref{sec:gap}\\
+interior & the bounded component $D$ of the complement of $J$ & Section~\ref{sec:gap}\\
+corner, vertex & points of a square or special trapezoid; points of a polygon & Section~\ref{sec:elem}\\
+incentre $c_0$ & centre of a maximal inscribed disc, $\operatorname{dist}(c_0,J)=\rho$; it need not be unique & Section~\ref{sec:gap}\\
+$\reach(a,b)$ & the smaller, over the two arcs from $a$ to $b$, of the largest distance from $a$ on the arc; measured from the first point, not symmetric & Section~\ref{sec:gap}\\
+admissible pair (at radius $r$) & ordered pair $(a,b)$ with $\reach(a,b)\ge r$; $r=\rho$ if no radius is named & Section~\ref{sec:gap}\\
+$g(J)$, $g_r(J)$ & gap: least $|a-b|$ over the admissible pairs (at radius $r$); $g=g_\rho$ & Section~\ref{sec:gap}\\
+neck & admissible pair with $|a-b|<\rho$; its width is $|a-b|$; no neck means $g=\rho$ & Section~\ref{sec:gap}\\
+$\Theta(J)$ & three-point constant $\sup\reach(a,b)/|a-b|$ & Section~\ref{sec:gap}\\
+converge uniformly & convergence of Jordan curves in the Fr\'echet distance & Section~\ref{sec:semi}\\
+$S(J)$ & supremum of the sides of the inscribed squares, corners in any order & Section~\ref{sec:semi}\\
+cyclic square & square inscribed in cyclic order & Definition~\ref{def:large}\\
+$G_i$, $T_i$ & short arc from $p_{i-1}$ to $p_i$; arc from $p_i$ through the other three corners to $p_{i-1}$ & Definition~\ref{def:large}\\
+marking, marked square $(Q,i)$ & a cyclic square $Q$ with a choice of first corner $p_i$ & Definition~\ref{def:large}\\
+height $h_i(Q)$ & $\max_{x\in T_i}|x-p_i|$ & Definition~\ref{def:large}\\
+least height $\mu(Q)$ & $\min_ih_i(Q)$ & Definition~\ref{def:large}\\
+$r$-large & $\mu(Q)\ge r$ & Definition~\ref{def:large}\\
+$r$-small marking & $h_i(Q)<r$ & Section~\ref{sec:law}\\
+non-local square & inscribed square with two neighbouring corners that form an admissible pair & Definition~\ref{def:large}\\
+$\phi(J)$ & $\sup_Q\mu(Q)/\rho(J)$ over the cyclic squares $Q$ & Definition~\ref{def:large}\\
+$h_i^\pm$, $\mu^\pm$, $\phi^\pm$ & the same for the positive and the negative direction along $J$ & Definition~\ref{def:large}\\
+cyclic quadruple, $t_1,\dots,t_4$ & four parameters in counterclockwise order, and their parameter lengths, $t_1+\dots+t_4=1$ & Section~\ref{sec:elem}\\
+special trapezoid & cyclic quadruple with distances $(a,a,a,b,e,e)$, $a>b$; its size is $1-t_4$ & Section~\ref{sec:elem}\\
+$d_{ij}$, $f$, $F$, $O$ & the distances $|x_i-x_j|$; the six distances; the map whose zeros have $f=(a,a,a,b,e,e)$; the quadruples of distinct points, no three on a line & Section~\ref{el:notation}\\
+loop, $\ell$ & a generator of the fundamental group of the cylinder of pairs; the loop $x\mapsto(x,x+\ell(x))$ & Section~\ref{sec:elem}\\
+on, below, above $\ell$; loop arc & a quadruple with $x_4-x_1$ equal to, less than, greater than $\ell(x_1)$; the arc $\gamma([t,t+\ell(t)])$ & Section~\ref{sec:elem}\\
+$\cP_n$, $B_n$, (Z1)--(Z3) & the space of simple $n$-gons; a closed nowhere dense subset outside which every polygon is in general position (Theorem~\ref{el:generic}); the conditions of general position (Definition~\ref{el:gp}) & Section~\ref{sec:elem}\\
+$Z$, $\mathit{Sq}$ & the sets of special trapezoids and of marked squares of a polygon & Section~\ref{sec:elem}\\
+$a_i(Q)$, $\sigma$ & the parameter length $1-t_{i-1}$ of the marking $(Q,i)$; the function $x_4-x_1-\ell(x_1)$ on $Z\cup\mathit{Sq}$ & Section~\ref{sec:elem}\\
+outside the loop & a cyclic square with $a_i(Q)>\ell(y_i)$ for all four $i$ & Section~\ref{sec:law}\\
+$T_\ell$, $B_\ell$ & numbers of special trapezoids on the loop $\ell$ and of marked squares below it & Section~\ref{sec:elem}\\
+$\tau_r(t)$, $(X_r)$ & first exit from the disc of radius $r$ about $\gamma(t)$; the condition that the curve leaves the closed disc at once & Section~\ref{sec:nobottle}\\
+$E(p)$, $\ell^*$, $I^E(p)$, $I^*(p)$, $e^*(p)$ & first exit point of $p=\gamma(t)$; the upper semicontinuous envelope of $\ell=\tau_r-t$; the arcs from $p$ to $E(p)$ and to $e^*(p)=\gamma(t+\ell^*(t))$ & Section~\ref{sec:nobottle}\\
+jump point, dip, bridge & a point $p$ with $I^*(p)\ne I^E(p)$; the arc from $E(p)$ to $e^*(p)$; the pairs $(p,q)$ with $q$ in the dip & Section~\ref{sec:nobottle}\\
+bridge trapezoid & special trapezoid with first corner a jump point $p$ and last corner strictly inside the dip of $p$ & Section~\ref{sec:nobottle}\\
+$T(r)$, $T^\pm(r)$ & number of bridge trapezoids at radius $r$ (in the positive and the negative direction) & Section~\ref{sec:law}\\
+$N$, $N_{\rm large}(r)$, $N_{\rm small}(r)$ & numbers of cyclic squares, of $r$-large cyclic squares and of $r$-small markings & Section~\ref{sec:law}\\
+(G2)--(G4) & general position of the radius & Section~\ref{sec:law}\\
+type~I, type~III; $T_{\rm I}$, $T_{\rm III}$ & cyclic square or special trapezoid whose corners go counterclockwise round it, or not; the bridge trapezoids of each type & Section~\ref{law:typesec}\\
+$R_0$ & the radius of Theorem~\ref{law:L} & Section~\ref{sec:law}\\
+pair $(x,y)$, $A(x,y)$, $G(x,y)$ & ordered pair of points of the curve; its arc from $x$ in the positive direction to $y$; its short arc from $y$ to $x$ & Section~\ref{sec:point}\\
+$(t,u)$ & the pair $x=\gamma(t)$, $y=\gamma(t+u)$ as a point of the cylinder $S^1\times(0,1)$ & Section~\ref{sec:point}\\
+$W_c(x,y)$, $\Delta_c$ & winding number about $c$ of the arc $A(x,y)$ closed by its chord; the pairs whose chord contains $c$ & Section~\ref{sec:point}\\
+$w_P(c)$ & winding number of $P$ about $c$ & Section~\ref{sec:point}\\
+surrounds, $N_c$ & a cyclic square surrounds $c$ if $c$ is in the open square; the number of such squares & Section~\ref{sec:point}\\
+critical point & an interior point in the convex hull of its nearest points on $J$ & Section~\ref{sec:point}\\
+$r^*$, $\nu$ & the radius at which a disc in the interior is first trapped; Devigili's bottleneck width & Section~\ref{sm:motivation}\\
+$H(m)$, $P(m)$ & the two families of polygons with bounded squares and growing inradius & Section~\ref{sec:earlier}\\
+hub, room & the central part of $H(m)$ or $P(m)$, and the parts attached to it through necks & Section~\ref{sec:earlier}\\
+door & the opening made in a wall of a room (Appendix~\ref{app:E} only) & Section~\ref{one:sec}\\
+certified & computed in exact rational arithmetic, or enclosed by interval arithmetic with a proved enclosure & Section~\ref{sec:comp}\\
+(floating point, unconfirmed) & computed in floating point and not certified; not used as a premise & Section~\ref{sec:comp}\\
+computer-assisted & a statement whose proof includes a certified computation; the program and the result file are named with it & Section~\ref{sec:comp}\\
+\bottomrule
+\end{longtable}}

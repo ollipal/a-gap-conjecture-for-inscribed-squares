@@ -1,0 +1,35 @@
+POLYGON best_r  vertices 85  squares 15  sliding families 0   Area/(pi rho^2) = 2.0751   rho in [16.973289763, 16.974987092] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 X     0.95007         - 0.0535460     0.11111      b     -   -   -
+WROW	best_r	0	X	0.950074	-	0.05354604	0.111112	b	-	-	-	-	-
+   1 X     0.94945         - 0.0535505     0.11112      b     -   -   -
+WROW	best_r	1	X	0.949453	-	0.05355050	0.111121	b	-	-	-	-	-
+   2 X     0.82626         - 0.0571688     0.11863      b     -   -   -
+WROW	best_r	2	X	0.826257	-	0.05716884	0.118629	b	-	-	-	-	-
+   3 X     0.81641         - 0.0573786     0.11906      b     -   -   -
+WROW	best_r	3	X	0.816414	-	0.05737856	0.119064	b	-	-	-	-	-
+   4 F     0.80168   1.43074 0.2909538     0.60375      A     1   1   1  +0.7090462  0.29494
+WROW	best_r	4	F	0.801678	1.430740	0.29095380	0.603749	A	1	1	1	0.70904620	0.294941
+   5 X     0.07403         - 0.0004424     0.00092      b     -   -   -
+WROW	best_r	5	X	0.074033	-	0.00044239	0.000918	b	-	-	-	-	-
+   6 X     0.07011         - 0.0003661     0.00076      b     -   -   -
+WROW	best_r	6	X	0.070112	-	0.00036608	0.000760	b	-	-	-	-	-
+   7 X     0.06925         - 0.0003834     0.00080      b     -   -   -
+WROW	best_r	7	X	0.069249	-	0.00038340	0.000796	b	-	-	-	-	-
+   8 X     0.05071         - 0.0010681     0.00222      b     -   -   -
+WROW	best_r	8	X	0.050713	-	0.00106811	0.002216	b	-	-	-	-	-
+   9 X     0.03080         - 0.0000974     0.00020      b     -   -   -
+WROW	best_r	9	X	0.030802	-	0.00009741	0.000202	b	-	-	-	-	-
+  10 X     0.02021         - 0.0001338     0.00028      b     -   -   -
+WROW	best_r	10	X	0.020212	-	0.00013380	0.000278	b	-	-	-	-	-
+  11 X     0.00584         - 0.0000034     0.00001      b     -   -   -
+WROW	best_r	11	X	0.005838	-	0.00000337	0.000007	b	-	-	-	-	-
+  12 X     0.00325         - 0.0000057     0.00001      b     -   -   -
+WROW	best_r	12	X	0.003247	-	0.00000572	0.000012	b	-	-	-	-	-
+  13 X     0.00321         - 0.0000057     0.00001      b     -   -   -
+WROW	best_r	13	X	0.003208	-	0.00000572	0.000012	b	-	-	-	-	-
+  14 X     0.00303         - 0.0000044     0.00001      b     -   -   -
+WROW	best_r	14	X	0.003027	-	0.00000441	0.000009	b	-	-	-	-	-
+  largest dist among the 1 cyclic squares (exact comparison): square 4, dist/(pi rho^2) = 0.60375 (> 1/2 PROVED), W = 1, mu/rho = 1.43074
+WPOLY	best_r	85	15	1	0	4	0.603749	A	1	1.430740	0.290954	top_is_cyclic

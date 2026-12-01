@@ -1,0 +1,19 @@
+polygon: 727,294;293,335;-3,320;-328,289;-900,-44;-530,-399;-207,-671;159,-511;261,-189
+== random_2_9: 9 vertices, simple
+squares (exact enumerator): 1 (1 cyclic, 0 not cyclic)
+rho in [433.150092485, 433.154423986] (proved)
+candidates tested exactly: ALL vertex-edge and vertex-vertex pairs
+thin chords: 6 (VE 3, VV 3); criterion 'vertex is a strict local extremum' disagrees with the exact start test in 0 cases; chords with more than one start: 0; start errors: 0
+number of thin chords is EVEN
+certified gap pair (not a thin chord): a on edge 0 at t = 0.993628, b on edge 8 at t = 0.597557, length 338.627417973; reach(a,b)/rho_hi = 1.000000, reach(b,a)/rho_hi = 0.781771 (a value close to 1 means the pair sits on the constraint reach = rho); shortest counted thin chord: VE(v3,e6) length 928.088617556
+g in [338.288790555, 338.627417973] (proved).  the gap pair is NOT a thin chord: it is a pair constrained by reach = rho (found by branch and bound, exact reach)
+arcs 3, loops 0 (0 with an odd number of squares); squares on arcs 1, on loops 0, enumerator 1: every square on exactly one component: yes
+checks: paths undecided 0, loops undecided 0, pairing failures 0, parity failures 0, cyclicity changes 0, squares on paths not in the exact list 0
+  thin chords (shortest first; all listed if few):
+   VE(v3,e6) len 928.088618 len/g [2.74074, 2.74348] counted yes  | 8 pieces, cyclic | squares [#0 side/g [1.94874, 1.95069] cyclic large f:yes b:yes] | min across/g until first square (exact samples) [1.99875, 2.00075] | ends at chord VV(v0,v4) length/g [4.90728, 4.91219] counted yes
+   VE(v6,e2) len 967.151818 len/g [2.85609, 2.85895] counted yes  | 2 pieces, cyclic | squares [] | min across/g until first square (exact samples) [2.78227, 2.78506] | ends at chord VV(v3,v6) length/g [2.85740, 2.86026] counted yes
+   VV(v3,v6) len 967.595473 len/g [2.85740, 2.86026] counted yes  | 2 pieces, cyclic | squares [] | min across/g until first square (exact samples) [2.78226, 2.78505] | ends at chord VE(v6,e2) length/g [2.85609, 2.85895] counted yes
+   VE(v4,e7) len 1150.584646 len/g [3.39779, 3.40119] counted yes  | 4 pieces, cyclic | squares [] | min across/g until first square (exact samples) [2.75385, 2.75661] | ends at chord VV(v4,v7) length/g [3.41791, 3.42133] counted yes
+   VV(v4,v7) len 1157.397944 len/g [3.41791, 3.42133] counted yes  | 4 pieces, cyclic | squares [] | min across/g until first square (exact samples) [2.74503, 2.74777] | ends at chord VE(v4,e7) length/g [3.39779, 3.40119] counted yes
+   VV(v0,v4) len 1661.737946 len/g [4.90728, 4.91219] counted yes  | 8 pieces, cyclic | squares [#0 side/g [1.94874, 1.95069] cyclic large f:yes b:yes] | min across/g until first square (exact samples) [2.09315, 2.09524] | ends at chord VE(v3,e6) length/g [2.74074, 2.74348] counted yes
+ROW	random_2_9	9	1 (1 cyc)	6 (6 counted)	even	3/0	[338.288791, 338.627418]	reach = rho	-	-	-	checks ok

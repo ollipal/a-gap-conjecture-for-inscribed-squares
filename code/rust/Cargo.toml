@@ -1,0 +1,26 @@
+[package]
+name = "doorways"
+description = "Doorway yardsticks for inscribed squares: an exact checker and the search programs behind the paper."
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glam = { version = "0.30", features = ["serde"] }
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+
+# Research code: kept as written so results stay reproducible; only the no-unsafe rule is enforced.
+[lints.rust]
+unsafe_code = "forbid"
+unused = "allow"
+
+[lints.clippy]
+all = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

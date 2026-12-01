@@ -1,0 +1,177 @@
+VALIDATION ok: square of side 2: rho in [1.0000000, 1.0000011] contains 1; incentre box [0.9990, 1.0010] x [0.9990, 1.0010] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: triangle 3-4-5: rho in [1.0000000, 1.0000011] contains 1; incentre box [0.9990, 1.0020] x [0.9990, 1.0010] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: rectangle 6 x 2 (incentres: the segment from (1,1) to (5,1); rho to 1e-3 only, the ridge is a segment): rho in [1.0000000, 1.0010001] contains 1; incentre box [0.9997, 5.0003] x [0.9992, 1.0008] contains the true incentre set and exceeds it by < 0.01
+VALIDATION ok: distance from (0,0) to the box [3,4] x [-1,4]: min^2 = 9 (9), max^2 = 32 (32)
+VALIDATION ok: H(135) room 0, k = 88/25: cyclic 13, rho-large forward 8, backward 8, undecided 0 (filed by rlarge check: 13, 8, 8)
+VALIDATION ok: integer 41-gon: squares 7, families 0, cyclic 3 (filed 7, 0, 3); lattice lower bound of delta^2 = 92304857 ; 2 delta^2 == 184609714 = S^2 (filed: delta = S / sqrt2 exactly)
+VALIDATION ok: Sturm: m^2 - 2 has 1 root in (1, 2], 2 in (-5, inf); isolated root in [1.4142131, 1.4142142] contains sqrt 2 (exact test a^2 < 2 <= b^2)
+VALIDATION ok: Sturm: (m-1)(m-2)(m-3) has 3 roots in (0, 10], 1 in (3/2, 5/2], 0 in (4, inf)
+VALIDATION PASSED
+handover families: the room squares of the grown room at the grid polygons k_born, argmin phi_f, k_die_f, k_die_b of results/handover/events.tsv.
+EXACT: squares, corners, centres, thresholds.  PROVED: rho (relative width 1/10000) and the box of all incentres.  Intervals rounded outward.
+H135 room 0 k_born k = 1.49: rho in [589.884631, 589.943621]  incentres in [-594.5220, -590.1215] x [-602.5268, -602.4009] (85 cells kept)  squares 19 families 0; room squares 1
+    sides [3, 4, 5, 15]  side/rho [1.86785, 1.86805]  |centre - c0|/rho [0.02335, 0.02404]  theta_f/rho [2.7680, 2.7684]  theta_b/rho [2.7680, 2.7684]  rho-large both ways (proved): true
+    CARRIER sides [3, 4, 5, 15]  side/rho [1.86785, 1.86805]  |centre - c0|/rho [0.02335, 0.02404]
+H135 room 0 min_phi_f k = 3.52: rho in [1412.359177, 1412.500414]  incentres in [-1416.5599, -1387.1686] x [-1424.6121, -1424.1598] (174 cells kept)  squares 17 families 0; room squares 1
+    sides [3, 4, 5, 15]  side/rho [1.46251, 1.46266]  |centre - c0|/rho [0.01010, 0.01653]  theta_f/rho [2.3516, 2.3519]  theta_b/rho [2.3516, 2.3519]  rho-large both ways (proved): true
+    CARRIER sides [3, 4, 5, 15]  side/rho [1.46251, 1.46266]  |centre - c0|/rho [0.01010, 0.01653]
+H135 room 0 k_die_f k = 4.74: rho in [1906.528410, 1906.719064]  incentres in [-1910.5013, -1881.2882] x [-1918.4772, -1918.1907] (102 cells kept)  squares 17 families 0; room squares 1
+    sides [3, 4, 5, 15]  side/rho [1.54458, 1.54474]  |centre - c0|/rho [0.00750, 0.01343]  theta_f/rho [2.4604, 2.4607]  theta_b/rho [2.4604, 2.4607]  rho-large both ways (proved): true
+    CARRIER sides [3, 4, 5, 15]  side/rho [1.54458, 1.54474]  |centre - c0|/rho [0.00750, 0.01343]
+H135 room 0 k_die_b k = 4.93: rho in [1983.486425, 1983.684775]  incentres in [-1987.4322, -1958.1485] x [-1995.6710, -1995.0793] (149 cells kept)  squares 17 families 0; room squares 1
+    sides [3, 4, 5, 15]  side/rho [1.55662, 1.55679]  |centre - c0|/rho [0.00718, 0.01311]  theta_f/rho [2.4732, 2.4735]  theta_b/rho [2.4732, 2.4735]  rho-large both ways (proved): true
+    CARRIER sides [3, 4, 5, 15]  side/rho [1.55662, 1.55679]  |centre - c0|/rho [0.00718, 0.01311]
+H135 room 1 k_born k = 1.04: rho in [418.837054, 418.878939]  incentres in [465.5508, 465.8523] x [-425.2346, -406.3051] (256 cells kept)  squares 11 families 0; room squares 1
+    sides [4, 8, 9, 10]  side/rho [2.03909, 2.03931]  |centre - c0|/rho [0.39408, 0.42533]  theta_f/rho [3.2303, 3.2307]  theta_b/rho [3.3407, 3.3411]  rho-large both ways (proved): true
+    CARRIER sides [4, 8, 9, 10]  side/rho [2.03909, 2.03931]  |centre - c0|/rho [0.39408, 0.42533]
+H135 room 1 min_phi_f k = 3.50: rho in [1415.073805, 1415.215313]  incentres in [1461.6820, 1463.0856] x [-1671.2888, -1402.3775] (804 cells kept)  squares 11 families 0; room squares 1
+    sides [4, 8, 9, 10]  side/rho [1.89309, 1.89329]  |centre - c0|/rho [0.18553, 0.26472]  theta_f/rho [2.7430, 2.7434]  theta_b/rho [2.7430, 2.7434]  rho-large both ways (proved): true
+    CARRIER sides [4, 8, 9, 10]  side/rho [1.89309, 1.89329]  |centre - c0|/rho [0.18553, 0.26472]
+H135 room 1 k_die_f k = 4.82: rho in [1949.674723, 1949.869692]  incentres in [1996.4645, 1997.9355] x [-2387.5105, -1937.0627] (1045 cells kept)  squares 11 families 0; room squares 1
+    sides [4, 8, 9, 10]  side/rho [1.98054, 1.98075]  |centre - c0|/rho [0.17358, 0.24723]  theta_f/rho [2.8259, 2.8263]  theta_b/rho [2.8259, 2.8263]  rho-large both ways (proved): true
+    CARRIER sides [4, 8, 9, 10]  side/rho [1.98054, 1.98075]  |centre - c0|/rho [0.17358, 0.24723]
+H135 room 1 k_die_b k = 4.66: rho in [1884.858846, 1885.047333]  incentres in [1931.6213, 1933.4073] x [-2397.7755, -1872.0277] (1165 cells kept)  squares 11 families 0; room squares 1
+    sides [4, 8, 9, 10]  side/rho [1.97188, 1.97209]  |centre - c0|/rho [0.17465, 0.24901]  theta_f/rho [2.8181, 2.8185]  theta_b/rho [2.8181, 2.8185]  rho-large both ways (proved): true
+    CARRIER sides [4, 8, 9, 10]  side/rho [1.97188, 1.97209]  |centre - c0|/rho [0.17465, 0.24901]
+H135 room 2 k_born k = 1.08: rho in [429.433182, 429.476126]  incentres in [-429.1315, -424.4245] x [444.4003, 444.5243] (86 cells kept)  squares 15 families 0; room squares 1
+    sides [3, 12, 13, 14]  side/rho [1.97396, 1.97417]  |centre - c0|/rho [0.45042, 0.45879]  theta_f/rho [2.9518, 2.9522]  theta_b/rho [3.2302, 3.2306]  rho-large both ways (proved): true
+    CARRIER sides [3, 12, 13, 14]  side/rho [1.97396, 1.97417]  |centre - c0|/rho [0.45042, 0.45879]
+H135 room 2 min_phi_f k = 1.75: rho in [700.810162, 700.880244]  incentres in [-701.9968, -694.6874] x [715.7586, 715.8428] (87 cells kept)  squares 13 families 0; room squares 1
+    sides [3, 12, 13, 15]  side/rho [1.93516, 1.93536]  |centre - c0|/rho [0.49546, 0.50291]  theta_f/rho [2.8410, 2.8414]  theta_b/rho [2.8410, 2.8414]  rho-large both ways (proved): true
+    CARRIER sides [3, 12, 13, 15]  side/rho [1.93516, 1.93536]  |centre - c0|/rho [0.49546, 0.50291]
+H135 room 2 k_die_f k = 4.96: rho in [2000.868955, 2001.069043]  incentres in [-2142.3269, -1993.5132] x [2015.4436, 2016.2029] (489 cells kept)  squares 13 families 0; room squares 1
+    sides [0, 4, 12, 13]  side/rho [2.03696, 2.03718]  |centre - c0|/rho [0.23683, 0.28246]  theta_f/rho [3.0909, 3.0913]  theta_b/rho [3.0909, 3.0913]  rho-large both ways (proved): true
+    CARRIER sides [0, 4, 12, 13]  side/rho [2.03696, 2.03718]  |centre - c0|/rho [0.23683, 0.28246]
+H135 room 2 k_die_b k = 5.19: rho in [2094.019097, 2094.228500]  incentres in [-2225.4756, -2086.9050] x [2108.6516, 2109.4413] (394 cells kept)  squares 13 families 0; room squares 1
+    sides [0, 4, 12, 13]  side/rho [2.03362, 2.03383]  |centre - c0|/rho [0.22871, 0.26974]  theta_f/rho [3.0881, 3.0885]  theta_b/rho [3.0881, 3.0885]  rho-large both ways (proved): true
+    CARRIER sides [0, 4, 12, 13]  side/rho [2.03362, 2.03383]  |centre - c0|/rho [0.22871, 0.26974]
+M30 room 0 k_born k = 1.00: rho in [110.966036, 110.977134]  incentres in [151.9807, 152.0679] x [92.1490, 92.1840] (7 cells kept)  squares 19 families 0; room squares 3
+    sides [0, 0, 1, 3]  side/rho [1.46419, 1.46435]  |centre - c0|/rho [2.60244, 2.60351]  theta_f/rho [2.2492, 2.2495]  theta_b/rho [2.2225, 2.2229]  rho-large both ways (proved): true
+    sides [0, 1, 1, 3]  side/rho [1.45957, 1.45973]  |centre - c0|/rho [2.72506, 2.72613]  theta_f/rho [2.1293, 2.1296]  theta_b/rho [2.2155, 2.2158]  rho-large both ways (proved): true
+    sides [0, 1, 2, 3]  side/rho [1.30545, 1.30559]  |centre - c0|/rho [2.71633, 2.71742]  theta_f/rho [2.0235, 2.0238]  theta_b/rho [2.1434, 2.1437]  rho-large both ways (proved): true
+    CARRIER sides [0, 0, 1, 3]  side/rho [1.46419, 1.46435]  |centre - c0|/rho [2.60244, 2.60351]
+M30 room 0 min_phi_f k = 12.00: rho in [1079.259158, 1079.367085]  incentres in [-1749.7616, -1748.8970] x [890.9982, 892.1870] (14 cells kept)  squares 19 families 0; room squares 3
+    sides [0, 0, 1, 3]  side/rho [1.76534, 1.76553]  |centre - c0|/rho [0.11707, 0.11838]  theta_f/rho [2.6709, 2.6713]  theta_b/rho [2.6709, 2.6713]  rho-large both ways (proved): true
+    sides [0, 1, 1, 3]  side/rho [1.75868, 1.75887]  |centre - c0|/rho [0.12131, 0.12269]  theta_f/rho [2.5631, 2.5635]  theta_b/rho [2.5631, 2.5635]  rho-large both ways (proved): true
+    sides [0, 1, 2, 3]  side/rho [1.56902, 1.56919]  |centre - c0|/rho [0.04995, 0.05110]  theta_f/rho [2.4338, 2.4341]  theta_b/rho [2.4338, 2.4341]  rho-large both ways (proved): true
+    CARRIER sides [0, 0, 1, 3]  side/rho [1.76534, 1.76553]  |centre - c0|/rho [0.11707, 0.11838]
+M30 room 0 k_die_f k = 8.55: rho in [769.350099, 769.427035]  incentres in [-1246.3293, -1245.9310] x [635.4154, 636.0526] (9 cells kept)  squares 19 families 0; room squares 3
+    sides [0, 0, 1, 3]  side/rho [1.76598, 1.76617]  |centre - c0|/rho [0.11686, 0.11778]  theta_f/rho [2.6981, 2.6985]  theta_b/rho [2.6981, 2.6985]  rho-large both ways (proved): true
+    sides [0, 1, 1, 3]  side/rho [1.75936, 1.75954]  |centre - c0|/rho [0.12096, 0.12196]  theta_f/rho [2.5642, 2.5646]  theta_b/rho [2.5642, 2.5646]  rho-large both ways (proved): true
+    sides [0, 1, 2, 3]  side/rho [1.56980, 1.56997]  |centre - c0|/rho [0.04993, 0.05072]  theta_f/rho [2.4349, 2.4352]  theta_b/rho [2.4349, 2.4352]  rho-large both ways (proved): true
+    CARRIER sides [0, 0, 1, 3]  side/rho [1.76598, 1.76617]  |centre - c0|/rho [0.11686, 0.11778]
+M30 room 0 k_die_b k = 8.12: rho in [730.713907, 730.786980]  incentres in [-1183.6630, -1183.1302] x [603.3642, 604.1253] (12 cells kept)  squares 19 families 0; room squares 3
+    sides [0, 0, 1, 3]  side/rho [1.76612, 1.76631]  |centre - c0|/rho [0.11670, 0.11792]  theta_f/rho [2.6982, 2.6986]  theta_b/rho [2.6982, 2.6986]  rho-large both ways (proved): true
+    sides [0, 1, 1, 3]  side/rho [1.75951, 1.75969]  |centre - c0|/rho [0.12084, 0.12213]  theta_f/rho [2.5644, 2.5648]  theta_b/rho [2.5644, 2.5648]  rho-large both ways (proved): true
+    sides [0, 1, 2, 3]  side/rho [1.56996, 1.57013]  |centre - c0|/rho [0.04983, 0.05089]  theta_f/rho [2.4351, 2.4354]  theta_b/rho [2.4351, 2.4354]  rho-large both ways (proved): true
+    CARRIER sides [0, 0, 1, 3]  side/rho [1.76612, 1.76631]  |centre - c0|/rho [0.11670, 0.11792]
+M30 room 1 k_born k = 1.00: rho in [110.966036, 110.977134]  incentres in [151.9807, 152.0679] x [92.1490, 92.1840] (7 cells kept)  squares 19 families 0; room squares 1
+    sides [4, 5, 7, 7]  side/rho [1.54262, 1.54279]  |centre - c0|/rho [2.49524, 2.49616]  theta_f/rho [2.3332, 2.3336]  theta_b/rho [2.4289, 2.4292]  rho-large both ways (proved): true
+    CARRIER sides [4, 5, 7, 7]  side/rho [1.54262, 1.54279]  |centre - c0|/rho [2.49524, 2.49616]
+M30 room 1 min_phi_f k = 5.61: rho in [508.499535, 508.550386]  incentres in [9.0833, 9.4351] x [-802.8638, -802.5119] (7 cells kept)  squares 19 families 0; room squares 1
+    sides [4, 5, 7, 7]  side/rho [1.90299, 1.90319]  |centre - c0|/rho [0.12869, 0.12965]  theta_f/rho [2.7936, 2.7940]  theta_b/rho [2.7936, 2.7940]  rho-large both ways (proved): true
+    CARRIER sides [4, 5, 7, 7]  side/rho [1.90299, 1.90319]  |centre - c0|/rho [0.12869, 0.12965]
+M30 room 1 k_die_f k = 7.06: rho in [639.900026, 639.964017]  incentres in [11.1332, 11.7804] x [-1010.9126, -1010.2655] (12 cells kept)  squares 19 families 0; room squares 1
+    sides [4, 5, 7, 7]  side/rho [1.90372, 1.90392]  |centre - c0|/rho [0.12769, 0.12908]  theta_f/rho [2.7941, 2.7945]  theta_b/rho [2.7941, 2.7945]  rho-large both ways (proved): true
+    CARRIER sides [4, 5, 7, 7]  side/rho [1.90372, 1.90392]  |centre - c0|/rho [0.12769, 0.12908]
+M30 room 1 k_die_b k = 6.90: rho in [625.400647, 625.463188]  incentres in [10.9559, 11.4490] x [-987.8720, -987.3084] (9 cells kept)  squares 19 families 0; room squares 1
+    sides [4, 5, 7, 7]  side/rho [1.90366, 1.90386]  |centre - c0|/rho [0.12795, 0.12909]  theta_f/rho [2.7940, 2.7944]  theta_b/rho [2.7940, 2.7944]  rho-large both ways (proved): true
+    CARRIER sides [4, 5, 7, 7]  side/rho [1.90366, 1.90386]  |centre - c0|/rho [0.12795, 0.12909]
+M30 room 2 k_born k = 1.00: rho in [110.966036, 110.977134]  incentres in [151.9807, 152.0679] x [92.1490, 92.1840] (7 cells kept)  squares 19 families 0; room squares 3
+    sides [8, 10, 11, 11]  side/rho [1.78541, 1.78560]  |centre - c0|/rho [0.12810, 0.12884]  theta_f/rho [2.5864, 2.5868]  theta_b/rho [2.7106, 2.7110]  rho-large both ways (proved): true
+    sides [8, 10, 10, 11]  side/rho [1.78435, 1.78454]  |centre - c0|/rho [0.12893, 0.12939]  theta_f/rho [2.5849, 2.5852]  theta_b/rho [2.6558, 2.6562]  rho-large both ways (proved): true
+    sides [8, 8, 10, 11]  side/rho [1.75195, 1.75213]  |centre - c0|/rho [0.13144, 0.13196]  theta_f/rho [2.6609, 2.6612]  theta_b/rho [2.4785, 2.4788]  rho-large both ways (proved): true
+    CARRIER sides [8, 10, 11, 11]  side/rho [1.78541, 1.78560]  |centre - c0|/rho [0.12810, 0.12884]
+M30 room 2 min_phi_f k = 3.02: rho in [334.675632, 334.709101]  incentres in [461.0028, 461.2185] x [278.9827, 279.0546] (6 cells kept)  squares 19 families 0; room squares 3
+    sides [8, 10, 11, 11]  side/rho [1.79557, 1.79576]  |centre - c0|/rho [0.12145, 0.12202]  theta_f/rho [2.5995, 2.5998]  theta_b/rho [2.6850, 2.6853]  rho-large both ways (proved): true
+    sides [8, 10, 10, 11]  side/rho [1.79450, 1.79469]  |centre - c0|/rho [0.12226, 0.12260]  theta_f/rho [2.5979, 2.5983]  theta_b/rho [2.6687, 2.6691]  rho-large both ways (proved): true
+    sides [8, 9, 10, 11]  side/rho [1.71531, 1.71549]  |centre - c0|/rho [0.11432, 0.11470]  theta_f/rho [2.5840, 2.5843]  theta_b/rho [2.4643, 2.4646]  rho-large both ways (proved): true
+    CARRIER sides [8, 10, 11, 11]  side/rho [1.79557, 1.79576]  |centre - c0|/rho [0.12145, 0.12202]
+M30 room 2 k_die_f k = 5.45: rho in [603.818350, 603.878733]  incentres in [832.6982, 833.2800] x [503.6733, 503.9061] (6 cells kept)  squares 19 families 0; room squares 3
+    sides [8, 10, 11, 11]  side/rho [1.79788, 1.79807]  |centre - c0|/rho [0.11982, 0.12073]  theta_f/rho [2.6024, 2.6028]  theta_b/rho [2.6024, 2.6028]  rho-large both ways (proved): true
+    sides [8, 10, 10, 11]  side/rho [1.79682, 1.79701]  |centre - c0|/rho [0.12063, 0.12120]  theta_f/rho [2.6009, 2.6012]  theta_b/rho [2.6009, 2.6012]  rho-large both ways (proved): true
+    sides [8, 9, 10, 11]  side/rho [1.70578, 1.70596]  |centre - c0|/rho [0.11023, 0.11085]  theta_f/rho [2.4600, 2.4603]  theta_b/rho [2.4600, 2.4603]  rho-large both ways (proved): true
+    CARRIER sides [8, 10, 11, 11]  side/rho [1.79788, 1.79807]  |centre - c0|/rho [0.11982, 0.12073]
+M30 room 2 k_die_b k = 5.27: rho in [583.881269, 583.939659]  incentres in [805.1306, 805.8089] x [486.9998, 487.2260] (6 cells kept)  squares 19 families 0; room squares 3
+    sides [8, 10, 11, 11]  side/rho [1.79779, 1.79798]  |centre - c0|/rho [0.11989, 0.12091]  theta_f/rho [2.6023, 2.6027]  theta_b/rho [2.6023, 2.6027]  rho-large both ways (proved): true
+    sides [8, 10, 10, 11]  side/rho [1.79672, 1.79691]  |centre - c0|/rho [0.12073, 0.12133]  theta_f/rho [2.6007, 2.6011]  theta_b/rho [2.6007, 2.6011]  rho-large both ways (proved): true
+    sides [8, 9, 10, 11]  side/rho [1.70618, 1.70636]  |centre - c0|/rho [0.11032, 0.11099]  theta_f/rho [2.4602, 2.4605]  theta_b/rho [2.4602, 2.4605]  rho-large both ways (proved): true
+    CARRIER sides [8, 10, 11, 11]  side/rho [1.79779, 1.79798]  |centre - c0|/rho [0.11989, 0.12091]
+P171 room 0 k_born k = 1.35: rho in [691.798917, 691.868098]  incentres in [-692.8662, -688.2851] x [-693.8540, -693.7801] (62 cells kept)  squares 13 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.97599, 1.97620]  |centre - c0|/rho [0.00252, 0.00600]  theta_f/rho [2.8148, 2.8152]  theta_b/rho [2.8148, 2.8152]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.97599, 1.97620]  |centre - c0|/rho [0.00252, 0.00600]
+P171 room 0 min_phi_f k = 3.51: rho in [1799.879524, 1800.059513]  incentres in [-1801.1705, -1796.0758] x [-1802.1232, -1801.5571] (36 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.48762, 1.48778]  |centre - c0|/rho [0.00115, 0.00224]  theta_f/rho [2.3985, 2.3988]  theta_b/rho [2.3985, 2.3988]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.48762, 1.48778]  |centre - c0|/rho [0.00115, 0.00224]
+P171 room 0 k_die_f k = 4.65: rho in [2384.699468, 2384.937939]  incentres in [-2385.8473, -2380.8853] x [-2386.8664, -2386.5118] (14 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.58028, 1.58045]  |centre - c0|/rho [0.00096, 0.00173]  theta_f/rho [2.4985, 2.4989]  theta_b/rho [2.4985, 2.4989]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.58028, 1.58045]  |centre - c0|/rho [0.00096, 0.00173]
+P171 room 0 k_die_b k = 4.81: rho in [2466.779571, 2467.026250]  incentres in [-2467.9480, -2462.8457] x [-2468.8969, -2468.5324] (14 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.59142, 1.59159]  |centre - c0|/rho [0.00091, 0.00168]  theta_f/rho [2.5091, 2.5094]  theta_b/rho [2.5091, 2.5094]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.59142, 1.59159]  |centre - c0|/rho [0.00091, 0.00168]
+P171 room 1 k_born k = 1.01: rho in [518.848838, 518.900724]  incentres in [523.4980, 523.7926] x [-599.8548, -518.2878] (920 cells kept)  squares 5 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [2.06361, 2.06383]  |centre - c0|/rho [0.30884, 0.39982]  theta_f/rho [3.2383, 3.2387]  theta_b/rho [3.3174, 3.3179]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [2.06361, 2.06383]  |centre - c0|/rho [0.30884, 0.39982]
+P171 room 1 min_phi_f k = 3.39: rho in [1739.771076, 1739.945054]  incentres in [1744.0745, 1745.4571] x [-2583.6169, -1738.9391] (2276 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.87469, 1.87489]  |centre - c0|/rho [0.18412, 0.35290]  theta_f/rho [2.7292, 2.7296]  theta_b/rho [2.7292, 2.7296]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.87469, 1.87489]  |centre - c0|/rho [0.18412, 0.35290]
+P171 room 1 k_die_f k = 3.11: rho in [1596.125689, 1596.285302]  incentres in [1600.6603, 1601.4660] x [-2215.3174, -1595.5004] (3354 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.84924, 1.84944]  |centre - c0|/rho [0.18798, 0.27463]  theta_f/rho [2.7411, 2.7415]  theta_b/rho [2.7411, 2.7415]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.84924, 1.84944]  |centre - c0|/rho [0.18798, 0.27463]
+P171 room 1 k_die_b k = 3.11: rho in [1596.125689, 1596.285302]  incentres in [1600.6603, 1601.4660] x [-2215.3174, -1595.5004] (3354 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.84924, 1.84944]  |centre - c0|/rho [0.18798, 0.27463]  theta_f/rho [2.7411, 2.7415]  theta_b/rho [2.7411, 2.7415]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.84924, 1.84944]  |centre - c0|/rho [0.18798, 0.27463]
+P171 room 2 k_born k = 1.01: rho in [519.004810, 519.056711]  incentres in [-529.0264, -517.0098] x [518.2099, 518.2838] (163 cells kept)  squares 5 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [2.02186, 2.02207]  |centre - c0|/rho [0.28019, 0.29638]  theta_f/rho [3.0642, 3.0646]  theta_b/rho [3.1233, 3.1237]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [2.02186, 2.02207]  |centre - c0|/rho [0.28019, 0.29638]
+P171 room 2 min_phi_f k = 1.73: rho in [888.367356, 888.456194]  incentres in [-909.6825, -886.3321] x [887.5464, 887.6503] (225 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.82751, 1.82770]  |centre - c0|/rho [0.38630, 0.40458]  theta_f/rho [2.7947, 2.7950]  theta_b/rho [2.7947, 2.7950]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.82751, 1.82770]  |centre - c0|/rho [0.38630, 0.40458]
+P171 room 2 k_die_f k = 2.23: rho in [1144.866831, 1144.981319]  incentres in [-1208.3886, -1142.8209] x [1143.9669, 1144.2163] (544 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.94336, 1.94356]  |centre - c0|/rho [0.40108, 0.43973]  theta_f/rho [2.8835, 2.8839]  theta_b/rho [2.8835, 2.8839]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.94336, 1.94356]  |centre - c0|/rho [0.40108, 0.43973]
+P171 room 2 k_die_b k = 2.23: rho in [1144.866831, 1144.981319]  incentres in [-1208.3886, -1142.8209] x [1143.9669, 1144.2163] (544 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.94336, 1.94356]  |centre - c0|/rho [0.40108, 0.43973]  theta_f/rho [2.8835, 2.8839]  theta_b/rho [2.8835, 2.8839]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.94336, 1.94356]  |centre - c0|/rho [0.40108, 0.43973]
+P40 room 0 k_born k = 1.40: rho in [167.246580, 167.263305]  incentres in [-168.2696, -163.7630] x [-169.2839, -169.2301] (263 cells kept)  squares 13 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.91178, 1.91198]  |centre - c0|/rho [0.01071, 0.02415]  theta_f/rho [2.7804, 2.7808]  theta_b/rho [2.7804, 2.7808]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.91178, 1.91198]  |centre - c0|/rho [0.01071, 0.02415]
+P40 room 0 min_phi_f k = 3.54: rho in [424.048512, 424.090917]  incentres in [-425.0889, -420.5251] x [-426.1057, -425.9714] (90 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.49393, 1.49409]  |centre - c0|/rho [0.00546, 0.00874]  theta_f/rho [2.4025, 2.4028]  theta_b/rho [2.4025, 2.4028]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.49393, 1.49409]  |centre - c0|/rho [0.00546, 0.00874]
+P40 room 0 k_die_f k = 4.72: rho in [565.648990, 565.705555]  incentres in [-566.7076, -562.0655] x [-567.6756, -567.5911] (55 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.58675, 1.58692]  |centre - c0|/rho [0.00429, 0.00701]  theta_f/rho [2.5031, 2.5034]  theta_b/rho [2.5031, 2.5034]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.58675, 1.58692]  |centre - c0|/rho [0.00429, 0.00701]
+P40 room 0 k_die_b k = 4.85: rho in [581.248853, 581.306979]  incentres in [-582.3281, -577.6676] x [-583.3252, -583.1525] (105 cells kept)  squares 11 families 0; room squares 1
+    sides [0, 2, 3, 4]  side/rho [1.59553, 1.59570]  |centre - c0|/rho [0.00412, 0.00693]  theta_f/rho [2.5114, 2.5118]  theta_b/rho [2.5114, 2.5118]  rho-large both ways (proved): true
+    CARRIER sides [0, 2, 3, 4]  side/rho [1.59553, 1.59570]  |centre - c0|/rho [0.00412, 0.00693]
+P40 room 1 k_born k = 1.02: rho in [123.171707, 123.184025]  incentres in [127.7447, 127.8147] x [-126.4803, -122.6695] (198 cells kept)  squares 5 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [2.04290, 2.04311]  |centre - c0|/rho [0.36681, 0.38850]  theta_f/rho [3.2084, 3.2088]  theta_b/rho [3.2928, 3.2933]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [2.04290, 2.04311]  |centre - c0|/rho [0.36681, 0.38850]
+P40 room 1 min_phi_f k = 3.28: rho in [394.322144, 394.361577]  incentres in [398.9109, 399.3042] x [-466.4559, -393.7833] (695 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.86350, 1.86370]  |centre - c0|/rho [0.18340, 0.26154]  theta_f/rho [2.7280, 2.7284]  theta_b/rho [2.7280, 2.7284]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.86350, 1.86370]  |centre - c0|/rho [0.18340, 0.26154]
+P40 room 1 k_die_f k = 3.23: rho in [388.325119, 388.363952]  incentres in [392.9663, 393.1218] x [-416.3884, -387.8045] (678 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.85889, 1.85909]  |centre - c0|/rho [0.21577, 0.26209]  theta_f/rho [2.7300, 2.7304]  theta_b/rho [2.7300, 2.7304]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.85889, 1.85909]  |centre - c0|/rho [0.21577, 0.26209]
+P40 room 1 k_die_b k = 3.23: rho in [388.325119, 388.363952]  incentres in [392.9663, 393.1218] x [-416.3884, -387.8045] (678 cells kept)  squares 3 families 0; room squares 1
+    sides [3, 6, 7, 8]  side/rho [1.85889, 1.85909]  |centre - c0|/rho [0.21577, 0.26209]  theta_f/rho [2.7300, 2.7304]  theta_b/rho [2.7300, 2.7304]  rho-large both ways (proved): true
+    CARRIER sides [3, 6, 7, 8]  side/rho [1.85889, 1.85909]  |centre - c0|/rho [0.21577, 0.26209]
+P40 room 2 k_born k = 1.03: rho in [124.490995, 124.503445]  incentres in [-123.6644, -122.5714] x [123.6896, 123.7250] (69 cells kept)  squares 5 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.98817, 1.98837]  |centre - c0|/rho [0.32570, 0.33229]  theta_f/rho [3.0542, 3.0546]  theta_b/rho [3.1314, 3.1318]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.98817, 1.98837]  |centre - c0|/rho [0.32570, 0.33229]
+P40 room 2 min_phi_f k = 1.73: rho in [208.484787, 208.505636]  incentres in [-209.4561, -206.5205] x [207.6929, 207.7419] (148 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.83424, 1.83443]  |centre - c0|/rho [0.40162, 0.41170]  theta_f/rho [2.7877, 2.7881]  theta_b/rho [2.7877, 2.7881]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.83424, 1.83443]  |centre - c0|/rho [0.40162, 0.41170]
+P40 room 2 k_die_f k = 2.20: rho in [264.882760, 264.909249]  incentres in [-264.8680, -262.9213] x [264.0988, 264.1280] (67 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.93757, 1.93777]  |centre - c0|/rho [0.43519, 0.44048]  theta_f/rho [2.8722, 2.8726]  theta_b/rho [2.8722, 2.8726]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.93757, 1.93777]  |centre - c0|/rho [0.43519, 0.44048]
+P40 room 2 k_die_b k = 2.20: rho in [264.882760, 264.909249]  incentres in [-264.8680, -262.9213] x [264.0988, 264.1280] (67 cells kept)  squares 3 families 0; room squares 1
+    sides [2, 10, 11, 12]  side/rho [1.93757, 1.93777]  |centre - c0|/rho [0.43519, 0.44048]  theta_f/rho [2.8722, 2.8726]  theta_b/rho [2.8722, 2.8726]  rho-large both ways (proved): true
+    CARRIER sides [2, 10, 11, 12]  side/rho [1.93757, 1.93777]  |centre - c0|/rho [0.43519, 0.44048]
+SUMMARY over the carriers (room square with the largest min(theta_f, theta_b)); polygons with no room square: 0; undecided: 0
+  all: 48 polygons, side/rho within [1.4625, 2.0639], |centre - c0|/rho within [0.0009, 2.6036]
+  k_born: 12 polygons, side/rho within [1.4641, 2.0639], |centre - c0|/rho within [0.0025, 2.6036]
+  k_die_b: 12 polygons, side/rho within [1.5566, 2.0339], |centre - c0|/rho within [0.0009, 0.4405]
+  k_die_f: 12 polygons, side/rho within [1.5445, 2.0372], |centre - c0|/rho within [0.0009, 0.4405]
+  min_phi_f: 12 polygons, side/rho within [1.4625, 1.9354], |centre - c0|/rho within [0.0011, 0.5030]

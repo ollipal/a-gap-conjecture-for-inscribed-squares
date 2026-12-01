@@ -1,0 +1,9 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON broken1  vertices 27  squares 1  sliding families 0
+  Area = 16.575273 (exact rational)   rho in [1.242149148, 1.242150390] (proved)   Area/(pi rho^2) = 3.4195
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    1.08744   3.62228   3.62228   L,L        3.66519  +0.1871545  +0.8128455   0  0  0.1871545     0.63998        0.04878 <1 proved  -0.123495  -0.028150
+ROW	broken1	0	F	1.087441	3.62228	3.62228	L	L	3.665195	L	0.18715451	0.81284549	0.18715451	0.639976	s	0.04878	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 1 of 1   PREDICTION HOLDS (exact)
+POLY	broken1	27	1	0	1

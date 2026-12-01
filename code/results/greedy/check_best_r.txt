@@ -1,0 +1,37 @@
+validation: rlarge check: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (4, 0) (joined by a straight piece of length 1; the other arc passes (0, 3)): expected 1, got 1: PASS
+validation: reach^2 on the triangle 3-4-5, a = (2, 0), b = (0, 3/2) (one arc passes (0, 0) at distance 2, the other (4, 0) at distance 2; |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: reach^2 on the triangle 3-4-5, a = (3, 0), b = (0, 0) given as the end of side 2 (straight piece of length 3; the other arc passes (0, 3) at distance sqrt 18): expected 9, got 9: PASS
+validation: reach^2 on the triangle 3-4-5, a = (4, 0), b = (0, 3) (the two ends of the hypotenuse: both arcs give |a - b| = 5): expected 25, got 25: PASS
+validation: rlarge check: 10 of 10 cases PASS
+polygon best_r  vertices 85
+inscribed squares 15   sliding families 0
+inradius rho in [16.973289763, 16.973291460]  (PROVED: witness and covering)
+  #0 side 16.125888275  CROSSED  largest neighbour reach 23.240876411 (non-local)
+  #1 side 16.115335711  CROSSED  largest neighbour reach 23.236157186 (non-local)
+  #2 side 14.024303563  CROSSED  largest neighbour reach 22.893377624 (non-local)
+  #3 side 13.857224016  CROSSED  largest neighbour reach 22.884457720 (non-local)
+  #4 side 13.607116106  cyclic  theta_f 24.284368322 (LARGE)  theta_b 36.751003299 (LARGE)  largest neighbour reach 36.751003299 (non-local)  edges [5, 21, 37, 84]
+  #5 side 1.256589975  CROSSED  largest neighbour reach 6.138080435 (local)
+  #6 side 1.190028123  CROSSED  largest neighbour reach 4.730592894 (local)
+  #7 side 1.175389198  CROSSED  largest neighbour reach 5.738273206 (local)
+  #8 side 0.860764149  CROSSED  largest neighbour reach 5.263954842 (local)
+  #9 side 0.522802888  CROSSED  largest neighbour reach 1.547707950 (local)
+  #10 side 0.343066129  CROSSED  largest neighbour reach 1.638474561 (local)
+  #11 side 0.099086845  CROSSED  largest neighbour reach 0.301796283 (local)
+  #12 side 0.055119286  CROSSED  largest neighbour reach 1.018952379 (local)
+  #13 side 0.054455385  CROSSED  largest neighbour reach 1.019131172 (local)
+  #14 side 0.051369898  CROSSED  largest neighbour reach 0.348961775 (local)
+cyclic squares 1   rho-large forward 1   backward 1
+Lf +0.430740220  Lb +1.165225705  NL +1.165225705  (max threshold / rho_lo - 1)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+(N) a non-local square HOLDS (proved)
+VERDICT|best_r|85|squares 15|families 0|cyclic 1|Rf 1|Rb 1|R2 1|N 1

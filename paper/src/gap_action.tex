@@ -1,0 +1,1049 @@
+% gap_action.tex -- \input from gap_rect.tex, at its end: the curve of inscribed rectangles,
+% action and reach, the area identity, essential squares.
+
+\begin{remark}[The curve of inscribed rectangles, and the gap chord]\label{rect:thin}
+One can also follow inscribed rectangles of varying shape, starting from the
+pair of points that realises the gap. The structure used is due to Schwartz
+\cite{schwartz-tri} (theorem numbers of version~4). For an open dense set
+$\mathcal P$ of polygons the inscribed rectangles form a piecewise smooth
+$1$-manifold whose arc components are proper, the aspect ratio tending to $0$
+or to infinity at each end, where the rectangles accumulate on a chord, the
+two chords of an arc being distinct (Theorem~1.5). A labelled arc on which
+the aspect ratio goes from $0$ to infinity carries an odd number of squares
+and every other arc an even number, with the corresponding rule for closed
+components according to the relabelling by quarter turns (Section~3 and its
+Equation~(1)). The only components that carry an odd number consist of
+gracefully inscribed rectangles (Theorem~1.6), and the number of gracefully
+inscribed squares is odd (Corollary~3.5). That components of rectangles
+whose corners are not in cyclic order carry even numbers of squares is there
+too (Section~3 with the first lemma of Section~5). In the Remark that closes
+his Section~4 Schwartz also observes, from experiments and without proof,
+that the ends of each proper arc are critical points of the distance function
+on pairs of points of the curve, ``at least after one makes a suitable
+definition for what this means in the polygonal case'', one end always a
+saddle and the other a maximum or a minimum.
+
+So the parity law is Schwartz's, and so is the idea that the ends are
+critical chords of the distance. What is added here is only the explicit list
+of the end chords of a polygon, under a general position condition that is
+not his class $\mathcal P$, and an exact computation. His pairing of a saddle
+with an extremum is not addressed here.
+
+A word on terms \cite[Sections~1 and~5.1]{schwartz-tri}. Schwartz labels the
+vertices of a rectangle counterclockwise round the rectangle and orients the
+curve counterclockwise round the region it bounds; a rectangle is
+\emph{graceful} ``if the cyclic order imparted on the vertices of $R$ by the
+ordering on $\gamma$ coincides with the ordering we have already given to the
+vertices of $R$'', and \emph{ungracefully inscribed} if that cyclic order
+``is the clockwise ordering of the vertices of $R$''; the sets are
+$G(\gamma)$ and $G^*(\gamma)$. In this paper a square or rectangle is
+\emph{cyclic} if its corners occur along the curve in the order of the
+square, in either sense (Definition~\ref{def:large}), and \emph{crossed}
+otherwise. So
+\[
+\text{cyclic}=G\cup G^*,\qquad\text{crossed}=\text{neither graceful nor
+ungraceful},
+\]
+and ``cyclic'' is strictly weaker than ``graceful''. His Theorem~1.6, ``for
+$\gamma\in\mathcal P$ the only global components of $I(\gamma)$ belong to
+$G(\gamma)$'', where the global components are those that carry an odd
+number of squares (Section~3), therefore says more than the exclusion of the
+crossed rectangles from the components with an odd count, which is his first
+lemma of Section~5 (``a global component of $I(\gamma)$ lies in $G(\gamma)$
+or $G^*(\gamma)$''): his theorem excludes $G^*$ as well, so that the number
+of gracefully inscribed squares is odd and the number of inscribed squares
+that are not graceful is even (Corollary~3.5 and its proof). Nothing in this
+paper distinguishes $G$ from $G^*$, and where it says that a polygon has an
+odd number of cyclic squares this is implied by, and weaker than, his
+Corollary~3.5 on his class $\mathcal P$.
+
+\emph{The list of end chords.} The following is stated without proof; it is
+not used elsewhere in this paper. Call a chord $[p,q]$, $p\ne q$ on $P$,
+\emph{thin} if it is a limit of inscribed rectangles one of whose sides tends
+to $0$. Suppose that $P$ has no two parallel sides, that no chord between two
+vertices is perpendicular to a side at one of its ends, and three
+transversality conditions: at every inscribed rectangle the equations of a
+rectangle have full rank in the four side parameters; no inscribed rectangle
+has two corners at vertices, and one with a corner at a vertex is passed with
+non-zero speed of that corner on each of the two sides there; and a
+determinant formed from the directions of the sides at two vertices $p$, $q$
+that are local extrema of $x\cdot(q-p)$ does not vanish, which excludes a
+sliding family of thin rectangles at such a pair. We expect that all of this
+holds outside a semialgebraic set of polygons of positive codimension, by the
+argument of Theorem~\ref{el:generic}. The claim is that the thin chords are
+then exactly: a vertex $p$ and the foot $q$ of its perpendicular on a side
+$E$, with $q$ interior to $E$ and $p$ a strict local extremum on $P$ of the
+signed distance to the line of $E$; and two vertices $p,q$ each of which is a
+strict local extremum on $P$ of the linear function $x\cdot(q-p)$. (A side of
+$P$ is a thin chord exactly when both its end angles are acute.) Further, the
+closure of the set of inscribed rectangles is a compact $1$-manifold whose
+boundary points are the thin chords, each the end of one arc, so their number
+is even; and every local minimum of $|a-b|$ over pairs $a\ne b$ of points of
+$P$ is a thin chord.
+
+\emph{Computation.} The arc of rectangles from the gap chord does not lead to
+a square in general. A program follows the arcs in exact rational arithmetic
+(\file{rectpath}; pieces of the curve are rational curves and events are
+roots isolated by Sturm chains; the program prints its validation). In $17$
+polygons the number of thin chords is even, as the claim requires, and the
+pair that realises the gap, within the enclosure of $g$ of relative width
+$10^{-3}$, is a thin chord in $5$ of them; in the other $12$ it lies on the
+constraint $\reach=\rho$ or on the level $|a-b|=\rho$, and no arc of
+rectangles starts there. Among the five, the arc from the gap chord passes a
+square in four ($H(135)$, the $15$-gon of Proposition~\ref{ctr:fifteen}, the
+$13$-gon and the $59$-gon of Section~\ref{ctr:sec}), always an even number of
+squares. In the fifth, the integer $41$-gon of
+Proposition~\ref{prop:constant}, the arc from the gap chord carries no
+square: it ends at another thin chord, of length between $1.3181\,g$ and
+$1.3194\,g$. (That polygon is not in general position, four corners of its
+largest square being vertices; the decimal $41$-gon next to it shows the same
+arcs without squares, and there the pair that realises the gap is not a thin
+chord.) So the arc of rectangles from the gap chord need not contain a
+square, and usually the pair that realises the gap is not the end of an arc
+at all. Parity cannot help: an arc carries an even number of squares when its
+two ends have the same short sides, which is the case for all five arcs from
+the gap chord.
+\end{remark}
+
+\subsection{Action and reach}\label{act:sec}
+
+Greene and Lobb attach to an inscribed rectangle of a smooth curve a real
+number, its \emph{action}, and obtain squares with a size from squares whose
+action is neither near $0$ nor near the area of the curve
+\cite{gl-floer,gl-graphs,gl-measure}. This subsection states the elementary
+part of that mechanism in the terms of this paper, heights and reach, with a
+winding number in place of the length of the curve; shows by an example that
+the winding number cannot be dropped; reports the actions of all inscribed
+squares of sixteen polygons, computed exactly; and says in plain words what
+this does and does not add to the literature. The answer is that it adds
+little: replacing length by reach does not by itself go beyond the class of
+curves for which the square is known. Theorem numbers refer to version~2 of
+\cite{gl-floer}, version~4 of \cite{ai-rect} and version~3 of
+\cite{ai-liouville}; \cite{gl-measure}, \cite{ai-rect} and
+\cite{ai-liouville} are preprints.
+
+\paragraph{Notation.} Let $\gamma$ be a Jordan curve with rectifiable arcs (a
+polygon, or a piecewise smooth curve), oriented counterclockwise, enclosing
+the area $\mathrm{Area}$, and $Q$ a cyclic square with corners
+$y_0,y_1,y_2,y_3$ in the order of the curve (indices modulo $4$) and centre
+$m$. Let $\sigma_j$ be the arc of $\gamma$ from $y_j$ to $y_{j+1}$ containing
+no other corner, and $T_i=\sigma_i\cup\sigma_{i+1}\cup\sigma_{i+2}$, the arc
+from $y_i$ forward to $y_{i+3}$. Both directions along the curve occur in
+this subsection, so the heights of Definition~\ref{def:large} are written
+$h_i^+=\max\{|x-y_i|:x\in T_i\}$; for the other direction the same arc is
+measured from its other end, $h_i^-=\max\{|x-y_{i+3}|:x\in T_i\}$. Put
+$\mu^+=\min_ih_i^+$ and $\mu^-=\min_ih_i^-$, so that $Q$ is $r$-large in the
+forward direction exactly when $\mu^+\ge r$, and in the backward direction
+exactly when $\mu^-\ge r$. For an arc $\sigma$ let
+\[
+\operatorname{sw}(m;\sigma)=\tfrac12\int_\sigma(X-m)\times dX
+\]
+be the signed area swept by the segment from $m$ to a point running along
+$\sigma$, and put
+\[
+U_0=\operatorname{sw}(m;\sigma_0)+\operatorname{sw}(m;\sigma_2),\qquad U_1=\operatorname{sw}(m;\sigma_1)+\operatorname{sw}(m;\sigma_3).
+\]
+For $a=0,\dots,3$ let $\kappa_a$ be the closed curve made of the segment from
+$m$ to $y_a$, the arc $\sigma_a$ and the segment from $y_{a+1}$ to $m$ (a
+\emph{cone}), $w_a$ its winding number, defined off $\kappa_a$, and
+\[
+W_j=\operatorname*{ess\,sup}_p\,|w_j(p)+w_{j+2}(p)|\quad(j=0,1),\qquad
+W(Q)=\max(W_0,W_1).
+\]
+If $\gamma$ is convex, or star-shaped about $m$, the four cones are Jordan
+curves in the four quadrants about $m$ and $W(Q)=1$.
+
+\paragraph{The action, as used here.} In \cite[Section~3]{gl-floer} the
+action of the trajectory that belongs to an inscribed rectangle is a
+Hamiltonian term, equal for a rectangle with angle $\theta$ between its
+diagonals to $\theta$ times the square of half the diagonal, minus the
+symplectic area of a preferred capping; the source evaluates this for
+rectangles that are \emph{elegantly} inscribed (the curve can be deformed
+into the rectangle through Jordan curves keeping the four corners fixed),
+where the action is the area of two cone-shaped regions, and says that the
+computation is more involved otherwise. For a square with corners
+$q_0,q_1,q_2,q_3$ counterclockwise and a choice of diagonal $(q_i,q_{i+2})$
+we take as definition
+\[
+A_i(Q)=\operatorname{sw}(m;\text{path of }z)+\operatorname{sw}(m;\text{path of }w),
+\]
+where $z$ runs on the curve from $q_i$ to $q_{i+1}$ and $w$ from $q_{i+2}$ to
+$q_{i+3}$ without meeting, in such a way that the chord from $w$ to $z$ turns
+by exactly a quarter turn; other such pairs of paths change the value by
+multiples of $2\,\mathrm{Area}$. Then $A_i=A_{i+2}$ and
+$A_0+A_1=\mathrm{Area}$, so a square has the unordered pair
+$\{A,\mathrm{Area}-A\}$ of actions, one for each diagonal, and for a cyclic
+square $A_i\equiv U_0$ or $U_1$ modulo $\mathrm{Area}$.
+
+This is our unwinding of the definition of the source, not a formula stated
+there. It agrees with the proof of Lemma~5.1 of \cite{gl-floer}, where the
+capping term is computed modulo the area as the sum of the areas enclosed by
+two projected loops; we have not proved that it coincides with the action of
+the Floer theory beyond this comparison. All that is used below is the value
+modulo $\mathrm{Area}$, and Lemma~\ref{act:A}(i)--(iii) does not depend on it
+at all: it is a statement about the swept areas $U_0$, $U_1$.
+
+\begin{lemma}[Action distance and heights]\label{act:A}
+With the notation above:
+\begin{enumerate}
+\item[\textup{(i)}] $U_0+U_1=\mathrm{Area}$.
+\item[\textup{(ii)}] For every $i$, with $j\equiv i$ modulo $2$:
+$|U_j|\le W_j\,\pi\,(h_i^+)^2$ and $|U_j|\le W_j\,\pi\,(h_i^-)^2$.
+\item[\textup{(iii)}] $\min(|U_0|,|U_1|)\le W(Q)\,\pi\,\min(\mu^+,\mu^-)^2$.
+\item[\textup{(iv)}] For the action $A$ of either diagonal of $Q$, in the
+sense of the definition above,
+\[
+\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)\le\min(|U_0|,|U_1|)
+\le W(Q)\,\pi\,\min(\mu^+,\mu^-)^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The four arcs make up $\gamma$ once, so
+$U_0+U_1=\frac12\oint_\gamma(X-m)\times dX=\mathrm{Area}$, for every point
+$m$. (ii) On the two straight pieces of $\kappa_a$ the vector $X-m$ is
+parallel to $dX$, so $\operatorname{sw}(m;\sigma_a)=\frac12\oint_{\kappa_a}(X-m)\times dX$,
+which is the integral of $w_a$ over the plane. The opposite pair of arcs
+inside $T_i$ is $(\sigma_i,\sigma_{i+2})$, that is $(\sigma_j,\sigma_{j+2})$
+with $j\equiv i$ modulo $2$. Let $B$ be the closed disc of centre $y_i$ and
+radius $h_i^+$. It contains $T_i$, hence all four corners, hence $m$, the
+midpoint of $y_i$ and $y_{i+2}$, hence, being convex, the cones $\kappa_i$
+and $\kappa_{i+2}$. The complement of $B$ is connected and unbounded, so
+$w_i=w_{i+2}=0$ there, and
+$|U_j|=\bigl|\int_B(w_i+w_{i+2})\bigr|\le W_j\,\pi(h_i^+)^2$. The closed disc of
+centre $y_{i+3}$ and radius $h_i^-$ also contains $T_i$, and the same words
+apply. (iii) Take $i$ with $h_i^+=\mu^+$, then $i$ with $h_i^-=\mu^-$; each
+bounds one of $|U_0|$, $|U_1|$. (iv) $A\equiv U_0$ or $U_1$ modulo
+$\mathrm{Area}$, $U_1=\mathrm{Area}-U_0$, and
+$\operatorname{dist}(U_0,\mathrm{Area}\cdot\mathbb Z)\le
+\min(|U_0|,|U_0-\mathrm{Area}|)$.
+\end{proof}
+
+So a cyclic square with
+$\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)>W(Q)\,\pi r^2$ is
+$r$-large in both directions. The constant $\pi$ is what the proof gives and
+is far from sharp: for a circle of radius $\rho$ and its inscribed square,
+$U_0=U_1=\pi\rho^2/2$, $h_i^\pm=2\rho$, $W=1$, and the bound reads
+$\pi\rho^2/2\le4\pi\rho^2$. In (ii), $\pi(h_i^+)^2$ may be replaced by the area
+of the convex hull of $T_i\cup\{m\}$. For a square whose order round the
+square is the reverse of its order on the curve the short arcs give $-U_1$
+and $-U_0$, which are $U_0$ and $U_1$ modulo the area, so (iv) is the same.
+The converse fails: a square can be $\rho$-large with action near $0$ or near
+the area (data below).
+
+\begin{lemma}[The same with length]\label{act:Aprime}
+With the notation above, for every $i$ and $j\equiv i$ modulo $2$,
+$|U_j|\le h_i^+\,(\operatorname{len}\sigma_i+\operatorname{len}\sigma_{i+2})$,
+and the same with $h_i^-$. Hence
+$\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)\le\min(\mu^+,\mu^-)\,\operatorname{len}\gamma$,
+where $\operatorname{len}\gamma$ is the length of $\gamma$.
+\end{lemma}
+
+\begin{proof}
+$|\operatorname{sw}(m;\sigma)|\le\frac12\sup_\sigma|X-m|\operatorname{len}\sigma$, and $X$ and
+$m$ lie in a disc of radius $h_i^+$, so $|X-m|\le2h_i^+$.
+\end{proof}
+
+The estimate of Lemma~\ref{act:Aprime} is in the proof of Lemma~5.1 of
+Greene and Lobb \cite{gl-floer}, and is not ours. Their Lemma~5.1 (``No
+shrinkout'') is itself a qualitative statement about a limit: if real
+analytic Jordan curves $\gamma_n$ of bounded length and equal area converge
+in $C^0$ to a Jordan curve $\gamma$, and each inscribes a non-degenerate
+rectangle $Q_n$ with angle $\theta$ and action between $\epsilon$ and
+$\mathrm{Area}-\epsilon$, then $\gamma$ inscribes a non-degenerate rectangle
+with angle $\theta$. The quantitative step is inside its proof: if the $Q_n$
+shrink to a point, three of the four arcs cut by the corners lie in discs
+$B_n$ centred at that point and shrinking to it, and the capping term is,
+modulo the area, the area enclosed by a curve of length at most $2L+1$, $L$
+the bound for the lengths, inside
+$B_n$, which is at most that length over the circumference of $B_n$ times
+the area of $B_n$; so the action tends to $0$ modulo the area.
+Lemma~\ref{act:Aprime} makes that inequality explicit, with a height in
+place of the radius of $B_n$ (the identification of the disc that contains
+three of the four arcs with what a height measures is ours, not a statement
+of the source), and ``length over circumference'' is a bound for the winding number
+that appears in Lemma~\ref{act:A}.
+
+The sentence that follows the lemma in the source is: ``If we omit the hypothesis that the $\gamma_n$ have bounded length,
+and $\gamma$ does not inscribe a non-degenerate $\theta$-rectangle, then the
+proof of Lemma~5.1 shows that every convergent subsequence of the $Q_n$
+shrinks out to a point of non-rectifiability of $\gamma$.''
+
+\begin{example}[The winding number cannot be removed]\label{act:twist}
+Let $\gamma_0$ be the boundary of
+$[-10,10]\times[0,10]\cup[0,1]\times[-1,0]$, the octagon $(-10,0)$, $(0,0)$,
+$(0,-1)$, $(1,-1)$, $(1,0)$, $(10,0)$, $(10,10)$, $(-10,10)$. Its area is
+$201$ and its inradius is $\rho=401/80=5.0125$: the disc of centre
+$(\frac12,10-R)$ that touches the top side dips into the opening of the bump
+and touches the two reflex vertices when $R^2-(10-R)^2=\frac14$. The square
+$Q$ with corners $y_0=(0,0)$, $y_1=(0,-1)$, $y_2=(1,-1)$, $y_3=(1,0)$ is
+inscribed and cyclic, $T_0$ is the three sides of the bump,
+$h_0^+=h_0^-=\sqrt2$, $m=(\frac12,-\frac12)$, $U_0=\frac12$ and $U_1=200.5$; so
+$\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)=\frac12$. (Three sides
+of $Q$ lie on the polygon and its corners are vertices, so this is not a
+polygon satisfying \textup{(Z3)}; the lemma needs no such condition.)
+
+Now twist the plane about $y_1$: the point at distance $r\le r_s$ from $y_1$
+is turned by the angle $\alpha(r)=2\pi k(1-r/r_s)$, and nothing else moves. This is an
+area-preserving homeomorphism that is the identity outside the disc $B_s$ of
+radius $r_s$ about $y_1$; for $r_s\le0.4$ the image $\gamma$ of $\gamma_0$ is
+a Jordan curve of area $201$ through the same four corners in the same order,
+with the same inradius (the incircle reaches down to $y=-0.025$ only, and $B_s$
+lies below $y=-0.6$). The two pieces of $\gamma_0$ in $B_s$ are radii of $B_s$,
+and they become spirals; a radius traversed outward contributes
+$\frac12\int_0^{r_s}r^2\alpha'(r)\,dr=-\pi kr_s^2/3$ to the swept area about
+$y_1$, and the change of base point from $y_1$ to $m$ adds a term that
+depends on the end points only. So
+\[
+U_0(\gamma)=\tfrac12+\delta,\qquad U_1(\gamma)=200.5-\delta,\qquad
+\delta=\pi kr_s^2/3 .
+\]
+With $k=597$ and $r_s^2=300/(597\pi)$, $r_s=0.39994$, this is $\delta=100$ and
+$U_0=U_1=100.5$:
+\[
+\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)=\tfrac12\,\mathrm{Area}
+=1.273\,\pi\rho^2 .
+\]
+After the twist $\mu^+=h_0^+=\sqrt2$ still, because $B_s$ is within
+$1.4<\sqrt2$ of $y_0$, and $\mu^-=h_0^-$ lies between $\sqrt2$ and
+$\sqrt2+0.4$, because points of $B_s$ are up to $\sqrt2+0.4$ from $y_3$. So
+$\min(\mu^+,\mu^-)=\sqrt2=0.2822\,\rho$: the square is not $r$-large forward
+for $r>0.2822\,\rho$ and not $r$-large backward for $r\ge0.362\,\rho$, while
+its action is as far from the multiples of the area as an action can be.
+Lemma~\ref{act:A} is not contradicted: it gives $W(Q)\ge100.5/(2\pi)$, so
+$W(Q)\ge16$, and the true value is about $k$. Lemma~\ref{act:Aprime} is not
+contradicted either: each spiral has length about $\pi kr_s=750$.
+\end{example}
+
+The spiral here has finitely many turns and the curve is piecewise smooth.
+Two further remarks on the example are not proved here and not used: we
+expect that $Q$ is elegantly inscribed in the twisted curve, the twist being
+an isotopy that fixes $Q$, so that elegance in the sense of \cite{gl-graphs}
+would not bound the action by the heights; and that the real-valued action of
+$Q$ is $\frac12+\delta$. We do not know whether the example is in the
+literature.
+
+\paragraph{Exact data.} A program computes the actions of all inscribed
+squares of a polygon in exact rational arithmetic, with $U_0$, $U_1$, the
+heights in both directions and a certified enclosure of the inradius
+(\file{actionx}; files in \file{results/action/exact}; the program prints
+its validation, which includes the triangle $(0,0)$, $(4,0)$, $(1,3)$, whose
+square on the base has actions $18/7$ and $24/7$). The data are sixteen
+polygons, among them $P(40)$, $H(135)$, the decimal $41$-gon of
+Table~\ref{tab:gap}, the $26$-gon of Proposition~\ref{nb:25}, the $59$-gon of
+Section~\ref{ctr:sec}, the one-square rooms of Section~\ref{one:sec} and
+three random star-shaped polygons, with $214$ inscribed squares in all and no
+one-parameter family of inscribed squares: $164$ squares are cyclic ($20$ of
+them in the reversed order), $128$ of these are $\rho$-large in both
+directions and $36$ are not.
+\begin{itemize}
+\item All $82$ cyclic squares with
+$\operatorname{dist}(A,\mathrm{Area}\cdot\mathbb Z)\ge0.0732\,\mathrm{Area}$
+are $\rho$-large in both directions. The largest action distance among the
+$36$ others is $0.0731\,\mathrm{Area}$, for a square of the $59$-gon that is
+$\rho$-large forward and not backward. The value $0.0732$ is a fact about sixteen
+polygons and not a law; by Lemma~\ref{act:A} the natural unit is
+$W\pi\rho^2$, and $\mathrm{Area}/(\pi\rho^2)$ ranges from $1.76$ to $4.52$
+in the collection.
+\item The square of largest action distance is $\rho$-large in all
+sixteen polygons. In thirteen of them that distance is below $\pi\rho^2$,
+so that Lemma~\ref{act:A}, even with $W=1$, does not prove it.
+\item $P(40)$: its one square, of side $0.27346\,\rho$ and heights
+$3.26\,\rho$, has the actions $0.2840025\,\mathrm{Area}$ and
+$0.7159975\,\mathrm{Area}$; the distance $0.2840025\,\mathrm{Area}$ is
+$1.263\,\pi\rho^2$. This square, small in size and $\rho$-large, is far
+from $0$ and from the area in action.
+\item A $\rho$-large square need not have large action distance: fourteen
+squares are $\rho$-large in both directions with distance below
+$0.05\,\pi\rho^2$, among them two squares of $H(135)$ with distance below
+$0.0003\,\pi\rho^2$.
+\item For every cyclic square of the collection
+$\min(|U_0|,|U_1|)\le0.332\,\pi\min(\mu^+,\mu^-)^2$, so the inequality of
+Lemma~\ref{act:A} holds there with $W=1$. The collection contains no spiral
+and says nothing about curves that wind.
+\end{itemize}
+
+\paragraph{The winding number, computed exactly.} The same program computes
+the integer $W(Q)$ of every cyclic square (files in
+\file{results/action/exact2}). The sum $w_j+w_{j+2}$ is constant on the
+faces of the arrangement of the segments of the two cones; the program cuts
+every segment at its meetings with the others and evaluates the winding
+number on both sides of every piece, with exact signs, and confirms the value
+by a second method. Its validation, which it prints first: a closed octagonal
+curve that turns twice round a point; convex polygons, where $W_0=W_1=1$; and
+an octagon with a polygonal double spiral of $n$ quarter steps round one
+corner of the square, for which $W_0=\max(1,\lceil(2n-1)/8\rceil)$ and
+$W_1=\max(1,\lceil(2n-5)/8\rceil)$, reproduced for $n=3,4,5,8,9,13$ (up to
+$W=4$). So the program sees a winding when there is one. The data are the
+sixteen polygons above and eleven more: the rooms \file{broken2},
+\file{broken3} and five other rooms with one square
+(Section~\ref{one:sec}), three polygons of the descents of
+Appendix~\ref{sec:evidence}, among them the $140$-gon with $\phi=1.4261$, and
+one more polygon from the searches. All counts are exact.
+\begin{itemize}
+\item $27$ polygons, $389$ inscribed squares, $283$ of them cyclic:
+$W=1$ for $274$ and $W=2$ for $9$. No square has $W\ge3$. All nine squares
+with $W=2$ are in the $59$-gon; all nine are $\rho$-large in both directions,
+and none of them is the square of largest action distance of that polygon.
+No spiral is involved: two cones of a wiggly curve overlap.
+\item The square of largest action distance has $W=1$ in every one of
+the $27$ polygons, and it is a cyclic square in each of the sixteen (exact
+comparison with the squares that are not cyclic).
+\item The largest action distance over the cyclic squares is above
+$\frac12\pi\rho^2$ in all $27$ polygons. This is decided exactly against the
+upper end of a certified enclosure of $\rho$ (relative width $10^{-4}$ in this
+run) and an upper bound for $\pi$; no case was undecided. The smallest value
+is $0.5782\,\pi\rho^2$, at \file{pent2}, then $0.5790$ at \file{r7a}. For
+the ten polygons with one square the values run from $0.578$ to $0.669$, the
+convex ones lowest. (The decimals are renderings with the lower end of the
+enclosure and can be too large by $2\cdot10^{-4}$ relative; the comparisons
+with $\frac12$ do not use them.) For comparison, the circle gives exactly
+$\frac12$ and a square room of side $2\rho$ gives $2/\pi=0.6366$.
+\item Along the family from $P(40)$ in which room $0$ is scaled by
+$k$ (Section~\ref{hand:sec}), at $20$ values of $k$ from $1$ to $5.72$: all
+$178$ cyclic squares have $W=1$, and the largest action distance stays above
+$\frac12\pi\rho^2$ at each of the $20$ values (certified in the same way). It
+falls from $1.89\,\pi\rho^2$ at $k=1.08$ to $0.640$ at $k=3$ and then stays
+on a plateau from $0.6382$ to $0.6371$, near $2/\pi$; the handover at
+$k=3.54$ is not visible in it. We have not verified that the plateau is the
+square of the grown room.
+\end{itemize}
+The purpose of these figures is the following. A bound
+$\ell_1(\gamma,\pi/2)\ge\frac\pi2\rho^2$ for the spectral number of the
+paragraph on where the argument stops, below, with equality for the circle,
+would give step (1) there in terms of the inscribed disc. For a polygon with
+one square the figure above is that number, \emph{if} the spectral numbers of
+a polygon are actions of its squares, which is not established; for the other
+polygons, that the figure exceeds $\frac12\pi\rho^2$ is only necessary for
+such a bound. So these are necessary checks, on $27$ polygons and one family,
+and no search that minimises the quantity was made; the difference is small
+and set by convex rooms ($0.578$ against $0.5$). That $W=1$ at the square of
+largest action distance of every polygon is no evidence that winding stays
+bounded: nothing in the collection was built to wind, and the spiral of the
+validation shows that $W$ is unbounded on polygons.
+
+\begin{proposition}[Along a convergent sequence, the least height is bounded
+below exactly when the side is]\label{act:equiv}
+Let $\gamma_k\to\gamma$ uniformly, all Jordan curves, and let $Q_k$ be cyclic
+squares of $\gamma_k$, with sides $s_k$. Then $s_k\to0$ if and only
+if $\mu(Q_k)\to0$, in either direction along the curves.
+\end{proposition}
+
+\begin{proof}
+The arc $T_i$ contains the corner opposite to the one from which its height
+is measured, so every height is at least the diagonal and
+$\mu(Q_k)\ge\sqrt2\,s_k$; this gives one implication. For the other, if
+$s_k\to0$ and $\mu(Q_k)\ge c>0$ along a subsequence, Proposition~\ref{last:closed}
+gives a further subsequence converging to a square of positive side, which is
+impossible.
+\end{proof}
+
+So along a sequence of curves that converges to a Jordan curve, ``the squares
+are $\varepsilon$-large for some fixed $\varepsilon>0$'' and ``the
+sides do not tend to $0$'' are the same property. The proof of Lemma~5.1 of
+\cite{gl-floer} begins by assuming that
+the rectangles $Q_n$ converge to a degenerate one and continues: ``Each
+$\gamma_n\setminus Q_n$ consists of four components
+$\gamma_n^1,\gamma_n^2,\gamma_n^3,\gamma_n^4$. Since $\gamma$ is a Jordan
+curve (and by possibly reordering) we may assume that
+$\gamma_n^2,\gamma_n^3,\gamma_n^4\to Q$ in the Hausdorff metric while
+$\gamma_n^1\to\gamma$. For convenience, we choose shrinking discs $B_n$
+[\dots] such that $B_n\to Q$ and
+$\gamma_n\setminus\gamma_n^1\subset B_n$.'' That three of the four arcs
+shrink with the rectangle is, for squares, the statement that the heights
+tend to $0$ when the side does, that is, the contrapositive of the first
+assertion of Proposition~\ref{last:closed} and one half of
+Proposition~\ref{act:equiv}; the source states it in that one sentence,
+without proof, and for rectangles of a fixed angle. So that step of our
+argument is theirs. What the least height adds is a formulation that is uniform over all
+polygons and free of scale ($\mu\ge\varepsilon\rho$), which the side does not
+have: the one square of $P(40)$ has side $0.273\,\rho$ and
+$\mu=3.26\,\rho$.
+
+\paragraph{Where the argument stops.} What follows combines statements of
+the sources and inferences of ours, which are marked. For a smooth Jordan
+curve there are two spectral numbers $\ell_1(\gamma,\theta)$ and
+$\ell_2(\gamma,\theta)$, the filtration levels of the generators of degree
+$1$ and $2$ of the Floer homology, each the action of an inscribed rectangle
+with angle $\theta$, with the duality
+$\ell_1(\gamma,\theta)+\ell_2(\gamma,\pi-\theta)=\mathrm{Area}$
+\cite[Theorem~1.1(7), for smooth curves]{gl-graphs}; and
+$\ell_2(\gamma,\pi/2)\ge\mathrm{Area}/2$, from a triangle inequality that
+\cite[Section~2]{gl-measure} quotes without proof. (The symbols $\ell_1$,
+$\ell_2$ are those of the sources and are not the loop function $\ell$ of
+Section~\ref{sec:elem}.) At $\theta=\pi/2$ the two actions exchanged by the
+duality are those of the two diagonals of one square. So a smooth curve has a
+square $Q$ with
+$\operatorname{dist}(A(Q),\mathrm{Area}\cdot\mathbb Z)=\ell_1(\gamma,\pi/2)$,
+the \emph{spectral square} (our combination of these statements).
+
+Approximate a Jordan curve by smooth curves $\gamma_k$ of the same area. A
+square on the limit follows if (1) $\ell_1(\gamma_k,\pi/2)$ stays away from
+$0$ and (2) the spectral squares do not shrink to a point.
+
+For (1), the properties stated give
+$\ell_1(\gamma,\pi/2)\ge\mathrm{Area}-\frac\pi2R^2$ and no more, which is
+positive only when $\mathrm{Area}>\frac\pi2R^2$, the hypothesis of the
+theorems of Greene and Lobb on squares. Monotonicity of the spectral numbers
+under inclusion of curves, which would give a bound in terms of the inscribed
+disc, is proved only for a nested piecewise linear isotopy all of whose
+inscribed rectangles are elegant at every time
+\cite[Proposition~1.3]{gl-graphs}. Asano and Ike prove, in the language of
+sheaves and for Jordan curves of measure zero, that a number $a(\theta,C)$ of
+the limit object lies strictly between $0$ and the area (Lemma~4.8 of
+\cite{ai-rect}, inside the proof of their Theorem~4.1). That this number
+equals $\ell_1$ or $\mathrm{Area}-\ell_2$ for smooth curves is not in the
+sources; we expect it and have not proved it, so that every comparison of the
+two methods here is an inference.
+
+For (2), Lemma~\ref{act:Aprime} suffices when the lengths are bounded and
+Lemma~\ref{act:A} when the winding numbers $W(Q_k)$ are bounded. Without
+either, nothing in the sources cited excludes that the spectral squares
+shrink to a point around which the approximating curves wind more and more,
+as in Example~\ref{act:twist}. Greene and Lobb say of their own method that
+``it seems hard, even in this setting, to circumvent the rectifiability
+hypothesis'', that without a bound on the length the rectangles, if the limit
+curve has none, shrink out to a point of non-rectifiability (the sentence
+quoted after Lemma~\ref{act:Aprime}), and that ``it seems unlikely that for a
+general real analytic Jordan curve one should expect the spectral invariant
+to be attained by the action of'' an elegant rectangle
+\cite[Section~1.5]{gl-floer}. Asano and Ike use the regularity of the curve
+at one step, to force the critical values produced by the diagonal into the
+multiples of the area, and remark that the only reasonable case they know for
+the vanishing they need is that hypothesis \cite[Remark~4.2]{ai-rect}.
+
+That the winding of Lemma~\ref{act:A} is the same obstacle as these is our
+inference, not a statement of either source, and three cautions belong with
+it. A point of non-rectifiability and a failure of Liouville regularity are
+not the same thing: rectifiable curves are Liouville regular and the converse
+fails, as the Koch snowflake shows. The theorem of Asano and Ike on spirals
+concerns the regularity of an arc and says nothing about winding numbers,
+squares or shrinking; a heuristic count gives the same critical exponents
+for $W\mu^2$ of squares near the centre of the model spiral, and it is not a
+proof. And their Remark~6.7 says that control of the total signed areas of
+the successive small pieces is not enough for regularity, so that the open
+part is not described by a divergent swept area either. We expect that the
+action distance is also bounded by the oscillation of the area primitive over
+the three arcs; this is not proved here, and it would give no shrinking along
+an approximating sequence in the sense of Asano and Ike, not a second proof
+of their theorem.
+
+So the conclusion is negative for our purpose: by
+Proposition~\ref{act:equiv} the least height is, along a convergent sequence,
+the same as size, the right unit and nothing more, and by
+Example~\ref{act:twist} the step from length to winding does not remove the
+hypothesis, it renames it. Whether the spectral square can in fact shrink in
+this way we do not know, and we know no statement on it in the literature.
+This is another form of the open statement of Section~\ref{one:sec}.
+
+\begin{proposition}[Slope form; conditional on properties quoted from \cite{gl-measure}]\label{act:slope}
+Let $\gamma$ be a Jordan curve and $\gamma_k\to\gamma$ uniformly, smooth
+Jordan curves of the same area. Suppose that the following two properties,
+which are stated in the preprint \cite[Section~2 and
+Theorem~5.1]{gl-measure}, hold for every $\gamma_k$.
+\begin{enumerate}
+\item[\textup{(a)}] The function $\ell_2(\gamma_k,\cdot)$ is monotone from $0$
+to the area on $[0,\pi]$ and Lipschitz with constant $R(\gamma_k)^2$, where
+$2R(\gamma_k)$ is the diameter of $\gamma_k$.
+\item[\textup{(b)}] (Derivative property; in \cite{gl-measure} for an open
+dense set of smooth curves.) For almost every $\theta$ the function
+$\ell_2(\gamma_k,\cdot)$ is differentiable at $\theta$ with derivative the
+square of half the diagonal of some inscribed rectangle of $\gamma_k$ with
+angle $\theta$.
+\end{enumerate}
+Then a subsequence of the functions $\ell_2(\gamma_k,\cdot)$ converges
+uniformly on $[0,\pi]$. Let $\Lambda$ be such a limit and
+\[
+D=\limsup_{x\to0+}\frac{\Lambda(\pi/2+x)-\Lambda(\pi/2-x)}{2x}.
+\]
+If $D>0$, then $\gamma$ has an inscribed square whose half-diagonal $R$
+satisfies $R^2\ge D/4$.
+\end{proposition}
+
+\begin{proof}
+By \textup{(a)} the functions $\ell_2(\gamma_k,\cdot)$ are bounded and
+Lipschitz with constants $R(\gamma_k)^2$, which are bounded because the
+curves converge; so a subsequence converges uniformly. Take $x_j\to0$ with
+$\Lambda(\pi/2+x_j)-\Lambda(\pi/2-x_j)\ge Dx_j$. For $k$ large the increment of
+$\ell_2(\gamma_k,\cdot)$ over $[\pi/2-x_j,\pi/2+x_j]$ is at least $Dx_j/2$,
+so its derivative is at least $D/4$ on a subset of positive measure of that
+interval, which contains an angle $\theta$ at which \textup{(b)}
+holds: $\gamma_k$ has an inscribed rectangle with angle within $x_j$ of
+$\pi/2$ and half-diagonal at least $\sqrt D/2$. Let $k\to\infty$ along the
+subsequence: by compactness and uniform convergence $\gamma$ has four points
+forming a rectangle with the same two bounds, not degenerate because its
+diagonal is bounded below and its angle is near $\pi/2$. Let $j\to\infty$:
+a square with $R^2\ge D/4$.
+\end{proof}
+
+In words: the set of angles at which $\gamma$ has an inscribed rectangle with
+$R^2\ge\varepsilon$ is closed, and it has measure at least
+$(\mathrm{Area}-\pi\varepsilon)/R(\gamma)^2$ by
+\cite[Corollary~2.2]{gl-measure}; here the certificate of size is the slope
+of the spectral function and not its value, so that no winding enters. The
+price is that the derivative property gives the slope for almost every angle,
+for some rectangle, and never at a prescribed angle (the source does not say
+why its method gives no rectangle at a given angle; this is our remark). The contrapositive is a necessary
+condition on a counterexample: if $\gamma$ has no inscribed square, every
+such limit $\Lambda$ has $D=0$, it is flat to first order at the angle of the
+square. The proposition rests on the properties \textup{(a)} and
+\textup{(b)}, which are quoted from a preprint.
+
+\paragraph{A natural sufficient condition, and a heuristic against it.}
+Nothing in this paragraph is established. If $\ell_2(\gamma,\cdot)$ were concave on $[0,\pi]$, its slope
+at $\pi/2$ would be at least
+$\frac2\pi(\mathrm{Area}-\ell_2(\gamma,\pi/2))=\frac2\pi\,\ell_1(\gamma,\pi/2)$
+(our remark; the sources say nothing on concavity). The sources define the
+spectral numbers and state that they are actions of inscribed rectangles for
+smooth curves, and state the derivative property for an open dense set of
+smooth curves and almost every angle, never at a prescribed angle
+\cite[Section~2 and Theorem~5.1]{gl-measure}; we know neither statement for
+a polygon. \emph{If} the
+spectral numbers of the polygon $P(40)$ were defined and were actions of its
+inscribed rectangles, and \emph{if} the derivative property held for it at
+the angle $\pi/2$, which is not established, then, $P(40)$ having one
+square, $\ell_2(\pi/2)$ would be $0.716\,\mathrm{Area}$ and the slope there
+the square of the half-diagonal of that square, $0.0374\,\rho^2$, against
+$\frac2\pi\,\ell_1(\pi/2)=2.53\,\rho^2$: one part in $68$. What is certified
+is only the arithmetic: the two actions of the one square of $P(40)$
+(listed earlier in this subsection) and its side $0.27346\,\rho$. So this is a
+reason to expect that concavity fails at a neck for smooth curves
+near $P(40)$, and that the slope is weak where the action is strong; it is
+not a proof that it fails.
+
+\paragraph{The slope at the angle of the square, computed.} A program traces
+the arcs of inscribed rectangles of a polygon in exact rational arithmetic
+and records, at exact rational parameter values and at every square, the
+angle (through its cosine, which is rational), the action in the sense above
+with the quarter turn replaced by the angle, and the square $R^2$ of the
+half-diagonal (\file{slope}; files in \file{results/slope}). Its
+validation is as follows. Along a piece of an arc the corners are rational
+functions of the parameter, and the program tests the identity
+$dA/d\theta=R^2$, the relation of \cite{gl-measure} between action and angle,
+as an exact identity of rational numbers at every sample, not as a finite
+difference; with the duality $A+A'=\mathrm{Area}$ of the two diagonals of a
+rectangle, computed independently, and monotonicity from sample to sample, it
+failed at none of the $289$ to $4447$ samples per polygon, among them $244$
+samples in the polygons $H(m)$ at which the correction by a multiple of twice
+the area is not zero. For the triangle $(0,0)$, $(4,0)$, $(1,3)$ it returns
+the actions $18/7$ and $24/7$ and the slope $72/49$, and for $P(40)$ the two
+actions of the exact table above. So along every branch of the set of pairs
+(angle, action) the action is an increasing function of the angle with slope
+$R^2$, and at a square $Q$ the slope is $R(Q)^2$, half the square of its
+side.
+
+\emph{(i)} The slope is not bounded below by a multiple of $\rho^2$. A
+polygon with one inscribed square has one value for this slope at $\pi/2$,
+whatever continuous choice of a rectangle for each angle is made, and
+whatever the status of the spectral numbers of a polygon:
+\begin{center}
+\begin{tabular}{lrl}
+polygon & sides & slope at $\pi/2$, in units of $\rho^2$\\\hline
+an ellipse-like $12$-gon & $12$ & $1.645649$\\
+\file{pent2} & $5$ & $1.487446$\\
+\file{hept1} & $7$ & $1.897040$\\
+$P(40)$ & $13$ & $0.037392$\\
+$P(171)$ & $13$ & $0.001826$\\
+$P(1000)$ & $13$ & $0.000052$
+\end{tabular}
+\end{center}
+(Exact: each entry is the exact rational $R(Q)^2$ of the one square, exactly
+enumerated, divided by the lower end of a certified enclosure of $\rho^2$ of
+relative width $2\cdot10^{-4}$, so it can be too large by that relative
+amount.) For $P(40)$ this is the figure used conditionally above, with
+$\frac2\pi\cdot0.2840025\,\mathrm{Area}=2.5263\,\rho^2$ against it, one part
+in $67.6$. In $P(m)$ the hub and its square do not move with $m$ while $\rho$
+grows like $m$, so the slope is of the order of $\rho^2/m^2$ (the three
+entries are exact; the limit is read off the formulas of the family). So
+there is no constant $c>0$ with slope at least $c\rho^2$ at $\pi/2$ for all
+polygons. In the three polygons of the table without a neck the
+slope is between $1.49$ and $1.90\,\rho^2$. This does not touch
+Proposition~\ref{act:slope}, and $\rho^2$ is the wrong unit for it: rescaled
+by $1/m$ the polygons $P(m)$ converge to a closed curve with three loops
+through one point, which is not a Jordan curve, and the proposition is
+about limits that are Jordan curves and asks only that $D>0$ for the limit
+function, with no reference to $\rho$. What matters there is the increment of
+the spectral function over a fixed window about $\pi/2$ along a sequence that
+converges to a Jordan curve, and the program does not compute that quantity.
+
+\emph{(ii)} The slope form meets the same obstacle as the action form. Assume
+the setting of Proposition~\ref{act:slope} and the derivative property
+\textup{(b)} in the stronger form that the inscribed rectangle can be taken
+with action $\ell_2(\gamma_k,\theta)$; we have not verified that
+\cite{gl-measure} states it in this form. Then, if $D=0$, there are
+$k_j\to\infty$, angles $\theta_j\to\pi/2$ and inscribed rectangles $Q_j$ of
+$\gamma_{k_j}$ with angle $\theta_j$, with
+action $\ell_2(\gamma_{k_j},\theta_j)\to\Lambda(\pi/2)$ and with
+half-diagonal tending to $0$. The proof is the proof of
+Proposition~\ref{act:slope} read backwards: where the increment of $\Lambda$
+over a window of half-width $x$ is at most $2\varepsilon x$, the increment of
+$\ell_2(\gamma_k,\cdot)$ is at most $3\varepsilon x$ for large $k$, so its
+derivative is at most $3\varepsilon$ on a set of positive measure in the
+window. So a flat limit is a sequence of near-squares singled out by their
+action that shrink to a point while their action tends to $\Lambda(\pi/2)$,
+which is at least half the area by the triangle inequality quoted above and,
+unless it is the area itself, away from the multiples of the area: the shrinking of the paragraph before the
+proposition, for angles near $\pi/2$ in place of the angle $\pi/2$. The
+statement of the slope form has no winding in it, but its failure has; it is
+not an easier target. Duality gives nothing at $\pi/2$: if $\ell_2$
+passes through one reading of a square $Q$ at $\pi/2$, then $\ell_1$ passes
+through the other reading of the same square, and both slopes are $R(Q)^2$.
+
+\emph{(iii)} Not decided: the numbers of continuous selections through the
+set of pairs (angle, action) were determined for \file{hept1} only (exactly
+two, dual to each other); for the other polygons crossings of branches are
+certified by a box test that leaves many windows undecided, and nothing is
+claimed.
+
+\paragraph{What is new here.} Not new: the action, the spectral numbers,
+their duality, the estimate with length (Lemma~\ref{act:Aprime}, from the
+proof of Lemma~5.1 of \cite{gl-floer}), the obstacle, and the parity law of
+Remark~\ref{rect:thin}. New, and modest: the statement of Lemma~\ref{act:A}
+with a winding number in place of length, which is an elementary variant of
+the same proof; the arithmetic of Example~\ref{act:twist}; the exact actions
+of the squares of sixteen polygons, with the observation that there the
+square of largest action distance is always $\rho$-large and that the
+converse fails; the exact winding numbers of the cyclic squares of $27$
+polygons; the exact slopes at $\pi/2$ of six polygons with one square, and
+the remark (ii) after Proposition~\ref{act:slope};
+Proposition~\ref{act:equiv}, a remark of four lines; and
+Proposition~\ref{act:slope}, which needs nothing beyond the properties quoted
+from \cite{gl-measure} and compactness. None of these gives a square on a
+curve for which it was not known.
+
+\subsection{An area identity on the curve of the free corner}\label{area:sec}
+
+This subsection turns the parity obtained in Section~\ref{last:sec}, where
+squares with three corners on $P$ are followed and the fourth corner is
+watched, into an identity between areas. Tao's proof for two Lipschitz
+graphs \cite{tao} uses a conserved integral: along a family of squares the
+alternating sum of the integrals of $y\,dx$ over the four corner paths is the
+change of a function of the side vector (his Lemma~3.5). The idea is his. On
+the curve of the free corner it gives the identity of
+Proposition~\ref{area:lobe}. The identity has been verified exactly on
+examples, and it carries no information on the size of a square.
+
+Write a square as $(z,w)$ with corners $p_k=z+\mathrm i^kw$, counterclockwise,
+and let $\lambda=\frac12(x\,dy-y\,dx)$. Let $P$ be a simple polygon,
+counterclockwise, and $\hat A$ the integral of $\lambda$ along $P$ from a
+base point, a function on the universal cover of $P$ that increases by
+$\mathrm{Area}$ in one turn. For a square $Q$ with its four corners on $P$ and
+a marked corner $y$, the corners being $y,y^+,y^*,y^-$ counterclockwise on
+the square, put
+\[
+\Pi(Q,y)=\hat A(y)-\hat A(y^+)+\hat A(y^*)-\hat A(y^-)\pmod{\mathrm{Area}} .
+\]
+It does not depend on the lifts, nor on the base point, the coefficients
+adding up to $0$, nor on the origin, because the corners form a
+parallelogram. $\Pi(Q,y^*)=\Pi(Q,y)$ and $\Pi(Q,y^\pm)=-\Pi(Q,y)$, so a square has the
+two values $\pm\Pi$; and $\Pi=0$ for a square that is a point of $P$.
+
+\begin{proposition}[Lobe identity]\label{area:lobe}
+\begin{enumerate}
+\item On the space of all squares, $\sum_k(-1)^k\,p_k^*\lambda=0$.
+\item If the corners $y_0,\dots,y_3$ of $Q$, counterclockwise on the square,
+are in the same cyclic order on $P$, and $C_j$ is the signed area enclosed by
+the arc of $P$ from $y_j$ to $y_{j+1}$ and the chord back, then
+$C_0+C_1+C_2+C_3+s^2=\mathrm{Area}$, $s$ the side, and
+\[
+\Pi(Q,y_0)=-(C_0+C_2)-\tfrac12s^2=(C_1+C_3)+\tfrac12s^2-\mathrm{Area} .
+\]
+\item Let $X(t)=(z(t),w(t))$, $t_0\le t\le t_1$, be a continuous piecewise
+smooth path of squares such that for $k\ne i$ the corner $p_k(t)$ stays on
+$P$, and let $\beta$ be the path of the free corner $p_i$. If
+$p_i(t_0)=y_a$ and $p_i(t_1)=y_b$ are on $P$, and $I$ is the integral of
+$\lambda$ over the closed curve ``$\beta$, then the arc of $P$ from $y_b$
+forward to $y_a$'', then
+\[
+I\equiv \Pi(X(t_0),y_a)-\Pi(X(t_1),y_b)\pmod{\mathrm{Area}} .
+\]
+\item If the path begins and ends at squares that are points of $P$, then
+$I\in\mathrm{Area}\cdot\mathbb Z$. Consequently there is no such path whose
+free corner traces a simple arc, or a simple loop at one point, lying in the
+interior of $P$ except for its ends.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\lambda$ at $p$ along $dp$ is $\frac12\,p\times dp$, and
+$p_k\times dp_k=z\times dz+z\times\mathrm i^kdw+\mathrm i^kw\times dz+w\times
+dw$. The alternating sum of the first and last terms vanishes because
+$1-1+1-1=0$, that of the middle terms because
+$\sum(-1)^k\mathrm i^k=1-\mathrm i-1+\mathrm i=0$. (2) The integral of
+$\lambda$ over the segment from $u$ to $v$ is $\frac12\,u\times v$, so
+$\hat A(y_{j+1})-\hat A(y_j)=C_j+\frac12\,y_j\times y_{j+1}$, and
+$y_0\times y_1+y_2\times y_3=2|w|^2=s^2$. (3) Integrate (1) along the path.
+On $P$ the form $\lambda$ is $d\hat A$, so the integral over the path of a
+wall corner is the change of $\hat A$ on a continuous lift, whatever the
+corner does, passages through vertices and reversals included. With the lift
+of $y_a$ one forward arc beyond that of $y_b$,
+$I=\int_\beta\lambda+\hat A(y_a)-\hat A(y_b)=\tilde\Pi(t_0)-\tilde\Pi(t_1)$, where
+$\tilde\Pi=\sum_k(-1)^{k-i}\hat A(\text{lift of }p_k)$; and $\tilde\Pi\equiv \Pi(X,p_i)$
+modulo the area, because the numbering $z+\mathrm i^kw$ of the corners is counterclockwise
+for every $w\ne0$, also after a passage through $w=0$, where both sides are
+$0$. (4) $\Pi=0$ at both ends. For a simple arc in the interior of $P$ between two
+different points, the closed curve is simple and $I$ is the area of a proper
+part of the interior; for a simple loop, $I$ or $I\pm\mathrm{Area}$ is, up to
+sign, the area inside the loop. In both cases it is strictly between $0$ and
+the area in absolute value.
+\end{proof}
+
+\paragraph{Exact verification.} A program (\file{areabal}, exact rational
+arithmetic, with the path follower of \file{tracegap}; it prints its
+validation) follows the paths from every inscribed square, every corner,
+outward and inward, and from the ends at vertices, in a triangle,
+\file{pent2}, \file{hept1}, the $26$-gon of Proposition~\ref{nb:25}, the
+$25$-gon of its proof, $P(40)$ and $H(135)$: the identity (3) holds on $218$
+of $218$ paths, $152$ from squares and $66$ from vertex ends, with no failure
+and none undecided. The integer by which the two sides differ in units of the
+area is observed and not proved. The validation case is the triangle $(0,0)$,
+$(6,0)$, $(2,3)$ with its square of side $2$: $I=-3$ and $\Pi\equiv-3$ modulo
+$9$.
+
+\paragraph{One-square rooms.} If the path from $(Q,y)$ returns to $Q$ with
+the free corner at a neighbouring corner, then by (3) $I\equiv2\,\Pi(Q,y)$
+modulo the area, and by (2), for a cyclic square,
+$2\Pi\equiv(C_1+C_3)-(C_0+C_2)$, the alternating sum of the four caps. The
+following is observed (exact computation on two polygons) and not proved: in
+the rooms \file{pent2} and \file{hept1}, which have one square, the four
+outward lobes between the trace and the polygon all have the same area, the
+absolute value of that alternating sum ($0.360763307$ and $0.674016105$ of
+the area), with alternating orientation. What is proved is only the
+congruence modulo the area.
+
+\paragraph{No information on size.} By (2), $\Pi(Q,y_0)\equiv-A_0$ modulo the
+area, where $A_0=C_0+C_2+\frac12s^2$ is the action of
+Section~\ref{act:sec}: it is the same invariant, and a lobe is a difference
+of two actions. It measures how the corners split the area of $P$, not how
+large the square is: the one square of $P(40)$, of side $0.27\,\rho$, has
+$\Pi$ at distance $0.2840\,\mathrm{Area}$ from the multiples of the area, the
+three squares at the hub of $H(135)$, of side $0.10\,\rho$, at
+$0.2783\,\mathrm{Area}$, and two $\rho$-large squares of $H(135)$ at less
+than $0.0001\,\mathrm{Area}$. Nor does the identity exclude that an arc meets
+no square: the $18$ arcs without a square that the program found (in $P(40)$,
+$H(135)$ and the two polygons without a neck) all join two ends at
+the same vertex, none has a simple trace, and the signed area of the closed
+trace is exactly $0$ in every case. So the balance is satisfied by zero, as
+the parity was; it excludes the one configuration of part~(4).
+
+\subsection{Essential squares}\label{ess:sec}
+
+This subsection compares the squares that are $\rho$-large with the squares
+that cannot be shrunk to a point inside a neighbourhood of the curve.
+Matschke's theorem on curves in an annulus rests on a lemma of his paper
+\cite[Lemma~2.5]{matschke}: for an open set $A$ of the plane and a component
+$C$ of a neighbourhood of the set of squares with corners in $A$ that
+contains no degenerate square, if a generic closed curve in $A$ has an odd
+number of squares in $C$, every closed curve homotopic to it in $A$ has a
+square in $C$. Here $A$ is taken to be a neighbourhood of the polygon itself.
+The question is whether ``the square cannot be shrunk to a point inside the
+neighbourhood'' is the same as ``$\rho$-large''. It is not; what is proved is
+one direction in a relative form (Theorem~\ref{ess:E}).
+
+Let $P$ be a Jordan curve, $\varepsilon>0$, $X=N_\varepsilon(P)$ the open
+$\varepsilon$-neighbourhood, and
+\[
+\mathrm{Sq}^0(X)=\{(z,w)\in\mathbb C^2:\ z+w,\ z+\mathrm iw,\ z-w,\
+z-\mathrm iw\in X\},
+\]
+an open set of marked squares; $w=0$ gives the degenerate ones. $X$ is a
+union of discs with centres on the connected set $P$, hence connected, so the
+degenerate squares lie in exactly one component $\mathcal D_\varepsilon$ of
+$\mathrm{Sq}^0(X)$. A square is \emph{$\varepsilon$-inessential} if it lies in
+$\mathcal D_\varepsilon$, that is, if it can be joined to a point by a path of
+squares with corners in $X$, and \emph{$\varepsilon$-essential} otherwise. An
+$\varepsilon$-inessential square is $\varepsilon'$-inessential for
+$\varepsilon'>\varepsilon$. The group $\mathbb Z/4$ acts by
+$w\mapsto\mathrm iw$ and $\mathcal D_\varepsilon$ is invariant, so being
+essential does not depend on the marking. A component other than
+$\mathcal D_\varepsilon$ need not be invariant, and a count of the squares of
+a curve ``in a component'' has to be a count of unmarked squares, in a
+component of the quotient of $\mathrm{Sq}^0(X)\setminus\{w=0\}$ by
+$\mathbb Z/4$: with marked squares and an invariant set every square counts
+four times and every parity is even.
+
+\begin{lemma}[An essential square is not small]\label{ess:S}
+Let $0\le\varepsilon'<\varepsilon$ and let $Q$ be a square all of whose
+corners lie in the closed $\varepsilon'$-neighbourhood of $P$. If $Q$ is
+$\varepsilon$-essential, its diagonal is at least $\varepsilon-\varepsilon'$.
+In particular an $\varepsilon$-essential inscribed square of $P$ has diagonal
+at least $\varepsilon$ and side at least $\varepsilon/\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Let $q$ be a corner and $p\in P$ with $|q-p|\le\varepsilon'$. If the diagonal
+$d$ is less than $\varepsilon-\varepsilon'$, every corner is within
+$d+\varepsilon'<\varepsilon$ of $p$, so all corners lie in the open disc
+$B(p,\varepsilon)$, a convex subset of $X$. The homotheties of $Q$ about $q$
+with ratios from $1$ to $0$ stay in that disc and end at a point.
+\end{proof}
+
+\begin{proposition}[Every square is essential at small scale]\label{ess:small}
+Let $P$ be a Jordan curve with finitely many inscribed squares of positive
+side, of all orders of the corners. Then there is $\varepsilon_0>0$ such that
+every one of them is $\varepsilon$-essential for all $\varepsilon<\varepsilon_0$.
+\end{proposition}
+
+\begin{proof}
+It is enough to treat one square $Q$ and one $\varepsilon$. Suppose $Q$ is
+$\varepsilon_n$-inessential for a sequence $\varepsilon_n\to0$, and let $K_n$
+be the image of a path in $\mathrm{Sq}^0(N_{\varepsilon_n}(P))$ from $Q$ to a
+degenerate square, a compact connected subset of a fixed bounded part of
+$\mathbb C^2$. A subsequence converges in the Hausdorff metric to a compact
+connected set $K$, which contains $Q$ and a degenerate square, and every
+element of which is a square, possibly degenerate, with its corners on $P$.
+So $K$ lies in the union of the finite set of inscribed squares of positive
+side and the closed set of degenerate ones, two disjoint closed sets both of
+which it meets. It is not connected, a contradiction.
+\end{proof}
+
+So ``essential'' does not imply ``$\rho$-large'': a polygon satisfying
+\textup{(Z3)} has finitely many inscribed squares, and its $\rho$-small ones,
+when there are any, are essential at small $\varepsilon$. Nothing is uniform:
+$\varepsilon_0$ depends on $P$.
+
+\begin{theorem}[A contraction of bounded excursion bounds the least height]\label{ess:E}
+Let $P$ be a Jordan curve, $Q$ a cyclic square with corners
+$y_0,\dots,y_3$ in the order of the curve, $r>0$ and
+$0<\varepsilon<g_r/2$. Suppose that $Q$ is joined to a degenerate square by a
+path $s\mapsto Q_s$, $0\le s\le1$, of squares with corners in
+$N_\varepsilon(P)$, and let $D$ be the largest distance from a corner of $Q$
+to a corner of some $Q_s$. Then for some $i$
+\[
+T_i\subset B(y_j,\ r+\varepsilon+D)\quad\text{for every }j ,
+\]
+and in particular $\mu^+(Q)<r+\varepsilon+D$ and $\mu^-(Q)<r+\varepsilon+D$.
+\end{theorem}
+
+\begin{proof}
+Write $q_k(s)$ for the corners of $Q_s$, with $q_k(0)=y_k$ and $q_k(1)=q$ for
+all $k$. Choose $\eta>0$ with $2\varepsilon+\eta<g_r$ and
+$0=s_0<\dots<s_m=1$ so fine that each corner moves less than $\eta$ between
+consecutive $s_j$. Choose points $\pi_k(s_j)\in P$ with
+$|\pi_k(s_j)-q_k(s_j)|<\varepsilon$, with $\pi_k(0)=y_k$ and $\pi_k(1)=p$ the
+same point for all $k$. Then
+$|\pi_k(s_j)-\pi_k(s_{j+1})|<2\varepsilon+\eta<g_r$, so by the definition of
+$g_r$ this pair has reach less than $r$: one of the two arcs of $P$ between
+the two points lies in the open disc of radius $r$ about $\pi_k(s_j)$. Let
+$\alpha_k$ be the path on $P$ from $y_k$ to $p$ made of these arcs. Lift to
+the universal cover of $P$, of period $\Omega$, with lifts
+$\tilde y_0<\tilde y_1<\tilde y_2<\tilde y_3<\tilde y_0+\Omega$, and let
+$u_k$ be the displacement of the lift of $\alpha_k$. The path
+$\beta_k=\alpha_k\cdot\alpha_{k+1}^{-1}$ goes from $y_k$ to $y_{k+1}$ and has
+displacement $u_k-u_{k+1}$; these four displacements add up to $0$. Each is
+$a_k$ modulo $\Omega$, where $a_k>0$ is the length of the forward arc from
+$y_k$ to $y_{k+1}$, and $a_0+a_1+a_2+a_3=\Omega$. So
+$u_k-u_{k+1}=a_k+n_k\Omega$ with integers $n_k$ adding up to $-1$, and some
+$n_k\le-1$. For that $k$ the lift of $\beta_k$ covers the interval from
+$\tilde y_k+a_k-\Omega$ to $\tilde y_k$, which projects onto the forward arc
+from $y_{k+1}$ through $y_{k+2}$ and $y_{k+3}$ to $y_k$, that is, $T_{k+1}$.
+Every point of $\beta_k$ is within $r$ of some $\pi_{k'}(s_j)$, which is
+within $\varepsilon$ of the corner $q_{k'}(s_j)$, which is within $D$ of
+every $y_j$; the first two inequalities are strict.
+\end{proof}
+
+The cyclic order is used once, through $a_0+\dots+a_3=\Omega$; for a crossed
+square the sum is $0$ and there is no conclusion. Read backwards: if
+$Q$ is $r'$-large in one direction and $2\varepsilon<g_r$, every
+contraction of $Q$ inside $N_\varepsilon(P)$ has excursion
+$D>r'-r-\varepsilon$. A square of large least height cannot be shrunk
+without some corner travelling that far; with $r=\rho$ and a square that is
+just $\rho$-large this says nothing. It does not make the square essential,
+and cannot (data below).
+
+\begin{proposition}[What an even count in the degenerate component would give]\label{ess:R2}
+Let $P$ be a simple $n$-gon, $n\ge5$, satisfying \textup{(Z3)}, and
+$\varepsilon>0$. If the number of cyclic squares of $P$ in
+$\mathcal D_\varepsilon$ is even, $P$ has a cyclic square of
+diagonal at least $\varepsilon$, so that $S_{\mathrm{cyc}}(P)\ge
+\varepsilon/\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+The number of cyclic squares is odd (Theorem~\ref{el:odd}), and
+membership in $\mathcal D_\varepsilon$ does not depend on the marking. So
+an odd number of them, at least one, is $\varepsilon$-essential; apply
+Lemma~\ref{ess:S}.
+\end{proof}
+
+\paragraph{Question \textup{(R2$'$)}.} Is there a constant $c>0$ such that,
+for every simple polygon $P$ satisfying \textup{(Z3)}, the number of cyclic
+squares of $P$ in $\mathcal D_{c\,g(P)}$ is even?
+
+By
+Proposition~\ref{ess:R2} a positive answer would give
+$S\ge c\,g/\sqrt2$, hence the inscribed square problem
+(Theorem~\ref{thm:reduction}). We state it as a question. It is stronger
+than asking that some other component contain an odd number of cyclic
+squares, which would give the same bound: two components with odd counts
+satisfy the weaker statement and not this one. It has the defect of every parity
+statement of this paper: the count in $\mathcal D_\varepsilon$ is invariant
+along paths of polygons inside the neighbourhood (by Theorem~\ref{par:A},
+applied to the indicator function of a $\mathbb Z/4$-invariant union of
+components, which is continuous and never takes the value $\frac12$; $n\ge5$
+fixed, simple polygons, \textup{(Z3)} at the two ends), but an invariant
+count transports a square and does not create one, and ``all cyclic squares
+in $\mathcal D_\varepsilon$, an odd number of them'' is consistent with it.
+What is different from the other parity laws is that the classes are defined
+by the thickened curve and not by markings of one polygon, so that the
+bound of Lemma~\ref{ess:S} passes to every curve within
+$\varepsilon'<\varepsilon$.
+
+\paragraph{Exact data.} A program decides, for an inscribed square $Q$ and a
+radius $\varepsilon$, one of three things (\file{essential}; it prints its
+validation, with cases in Matschke's range on both sides of his constant;
+candidates are found in floating point and every outcome is certified in
+integer arithmetic): \emph{contractible}, by an explicit path of squares from
+$Q$ into one disc $B(p,\varepsilon)$; \emph{essential}, by a finite set of
+cubes that contains the component of $Q$, has all its neighbours outside
+$\mathrm{Sq}^0$ and does not meet $w=0$; or \emph{undecided}, when no
+contraction was found, which proves nothing. In Table~\ref{ess:tab} the
+radius is a multiple of the certified lower end $g_-$ of an enclosure of $g$,
+and the columns are completed by monotonicity.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+polygon and squares & order, least height & $g_-/8$ & $g_-/4$ & $g_-/3$ & $g_-/2$ & $g_-$ & $2g_-$\\
+\midrule
+$P(40)$, its one square (side $0.27\,\rho$) & cyclic, $\rho$-large & E & E & E & E & E & E\\
+$H(135)$, three squares at the hub & not computed & E & E & ? & ? & ? & C\\
+$H(135)$, the four others & not computed & ? & C & C & C & C & C\\
+$26$-gon of Proposition~\ref{nb:25}, all three & cyclic, $\rho$-large & E & ? & C & C & C & C\\
+integer $41$-gon of Proposition~\ref{prop:constant}, largest & cyclic, $\rho$-large & E & E & ? & C & C & C\\
+\quad two more & cyclic, $\rho$-small & C & C & C & C & C & C\\
+\quad four more & crossed & C & C & C & C & C & C\\
+$15$-gon of Proposition~\ref{ctr:fifteen}, one square & cyclic, $\rho$-large & E & ? & C & C & C & C\\
+\quad the two others & cyclic, $\rho$-large & E & E & ? & C & C & C\\
+\bottomrule
+\end{tabular}
+\caption{Essential squares (computer-assisted: program \file{essential},
+integer arithmetic). E: essential, certified; C: contractible, certified; ?:
+undecided, no contraction found. The entries of the second column are from
+the exact check of Appendix~\ref{sec:evidence}; for $H(135)$ they were not
+computed.}\label{ess:tab}
+\end{table}
+
+\begin{itemize}
+\item A $\rho$-large square need not be essential at
+$\varepsilon=g/3$. In the $26$-gon all three inscribed squares are
+$\rho$-large and all three are contractible inside
+$N_\varepsilon(P)$ at $\varepsilon=g_-/3$; the same holds in the $15$-gon and
+for the largest square of the integer $41$-gon at $g_-/2$. So \textup{(R2$'$)} fails
+on the $26$-gon for every $c\ge g_-/(3g)$: there the count in
+$\mathcal D_\varepsilon$ is three for $\varepsilon=g_-/3$ and for every larger
+radius.
+\item At $\varepsilon=g_-/8$ the count in $\mathcal D_\varepsilon$ is even in
+four of the five polygons ($0$, $0$, $0$ and, in the integer $41$-gon, the two
+$\rho$-small cyclic squares); in $H(135)$ the orders were not computed and it
+is undecided. This is support on four polygons at one scale.
+\item The one square of $P(40)$ is essential up to $2g_-$ at least: there
+``small in size and $\rho$-large'' is a certified topological fact about
+the neighbourhood of radius $2g_-$.
+\item Where both were decided, at radii between $g_-/8$ and $g_-/4$,
+``essential'' agrees with ``$\rho$-large'' in these data (eight $\rho$-large squares
+essential, six that are not $\rho$-large or are crossed contractible). It is an observation on
+four polygons, it fails at $g_-/3$, and by Proposition~\ref{ess:small} it
+fails at small radii in general.
+\end{itemize}

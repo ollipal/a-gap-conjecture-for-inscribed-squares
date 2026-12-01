@@ -1,0 +1,297 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS
+chain 6 mode 0 cap 9 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 0 mode 0 cap 7 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 2 mode 0 cap 9 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 8 mode 0 cap 14 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 4 mode 0 cap 14 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 10 mode 0 cap 6 start nbig 1 S_cyc/rho 1.72479 sin2min 0.42135
+chain 11 mode 1 cap 6 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+chain 3 mode 1 cap 9 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+chain 7 mode 1 cap 9 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+chain 1 mode 0 cap 7 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+chain 9 mode 0 cap 14 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+chain 5 mode 0 cap 14 start nbig 1 S_cyc/rho 1.94796 sin2min 0.01364
+TRAJ chain 8 t 2 it 44 exact 22 acc 20 n 5 nbig 1 S_cyc/rho 1.63185 sin2min 7.815e-1
+TRAJ chain 4 t 3 it 66 exact 23 acc 20 n 7 nbig 1 S_cyc/rho 1.65632 sin2min 6.420e-1
+TRAJ chain 0 t 3 it 75 exact 24 acc 20 n 5 nbig 1 S_cyc/rho 1.61265 sin2min 8.769e-1
+TRAJ chain 6 t 3 it 50 exact 23 acc 20 n 6 nbig 1 S_cyc/rho 1.64276 sin2min 7.162e-1
+TRAJ chain 10 t 3 it 95 exact 27 acc 20 n 6 nbig 1 S_cyc/rho 1.62537 sin2min 8.525e-2
+TRAJ chain 2 t 4 it 51 exact 25 acc 20 n 5 nbig 1 S_cyc/rho 1.65362 sin2min 6.517e-1
+TRAJ chain 8 t 5 it 121 exact 43 acc 40 n 5 nbig 1 S_cyc/rho 1.61213 sin2min 8.741e-1
+TRAJ chain 0 t 6 it 155 exact 46 acc 40 n 7 nbig 1 S_cyc/rho 1.60513 sin2min 8.649e-1
+TRAJ chain 2 t 7 it 116 exact 49 acc 40 n 5 nbig 1 S_cyc/rho 1.62887 sin2min 7.785e-1
+TRAJ chain 9 t 7 it 107 exact 20 acc 20 n 7 nbig 1 S_cyc/rho 1.73553 sin2min 3.255e-1
+TRAJ chain 8 t 7 it 197 exact 64 acc 60 n 6 nbig 1 S_cyc/rho 1.60759 sin2min 8.612e-1
+TRAJ chain 4 t 7 it 176 exact 51 acc 40 n 8 nbig 1 S_cyc/rho 1.64888 sin2min 6.799e-1
+TRAJ chain 6 t 8 it 122 exact 56 acc 40 n 6 nbig 1 S_cyc/rho 1.63290 sin2min 7.558e-1
+TRAJ chain 5 t 8 it 74 exact 26 acc 20 n 9 nbig 1 S_cyc/rho 1.68972 sin2min 5.312e-1
+TRAJ chain 2 t 10 it 183 exact 74 acc 60 n 6 nbig 1 S_cyc/rho 1.60784 sin2min 8.431e-1
+TRAJ chain 0 t 10 it 4050 exact 67 acc 60 n 7 nbig 1 S_cyc/rho 1.55497 sin2min 8.901e-2
+TRAJ chain 8 t 10 it 291 exact 85 acc 80 n 7 nbig 1 S_cyc/rho 1.57894 sin2min 2.450e-1
+TRAJ chain 10 t 10 it 260 exact 78 acc 40 n 6 nbig 1 S_cyc/rho 1.62051 sin2min 1.002e-1
+TRAJ chain 9 t 10 it 150 exact 41 acc 40 n 7 nbig 1 S_cyc/rho 1.70946 sin2min 3.180e-1
+TRAJ chain 1 t 10 it 178 exact 41 acc 20 n 6 nbig 1 S_cyc/rho 1.75872 sin2min 3.984e-1
+TRAJ chain 2 t 13 it 264 exact 96 acc 80 n 8 nbig 1 S_cyc/rho 1.60083 sin2min 8.150e-1
+TRAJ chain 0 t 13 it 4124 exact 87 acc 80 n 7 nbig 1 S_cyc/rho 1.48482 sin2min 4.576e-2
+TRAJ chain 5 t 12 it 139 exact 48 acc 40 n 9 nbig 1 S_cyc/rho 1.62209 sin2min 3.888e-1
+TRAJ chain 6 t 13 it 228 exact 95 acc 60 n 6 nbig 1 S_cyc/rho 1.62708 sin2min 7.876e-1
+TRAJ chain 8 t 14 it 373 exact 109 acc 100 n 8 nbig 1 S_cyc/rho 1.55872 sin2min 6.498e-1
+TRAJ chain 4 t 15 it 294 exact 90 acc 60 n 8 nbig 1 S_cyc/rho 1.54102 sin2min 5.080e-1
+TRAJ chain 10 t 15 it 373 exact 119 acc 60 n 6 nbig 1 S_cyc/rho 1.60422 sin2min 5.915e-2
+TRAJ chain 0 t 16 it 4206 exact 111 acc 100 n 7 nbig 1 S_cyc/rho 1.46931 sin2min 2.843e-2
+TRAJ chain 9 t 16 it 200 exact 61 acc 60 n 8 nbig 1 S_cyc/rho 1.65397 sin2min 2.319e-1
+TRAJ chain 2 t 16 it 428 exact 124 acc 100 n 8 nbig 1 S_cyc/rho 1.57122 sin2min 2.583e-1
+TRAJ chain 6 t 17 it 302 exact 126 acc 80 n 6 nbig 1 S_cyc/rho 1.61249 sin2min 8.711e-1
+TRAJ chain 8 t 17 it 424 exact 131 acc 120 n 8 nbig 1 S_cyc/rho 1.47816 sin2min 3.769e-1
+TRAJ chain 1 t 17 it 261 exact 74 acc 40 n 7 nbig 1 S_cyc/rho 1.69475 sin2min 5.688e-1
+TRAJ chain 4 t 18 it 364 exact 111 acc 80 n 8 nbig 1 S_cyc/rho 1.51663 sin2min 2.131e-1
+TRAJ chain 0 t 18 it 4288 exact 134 acc 120 n 7 nbig 1 S_cyc/rho 1.46268 sin2min 6.432e-2
+TRAJ chain 2 t 19 it 495 exact 144 acc 120 n 8 nbig 1 S_cyc/rho 1.54428 sin2min 2.700e-1
+TRAJ chain 5 t 19 it 216 exact 81 acc 60 n 10 nbig 1 S_cyc/rho 1.51659 sin2min 8.989e-1
+TRAJ chain 10 t 20 it 476 exact 151 acc 80 n 6 nbig 1 S_cyc/rho 1.58639 sin2min 3.039e-2
+TRAJ chain 9 t 20 it 295 exact 84 acc 80 n 8 nbig 1 S_cyc/rho 1.58634 sin2min 5.958e-2
+TRAJ chain 8 t 21 it 508 exact 156 acc 140 n 8 nbig 1 S_cyc/rho 1.46749 sin2min 4.358e-1
+TRAJ chain 0 t 22 it 4379 exact 162 acc 140 n 7 nbig 1 S_cyc/rho 1.45476 sin2min 2.848e-2
+TRAJ chain 2 t 22 it 548 exact 164 acc 140 n 8 nbig 1 S_cyc/rho 1.49348 sin2min 1.933e-1
+TRAJ chain 6 t 22 it 420 exact 164 acc 100 n 6 nbig 1 S_cyc/rho 1.61020 sin2min 8.872e-1
+TRAJ chain 4 t 23 it 441 exact 141 acc 100 n 9 nbig 1 S_cyc/rho 1.49091 sin2min 1.088e-1
+TRAJ chain 10 t 23 it 539 exact 173 acc 100 n 6 nbig 1 S_cyc/rho 1.50577 sin2min 3.319e-2
+TRAJ chain 1 t 24 it 380 exact 109 acc 60 n 7 nbig 1 S_cyc/rho 1.67554 sin2min 6.211e-1
+TRAJ chain 0 t 24 it 4459 exact 186 acc 160 n 7 nbig 1 S_cyc/rho 1.44525 sin2min 3.174e-2
+TRAJ chain 2 t 25 it 609 exact 184 acc 160 n 8 nbig 1 S_cyc/rho 1.46258 sin2min 5.805e-1
+TRAJ chain 10 t 25 it 612 exact 194 acc 120 n 6 nbig 1 S_cyc/rho 1.47122 sin2min 6.301e-3
+TRAJ chain 8 t 25 it 610 exact 187 acc 160 n 9 nbig 1 S_cyc/rho 1.46150 sin2min 3.794e-1
+TRAJ chain 9 t 27 it 460 exact 115 acc 100 n 10 nbig 1 S_cyc/rho 1.56901 sin2min 9.430e-2
+TRAJ chain 0 t 29 it 4529 exact 214 acc 180 n 7 nbig 1 S_cyc/rho 1.44255 sin2min 3.974e-2
+TRAJ chain 10 t 29 it 781 exact 220 acc 140 n 6 nbig 1 S_cyc/rho 1.46113 sin2min 3.605e-2
+TRAJ chain 2 t 30 it 703 exact 206 acc 180 n 9 nbig 1 S_cyc/rho 1.43980 sin2min 5.575e-1
+TRAJ chain 4 t 31 it 574 exact 177 acc 120 n 9 nbig 1 S_cyc/rho 1.48491 sin2min 1.004e-1
+TRAJ chain 8 t 31 it 735 exact 214 acc 180 n 9 nbig 1 S_cyc/rho 1.44834 sin2min 4.257e-1
+TRAJ chain 0 t 33 it 4642 exact 244 acc 200 n 7 nbig 1 S_cyc/rho 1.43353 sin2min 4.313e-2
+TRAJ chain 10 t 33 it 922 exact 251 acc 160 n 6 nbig 1 S_cyc/rho 1.44527 sin2min 2.082e-2
+TRAJ chain 9 t 33 it 558 exact 136 acc 120 n 11 nbig 1 S_cyc/rho 1.52709 sin2min 2.134e-1
+TRAJ chain 8 t 34 it 897 exact 234 acc 200 n 9 nbig 1 S_cyc/rho 1.43366 sin2min 1.126e-1
+TRAJ chain 1 t 34 it 525 exact 155 acc 80 n 7 nbig 1 S_cyc/rho 1.66238 sin2min 6.419e-1
+TRAJ chain 2 t 35 it 843 exact 236 acc 200 n 9 nbig 1 S_cyc/rho 1.42990 sin2min 4.510e-1
+TRAJ chain 6 t 36 it 775 exact 243 acc 120 n 9 nbig 1 S_cyc/rho 1.60603 sin2min 8.784e-1
+TRAJ chain 4 t 37 it 692 exact 208 acc 140 n 10 nbig 1 S_cyc/rho 1.46995 sin2min 7.103e-2
+TRAJ chain 0 t 38 it 4840 exact 279 acc 220 n 7 nbig 1 S_cyc/rho 1.43085 sin2min 2.214e-2
+TRAJ chain 10 t 38 it 1256 exact 287 acc 180 n 6 nbig 1 S_cyc/rho 1.44206 sin2min 2.631e-2
+TRAJ chain 1 t 38 it 593 exact 178 acc 100 n 7 nbig 1 S_cyc/rho 1.64480 sin2min 7.327e-1
+TRAJ chain 8 t 39 it 1125 exact 262 acc 220 n 9 nbig 1 S_cyc/rho 1.43200 sin2min 1.135e-1
+TRAJ chain 2 t 39 it 1004 exact 262 acc 220 n 9 nbig 1 S_cyc/rho 1.42389 sin2min 6.268e-2
+TRAJ chain 5 t 39 it 356 exact 150 acc 80 n 10 nbig 1 S_cyc/rho 1.51046 sin2min 2.756e-1
+TRAJ chain 9 t 39 it 659 exact 157 acc 140 n 11 nbig 1 S_cyc/rho 1.50027 sin2min 1.894e-1
+TRAJ chain 10 t 41 it 1417 exact 317 acc 200 n 6 nbig 1 S_cyc/rho 1.43752 sin2min 3.154e-2
+TRAJ chain 6 t 42 it 923 exact 269 acc 140 n 9 nbig 1 S_cyc/rho 1.60233 sin2min 8.364e-1
+TRAJ chain 8 t 42 it 1373 exact 286 acc 240 n 9 nbig 1 S_cyc/rho 1.42952 sin2min 9.569e-2
+TRAJ chain 0 t 42 it 5084 exact 308 acc 240 n 7 nbig 1 S_cyc/rho 1.42965 sin2min 2.486e-2
+TRAJ chain 2 t 42 it 1503 exact 287 acc 240 n 9 nbig 1 S_cyc/rho 1.42078 sin2min 7.266e-2
+TRAJ chain 4 t 42 it 798 exact 238 acc 160 n 10 nbig 1 S_cyc/rho 1.46036 sin2min 7.521e-2
+TRAJ chain 1 t 42 it 694 exact 205 acc 120 n 7 nbig 1 S_cyc/rho 1.63248 sin2min 7.661e-1
+TRAJ chain 9 t 43 it 726 exact 177 acc 160 n 11 nbig 1 S_cyc/rho 1.47672 sin2min 1.598e-1
+TRAJ chain 0 t 45 it 5216 exact 334 acc 260 n 7 nbig 1 S_cyc/rho 1.42690 sin2min 1.877e-2
+TRAJ chain 2 t 45 it 1866 exact 310 acc 260 n 9 nbig 1 S_cyc/rho 1.42045 sin2min 7.143e-2
+TRAJ chain 1 t 46 it 792 exact 225 acc 140 n 7 nbig 1 S_cyc/rho 1.62410 sin2min 8.145e-1
+TRAJ chain 6 t 46 it 2580 exact 290 acc 160 n 9 nbig 1 S_cyc/rho 1.56394 sin2min 1.837e-1
+TRAJ chain 5 t 46 it 423 exact 179 acc 100 n 10 nbig 1 S_cyc/rho 1.48788 sin2min 9.545e-1
+TRAJ chain 8 t 46 it 1888 exact 321 acc 260 n 9 nbig 1 S_cyc/rho 1.42846 sin2min 8.193e-2
+TRAJ chain 10 t 47 it 1919 exact 373 acc 220 n 6 nbig 1 S_cyc/rho 1.43465 sin2min 2.647e-2
+TRAJ chain 4 t 47 it 894 exact 264 acc 180 n 10 nbig 1 S_cyc/rho 1.45912 sin2min 7.936e-2
+TRAJ chain 9 t 48 it 833 exact 200 acc 180 n 12 nbig 1 S_cyc/rho 1.47103 sin2min 1.293e-1
+TRAJ chain 0 t 49 it 5499 exact 364 acc 280 n 7 nbig 1 S_cyc/rho 1.42493 sin2min 1.436e-2
+TRAJ chain 1 t 50 it 873 exact 251 acc 160 n 7 nbig 1 S_cyc/rho 1.62107 sin2min 8.274e-1
+TRAJ chain 2 t 50 it 3091 exact 337 acc 280 n 9 nbig 1 S_cyc/rho 1.41907 sin2min 7.078e-2
+TRAJ chain 6 t 50 it 2656 exact 313 acc 180 n 9 nbig 1 S_cyc/rho 1.48454 sin2min 4.557e-1
+TRAJ chain 8 t 52 it 2270 exact 355 acc 280 n 9 nbig 1 S_cyc/rho 1.42698 sin2min 7.113e-2
+TRAJ chain 10 t 52 it 2204 exact 411 acc 240 n 6 nbig 1 S_cyc/rho 1.43208 sin2min 2.552e-2
+TRAJ chain 4 t 53 it 1028 exact 290 acc 200 n 10 nbig 1 S_cyc/rho 1.45129 sin2min 9.647e-2
+TRAJ chain 1 t 54 it 951 exact 274 acc 180 n 7 nbig 1 S_cyc/rho 1.61737 sin2min 8.470e-1
+TRAJ chain 9 t 55 it 940 exact 221 acc 200 n 13 nbig 1 S_cyc/rho 1.45617 sin2min 7.788e-2
+TRAJ chain 5 t 55 it 512 exact 215 acc 120 n 11 nbig 1 S_cyc/rho 1.47453 sin2min 9.140e-1
+TRAJ chain 2 t 55 it 5375 exact 359 acc 300 n 9 nbig 1 S_cyc/rho 1.41861 sin2min 5.487e-2
+TRAJ chain 6 t 57 it 2784 exact 343 acc 200 n 9 nbig 1 S_cyc/rho 1.46843 sin2min 4.310e-1
+TRAJ chain 0 t 57 it 5843 exact 418 acc 300 n 7 nbig 1 S_cyc/rho 1.42231 sin2min 1.338e-2
+TRAJ chain 8 t 57 it 2871 exact 390 acc 300 n 10 nbig 1 S_cyc/rho 1.42448 sin2min 6.302e-2
+TRAJ chain 10 t 57 it 2441 exact 455 acc 260 n 6 nbig 1 S_cyc/rho 1.42917 sin2min 1.297e-2
+TRAJ chain 2 t 59 it 5682 exact 381 acc 320 n 9 nbig 1 S_cyc/rho 1.41537 sin2min 1.037e-2
+TRAJ chain 1 t 60 it 1120 exact 308 acc 200 n 7 nbig 1 S_cyc/rho 1.61614 sin2min 8.521e-1
+TRAJ chain 4 t 61 it 1222 exact 328 acc 220 n 10 nbig 1 S_cyc/rho 1.44756 sin2min 9.515e-2
+TRAJ chain 8 t 63 it 3521 exact 417 acc 320 n 10 nbig 1 S_cyc/rho 1.42267 sin2min 5.356e-2
+TRAJ chain 6 t 63 it 2904 exact 376 acc 220 n 9 nbig 1 S_cyc/rho 1.43935 sin2min 4.409e-1
+TRAJ chain 2 t 63 it 8342 exact 402 acc 340 n 9 nbig 1 S_cyc/rho 1.41474 sin2min 5.648e-3
+TRAJ chain 5 t 64 it 591 exact 249 acc 140 n 11 nbig 1 S_cyc/rho 1.45972 sin2min 8.529e-1
+TRAJ chain 1 t 65 it 1270 exact 330 acc 220 n 7 nbig 1 S_cyc/rho 1.61403 sin2min 8.656e-1
+TRAJ chain 10 t 65 it 2760 exact 514 acc 280 n 6 nbig 1 S_cyc/rho 1.42556 sin2min 2.415e-1
+TRAJ chain 0 t 66 it 6425 exact 493 acc 320 n 7 nbig 1 S_cyc/rho 1.42078 sin2min 1.179e-2
+TRAJ chain 4 t 66 it 1286 exact 354 acc 240 n 10 nbig 1 S_cyc/rho 1.44239 sin2min 8.295e-2
+TRAJ chain 9 t 67 it 1080 exact 256 acc 220 n 13 nbig 1 S_cyc/rho 1.44900 sin2min 8.024e-2
+TRAJ chain 6 t 68 it 2989 exact 403 acc 240 n 9 nbig 1 S_cyc/rho 1.42795 sin2min 3.738e-1
+TRAJ chain 1 t 69 it 1398 exact 353 acc 240 n 7 nbig 1 S_cyc/rho 1.61203 sin2min 8.747e-1
+TRAJ chain 2 t 70 it 15863 exact 424 acc 360 n 9 nbig 1 S_cyc/rho 1.41447 sin2min 4.053e-3
+TRAJ chain 4 t 71 it 1372 exact 377 acc 260 n 11 nbig 1 S_cyc/rho 1.44088 sin2min 7.597e-2
+TRAJ chain 6 t 72 it 3109 exact 432 acc 260 n 9 nbig 1 S_cyc/rho 1.42045 sin2min 2.914e-1
+TRAJ chain 1 t 72 it 1510 exact 374 acc 260 n 7 nbig 1 S_cyc/rho 1.61078 sin2min 8.825e-1
+TRAJ chain 11 t 73 it 98 exact 20 acc 20 n 7 nbig 1 S_cyc/rho 1.99977 sin2min 5.862e-3
+TRAJ chain 10 t 73 it 3016 exact 579 acc 300 n 6 nbig 1 S_cyc/rho 1.42237 sin2min 2.633e-1
+TRAJ chain 5 t 74 it 743 exact 289 acc 160 n 11 nbig 1 S_cyc/rho 1.45565 sin2min 7.900e-1
+TRAJ chain 7 t 75 it 208 exact 20 acc 20 n 7 nbig 1 S_cyc/rho 1.98788 sin2min 6.480e-4
+TRAJ chain 6 t 77 it 3293 exact 460 acc 280 n 9 nbig 1 S_cyc/rho 1.41896 sin2min 2.736e-1
+TRAJ chain 8 t 77 it 4635 exact 487 acc 340 n 12 nbig 1 S_cyc/rho 1.42203 sin2min 3.419e-2
+TRAJ chain 1 t 78 it 2644 exact 401 acc 280 n 7 nbig 1 S_cyc/rho 1.61056 sin2min 5.000e-1
+TRAJ chain 10 t 80 it 3585 exact 633 acc 320 n 6 nbig 1 S_cyc/rho 1.41850 sin2min 3.511e-1
+TRAJ chain 0 t 80 it 8049 exact 602 acc 340 n 7 nbig 1 S_cyc/rho 1.42040 sin2min 9.958e-3
+TRAJ chain 6 t 81 it 3845 exact 487 acc 300 n 9 nbig 1 S_cyc/rho 1.41826 sin2min 2.490e-1
+TRAJ chain 4 t 82 it 1746 exact 430 acc 280 n 12 nbig 1 S_cyc/rho 1.43975 sin2min 7.903e-2
+TRAJ chain 1 t 83 it 3937 exact 423 acc 300 n 7 nbig 1 S_cyc/rho 1.56981 sin2min 1.065e-2
+TRAJ chain 9 t 85 it 1230 exact 312 acc 240 n 13 nbig 1 S_cyc/rho 1.44334 sin2min 3.509e-1
+TRAJ chain 5 t 86 it 1009 exact 333 acc 180 n 11 nbig 1 S_cyc/rho 1.45468 sin2min 7.602e-1
+TRAJ chain 1 t 87 it 4061 exact 444 acc 320 n 7 nbig 1 S_cyc/rho 1.55755 sin2min 7.581e-3
+TRAJ chain 6 t 87 it 4981 exact 519 acc 320 n 9 nbig 1 S_cyc/rho 1.41780 sin2min 2.492e-1
+TRAJ chain 8 t 90 it 5888 exact 538 acc 360 n 12 nbig 1 S_cyc/rho 1.42149 sin2min 2.646e-2
+TRAJ chain 10 t 90 it 4563 exact 719 acc 340 n 6 nbig 1 S_cyc/rho 1.41796 sin2min 1.899e-2
+TRAJ chain 1 t 91 it 4175 exact 465 acc 340 n 7 nbig 1 S_cyc/rho 1.53826 sin2min 3.422e-2
+TRAJ chain 6 t 92 it 7004 exact 542 acc 340 n 9 nbig 1 S_cyc/rho 1.41630 sin2min 1.499e-1
+TRAJ chain 5 t 94 it 1114 exact 366 acc 200 n 11 nbig 1 S_cyc/rho 1.44947 sin2min 2.106e-1
+TRAJ chain 2 t 95 it 60439 exact 444 acc 380 n 9 nbig 1 S_cyc/rho 1.41429 sin2min 1.300e-3
+TRAJ chain 1 t 96 it 4252 exact 489 acc 360 n 7 nbig 1 S_cyc/rho 1.52546 sin2min 5.468e-2
+TRAJ chain 6 t 100 it 7993 exact 579 acc 360 n 9 nbig 1 S_cyc/rho 1.41602 sin2min 1.419e-1
+TRAJ chain 4 t 101 it 2692 exact 503 acc 300 n 13 nbig 1 S_cyc/rho 1.43875 sin2min 8.249e-2
+TRAJ chain 1 t 105 it 4407 exact 521 acc 380 n 7 nbig 1 S_cyc/rho 1.52179 sin2min 4.020e-2
+TRAJ chain 0 t 107 it 11198 exact 775 acc 360 n 7 nbig 1 S_cyc/rho 1.41988 sin2min 9.061e-3
+TRAJ chain 9 t 108 it 1387 exact 368 acc 260 n 13 nbig 1 S_cyc/rho 1.43803 sin2min 6.014e-2
+TRAJ chain 8 t 108 it 7694 exact 602 acc 380 n 12 nbig 1 S_cyc/rho 1.42008 sin2min 2.505e-2
+TRAJ chain 5 t 109 it 1181 exact 403 acc 220 n 12 nbig 1 S_cyc/rho 1.43884 sin2min 2.569e-1
+TRAJ chain 6 t 110 it 8482 exact 622 acc 380 n 9 nbig 1 S_cyc/rho 1.41546 sin2min 1.384e-1
+TRAJ chain 1 t 111 it 4542 exact 553 acc 400 n 7 nbig 1 S_cyc/rho 1.50570 sin2min 6.536e-2
+TRAJ chain 10 t 112 it 5826 exact 861 acc 360 n 6 nbig 1 S_cyc/rho 1.41757 sin2min 1.740e-2
+TRAJ chain 6 t 117 it 9108 exact 668 acc 400 n 9 nbig 1 S_cyc/rho 1.41513 sin2min 1.352e-1
+TRAJ chain 1 t 118 it 4677 exact 585 acc 420 n 7 nbig 1 S_cyc/rho 1.49547 sin2min 6.406e-2
+TRAJ chain 11 t 118 it 193 exact 41 acc 40 n 7 nbig 1 S_cyc/rho 1.99054 sin2min 6.614e-4
+TRAJ chain 4 t 119 it 3324 exact 563 acc 320 n 13 nbig 1 S_cyc/rho 1.43785 sin2min 8.535e-2
+TRAJ chain 8 t 122 it 9777 exact 663 acc 400 n 12 nbig 1 S_cyc/rho 1.41894 sin2min 1.789e-2
+TRAJ chain 10 t 123 it 6886 exact 952 acc 380 n 6 nbig 1 S_cyc/rho 1.41728 sin2min 3.743e-1
+TRAJ chain 1 t 123 it 4771 exact 613 acc 440 n 7 nbig 1 S_cyc/rho 1.48935 sin2min 5.274e-2
+TRAJ chain 5 t 124 it 1299 exact 454 acc 240 n 12 nbig 1 S_cyc/rho 1.43263 sin2min 4.045e-1
+TRAJ chain 6 t 125 it 11533 exact 710 acc 420 n 9 nbig 1 S_cyc/rho 1.41462 sin2min 1.248e-1
+TRAJ chain 1 t 128 it 4889 exact 639 acc 460 n 7 nbig 1 S_cyc/rho 1.48142 sin2min 4.562e-2
+TRAJ chain 6 t 129 it 12665 exact 734 acc 440 n 9 nbig 1 S_cyc/rho 1.41439 sin2min 1.230e-1
+TRAJ chain 9 t 129 it 1608 exact 435 acc 280 n 13 nbig 1 S_cyc/rho 1.43710 sin2min 4.669e-2
+TRAJ chain 0 t 130 it 15349 exact 941 acc 380 n 7 nbig 1 S_cyc/rho 1.41927 sin2min 8.760e-3
+TRAJ chain 4 t 134 it 3824 exact 624 acc 340 n 13 nbig 1 S_cyc/rho 1.43688 sin2min 8.683e-2
+TRAJ chain 1 t 134 it 5036 exact 676 acc 480 n 7 nbig 1 S_cyc/rho 1.47280 sin2min 5.052e-2
+TRAJ chain 8 t 137 it 12043 exact 730 acc 420 n 12 nbig 1 S_cyc/rho 1.41849 sin2min 1.042e-2
+TRAJ chain 0 t 138 it 16341 exact 997 acc 400 n 7 nbig 1 S_cyc/rho 1.41841 sin2min 6.322e-3
+TRAJ chain 1 t 138 it 5160 exact 702 acc 500 n 7 nbig 1 S_cyc/rho 1.46634 sin2min 5.335e-2
+TRAJ chain 3 t 141 it 184 exact 20 acc 20 n 7 nbig 1 S_cyc/rho 1.99968 sin2min 3.931e-4
+TRAJ chain 1 t 142 it 5239 exact 724 acc 520 n 7 nbig 1 S_cyc/rho 1.46235 sin2min 6.612e-2
+TRAJ chain 4 t 145 it 4125 exact 667 acc 360 n 13 nbig 1 S_cyc/rho 1.43525 sin2min 8.614e-2
+TRAJ chain 1 t 147 it 5407 exact 758 acc 540 n 7 nbig 1 S_cyc/rho 1.45646 sin2min 5.242e-2
+TRAJ chain 1 t 151 it 5571 exact 781 acc 560 n 7 nbig 1 S_cyc/rho 1.45093 sin2min 5.538e-2
+TRAJ chain 8 t 153 it 16296 exact 786 acc 440 n 12 nbig 1 S_cyc/rho 1.41813 sin2min 1.003e-2
+TRAJ chain 5 t 153 it 1601 exact 548 acc 260 n 13 nbig 1 S_cyc/rho 1.43058 sin2min 4.393e-1
+TRAJ chain 9 t 156 it 2229 exact 510 acc 300 n 14 nbig 1 S_cyc/rho 1.43254 sin2min 9.391e-2
+TRAJ chain 0 t 157 it 20484 exact 1115 acc 420 n 7 nbig 1 S_cyc/rho 1.41801 sin2min 7.121e-3
+TRAJ chain 1 t 157 it 5697 exact 810 acc 580 n 7 nbig 1 S_cyc/rho 1.44323 sin2min 9.632e-2
+TRAJ chain 4 t 158 it 4473 exact 713 acc 380 n 13 nbig 1 S_cyc/rho 1.43249 sin2min 8.794e-2
+TRAJ chain 1 t 162 it 6136 exact 841 acc 600 n 7 nbig 1 S_cyc/rho 1.44101 sin2min 9.527e-2
+TRAJ chain 8 t 162 it 18557 exact 822 acc 460 n 12 nbig 1 S_cyc/rho 1.41787 sin2min 1.056e-2
+TRAJ chain 0 t 163 it 21488 exact 1161 acc 440 n 7 nbig 1 S_cyc/rho 1.41726 sin2min 3.213e-3
+TRAJ chain 10 t 164 it 10094 exact 1323 acc 400 n 6 nbig 1 S_cyc/rho 1.41715 sin2min 3.762e-1
+TRAJ chain 9 t 165 it 2455 exact 539 acc 320 n 14 nbig 1 S_cyc/rho 1.43050 sin2min 1.050e-1
+TRAJ chain 0 t 168 it 22472 exact 1195 acc 460 n 7 nbig 1 S_cyc/rho 1.41694 sin2min 2.115e-3
+TRAJ chain 4 t 168 it 4735 exact 749 acc 400 n 13 nbig 1 S_cyc/rho 1.43077 sin2min 9.028e-2
+TRAJ chain 1 t 170 it 6330 exact 885 acc 620 n 7 nbig 1 S_cyc/rho 1.42649 sin2min 4.363e-2
+TRAJ chain 0 t 173 it 23524 exact 1231 acc 480 n 7 nbig 1 S_cyc/rho 1.41652 sin2min 1.662e-3
+TRAJ chain 9 t 176 it 2725 exact 572 acc 340 n 14 nbig 1 S_cyc/rho 1.42952 sin2min 4.774e-1
+TRAJ chain 0 t 177 it 24211 exact 1274 acc 500 n 7 nbig 1 S_cyc/rho 1.41581 sin2min 2.037e-4
+TRAJ chain 1 t 179 it 6951 exact 932 acc 640 n 7 nbig 1 S_cyc/rho 1.42579 sin2min 4.388e-2
+TRAJ chain 4 t 179 it 5077 exact 790 acc 420 n 13 nbig 1 S_cyc/rho 1.42853 sin2min 1.030e-1
+TRAJ chain 8 t 184 it 20896 exact 906 acc 480 n 12 nbig 1 S_cyc/rho 1.41731 sin2min 1.362e-2
+TRAJ chain 4 t 185 it 5196 exact 812 acc 440 n 13 nbig 1 S_cyc/rho 1.42510 sin2min 1.174e-1
+TRAJ chain 6 t 187 it 120030 exact 759 acc 460 n 9 nbig 1 S_cyc/rho 1.41423 sin2min 1.987e-4
+TRAJ chain 0 t 188 it 27335 exact 1357 acc 520 n 7 nbig 1 S_cyc/rho 1.41538 sin2min 2.012e-3
+TRAJ chain 9 t 188 it 3610 exact 601 acc 360 n 14 nbig 1 S_cyc/rho 1.42914 sin2min 1.137e-1
+TRAJ chain 8 t 193 it 23698 exact 934 acc 500 n 12 nbig 1 S_cyc/rho 1.41686 sin2min 1.080e-2
+TRAJ chain 1 t 194 it 7227 exact 1023 acc 660 n 7 nbig 1 S_cyc/rho 1.42352 sin2min 2.500e-2
+TRAJ chain 4 t 194 it 5472 exact 847 acc 460 n 12 nbig 1 S_cyc/rho 1.42275 sin2min 1.356e-1
+TRAJ chain 9 t 197 it 4097 exact 628 acc 380 n 14 nbig 1 S_cyc/rho 1.42831 sin2min 4.918e-1
+TRAJ chain 0 t 199 it 31433 exact 1431 acc 540 n 7 nbig 1 S_cyc/rho 1.41517 sin2min 1.398e-3
+TRAJ chain 4 t 203 it 5728 exact 883 acc 480 n 12 nbig 1 S_cyc/rho 1.42088 sin2min 1.326e-1
+TRAJ chain 9 t 206 it 7073 exact 649 acc 400 n 14 nbig 1 S_cyc/rho 1.42804 sin2min 4.951e-1
+TRAJ chain 4 t 207 it 5872 exact 906 acc 500 n 12 nbig 1 S_cyc/rho 1.42005 sin2min 1.373e-1
+TRAJ chain 5 t 210 it 2496 exact 720 acc 280 n 13 nbig 1 S_cyc/rho 1.42723 sin2min 4.235e-1
+TRAJ chain 8 t 211 it 31581 exact 1002 acc 520 n 12 nbig 1 S_cyc/rho 1.41655 sin2min 1.218e-2
+TRAJ chain 4 t 211 it 5992 exact 930 acc 520 n 12 nbig 1 S_cyc/rho 1.41903 sin2min 1.429e-1
+TRAJ chain 9 t 214 it 10619 exact 670 acc 420 n 14 nbig 1 S_cyc/rho 1.42770 sin2min 1.085e-1
+TRAJ chain 4 t 217 it 6197 exact 956 acc 540 n 12 nbig 1 S_cyc/rho 1.41859 sin2min 1.577e-1
+TRAJ chain 4 t 222 it 6501 exact 980 acc 560 n 12 nbig 1 S_cyc/rho 1.41770 sin2min 1.579e-1
+TRAJ chain 0 t 223 it 46138 exact 1616 acc 560 n 7 nbig 1 S_cyc/rho 1.41501 sin2min 1.356e-3
+TRAJ chain 9 t 224 it 16235 exact 690 acc 440 n 14 nbig 1 S_cyc/rho 1.42749 sin2min 5.005e-1
+TRAJ chain 8 t 227 it 40853 exact 1071 acc 540 n 12 nbig 1 S_cyc/rho 1.41632 sin2min 6.838e-3
+TRAJ chain 4 t 228 it 6749 exact 1005 acc 580 n 12 nbig 1 S_cyc/rho 1.41678 sin2min 1.573e-1
+TRAJ chain 1 t 230 it 7933 exact 1271 acc 680 n 7 nbig 1 S_cyc/rho 1.42247 sin2min 2.848e-2
+TRAJ chain 4 t 235 it 7027 exact 1029 acc 600 n 12 nbig 1 S_cyc/rho 1.41639 sin2min 1.688e-1
+TRAJ chain 9 t 238 it 19678 exact 713 acc 460 n 14 nbig 1 S_cyc/rho 1.42710 sin2min 5.022e-1
+TRAJ chain 11 t 238 it 488 exact 61 acc 60 n 7 nbig 1 S_cyc/rho 1.99925 sin2min 3.914e-4
+TRAJ chain 1 t 243 it 8117 exact 1343 acc 700 n 7 nbig 1 S_cyc/rho 1.42152 sin2min 2.560e-2
+TRAJ chain 8 t 245 it 46464 exact 1124 acc 560 n 11 nbig 1 S_cyc/rho 1.41586 sin2min 7.301e-3
+TRAJ chain 10 t 252 it 31005 exact 2004 acc 420 n 6 nbig 1 S_cyc/rho 1.41681 sin2min 3.700e-1
+TRAJ chain 5 t 254 it 3249 exact 862 acc 300 n 13 nbig 1 S_cyc/rho 1.42685 sin2min 4.186e-1
+TRAJ chain 4 t 254 it 7912 exact 1097 acc 620 n 12 nbig 1 S_cyc/rho 1.41605 sin2min 1.768e-1
+TRAJ chain 0 t 256 it 67536 exact 1774 acc 580 n 7 nbig 1 S_cyc/rho 1.41490 sin2min 1.885e-3
+TRAJ chain 9 t 255 it 24147 exact 744 acc 480 n 14 nbig 1 S_cyc/rho 1.42695 sin2min 1.178e-1
+TRAJ chain 8 t 266 it 55315 exact 1193 acc 580 n 11 nbig 1 S_cyc/rho 1.41572 sin2min 5.433e-3
+TRAJ chain 7 t 269 it 1521 exact 40 acc 40 n 7 nbig 1 S_cyc/rho 2.00000 sin2min 3.849e-4
+TRAJ chain 3 t 275 it 3405 exact 40 acc 40 n 7 nbig 1 S_cyc/rho 1.90883 sin2min 2.070e-5
+TRAJ chain 2 t 278 it 366458 exact 464 acc 400 n 9 nbig 1 S_cyc/rho 1.41422 sin2min 1.125e-1
+TRAJ chain 1 t 278 it 8704 exact 1522 acc 720 n 7 nbig 1 S_cyc/rho 1.42075 sin2min 2.162e-2
+TRAJ chain 8 t 280 it 67433 exact 1217 acc 600 n 11 nbig 1 S_cyc/rho 1.41529 sin2min 2.955e-3
+TRAJ chain 5 t 280 it 8284 exact 931 acc 320 n 13 nbig 1 S_cyc/rho 1.42669 sin2min 1.051e-1
+TRAJ chain 4 t 285 it 11750 exact 1211 acc 640 n 12 nbig 1 S_cyc/rho 1.41535 sin2min 6.669e-3
+TRAJ chain 9 t 288 it 48696 exact 769 acc 500 n 14 nbig 1 S_cyc/rho 1.42674 sin2min 5.052e-1
+TRAJ chain 3 t 293 it 10514 exact 60 acc 60 n 7 nbig 1 S_cyc/rho 1.90913 sin2min 1.496e-8
+TRAJ chain 8 t 296 it 78501 exact 1253 acc 620 n 11 nbig 1 S_cyc/rho 1.41490 sin2min 6.188e-3
+TRAJ chain 4 t 297 it 17428 exact 1237 acc 660 n 12 nbig 1 S_cyc/rho 1.41500 sin2min 8.051e-3
+TRAJ chain 9 t 309 it 55703 exact 805 acc 520 n 14 nbig 1 S_cyc/rho 1.42665 sin2min 5.100e-1
+TRAJ chain 4 t 310 it 24554 exact 1259 acc 680 n 12 nbig 1 S_cyc/rho 1.41459 sin2min 2.630e-3
+TRAJ chain 5 t 309 it 10298 exact 1009 acc 340 n 13 nbig 1 S_cyc/rho 1.42637 sin2min 4.190e-1
+TRAJ chain 1 t 318 it 9665 exact 1736 acc 740 n 7 nbig 1 S_cyc/rho 1.42029 sin2min 1.980e-2
+TRAJ chain 8 t 319 it 103002 exact 1284 acc 640 n 11 nbig 1 S_cyc/rho 1.41477 sin2min 4.778e-3
+TRAJ chain 0 t 319 it 103394 exact 2101 acc 600 n 7 nbig 1 S_cyc/rho 1.41483 sin2min 1.320e-3
+TRAJ chain 3 t 322 it 40888 exact 80 acc 80 n 7 nbig 1 S_cyc/rho 1.90846 sin2min 1.930e-9
+TRAJ chain 10 t 329 it 36613 exact 2534 acc 440 n 6 nbig 1 S_cyc/rho 1.41639 sin2min 3.814e-1
+TRAJ chain 9 t 333 it 59465 exact 841 acc 540 n 14 nbig 1 S_cyc/rho 1.42639 sin2min 1.229e-1
+TRAJ chain 5 t 335 it 14567 exact 1064 acc 360 n 13 nbig 1 S_cyc/rho 1.42600 sin2min 4.204e-1
+TRAJ chain 4 t 342 it 45744 exact 1287 acc 700 n 12 nbig 1 S_cyc/rho 1.41439 sin2min 1.631e-1
+TRAJ chain 1 t 362 it 10533 exact 1925 acc 760 n 7 nbig 1 S_cyc/rho 1.41977 sin2min 2.442e-2
+TRAJ chain 8 t 378 it 155735 exact 1318 acc 660 n 11 nbig 1 S_cyc/rho 1.41468 sin2min 4.677e-3
+TRAJ chain 5 t 382 it 18785 exact 1163 acc 380 n 13 nbig 1 S_cyc/rho 1.42572 sin2min 4.216e-1
+TRAJ chain 1 t 384 it 10974 exact 2020 acc 780 n 7 nbig 1 S_cyc/rho 1.41940 sin2min 4.166e-1
+TRAJ chain 9 t 387 it 86757 exact 884 acc 560 n 14 nbig 1 S_cyc/rho 1.42621 sin2min 5.137e-1
+TRAJ chain 1 t 399 it 11391 exact 2102 acc 800 n 7 nbig 1 S_cyc/rho 1.41872 sin2min 4.024e-1
+TRAJ chain 5 t 403 it 20952 exact 1213 acc 400 n 13 nbig 1 S_cyc/rho 1.42534 sin2min 9.431e-2
+TRAJ chain 1 t 411 it 11953 exact 2176 acc 820 n 7 nbig 1 S_cyc/rho 1.41820 sin2min 4.146e-1
+TRAJ chain 1 t 424 it 12390 exact 2251 acc 840 n 7 nbig 1 S_cyc/rho 1.41785 sin2min 2.048e-2
+TRAJ chain 1 t 435 it 13510 exact 2323 acc 860 n 7 nbig 1 S_cyc/rho 1.41757 sin2min 1.810e-2
+TRAJ chain 1 t 446 it 14184 exact 2407 acc 880 n 7 nbig 1 S_cyc/rho 1.41708 sin2min 1.564e-2
+TRAJ chain 8 t 447 it 272414 exact 1358 acc 680 n 11 nbig 1 S_cyc/rho 1.41450 sin2min 3.010e-3
+TRAJ chain 9 t 447 it 134061 exact 929 acc 580 n 14 nbig 1 S_cyc/rho 1.42559 sin2min 4.625e-1
+END	chain 6	mode 0	cap 9	n 9	nbig 1	S_cyc/rho 1.414216	S_any/rho 1.414216	sin2min 2.236861e-5	kappa 1.003	squares 1 cyclic 1	it 535985 exact 766 acc 467	2.716613,-0.096457;3.610681,0.407522;5.476619,0.475413;5.595189,1.512591;4.039972,1.736913;3.879497,2.020990;3.234522,2.554557;1.902474,1.805579;2.106948,0.978184
+END	chain 2	mode 0	cap 9	n 9	nbig 1	S_cyc/rho 1.414216	S_any/rho 1.414216	sin2min 6.216655e-6	kappa 1.003	squares 1 cyclic 1	it 619982 exact 465 acc 401	2.265344,-0.452475;2.862380,-0.591783;4.923459,0.019267;5.267243,0.994939;4.751589,1.501168;4.392329,2.701319;3.148560,2.557381;1.683479,2.124065;1.888037,0.823895
+END	chain 8	mode 0	cap 14	n 11	nbig 1	S_cyc/rho 1.414477	S_any/rho 1.414477	sin2min 2.337527e-3	kappa 1.034	squares 1 cyclic 1	it 275190 exact 1362 acc 684	2.741601,0.112870;3.457791,-0.097277;4.946129,0.519679;5.211719,0.603717;5.327977,0.779432;5.085108,1.316380;4.248963,3.070474;3.580250,2.752770;3.449188,2.728783;2.978071,2.522782;1.912829,2.014469
+END	chain 4	mode 0	cap 14	n 12	nbig 1	S_cyc/rho 1.414221	S_any/rho 1.414221	sin2min 3.507666e-6	kappa 1.007	squares 1 cyclic 1	it 167490 exact 1308 acc 717	3.017100,-0.624330;3.269290,-0.831181;4.095030,-0.281335;4.141194,-0.280824;4.417636,0.026315;4.975183,0.130259;5.196452,0.237504;5.332816,1.072869;3.503674,2.697590;2.793265,2.414365;1.826175,1.329729;1.610198,0.641890
+END	chain 0	mode 0	cap 7	n 7	nbig 1	S_cyc/rho 1.414794	S_any/rho 1.414794	sin2min 1.373934e-3	kappa 1.061	squares 1 cyclic 1	it 206884 exact 2521 acc 607	2.377265,0.312038;4.510345,-0.716360;5.896552,1.778590;3.896327,2.890214;2.781585,2.273774;2.648710,1.984821;2.151410,1.046688
+END	chain 10	mode 0	cap 6	n 6	nbig 1	S_cyc/rho 1.416336	S_any/rho 1.416336	sin2min 9.173708e-3	kappa 1.118	squares 1 cyclic 1	it 50063 exact 3357 acc 447	2.282170,-0.550295;5.240252,0.181274;5.059098,1.523923;4.455767,1.488806;3.965206,2.829982;1.394749,1.890228
+END	chain 3	mode 1	cap 9	n 7	nbig 1	S_cyc/rho 1.908196	S_any/rho 1.908196	sin2min 2.433922e-11	kappa 2.347	squares 1 cyclic 1	it 253153 exact 95 acc 95	-3.125427,-0.997531;2.940003,-1.559763;3.670822,-0.232491;3.078348,1.030642;0.166657,1.083448;-3.233388,1.074709;-3.707972,-0.167898
+END	chain 1	mode 0	cap 7	n 7	nbig 1	S_cyc/rho 1.416887	S_any/rho 1.416887	sin2min 4.344913e-1	kappa 1.157	squares 1 cyclic 1	it 14515 exact 2428 acc 887	-2.748171,-1.689753;0.381421,-0.721339;1.248061,-2.521017;4.675906,-0.904982;3.150039,2.345158;-3.311303,0.199563;-3.377550,-0.315858
+END	chain 9	mode 0	cap 14	n 14	nbig 1	S_cyc/rho 1.425468	S_any/rho 1.425468	sin2min 4.669755e-1	kappa 1.425	squares 1 cyclic 1	it 134095 exact 936 acc 583	-3.005709,-0.719996;0.499499,-1.034897;2.884127,-1.900408;3.403255,-1.077594;3.721056,-0.712510;4.035083,-0.405824;4.175611,-0.139263;3.294767,0.735764;2.325562,1.333250;1.571656,1.302609;1.150900,0.423158;-1.000550,0.614805;-3.016362,0.681597;-3.282104,-0.505980
+END	chain 5	mode 0	cap 14	n 13	nbig 1	S_cyc/rho 1.425149	S_any/rho 1.425149	sin2min 4.211289e-1	kappa 1.380	squares 1 cyclic 1	it 31636 exact 1327 acc 416	-3.491787,-0.720765;2.808848,-2.269804;3.714325,-0.962362;3.758602,0.520255;3.504727,0.755551;2.908503,0.953780;2.415555,1.188229;2.227872,1.353124;1.106740,1.349284;0.650638,0.200066;-1.390824,0.517926;-3.177491,0.852803;-3.567894,-0.007281
+END	chain 11	mode 1	cap 6	n 7	nbig 1	S_cyc/rho 2.000000	S_any/rho 2.000000	sin2min 3.845103e-4	kappa 1.020	squares 1 cyclic 1	it 37193 exact 74 acc 73	-3.313825,-1.025301;3.451000,-1.273633;3.728960,-0.172060;3.106521,0.959976;-0.112973,1.142701;-2.803615,1.241472;-3.878759,-0.137010
+END	chain 7	mode 1	cap 9	n 7	nbig 1	S_cyc/rho 1.999991	S_any/rho 1.999991	sin2min 3.845490e-4	kappa 1.020	squares 1 cyclic 1	it 7534 exact 53 acc 53	-2.901699,-0.929404;3.001305,-0.990484;3.503542,-0.233357;3.082865,0.991221;0.263141,1.020411;-3.038310,0.988546;-3.795095,-0.068708

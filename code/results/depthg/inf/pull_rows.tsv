@@ -1,0 +1,34 @@
+VALIDATION ok  : order test: 0123, 1230, 3210, 2103, 0321 cyclic; 0132, 0213, 0231, 0312 crossed; a repeated position undecided
+VALIDATION ok  : decimals: 2/3 down 0.66666, up 0.66667; -2/3 down -0.66667
+VALIDATION ok  : unit square: a sliding family is reported (9 quadruples), so upper bounds must come out UNDECIDED
+VALIDATION ok  : unit square: exact lower bound of delta is 1/2 = rho (dist^2 = 1/4 at a point of a cyclic square)
+VALIDATION ok  : unit square: upper bound of delta over the listed squares in [1/2, 1/2 + 1e-4]
+VALIDATION ok  : unit square: rho in [0.500000, 0.500006] contains 1/2; g in [0.499500, 0.500006] contains 1/2 (g = rho)
+VALIDATION ok  : right triangle 4,4: squares 2 (cyclic 2), families 1; delta in [1.171569, 1.171584] contains 4 - 2 sqrt2 = 1.171572... (exact comparison)
+VALIDATION ok  : H(135): squares 7 cyclic 7 families 0 (filed: 7, all cyclic, none)
+VALIDATION ok  : integer 41-gon: squares 7 families 0 cyclic 3 (filed 7, 0, 3); largest square cyclic, side^2 = 184609714 (filed 184609714)
+VALIDATION ok  : integer 41-gon: dist(centre of the largest square)^2 == side^2 / 2 exactly (the square is empty: delta = S / sqrt2)
+VALIDATION ok  : integer 41-gon: branch and bound gives lower bound^2 == side^2/2 and S/sqrt2 <= upper bound <= S/sqrt2 + 1e-4 S
+VALIDATION ok  : integer 41-gon: g in [13586.979863, 13587.115736] (filed [13586.979863, 13587.115736])
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the enclosure of delta/g; '>= 1/sqrt2' is PROVED (2 delta^2 = S^2 >= g_hi^2, exact), '< 1/sqrt2' is not, upper bound 0.70712
+           row: 41	7	0	3	0	17788.755158	17788.933047	13586.979863	13587.115736	pair	0.70710	0.70712	0.70712	delta/g < 1/sqrt2: not proved	delta/g >= 1/sqrt2: PROVED	tolerance met: true	cells 1007	g_lo: proved	deep point (-29.000000000, 2943.000000000) in square #0
+VALIDATION PASSED
+VALIDATION ok  : threading counts: triangle (0,0),(4,0),(0,4) against the square [-1,1]^2: 1 corner inside, 2 edges meeting
+VALIDATION ok  : point in closed square: (1,1) in, (1, 1.001) out, for [-1,1]^2
+VALIDATION ok  : integer 41-gon by `detail`: squares 7 cyclic 3 families 0 (filed 7, 3, 0); attaining square #Some(0) (filed #0)
+VALIDATION ok  : integer 41-gon: attaining square has dist(deep point)^2 == side^2 / 2 exactly, side^2 = 184609714
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the certified enclosure [0.70710, 0.70747] of delta/g (exact comparison); g_hi 13587.115736 (filed 13587.115736)
+VALIDATION ok  : fingers on the integer 41-gon: 10 candidates, every one simple (exact) with 41 + 3k corners
+VALIDATION (depthinf part) PASSED
+name	n	squares	families	cyclic (exact)	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >=	delta/g <= (cyclic)	delta/g <= (all squares)	attaining square	its side/g (fp of exact)	delta/(side/sqrt2) (fp of exact)	corners in it	edges meeting it	S_cyc/g (fp of exact)	deep cyclic squares side/g:depth/g (fp of exact lower bounds)	g_lo note
+integer 41-gon (descent_41) PULL corners [0, 5, 14, 31] tau 0.05	41	15	0	11	17784.990089	17785.167940	12901.306068	12907.759949	pair	1.37782	1.37878	1.37878	#0	2.9979	0.6500	8	13	2.9979	2.998:1.378 2.187:1.378 2.992:1.378 2.782:1.378 2.182:1.378	proved
+integer 41-gon (descent_41) PULL corners [0, 5, 14, 31] tau 0.02	41	11	0	7	17787.227175	17787.405048	13308.715733	13315.373421	pair	1.33582	1.33674	1.33674	#3	2.6967	0.7005	9	14	2.9031	2.697:1.336 2.902:1.336 2.903:1.336 2.697:1.336 1.000:0.707	proved
+integer 41-gon (descent_41) PULL corners [0, 5, 14, 31] tau 0.2	41	15	0	11	17774.544896	17774.722643	10864.257741	10869.692589	pair	1.63521	1.63636	1.63636	#5	2.5897	0.8930	1	5	3.5682	2.590:1.635 3.302:1.635 3.304:1.635 3.380:1.635 3.568:1.635	proved
+integer 41-gon (descent_41) PULL corners [0, 5, 14, 31] tau 0.1	41	15	0	11	17781.300406	17781.478220	12222.289959	12228.404162	pair	1.45407	1.45507	1.45507	#4	2.3231	0.8852	1	6	3.1679	2.323:1.454 3.168:1.454 2.303:1.454 2.937:1.454 3.156:1.454	proved
+integer 41-gon (descent_41) PULL corners [0, 5, 14, 31] tau 0.35	41	23	0	19	17765.450537	17765.628193	8827.209415	8831.625228	pair	2.01152	2.01297	2.01297	#4	3.2629	0.8718	2	7	4.3953	3.263:2.012 4.067:2.012 3.186:2.012 4.064:2.012 4.067:2.011	proved
+b5 best: b3 c3.b2 (0.65189 fp) PULL corners [5, 30, 59] tau 0.1	69	21	0	15	18.023952	18.024133	12.851612	12.858042	pair	1.40172	1.40271	1.40271	#2	2.2427	0.8839	0	5	3.0141	2.243:1.402 3.008:1.402 2.230:1.402 3.014:1.402 1.315:0.721	proved
+b5 best: b3 c3.b2 (0.65189 fp) PULL corners [5, 30, 59] tau 0.05	69	17	0	11	18.036808	18.036989	13.565590	13.572378	pair	1.32889	1.32983	1.32983	#1	2.8539	0.6585	13	17	2.8547	2.854:1.329 2.855:1.329 1.753:0.664 1.295:0.655 1.342:0.655	proved
+b5 best: b3 c3.b2 (0.65189 fp) PULL corners [5, 30, 59] tau 0.02	69	17	0	11	18.044656	18.044837	13.993978	14.000980	pair	0.64921	0.64969	0.64969	#0	1.6798	0.5466	8	12	1.6798	1.680:0.649 1.280:0.649 1.153:0.649 1.147:0.649 1.242:0.649	proved
+b5 best: b3 c3.b2 (0.65189 fp) PULL corners [5, 30, 59] tau 0.2	69	23	0	17	17.999438	17.999619	11.423655	11.429371	pair	1.57482	1.57593	1.57593	#3	2.5056	0.8889	0	4	3.3921	2.506:1.575 3.392:1.575 2.546:1.575 3.335:1.575 1.487:0.811	proved
+b5 best: b3 c3.b2 (0.65189 fp) PULL corners [5, 30, 59] tau 0.35	69	29	0	23	17.965434	17.965615	7.501879	7.505633	pair	2.39352	2.39520	2.39520	#2	3.9041	0.8670	2	7	5.1670	3.904:2.394 3.811:2.394 5.053:2.394 5.167:2.393 2.150:1.236	proved
+ROWS 10 of 10

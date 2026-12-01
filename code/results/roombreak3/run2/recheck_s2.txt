@@ -1,0 +1,210 @@
+RECHECK s2 room b1, lowest any (min of the two directions): b1_F1_f_c0, search value 2.93814
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.242149148, 1.242149272]  rho(P) in [1.242149148, 1.242149272]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.087430 rho) is on the door side at parameter 0.005007850; door [0.002503925, 0.031146678]; in the open door (exact): true
+  inscribed squares 29  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 2.077700  threshold/rho 2.938430 (proved lower bound)  corners on walls of M 2  edges [10, 10, 22, 28]  corners (-1.522441,0.619459) (-4.100767,0.505857) (-3.987165,-2.072468) (-1.408840,-1.958867)
+  CARRIER backward: #4  side/rho 1.658730  threshold/rho 3.605310 (proved lower bound)  corners on walls of M 2  edges [10, 14, 28, 32]  corners (-1.522487,0.619457) (-3.081902,-0.727217) (-1.735228,-2.286633) (-0.175812,-0.939959)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.077700  threshold/rho 2.938430 (proved lower bound)  corners on walls of M 2  edges [10, 10, 22, 28]  corners (-1.522441,0.619459) (-4.100767,0.505857) (-3.987165,-2.072468) (-1.408840,-1.958867)
+  COUNT cyclic 13; of side >= rho/sqrt2 5 (undecided 0); rho-large forward 9 (undecided 0), backward 13 (undecided 0); large both ways (one square) 9
+ROW	s2_b1_F1_f_c0_best.poly	43	29	0	13	5	0	0	9	13	0	0	2.93843	3.60531	2.07770	2	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 29   sliding families 0
+inradius rho in [1.242149148, 1.242149272]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b1_F1_f_c0|43|squares 29|families 0|cyclic 13|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 13, large forward 9, backward 13
+Lf +1.938448315  Lb +2.605325647  NL +2.631691105  (max threshold / rho_lo - 1)
+RECHECK s2 room b1, lowest both (max of the two directions): b1_B1_b_c2, search value 3.57371
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.242149148, 1.242149272]  rho(P) in [1.242149148, 1.242149272]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.087430 rho) is on the door side at parameter 0.005007850; door [0.002503925, 0.031146678]; in the open door (exact): true
+  inscribed squares 29  sliding families 0 (list complete)
+  CARRIER forward: #9  side/rho 1.516420  threshold/rho 3.570250 (proved lower bound)  corners on walls of M 3  edges [7, 10, 19, 32]  corners (-0.335647,0.865802) (-2.198931,0.589652) (-1.922781,-1.273631) (-0.059498,-0.997481)
+  CARRIER backward: #6  side/rho 1.580780  threshold/rho 3.574070 (proved lower bound)  corners on walls of M 2  edges [10, 14, 27, 30]  corners (-1.517341,0.619683) (-2.951473,-0.721560) (-1.610230,-2.155692) (-0.176098,-0.814449)
+  CARRIER both (largest min of the two thresholds): #9  side/rho 1.516420  threshold/rho 3.570250 (proved lower bound)  corners on walls of M 3  edges [7, 10, 19, 32]  corners (-0.335647,0.865802) (-2.198931,0.589652) (-1.922781,-1.273631) (-0.059498,-0.997481)
+  COUNT cyclic 13; of side >= rho/sqrt2 8 (undecided 0); rho-large forward 13 (undecided 0), backward 13 (undecided 0); large both ways (one square) 13
+ROW	s2_b1_B1_b_c2_best.poly	42	29	0	13	8	0	0	13	13	0	0	3.57025	3.57407	1.51642	3	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 29   sliding families 0
+inradius rho in [1.242149148, 1.242149272]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b1_B1_b_c2|42|squares 29|families 0|cyclic 13|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 13, large forward 13, backward 13
+Lf +2.570264037  Lb +2.574084155  NL +2.759295881  (max threshold / rho_lo - 1)
+RECHECK s2 room b2, lowest any (min of the two directions): b2_F1_f_c6, search value 2.91563
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.212784313, 1.212784434]  rho(P) in [1.212784313, 1.212784435]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.328610 rho) is on the door side at parameter 0.948419492; door [0.945395894, 0.951443090]; in the open door (exact): true
+  inscribed squares 9  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 2.061860  threshold/rho 2.915920 (proved lower bound)  corners on walls of M 2  edges [12, 12, 18, 26]  corners (-0.941074,0.613612) (-3.395161,1.093702) (-3.875250,-1.360385) (-1.421164,-1.840474)
+  CARRIER backward: #1  side/rho 2.018690  threshold/rho 3.966220 (proved lower bound)  corners on walls of M 3  edges [12, 15, 22, 31]  corners (-1.047066,0.634347) (-3.292218,-0.341978) (-2.315892,-2.587131) (-0.070740,-1.610805)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.061860  threshold/rho 2.915920 (proved lower bound)  corners on walls of M 2  edges [12, 12, 18, 26]  corners (-0.941074,0.613612) (-3.395161,1.093702) (-3.875250,-1.360385) (-1.421164,-1.840474)
+  COUNT cyclic 5; of side >= rho/sqrt2 5 (undecided 0); rho-large forward 5 (undecided 0), backward 5 (undecided 0); large both ways (one square) 5
+ROW	s2_b2_F1_f_c6_best.poly	42	9	0	5	5	0	0	5	5	0	0	2.91592	3.96622	2.06186	2	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 9   sliding families 0
+inradius rho in [1.212784313, 1.212784435]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b2_F1_f_c6|42|squares 9|families 0|cyclic 5|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 5, large forward 5, backward 5
+Lf +1.915932884  Lb +2.966232752  NL +2.966232752  (max threshold / rho_lo - 1)
+RECHECK s2 room b2, lowest both (max of the two directions): b2_M1_max_c10, search value 3.09745
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.212784313, 1.212784434]  rho(P) in [1.212784309, 1.212784430]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.328610 rho) is on the door side at parameter 0.948419492; door [0.945395894, 0.951443090]; in the open door (exact): true
+  inscribed squares 11  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 2.190440  threshold/rho 3.097760 (proved lower bound)  corners on walls of M 2  edges [12, 12, 18, 22]  corners (-1.362676,0.696090) (-3.969808,1.206119) (-4.479837,-1.401013) (-1.872705,-1.911042)
+  CARRIER backward: #0  side/rho 2.190440  threshold/rho 3.097760 (proved lower bound)  corners on walls of M 2  edges [12, 12, 18, 22]  corners (-1.362676,0.696090) (-3.969808,1.206119) (-4.479837,-1.401013) (-1.872705,-1.911042)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.190440  threshold/rho 3.097760 (proved lower bound)  corners on walls of M 2  edges [12, 12, 18, 22]  corners (-1.362676,0.696090) (-3.969808,1.206119) (-4.479837,-1.401013) (-1.872705,-1.911042)
+  COUNT cyclic 3; of side >= rho/sqrt2 3 (undecided 0); rho-large forward 3 (undecided 0), backward 3 (undecided 0); large both ways (one square) 3
+ROW	s2_b2_M1_max_c10_best.poly	41	11	0	3	3	0	0	3	3	0	0	3.09776	3.09776	2.19044	2	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 11   sliding families 0
+inradius rho in [1.212784309, 1.212784430]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b2_M1_max_c10|41|squares 11|families 0|cyclic 3|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 3, large forward 3, backward 3
+Lf +2.097775188  Lb +2.097779682  NL +2.537159950  (max threshold / rho_lo - 1)
+RECHECK s2 room b3, lowest any (min of the two directions): b3_B1_b_c14, search value 2.86358
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.249279207, 1.249279332]  rho(P) in [1.249279207, 1.249279331]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.049950; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.207660 rho) is on the door side at parameter 0.967071890; door [0.940973355, 0.993170425]; in the open door (exact): true
+  inscribed squares 39  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 2.025050  threshold/rho 3.025200 (proved lower bound)  corners on walls of M 2  edges [4, 21, 26, 39]  corners (0.275550,1.455461) (1.942787,-0.447320) (3.845568,1.219917) (2.178331,3.122698)
+  CARRIER backward: #0  side/rho 2.025050  threshold/rho 2.863860 (proved lower bound)  corners on walls of M 2  edges [4, 21, 26, 39]  corners (0.275550,1.455461) (1.942787,-0.447320) (3.845568,1.219917) (2.178331,3.122698)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.025050  threshold/rho 2.863860 (proved lower bound)  corners on walls of M 2  edges [4, 21, 26, 39]  corners (0.275550,1.455461) (1.942787,-0.447320) (3.845568,1.219917) (2.178331,3.122698)
+  COUNT cyclic 21; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 16 (undecided 0), backward 16 (undecided 0); large both ways (one square) 16
+ROW	s2_b3_B1_b_c14_best.poly	40	39	0	21	1	0	0	16	16	0	0	3.02520	2.86386	2.02505	2	1.0000000	0.04995	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 39   sliding families 0
+inradius rho in [1.249279207, 1.249279331]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b3_B1_b_c14|40|squares 39|families 0|cyclic 21|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 21, large forward 16, backward 16
+Lf +2.025220087  Lb +1.863878883  NL +2.076856858  (max threshold / rho_lo - 1)
+RECHECK s2 room b3, lowest both (max of the two directions): b3_M1_max_c16, search value 2.93788
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.249279207, 1.249279332]  rho(P) in [1.249279207, 1.249279331]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.049950; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.207660 rho) is on the door side at parameter 0.967071890; door [0.940973355, 0.993170425]; in the open door (exact): true
+  inscribed squares 39  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 2.060580  threshold/rho 2.938170 (proved lower bound)  corners on walls of M 2  edges [4, 22, 26, 40]  corners (0.559191,1.150804) (2.529915,-0.505409) (4.186128,1.465316) (2.215404,3.121529)
+  CARRIER backward: #0  side/rho 2.060580  threshold/rho 2.914600 (proved lower bound)  corners on walls of M 2  edges [4, 22, 26, 40]  corners (0.559191,1.150804) (2.529915,-0.505409) (4.186128,1.465316) (2.215404,3.121529)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 2.060580  threshold/rho 2.914600 (proved lower bound)  corners on walls of M 2  edges [4, 22, 26, 40]  corners (0.559191,1.150804) (2.529915,-0.505409) (4.186128,1.465316) (2.215404,3.121529)
+  COUNT cyclic 19; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 14 (undecided 0), backward 14 (undecided 0); large both ways (one square) 14
+ROW	s2_b3_M1_max_c16_best.poly	41	39	0	19	1	0	0	14	14	0	0	2.93817	2.91460	2.06058	2	1.0000000	0.04995	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 39   sliding families 0
+inradius rho in [1.249279207, 1.249279331]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_b3_M1_max_c16|41|squares 39|families 0|cyclic 19|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 19, large forward 14, backward 14
+Lf +1.938185762  Lb +1.914610360  NL +2.268551131  (max threshold / rho_lo - 1)
+RECHECK s2 room r13, lowest any (min of the two directions): r13_pk_max_c31, search value 2.04374
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.604713614, 1.604713774]  rho(P) in [1.604713638, 1.604713799]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.099900; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.425130 rho) is on the door side at parameter 0.000005677; door [0.000002838, 0.077595338]; in the open door (exact): true
+  inscribed squares 21  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 1.425130  threshold/rho 2.107170 (proved lower bound)  corners on walls of M 3  edges [0, 1, 5, 10]  corners (1.461104,-1.938455) (3.599627,-1.127978) (2.789149,1.010545) (0.650626,0.200068)
+  CARRIER backward: #0  side/rho 1.425130  threshold/rho 2.043940 (proved lower bound)  corners on walls of M 3  edges [0, 1, 5, 10]  corners (1.461104,-1.938455) (3.599627,-1.127978) (2.789149,1.010545) (0.650626,0.200068)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 1.425130  threshold/rho 2.043940 (proved lower bound)  corners on walls of M 3  edges [0, 1, 5, 10]  corners (1.461104,-1.938455) (3.599627,-1.127978) (2.789149,1.010545) (0.650626,0.200068)
+  COUNT cyclic 7; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 2 (undecided 0), backward 2 (undecided 0); large both ways (one square) 2
+ROW	s2_r13_pk_max_c31_best.poly	29	21	0	7	1	0	0	2	2	0	0	2.10717	2.04394	1.42513	3	1.0000000	0.09990	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 21   sliding families 0
+inradius rho in [1.604713638, 1.604713799]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_r13_pk_max_c31|29|squares 21|families 0|cyclic 7|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 7, large forward 2, backward 2
+Lf +1.107185589  Lb +1.043958258  NL +1.548689461  (max threshold / rho_lo - 1)
+RECHECK s2 room r13, lowest both (max of the two directions): r13_pk2_max_c33, search value 2.10592
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.604713614, 1.604713774]  rho(P) in [1.604713614, 1.604713774]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 2 of the square of M (side 1.425130 rho) is on the door side at parameter 0.242122161; door [0.212753738, 0.271490584]; in the open door (exact): true
+  inscribed squares 13  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 1.428350  threshold/rho 2.106130 (proved lower bound)  corners on walls of M 3  edges [0, 1, 14, 21]  corners (1.465191,-1.939460) (3.605577,-1.119386) (2.785503,1.020999) (0.645118,0.200926)
+  CARRIER backward: #0  side/rho 1.428350  threshold/rho 2.046610 (proved lower bound)  corners on walls of M 3  edges [0, 1, 14, 21]  corners (1.465191,-1.939460) (3.605577,-1.119386) (2.785503,1.020999) (0.645118,0.200926)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 1.428350  threshold/rho 2.046610 (proved lower bound)  corners on walls of M 3  edges [0, 1, 14, 21]  corners (1.465191,-1.939460) (3.605577,-1.119386) (2.785503,1.020999) (0.645118,0.200926)
+  COUNT cyclic 9; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 1 (undecided 0), backward 1 (undecided 0); large both ways (one square) 1
+ROW	s2_r13_pk2_max_c33_best.poly	25	13	0	9	1	0	0	1	1	0	0	2.10613	2.04661	1.42835	3	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 13   sliding families 0
+inradius rho in [1.604713614, 1.604713774]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_r13_pk2_max_c33|25|squares 13|families 0|cyclic 9|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 9, large forward 1, backward 1
+Lf +1.106146562  Lb +1.046620758  NL +1.106146562  (max threshold / rho_lo - 1)
+RECHECK s2 room p2, lowest any (min of the two directions): p2_M1_max_c28, search value 2.47839
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.043255673, 1.043255777]  rho(P) in [1.043255673, 1.043255777]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.724770 rho) is on the door side at parameter 0.570962848; door [0.562160909, 0.579764787]; in the open door (exact): true
+  inscribed squares 7  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  CARRIER backward: #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  COUNT cyclic 7; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 1 (undecided 0), backward 1 (undecided 0); large both ways (one square) 1
+ROW	s2_p2_M1_max_c28_best.poly	21	7	0	7	1	0	0	1	1	0	0	2.47864	2.47864	1.75266	3	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 7   sliding families 0
+inradius rho in [1.043255673, 1.043255777]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_p2_M1_max_c28|21|squares 7|families 0|cyclic 7|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 7, large forward 1, backward 1
+Lf +1.478656559  Lb +1.478656559  NL +1.061496407  (max threshold / rho_lo - 1)
+RECHECK s2 room p2, lowest both (max of the two directions): p2_M1_max_c28, search value 2.47839
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.043255673, 1.043255777]  rho(P) in [1.043255673, 1.043255777]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.724770 rho) is on the door side at parameter 0.570962848; door [0.562160909, 0.579764787]; in the open door (exact): true
+  inscribed squares 7  sliding families 0 (list complete)
+  CARRIER forward: #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  CARRIER backward: #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  CARRIER both (largest min of the two thresholds): #0  side/rho 1.752660  threshold/rho 2.478640 (proved lower bound)  corners on walls of M 3  edges [0, 2, 9, 20]  corners (3.907850,0.005327) (4.300924,1.791065) (2.515185,2.184139) (2.122112,0.398400)
+  COUNT cyclic 7; of side >= rho/sqrt2 1 (undecided 0); rho-large forward 1 (undecided 0), backward 1 (undecided 0); large both ways (one square) 1
+ROW	s2_p2_M1_max_c28_best.poly	21	7	0	7	1	0	0	1	1	0	0	2.47864	2.47864	1.75266	3	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 7   sliding families 0
+inradius rho in [1.043255673, 1.043255777]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|s2_p2_M1_max_c28|21|squares 7|families 0|cyclic 7|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 7, large forward 1, backward 1
+Lf +1.478656559  Lb +1.478656559  NL +1.061496407  (max threshold / rho_lo - 1)

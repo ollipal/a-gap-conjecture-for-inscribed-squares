@@ -1,0 +1,10 @@
+cand_c1: vertices 26  simple true
+inscribed squares 3   edge quadruples leaving a family of squares 0   largest side 1.332234709   (side^2 = 611508030192471064286838200738721000701289812752606029109/344540814576019559306962938565885125815249550612500000000)
+inradius rho in [1.222198641, 1.222210863]   (PROVED: witness and covering, eps = 1/100000)
+g <= 1.222210864   PROVED: a = (0.016090, -1.125925) on edge 18, b = (-1.108871, -0.648156) on edge 16, reach(a, b) = 1.222210864 >= rho_hi (exact comparison)
+g >= 1.220976442   PROVED: every pair closer than this has reach < rho_lo (436528 cells, deepest 24, 1 round(s), eps = 1/1000)
+g in [1.220976442, 1.222210864]   g / rho in [0.998990, 1.000010]
+S / g in [1.090020, 1.091122]   S / (sqrt2 g) in [0.770761, 0.771540]
+S < sqrt2 * g PROVED: yes
+floating-point g (search gap, 2000 samples per edge) 1.222204752: inside the enclosure
+ROW	cand_c1	26	0	1.332234709	1.222198641	1.222210863	1.220976442	1.222210864	1.090020	1.091122	yes	1.222204752	in

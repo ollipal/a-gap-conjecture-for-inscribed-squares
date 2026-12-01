@@ -1,0 +1,21 @@
+RECHECK extra room s3_r13sw, lowest swallowed (trace swallowed lineage): s3_r13_sw_b_c16_best, search value -
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.604713614, 1.604713774]  rho(P) in [1.604713640, 1.604713800]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.019980; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.425130 rho) is on the door side at parameter 0.000005677; door [0.000002838, 0.015521338]; in the open door (exact): true
+  inscribed squares 67  sliding families 0 (list complete)
+  CARRIER forward: #2  side/rho 1.457680  threshold/rho 2.186610 (proved lower bound)  corners on walls of M 3  edges [0, 1, 4, 16]  corners (1.191829,-1.872253) (3.465339,-1.321879) (2.914965,0.951631) (0.641455,0.401257)
+  CARRIER backward: #2  side/rho 1.457680  threshold/rho 2.143540 (proved lower bound)  corners on walls of M 3  edges [0, 1, 4, 16]  corners (1.191829,-1.872253) (3.465339,-1.321879) (2.914965,0.951631) (0.641455,0.401257)
+  CARRIER both (largest min of the two thresholds): #2  side/rho 1.457680  threshold/rho 2.143540 (proved lower bound)  corners on walls of M 3  edges [0, 1, 4, 16]  corners (1.191829,-1.872253) (3.465339,-1.321879) (2.914965,0.951631) (0.641455,0.401257)
+  COUNT cyclic 35; of side >= rho/sqrt2 15 (undecided 0); rho-large forward 33 (undecided 0), backward 29 (undecided 0); large both ways (one square) 29
+ROW	s3_r13_sw_b_c16_best.poly	29	67	0	35	15	0	0	33	29	0	0	2.18661	2.14354	1.45768	3	1.0000000	0.01998	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds
+inscribed squares 67   sliding families 0
+inradius rho in [1.604713640, 1.604713800]  (PROVED: witness and covering)
+(R) forward HOLDS (proved)
+(R) backward HOLDS (proved)
+(R2) one square large both ways HOLDS (proved)
+VERDICT|extra_s3_r13sw|29|squares 67|families 0|cyclic 35|Rf 1|Rb 1|R2 1|N 1
+rlarge: cyclic 35, large forward 33, backward 29
+Lf +1.186623908  Lb +1.143554245  NL +1.503453929  (max threshold / rho_lo - 1)

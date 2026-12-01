@@ -1,0 +1,14 @@
+VALIDATION 1 (triangle (0,0),(6,0),(2,3): 3 squares, side^2 4, 8100/1849, 4212/961, no family): 3 squares ["4", "4212/961", "8100/1849"] -> PASS
+VALIDATION 2 (convex pentagon, outward convex move: valid outward move; s = 0 and s = 1 rows equal the direct exact evaluation of the typed pentagon and hexagon; phi >= 2 at every scanned s as (C2) demands): kind Some(false); phi_f/b start 2.374658/2.374658 end 2.251406/2.251406; squares 1 -> 3; rows 57; all phi >= 2: true -> PASS
+VALIDATION 2b (square: apex (2,1) inward, apex (2,5) and (2,4) refused): Some(true) None None -> PASS
+VALIDATION 3 (broken1 at s = 0: filed by rlarge check: squares 1, cyclic 1, phi_f NaN, phi_b NaN): squares 1 cyclic 1 families 0 phi_f 3.622276914 phi_b 3.622276914 -> PASS
+VALIDATION 3f (broken1: float evaluator agrees with the exact one to 1e-5): float squares 1 phi_f 3.6222769 phi_b 3.6222769 -> PASS
+SUMMARY c1_143139: lids 159 (exact); lids with phi(fill) < phi(P) (float): f 0 b 24; lowest ratio 0.92190 (lid 15 20, direction b); fills with NO rho-large square (float): 0
+EXACT P: phi_f 1.431336 phi_b 2.369600 squares 29 cyclic 11 families 0
+EXACT fill 15 20 direction b: phi 2.184526 ratio to exact phi(P) 0.92190; squares 29 cyclic 11 families 0; large 1 undecided 0; large or undecided without a corner on the lid 0
+EXACT fill 15 21 direction b: phi 2.207010 ratio to exact phi(P) 0.93139; squares 29 cyclic 11 families 0; large 1 undecided 0; large or undecided without a corner on the lid 0
+EXACT fill 16 23 direction b: phi 2.211814 ratio to exact phi(P) 0.93341; squares 29 cyclic 11 families 0; large 1 undecided 0; large or undecided without a corner on the lid 0
+SUMMARY c69_r1_v2_sum: lids 160 (exact); lids with phi(fill) < phi(P) (float): f 1 b 1; lowest ratio 0.99881 (lid 4 6, direction f); fills with NO rho-large square (float): 0
+EXACT P: phi_f 1.747079 phi_b 1.806130 squares 59 cyclic 43 families 0
+EXACT fill 4 6 direction f: phi 1.746338 ratio to exact phi(P) 0.99958; squares 59 cyclic 43 families 0; large 3 undecided 0; large or undecided without a corner on the lid 3
+EXACT fill 4 6 direction b: phi 1.805364 ratio to exact phi(P) 0.99958; squares 59 cyclic 43 families 0; large 1 undecided 0; large or undecided without a corner on the lid 1

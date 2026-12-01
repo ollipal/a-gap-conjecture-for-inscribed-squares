@@ -1,0 +1,25 @@
+== H135 fwd: n 16  rho 402.303999  r/rho 0.999  g/rho 0.0344  perimeter 763.0 g  grid 20007  samples/edge 100
+   squares: uncrossed 7 (crossed 0)
+   labelings (s small, g gap-local, U both arcs reach r, * below the raised loop): 0:2.9444g[UUUg] 1:2.8208g[UUUg] 2:2.8193g[UUUg] 3:2.5363g[s*ggg] 4:2.1403g[s*ggg] 5:1.2667g[U*gUg] 6:1.0239g[U*gUg]
+   r-large squares 5 of 7;  small labelings B 2
+   Z above first exit: points 155963, arcs 382, loose ends: square 22 bottom 2 top 155 unexplained 433
+   arcs attached to the bridged loop (first round) 2 ; after saturation 2 (rounds 1)
+      arc (bridge): points 729, x1 in [0.285,0.634], max lambda 2.716 of 16, farthest point of its loop arcs 1.954 rho, a >= 1.2667 g, b >= 1.2300 g, max b/a 0.9995; nearest the loop: corners on sides 0,0,2,2, a 2.1114 g, b/a 0.9705 (two walls at 1.69 degrees: 1 - 2 sin(alpha/2) = 0.9705); ends: [x1 0.2848, 2.3502 above first exit, a 1.2667 g, b/a 0.99952] square 5 (side 1.2667 g, corner 0), [x1 0.6341, 1.4038 above first exit, a 2.1114 g, b/a 0.97046] bridge
+      arc (bridge): points 729, x1 in [5.000,5.546], max lambda 2.845 of 16, farthest point of its loop arcs 1.951 rho, a >= 1.0239 g, b >= 1.0005 g, max b/a 0.9952; nearest the loop: corners on sides 5,5,7,7, a 1.6881 g, b/a 0.9766 (two walls at 1.34 degrees: 1 - 2 sin(alpha/2) = 0.9766); ends: [x1 4.9997, 2.2726 above first exit, a 1.0239 g, b/a 0.99523] square 6 (side 1.0239 g, corner 0), [x1 5.5462, 0.4320 above first exit, a 1.6881 g, b/a 0.97663] bridge
+   raised loop: 1458 of 20007 grid points raised; farthest point of a loop arc 1.954 rho; two loop arcs cover the curve: first exit false / raised false
+   least possible largest mass of a loop arc (should be < 0.5): first exit 0.0508 / raised 0.0541
+   labelings below the raised loop 4 (parity even; includes 0 at squares missing from the list); squares with none below it 3, sides 2.8193 g .. 2.9444 g; ambiguous at grid resolution 0
+   VERDICT H135 fwd: trapezoid-free raised loop exists (numerically)
+== H135 rev: n 16  rho 402.303999  r/rho 0.999  g/rho 0.0344  perimeter 763.0 g  grid 20007  samples/edge 100
+   squares: uncrossed 7 (crossed 0)
+   labelings (s small, g gap-local, U both arcs reach r, * below the raised loop): 0:2.9444g[UgUU] 1:2.8208g[UgUU] 2:2.8193g[UgUU] 3:2.5363g[s*ggg] 4:2.1403g[s*ggg] 5:1.2667g[U*gUg] 6:1.0239g[UgUg]
+   r-large squares 5 of 7;  small labelings B 2
+   Z above first exit: points 162259, arcs 421, loose ends: square 23 bottom 2 top 166 unexplained 456
+   arcs attached to the bridged loop (first round) 2 ; after saturation 2 (rounds 1)
+      arc (bridge): points 726, x1 in [7.156,7.567], max lambda 2.844 of 16, farthest point of its loop arcs 1.950 rho, a >= 1.0246 g, b >= 1.0007 g, max b/a 0.9766; nearest the loop: corners on sides 7,7,9,9, a 1.6863 g, b/a 0.9766 (two walls at 1.34 degrees: 1 - 2 sin(alpha/2) = 0.9766); ends: [x1 7.1558, 2.4111 above first exit, a 1.0246 g, b/a 0.97663] UNEXPLAINED, [x1 7.5673, 1.4555 above first exit, a 1.6863 g, b/a 0.97663] bridge
+      arc (bridge): points 732, x1 in [12.000,12.599], max lambda 2.715 of 16, farthest point of its loop arcs 1.954 rho, a >= 1.2668 g, b >= 1.2301 g, max b/a 0.9855; nearest the loop: corners on sides 12,12,14,14, a 2.1148 g, b/a 0.9705 (two walls at 1.69 degrees: 1 - 2 sin(alpha/2) = 0.9705); ends: [x1 11.9997, 2.0903 above first exit, a 1.2668 g, b/a 0.98551] square 5 (side 1.2667 g, corner 0), [x1 12.5988, 0.3651 above first exit, a 2.1148 g, b/a 0.97046] bridge
+   raised loop: 1458 of 20007 grid points raised; farthest point of a loop arc 1.954 rho; two loop arcs cover the curve: first exit false / raised false
+   least possible largest mass of a loop arc (should be < 0.5): first exit 0.0508 / raised 0.0541
+   labelings below the raised loop 3 (parity ODD; includes 0 at squares missing from the list); squares with none below it 4, sides 1.0239 g .. 2.9444 g; ambiguous at grid resolution 0
+   VERDICT H135 rev: UNRESOLVED (an arc of K has an unexplained end)
+49.19 s

@@ -1,0 +1,17 @@
+ROOM r7a  vertices 7  simple true  polygon 2.377265000,0.312038000;4.510345000,-0.716360000;5.896552000,1.778590000;3.896327000,2.890214000;2.781585000,2.273774000;2.648710000,1.984821000;2.151410000,1.046688000
+  inscribed squares 1  sliding families 0  rho in [1.468511636, 1.468511783] (PROVED enclosure, eps 1/10000000)
+  g = rho PROVED (12 pieces, deepest bisection 1)
+  cyclic 1  cyclic of side >= rho/sqrt2: 1 (undecided 0)  largest cyclic / rho 1.414794  largest any / rho 1.414794  phi 2.1081/2.1081
+  #0 side/rho 1.414794 (BIG) cyclic side^2 = 49729851235756553987612494049168504344206719077703298847261/11520628732182383522092299659190794213833592649000000000000  edges [0, 1, 2, 5]
+     side^2 >= 2 rho^2 (exact, against the enclosure): PROVED   side/rho_lo 1.414793636
+     corner 0 on side 0 at 0.396945 (3.223980,-0.096179): angle(L, wall) 2.2040 deg (sin^2 = 1.478988e-3, exact rational), kappa 0.9999
+     corner 1 on side 1 at 0.500556 (5.204220,0.532503): angle(L, wall) 2.1242 deg (sin^2 = 1.373934e-3, exact rational), kappa 0.9806
+     corner 2 on side 2 at 0.660433 (4.575538,2.512743): angle(L, wall) 2.2924 deg (sin^2 = 1.599962e-3, exact rational), kappa 1.0582
+     corner 3 on side 5 at 0.107405 (2.595298,1.884061): angle(L, wall) 2.3856 deg (sin^2 = 1.732555e-3, exact rational), kappa 1.0613
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS

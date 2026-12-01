@@ -1,0 +1,15 @@
+== P40: 13 vertices, simple; samples per stretch 32
+Area = 204198.500000 (exact rational); rho^2 in [14613.946657, 14616.869592] (proved); Area/(pi rho^2) = 4.4477; squares (exact enumerator): 1
+thin chords: 48 (even); candidates tested exactly: those passing the local-extremum criterion
+components: 24 arcs, 0 loops; undecided paths 0, undecided loops 0, pairing failures 0; every square on exactly one component: yes
+exact checks at 3297 samples: duality A_0 + A_1 = Area fails 0; derivative identity dA/dtheta = R^2 (rational functions, 3296 samples) fails 0; monotone (Delta x > 0 and Delta A > 0 on every branch) fails 0; samples with k != 0: 0
+floating diagnostic (unconfirmed): finite difference Delta A / Delta theta leaves the interval of the two end values of R^2 by at most 2.908e-2 (relative) over 6492 pairs
+Gamma: 102 branches (monotone in theta, both readings); crossings certified by exact samples and monotonicity: 196 (each an odd number of crossings in its window, counted as one); undecided windows flanked by equal order (0 or 2 crossings): 4892; undecided at a common end (expected: common node or fold): 720; undecided at an end, unexplained: 234; crossings within 1e-6 of pi/2 (floating): 0; further crossings proposed by floating linear interpolation inside undecided windows, NOT in the graph (unconfirmed; cusp-adjacent pairs excluded): 274
+selection graph: 200 nodes, acyclic: true; order ties of stations on a branch (floating order): 8
+SELECTIONS (monotone continuous paths in Gamma from (0,0) to (pi,Area), switching only at crossings): 8  [UNCONFIRMED: some windows undecided, see the counts above]
+  labelled squares at theta = pi/2 (value, slope = R^2 = side^2/2; left and right slopes are equal unless a crossing sits at pi/2):
+   sq#   A/Area        A/(pi rho^2)  slope/rho^2   selections through it   admissible (A >= Area/2)
+     0   0.284002510      1.26316     0.037392                        4   no
+     0   0.715997490      3.18454     0.037392                        4   yes
+  mean slope Area/pi = 4.44770 rho^2.  MIN over selections of the slope at pi/2: 0.037392 rho^2;  over selections with value >= Area/2: 0.037392 rho^2
+SROW	P40	13	1	24/0	102	196	4892	234	0	8	0.037392	0.037392	4.44770	checks ok, graph unconfirmed

@@ -1,0 +1,13 @@
+# Referee's scratch crate for lemmat.rs (not a workspace member).  To rebuild: copy this directory,
+# put lemmat.rs and gon41.txt in src/bin/, point `path` at crates/doorways, then
+#   cargo build --release --bin lemmat && target/release/lemmat ../anat_in.txt
+[package]
+name = "ref"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+doorways = { path = "../../../.." }
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+[workspace]

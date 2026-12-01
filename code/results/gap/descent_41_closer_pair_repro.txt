@@ -1,0 +1,27 @@
+validation: gapx: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: right triangle 3-4-5 (rho = 1; S = 12/7; g = rho sin(smallest angle) = 3/5): expected 2 squares, S^2 = 144/49, 1 in [rho_lo, rho_hi], 3/5 in [g_lo, g_hi], g_hi - g_lo < 0.002, got 2 squares, S^2 = 144/49, rho in [1.000000, 1.000010], g in [0.599406, 0.600006]: PASS
+validation: two 4 x 4 rooms joined by a corridor of width 1 (rho = 2; g = 1, the width of the corridor): expected 2 in [rho_lo, rho_hi], 1 in [g_lo, g_hi], g_hi - g_lo < 0.002, got rho in [2.000000, 2.002000], g in [0.999000, 1.000000]: PASS
+validation: reach^2 of a = (3, 0), b = (4, 0) on the triangle 3-4-5 (joined by a straight piece of length 1): expected 1, got 1: PASS
+validation: reach^2 of a = (2, 0), b = (0, 3/2) on the triangle 3-4-5 (both arcs have largest distance |a - b| = 5/2): expected 25/4, got 25/4: PASS
+validation: NEGATIVE bow-tie 0,0;1,1;1,0;0,1 (not a simple polygon: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: gapx: 11 of 11 cases PASS
+integer 41-gon (descent_41.poly), closer pair: vertices 41  simple true
+pair check: every comparison below is exact (rational arithmetic); decimals are formatting only
+inscribed squares 7   edge quadruples leaving a family of squares 0   largest side 13587.115735137   (side^2 = 184609714)
+inradius rho in [17788.805722945, 17788.805740733]   (PROVED: witness and covering, eps = 1/1000000000)
+a = v32 + s (v33 - v32), s = 64381569642/729717029329:  a = (-1626635791668734/729717029329, -9636148552700063/729717029329)  ~ (-2229.1323, -13205.3223)
+b = v36 + t (v37 - v36), t = 0:  b = (10409, -18194)  ~ (10409.0000, -18194.0000)
+|a - b|^2 = 98302038081196733547372928715194/532486942892740646190241   |a - b| in [13587.100244, 13587.100244]
+arc from a forward to b: largest squared distance from a to a corner v33..v36 = 168501025384456668277271230385705/532486942892740646190241  (distance about 17788.805743)
+arc from a backward to b: largest squared distance from a to a corner v32..v37 = 1169998695882307480230589497785965/532486942892740646190241  (distance about 46874.668282)
+reach(a, b)^2 = 168501025384456668277271230385705/532486942892740646190241   reach(a, b) about 17788.805742901
+reach(a, b)^2 >= rho_hi^2 (exact comparison): yes
+|a - b|^2 < S^2 (exact comparison): yes
+PROVED: reach(a, b) >= rho, so the pair is counted and g <= |a - b| <= 13587.100244032
+PROVED: g < S, and S / g >= S / |a - b| >= 1.000001140

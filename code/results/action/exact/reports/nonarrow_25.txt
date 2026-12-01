@@ -1,0 +1,13 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON nonarrow_25  vertices 25  squares 3  sliding families 0
+  Area = 16.449697 (exact rational)   rho in [1.201399445, 1.201400647] (proved)   Area/(pi rho^2) = 3.6277
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    1.15948   3.68764   3.68764   L,L        3.76689  +0.1967275  +0.8032725   0  0  0.1967275     0.71367        0.05248 <1 proved  -0.156327  -0.027682
+ROW	nonarrow_25	0	F	1.159481	3.68764	3.68764	L	L	3.766891	L	0.19672753	0.80327247	0.19672753	0.713671	s	0.05248	<1_proved	0	0	in
+   1 F    1.14578   1.84282   1.77889   L,L        1.84282  +0.0613765  +0.9386235   0  0  0.0613765     0.22266        0.07036 <1 proved  -0.820247  -0.812685
+ROW	nonarrow_25	1	F	1.145782	1.84282	1.77889	L	L	1.842816	L	0.06137652	0.93862348	0.06137652	0.222657	s	0.07036	<1_proved	0	0	in
+   2 F    1.10353   3.39105   3.33986   L,L        3.39105  +0.0494989  +0.9505011   0  0  0.0494989     0.17957        0.01610 <1 proved  -0.485912  -0.478057
+ROW	nonarrow_25	2	F	1.103530	3.39105	3.33986	L	L	3.391046	L	0.04949894	0.95050106	0.04949894	0.179568	s	0.01610	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 3 of 3   PREDICTION HOLDS (exact)
+POLY	nonarrow_25	25	3	0	3

@@ -1,0 +1,37 @@
+## descent_41  n = 41  squares 7 (cyclic 2, families 0)  labellings 8  rho in [17785.692308, 17794.585154] (proved)  g = 13586.979864 (lower end of a proved enclosure, from a filed gapx report)  lengths below in units of g = 13586.979864
+NOT GENERIC: square 0 has a corner at a vertex
+VALIDATION: arcs traced 8; symmetry failures (arc from q must come back) 0; start enclosures of a and b not containing the exact side 0
+ARC columns: start | end | a at end, b at end (certified enclosure at the last breakpoint; for TOP this is at t4 < eta, not the limit) | a range, b range (certified bounds over all tubes) | b/a range at breakpoints | number of crossings of b/a = 0.1..0.9 at breakpoints (min,max over the nine levels) | fp: depth of base midpoint range | fp: breakpoints n, with some leg a counted pair, all legs counted, base counted, some diagonal counted | fp: min a over breakpoints where NO leg is counted
+ARC sq1 lab0 side 0.17408 | SQUARE sq2 lab0 side 0.16530 | a in [0.16376, 0.20353] b in [0.13659, 0.17449] | b/a in [0.8234, 1.0000] | ratio crossings (0,2) | fp depth [-0.0857, -0.0561] | fp n 269 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.16536 | tubes 269
+ARC sq1 lab1 side 0.17408 | TOP triangle a in [0.19679, 0.19679] b in [5.82e-5, 5.82e-5] | a in [0.17324, 0.19679] b in [0.00006, 0.17408] | b/a in [0.0003, 1.0000] | ratio crossings (1,1) | fp depth [-0.0000, 0.0000] | fp n 219 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.17408 | tubes 143
+ARC sq1 lab2 side 0.17408 | TOP sharp vertex a in [0.00030, 0.00030] b in [1.60e-5, 1.60e-5] | a in [0.00030, 0.23034] b in [0.00001, 0.17409] | b/a in [0.0529, 1.0000] | ratio crossings (1,1) | fp depth [-0.0480, -0.0000] | fp n 658 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.00030 | tubes 586
+ARC sq1 lab3 side 0.17408 | TOP triangle a in [0.23311, 0.23311] b in [2.66e-5, 2.66e-5] | a in [0.17369, 0.23312] b in [0.00003, 0.17408] | b/a in [0.0001, 1.0000] | ratio crossings (1,1) | fp depth [-0.0153, -0.0000] | fp n 165 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.17408 | tubes 143
+ARC sq2 lab0 side 0.16530 | SQUARE sq1 lab0 side 0.17408 | a in [0.16325, 0.20466] b in [0.13612, 0.17479] | b/a in [0.8234, 1.0000] | ratio crossings (0,2) | fp depth [-0.0857, -0.0559] | fp n 269 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.16530 | tubes 269
+ARC sq2 lab1 side 0.16530 | TOP triangle a in [0.19698, 0.19698] b in [6.00e-5, 6.00e-5] | a in [0.16450, 0.19698] b in [0.00006, 0.16530] | b/a in [0.0003, 1.0000] | ratio crossings (1,1) | fp depth [-0.0000, 0.0000] | fp n 309 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.16530 | tubes 192
+ARC sq2 lab2 side 0.16530 | TOP triangle a in [0.85890, 0.85890] b in [1.58e-5, 1.58e-5] | a in [0.16519, 0.85890] b in [0.00001, 0.20620] | b/a in [0.0000, 1.0000] | ratio crossings (1,1) | fp depth [-0.0942, -0.0000] | fp n 503 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.16530 | tubes 480
+ARC sq2 lab3 side 0.16530 | TOP triangle a in [0.15885, 0.15885] b in [3.09e-5, 3.09e-5] | a in [0.15463, 0.16536] b in [0.00003, 0.16531] | b/a in [0.0002, 1.0000] | ratio crossings (1,1) | fp depth [0.0000, 0.0145] | fp n 160 someleg 0 allleg 0 base 0 diag 0 | fp min a uncounted 0.15509 | tubes 137
+ends: 2 at labelled squares, 6 TOP, 0 UNDECIDED
+b/a at breakpoints crosses every level 0.1..0.9 at most once on every arc: NO
+min of a over all traced tubes (certified lower bound) 0.00030 g;  fp: min a at breakpoints with some leg a counted pair inf, with no leg counted 0.00030
+TOP ENDS (b-limit is 0 by definition of the end, t4 -> 0; certified here: b <= the bound shown at t4 < eta):
+  from sq1 lab1: triangle  a in [0.19679, 0.19679]  b <= 5.82e-5
+  from sq1 lab2: sharp vertex  a in [0.00030, 0.00030]  b <= 1.60e-5
+  from sq1 lab3: triangle  a in [0.23311, 0.23311]  b <= 2.66e-5
+  from sq2 lab1: triangle  a in [0.19698, 0.19698]  b <= 6.00e-5
+  from sq2 lab2: triangle  a in [0.85890, 0.85890]  b <= 1.58e-5
+  from sq2 lab3: triangle  a in [0.15885, 0.15885]  b <= 3.09e-5
+LAW at levels t (midpoints between consecutive critical values: cyclic square sides and a at top ends), over the arcs with a square end (each arc once):
+  Lb: #{b = t} = L(t) (mod 2), L(t) = labellings of cyclic squares of side > t = 4 Qcyc(t): so #{b = t} is EVEN.
+  La: #{a = t} = L(t) + Etop_a(t) (mod 2), Etop_a(t) = top ends with a-limit > t.
+  columns: t | Qcyc(>t) | forced_b = arcs whose ends are separated by t in b | Xb = sign changes of b - t at certified breakpoints (lower bound of the count, same parity) | Lb ok | Etop_a | forced_a | Xa | La ok | undecided breakpoints skipped
+  t 0.00015 | Q 2 | forced_b 6 | Xb 6 | ok | Etop_a 6 | forced_a 0 | Xa 0 | ok | skipped 0
+  t 0.07958 | Q 2 | forced_b 6 | Xb 6 | ok | Etop_a 5 | forced_a 1 | Xa 1 | ok | skipped 0
+  t 0.16208 | Q 2 | forced_b 6 | Xb 8 | ok | Etop_a 4 | forced_a 2 | Xa 2 | ok | skipped 0
+  t 0.16969 | Q 1 | forced_b 4 | Xb 6 | ok | Etop_a 4 | forced_a 4 | Xa 4 | ok | skipped 0
+  t 0.18544 | Q 0 | forced_b 0 | Xb 2 | ok | Etop_a 4 | forced_a 4 | Xa 8 | ok | skipped 0
+  t 0.19689 | Q 0 | forced_b 0 | Xb 2 | ok | Etop_a 3 | forced_a 3 | Xa 7 | ok | skipped 0
+  t 0.21505 | Q 0 | forced_b 0 | Xb 0 | ok | Etop_a 2 | forced_a 2 | Xa 4 | ok | skipped 0
+  t 0.54600 | Q 0 | forced_b 0 | Xb 0 | ok | Etop_a 1 | forced_a 1 | Xa 1 | ok | skipped 0
+LAW rows 8, rows failing or undecided 0
+time 0.3 s
+

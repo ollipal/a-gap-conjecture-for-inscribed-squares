@@ -1,0 +1,640 @@
+VALIDATION roombreak2 row r13a_sq0_c3_w20_tan2p (filed: n 17 squares 3 families 0 cyclic 1 big 1 big-4-on-M 1 large 1/1 phi 2.10719/2.04396 carrier 1.42515 with 4 corners on M, holds): got n 17 squares 3 families 0 cyclic 1 big 1 big-4-on-M 1 large 1/1 phi 2.10719/2.04396 carrier 1.42515 with 4 corners on M, holds; proved lower bounds of phi 2.10696/2.04374 -> PASS
+VALIDATION roombreak2 row r7a_sq0_c3_w20_L3 (filed: n 11 squares 9 families 0 cyclic 5 big 1 big-4-on-M 0 large 1/1 phi 2.06437/2.06437 carrier 1.44139 with 3 corners on M, holds): got n 11 squares 9 families 0 cyclic 5 big 1 big-4-on-M 0 large 1/1 phi 2.06437/2.06437 carrier 1.44139 with 3 corners on M, holds; proved lower bounds of phi 2.06415/2.06415 -> PASS
+VALIDATION broken1 (filed: 1 square, 0 families, cyclic, edges [3, 8, 17, 21], side/rho 1.087440695, rho_lo 1.242149148, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([3, 8, 17, 21]), side/rho 1.087440695, rho_lo 1.242149148, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (94 pieces) -> PASS
+VALIDATION broken2 (filed: 1 square, 0 families, cyclic, edges [7, 12, 15, 19], side/rho 1.328629370, rho_lo 1.212784313, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([7, 12, 15, 19]), side/rho 1.328629370, rho_lo 1.212784313, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (69 pieces) -> PASS
+VALIDATION broken3 (filed: 1 square, 0 families, cyclic, edges [2, 8, 14, 18], side/rho 1.207676320, rho_lo 1.249279207, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([2, 8, 14, 18]), side/rho 1.207676320, rho_lo 1.249279207, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (65 pieces) -> PASS
+VALIDATION class test (triangle; door rho/10 at the corner (4/3,0): contains the corner, width/rho 0.09990 <= 1/10 exactly, jambs on the base; the same door does not contain (3,0): true): chamber outside: accepted; pocket turned into M: rejected (a vertex of alpha is in closed M); arc running round M: rejected (not counter-clockwise) (and the inner point of M is inside P: chamber true, round M false, exact); arc leaving along the wall: rejected (not simple) -> PASS
+VALIDATION verdict (nonarrow_26b: 3 squares, large 3/3, phi 3.622/3.622, holds; the verdict table: none large and list complete -> BROKEN, an undecided comparison or a sliding family -> UNDECIDED): got 3 squares, large 3/3, phi lower bounds 3.6220/3.6220, holds -> PASS
+VALIDATION ALL PASS
+ROOM broken3: 25 vertices, 1 squares, 0 families, 1 cyclic, 1 cyclic of side >= rho/sqrt2, rho in [1.249279207, 1.249291700] (eps 1/100000), phi 3.68673/3.68673, g = rho PROVED
+CORNER sq0 c0 on side 2 at parameter 0.951249 (0.867021,0.967925); angle between L and the wall 38.264 deg (sin^2 = 3.835085e-1 exact)
+TRACE sq0 c0 w10: path of 68 pieces ends RETURN; t_J in piece 36 (corner 3 enters the closed door); corridor polyline of 38 points
+TRACE sq0 c0 w10: the trace polyline (37 segments) crosses itself: segment 20 meets an earlier one (exact); no simple corridor can follow it beyond that segment
+TRACE sq0 c0 w20: path of 68 pieces ends RETURN; t_J in piece 36 (corner 3 enters the closed door); corridor polyline of 38 points
+TRACE sq0 c0 w20: the trace polyline (37 segments) crosses itself: segment 20 meets an earlier one (exact); no simple corridor can follow it beyond that segment
+TRACE sq0 c0 w50: path of 68 pieces ends RETURN; t_J in piece 36 (corner 3 enters the closed door); corridor polyline of 38 points
+TRACE sq0 c0 w50: the trace polyline (37 segments) crosses itself: segment 20 meets an earlier one (exact); no simple corridor can follow it beyond that segment
+CORNER sq0 c1 on side 8 at parameter 0.473005 (-0.595487,0.597357); angle between L and the wall 30.885 deg (sin^2 = 2.634969e-1 exact)
+TRACE sq0 c1 w10: path of 68 pieces ends RETURN; t_J in piece 16 (corner 0 enters the closed door); corridor polyline of 18 points
+TRACE sq0 c1 w10: the trace polyline (17 segments) does not cross itself (exact)
+TRACE sq0 c1 w20: path of 68 pieces ends RETURN; t_J in piece 17 (corner 0 enters the closed door); corridor polyline of 19 points
+TRACE sq0 c1 w20: the trace polyline (18 segments) does not cross itself (exact)
+TRACE sq0 c1 w50: path of 68 pieces ends RETURN; t_J in piece 17 (corner 0 enters the closed door); corridor polyline of 19 points
+TRACE sq0 c1 w50: the trace polyline (18 segments) does not cross itself (exact)
+CORNER sq0 c2 on side 14 at parameter 0.967748 (-0.224919,-0.865151); angle between L and the wall 36.619 deg (sin^2 = 3.558017e-1 exact)
+TRACE sq0 c2 w10: path of 88 pieces ends RETURN; t_J in piece 12 (corner 3 enters the closed door); corridor polyline of 14 points
+TRACE sq0 c2 w10: the trace polyline (13 segments) does not cross itself (exact)
+TRACE sq0 c2 w20: path of 88 pieces ends RETURN; t_J in piece 12 (corner 3 enters the closed door); corridor polyline of 14 points
+TRACE sq0 c2 w20: the trace polyline (13 segments) does not cross itself (exact)
+TRACE sq0 c2 w50: path of 88 pieces ends RETURN; t_J in piece 12 (corner 3 enters the closed door); corridor polyline of 14 points
+TRACE sq0 c2 w50: the trace polyline (13 segments) does not cross itself (exact)
+CORNER sq0 c3 on side 18 at parameter 0.967072 (1.237589,-0.494583); angle between L and the wall 46.723 deg (sin^2 = 5.300596e-1 exact)
+TRACE sq0 c3 w10: path of 88 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w10: the trace polyline (10 segments) does not cross itself (exact)
+TRACE sq0 c3 w20: path of 88 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w20: the trace polyline (10 segments) does not cross itself (exact)
+TRACE sq0 c3 w50: path of 88 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w50: the trace polyline (10 segments) does not cross itself (exact)
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_undecided	cyc_big_4onM	large_f	large_b	large_f_undecided	large_b_undecided	phi_f (proved lower bound)	phi_b (proved lower bound)	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+SKIP	broken3_sq0_c0_w10_chamber	last try: not simple
+SKIP	broken3_sq0_c0_w10_tan30pch	last try: not simple
+SKIP	broken3_sq0_c0_w10_N1ch	last try: not simple
+SKIP	broken3_sq0_c0_w10_tan5pch	last try: not simple
+SKIP	broken3_sq0_c0_w10_bigch1.7	last try: not simple
+SKIP	broken3_sq0_c0_w10_bigch1.9	last try: not simple
+SKIP	broken3_sq0_c0_w10_tan5p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w10_tan1p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w10_tan2p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w10_tan10p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w10_tan60p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w10_N3_x0.0078125	29	5	0	5	1	0	0	1	1	0	0	3.70517	3.70517	1.22327	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w10_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w10_pocket2_x0.0625	29	5	0	5	1	0	0	1	1	0	0	3.69448	3.69448	1.21433	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_pocket	28	1	0	1	1	0	0	1	1	0	0	3.71379	3.71379	1.24658	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_L1ch	33	19	0	7	1	0	0	3	1	0	0	3.74188	3.74188	1.30254	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan60m_x0.125	29	7	0	3	1	0	0	1	1	0	0	3.72971	3.72971	1.27828	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w10_bent3	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w10_bentN	last try: not simple
+SKIP	broken3_sq0_c0_w10_fan15ch	last try: not simple
+ROW	broken3_sq0_c0_w10_tan10m	29	13	0	11	9	0	0	10	10	0	0	4.42728	4.42728	2.85373	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w10_fan45ch	last try: not simple
+ROW	broken3_sq0_c0_w10_tan30p_x0.015625	29	3	0	3	1	0	0	1	1	0	0	3.70913	3.70913	1.22660	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w10_bentNb	last try: not simple
+SKIP	broken3_sq0_c0_w10_fan75ch	last try: not simple
+SKIP	broken3_sq0_c0_w10_fan15	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w10_L3	29	11	0	3	3	0	0	3	3	0	0	4.30661	4.61890	2.90603	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w10_fan105ch	last try: not simple
+SKIP	broken3_sq0_c0_w10_fan120ch	last try: not simple
+ROW	broken3_sq0_c0_w10_tan2m	29	19	0	13	13	0	0	13	13	0	0	4.21525	4.21525	2.70520	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan5m	29	13	0	9	9	0	0	9	9	0	0	4.29797	4.29797	2.76384	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan30m	29	19	0	9	9	0	0	9	9	0	0	5.14995	5.14995	3.60920	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan1m	29	19	0	13	11	0	0	13	13	0	0	4.18832	4.18832	2.68608	3	1.0001092	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan5mch	33	15	0	11	9	0	0	9	9	0	0	4.29797	4.29797	2.76384	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_tan30mch	33	15	0	5	3	0	0	4	4	0	0	3.75186	3.75186	1.32243	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_L4ch	33	17	0	9	7	0	0	7	7	0	0	6.21421	6.21421	4.31844	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan105_x0.015625	29	3	0	3	1	0	0	1	1	0	0	3.72507	3.72507	1.26904	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_chamber	last try: not simple
+SKIP	broken3_sq0_c0_w20_bigch1.7	last try: not simple
+ROW	broken3_sq0_c0_w10_fan45_x0.015625	29	5	0	5	1	0	0	1	1	0	0	3.70981	3.70981	1.23865	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_bigch1.9	last try: not simple
+SKIP	broken3_sq0_c0_w20_N1ch	last try: not simple
+ROW	broken3_sq0_c0_w10_fan75_x0.0078125	29	7	0	7	3	0	0	3	3	0	0	3.71797	3.71797	1.25489	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan120_x0.125	29	7	0	3	1	0	0	1	1	0	0	3.72971	3.72971	1.27828	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_tan1p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_tan5pch	last try: not simple
+ROW	broken3_sq0_c0_w10_fan135	29	5	0	1	1	0	0	1	1	0	0	3.73682	3.73682	1.29246	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_tan10p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_tan2p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_tan30pch	last try: not simple
+SKIP	broken3_sq0_c0_w20_tan5p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w10_bent3ch	37	33	0	13	3	0	0	9	9	0	0	4.42342	4.32775	2.91788	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_bent2b	31	39	0	17	7	0	0	14	14	0	0	4.00139	4.00139	2.55492	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_tan60p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w20_pocket	28	1	0	1	1	0	0	1	1	0	0	3.69704	3.69704	1.21636	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan135ch	33	19	0	7	1	0	0	3	1	0	0	3.73682	3.73682	1.29246	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_L1big	33	53	0	31	23	0	0	31	27	0	0	5.11857	5.11857	3.53202	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan150	29	19	0	9	9	0	0	9	9	0	0	5.14995	5.14995	3.60920	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan165	29	11	0	9	9	0	0	9	9	0	0	4.57985	4.57985	2.96358	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_pocket2_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.68849	3.68849	1.20922	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan150ch	33	25	0	5	3	0	0	3	3	0	0	3.75186	3.75186	1.32243	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_fan165ch	33	11	0	5	3	0	0	4	4	0	0	3.85605	3.85605	1.49483	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w10_trace_seg1	29	1	0	1	1	0	0	1	1	0	0	3.71275	3.71275	1.24451	3	1.0001162	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds	corridor along the first 1 of the 37 trace segments to t_J; that part strictly inside the attachment (exact): yes
+SKIP	broken3_sq0_c0_w20_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w20_N3_x0.001953125	29	3	0	3	1	0	0	1	1	0	0	3.69121	3.69121	1.21149	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_bent3	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_bentN	last try: not simple
+ROW	broken3_sq0_c0_w20_tan30p_x0.0078125	29	5	0	5	1	0	0	1	1	0	0	3.69315	3.69315	1.21311	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_bentNb	last try: not simple
+SKIP	broken3_sq0_c0_w20_fan15ch	last try: not simple
+SKIP	broken3_sq0_c0_w20_fan15	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_fan45ch	last try: not simple
+SKIP	broken3_sq0_c0_w20_fan45	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_fan75ch	last try: not simple
+SKIP	broken3_sq0_c0_w20_fan75	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c0_w20_fan105ch	last try: not simple
+ROW	broken3_sq0_c0_w20_tan60m_x0.125	29	7	0	3	1	0	0	1	1	0	0	3.71210	3.71210	1.23009	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_fan105	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c0_w20_tan5m	29	13	0	9	9	0	0	9	9	0	0	4.29899	4.29899	2.76453	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w20_fan120ch	last try: not simple
+ROW	broken3_sq0_c0_w20_tan2m	29	19	0	13	13	0	0	13	13	0	0	4.21586	4.21586	2.70561	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_L3	29	13	0	5	3	0	0	4	4	0	0	4.25513	4.62432	2.89923	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_tan30m	29	17	0	7	7	0	0	7	7	0	0	5.15102	5.15102	3.61671	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_tan10m	29	13	0	11	9	0	0	10	10	0	0	4.42919	4.42919	2.85507	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_tan1m	29	21	0	15	11	0	0	14	14	0	0	4.18872	4.18872	2.68635	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_tan5mch	33	15	0	11	9	0	0	10	10	0	0	4.29899	4.29899	2.76453	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_L1ch	33	19	0	7	1	0	0	4	2	0	0	3.70974	3.70974	1.23815	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_tan30mch	33	13	0	3	1	0	0	2	2	0	0	3.71679	3.71679	1.25220	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w50_chamber	last try: not simple
+SKIP	broken3_sq0_c0_w50_bigch1.7	last try: not simple
+SKIP	broken3_sq0_c0_w50_bigch1.9	last try: not simple
+SKIP	broken3_sq0_c0_w50_N1ch	last try: not simple
+ROW	broken3_sq0_c0_w20_L4ch	33	17	0	9	7	0	0	8	8	0	0	6.21799	6.21799	4.31340	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_fan120_x0.125	29	7	0	3	1	0	0	1	1	0	0	3.71210	3.71210	1.23009	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_bent2b	31	43	0	19	7	0	0	16	16	0	0	3.97662	3.97662	2.53774	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w50_tan5pch	last try: not simple
+ROW	broken3_sq0_c0_w20_fan135	29	9	0	1	1	0	0	1	1	0	0	3.70637	3.70637	1.23124	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_fan150ch	33	25	0	5	1	0	0	4	2	0	0	3.71679	3.71679	1.25220	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_L1big	33	51	0	31	23	0	0	31	27	0	0	5.08477	5.08477	3.51316	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	broken3_sq0_c0_w50_tan30pch	last try: not simple
+ROW	broken3_sq0_c0_w50_pocket2_x0.5	29	5	0	5	1	0	0	1	1	0	0	3.69418	3.69418	1.21387	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_pocket	28	1	0	1	1	0	0	1	1	0	0	3.69093	3.69093	1.21115	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w20_bent3ch	37	39	0	13	3	0	0	10	10	0	0	4.41384	4.28149	2.89332	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_fan150	29	17	0	7	7	0	0	7	7	0	0	5.15102	5.15102	3.61671	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_fan135ch	33	15	0	7	1	0	0	3	1	0	0	3.70637	3.70637	1.23124	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w50_tan2p_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68699	3.68699	1.20787	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan1p_x0.0078125	29	5	0	3	1	0	0	1	1	0	0	3.68686	3.68686	1.20776	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w20_fan165ch	33	13	0	7	5	0	0	5	5	0	0	3.83189	3.83189	1.44607	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w20_fan165	29	15	0	13	11	0	0	12	12	0	0	4.58283	4.58283	2.96574	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	broken3_sq0_c0_w50_N3_x0.0078125	29	7	0	7	1	0	0	1	1	0	0	3.69301	3.69301	1.21288	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan10p_x0.0078125	29	9	0	7	1	0	0	1	1	0	0	3.68787	3.68787	1.20860	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan5p_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68735	3.68735	1.20817	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan30p_x0.0078125	29	9	0	9	1	0	0	1	1	0	0	3.68938	3.68938	1.20986	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan5m	29	13	0	11	9	0	0	10	10	0	0	4.29816	4.29816	2.76396	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan60p_x0.0078125	29	5	0	5	1	0	0	1	1	0	0	3.69104	3.69104	1.21124	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan1m	29	19	0	13	11	0	0	13	13	0	0	4.18870	4.18870	2.68632	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan2m	29	21	0	15	13	0	0	14	14	0	0	4.21559	4.21559	2.70541	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c0_w50_bentN	last try: not simple
+ROW	broken3_sq0_c0_w50_tan10m	29	11	0	9	9	0	0	9	9	0	0	4.42713	4.42713	2.85359	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c0_w50_fan15ch	last try: not simple
+ROW	broken3_sq0_c0_w50_tan5mch	33	13	0	11	9	0	0	10	10	0	0	4.29816	4.29816	2.76396	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan30m	29	19	0	9	9	0	0	9	9	0	0	5.15025	5.15025	3.60669	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_tan60m_x0.125	29	11	0	5	1	0	0	1	1	0	0	3.69827	3.69827	1.21728	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c0_w50_fan45ch	last try: not simple
+SKIP	broken3_sq0_c0_w50_fan75ch	last try: not simple
+SKIP	broken3_sq0_c0_w50_fan105ch	last try: not simple
+ROW	broken3_sq0_c0_w50_tan30mch	33	15	0	5	3	0	0	3	3	0	0	3.71168	3.71168	1.23028	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_L3	29	15	0	5	3	0	0	4	4	0	0	4.24963	4.61737	2.89768	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_bent2a_x0.015625	31	7	0	5	1	0	0	1	1	0	0	3.69395	3.69395	1.21367	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_L1ch	33	21	0	7	1	0	0	3	1	0	0	3.70964	3.70964	1.23069	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_L4ch	33	19	0	9	7	0	0	8	8	0	0	6.21825	6.21825	4.31378	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_bent3_x0.0625	33	29	0	11	1	0	0	1	1	0	0	3.70263	3.70263	1.22093	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan15_x0.0078125	29	13	0	11	1	0	0	1	1	0	0	3.68832	3.68832	1.20897	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan45_x0.0078125	29	9	0	9	1	0	0	1	1	0	0	3.69023	3.69023	1.21057	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_L1big	33	55	0	31	23	0	0	31	27	0	0	5.08540	5.08540	3.51342	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_bent2b	31	45	0	19	7	0	0	16	16	0	0	3.96949	3.96949	2.53280	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan75_x0.0078125	29	5	0	5	1	0	0	1	1	0	0	3.69191	3.69191	1.21197	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_bentNb_x0.0625	33	23	0	7	3	0	0	3	3	0	0	3.72901	3.72901	1.27617	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w10_chamber	last try: not simple
+SKIP	broken3_sq0_c1_w10_bigch1.9	last try: not simple
+ROW	broken3_sq0_c0_w50_fan135	29	9	0	3	1	0	0	2	2	0	0	3.71292	3.71292	1.23004	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w10_N1ch	last try: not simple
+ROW	broken3_sq0_c0_w50_fan120_x0.125	29	11	0	5	1	0	0	1	1	0	0	3.69827	3.69827	1.21728	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan105_x0.015625	29	7	0	5	1	0	0	1	1	0	0	3.69469	3.69469	1.21429	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan165	29	15	0	13	11	0	0	12	12	0	0	4.57930	4.57930	2.96313	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan120ch_x0.125	33	13	0	7	1	0	0	1	1	0	0	3.69827	3.69827	1.21728	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan150	29	19	0	9	9	0	0	9	9	0	0	5.15025	5.15025	3.60669	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_bent3ch	37	45	0	15	3	0	0	11	11	0	0	4.41417	4.28245	2.89367	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan135ch	33	21	0	7	1	0	0	4	2	0	0	3.71292	3.71292	1.23004	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan150ch	33	27	0	7	3	0	0	5	3	0	0	3.71168	3.71168	1.23028	3	1.0000004	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w10_pocket	28	1	0	1	1	0	0	1	1	0	0	3.69064	3.69064	1.23584	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan5p	29	17	0	11	9	0	0	10	10	0	0	3.91614	3.91614	1.89920	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_pocket2	29	9	0	9	1	0	0	1	1	0	0	3.69321	3.69321	1.25277	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_tan5mch	last try: not simple
+ROW	broken3_sq0_c1_w10_tan1p	29	17	0	11	9	0	0	10	10	0	0	3.93621	3.93621	1.89236	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c0_w50_fan165ch	33	13	0	7	5	0	0	6	6	0	0	3.82609	3.82609	1.43411	3	1.0000004	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w10_tan30mch	last try: not simple
+ROW	broken3_sq0_c1_w10_N3_x0.25	29	9	0	7	1	0	0	1	1	0	0	3.69222	3.69222	1.24640	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan2p	29	15	0	9	9	0	0	9	9	0	0	3.93118	3.93118	1.89406	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_bigch1.7_x0.125	33	17	0	13	3	0	0	3	3	0	0	3.70176	3.70176	1.32897	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan10p	29	17	0	11	9	0	0	10	10	0	0	4.09764	4.08967	2.13557	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan5pch	33	13	0	9	7	0	0	8	8	0	0	3.91614	3.91614	1.89920	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan30p	29	13	0	11	9	0	0	10	10	0	0	5.00281	5.00281	2.91324	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan1m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68687	3.68687	1.20875	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan2m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68701	3.68701	1.20978	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c1_w10_tan60m_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.69073	3.69073	1.23643	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan30m_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.68931	3.68931	1.22666	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan10m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68790	3.68790	1.21645	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan5m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68738	3.68738	1.21258	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan60p	29	19	0	15	15	0	0	15	15	0	0	4.33065	4.73806	2.89317	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_tan30pch	33	15	0	13	11	0	0	12	12	0	0	4.57176	4.55913	3.09152	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_bentNb	last try: not simple
+ROW	broken3_sq0_c1_w10_L3	29	13	0	11	9	0	0	10	10	0	0	5.03698	5.03698	2.94633	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_L4ch	33	13	0	11	9	0	0	9	9	0	0	5.06311	5.06311	2.94633	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_fan105ch	last try: not simple
+ROW	broken3_sq0_c1_w10_L1ch	33	15	0	13	11	0	0	12	12	0	0	4.51069	4.26787	2.29089	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_fan120ch	last try: not simple
+ROW	broken3_sq0_c1_w10_L1big	33	31	0	21	15	0	0	21	18	0	0	4.43378	4.37254	2.94290	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_fan135ch	last try: not simple
+ROW	broken3_sq0_c1_w10_fan15	29	15	0	9	9	0	0	9	9	0	0	4.26087	4.26087	2.17925	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_bent2b	31	21	0	15	9	0	0	13	14	0	0	3.77699	3.77699	1.95091	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_fan150ch	last try: not simple
+ROW	broken3_sq0_c1_w10_fan45	29	15	0	15	15	0	0	15	15	0	0	4.59412	4.59412	2.89053	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c1_w10_fan165ch	last try: not simple
+ROW	broken3_sq0_c1_w10_fan75	29	13	0	9	7	0	0	8	8	0	0	5.06210	5.06210	3.45246	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan15ch	33	11	0	9	7	0	0	7	7	0	0	4.46063	3.88935	2.18558	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan75ch	33	13	0	7	1	0	0	1	3	0	0	3.69337	3.69337	1.25382	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_bent3	33	33	0	25	17	0	0	24	24	0	0	4.71381	4.71381	3.07026	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan45ch	33	15	0	15	13	0	0	13	13	0	0	4.31268	4.31268	2.35571	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan105_x0.0625	29	9	0	7	1	0	0	1	1	0	0	3.69141	3.69141	1.24104	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan135_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.69006	3.69006	1.23187	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c0_w20_trace_x0.25_seg20	67	115	0	83	15	0	0	72	73	0	0	5.91997	5.91997	4.17922	3	1.0000572	0.04995	true	OUTSIDE (rho(P) > rho(M) proved)	holds	corridor along the first 20 of the 37 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c1_w10_bentN	33	37	0	29	21	0	0	25	25	0	0	4.74016	4.74016	3.15203	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan120_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.69073	3.69073	1.23643	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_bent3ch	37	33	0	25	17	0	0	22	23	0	0	4.90203	4.90203	2.87783	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan150_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.68931	3.68931	1.22666	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w10_fan165_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68833	3.68833	1.21962	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w20_pocket	28	1	0	1	1	0	0	1	1	0	0	3.68862	3.68862	1.22173	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_pocket2	29	5	0	5	1	0	0	1	1	0	0	3.68981	3.68981	1.23017	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_N3	29	17	0	9	7	0	0	7	7	0	0	4.63741	4.63741	3.00594	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_chamber_x0.25	33	11	0	11	1	0	0	1	1	0	0	3.69363	3.69363	1.25542	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w10_trace_seg5	37	19	0	17	7	0	0	13	13	0	0	4.74266	4.74266	3.25349	3	1.0000000	0.09990	true	in class	holds	corridor along the first 5 of the 17 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c1_w20_tan2p	29	17	0	11	9	0	0	10	10	0	0	3.93048	3.93048	1.89430	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_tan5mch	last try: not simple
+ROW	broken3_sq0_c1_w20_bigch1.9_x0.0625	33	9	0	9	1	0	0	1	1	0	0	3.69324	3.69324	1.25299	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan1p	29	15	0	9	9	0	0	9	9	0	0	3.93586	3.93586	1.89248	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_tan30mch	last try: not simple
+ROW	broken3_sq0_c1_w20_tan5p	29	15	0	9	9	0	0	9	9	0	0	3.91440	3.91440	1.89980	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_N1ch	33	15	0	9	1	0	0	1	3	0	0	3.68936	3.68936	1.22700	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan5m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68705	3.68705	1.21012	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan5pch	33	13	0	9	7	0	0	8	8	0	0	3.91440	3.91440	1.89980	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_bigch1.7_x0.125	33	21	0	15	5	0	0	5	5	0	0	3.70153	3.70153	1.32819	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c1_w20_tan10p	29	17	0	11	9	0	0	10	10	0	0	4.09314	4.08564	2.13299	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan30p	29	11	0	9	9	0	0	9	9	0	0	4.99344	4.99344	2.90109	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan10m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68731	3.68731	1.21205	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan1m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68680	3.68680	1.20820	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan30m_x0.03125	29	9	0	7	1	0	0	1	1	0	0	3.68799	3.68799	1.21715	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan60m_x0.0625	29	13	0	11	1	0	0	1	1	0	0	3.68866	3.68866	1.22203	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan30pch	33	15	0	13	11	0	0	12	12	0	0	4.57177	4.55975	3.09210	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_bentNb	last try: not simple
+ROW	broken3_sq0_c1_w20_L3	29	11	0	9	9	0	0	9	9	0	0	5.02718	5.02718	2.93377	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan2m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68687	3.68687	1.20872	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_tan60p	29	19	0	15	13	0	0	14	14	0	0	4.32072	4.75940	2.90436	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_fan105ch	last try: not simple
+ROW	broken3_sq0_c1_w20_L1ch	33	15	0	13	11	0	0	11	11	0	0	4.51086	4.26987	2.29385	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_fan120ch	last try: not simple
+ROW	broken3_sq0_c1_w20_bent2b	31	19	0	13	7	0	0	11	12	0	0	3.76787	3.76787	1.55609	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_fan135ch	last try: not simple
+ROW	broken3_sq0_c1_w20_L4ch	33	13	0	11	9	0	0	9	9	0	0	5.06382	5.06382	2.93377	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_fan150ch	last try: not simple
+ROW	broken3_sq0_c1_w20_fan15	29	17	0	11	9	0	0	10	10	0	0	4.25476	4.25476	2.17969	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c1_w20_fan165ch	last try: not simple
+ROW	broken3_sq0_c1_w20_fan15ch	33	11	0	9	7	0	0	8	8	0	0	4.46059	3.88997	2.18526	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan45	29	15	0	15	15	0	0	15	15	0	0	4.67100	4.67100	2.91146	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan105_x0.0625	29	7	0	5	1	0	0	1	1	0	0	3.68898	3.68898	1.22432	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_bent3	33	35	0	25	17	0	0	23	23	0	0	4.69318	4.69318	3.05098	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan75	29	13	0	9	7	0	0	8	8	0	0	5.05503	5.05503	3.43533	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_L1big	33	33	0	21	15	0	0	21	18	0	0	4.43527	4.37506	2.94661	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan150_x0.03125	29	9	0	7	1	0	0	1	1	0	0	3.68799	3.68799	1.21715	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan45ch	33	15	0	13	11	0	0	12	12	0	0	4.31286	4.31286	2.35596	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan75ch	33	15	0	7	1	0	0	1	3	0	0	3.68989	3.68989	1.23070	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan120_x0.0625	29	13	0	11	1	0	0	1	1	0	0	3.68866	3.68866	1.22203	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_bent3ch	37	37	0	29	17	0	0	25	26	0	0	4.89196	4.89196	2.86620	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_bentN	33	35	0	25	19	0	0	23	23	0	0	4.73950	4.73950	3.12990	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan135_x0.03125	29	9	0	7	1	0	0	1	1	0	0	3.68835	3.68835	1.21975	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c0_w50_trace_x0.5_seg20	67	119	0	85	15	0	0	72	73	0	0	5.91971	5.91971	4.18014	3	1.0000004	0.01998	true	in class	holds	corridor along the first 20 of the 37 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c1_w50_pocket	28	1	0	1	1	0	0	1	1	0	0	3.68747	3.68747	1.21328	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w20_fan165_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68752	3.68752	1.21363	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c1_w50_pocket2	29	5	0	5	1	0	0	1	1	0	0	3.68793	3.68793	1.21665	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bigch1.9_x0.0625	33	15	0	13	3	0	0	3	3	0	0	3.69319	3.69319	1.25267	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan1p	29	15	0	9	9	0	0	9	9	0	0	3.93565	3.93565	1.89255	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w50_tan5mch	last try: not simple
+ROW	broken3_sq0_c1_w50_chamber_x0.25	33	13	0	11	3	0	0	3	3	0	0	3.69358	3.69358	1.25513	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan2p	29	15	0	9	9	0	0	9	9	0	0	3.93007	3.93007	1.89444	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_N3	29	15	0	9	7	0	0	7	7	0	0	4.62689	4.62689	2.99816	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bigch1.7_x0.125	33	21	0	15	5	0	0	5	5	0	0	3.70139	3.70139	1.32772	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w50_tan30mch	last try: not simple
+ROW	broken3_sq0_c1_w50_tan5p	29	17	0	11	9	0	0	10	10	0	0	3.91336	3.91336	1.90016	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_N1ch	33	17	0	9	1	0	0	1	3	0	0	3.68776	3.68776	1.21538	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan30p	29	13	0	11	11	0	0	11	11	0	0	4.98787	4.98787	2.89380	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan10p	29	17	0	11	9	0	0	10	10	0	0	4.09044	4.08322	2.13145	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan5pch	33	13	0	9	7	0	0	7	7	0	0	3.91336	3.91336	1.90016	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan2m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68678	3.68678	1.20808	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w20_trace_seg5	37	19	0	17	7	0	0	13	13	0	0	4.74346	4.74346	3.26753	3	1.0000000	0.04995	true	in class	holds	corridor along the first 5 of the 18 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c1_w50_tan1m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68676	3.68676	1.20787	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan60p	29	17	0	13	11	0	0	12	12	0	0	4.31497	4.76491	2.91108	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan30pch	33	17	0	15	13	0	0	13	13	0	0	4.57178	4.56012	3.09244	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan5m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68686	3.68686	1.20864	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan60m_x0.0625	29	9	0	7	1	0	0	1	1	0	0	3.68749	3.68749	1.21340	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan10m_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68696	3.68696	1.20941	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_tan30m_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68723	3.68723	1.21145	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_L3	29	15	0	13	11	0	0	12	12	0	0	5.02135	5.02135	2.92624	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_L1ch	33	17	0	15	13	0	0	13	13	0	0	4.51095	4.27108	2.29565	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_L4ch	33	15	0	13	11	0	0	12	12	0	0	5.06487	5.06487	2.91619	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan15	29	15	0	9	9	0	0	9	9	0	0	4.25113	4.25113	2.17997	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bent2b	31	21	0	15	7	0	0	12	13	0	0	3.76585	3.76585	1.55020	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bentNb_x0.0625	33	17	0	13	1	0	0	1	1	0	0	3.68776	3.68776	1.21538	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bent2a	31	27	0	17	9	0	0	15	15	0	0	3.76623	3.76623	1.55133	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w50_fan135ch	last try: not simple
+SKIP	broken3_sq0_c1_w50_fan150ch	last try: not simple
+ROW	broken3_sq0_c1_w50_bent3	33	35	0	25	17	0	0	24	24	0	0	4.68089	4.68089	3.03942	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c1_w50_fan165ch	last try: not simple
+ROW	broken3_sq0_c1_w50_fan45	29	19	0	17	15	0	0	16	16	0	0	4.66176	4.66176	2.91296	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan15ch	33	11	0	9	7	0	0	7	7	0	0	4.46057	3.89034	2.18507	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_L1big	33	37	0	25	19	0	0	25	22	0	0	4.43616	4.37658	2.94884	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_chamber	last try: not simple
+ROW	broken3_sq0_c1_w50_bentN	33	37	0	27	19	0	0	23	23	0	0	4.73910	4.73910	3.11662	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan105_x0.0625	29	9	0	7	1	0	0	1	1	0	0	3.68761	3.68761	1.21431	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan75	29	11	0	7	7	0	0	7	7	0	0	5.05085	5.05085	3.42507	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_bigch1.7	last try: not simple
+SKIP	broken3_sq0_c2_w10_bigch1.9	last try: not simple
+ROW	broken3_sq0_c1_w50_fan45ch	33	13	0	13	11	0	0	11	11	0	0	4.31296	4.31296	2.35611	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_bent3ch	37	33	0	25	15	0	0	22	23	0	0	4.88594	4.88594	2.85923	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_tan5pch	last try: not simple
+SKIP	broken3_sq0_c2_w10_tan1p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w10_pocket2	29	9	0	7	1	0	0	1	1	0	0	3.75564	3.75564	1.31376	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w10_tan30pch	last try: not simple
+ROW	broken3_sq0_c1_w50_fan75ch	33	15	0	7	1	0	0	2	4	0	0	3.68795	3.68795	1.21686	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_tan2p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w10_tan60p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w10_tan5p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w10_tan5mch	last try: not simple
+ROW	broken3_sq0_c1_w50_fan120_x0.0625	29	9	0	7	1	0	0	1	1	0	0	3.68749	3.68749	1.21340	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan105ch_x0.125	33	11	0	9	1	0	0	1	1	0	0	3.68761	3.68761	1.21431	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_tan10p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c1_w50_fan150_x0.03125	29	3	0	1	1	0	0	1	1	0	0	3.68723	3.68723	1.21145	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan135_x0.03125	29	5	0	5	1	0	0	1	1	0	0	3.68737	3.68737	1.21249	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w10_pocket	28	1	0	1	1	0	0	1	1	0	0	3.72651	3.72651	1.26920	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c1_w50_fan165_x0.03125	29	5	0	3	1	0	0	1	1	0	0	3.68704	3.68704	1.21004	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_L1big	last try: not simple
+ROW	broken3_sq0_c1_w50_fan120ch_x0.125	33	13	0	11	1	0	0	1	1	0	0	3.68749	3.68749	1.21340	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w10_bent2b	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w10_tan2m_x0.25	29	7	0	5	1	0	0	1	1	0	0	3.68688	3.68688	1.20789	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_N3	29	5	0	3	3	0	0	3	3	0	0	4.36713	4.36713	1.78883	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w10_bent3ch	last try: not simple
+ROW	broken3_sq0_c2_w10_tan30p_x0.015625	29	1	0	1	1	0	0	1	1	0	0	3.71211	3.71211	1.24701	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_N1ch	33	7	0	5	3	0	0	3	3	0	0	3.74525	3.74525	1.29792	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w10_fan15ch	last try: not simple
+ROW	broken3_sq0_c2_w10_tan1m_x0.125	29	7	0	3	1	0	0	1	1	0	0	3.68680	3.68680	1.20776	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w10_fan45ch	last try: not simple
+ROW	broken3_sq0_c2_w10_tan5m_x0.5	29	17	0	7	5	0	0	7	7	0	0	3.68714	3.68714	1.20829	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_tan10m	29	11	0	7	5	0	0	6	6	0	0	3.68769	3.68769	1.20914	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w10_fan15	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w10_fan75ch	last try: not simple
+SKIP	broken3_sq0_c2_w10_fan45	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w10_bentN	last try: not simple
+ROW	broken3_sq0_c1_w50_trace_seg5	37	17	0	15	7	0	0	14	14	0	0	4.71172	4.71172	3.28999	3	1.0000000	0.01998	true	in class	holds	corridor along the first 5 of the 18 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c2_w10_tan30m	29	11	0	5	5	0	0	5	5	0	0	3.74854	3.74854	1.96102	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_tan60m	29	5	0	5	3	0	0	4	4	0	0	3.92762	4.07979	1.37968	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_L3	29	11	0	5	5	0	0	5	5	0	0	4.04673	4.04673	2.24357	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan120	29	5	0	5	3	0	0	4	4	0	0	3.92762	4.07979	1.37968	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_tan30mch	33	11	0	7	5	0	0	5	5	0	0	3.69750	3.69750	1.22440	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_L4ch	33	13	0	7	5	0	0	5	5	0	0	4.56012	4.53082	2.24357	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_L1ch	33	5	0	3	1	0	0	1	1	0	0	3.78753	3.78753	1.35860	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_bent2a	31	9	0	7	5	0	0	7	7	0	0	4.05155	4.05155	1.63852	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_chamber	last try: not simple
+SKIP	broken3_sq0_c2_w20_bigch1.7	last try: not simple
+ROW	broken3_sq0_c2_w10_fan75_x0.125	29	7	0	5	1	0	0	1	1	0	0	3.73541	3.73541	1.28287	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_bigch1.9	last try: not simple
+ROW	broken3_sq0_c2_w10_fan135	29	9	0	5	5	0	0	5	5	0	0	4.46916	4.46916	2.67789	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan105	29	7	0	5	3	0	0	4	4	0	0	4.23898	4.23898	2.13530	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_tan1p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w10_bent3	33	23	0	17	9	0	0	16	16	0	0	4.40877	4.40877	2.17447	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_tan2p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w20_tan5pch	last try: not simple
+ROW	broken3_sq0_c2_w10_fan165ch	33	21	0	11	5	0	0	7	6	0	0	3.68847	3.68847	1.21036	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan165	29	9	0	5	3	0	0	4	4	0	0	3.68847	3.68847	1.21036	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_tan30pch	last try: not simple
+SKIP	broken3_sq0_c2_w20_tan5p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w10_fan150	29	11	0	5	5	0	0	5	5	0	0	3.74854	3.74854	1.96102	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan135ch	33	7	0	5	3	0	0	4	4	0	0	4.40076	4.40076	2.20037	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan105ch	33	5	0	3	1	0	0	1	1	0	0	3.76006	3.76006	1.32049	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_bentNb	33	25	0	19	9	0	0	19	19	0	0	4.01543	4.01543	1.60028	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w10_fan120ch	33	5	0	5	3	0	0	4	4	0	0	4.45999	4.45999	2.01087	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c2_w20_tan10p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w20_pocket	28	1	0	1	1	0	0	1	1	0	0	3.70545	3.70545	1.23673	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w20_tan5mch	last try: not simple
+ROW	broken3_sq0_c2_w10_fan150ch	33	9	0	5	1	0	0	2	2	0	0	3.69750	3.69750	1.22440	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w20_N3	29	7	0	5	3	0	0	4	4	0	0	4.36713	4.36713	1.78883	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_pocket2	29	9	0	7	1	0	0	1	1	0	0	3.71905	3.71905	1.25773	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w20_L1big	last try: not simple
+SKIP	broken3_sq0_c2_w20_bent2b	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w20_tan60m	29	5	0	5	3	0	0	4	4	0	0	3.92726	4.02690	1.28242	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w20_bent3ch	last try: not simple
+ROW	broken3_sq0_c2_w20_N1ch	33	7	0	5	3	0	0	3	3	0	0	3.71421	3.71421	1.25027	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan2m_x0.25	29	5	0	3	1	0	0	1	1	0	0	3.68688	3.68688	1.20789	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan60p_x0.0078125	29	3	0	3	1	0	0	1	1	0	0	3.70592	3.70592	1.23745	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan30p_x0.0078125	29	1	0	1	1	0	0	1	1	0	0	3.69870	3.69870	1.22626	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan10m	29	9	0	3	3	0	0	3	3	0	0	3.68769	3.68769	1.20914	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w20_bentN	last try: not simple
+SKIP	broken3_sq0_c2_w20_fan15ch	last try: not simple
+SKIP	broken3_sq0_c2_w20_fan45ch	last try: not simple
+SKIP	broken3_sq0_c2_w20_fan75ch	last try: not simple
+ROW	broken3_sq0_c2_w20_tan1m_x0.125	29	7	0	5	1	0	0	1	1	0	0	3.68680	3.68680	1.20776	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w20_fan15	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w20_L3	29	13	0	7	5	0	0	6	6	0	0	4.02786	4.02786	2.24357	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan5m_x0.5	29	21	0	11	5	0	0	10	10	0	0	3.68714	3.68714	1.20829	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan30m	29	13	0	7	5	0	0	6	6	0	0	3.72822	3.72822	1.96102	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_L1ch	33	5	0	3	1	0	0	2	2	0	0	3.78753	3.78753	1.35860	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_tan30mch	33	11	0	7	5	0	0	6	6	0	0	3.69750	3.69750	1.22440	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan45_x0.0078125	29	3	0	3	1	0	0	1	1	0	0	3.70245	3.70245	1.23207	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_bent2a	31	11	0	9	5	0	0	8	8	0	0	4.02144	4.02144	1.60665	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_L4ch	33	13	0	7	5	0	0	5	5	0	0	4.54824	4.50829	2.24357	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan75_x0.125	29	5	0	3	1	0	0	1	1	0	0	3.70962	3.70962	1.24317	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan120	29	5	0	5	3	0	0	4	4	0	0	3.92726	4.02690	1.28242	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan135	29	13	0	7	5	0	0	6	6	0	0	4.45241	4.45241	2.67789	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_chamber	last try: not simple
+ROW	broken3_sq0_c2_w20_bent3	33	21	0	15	9	0	0	15	15	0	0	4.40340	4.40340	2.19183	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan120ch	33	3	0	3	1	0	0	1	1	0	0	3.73512	3.73512	1.28242	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_bigch1.7	last try: not simple
+ROW	broken3_sq0_c2_w20_fan150	29	13	0	7	5	0	0	6	6	0	0	3.72822	3.72822	1.96102	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan105	29	7	0	5	3	0	0	4	4	0	0	4.23258	4.23258	2.13530	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_bigch1.9	last try: not simple
+SKIP	broken3_sq0_c2_w50_tan5pch	last try: not simple
+ROW	broken3_sq0_c2_w20_fan165	29	7	0	3	3	0	0	3	3	0	0	3.68847	3.68847	1.21036	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_tan1p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w50_tan2p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w50_tan5p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w50_tan30pch	last try: not simple
+ROW	broken3_sq0_c2_w20_bentNb	33	25	0	17	11	0	0	15	15	0	0	3.99616	3.99616	1.57987	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan105ch	33	5	0	3	1	0	0	2	2	0	0	3.72111	3.72111	1.26089	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan150ch	33	9	0	5	1	0	0	2	3	0	0	3.69750	3.69750	1.22440	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_tan30p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w50_tan10p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w20_fan135ch	33	5	0	5	3	0	0	3	3	0	0	4.40498	4.40498	2.18672	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_tan5mch	last try: not simple
+SKIP	broken3_sq0_c2_w50_tan60p	last try: not simple
+ROW	broken3_sq0_c2_w50_pocket	28	1	0	1	1	0	0	1	1	0	0	3.69088	3.69088	1.21411	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w10_trace_x0.5_seg13	53	51	0	35	12	0	0	28	28	0	0	3.53117	3.54318	1.30091	2	1.0000000	0.09990	true	in class	holds	corridor along the first 13 of the 13 trace segments to t_J; that part strictly inside the attachment (exact): yes
+SKIP	broken3_sq0_c2_w50_L1big	last try: not simple
+ROW	broken3_sq0_c2_w50_pocket2	29	9	0	7	1	0	0	1	1	0	0	3.69388	3.69388	1.21877	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w20_fan165ch	33	21	0	11	5	0	0	8	7	0	0	3.68847	3.68847	1.21036	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c2_w50_bent2b	last try: not simple
+SKIP	broken3_sq0_c2_w50_bent3ch	last try: not simple
+ROW	broken3_sq0_c2_w50_N3	29	7	0	5	3	0	0	4	4	0	0	4.36806	4.36806	1.78553	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w50_bentN	last try: not simple
+ROW	broken3_sq0_c2_w50_tan2m_x0.25	29	5	0	3	1	0	0	1	1	0	0	3.68703	3.68703	1.20812	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_N1ch	33	7	0	5	3	0	0	3	3	0	0	3.69281	3.69281	1.21712	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_tan1m_x0.125	29	5	0	3	1	0	0	1	1	0	0	3.68688	3.68688	1.20788	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w50_fan15ch	last try: not simple
+ROW	broken3_sq0_c2_w50_tan60m	29	5	0	3	3	0	0	3	3	0	0	3.91918	3.99005	1.22424	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w50_fan15	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c2_w50_fan45ch	last try: not simple
+ROW	broken3_sq0_c2_w50_tan10m	29	11	0	3	3	0	0	3	3	0	0	3.68862	3.68862	1.21059	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_L3	29	11	0	5	5	0	0	5	5	0	0	4.01616	4.01616	2.24721	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_tan5m_x0.5	29	21	0	7	5	0	0	7	7	0	0	3.68754	3.68754	1.20891	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c2_w50_fan75ch	last try: not simple
+SKIP	broken3_sq0_c2_w50_fan45	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w50_tan30m	29	13	0	7	5	0	0	6	6	0	0	3.71463	3.71463	1.96377	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_L1ch	33	7	0	5	3	0	0	3	3	0	0	4.32066	4.32066	1.89523	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_tan30mch	33	9	0	5	3	0	0	3	3	0	0	3.70800	3.70800	1.24066	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_bent2a	31	9	0	7	5	0	0	7	7	0	0	3.99973	3.99973	1.58365	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_L4ch	33	13	0	7	5	0	0	5	5	0	0	4.54007	4.49320	2.24721	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_bent3	33	21	0	15	9	0	0	14	14	0	0	4.40001	4.40001	2.20279	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_fan75_x0.00390625	29	3	0	3	1	0	0	1	1	0	0	3.69180	3.69180	1.21555	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_chamber	last try: not simple
+ROW	broken3_sq0_c2_w50_bentNb	33	19	0	13	7	0	0	12	12	0	0	3.98540	3.98540	1.56847	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_fan105	29	5	0	3	3	0	0	3	3	0	0	4.22909	4.22909	2.12960	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_fan120	29	5	0	3	3	0	0	3	3	0	0	3.91918	3.99005	1.22424	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_bigch1.7	last try: not simple
+ROW	broken3_sq0_c2_w50_fan135	29	13	0	9	7	0	0	8	8	0	0	4.44338	4.44338	2.68283	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_bigch1.9	last try: not simple
+ROW	broken3_sq0_c2_w50_fan150	29	13	0	7	5	0	0	6	6	0	0	3.71463	3.71463	1.96377	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c2_w50_fan135ch	33	9	0	7	5	0	0	6	6	0	0	4.40836	4.40836	2.17580	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_tan5pch	last try: not simple
+ROW	broken3_sq0_c2_w50_fan105ch	33	5	0	3	1	0	0	2	2	0	0	3.69433	3.69433	1.21948	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_tan30pch	last try: not simple
+SKIP	broken3_sq0_c3_w10_tan2p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w50_fan165	29	9	0	5	3	0	0	4	4	0	0	3.69016	3.69016	1.21299	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_tan1p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w50_fan120ch	33	5	0	3	1	0	0	2	2	0	0	3.69740	3.69740	1.22424	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_tan5p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w50_fan150ch	33	9	0	5	1	0	0	2	3	0	0	3.70800	3.70800	1.24066	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_tan10p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c2_w20_trace_seg13	53	53	0	35	12	0	0	28	28	0	0	3.53117	3.54318	1.30091	2	1.0000000	0.04995	true	in class	holds	corridor along the first 13 of the 13 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c3_w10_pocket	28	1	0	1	1	0	0	1	1	0	0	3.68649	3.68649	1.21098	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_pocket2	29	7	0	7	1	0	0	1	1	0	0	3.73523	3.73523	1.32395	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c2_w50_fan165ch	33	19	0	11	5	0	0	8	7	0	0	3.69016	3.69016	1.21299	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w10_L1ch	last try: not simple
+SKIP	broken3_sq0_c3_w10_L4ch	last try: not simple
+SKIP	broken3_sq0_c3_w10_L1big	last try: not simple
+SKIP	broken3_sq0_c3_w10_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c3_w10_tan60p_x0.0625	29	7	0	5	1	0	0	1	1	0	0	3.76263	3.76263	1.38726	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w10_bent3	last try: not simple
+ROW	broken3_sq0_c3_w10_tan1m	29	5	0	3	3	0	0	3	3	0	0	4.42066	4.30067	1.88771	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w10_bent3ch	last try: not simple
+ROW	broken3_sq0_c3_w10_tan30m	29	7	0	5	3	0	0	4	4	0	0	4.34795	4.34795	2.28457	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan30p_x0.015625	29	1	0	1	1	0	0	1	1	0	0	3.68916	3.68916	1.21721	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan2m	29	7	0	5	3	0	0	4	4	0	0	4.43557	4.29401	1.87042	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w10_fan15ch	last try: not simple
+SKIP	broken3_sq0_c3_w10_fan45ch	last try: not simple
+SKIP	broken3_sq0_c3_w10_fan75ch	last try: not simple
+SKIP	broken3_sq0_c3_w10_fan15	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c3_w10_bentN	last try: not simple
+ROW	broken3_sq0_c3_w10_N3	29	15	0	9	7	0	0	7	7	0	0	4.40199	4.56193	2.84098	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan10m	29	7	0	5	3	0	0	4	4	0	0	4.34980	4.30561	1.83692	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan5m	29	7	0	5	3	0	0	4	4	0	0	4.40810	4.27198	1.82108	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_N1ch_x0.5	33	15	0	9	3	0	0	3	3	0	0	4.06254	4.06254	1.98882	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan5mch	33	7	0	5	3	0	0	3	3	0	0	4.40810	3.72194	1.20807	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan30mch	33	7	0	5	3	0	0	4	4	0	0	4.34795	4.13389	2.28457	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan105	29	7	0	5	3	0	0	4	4	0	0	4.55683	4.55683	2.69956	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_L3_x0.015625	29	1	0	1	1	0	0	1	1	0	0	3.69157	3.69157	1.22281	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_tan60m	29	3	0	3	3	0	0	3	3	0	0	4.63210	4.63210	2.52199	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_bent2b_x0.125	31	9	0	7	1	0	0	1	1	0	0	3.72207	3.72207	1.29349	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan120ch	33	3	0	3	1	0	0	2	2	0	0	3.68664	3.68664	1.21137	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan75_x0.125	29	7	0	5	3	0	0	3	3	0	0	3.88926	3.88926	1.61124	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_chamber	last try: not simple
+SKIP	broken3_sq0_c3_w20_bigch1.7	last try: not simple
+ROW	broken3_sq0_c3_w10_fan45_x0.015625	29	1	0	1	1	0	0	1	1	0	0	3.69126	3.69126	1.22209	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_bigch1.9	last try: not simple
+ROW	broken3_sq0_c3_w10_bentNb	33	21	0	17	5	0	0	13	13	0	0	4.54122	3.95859	1.23264	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_tan1p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c3_w20_pocket	28	1	0	1	1	0	0	1	1	0	0	3.69112	3.69112	1.22176	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan120	29	3	0	3	3	0	0	3	3	0	0	4.63210	4.63210	2.52199	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_tan5pch	last try: not simple
+SKIP	broken3_sq0_c3_w20_tan2p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c3_w10_fan150	29	7	0	5	3	0	0	4	4	0	0	4.34795	4.34795	2.28457	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan105ch	33	13	0	7	1	0	0	4	3	0	0	3.68932	3.68932	1.21758	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan165	29	5	0	3	3	0	0	3	3	0	0	4.42120	4.42120	2.13766	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_tan30pch	last try: not simple
+ROW	broken3_sq0_c3_w10_fan135	29	5	0	5	3	0	0	4	4	0	0	4.47743	4.27382	2.20188	3	1.0000000	0.09990	true	in class	holds
+SKIP	broken3_sq0_c3_w20_tan5p	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c3_w20_tan10p	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c3_w10_fan135ch	33	5	0	3	1	0	0	2	2	0	0	3.68654	3.68654	1.21033	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan165ch	33	17	0	9	3	0	0	4	4	0	0	4.39166	3.68665	1.20876	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w10_fan150ch	33	7	0	5	3	0	0	3	3	0	0	4.25008	3.68659	1.20959	3	1.0000000	0.09990	true	in class	holds
+ROW	broken3_sq0_c3_w20_pocket2	29	7	0	7	1	0	0	1	1	0	0	3.72244	3.72244	1.29434	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w20_L1ch	last try: not simple
+SKIP	broken3_sq0_c3_w20_L4ch	last try: not simple
+ROW	broken3_sq0_c2_w50_trace_seg13	53	65	0	43	11	0	0	27	27	0	0	3.53760	3.52177	1.30653	2	1.0000000	0.01998	true	in class	holds	corridor along the first 13 of the 13 trace segments to t_J; that part strictly inside the attachment (exact): yes
+SKIP	broken3_sq0_c3_w20_L1big	last try: not simple
+ROW	broken3_sq0_c3_w20_N1ch_x0.25	33	11	0	5	1	0	0	1	1	0	0	3.70985	3.70985	1.26519	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w20_bent2a	last try: a vertex of alpha is in closed M
+ROW	broken3_sq0_c3_w20_tan30p_x0.0078125	29	1	0	1	1	0	0	1	1	0	0	3.69232	3.69232	1.22455	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_N3	29	17	0	11	7	0	0	8	8	0	0	4.38661	4.55943	2.86134	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w20_bent3	last try: not simple
+ROW	broken3_sq0_c3_w20_tan1m	29	7	0	5	3	0	0	4	4	0	0	4.42075	4.26618	1.88693	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w20_bent3ch	last try: not simple
+SKIP	broken3_sq0_c3_w20_fan15ch	last try: not simple
+ROW	broken3_sq0_c3_w20_tan60p_x0.0625	29	7	0	5	1	0	0	1	1	0	0	3.74174	3.74174	1.33901	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan5m	29	5	0	3	3	0	0	3	3	0	0	4.40385	4.23543	1.81784	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w20_fan45ch	last try: not simple
+SKIP	broken3_sq0_c3_w20_fan75ch	last try: not simple
+SKIP	broken3_sq0_c3_w20_fan15	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c3_w20_bentN	last try: not simple
+ROW	broken3_sq0_c3_w20_L3_x0.0078125	29	1	0	1	1	0	0	1	1	0	0	3.69139	3.69139	1.22238	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan30m	29	7	0	5	3	0	0	4	4	0	0	4.33331	4.33331	2.27086	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan2m	29	5	0	3	3	0	0	3	3	0	0	4.43576	4.25894	1.86889	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan60m	29	3	0	3	3	0	0	3	3	0	0	4.62552	4.62552	2.54000	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan10m	29	5	0	3	3	0	0	3	3	0	0	4.35065	4.27524	1.84053	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan5mch	33	7	0	5	3	0	0	4	4	0	0	4.40385	3.69260	1.20831	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_tan30mch	33	7	0	5	3	0	0	3	3	0	0	4.33331	4.09791	2.27086	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w10_trace_x0.5_seg2	31	3	0	1	1	0	0	1	1	0	0	3.78492	3.78492	1.43535	3	1.0000000	0.09990	true	in class	holds	corridor along the first 2 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c3_w20_bent2b_x0.03125	31	3	0	3	1	0	0	1	1	0	0	3.70082	3.70082	1.24424	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan75_x0.0625	29	5	0	3	1	0	0	1	1	0	0	3.77022	3.77022	1.40476	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan45_x0.0078125	29	1	0	1	1	0	0	1	1	0	0	3.69146	3.69146	1.22255	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan150	29	7	0	5	3	0	0	4	4	0	0	4.33331	4.33331	2.27086	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan120ch	33	3	0	3	1	0	0	2	2	0	0	3.69163	3.69163	1.22294	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan105ch	33	15	0	7	1	0	0	3	2	0	0	3.69694	3.69694	1.23525	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan135	29	7	0	5	3	0	0	4	4	0	0	4.45981	4.25305	2.20332	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan105	29	5	0	3	3	0	0	3	3	0	0	4.54651	4.54651	2.72188	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan120	29	3	0	3	3	0	0	3	3	0	0	4.62552	4.62552	2.54000	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan150ch	33	7	0	3	1	0	0	1	1	0	0	3.68651	3.68651	1.21074	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w50_pocket	28	1	0	1	1	0	0	1	1	0	0	3.68658	3.68658	1.20975	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan135ch	33	5	0	3	1	0	0	1	1	0	0	3.68840	3.68840	1.21545	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan165	29	5	0	3	3	0	0	3	3	0	0	4.42261	4.42261	2.14343	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w50_tan5pch	last try: not simple
+ROW	broken3_sq0_c3_w20_bentNb	33	17	0	13	5	0	0	9	9	0	0	4.54596	3.94772	1.26519	3	1.0000000	0.04995	true	in class	holds
+SKIP	broken3_sq0_c3_w50_tan30pch	last try: not simple
+ROW	broken3_sq0_c3_w50_pocket2	29	5	0	5	1	0	0	1	1	0	0	3.69803	3.69803	1.23778	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_chamber_x0.125	33	9	0	9	1	0	0	1	1	0	0	3.71558	3.71558	1.27846	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w20_fan165ch	33	15	0	9	3	0	0	5	4	0	0	4.38498	3.68660	1.20941	3	1.0000000	0.04995	true	in class	holds
+ROW	broken3_sq0_c3_w50_bigch1.7_x0.03125	33	7	0	7	1	0	0	1	1	0	0	3.70935	3.70935	1.26402	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_N3	29	13	0	9	7	0	0	7	7	0	0	4.38286	4.56349	2.86673	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan5p_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68671	3.68671	1.20796	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan1p_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68673	3.68673	1.20771	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_bigch1.9_x0.03125	33	11	0	11	1	0	0	1	1	0	0	3.71345	3.71345	1.27352	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan2p_x0.0078125	29	5	0	3	1	0	0	1	1	0	0	3.68672	3.68672	1.20777	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan10p_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68668	3.68668	1.20834	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_N1ch_x0.25	33	9	0	7	1	0	0	1	1	0	0	3.68708	3.68708	1.21241	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w50_L1ch	last try: not simple
+SKIP	broken3_sq0_c3_w50_L4ch	last try: not simple
+ROW	broken3_sq0_c3_w50_tan30p_x0.0078125	29	1	0	1	1	0	0	1	1	0	0	3.68715	3.68715	1.21257	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan1m	29	5	0	3	3	0	0	3	3	0	0	4.42060	4.26600	1.88674	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w50_L1big	last try: not simple
+ROW	broken3_sq0_c3_w50_tan60p_x0.0625	29	7	0	3	1	0	0	1	1	0	0	3.71269	3.71269	1.27176	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w50_bent3ch	last try: not simple
+SKIP	broken3_sq0_c3_w50_bent2a	last try: a vertex of alpha is in closed M
+SKIP	broken3_sq0_c3_w50_fan15ch	last try: not simple
+ROW	broken3_sq0_c3_w50_tan2m	29	7	0	5	3	0	0	4	4	0	0	4.43545	4.25859	1.86850	3	1.0000000	0.01998	true	in class	holds
+SKIP	broken3_sq0_c3_w50_bent3	last try: not simple
+SKIP	broken3_sq0_c3_w50_fan45ch	last try: not simple
+SKIP	broken3_sq0_c3_w50_bentN	last try: not simple
+ROW	broken3_sq0_c3_w50_tan5m	29	7	0	5	3	0	0	4	4	0	0	4.40277	4.23464	1.81702	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan5mch	33	7	0	5	3	0	0	4	4	0	0	4.40277	3.69256	1.20791	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan10m	29	7	0	5	3	0	0	4	4	0	0	4.34928	4.26992	1.83465	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan30m	29	7	0	5	3	0	0	4	4	0	0	4.32962	4.32962	2.26742	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_L3_x0.015625	29	7	0	3	1	0	0	1	1	0	0	3.69433	3.69433	1.22921	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_tan30mch	33	7	0	5	3	0	0	3	3	0	0	4.32962	4.09702	2.26742	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan15_x0.0078125	29	3	0	1	1	0	0	1	1	0	0	3.68664	3.68664	1.20883	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w20_trace_x0.125_seg10	47	61	0	37	1	0	0	21	21	0	0	3.32243	3.20145	2.02583	2	1.0000000	0.04995	true	in class	holds	corridor along the first 10 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	broken3_sq0_c3_w50_tan60m	29	3	0	3	3	0	0	3	3	0	0	4.62386	4.62386	2.54467	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_bent2b_x0.125	31	13	0	7	3	0	0	3	3	0	0	3.72405	3.72405	1.29807	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan45_x0.015625	29	11	0	5	1	0	0	1	1	0	0	3.69323	3.69323	1.22665	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan105	29	3	0	3	3	0	0	3	3	0	0	4.54392	4.54392	2.72767	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan75ch_x0.125	33	11	0	7	3	0	0	3	3	0	0	3.76545	3.76545	1.39377	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan75_x0.125	29	13	0	9	3	0	0	3	3	0	0	3.86762	3.86762	1.57454	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan150	29	7	0	5	3	0	0	4	4	0	0	4.32962	4.32962	2.26742	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_bentNb	33	17	0	13	5	0	0	10	10	0	0	4.53781	3.90717	1.21241	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan105ch	33	13	0	7	1	0	0	3	2	0	0	3.68653	3.68653	1.21038	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan135	29	5	0	3	3	0	0	3	3	0	0	4.45536	4.24773	2.20099	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan120	29	3	0	3	3	0	0	3	3	0	0	4.62386	4.62386	2.54467	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan120ch	33	3	0	3	1	0	0	1	1	0	0	3.68657	3.68657	1.20982	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan135ch	33	3	0	3	1	0	0	1	1	0	0	3.68661	3.68661	1.20935	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan165	29	5	0	3	3	0	0	3	3	0	0	4.42032	4.42032	2.13405	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan150ch	33	5	0	3	1	0	0	2	2	0	0	3.68664	3.68664	1.20888	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_fan165ch	33	15	0	9	3	0	0	6	6	0	0	4.38521	3.68668	1.20835	3	1.0000000	0.01998	true	in class	holds
+ROW	broken3_sq0_c3_w50_trace_x0.5_seg10	47	63	0	37	1	0	0	22	22	0	0	3.30834	3.20581	2.02262	2	1.0000000	0.01998	true	in class	holds	corridor along the first 10 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): yes
+DONE 600 jobs; rows with a BROKEN verdict: 0
+exit 0

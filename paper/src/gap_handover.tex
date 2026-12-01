@@ -1,0 +1,272 @@
+% gap_handover.tex -- \input from gap_last.tex, before gap_door.tex.
+
+\subsection{Families with one room enlarged}\label{hand:sec}
+
+In the hub polygons the $\rho$-large square is a small square at the hub; in
+a polygon with one dominant room one expects it to be a square of that room.
+This subsection follows the passage from the one to the other in four
+families, in exact rational arithmetic (program \file{handover}; results in
+\file{results/handover}). It shows that in these families a $\rho$-large
+square exists for every value of the parameter, and records on a grid which
+square that is.
+
+\paragraph{The families.} Take $P(40)$ and $P(171)$ ($13$-gons), $H(135)$ (a
+$16$-gon), all of Section~\ref{sec:earlier}, and a model $M(30)$: a $12$-gon made of the
+hub triangle $(0,8)$, $(-7,-4)$, $(7,-4)$ and three irregular quadrilateral
+rooms (coordinates in the program). In each, one of the three rooms is
+enlarged by a factor $k\ge1$ (its parameter $m$ is multiplied by $k$), the
+hub and the other rooms being kept. This gives twelve one-parameter families
+of polygons, whose vertices are linear functions of $k$.
+
+\begin{theorem}[A $\rho$-large square for every real $k$; computer-assisted]\label{hand:T}
+For each of the twelve families and every real $k$ in the range of
+Table~\ref{hand:ranges}, the polygon has a cyclic square that is
+$\rho$-large in both directions.
+\end{theorem}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llll}
+\toprule
+family & rooms & range of $k$ & pieces\\
+\midrule
+$P(40)$ & $0$ & $[1,\infty)$ & $17$\\
+$P(40)$ & $1$, $2$ & $[1,13/4]$, $[1,11/5]$ & $5$, $2$\\
+$P(171)$ & $0$ & $[1,\infty)$ & $22$\\
+$P(171)$ & $1$, $2$ & $[1,27/8]$, $[1,11/5]$ & $5$, $2$\\
+$H(135)$ & $0$, $1$, $2$ & $[1,\infty)$ & $20$, $5$, $4$\\
+$M(30)$ & $0$, $1$, $2$ & $[1,\infty)$ & $4$, $2$, $2$\\
+\bottomrule
+\end{tabular}
+\caption{The ranges of Theorem~\ref{hand:T} and the number of pieces of each
+proof (files \file{results/handover/prove_*.txt}). The bounded ranges end
+where the enlarged room runs into its neighbour.}\label{hand:ranges}
+\end{table}
+
+\begin{proof}
+Computer-assisted, in rational arithmetic (program \file{handover}, result
+files \file{results/handover/prove_*.txt}). The range is cut into closed
+intervals with rational ends that share their end points. On each piece the
+program names four sides; a square with its corners on the lines of four
+given sides solves a $3\times3$ linear system, so its corners are rational
+functions of $k$. On the piece the program proves, by signs of polynomials in
+$k$: (1) the polygon is simple (every pair of non-adjacent sides is separated
+by the line of one of them, and adjacent sides are not parallel); (2) the
+determinant does not vanish and the four corners stay strictly inside their
+sides, so that the square is inscribed and cyclic, the cyclic order being the
+one found by the exact enumeration at one value of $k$, and the vertices
+inside each arc $T_i$ do not change; (3) for each $i$ and each direction
+there is a point $w$ of $T_i$, a vertex or the opposite corner, with
+\[
+157\,|w-p_i|^2>50\,A ,
+\]
+$A$ the area, an exact polynomial in $k$. Since a disc of radius $\rho$ lies
+inside the polygon, $\pi\rho^2\le A$, and $\pi>157/50$; so $|w-p_i|>\rho$. No
+inradius is computed. The sign of a polynomial $p$ on a piece is proved by a
+sufficient test on coefficients, not by sampling: on $[a,\infty)$ all
+coefficients of $p(a+x)$ have one sign and the constant term is not zero; on
+$[a,b]$ the same for $(1+t)^np\bigl((a+bt)/(1+t)\bigr)$, with $p(a)\ne0$ and
+$p(b)\ne0$. A piece on which a test fails is halved; the program never
+guesses, and reports a failure if it cannot prove a piece. In three pieces
+($H(135)$ room $1$ on $[4,6]$; $P(40)$ and $P(171)$ room $2$ on $[1,8/5]$) the
+only $\rho$-large square has a corner that passes through a vertex. There two
+squares $Q'$, $Q''$ on adjacent sides are used: everything but ``that corner
+inside its side'' is proved for both, the parameter of that corner is strictly
+monotone, and at the value of $k$ where the corner of $Q'$ reaches the vertex,
+$Q'$ solves the non-singular system of $Q''$, so that $Q''$ is valid from there
+on. This needs $Q'$ and $Q''$ to be built with the same orientation of the
+square; the program checks it exactly.
+\end{proof}
+
+Every run of the program begins with its validation: the sign test on $14$
+polynomials of known sign ($14$ correct, with ``not proved'' for every
+interval that contains a root), and two negative controls beyond the range in
+which $P(40)$ is simple, which end in a reported failure.
+
+What the theorem proves is that for each $k$ some cyclic square is
+$\rho$-large in both directions, namely the one the program found first on
+that piece. It does not prove that the squares at the hub stop being
+$\rho$-large, nor where, and it gives no value of $\phi$, only $\phi>1$. The
+last piece $[k_0,\infty)$ of each unbounded range is carried by one square of
+the enlarged room on fixed sides, with $k_0=2$ except for $H(135)$ room $2$
+($k_0=4$) and room $1$ ($k_0=8$). The first piece of the three families of
+$H(135)$ is carried by a square at an opening of the hub, of side between
+$0.096876\,\rho$ and $0.096878\,\rho$ at $k=1$, and the first piece of the
+families of $P(40)$ and $P(171)$ by a small square, at $k=1$ of
+side in $[0.273457,\,0.273461]\,\rho$ and $[0.060425,\,0.060427]\,\rho$ (exact
+squares over a certified enclosure of the inradius;
+\file{results/audit1/handover_first_pieces.txt}); these are $\rho$-large
+through far vertices and not through their size. We have not proved the
+statement for all $m$ at once (two parameters; only $m=40$, $171$, $135$ and
+the one model were computed).
+
+\paragraph{The grid.} For $k=1,\,1.01,\,1.02,\dots$ up to $12$, or to the end
+of the range, $9522$ polygons in all, the complete list of inscribed squares
+was computed exactly, with the heights of every cyclic square, and the
+inradius was enclosed (certified enclosure) at every grid polygon (relative width
+$10^{-3}$, refined where a height lay inside the enclosure). ``$\rho$-large''
+was decided by exact comparison with three possible answers (yes, no, undecided), and no square was
+undecided at any of the $9522$ polygons; so the counts and events below are
+exact as statements about the grid, and say nothing between grid points.
+Call a square a \emph{room square} if at least three of its corners lie on
+walls of the enlarged room. Let $k_{\mathrm{born}}$ be the first grid value at
+which a room square is $\rho$-large (it is the same in both directions) and
+$k_{\mathrm{die}}$ the last at which a square that is not a room square is.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llllllll}
+\toprule
+family & room & $k$ up to & $k_{\mathrm{born}}$ & $k_{\mathrm{die}}$ fwd &
+$k_{\mathrm{die}}$ bwd & smallest $\phi^+$ on the grid & at $k$\\
+\midrule
+$P(40)$ & $0$ & $12$ & $1.40$ & $4.72$ & $4.85$ & $[2.4003,\,2.4028]$ & $3.54$\\
+$P(40)$ & $1$ & $3.28$ & $1.02$ & $3.23$ & $3.23$ & $[2.7257,\,2.7285]$ & $3.28$\\
+$P(40)$ & $2$ & $2.20$ & $1.03$ & $\ge2.20$ & $\ge2.20$ & $[2.7870,\,2.7898]$ & $1.73$\\
+$P(171)$ & $0$ & $12$ & $1.35$ & $4.65$ & $4.81$ & $[2.3963,\,2.3988]$ & $3.51$\\
+$P(171)$ & $1$ & $3.39$ & $1.01$ & $3.11$ & $3.11$ & $[2.7268,\,2.7296]$ & $3.39$\\
+$P(171)$ & $2$ & $2.23$ & $1.01$ & $\ge2.23$ & $\ge2.23$ & $[2.7921,\,2.7950]$ & $1.73$\\
+$H(135)$ & $0$ & $12$ & $1.49$ & $4.74$ & $4.93$ & $[2.3495,\,2.3519]$ & $3.52$\\
+$H(135)$ & $1$ & $12$ & $1.04$ & $4.82$ & $4.66$ & $[2.7405,\,2.7434]$ & $3.50$\\
+$H(135)$ & $2$ & $12$ & $1.08$ & $4.96$ & $5.19$ & $[2.8391,\,2.8421]$ & $1.75$\\
+$M(30)$ & $0$ & $12$ & $1.00$ & $8.55$ & $8.12$ & $[2.6690,\,2.6718]$ & $12.00$\\
+$M(30)$ & $1$ & $12$ & $1.00$ & $7.06$ & $6.90$ & $[2.7911,\,2.7940]$ & $5.61$\\
+$M(30)$ & $2$ & $12$ & $1.00$ & $5.45$ & $5.27$ & $[2.5972,\,2.5999]$ & $3.02$\\
+\bottomrule
+\end{tabular}
+\caption{Exact events on the grid of step $0.01$ (file
+\file{results/handover/events.tsv}); ``fwd'' and ``bwd'' are the positive
+and the negative direction along the polygon. The interval is a certified enclosure of the smallest
+$\phi^+$ over the grid polygons; ``$\ge$'' means that
+the range ends first.}\label{hand:grid}
+\end{table}
+
+On the grid the room square is $\rho$-large before the last other square
+stops being so, in all twelve families and in both directions:
+$k_{\mathrm{die}}/k_{\mathrm{born}}$ lies between $3.08$ and $8.55$ where both
+are in the range. The smallest value of $\phi^+$ over the $9522$ grid
+polygons lies in $[2.3495,\,2.3519]$ ($H(135)$, room $0$, $k=3.52$). The
+bound that needs no inradius, from $\rho^2<50A/157$, is $\phi>1.475$ at every
+grid polygon in both directions. So in these families nothing comes near the
+values $1.43$ to $1.56$ at which the searches of Appendix~\ref{sec:evidence}
+ended; those are another matter, by Remark~\ref{fail:rR} the bound
+$\sqrt2\,S_{\mathrm{cyc}}$ for a square of side about $\rho$, or a far vertex
+with a smaller square. The squares at the hub stop being $\rho$-large by a
+height passing $\rho$ and not by disappearing: in $P(40)$, room $0$, the six
+squares across the hub still exist at $k=8$ and $k=12$, and at $k=8$ the
+largest of their least heights $\mu^+$ is between $0.589\,\rho$ and $0.591\,\rho$. The number of inscribed squares changes at $95$ grid steps in all,
+always by an even number. One grid polygon ($P(40)$, room $2$, $k=1.40$) has a one-parameter family of inscribed squares and its list is incomplete.
+
+\begin{lemma}[The second farthest short arc]\label{hand:gaps}
+Let $Q$ be a cyclic square of a Jordan curve, with centre $z$ and
+side $s$, let $e_j$ be the largest distance from $z$ of a point of the short arc
+$G_j$, and $e_{(1)}\ge e_{(2)}\ge e_{(3)}\ge e_{(4)}$ these four numbers in
+order. Then, in both directions,
+\[
+e_{(2)}-\frac s{\sqrt2}\ \le\ \mu(Q)\ \le\ e_{(2)}+\frac s{\sqrt2}\ .
+\]
+\end{lemma}
+
+\begin{proof}
+The arc $T_i$ is the union of the three short arcs other than $G_i$, so $h_i$ is
+the largest, over these three arcs, of the largest distance from $p_i$ of a
+point of the arc; that distance differs from $e_j$ by at most
+$|p_i-z|=s/\sqrt2$. The largest of the $e_j$ over the three arcs is $e_{(1)}$
+unless the omitted arc is the one with the largest value, and then it is
+$e_{(2)}$; as $i$ runs over the four corners every short arc is omitted once, so
+the smallest of these maxima is $e_{(2)}$. In the other direction the same
+arcs are measured from $p_{i-1}$, also at distance $s/\sqrt2$ from $z$.
+\end{proof}
+
+So a square is $\rho$-large when two of its four short arcs run farther than
+$\rho+s/\sqrt2$ from its centre, and is not when fewer than two of them reach
+the distance $\rho-s/\sqrt2$. The tolerance is needed: on the grid the largest value of
+$|\mu-e_{(2)}|/(s/\sqrt2)$ is $0.9994$ (a rounded quotient of square roots of
+exact rationals), so the bound is nearly attained. That a cyclic square of
+side at least $\rho/\sqrt2$ is $\rho$-large, which is what makes the room
+square large from its birth, is Lemma~\ref{nb:half} and Remark~\ref{fail:rR}
+and not a result of this subsection.
+
+\paragraph{The transition along one family, exactly.} For $P(40)$ with
+room~$0$ scaled by $k$ the passage of the hub squares from $\rho$-large to
+not $\rho$-large was followed in exact rational arithmetic (program
+\file{twinfold}; result files \file{results/twinfold/}; the numbers $T$ of
+bridge trapezoids from the programs of Section~\ref{law:typesec}, with the
+certainty stated there). From $k=3.54$ on the polygon has seven cyclic
+squares: the square $R_0$ of the enlarged room, with corners on sides
+$0,2,3,4$, and six squares at the hub. All are of type~I. Table~\ref{hand:twin}
+gives the counts at seven values of $k$, at a radius just above $\rho$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrcccl}\toprule
+$k$&$N$&$T^+/T^-$&$N^+_{\rm small}/N^-_{\rm small}$&$N^+_{\rm large}/N^-_{\rm large}$&the $\rho$-large squares\\\midrule
+$1.2$&23&$0/0$&$0/0$&$23/23$&all\\
+$1.45$&9&$0/0$&$0/0$&$9/9$&all\\
+$3$&9&$4/6$&$0/0$&$9/9$&all\\
+$4.7234$&7&$1/3$&$5/1$&$2/6$&$+$: $R_0$ and one hub square\\
+$4.8$&7&$0/3$&$6/1$&$1/6$&$+$: $R_0$; $-$: $R_0$ and five hub squares\\
+$4.848$&7&$0/2$&$6/4$&$1/3$&$-$: $R_0$ and two hub squares\\
+$6$&7&$0/0$&$6/6$&$1/1$&$R_0$\\\bottomrule
+\end{tabular}
+\caption{$P(40)$ with room~$0$ scaled by $k$: cyclic squares, bridge
+trapezoids, small markings and $\rho$-large squares in the two
+directions.}\label{hand:twin}
+\end{table}
+
+Between $k=4.6$ and $k=4.9$ the seven squares exist throughout, and every
+change of the number of $\rho$-large squares is a height of one hub square
+passing through $\rho$; no two squares merge. In the positive direction the
+number falls from $6$ to $5$ for $k$ in $(4.681875,4.681914)$, to $4$ in
+$(4.710352,4.710391)$, to $3$ before $4.715$, to $2$ in
+$(4.723281,4.723320)$ and to $1$ before $4.725$; in the negative direction
+from $6$ to $5$ in $(4.811016,4.811055)$, to $4$ in $(4.833555,4.833594)$,
+to $3$ in $(4.841445,4.841484)$ and from $3$ to $1$ in
+$(4.851133,4.851172)$, where two hub squares pass within one step of the
+bisection and the state between them was not resolved. Each passage changes
+the parity of $T$, as Theorem~\ref{law:L} requires. The square $R_0$ is
+$\rho$-large at every value of $k$ examined; its side is between $1.45\,\rho$
+and $1.66\,\rho$. So in this family the states with exactly two
+$\rho$-large squares consist of $R_0$ and one hub square, which have only
+one side of the polygon in common, and a state with no $\rho$-large square
+would require $R_0$ to disappear.
+
+\paragraph{The classes over the collection.} The count of
+Theorem~\ref{law:L} was computed for $21$ polygons, $40$ rows (program
+\file{oddfold census}; result files \file{results/oddfold/census/}; exact
+rational arithmetic, the bridge trapezoids with the certainty stated in
+Section~\ref{law:typesec}), at a radius $r$ with $\rho<r<1.0001\,\rho$. In
+every row $N$ is odd and $T\equiv N_{\rm small}$. Table~\ref{hand:census}
+lists the rows with $T$ odd together with the types of
+Section~\ref{law:typesec} where they were computed; the other rows, among
+them $H(135)$, $P(40)$, the $26$-gon of Proposition~\ref{nb:25} and the rooms
+with one square, have $T$ even in both directions. The smallest number of
+$\rho$-large squares in a row with $T$ odd is $2$. It occurs in five rows
+($D_{15}$ and \file{cand_c1} in both directions, \file{cand_c3} in one), and
+in each of them the two $\rho$-large squares are not close to each other:
+they lie on different sides of the polygon, their sides differ by a factor
+of more than two, and their least heights are between $2.4\,\rho$ and
+$4.7\,\rho$ (floating point, unconfirmed). No polygon of the
+collection has $N_{\rm large}=0$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrlrccc}\toprule
+polygon&$n$&dir.&$N$&$T$&$N_{\rm small}$&$N_{\rm large}$\\\midrule
+$D_{15}$&15&$\pm$&3&1&1&2\\
+\file{cand_c1}&15&$\pm$&3&1&1&2\\
+\file{cand_c3}&13&$-$&3&1&1&2\\
+\file{widest_best_K2}&30&$\pm$&5&1&1&4\\
+comb, three flared teeth&16&$\pm$&51&1&3&48\\
+\file{g1_aispiral_alpha0.5}\#2&45&$+$, $-$&203&31, 33&51, 53&152, 150\\
+\file{d_spiral_0.6}\#1&27&$-$&29&1&13&16\\
+\file{b3best_a}&89&$+$&23&3&13&10\\
+\file{chain69_r1}&90&$-$&41&1&37&4\\
+\file{chain69_r2}&90&$+$&27&5&23&4\\
+\file{chain69_r3}&87&$+$&33&3&27&6\\\bottomrule
+\end{tabular}
+\caption{The rows of the census with an odd number $T$ of bridge
+trapezoids.}\label{hand:census}
+\end{table}
+
+\paragraph{What is not proved.} Nothing here is a theorem about polygons with a
+dominant room in general. That the squares at the hub stop being
+$\rho$-large is a statement about the grid. That the enlarged room has a
+square of its own at all is proved only for these rooms, by
+Theorem~\ref{hand:T}; the general question is that of the next subsection.

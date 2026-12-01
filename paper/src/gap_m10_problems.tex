@@ -1,0 +1,92 @@
+% gap_m10_problems.tex -- main part, last section: concluding remarks and open problems.
+
+\section{Concluding remarks and open problems}\label{sec:problems}
+
+Established: the reduction of the inscribed square problem to the gap
+conjecture for polygons or grid curves (Theorem~\ref{thm:reduction},
+Proposition~\ref{grid:equiv}); the bound $S\ge g$ where no special trapezoid
+lies on a bridge of the first exit (Theorems~\ref{el:main}, \ref{nb:U}
+and~\ref{nb:main}); the parity law, also by type (Theorems~\ref{law:L}
+and~\ref{law:types}); and $S\ge g$ for $H(m)$ and $P(m)$, which refute the big
+peg conjecture (Corollary~\ref{sm:bigpeg}, Theorems~\ref{hub:H}
+and~\ref{hub:P}). Not established: the gap conjecture, hence the inscribed
+square problem; no result here gives a square on a curve for which none was
+known. The difficulty sits in the class with $T_{\rm I}$ odd and
+$T_{\rm III}$ even (Corollary~\ref{law:classes}), and its simplest
+undecided case is one room with one side opened (Problem~C below).
+
+\paragraph{A. The gap conjecture.} Conjectures~\ref{conj:gap}
+and~\ref{conj:sharp}: every simple polygon has an inscribed square of side at
+least $c\,g$, in the sharp form at least $g$; the latter follows if every
+simple polygon has a non-local inscribed square. The bound $S\ge g$ is proved
+for the curves of Theorem~\ref{main:C}, for convex curves, centrally
+symmetric curves and curves in Matschke's annulus (Appendix~\ref{app:B}), for
+$H(m)$ and $P(m)$ (Section~\ref{sec:hubs}), for grid curves with at most $16$
+cells (Proposition~\ref{grid:small}) and, by the computer verification of
+\cite{pto}, for grid curves in a box of side at most~$13$
+(Section~\ref{grid:sec}). If the conjecture holds, its best constant is at
+most $1.00002$ (Proposition~\ref{prop:constant}). We know of no polygon with
+$S<g$, and of none with $S=g$; for the integer $41$-gon of
+Proposition~\ref{prop:constant}, where $S\ge g$, the computation leaves
+$S=g$ undecided. The
+searches and constructions that did not find a counterexample are in
+Appendix~\ref{sec:evidence}, and the structure of the conjecture (which bounds
+would suffice, where the gap is attained, hubs and rooms) in
+Appendix~\ref{sec:structure}.
+
+\paragraph{B. A square that is large at the scale of the inradius.} A
+$\rho$-large cyclic square (Definition~\ref{def:large}) is non-local
+(Lemma~\ref{nb:S}). Is there a simple polygon in general position
+without a $\rho$-large cyclic square? This is
+Problem~\ref{wind:prob} in Appendix~\ref{app:C}. If there is none, every
+Jordan curve has a non-local inscribed square (Proposition~\ref{str:dense}),
+so the question must be presumed hard. By the parity law by type
+(Corollary~\ref{law:classes}) such a polygon has, at every radius
+$r\in[\rho,2\rho)$ at which \textup{(G2)} to \textup{(G4)} hold and in each
+direction, an odd number of bridge trapezoids of type~I and an even number of
+type~III. In the computed cases of this class the number of $\rho$-large
+squares is at least two, and where it is two both are of type~I and are not
+related by a symmetry (Section~\ref{law:typesec}, Appendix~\ref{app:E}).
+Appendix~\ref{app:C} describes a polygon without a $\rho$-large square exactly
+by finitely many arcs of the curve of special trapezoids
+(Theorem~\ref{wind:exact}). The conditions on those arcs that would exclude
+it are not laws: they fail in explicit polygons that do have $\rho$-large
+squares (Section~\ref{ctr:sec}). Searches bring the number of $\rho$-large
+squares down to one and not to zero (Appendices~\ref{app:E}
+and~\ref{sec:evidence}).
+
+\paragraph{C. One room with one side opened.} The simplest case of
+Problem~B that we could not decide: a polygon $M$ with
+$g(M)=\rho(M)=\rho$, a short segment $d$ of one of its sides such that every
+cyclic square of $M$ of side at least $\rho/\sqrt2$ has a corner on $d$, and
+an arbitrary polygonal arc attached in place of $d$ that does not change the
+inradius. Does the resulting polygon have a cyclic square that is
+$\rho$-large in at least one direction? The exact statement is
+Problem~\ref{one:door} in Appendix~\ref{app:E}, with what is proved
+(Section~\ref{one:sec}) and the constructed polygons, each with all its
+inscribed squares enumerated exactly, that did not give a counterexample.
+
+\paragraph{D. Loops above the first exit.} When a special
+trapezoid lies on a bridge of the first exit, the loop of first exits may be
+replaced by any loop above it no two of whose loop arcs cover the curve and
+with no special trapezoid just above it (Theorem~\ref{nb:V} in
+Appendix~\ref{app:C}). Whether such a loop always exists was
+Problem~\ref{nb:K}. It does not: for an explicit $15$-gon no such loop exists
+in either direction, although the polygon has $\rho$-large squares
+(Proposition~\ref{ctr:fifteen}, computer-assisted; one step of its second
+part rests on an interval tracing program). Is there a condition on
+loops, or on the arcs of the curve of special trapezoids, that holds for
+every polygon in general position and gives a $\rho$-large square?
+
+\paragraph{E. Hubs.} For polygons in which several rooms meet at a hub of
+diameter less than $\rho$: is there a non-local inscribed square of side at
+least a constant times the least width of the necks at the hub? This is
+Problem~\ref{str:H} in Appendix~\ref{sec:structure}; for $H(m)$ and $P(m)$
+the square at the hub is non-local (Theorems~\ref{hub:H} and~\ref{hub:P}).
+
+\paragraph{F. The earlier conjectures.} The bound $S\ge\sqrt2\,r^*$ of
+\cite[Conjecture~1]{conj} holds on the polygons of this paper on which it was
+tested (Proposition~\ref{rs:table}); no search for a counterexample among
+the other polygons of this paper was made. It is not comparable with the gap
+conjecture as a statement: $r^*$ is not bounded below along polygons that
+approximate a Jordan curve (Section~\ref{sm:motivation}).

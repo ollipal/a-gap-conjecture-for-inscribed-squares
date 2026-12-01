@@ -1,0 +1,278 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS
+ROOM hept1: 7 vertices, 1 squares, 0 families, 1 cyclic, 1 cyclic of side >= rho/sqrt2, largest cyclic/rho 1.947840, rho in [1.085568858, 1.085677415], g = rho PROVED
+CORNER sq0 c0 on side 0 at (-0.554466,-1.040759); angle between L and the wall 7.888 deg (rendering of the exact direction)
+CORNER sq0 c1 on side 0 at (1.559754,-1.075996); angle between L and the wall 7.565 deg (rendering of the exact direction)
+CORNER sq0 c2 on side 3 at (1.594991,1.038225); angle between L and the wall 6.708 deg (rendering of the exact direction)
+CORNER sq0 c3 on side 4 at (-0.519229,1.073462); angle between L and the wall 6.961 deg (rendering of the exact direction)
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_4onM	large_f	large_b	phi_f	phi_b	Smax_cyc/rho	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	hept1_sq0_c0_w10_bigch1.7	15	13	0	13	7	0	9	9	4.19485	4.37879	2.82574	2.82574	3	1.0000132	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan1p	11	9	0	3	3	0	3	3	4.00047	4.00047	1.97511	1.94807	3	1.0000151	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_bigch1.9	15	13	0	13	7	0	9	9	4.45884	4.45884	2.81986	2.81986	3	1.0000115	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_chamber	15	7	0	7	1	0	1	1	4.04519	4.04519	1.95014	1.95014	3	1.0000015	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan5p	11	3	0	1	1	0	1	1	4.01434	4.01434	1.94871	1.94871	3	1.0000064	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan2p	11	9	0	5	3	0	4	4	4.00501	4.00501	2.01210	1.94829	3	1.0000040	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan1m	11	3	0	1	1	0	1	1	4.00211	4.00211	1.94815	1.94815	3	1.0000119	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan10p	11	3	0	1	1	0	1	1	4.02306	4.02306	1.94912	1.94912	3	1.0000016	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan5pch_x0.5	15	13	0	7	1	0	5	5	4.01436	4.01436	1.94872	1.94872	3	1.0000029	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan2m	11	3	0	1	1	0	1	1	4.01184	4.01184	1.94861	1.94861	3	1.0000021	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan10m	11	11	0	5	3	0	4	4	4.22966	4.22966	1.98521	1.95879	3	0.9999983	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan5mch_x0.5	15	21	0	11	5	0	9	9	4.08106	4.08106	1.95636	1.95178	3	1.0000057	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_tan5m	11	13	0	7	5	0	6	6	4.08106	4.08106	1.95637	1.95179	3	1.0000040	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_L3	11	11	0	5	3	0	4	4	3.86411	3.86411	2.00416	2.00416	3	1.0000085	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_L1ch_x0.5	15	13	0	7	1	0	3	2	3.82711	3.82711	2.00626	2.00626	3	1.0000078	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_L4ch	15	11	0	5	3	0	4	4	4.31553	5.21019	2.00415	1.96922	2	1.0000136	0.09990	true	in class	holds
+SKIP	hept1_sq0_c0_w10_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w10_L1big_x0.125	15	13	0	7	1	0	3	2	3.81317	3.81317	2.00507	2.00507	3	1.0000155	0.09990	true	in class	holds
+SKIP	hept1_sq0_c0_w10_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w10_bent2a	13	9	0	7	3	0	6	6	4.50123	4.50123	2.47034	1.97209	3	1.0000015	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_bent3	15	31	0	17	3	0	14	16	4.40176	4.40176	1.96712	1.96712	3	1.0000104	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w10_bentN	15	9	0	7	1	0	7	7	4.04519	4.04519	1.95014	1.95014	3	1.0000024	0.09990	true	in class	holds
+ROW	hept1_sq0_c0_w20_bigch1.7	15	11	0	11	7	0	9	9	4.19463	4.37850	2.82595	2.82595	3	1.0000061	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan1p	11	11	0	5	3	0	4	4	3.99768	3.99768	1.97469	1.94795	3	1.0000098	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_bigch1.9	15	11	0	11	7	0	9	9	4.45874	4.45874	2.82006	2.82006	3	1.0000016	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_chamber	15	7	0	7	1	0	1	1	4.01998	4.01998	1.94895	1.94895	3	1.0000181	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan2p	11	9	0	5	3	0	4	4	3.99994	3.99994	2.01123	1.94806	3	1.0000058	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan10p	11	3	0	1	1	0	1	1	4.00894	4.00894	1.94846	1.94846	3	1.0000104	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan5p	11	3	0	1	1	0	1	1	4.00460	4.00460	1.94827	1.94827	3	1.0000089	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan1m	11	3	0	1	1	0	1	1	3.99848	3.99848	1.94798	1.94798	3	1.0000119	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan2m	11	5	0	3	1	0	2	2	4.00333	4.00333	1.94820	1.94820	3	1.0000121	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan5pch_x0.5	15	13	0	7	1	0	6	6	4.00463	4.00463	1.94828	1.94828	3	1.0000026	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan5mch_x0.5	15	21	0	11	5	0	9	9	4.03798	4.03798	1.95433	1.94980	3	1.0000040	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan10m	11	9	0	3	3	0	3	3	4.11226	4.11226	1.98121	1.95324	3	1.0000023	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_tan5m	11	11	0	5	5	0	5	5	4.03799	4.03799	1.95433	1.94981	3	0.9999997	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_L3	11	9	0	3	3	0	3	3	3.88933	3.88933	2.00625	2.00625	3	1.0000157	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_L1ch_x0.5	15	13	0	7	1	0	3	2	3.82711	3.82711	2.00627	2.00627	3	0.9999976	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_L1big_x0.125	15	13	0	7	1	0	3	2	3.81316	3.81316	2.00509	2.00509	3	1.0000052	0.04995	true	in class	holds
+SKIP	hept1_sq0_c0_w20_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w20_bent2a	13	7	0	5	3	0	5	5	4.49743	4.49743	2.46916	1.97189	3	1.0000076	0.04995	true	in class	holds
+SKIP	hept1_sq0_c0_w20_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w20_L4ch	15	11	0	5	3	0	3	3	4.31652	5.20392	2.00630	1.96602	2	0.9999865	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_bent3	15	35	0	21	3	0	20	20	4.39786	4.39786	1.96695	1.96695	3	0.9999990	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w20_bentN	15	5	0	5	1	0	5	5	4.02003	4.02003	1.94898	1.94898	3	1.0000049	0.04995	true	in class	holds
+ROW	hept1_sq0_c0_w50_bigch1.7	15	13	0	13	7	0	9	9	4.19444	4.37826	2.82604	2.82604	3	1.0000153	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_chamber	15	9	0	9	1	0	1	1	4.00495	4.00495	1.94829	1.94829	3	1.0000023	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan1p	11	11	0	5	3	0	4	4	3.99602	3.99602	1.97445	1.94789	3	1.0000025	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan2p	11	9	0	5	3	0	4	4	3.99693	3.99693	2.01072	1.94793	3	1.0000003	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_bigch1.9	15	13	0	13	7	0	9	9	4.45863	4.45863	2.82015	2.82015	3	1.0000065	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan5p	11	3	0	1	1	0	1	1	3.99877	3.99877	1.94801	1.94801	3	1.0000059	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan10p	11	3	0	1	1	0	1	1	4.00047	4.00047	1.94806	1.94806	3	1.0000162	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan1m	11	3	0	1	1	0	1	1	3.99631	3.99631	1.94788	1.94788	3	1.0000119	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan2m	11	3	0	1	1	0	1	1	3.99825	3.99825	1.94797	1.94797	3	1.0000108	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan5mch_x0.5	15	21	0	11	5	0	9	9	4.01210	4.01210	1.95309	1.94861	3	1.0000102	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan5m	11	11	0	5	5	0	5	5	4.01210	4.01210	1.95309	1.94861	3	1.0000101	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan5pch_x0.5	15	13	0	7	1	0	6	6	3.99880	3.99880	1.94802	1.94802	3	0.9999995	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_L3	11	9	0	3	3	0	3	3	3.90455	3.90455	2.00753	2.00753	3	1.0000017	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_tan10m	11	9	0	3	3	0	3	3	4.04179	4.04179	1.97879	1.94996	3	1.0000138	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_L1ch_x0.5	15	13	0	7	1	0	3	2	3.82701	3.82701	2.00624	2.00624	3	1.0000146	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_L1big_x0.125	15	13	0	7	1	0	3	2	3.81311	3.81311	2.00507	2.00507	3	1.0000125	0.01998	true	in class	holds
+SKIP	hept1_sq0_c0_w50_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w50_L4ch	15	11	0	5	3	0	3	3	4.31697	5.18988	2.00753	1.96404	2	1.0000026	0.01998	true	in class	holds
+SKIP	hept1_sq0_c0_w50_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c0_w50_bent2a	13	7	0	5	3	0	5	5	4.49528	4.49528	2.46853	1.97183	3	0.9999812	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_bent3	15	31	0	17	3	0	17	17	4.39541	4.39541	1.96680	1.96680	3	1.0000179	0.01998	true	in class	holds
+ROW	hept1_sq0_c0_w50_bentN	15	5	0	5	1	0	5	5	4.00490	4.00490	1.94827	1.94827	3	1.0000156	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w10_bigch1.7	15	11	0	11	5	0	7	7	4.51391	4.22558	2.73595	2.73595	3	1.0000082	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan1p	11	3	0	1	1	0	1	1	4.97969	4.97969	1.94846	1.94846	3	1.0000123	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_bigch1.9	15	13	0	13	7	0	9	9	4.63959	4.63959	2.81557	2.81557	3	1.0000157	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_chamber	15	7	0	7	1	0	1	1	3.95022	3.95022	1.95210	1.95210	3	1.0000065	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan2p	11	5	0	3	1	0	2	2	4.96981	4.96981	1.94935	1.94935	3	1.0000079	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan5p	11	7	0	5	5	0	5	5	4.89430	4.89430	1.99160	1.95607	3	1.0000182	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan10p	11	5	0	3	3	0	3	3	4.78527	4.29806	1.98192	1.96528	3	1.0000078	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan5pch	15	9	0	7	5	0	5	5	4.30970	4.30970	1.99162	1.95610	3	1.0000066	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan1m	11	11	0	5	3	0	4	4	4.24668	4.24668	1.96428	1.96428	2	1.0000000	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan2m	11	11	0	5	3	0	4	4	4.50909	4.50909	1.98954	1.98954	2	1.0000103	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan5m	11	5	0	3	1	0	2	2	3.97718	3.97718	1.94954	1.94954	3	0.9999977	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan5mch_x0.5	15	13	0	7	1	0	5	5	3.97720	3.97720	1.94955	1.94955	3	0.9999931	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_tan10m	11	5	0	3	1	0	2	2	3.96938	3.96938	1.95025	1.95025	3	1.0000122	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_L1ch_x0.5	15	15	0	9	3	0	3	4	3.38227	3.39675	2.00133	2.00133	3	1.0000073	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_L4ch	15	7	0	5	3	0	3	3	5.70410	5.15081	2.00135	1.97783	3	1.0000018	0.09990	true	in class	holds
+SKIP	hept1_sq0_c1_w10_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w10_L3	11	5	0	3	3	0	3	3	4.34985	4.26689	2.00135	1.97783	3	0.9999993	0.09990	true	in class	holds
+SKIP	hept1_sq0_c1_w10_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w10_L1big_x0.125	15	17	0	9	3	0	3	4	3.38228	3.39675	2.00134	2.00134	3	1.0000062	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_bent2b	13	7	0	5	3	0	5	5	3.54656	3.92268	2.24918	1.99186	3	1.0000016	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_bentN	15	11	0	9	3	0	9	9	3.95026	4.07912	2.03534	1.95212	3	0.9999976	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w10_bent3ch	19	31	0	21	3	0	20	18	4.58207	3.84836	2.06508	2.06002	3	0.9999999	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w20_bigch1.7	15	9	0	9	5	0	7	7	4.51372	4.22461	2.73611	2.73611	3	1.0000111	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_bigch1.9	15	11	0	11	7	0	9	9	4.63932	4.63932	2.81574	2.81574	3	1.0000012	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan1p	11	5	0	3	1	0	2	2	4.98312	4.98312	1.94813	1.94813	3	1.0000169	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan2p	11	5	0	3	1	0	2	2	4.97796	4.97796	1.94859	1.94859	3	1.0000051	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_chamber	15	7	0	7	1	0	1	1	3.97252	3.97252	1.94995	1.94995	3	1.0000136	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan5p	11	7	0	5	5	0	5	5	4.93830	4.93830	1.99054	1.95194	3	1.0000116	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan10p	11	5	0	3	3	0	3	3	4.87702	4.29795	1.98156	1.95651	3	1.0000040	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan5pch	15	9	0	7	5	0	5	5	4.35380	4.35380	1.99056	1.95196	3	1.0000008	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan1m	11	9	0	3	3	0	3	3	4.24639	4.24639	1.96385	1.96385	2	1.0000000	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan2m	11	11	0	5	3	0	4	4	4.50839	4.50839	1.98868	1.98868	2	1.0000180	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan5m	11	5	0	3	1	0	2	2	3.98597	3.98597	1.94866	1.94866	3	1.0000156	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan5mch_x0.5	15	13	0	7	1	0	5	5	3.98604	3.98604	1.94869	1.94869	3	0.9999998	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_tan10m	11	3	0	1	1	0	1	1	3.98217	3.98217	1.94906	1.94906	3	1.0000005	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_L1ch_x0.5	15	15	0	9	3	0	5	6	3.40715	3.42121	2.00239	2.00239	3	1.0000172	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_L4ch	15	7	0	5	3	0	3	3	5.67980	5.14950	2.00243	1.97764	3	0.9999972	0.04995	true	in class	holds
+SKIP	hept1_sq0_c1_w20_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w20_L3	11	5	0	3	3	0	3	3	4.37526	4.26672	2.00240	1.97761	3	1.0000125	0.04995	true	in class	holds
+SKIP	hept1_sq0_c1_w20_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w20_bent3ch	19	27	0	17	3	0	15	15	4.58558	3.84636	2.06378	2.06125	3	1.0000113	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_bent2b	13	7	0	5	3	0	5	5	3.54975	3.91977	2.24828	1.99154	3	1.0000030	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_L1big_x0.125	15	15	0	9	3	0	5	6	3.40720	3.42127	2.00242	2.00242	3	1.0000018	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w20_bentN	15	7	0	7	3	0	7	7	3.97258	4.06305	2.02972	1.94997	3	0.9999999	0.04995	true	in class	holds
+ROW	hept1_sq0_c1_w50_bigch1.7	15	11	0	11	5	0	7	7	4.51360	4.22401	2.73620	2.73620	3	1.0000163	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan1p	11	5	0	3	1	0	2	2	4.98522	4.98522	1.94795	1.94795	3	1.0000118	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_bigch1.9	15	13	0	13	7	0	9	9	4.63907	4.63907	2.81579	2.81579	3	1.0000097	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan2p	11	5	0	3	1	0	2	2	4.98286	4.98286	1.94814	1.94814	3	1.0000007	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_chamber	15	9	0	9	1	0	1	1	3.98597	3.98597	1.94869	1.94869	3	1.0000015	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan5p	11	9	0	7	5	0	6	6	4.96475	4.96475	1.98993	1.94949	3	0.9999972	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan10p	11	5	0	3	3	0	3	3	4.93208	4.29789	1.98135	1.95130	3	1.0000003	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan1m	11	9	0	3	3	0	3	3	4.24622	4.24622	1.96360	1.96360	2	1.0000000	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan5pch	15	9	0	7	5	0	6	6	4.38025	4.38025	1.98992	1.94949	3	1.0000008	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan2m	11	9	0	3	3	0	3	3	4.50799	4.50799	1.98817	1.98817	2	1.0000178	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan5m	11	3	0	1	1	0	1	1	3.99135	3.99135	1.94817	1.94817	3	1.0000030	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan10m	11	3	0	1	1	0	1	1	3.98976	3.98976	1.94830	1.94830	3	1.0000133	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_tan5mch_x0.5	15	13	0	7	1	0	5	5	3.99129	3.99129	1.94814	1.94814	3	1.0000180	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_L1ch_x0.5	15	15	0	9	3	0	5	6	3.42214	3.43596	2.00306	2.00306	3	1.0000057	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_L4ch	15	7	0	5	3	0	4	4	5.66526	5.14874	2.00309	1.97754	3	0.9999895	0.01998	true	in class	holds
+SKIP	hept1_sq0_c1_w50_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w50_L3	11	7	0	5	3	0	4	4	4.39058	4.26670	2.00306	1.97751	3	1.0000042	0.01998	true	in class	holds
+SKIP	hept1_sq0_c1_w50_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c1_w50_bent2b	13	9	0	7	3	0	6	6	3.55164	3.91800	2.24774	1.99133	3	1.0000098	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_L1big_x0.125	15	15	0	9	3	0	5	6	3.42213	3.43594	2.00305	2.00305	3	1.0000106	0.01998	true	in class	holds
+ROW	hept1_sq0_c1_w50_bent3ch	19	25	0	15	3	0	14	14	4.58768	3.84516	2.06300	2.06199	3	1.0000172	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w10_chamber	15	7	0	7	1	0	1	1	3.94957	3.94957	1.95161	1.95161	3	1.0000033	0.09990	true	in class	holds
+ROW	hept1_sq0_c1_w50_bentN	15	7	0	7	3	0	7	7	3.98590	4.05349	2.02644	1.94866	3	1.0000182	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w10_bigch1.7	15	9	0	9	5	0	7	7	4.11586	4.34811	2.68234	2.68234	3	1.0000019	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan1p	11	5	0	3	1	0	2	2	3.98903	3.98903	1.94832	1.94832	3	1.0000031	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_bigch1.9	15	11	0	11	7	0	9	9	4.37923	4.37923	2.67984	2.67984	3	1.0000188	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan2p	11	5	0	3	1	0	2	2	3.98450	3.98450	1.94869	1.94869	3	1.0000073	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan5p	11	3	0	1	1	0	1	1	3.97554	3.97554	1.94944	1.94944	3	1.0000082	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan10p	11	5	0	3	1	0	2	2	3.96765	3.96765	1.95008	1.95008	3	1.0000148	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan1m	11	3	0	1	1	0	1	1	4.97834	4.97834	1.94847	1.94847	3	1.0000156	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan2m	11	5	0	3	1	0	2	2	4.96715	4.96715	1.94940	1.94940	3	1.0000183	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan5m	11	7	0	5	5	0	5	5	4.85053	4.85053	1.99335	1.95879	3	1.0000122	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan5pch	15	13	0	7	1	0	6	6	3.97551	3.97551	1.94942	1.94942	3	1.0000148	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_L3	11	5	0	3	3	0	3	3	4.23517	4.26863	1.99956	1.99956	3	1.0000152	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan10m	11	5	0	3	3	0	3	3	4.26964	4.83628	1.98250	1.95920	3	0.9999912	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_tan5mch	15	9	0	7	5	0	5	5	4.25549	4.25549	1.99335	1.95878	3	1.0000142	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_L1ch_x0.5	15	15	0	9	3	0	4	3	3.30119	3.39679	1.99958	1.99958	3	1.0000082	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_L1big_x0.125	15	17	0	11	3	0	4	3	3.30116	3.39676	1.99956	1.99956	3	1.0000173	0.09990	true	in class	holds
+SKIP	hept1_sq0_c2_w10_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w10_bent3	15	27	0	17	3	0	17	17	3.70968	4.14951	2.04401	1.97838	3	1.0000071	0.09990	true	in class	holds
+SKIP	hept1_sq0_c2_w10_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w10_bentN	15	9	0	7	1	0	7	7	3.94957	3.94957	1.95161	1.95161	3	1.0000017	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w10_bent2a	13	9	0	7	3	0	6	6	4.01669	3.62472	2.23081	1.98589	3	0.9999923	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w20_bigch1.7	15	9	0	9	5	0	7	7	4.11563	4.35060	2.68241	2.68241	3	1.0000061	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w10_L4ch	15	7	0	5	3	0	3	3	5.10876	5.67143	1.99956	1.97728	3	1.0000174	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan1p	11	5	0	3	1	0	2	2	3.99198	3.99198	1.94809	1.94809	3	0.9999990	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_chamber	15	9	0	9	1	0	1	1	3.97223	3.97223	1.94972	1.94972	3	1.0000025	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan2p	11	5	0	3	1	0	2	2	3.98966	3.98966	1.94824	1.94824	3	1.0000147	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan5p	11	5	0	3	1	0	2	2	3.98518	3.98518	1.94862	1.94862	3	1.0000130	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_bigch1.9	15	11	0	11	7	0	9	9	4.37917	4.37917	2.67993	2.67993	3	1.0000084	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan10p	11	5	0	3	1	0	2	2	3.98130	3.98130	1.94897	1.94897	3	1.0000010	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan1m	11	3	0	1	1	0	1	1	4.98238	4.98238	1.94814	1.94814	3	1.0000154	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan5pch	15	13	0	7	1	0	6	6	3.98517	3.98517	1.94862	1.94862	3	1.0000156	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan2m	11	3	0	1	1	0	1	1	4.97693	4.97693	1.94860	1.94860	3	1.0000188	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan5m	11	7	0	5	5	0	5	5	4.91813	4.91813	1.99232	1.95334	3	0.9999949	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan10m	11	5	0	3	3	0	3	3	4.26508	4.90627	1.98211	1.95349	3	1.0000092	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_L3	11	5	0	3	3	0	3	3	4.23209	4.29433	2.00065	2.00065	3	1.0000082	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_L1ch_x0.5	15	15	0	9	3	0	5	4	3.32605	3.42131	2.00068	2.00068	3	0.9999945	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_L1big_x0.125	15	17	0	11	3	0	5	4	3.32603	3.42129	2.00067	2.00067	3	1.0000002	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_tan5mch	15	9	0	7	5	0	5	5	4.32305	4.32305	1.99228	1.95330	3	1.0000140	0.04995	true	in class	holds
+SKIP	hept1_sq0_c2_w20_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w20_bent3	15	23	0	13	3	0	13	13	3.71264	4.15153	2.04312	1.97817	3	0.9999850	0.04995	true	in class	holds
+SKIP	hept1_sq0_c2_w20_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w20_bentN	15	7	0	7	1	0	5	5	3.97224	3.97224	1.94973	1.94973	3	0.9999988	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w20_L4ch	15	7	0	5	3	0	3	3	5.10814	5.69704	2.00068	1.97719	3	0.9999930	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w50_chamber	15	9	0	9	1	0	1	1	3.98584	3.98584	1.94859	1.94859	3	1.0000002	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w20_bent2a	13	9	0	7	3	0	6	6	4.01421	3.62742	2.22998	1.98563	3	1.0000032	0.04995	true	in class	holds
+ROW	hept1_sq0_c2_w50_bigch1.7	15	9	0	9	5	0	7	7	4.11550	4.35211	2.68245	2.68245	3	1.0000054	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan1p	11	5	0	3	1	0	2	2	3.99369	3.99369	1.94792	1.94792	3	1.0000109	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan2p	11	5	0	3	1	0	2	2	3.99278	3.99278	1.94799	1.94799	3	1.0000123	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_bigch1.9	15	11	0	11	7	0	9	9	4.37909	4.37909	2.67996	2.67996	3	1.0000113	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan5p	11	5	0	3	1	0	2	2	3.99104	3.99104	1.94816	1.94816	3	0.9999996	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan10p	11	5	0	3	1	0	2	2	3.98946	3.98946	1.94829	1.94829	3	1.0000019	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan2m	11	3	0	1	1	0	1	1	4.98280	4.98280	1.94812	1.94812	3	1.0000187	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan1m	11	3	0	1	1	0	1	1	4.98480	4.98480	1.94794	1.94794	3	1.0000153	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan5pch	15	13	0	7	1	0	6	6	3.99100	3.99100	1.94814	1.94814	3	1.0000097	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan5m	11	7	0	5	5	0	5	5	4.95861	4.95861	1.99167	1.95004	3	0.9999996	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan10m	11	5	0	3	3	0	3	3	4.26245	4.94839	1.98192	1.95012	3	0.9999956	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_L1ch_x0.5	15	15	0	9	3	0	5	4	3.34086	3.43593	2.00128	2.00128	3	1.0000167	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_L3	11	5	0	3	3	0	3	3	4.23020	4.30971	2.00129	2.00129	3	1.0000137	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_tan5mch	15	9	0	7	5	0	6	6	4.36359	4.36359	1.99164	1.95001	3	1.0000139	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_L1big_x0.125	15	17	0	11	3	0	6	4	3.34089	3.43596	2.00130	2.00130	3	1.0000081	0.01998	true	in class	holds
+SKIP	hept1_sq0_c2_w50_bent2b	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w50_bent3	15	27	0	17	3	0	17	17	3.71429	4.15260	2.04252	1.97797	3	1.0000059	0.01998	true	in class	holds
+SKIP	hept1_sq0_c2_w50_bent3ch	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c2_w50_bentN	15	7	0	7	1	0	6	6	3.98578	3.98578	1.94857	1.94857	3	1.0000154	0.01998	true	in class	holds
+ROW	hept1_sq0_c2_w50_L4ch	15	7	0	5	3	0	3	3	5.10764	5.71226	2.00131	1.97708	3	1.0000048	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w10_bigch1.7	15	11	0	11	7	0	9	9	4.31229	4.31229	2.67036	1.98133	3	1.0000097	0.09990	true	in class	holds
+ROW	hept1_sq0_c2_w50_bent2a	13	7	0	5	3	0	5	5	4.01273	3.62904	2.22947	1.98547	3	1.0000098	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan1p	11	3	0	1	1	0	1	1	4.00306	4.00306	1.94816	1.94816	3	1.0000109	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_chamber	15	7	0	7	1	0	1	1	4.04406	4.04406	1.94985	1.94985	3	1.0000039	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_bigch1.9	15	11	0	11	7	0	9	9	4.56089	4.56089	2.67275	2.67275	3	1.0000005	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan2p	11	5	0	3	1	0	2	2	4.01458	4.01458	1.94864	1.94864	3	1.0000045	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan5pch_x0.5	15	21	0	11	5	0	9	9	4.11929	4.11929	1.96284	1.95295	3	1.0000015	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan10p	11	9	0	3	3	0	3	3	4.15481	4.15481	1.98926	1.95440	3	1.0000093	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan1m	11	5	0	3	1	0	2	2	4.00101	4.00101	1.94807	1.94807	3	1.0000106	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan5p	11	11	0	5	5	0	5	5	4.11924	4.11924	1.96281	1.95293	3	1.0000127	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan5m	11	5	0	3	1	0	2	2	4.01537	4.01537	1.94866	1.94866	3	1.0000141	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan5mch	15	13	0	7	1	0	5	5	4.01539	4.01539	1.94866	1.94866	3	1.0000100	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan10m	11	5	0	3	1	0	2	2	4.02904	4.02904	1.94902	1.94902	3	1.0000101	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_L3	11	11	0	5	3	0	4	4	3.80229	3.80229	1.99756	1.99756	3	1.0000100	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_L4ch	15	11	0	5	3	0	3	3	5.05817	4.33665	1.99756	1.96679	2	1.0000082	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_tan2m	11	5	0	3	1	0	2	2	4.00585	4.00585	1.94829	1.94829	3	0.9999980	0.09990	true	in class	holds
+SKIP	hept1_sq0_c3_w10_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w10_L1ch_x0.5	15	13	0	7	1	0	1	2	3.87607	3.87607	1.99653	1.99653	3	1.0000147	0.09990	true	in class	holds
+SKIP	hept1_sq0_c3_w10_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w10_L1big_x0.125	15	13	0	7	1	0	1	2	3.86365	3.86365	1.99707	1.99707	3	1.0000109	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_bent3ch_x0.25	19	43	0	25	3	0	21	21	4.39331	4.39331	1.96420	1.96420	3	1.0000011	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_bentN	15	13	0	11	3	0	9	9	4.04408	4.04408	2.28468	1.94986	3	0.9999997	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w10_bent2b	13	7	0	5	3	0	5	5	4.49110	4.49110	2.48794	1.96819	3	1.0000056	0.09990	true	in class	holds
+ROW	hept1_sq0_c3_w20_bigch1.7	15	13	0	13	7	0	9	9	4.31250	4.31250	2.67040	1.98132	3	1.0000120	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_bigch1.9	15	13	0	13	7	0	9	9	4.56045	4.56045	2.67278	2.67278	3	1.0000029	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan1p	11	3	0	1	1	0	1	1	3.99896	3.99896	1.94799	1.94799	3	1.0000114	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan2p	11	3	0	1	1	0	1	1	4.00474	4.00474	1.94824	1.94824	3	1.0000037	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_chamber	15	9	0	9	1	0	1	1	4.01947	4.01947	1.94884	1.94884	3	1.0000033	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan5p	11	11	0	5	5	0	5	5	4.05708	4.05708	1.96080	1.95040	3	1.0000005	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan10p	11	9	0	3	3	0	3	3	4.07482	4.07482	1.98527	1.95112	3	1.0000048	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan5pch_x0.5	15	21	0	11	5	0	9	9	4.05704	4.05704	1.96078	1.95038	3	1.0000090	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan1m	11	5	0	3	1	0	2	2	3.99791	3.99791	1.94793	1.94793	3	1.0000169	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan5m	11	5	0	3	1	0	2	2	4.00513	4.00513	1.94824	1.94824	3	1.0000101	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan10m	11	5	0	3	1	0	2	2	4.01608	4.01608	1.94842	1.94842	3	1.0000085	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_L3	11	9	0	3	3	0	3	3	3.82731	3.82731	1.99967	1.99967	3	0.9999971	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_tan5mch	15	13	0	7	1	0	6	6	4.00516	4.00516	1.94826	1.94826	3	1.0000012	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_L4ch	15	11	0	5	3	0	3	3	5.08379	4.33830	1.99966	1.96390	2	0.9999995	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_L1ch_x0.5	15	13	0	7	1	0	2	3	3.87611	3.87611	1.99658	1.99658	3	0.9999935	0.04995	true	in class	holds
+SKIP	hept1_sq0_c3_w20_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w20_tan2m	11	5	0	3	1	0	2	2	4.00033	4.00033	1.94805	1.94805	3	1.0000097	0.04995	true	in class	holds
+SKIP	hept1_sq0_c3_w20_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w20_L1big_x0.125	15	13	0	7	1	0	1	2	3.86362	3.86362	1.99708	1.99708	3	1.0000097	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_bentN	15	7	0	7	3	0	7	7	4.01942	4.01942	2.27607	1.94882	3	1.0000157	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_bent3ch_x0.25	19	47	0	29	3	0	25	25	4.38981	4.38981	1.96402	1.96402	3	1.0000169	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w20_bent2b	13	9	0	7	3	0	6	6	4.48778	4.48778	2.48700	1.96804	3	1.0000145	0.04995	true	in class	holds
+ROW	hept1_sq0_c3_w50_chamber	15	7	0	7	1	0	1	1	4.00470	4.00470	1.94823	1.94823	3	1.0000091	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_bigch1.7	15	11	0	11	7	0	9	9	4.31266	4.31266	2.67046	1.98133	3	1.0000032	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan1p	11	3	0	1	1	0	1	1	3.99650	3.99650	1.94788	1.94788	3	1.0000117	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan2p	11	3	0	1	1	0	1	1	3.99883	3.99883	1.94800	1.94800	3	1.0000032	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan5p	11	11	0	5	5	0	5	5	4.01977	4.01977	1.95958	1.94886	3	1.0000003	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_bigch1.9	15	11	0	11	7	0	9	9	4.56022	4.56022	2.67283	2.67283	3	0.9999965	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan5pch_x0.5	15	21	0	11	5	0	9	9	4.01977	4.01977	1.95958	1.94886	3	0.9999999	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan10p	11	9	0	3	3	0	3	3	4.02684	4.02684	1.98286	1.94914	3	1.0000077	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan5m	11	5	0	3	1	0	2	2	3.99901	3.99901	1.94801	1.94801	3	1.0000006	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan1m	11	5	0	3	1	0	2	2	3.99617	3.99617	1.94791	1.94791	3	0.9999905	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan5mch	15	13	0	7	1	0	6	6	3.99895	3.99895	1.94798	1.94798	3	1.0000159	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_tan10m	11	5	0	3	1	0	2	2	4.00831	4.00831	1.94806	1.94806	3	1.0000074	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_L3	11	9	0	3	3	0	3	3	3.84228	3.84228	2.00091	2.00091	3	1.0000023	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_L1ch_x0.5	15	13	0	7	1	0	2	3	3.87601	3.87601	1.99654	1.99654	3	1.0000147	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_L4ch	15	11	0	5	3	0	3	3	5.09911	4.33924	2.00090	1.96214	2	1.0000050	0.01998	true	in class	holds
+SKIP	hept1_sq0_c3_w50_bent2a	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w50_L1big_x0.125	15	13	0	7	1	0	2	3	3.86364	3.86364	1.99710	1.99710	3	0.9999992	0.01998	true	in class	holds
+SKIP	hept1_sq0_c3_w50_bent3	no simple attachment (edge too short, corridor under 0.115 degrees, or collision)
+ROW	hept1_sq0_c3_w50_tan2m	11	5	0	3	1	0	2	2	3.99707	3.99707	1.94792	1.94792	3	1.0000050	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_bent2b	13	9	0	7	3	0	6	6	4.48585	4.48585	2.48648	1.96798	3	1.0000060	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_bentN	15	7	0	7	3	0	7	7	4.00471	4.00471	2.27098	1.94823	3	1.0000071	0.01998	true	in class	holds
+ROW	hept1_sq0_c3_w50_bent3ch_x0.25	19	49	0	29	3	0	25	25	4.38777	4.38777	1.96395	1.96395	3	1.0000142	0.01998	true	in class	holds
+DONE 264 polygons

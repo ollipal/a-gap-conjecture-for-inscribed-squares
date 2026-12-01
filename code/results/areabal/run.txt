@@ -1,0 +1,304 @@
+VALIDATION (V1) (12 straight paths of squares between 4 rational squares: sum (-1)^k int lambda = 0 and sum (-1)^k int y dx = 2 [w_x w_y], exactly): PASS
+VALIDATION (V2) (triangle (0,0),(6,0),(2,3), homothety family in closed form: Area 9; piece 0 integrals 0,0,0,0; piece 1 integrals -9,-9,0,0 (free, next, opposite, previous); trace (10/3,2)->(5,3)->(6,0); L = -3; T(start) = 6 = -3 mod 9; T(end) = 0; M = -1): got Area 9, pieces 2, piece integrals Some(["0", "0", "0", "0"]) / Some(["-9", "-9", "0", "0"]), L -3, T0 6, T1 0, M -1 -> PASS
+VALIDATION (V3) (pent2 as in results/tracegap/run.txt: 1 square; outward paths of 6, 6, 7, 7 pieces, RETURN to Q relabelled, trace outside): got pieces [6, 6, 7, 7] -> PASS
+VALIDATION (V4) (vertex ends of the curve of triples at the triangle (0,0),(6,0),(2,3), angles 56.3, 36.9, 86.8 degrees: expected 2, 6, 2 squares-with-a-free-corner rays): got [2, 6, 2] -> PASS
+VALIDATION ALL PASS
+POLYGON triangle: 3 vertices, Area = 9 = 9.000000, 3 inscribed squares, 0 sliding families, rho in [1.232408, 1.233641] (PROVED enclosure), Area/rho^2 = 5.9256
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	triangle	0	1.698744	cyclic	yes	yes	yes	0.419354839	0.419354839	0.161290323	0.337149,0.013528,0.000000,0.162331	117/31
+ TAU	triangle	1	1.698320	cyclic	yes	yes	yes	0.418604651	0.418604651	0.162790698	0.324500,0.000000,0.013521,0.175230	162/43
+ TAU	triangle	2	1.622839	cyclic	yes	yes	yes	0.666666667	0.333333333	0.333333333	0.000000,0.296296,0.111111,0.148148	6
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	triangle	0	0	out	2	RETURN	square #2 corner 1	yes	yes	+1.086021505	0.419354839	0.333333333	1	HOLDS (exact)	ok	ok	free,0,0,1	+0.086021505	+0.509730	1.6228..2.7716
+ PATH	triangle	0	0	in	1	ZERO-SIDE	vertex end at (2.000000,3.000000)	yes	yes	+0.419354839	0.419354839	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.419354839	+2.484935	0.0000..1.6987
+ PATH	triangle	0	1	out	2	RETURN	square #1 corner 1	yes	yes	-0.000750188	0.580645161	0.581395349	0	HOLDS (exact)	ok	ok	0,free,0,0	-0.000750188	-0.004445	1.6983..1.7554
+ PATH	triangle	0	1	in	1	ZERO-SIDE	vertex end at (0.000000,0.000000)	yes	yes	+0.580645161	0.580645161	0.000000000	0	HOLDS (exact)	ok	ok	0,free,1,1	+0.580645161	+3.440679	0.0000..1.6987
+ PATH	triangle	0	2	out	2	RETURN	square #2 corner 3	yes	yes	+1.086021505	0.419354839	0.333333333	1	HOLDS (exact)	ok	ok	0,0,free,1	+0.086021505	+0.509730	1.6228..2.0865
+ PATH	triangle	0	2	in	1	RETURN	square #1 corner 2	yes	yes	+0.000750188	0.419354839	0.418604651	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.000750188	+0.004445	1.6979..1.6987
+ PATH	triangle	0	3	out	2	RETURN	square #1 corner 3	yes	yes	-0.000750188	0.580645161	0.581395349	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.000750188	-0.004445	1.6983..1.7388
+ PATH	triangle	0	3	in	1	RETURN	square #2 corner 0	yes	yes	+0.913978495	0.580645161	0.666666667	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.913978495	+5.415884	1.5842..1.6987
+ FOUR	triangle	square 0: the four outward lobes: sum of signed R1 areas / Area = 22/129 (0.170542636; integer: false); sum of |R1| / Area = 0.173543386 (integer: false); sum of |R1| / rho^2 = 1.0284
+ PATH	triangle	1	0	out	2	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	+1.418604651	0.418604651	0.000000000	1	HOLDS (exact)	ok	ok	free,0,0,1	+0.418604651	+2.480490	0.0000..2.9211
+ PATH	triangle	1	0	in	1	ZERO-SIDE	vertex end at (2.000000,3.000000)	yes	yes	+0.418604651	0.418604651	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.418604651	+2.480490	0.0000..1.6983
+ PATH	triangle	1	1	out	2	RETURN	square #0 corner 1	yes	yes	+1.000750188	0.581395349	0.580645161	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.000750188	+0.004445	1.6983..1.7554
+ PATH	triangle	1	1	in	1	RETURN	square #2 corner 1	yes	yes	+0.248062016	0.581395349	0.333333333	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.248062016	+1.469920	1.4830..1.6983
+ PATH	triangle	1	2	out	2	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	-0.581395349	0.418604651	0.000000000	-1	HOLDS (exact)	ok	ok	0,0,free,0	-0.581395349	-3.445125	0.0000..2.4590
+ PATH	triangle	1	2	in	1	RETURN	square #0 corner 2	yes	yes	+0.999249812	0.418604651	0.419354839	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.999249812	+5.921169	1.6979..1.6987
+ PATH	triangle	1	3	out	2	RETURN	square #0 corner 3	yes	yes	+1.000750188	0.581395349	0.580645161	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.000750188	+0.004445	1.6983..1.7388
+ PATH	triangle	1	3	in	1	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	+0.581395349	0.581395349	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.581395349	+3.445125	0.0000..1.6983
+ PATH	triangle	2	0	out	2	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	+1.666666667	0.666666667	0.000000000	1	HOLDS (exact)	ok	ok	free,0,0,1	+0.666666667	+3.950410	0.0000..2.9508
+ PATH	triangle	2	0	in	1	RETURN	square #0 corner 3	yes	yes	+0.086021505	0.666666667	0.580645161	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.086021505	+0.509730	1.5842..1.6987
+ PATH	triangle	2	1	out	2	RETURN	square #0 corner 0	yes	yes	-0.086021505	0.333333333	0.419354839	0	HOLDS (exact)	ok	ok	-1,free,0,0	-0.086021505	-0.509730	1.6228..2.7716
+ PATH	triangle	2	1	in	1	RETURN	square #1 corner 1	yes	yes	+0.751937984	0.333333333	0.581395349	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.751937984	+4.455695	1.4830..1.6983
+ PATH	triangle	2	2	out	2	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	-0.333333333	0.666666667	0.000000000	-1	HOLDS (exact)	ok	ok	0,0,free,0	-0.333333333	-1.975205	0.0000..2.4343
+ PATH	triangle	2	2	in	1	ZERO-SIDE	vertex end at (0.000000,0.000000)	yes	yes	+0.666666667	0.666666667	0.000000000	0	HOLDS (exact)	ok	ok	0,0,free,1	+0.666666667	+3.950410	0.0000..1.6228
+ PATH	triangle	2	3	out	2	RETURN	square #0 corner 2	yes	yes	-0.086021505	0.333333333	0.419354839	0	HOLDS (exact)	ok	ok	-1,0,0,free	-0.086021505	-0.509730	1.6228..2.0865
+ PATH	triangle	2	3	in	1	ZERO-SIDE	vertex end at (6.000000,0.000000)	yes	yes	+0.333333333	0.333333333	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.333333333	+1.975205	0.0000..1.6228
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ END	triangle	0	2,2,0	1	RETURN	square #0 corner 1	inside	yes	+0.419354839	0.580645161	1	HOLDS (exact)	ok	ok	1.6987
+ END	triangle	0	2,0,0	1	RETURN	square #2 corner 2	inside	yes	+0.333333333	0.666666667	1	HOLDS (exact)	ok	ok	1.6228
+ END	triangle	1	1,0,0	2	RETURN	square #2 corner 2	outside	yes	+1.333333333	0.666666667	2	HOLDS (exact)	ok	ok	2.4343
+ END	triangle	1	0,1,0	2	RETURN	square #2 corner 0	outside	yes	-0.666666667	0.666666667	0	HOLDS (exact)	ok	ok	2.9508
+ END	triangle	1	1,1,0	2	RETURN	square #1 corner 0	outside	yes	-0.418604651	0.418604651	0	HOLDS (exact)	ok	ok	2.9211
+ END	triangle	1	0,0,1	1	RETURN	square #2 corner 3	inside	yes	+0.666666667	0.333333333	1	HOLDS (exact)	ok	ok	1.6228
+ END	triangle	1	1,0,1	2	RETURN	square #1 corner 2	outside	yes	+1.581395349	0.418604651	2	HOLDS (exact)	ok	ok	2.4590
+ END	triangle	1	0,1,1	1	RETURN	square #1 corner 3	inside	yes	+0.418604651	0.581395349	1	HOLDS (exact)	ok	ok	1.6983
+ END	triangle	2	1,1,2	1	RETURN	square #1 corner 0	inside	yes	+0.581395349	0.418604651	1	HOLDS (exact)	ok	ok	1.6983
+ END	triangle	2	1,2,2	1	RETURN	square #0 corner 0	inside	yes	+0.580645161	0.419354839	1	HOLDS (exact)	ok	ok	1.6987
+ ENDS	triangle	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [2, 6, 2], total 10
+POLYGON pent2: 5 vertices, Area = 247421/40000 = 6.185525, 1 inscribed squares, 0 sliding families, rho in [1.043256, 1.044299] (PROVED enclosure), Area/rho^2 = 5.6832
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	pent2	0	1.724787	cyclic	yes	yes	yes	0.680381654	0.319618346	0.360763307	0.000000,0.321310,0.057893,0.097346	2279500464934021/541639744040000
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	pent2	0	0	out	6	RETURN	Q relabelled, arrives at corner 1	yes	yes	+1.360763307	0.680381654	0.319618346	1	HOLDS (exact)	ok	ok	free,0,0,1	+0.360763307	+2.050300	1.7248..2.3313
+ PATH	pent2	0	0	in	4	RETURN	Q relabelled, arrives at corner 3	yes	yes	+0.360763307	0.680381654	0.319618346	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.360763307	+2.050300	1.1134..1.7248
+ PATH	pent2	0	1	out	6	RETURN	Q relabelled, arrives at corner 0	yes	yes	-0.360763307	0.319618346	0.680381654	0	HOLDS (exact)	ok	ok	-1,free,0,0	-0.360763307	-2.050300	1.7248..2.3313
+ PATH	pent2	0	1	in	4	RETURN	Q relabelled, arrives at corner 2	yes	yes	+0.639236693	0.319618346	0.680381654	1	HOLDS (exact)	ok	ok	0,free,0,1	+0.639236693	+3.632928	1.4363..1.7248
+ PATH	pent2	0	2	out	7	RETURN	Q relabelled, arrives at corner 3	yes	yes	+1.360763307	0.680381654	0.319618346	1	HOLDS (exact)	ok	ok	0,0,free,1	+0.360763307	+2.050300	1.7248..2.1475
+ PATH	pent2	0	2	in	4	RETURN	Q relabelled, arrives at corner 1	yes	yes	+0.360763307	0.680381654	0.319618346	0	HOLDS (exact)	ok	ok	-1,0,free,0	+0.360763307	+2.050300	1.4363..1.7248
+ PATH	pent2	0	3	out	7	RETURN	Q relabelled, arrives at corner 2	yes	yes	-0.360763307	0.319618346	0.680381654	0	HOLDS (exact)	ok	ok	-1,0,0,free	-0.360763307	-2.050300	1.7248..2.1475
+ PATH	pent2	0	3	in	4	RETURN	Q relabelled, arrives at corner 0	yes	yes	+0.639236693	0.319618346	0.680381654	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.639236693	+3.632928	1.1134..1.7248
+ FOUR	pent2	square 0: the four outward lobes: sum of signed R1 areas / Area = 0 (0.000000000; integer: true); sum of |R1| / Area = 1.443053229 (integer: false); sum of |R1| / rho^2 = 8.2012
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ ENDS	pent2	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [0, 0, 0, 0, 0], total 0
+POLYGON hept1: 7 vertices, Area = 28191/2000 = 14.095500, 1 inscribed squares, 0 sliding families, rho in [1.085261, 1.086346] (PROVED enclosure), Area/rho^2 = 11.9677
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	hept1	0	1.948392	cyclic	yes	yes	yes	0.837008053	0.162991947	0.325983895	0.000000,0.265508,0.004389,0.412897	26545582169/2249998000
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	hept1	0	0	out	10	RETURN	Q relabelled, arrives at corner 1	yes	yes	+1.674016105	0.837008053	0.162991947	1	HOLDS (exact)	ok	ok	free,0,0,1	+0.674016105	+8.066448	1.9087..2.8317
+ PATH	hept1	0	0	in	5	RETURN	Q relabelled, arrives at corner 3	yes	yes	+0.674016105	0.837008053	0.162991947	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.674016105	+8.066448	1.3491..1.9484
+ PATH	hept1	0	1	out	10	RETURN	Q relabelled, arrives at corner 0	yes	yes	-0.674016105	0.162991947	0.837008053	0	HOLDS (exact)	ok	ok	-1,free,0,0	-0.674016105	-8.066448	1.9087..2.8317
+ PATH	hept1	0	1	in	7	RETURN	Q relabelled, arrives at corner 2	yes	yes	+0.325983895	0.162991947	0.837008053	1	HOLDS (exact)	ok	ok	0,free,0,1	+0.325983895	+3.901290	1.2554..1.9484
+ PATH	hept1	0	2	out	11	RETURN	Q relabelled, arrives at corner 3	yes	yes	+1.674016105	0.837008053	0.162991947	1	HOLDS (exact)	ok	ok	0,0,free,1	+0.674016105	+8.066448	1.9213..2.6876
+ PATH	hept1	0	2	in	7	RETURN	Q relabelled, arrives at corner 1	yes	yes	+0.674016105	0.837008053	0.162991947	0	HOLDS (exact)	ok	ok	-1,0,free,0	+0.674016105	+8.066448	1.2554..1.9484
+ PATH	hept1	0	3	out	11	RETURN	Q relabelled, arrives at corner 2	yes	yes	-0.674016105	0.162991947	0.837008053	0	HOLDS (exact)	ok	ok	-1,0,0,free	-0.674016105	-8.066448	1.9213..2.6876
+ PATH	hept1	0	3	in	5	RETURN	Q relabelled, arrives at corner 0	yes	yes	+0.325983895	0.162991947	0.837008053	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.325983895	+3.901290	1.3491..1.9484
+ FOUR	hept1	square 0: the four outward lobes: sum of signed R1 areas / Area = 0 (0.000000000; integer: true); sum of |R1| / Area = 2.696064422 (integer: false); sum of |R1| / rho^2 = 32.2658
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ ENDS	hept1	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [0, 0, 0, 0, 0, 0, 0], total 0
+POLYGON nonarrow_26b: 26 vertices, Area = 16641257633027/1000000000000 = 16.641258, 3 inscribed squares, 0 sliding families, rho in [1.241547, 1.242789] (PROVED enclosure), Area/rho^2 = 10.7959
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	nonarrow_26b	0	1.086279	cyclic	yes	yes	yes	0.814405191	0.185594809	0.371189617	0.041927,0.344789,0.089018,0.414966	13.552726608805~
+ TAU	nonarrow_26b	1	1.073998	cyclic	yes	yes	yes	0.945209173	0.054790827	0.109581654	0.000000,0.012087,0.001369,0.879701	15.729469367877~
+ TAU	nonarrow_26b	2	1.060339	cyclic	yes	yes	yes	0.949227818	0.050772182	0.101544365	0.000000,0.171523,0.998701,0.725633	15.796344666470~
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	nonarrow_26b	0	0	out	50	RETURN	square #1 corner 1	yes	no	+1.759614365	0.814405191	0.054790827	1	HOLDS (exact)	ok	ok	free,0,0,1	-	-	1.0740..4.3961
+ PATH	nonarrow_26b	0	0	in	14	RETURN	square #2 corner 0	yes	yes	+0.865177374	0.814405191	0.949227818	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.865177374	+9.340384	1.0446..2.0577
+ PATH	nonarrow_26b	0	1	out	41	RETURN	square #2 corner 1	yes	no	+1.134822626	0.185594809	0.050772182	1	HOLDS (exact)	ok	ok	0,free,0,0	-	-	1.0603..4.0403
+ PATH	nonarrow_26b	0	1	in	43	RETURN	Q relabelled, arrives at corner 2	yes	no	+0.371189617	0.185594809	0.814405191	1	HOLDS (exact)	ok	ok	0,free,0,1	-	-	0.7626..2.2206
+ PATH	nonarrow_26b	0	2	out	20	RETURN	square #2 corner 2	yes	yes	-0.134822626	0.814405191	0.949227818	0	HOLDS (exact)	ok	ok	0,0,free,0	-0.134822626	-1.455534	1.0603..2.9523
+ PATH	nonarrow_26b	0	2	in	43	RETURN	Q relabelled, arrives at corner 1	yes	no	+0.628810383	0.814405191	0.185594809	0	HOLDS (exact)	ok	ok	-1,0,free,0	-	-	0.7626..2.2206
+ PATH	nonarrow_26b	0	3	out	71	RETURN	square #1 corner 2	yes	no	-0.759614365	0.185594809	0.945209173	0	HOLDS (exact)	ok	ok	-1,0,0,free	-	-	1.0740..2.9050
+ PATH	nonarrow_26b	0	3	in	15	RETURN	square #2 corner 3	yes	yes	+0.134822626	0.185594809	0.050772182	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.134822626	+1.455534	1.0444..1.4988
+ PATH	nonarrow_26b	1	0	out	3	RETURN	square #2 corner 0	yes	yes	-0.004018645	0.945209173	0.949227818	0	HOLDS (exact)	ok	ok	free,0,0,0	-0.004018645	-0.043385	1.0603..1.1019
+ PATH	nonarrow_26b	1	0	in	4	RETURN	Q relabelled, arrives at corner 3	yes	yes	+0.890418346	0.945209173	0.054790827	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.890418346	+9.612884	0.7720..1.0740
+ PATH	nonarrow_26b	1	1	out	50	RETURN	square #0 corner 0	yes	no	-0.759614365	0.054790827	0.814405191	0	HOLDS (exact)	ok	ok	-1,free,0,0	-	-	1.0740..4.3961
+ PATH	nonarrow_26b	1	1	in	3	RETURN	square #2 corner 1	yes	yes	+0.004018645	0.054790827	0.050772182	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.004018645	+0.043385	1.0342..1.0740
+ PATH	nonarrow_26b	1	2	out	71	RETURN	square #0 corner 3	yes	no	+1.759614365	0.945209173	0.185594809	1	HOLDS (exact)	ok	ok	0,0,free,1	-	-	1.0740..2.9050
+ PATH	nonarrow_26b	1	2	in	2	RETURN	square #2 corner 2	yes	yes	+0.995981355	0.945209173	0.949227818	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.995981355	+10.752534	1.0339..1.0740
+ PATH	nonarrow_26b	1	3	out	2	RETURN	square #2 corner 3	yes	yes	+1.004018645	0.054790827	0.050772182	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.004018645	+0.043385	1.0603..1.1015
+ PATH	nonarrow_26b	1	3	in	4	RETURN	Q relabelled, arrives at corner 0	yes	yes	+0.109581654	0.054790827	0.945209173	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.109581654	+1.183035	0.7720..1.0740
+ PATH	nonarrow_26b	2	0	out	3	RETURN	square #1 corner 0	yes	yes	+1.004018645	0.949227818	0.945209173	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.004018645	+0.043385	1.0603..1.1019
+ PATH	nonarrow_26b	2	0	in	14	RETURN	square #0 corner 0	yes	yes	+0.134822626	0.949227818	0.814405191	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.134822626	+1.455534	1.0446..2.0577
+ PATH	nonarrow_26b	2	1	out	41	RETURN	square #0 corner 1	yes	no	-0.134822626	0.050772182	0.185594809	0	HOLDS (exact)	ok	ok	0,free,0,0	-	-	1.0603..4.0403
+ PATH	nonarrow_26b	2	1	in	3	RETURN	square #1 corner 1	yes	yes	+0.995981355	0.050772182	0.054790827	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.995981355	+10.752534	1.0342..1.0740
+ PATH	nonarrow_26b	2	2	out	20	RETURN	square #0 corner 2	yes	yes	+1.134822626	0.949227818	0.814405191	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.134822626	+1.455534	1.0603..2.9523
+ PATH	nonarrow_26b	2	2	in	2	RETURN	square #1 corner 2	yes	yes	+0.004018645	0.949227818	0.945209173	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.004018645	+0.043385	1.0339..1.0740
+ PATH	nonarrow_26b	2	3	out	2	RETURN	square #1 corner 3	yes	yes	-0.004018645	0.050772182	0.054790827	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.004018645	-0.043385	1.0603..1.1015
+ PATH	nonarrow_26b	2	3	in	15	RETURN	square #0 corner 3	yes	yes	+0.865177374	0.050772182	0.185594809	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.865177374	+9.340384	1.0444..1.4988
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ END	nonarrow_26b	3	3,2,2	14	ZERO-SIDE	vertex end at (0.853208,0.933761)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9670
+ END	nonarrow_26b	3	3,3,2	14	ZERO-SIDE	vertex end at (0.853208,0.933761)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9670
+ END	nonarrow_26b	7	6,6,7	18	ZERO-SIDE	vertex end at (-0.099233,1.722614)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9667
+ END	nonarrow_26b	7	6,7,7	18	ZERO-SIDE	vertex end at (-0.099233,1.722614)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9667
+ LOOP	nonarrow_26b	vertex 8, walls 8,7,7: trace (-0.423547,0.529675) -> (-0.499072,0.715609) -> (-0.632027,0.958900) -> (-0.748208,1.096770) -> (-0.607542,0.916131) -> (-0.478747,0.680106) -> (-0.423547,0.529675)
+ END	nonarrow_26b	8	8,7,7	6	ZERO-SIDE	vertex end at (-0.423547,0.529675)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.3722
+ LOOP	nonarrow_26b	vertex 8, walls 8,8,7: trace (-0.423547,0.529675) -> (-0.478747,0.680106) -> (-0.607542,0.916131) -> (-0.748208,1.096770) -> (-0.632027,0.958900) -> (-0.499072,0.715609) -> (-0.423547,0.529675)
+ END	nonarrow_26b	8	8,8,7	6	ZERO-SIDE	vertex end at (-0.423547,0.529675)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.3722
+ LOOP	nonarrow_26b	vertex 16, walls 16,15,15: trace (-0.039832,-0.750603) -> (-0.440758,-1.255672) -> (-0.963078,-1.577258) -> (-0.935269,-1.600942) -> (-0.899109,-1.551567) -> (-0.579518,-1.374098) -> (-0.039832,-0.750603)
+ END	nonarrow_26b	16	16,15,15	6	ZERO-SIDE	vertex end at (-0.039832,-0.750603)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.7033
+ LOOP	nonarrow_26b	vertex 16, walls 16,16,15: trace (-0.039832,-0.750603) -> (-0.579518,-1.374098) -> (-0.899109,-1.551567) -> (-0.935269,-1.600942) -> (-0.963078,-1.577258) -> (-0.440758,-1.255672) -> (-0.039832,-0.750603)
+ END	nonarrow_26b	16	16,16,15	6	ZERO-SIDE	vertex end at (-0.039832,-0.750603)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.7033
+ ENDS	nonarrow_26b	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [0, 0, 0, 2, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], total 8
+POLYGON nonarrow_25: 25 vertices, Area = 32899393467553/2000000000000 = 16.449697, 3 inscribed squares, 0 sliding families, rho in [1.201295, 1.202496] (PROVED enclosure), Area/rho^2 = 11.3988
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	nonarrow_25	0	1.159582	cyclic	yes	yes	yes	0.803272473	0.196727527	0.393455054	0.036712,0.326143,0.101034,0.418148	13.213588572127~
+ TAU	nonarrow_25	1	1.145882	cyclic	yes	yes	yes	0.938623479	0.061376521	0.122753043	0.000000,0.032281,0.003781,0.848747	15.440071568851~
+ TAU	nonarrow_25	2	1.103627	cyclic	yes	yes	yes	0.950501061	0.049498939	0.098997877	0.996073,0.207545,0.000000,0.689530	15.635454204463~
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	nonarrow_25	0	0	out	34	RETURN	Q relabelled, arrives at corner 1	yes	no	+1.606544946	0.803272473	0.196727527	1	HOLDS (exact)	ok	ok	free,0,0,1	-	-	1.1591..4.5924
+ PATH	nonarrow_25	0	0	in	12	RETURN	square #2 corner 0	yes	yes	+0.852771411	0.803272473	0.950501061	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.852771411	+9.720563	1.0653..2.1029
+ PATH	nonarrow_25	0	1	out	34	RETURN	Q relabelled, arrives at corner 0	yes	no	-0.606544946	0.196727527	0.803272473	0	HOLDS (exact)	ok	ok	-1,free,0,0	-	-	1.1591..4.5924
+ PATH	nonarrow_25	0	1	in	50	RETURN	Q relabelled, arrives at corner 2	yes	no	+0.393455054	0.196727527	0.803272473	1	HOLDS (exact)	ok	ok	0,free,0,1	-	-	0.9272..2.2358
+ PATH	nonarrow_25	0	2	out	10	RETURN	square #2 corner 2	yes	yes	-0.147228589	0.803272473	0.950501061	0	HOLDS (exact)	ok	ok	0,0,free,0	-0.147228589	-1.678228	1.1036..2.8353
+ PATH	nonarrow_25	0	2	in	50	RETURN	Q relabelled, arrives at corner 1	yes	no	+0.606544946	0.803272473	0.196727527	0	HOLDS (exact)	ok	ok	-1,0,free,0	-	-	0.9272..2.2358
+ PATH	nonarrow_25	0	3	out	67	RETURN	square #1 corner 2	yes	no	-0.741895951	0.196727527	0.938623479	0	HOLDS (exact)	ok	ok	-1,0,0,free	-	-	1.1459..3.0366
+ PATH	nonarrow_25	0	3	in	5	RETURN	square #2 corner 3	yes	yes	+0.147228589	0.196727527	0.049498939	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.147228589	+1.678228	1.1036..1.3928
+ PATH	nonarrow_25	1	0	out	2	RETURN	square #2 corner 0	yes	yes	-0.011877583	0.938623479	0.950501061	0	HOLDS (exact)	ok	ok	free,0,0,0	-0.011877583	-0.135390	1.1036..1.2244
+ PATH	nonarrow_25	1	0	in	4	RETURN	Q relabelled, arrives at corner 3	yes	yes	+0.877246957	0.938623479	0.061376521	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.877246957	+9.999555	0.8591..1.1459
+ PATH	nonarrow_25	1	1	out	29	RETURN	square #2 corner 1	yes	no	+0.011877583	0.061376521	0.049498939	0	HOLDS (exact)	ok	ok	0,free,0,0	-	-	1.1036..3.9648
+ PATH	nonarrow_25	1	1	in	3	RETURN	square #2 corner 1	yes	yes	+0.011877583	0.061376521	0.049498939	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.011877583	+0.135390	1.0225..1.1459
+ PATH	nonarrow_25	1	2	out	67	RETURN	square #0 corner 3	yes	no	+1.741895951	0.938623479	0.196727527	1	HOLDS (exact)	ok	ok	0,0,free,1	-	-	1.1459..3.0366
+ PATH	nonarrow_25	1	2	in	2	RETURN	square #2 corner 2	yes	yes	+0.988122417	0.938623479	0.950501061	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.988122417	+11.263401	1.0253..1.1459
+ PATH	nonarrow_25	1	3	out	3	RETURN	square #2 corner 3	yes	yes	+1.011877583	0.061376521	0.049498939	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.011877583	+0.135390	1.1036..1.2211
+ PATH	nonarrow_25	1	3	in	4	RETURN	Q relabelled, arrives at corner 0	yes	yes	+0.122753043	0.061376521	0.938623479	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.122753043	+1.399236	0.8591..1.1459
+ PATH	nonarrow_25	2	0	out	2	RETURN	square #1 corner 0	yes	yes	+1.011877583	0.950501061	0.938623479	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.011877583	+0.135390	1.1036..1.2244
+ PATH	nonarrow_25	2	0	in	12	RETURN	square #0 corner 0	yes	yes	+0.147228589	0.950501061	0.803272473	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.147228589	+1.678228	1.0653..2.1029
+ PATH	nonarrow_25	2	1	out	29	RETURN	square #1 corner 1	yes	no	+0.988122417	0.049498939	0.061376521	1	HOLDS (exact)	ok	ok	0,free,0,0	-	-	1.1036..3.9648
+ PATH	nonarrow_25	2	1	in	3	RETURN	square #1 corner 1	yes	yes	+0.988122417	0.049498939	0.061376521	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.988122417	+11.263401	1.0225..1.1459
+ PATH	nonarrow_25	2	2	out	10	RETURN	square #0 corner 2	yes	yes	+1.147228589	0.950501061	0.803272473	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.147228589	+1.678228	1.1036..2.8353
+ PATH	nonarrow_25	2	2	in	2	RETURN	square #1 corner 2	yes	yes	+0.011877583	0.950501061	0.938623479	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.011877583	+0.135390	1.0253..1.1459
+ PATH	nonarrow_25	2	3	out	3	RETURN	square #1 corner 3	yes	yes	-0.011877583	0.049498939	0.061376521	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.011877583	-0.135390	1.1036..1.2211
+ PATH	nonarrow_25	2	3	in	5	RETURN	square #0 corner 3	yes	yes	+0.852771411	0.049498939	0.196727527	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.852771411	+9.720563	1.1036..1.3928
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ END	nonarrow_25	7	7,6,6	14	ZERO-SIDE	vertex end at (0.805228,0.972037)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9795
+ END	nonarrow_25	7	7,7,6	14	ZERO-SIDE	vertex end at (0.805228,0.972037)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9795
+ END	nonarrow_25	10	9,9,10	10	ZERO-SIDE	vertex end at (-0.197462,1.615022)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9866
+ END	nonarrow_25	10	9,10,10	10	ZERO-SIDE	vertex end at (-0.197462,1.615022)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	0.9866
+ ENDS	nonarrow_25	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], total 4
+POLYGON three rooms P(40): 13 vertices, Area = 408397/2 = 204198.500000, 1 inscribed squares, 0 sliding families, rho in [120.859375, 120.980234] (PROVED enclosure), Area/rho^2 = 13.9795
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	three rooms P(40)	0	0.273533	cyclic	yes	yes	no	0.715997490	0.284002510	0.431994979	0.282478,0.353299,0.998848,0.360022	27151698256/185709
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	three rooms P(40)	0	0	out	30	RETURN	Q relabelled, arrives at corner 1	yes	no	+1.431994979	0.715997490	0.284002510	1	HOLDS (exact)	ok	ok	free,0,0,1	-	-	0.1713..2.9867
+ PATH	three rooms P(40)	0	0	in	8	ZERO-SIDE	vertex end at (248.000000,-318.000000)	yes	yes	+0.715997490	0.715997490	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.715997490	+10.009292	0.0000..2.8111
+ PATH	three rooms P(40)	0	1	out	30	RETURN	Q relabelled, arrives at corner 0	yes	no	-0.431994979	0.284002510	0.715997490	0	HOLDS (exact)	ok	ok	-1,free,0,0	-	-	0.1713..2.9867
+ PATH	three rooms P(40)	0	1	in	12	ZERO-SIDE	vertex end at (-320.000000,3.000000)	yes	yes	+0.284002510	0.284002510	0.000000000	0	HOLDS (exact)	ok	ok	0,free,1,1	+0.284002510	+3.970215	0.0000..2.8060
+ PATH	three rooms P(40)	0	2	out	18	RETURN	Q relabelled, arrives at corner 3	yes	no	+1.431994979	0.715997490	0.284002510	1	HOLDS (exact)	ok	ok	0,0,free,1	-	-	0.1718..4.0258
+ PATH	three rooms P(40)	0	2	in	23	ZERO-SIDE	vertex end at (-320.000000,3.000000)	yes	no	+0.715997490	0.715997490	0.000000000	0	HOLDS (exact)	ok	ok	0,0,free,1	-	-	0.0000..2.9449
+ PATH	three rooms P(40)	0	3	out	18	RETURN	Q relabelled, arrives at corner 2	yes	no	-0.431994979	0.284002510	0.715997490	0	HOLDS (exact)	ok	ok	-1,0,0,free	-	-	0.1718..4.0258
+ PATH	three rooms P(40)	0	3	in	24	ZERO-SIDE	vertex end at (248.000000,-318.000000)	yes	no	+0.284002510	0.284002510	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	-	-	0.0000..2.8832
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ END	three rooms P(40)	0	12,12,0	12	RETURN	square #0 corner 1	inside	yes	+0.715997490	0.284002510	1	HOLDS (exact)	ok	ok	2.8060
+ END	three rooms P(40)	0	12,0,0	23	RETURN	square #0 corner 2	inside	no	+0.284002510	0.715997490	1	HOLDS (exact)	ok	ok	2.9449
+ END	three rooms P(40)	1	1,0,0	10	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.4779
+ LOOP	three rooms P(40)	vertex 1, walls 0,1,0: trace (-3.000000,-3.000000) -> (-236.908083,3.856304) -> (-235.552708,84.309931) -> (-61.801540,232.277343) -> (-234.002341,84.277360) -> (-234.550613,1.407872) -> (-3.000000,-3.000000)
+ END	three rooms P(40)	1	0,1,0	6	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.0066
+ END	three rooms P(40)	1	1,1,0	10	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.4779
+ LOOP	three rooms P(40)	vertex 1, walls 0,0,1: trace (-3.000000,-3.000000) -> (-234.571848,-1.045959) -> (-7.437287,-237.436649) -> (-234.616862,-3.424226) -> (-3.000000,-3.000000)
+ END	three rooms P(40)	1	0,0,1	4	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9401
+ LOOP	three rooms P(40)	vertex 1, walls 1,0,1: trace (-3.000000,-3.000000) -> (-234.616862,-3.424226) -> (-7.437287,-237.436649) -> (-234.571848,-1.045959) -> (-3.000000,-3.000000)
+ END	three rooms P(40)	1	1,0,1	4	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9401
+ LOOP	three rooms P(40)	vertex 1, walls 0,1,1: trace (-3.000000,-3.000000) -> (-234.550613,1.407872) -> (-234.002341,84.277360) -> (-61.801540,232.277343) -> (-235.552708,84.309931) -> (-236.908083,3.856304) -> (-3.000000,-3.000000)
+ END	three rooms P(40)	1	0,1,1	6	ZERO-SIDE	vertex end at (-3.000000,-3.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.0066
+ END	three rooms P(40)	3	2,2,3	18	ZERO-SIDE	vertex end at (-242.000000,-239.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.1430
+ END	three rooms P(40)	3	2,3,3	18	ZERO-SIDE	vertex end at (-242.000000,-239.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.1430
+ LOOP	three rooms P(40)	vertex 4, walls 3,3,4: trace (4.000000,-242.000000) -> (-222.954201,-13.244461) -> (-83.283305,-152.561551) -> (-219.305112,-16.983651) -> (4.000000,-242.000000)
+ END	three rooms P(40)	4	3,3,4	4	ZERO-SIDE	vertex end at (4.000000,-242.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.8697
+ LOOP	three rooms P(40)	vertex 4, walls 3,4,4: trace (4.000000,-242.000000) -> (-219.305112,-16.983651) -> (-83.283305,-152.561551) -> (-222.954201,-13.244461) -> (4.000000,-242.000000)
+ END	three rooms P(40)	4	3,4,4	4	ZERO-SIDE	vertex end at (4.000000,-242.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.8697
+ END	three rooms P(40)	5	5,4,4	10	ZERO-SIDE	vertex end at (3.000000,-16.000000)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.5056
+ LOOP	three rooms P(40)	vertex 5, walls 4,5,4: trace (3.000000,-16.000000) -> (1.603737,-239.624849) -> (-217.023971,-19.321117) -> (3.963611,-239.589229) -> (3.000000,-16.000000)
+ END	three rooms P(40)	5	4,5,4	4	ZERO-SIDE	vertex end at (3.000000,-16.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.8207
+ END	three rooms P(40)	5	5,5,4	10	ZERO-SIDE	vertex end at (3.000000,-16.000000)	outside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.5056
+ LOOP	three rooms P(40)	vertex 5, walls 4,4,5: trace (3.000000,-16.000000) -> (6.400491,-239.578171) -> (46.483839,-238.325193) -> (228.208083,-79.937234) -> (46.459376,-240.331141) -> (8.821543,-241.927222) -> (3.000000,-16.000000)
+ END	three rooms P(40)	5	4,4,5	6	ZERO-SIDE	vertex end at (3.000000,-16.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9370
+ LOOP	three rooms P(40)	vertex 5, walls 5,4,5: trace (3.000000,-16.000000) -> (8.821543,-241.927222) -> (46.459376,-240.331141) -> (228.208083,-79.937234) -> (46.483839,-238.325193) -> (6.400491,-239.578171) -> (3.000000,-16.000000)
+ END	three rooms P(40)	5	5,4,5	6	ZERO-SIDE	vertex end at (3.000000,-16.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9370
+ LOOP	three rooms P(40)	vertex 5, walls 4,5,5: trace (3.000000,-16.000000) -> (3.963611,-239.589229) -> (-217.023971,-19.321117) -> (1.603737,-239.624849) -> (3.000000,-16.000000)
+ END	three rooms P(40)	5	4,5,5	4	ZERO-SIDE	vertex end at (3.000000,-16.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.8207
+ END	three rooms P(40)	7	6,6,7	24	RETURN	square #0 corner 3	inside	no	+0.715997490	0.284002510	1	HOLDS (exact)	ok	ok	2.8832
+ END	three rooms P(40)	7	6,7,7	8	RETURN	square #0 corner 0	inside	yes	+0.284002510	0.715997490	1	HOLDS (exact)	ok	ok	2.8111
+ LOOP	three rooms P(40)	vertex 11, walls 10,10,11: trace (4.000000,241.000000) -> (-228.067797,12.932203) -> (-232.000000,5.000000) -> (-232.000000,9.000000) -> (4.000000,241.000000)
+ END	three rooms P(40)	11	10,10,11	4	ZERO-SIDE	vertex end at (4.000000,241.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9527
+ LOOP	three rooms P(40)	vertex 11, walls 10,11,11: trace (4.000000,241.000000) -> (-232.000000,9.000000) -> (-232.000000,5.000000) -> (-228.067797,12.932203) -> (4.000000,241.000000)
+ END	three rooms P(40)	11	10,11,11	4	ZERO-SIDE	vertex end at (4.000000,241.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9527
+ ENDS	three rooms P(40)	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [2, 6, 0, 2, 2, 6, 0, 2, 0, 0, 0, 2, 0], total 22
+POLYGON H(135): 16 vertices, Area = 4599403/2 = 2299701.500000, 7 inscribed squares, 0 sliding families, rho in [402.637897, 403.040535] (PROVED enclosure), Area/rho^2 = 14.1854
+ TAU	polygon	square	side/rho	order	theta_f>=rho	theta_b>=rho	side>=rho/sqrt2	T(Q,corner 0)/Area	dist(T, Area Z)/Area	dist(2T, Area Z)/Area	caps S01,S12,S23,S30 / Area (cyclic only)	T exact
+ TAU	H(135)	0	0.101124	cyclic	yes	yes	no	0.721732324	0.278267676	0.443464648	0.277907,0.358363,0.000000,0.363009	1716201051/1034
+ TAU	H(135)	1	0.096878	cyclic	yes	yes	no	0.721732836	0.278267164	0.443465671	0.277936,0.358366,0.000000,0.363036	16127814954896/9716897
+ TAU	H(135)	2	0.096827	cyclic	yes	yes	no	0.721732836	0.278267164	0.443465671	0.277937,0.358366,0.000000,0.363036	142638981328/85939
+ TAU	H(135)	3	0.087107	cyclic reversed	no	no	no	0.999725484	0.000274516	0.000549032	0.000000,0.001604,0.999993,0.998938	122076029207/53098
+ TAU	H(135)	4	0.073508	cyclic reversed	no	no	no	0.000194641	0.000194641	0.000389281	0.000905,0.000000,0.999480,0.999996	661044695733/1476815128
+ TAU	H(135)	5	0.043506	cyclic reversed	yes	yes	no	0.999935255	0.000064745	0.000129490	0.000000,0.008529,0.000002,0.991603	34481791323/14995
+ TAU	H(135)	6	0.035167	cyclic reversed	yes	yes	no	0.000042571	0.000042571	0.000085143	0.007273,0.000000,0.992813,0.000001	60292220736/615846151
+ PATH	polygon	square	corner	direction	pieces	end	class	trace strictly on its side	lobe polygon simple	L_fwd/Area	T(start)/Area	T(end)/Area	M	identity L = T(start) - T(end) + M Area	piecewise sums 0 and Tao form	wall integrals = A^ on lifts	wall windings	R1 signed/Area	R1 signed/rho^2	side/rho min..max on path
+ PATH	H(135)	0	0	out	42	RETURN	square #1 corner 1	yes	no	+1.443465160	0.721732324	0.278267164	1	HOLDS (exact)	ok	ok	free,0,0,1	-	-	0.0969..3.0518
+ PATH	H(135)	0	0	in	2	RETURN	square #2 corner 0	yes	yes	+0.999999488	0.721732324	0.721732836	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.999999488	+14.185412	0.0936..0.1011
+ PATH	H(135)	0	1	out	1	RETURN	square #2 corner 1	yes	yes	+1.000000512	0.278267676	0.278267164	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.000000512	+0.000007	0.0968..0.1011
+ PATH	H(135)	0	1	in	15	ZERO-SIDE	vertex end at (-1084.000000,15.000000)	yes	yes	+0.278267676	0.278267676	0.000000000	0	HOLDS (exact)	ok	ok	0,free,1,1	+0.278267676	+3.947344	0.0000..2.8153
+ PATH	H(135)	0	2	out	8	RETURN	square #2 corner 2	yes	no	+0.999999488	0.721732324	0.721732836	1	HOLDS (exact)	ok	ok	0,0,free,0	-	-	0.0968..2.7905
+ PATH	H(135)	0	2	in	29	ZERO-SIDE	vertex end at (-1084.000000,15.000000)	yes	no	+0.721732324	0.721732324	0.000000000	0	HOLDS (exact)	ok	ok	0,0,free,1	-	-	0.0000..3.0149
+ PATH	H(135)	0	3	out	21	RETURN	square #1 corner 2	yes	no	-0.443465160	0.278267676	0.721732836	0	HOLDS (exact)	ok	ok	-1,0,0,free	-	-	0.0969..4.0437
+ PATH	H(135)	0	3	in	2	RETURN	square #2 corner 3	yes	yes	+0.000000512	0.278267676	0.278267164	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.000000512	+0.000007	0.0937..0.1011
+ PATH	H(135)	1	0	out	1	RETURN	square #2 corner 0	yes	yes	-0.000000000	0.721732836	0.721732836	0	HOLDS (exact)	ok	ok	free,0,0,0	-0.000000000	-0.000000	0.0968..0.0969
+ PATH	H(135)	1	0	in	10	ZERO-SIDE	vertex end at (859.000000,-1083.000000)	yes	yes	+0.721732836	0.721732836	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.721732836	+10.238083	0.0000..2.8544
+ PATH	H(135)	1	1	out	42	RETURN	square #0 corner 0	yes	no	-0.443465160	0.278267164	0.721732324	0	HOLDS (exact)	ok	ok	-1,free,0,0	-	-	0.0969..3.0518
+ PATH	H(135)	1	1	in	2	RETURN	square #2 corner 1	yes	yes	+0.000000000	0.278267164	0.278267164	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.000000000	+0.000000	0.0967..0.0969
+ PATH	H(135)	1	2	out	21	RETURN	square #0 corner 3	yes	no	+1.443465160	0.721732836	0.278267676	1	HOLDS (exact)	ok	ok	0,0,free,1	-	-	0.0969..4.0437
+ PATH	H(135)	1	2	in	2	RETURN	square #2 corner 2	yes	yes	+1.000000000	0.721732836	0.721732836	1	HOLDS (exact)	ok	ok	0,0,free,0	+1.000000000	+14.185419	0.0967..0.0969
+ PATH	H(135)	1	3	out	2	RETURN	square #2 corner 3	yes	yes	+1.000000000	0.278267164	0.278267164	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.000000000	+0.000000	0.0968..0.0974
+ PATH	H(135)	1	3	in	29	ZERO-SIDE	vertex end at (859.000000,-1083.000000)	yes	no	+0.278267164	0.278267164	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	-	-	0.0000..2.9233
+ PATH	H(135)	2	0	out	1	RETURN	square #1 corner 0	yes	yes	+1.000000000	0.721732836	0.721732836	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.000000000	+0.000000	0.0968..0.0969
+ PATH	H(135)	2	0	in	2	RETURN	square #0 corner 0	yes	yes	+0.000000512	0.721732836	0.721732324	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.000000512	+0.000007	0.0936..0.1011
+ PATH	H(135)	2	1	out	1	RETURN	square #0 corner 1	yes	yes	-0.000000512	0.278267164	0.278267676	0	HOLDS (exact)	ok	ok	0,free,0,0	-0.000000512	-0.000007	0.0968..0.1011
+ PATH	H(135)	2	1	in	2	RETURN	square #1 corner 1	yes	yes	+1.000000000	0.278267164	0.278267164	1	HOLDS (exact)	ok	ok	0,free,0,0	+1.000000000	+14.185419	0.0967..0.0969
+ PATH	H(135)	2	2	out	8	RETURN	square #0 corner 2	yes	no	+0.000000512	0.721732836	0.721732324	0	HOLDS (exact)	ok	ok	0,0,free,0	-	-	0.0968..2.7905
+ PATH	H(135)	2	2	in	2	RETURN	square #1 corner 2	yes	yes	+0.000000000	0.721732836	0.721732836	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.000000000	+0.000000	0.0967..0.0969
+ PATH	H(135)	2	3	out	2	RETURN	square #1 corner 3	yes	yes	-0.000000000	0.278267164	0.278267164	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.000000000	-0.000000	0.0968..0.0974
+ PATH	H(135)	2	3	in	2	RETURN	square #0 corner 3	yes	yes	+0.999999488	0.278267164	0.278267676	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.999999488	+14.185412	0.0937..0.1011
+ PATH	H(135)	3	0	out	3	RETURN	square #5 corner 0	yes	yes	-0.000209771	0.999725484	0.999935255	0	HOLDS (exact)	ok	ok	free,0,0,0	-0.000209771	-0.002976	0.0422..0.0871
+ PATH	H(135)	3	0	in	2	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	yes	+0.999725484	0.999725484	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.999725484	+14.181525	0.0000..0.0922
+ PATH	H(135)	3	1	out	2	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	yes	+1.000274516	0.000274516	0.000000000	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.000274516	+0.003894	0.0000..0.0871
+ PATH	H(135)	3	1	in	3	RETURN	square #5 corner 1	yes	yes	+0.000209771	0.000274516	0.000064745	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.000209771	+0.002976	0.0435..0.0894
+ PATH	H(135)	3	2	out	1	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	yes	-0.000274516	0.999725484	0.000000000	-1	HOLDS (exact)	ok	ok	0,0,free,0	-0.000274516	-0.003894	0.0000..0.0871
+ PATH	H(135)	3	2	in	2	RETURN	square #5 corner 2	yes	yes	+0.999790229	0.999725484	0.999935255	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.999790229	+14.182443	0.0435..0.0894
+ PATH	H(135)	3	3	out	2	RETURN	square #5 corner 3	yes	yes	+1.000209771	0.000274516	0.000064745	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.000209771	+0.002976	0.0422..0.0871
+ PATH	H(135)	3	3	in	2	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	yes	+0.000274516	0.000274516	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.000274516	+0.003894	0.0000..0.0894
+ PATH	H(135)	4	0	out	1	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	yes	+1.000194641	0.000194641	0.000000000	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.000194641	+0.002761	0.0000..0.0735
+ PATH	H(135)	4	0	in	2	RETURN	square #6 corner 0	yes	yes	+0.000152069	0.000194641	0.000042571	0	HOLDS (exact)	ok	ok	free,0,0,0	+0.000152069	+0.002157	0.0352..0.0751
+ PATH	H(135)	4	1	out	2	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	yes	-0.000194641	0.999805359	0.000000000	-1	HOLDS (exact)	ok	ok	0,free,0,0	-0.000194641	-0.002761	0.0000..0.0735
+ PATH	H(135)	4	1	in	3	RETURN	square #6 corner 1	yes	yes	+0.999847931	0.999805359	0.999957429	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.999847931	+14.183262	0.0352..0.0751
+ PATH	H(135)	4	2	out	3	RETURN	square #6 corner 2	yes	yes	+1.000152069	0.000194641	0.000042571	1	HOLDS (exact)	ok	ok	0,0,free,0	+0.000152069	+0.002157	0.0344..0.0735
+ PATH	H(135)	4	2	in	2	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	yes	+0.000194641	0.000194641	0.000000000	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.000194641	+0.002761	0.0000..0.0800
+ PATH	H(135)	4	3	out	2	RETURN	square #6 corner 3	yes	yes	-0.000152069	0.999805359	0.999957429	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.000152069	-0.002157	0.0343..0.0735
+ PATH	H(135)	4	3	in	2	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	yes	+0.999805359	0.999805359	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	+0.999805359	+14.182658	0.0000..0.0751
+ PATH	H(135)	5	0	out	3	RETURN	square #3 corner 0	yes	yes	+1.000209771	0.999935255	0.999725484	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.000209771	+0.002976	0.0422..0.0871
+ PATH	H(135)	5	0	in	9	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	no	+0.999935255	0.999935255	0.000000000	0	HOLDS (exact)	ok	ok	free,0,0,0	-	-	0.0000..2.0643
+ PATH	H(135)	5	1	out	14	RETURN	Q relabelled, arrives at corner 2	yes	no	+1.000129490	0.000064745	0.999935255	2	HOLDS (exact)	ok	ok	0,free,0,0	-	-	0.0422..2.5146
+ PATH	H(135)	5	1	in	3	RETURN	square #3 corner 1	yes	yes	+0.999790229	0.000064745	0.000274516	1	HOLDS (exact)	ok	ok	0,free,0,0	+0.999790229	+14.182443	0.0435..0.0894
+ PATH	H(135)	5	2	out	14	RETURN	Q relabelled, arrives at corner 1	yes	no	-0.000129490	0.999935255	0.000064745	-1	HOLDS (exact)	ok	ok	0,0,free,0	-	-	0.0422..2.5146
+ PATH	H(135)	5	2	in	2	RETURN	square #3 corner 2	yes	yes	+0.000209771	0.999935255	0.999725484	0	HOLDS (exact)	ok	ok	0,0,free,0	+0.000209771	+0.002976	0.0435..0.0894
+ PATH	H(135)	5	3	out	2	RETURN	square #3 corner 3	yes	yes	-0.000209771	0.000064745	0.000274516	0	HOLDS (exact)	ok	ok	0,0,0,free	-0.000209771	-0.002976	0.0422..0.0871
+ PATH	H(135)	5	3	in	8	ZERO-SIDE	vertex end at (15.000000,15.000000)	yes	no	+0.000064745	0.000064745	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	-	-	0.0000..2.0093
+ PATH	H(135)	6	0	out	10	RETURN	Q relabelled, arrives at corner 1	yes	no	+1.000085143	0.000042571	0.999957429	2	HOLDS (exact)	ok	ok	free,0,0,0	-	-	0.0343..2.5756
+ PATH	H(135)	6	0	in	2	RETURN	square #4 corner 0	yes	yes	+0.999847931	0.000042571	0.000194641	1	HOLDS (exact)	ok	ok	free,0,0,0	+0.999847931	+14.183262	0.0352..0.0751
+ PATH	H(135)	6	1	out	10	RETURN	Q relabelled, arrives at corner 0	yes	no	-0.000085143	0.999957429	0.000042571	-1	HOLDS (exact)	ok	ok	0,free,0,0	-	-	0.0343..2.5756
+ PATH	H(135)	6	1	in	3	RETURN	square #4 corner 1	yes	yes	+0.000152069	0.999957429	0.999805359	0	HOLDS (exact)	ok	ok	0,free,0,0	+0.000152069	+0.002157	0.0352..0.0751
+ PATH	H(135)	6	2	out	3	RETURN	square #4 corner 2	yes	yes	-0.000152069	0.000042571	0.000194641	0	HOLDS (exact)	ok	ok	0,0,free,0	-0.000152069	-0.002157	0.0344..0.0735
+ PATH	H(135)	6	2	in	7	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	no	+0.000042571	0.000042571	0.000000000	0	HOLDS (exact)	ok	ok	0,0,free,0	-	-	0.0000..2.0358
+ PATH	H(135)	6	3	out	2	RETURN	square #4 corner 3	yes	yes	+1.000152069	0.999957429	0.999805359	1	HOLDS (exact)	ok	ok	0,0,0,free	+0.000152069	+0.002157	0.0343..0.0735
+ PATH	H(135)	6	3	in	6	ZERO-SIDE	vertex end at (41.000000,-12.000000)	yes	no	+0.999957429	0.999957429	0.000000000	0	HOLDS (exact)	ok	ok	0,0,0,free	-	-	0.0000..1.9143
+ END	polygon	vertex	wall edges of corners 1,2,3	pieces	end	class	trace side (exact)	lobe polygon simple	L_fwd/Area	T(end)/Area	M	identity L = 0 - T(end) + M Area	piecewise	wall lifts	max side/rho
+ END	H(135)	0	15,15,0	15	RETURN	square #0 corner 1	inside	yes	+0.721732324	0.278267676	1	HOLDS (exact)	ok	ok	2.8153
+ END	H(135)	0	15,0,0	29	RETURN	square #0 corner 2	inside	no	+0.278267676	0.721732324	1	HOLDS (exact)	ok	ok	3.0149
+ END	H(135)	1	1,0,0	1	RETURN	square #3 corner 2	outside	yes	+1.000274516	0.999725484	2	HOLDS (exact)	ok	ok	0.0871
+ END	H(135)	1	0,1,0	9	RETURN	square #5 corner 0	inside	no	+0.000064745	0.999935255	1	HOLDS (exact)	ok	ok	2.0643
+ END	H(135)	1	1,1,0	2	RETURN	square #3 corner 1	outside	yes	-0.000274516	0.000274516	0	HOLDS (exact)	ok	ok	0.0871
+ END	H(135)	1	0,0,1	2	RETURN	square #3 corner 3	inside	yes	+0.999725484	0.000274516	1	HOLDS (exact)	ok	ok	0.0894
+ END	H(135)	1	1,0,1	8	RETURN	square #5 corner 3	inside	no	+0.999935255	0.000064745	1	HOLDS (exact)	ok	ok	2.0093
+ END	H(135)	1	0,1,1	2	RETURN	square #3 corner 0	inside	yes	+0.000274516	0.999725484	1	HOLDS (exact)	ok	ok	0.0922
+ END	H(135)	4	3,3,4	24	ZERO-SIDE	vertex end at (-804.000000,-794.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.2280
+ END	H(135)	4	3,4,4	24	ZERO-SIDE	vertex end at (-804.000000,-794.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	2.2280
+ LOOP	H(135)	vertex 5, walls 4,4,5: trace (39.000000,-797.000000) -> (-689.895025,-92.502153) -> (-743.997176,-9.206416) -> (-700.757351,-51.958667) -> (-743.238308,-9.970704) -> (-661.687599,-120.911061) -> (39.000000,-797.000000)
+ END	H(135)	5	4,4,5	6	ZERO-SIDE	vertex end at (39.000000,-797.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9496
+ LOOP	H(135)	vertex 5, walls 4,5,5: trace (39.000000,-797.000000) -> (-661.687599,-120.911061) -> (-743.238308,-9.970704) -> (-700.757351,-51.958667) -> (-743.997176,-9.206416) -> (-689.895025,-92.502153) -> (39.000000,-797.000000)
+ END	H(135)	5	4,5,5	6	ZERO-SIDE	vertex end at (39.000000,-797.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9496
+ END	H(135)	7	7,6,6	2	RETURN	square #4 corner 1	outside	yes	+1.000194641	0.999805359	2	HOLDS (exact)	ok	ok	0.0735
+ END	H(135)	7	6,7,6	6	RETURN	square #6 corner 3	inside	no	+0.000042571	0.999957429	1	HOLDS (exact)	ok	ok	1.9143
+ END	H(135)	7	7,7,6	1	RETURN	square #4 corner 0	outside	yes	-0.000194641	0.000194641	0	HOLDS (exact)	ok	ok	0.0735
+ END	H(135)	7	6,6,7	2	RETURN	square #4 corner 2	inside	yes	+0.999805359	0.000194641	1	HOLDS (exact)	ok	ok	0.0800
+ END	H(135)	7	7,6,7	7	RETURN	square #6 corner 2	inside	no	+0.999957429	0.000042571	1	HOLDS (exact)	ok	ok	2.0358
+ END	H(135)	7	6,7,7	2	RETURN	square #4 corner 3	inside	yes	+0.000194641	0.999805359	1	HOLDS (exact)	ok	ok	0.0751
+ END	H(135)	9	8,8,9	29	RETURN	square #1 corner 3	inside	no	+0.721732836	0.278267164	1	HOLDS (exact)	ok	ok	2.9233
+ END	H(135)	9	8,9,9	10	RETURN	square #1 corner 0	inside	yes	+0.278267164	0.721732836	1	HOLDS (exact)	ok	ok	2.8544
+ LOOP	H(135)	vertex 13, walls 12,12,13: trace (25.000000,816.000000) -> (-681.079385,133.850040) -> (-730.291962,35.452716) -> (-724.231329,89.255189) -> (25.000000,816.000000)
+ END	H(135)	13	12,12,13	4	ZERO-SIDE	vertex end at (25.000000,816.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9075
+ LOOP	H(135)	vertex 13, walls 12,13,13: trace (25.000000,816.000000) -> (-724.231329,89.255189) -> (-730.291962,35.452716) -> (-681.079385,133.850040) -> (25.000000,816.000000)
+ END	H(135)	13	12,13,13	4	ZERO-SIDE	vertex end at (25.000000,816.000000)	inside	no	+0.000000000	0.000000000	0	HOLDS (exact)	ok	ok	1.9075
+ ENDS	H(135)	ends per vertex (rays of squares with a marked free corner; the same for each quarter turn): [2, 6, 0, 0, 2, 2, 0, 6, 0, 2, 0, 0, 0, 2, 0, 0], total 22
+SUMMARY: paths traced 152 (every square, every corner in an open side, outward and inward); ended on P (RETURN or ZERO-SIDE) 152; identity holds exactly on 152, fails on 0; undecided (path ends otherwise) 0
+SUMMARY: vertex ends traced 66: to a marked square 30, to a vertex end with no square on the way 36 (each such arc is counted from both ends), other 0; identity holds exactly on 66, fails on 0
+SUMMARY: square-free end-to-end traces: strictly inside P 24 (of which the closed lobe polygon is simple: 0), strictly outside P 12, meeting or crossing P at a vertex or otherwise 0
+SUMMARY: outward paths ending RETURN 68, of which trace strictly outside P (exact) 68

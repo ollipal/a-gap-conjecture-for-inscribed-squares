@@ -1,0 +1,639 @@
+VALIDATION roombreak2 row r13a_sq0_c3_w20_tan2p (filed: n 17 squares 3 families 0 cyclic 1 big 1 big-4-on-M 1 large 1/1 phi 2.10719/2.04396 carrier 1.42515 with 4 corners on M, holds): got n 17 squares 3 families 0 cyclic 1 big 1 big-4-on-M 1 large 1/1 phi 2.10719/2.04396 carrier 1.42515 with 4 corners on M, holds; proved lower bounds of phi 2.10696/2.04374 -> PASS
+VALIDATION roombreak2 row r7a_sq0_c3_w20_L3 (filed: n 11 squares 9 families 0 cyclic 5 big 1 big-4-on-M 0 large 1/1 phi 2.06437/2.06437 carrier 1.44139 with 3 corners on M, holds): got n 11 squares 9 families 0 cyclic 5 big 1 big-4-on-M 0 large 1/1 phi 2.06437/2.06437 carrier 1.44139 with 3 corners on M, holds; proved lower bounds of phi 2.06415/2.06415 -> PASS
+VALIDATION broken1 (filed: 1 square, 0 families, cyclic, edges [3, 8, 17, 21], side/rho 1.087440695, rho_lo 1.242149148, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([3, 8, 17, 21]), side/rho 1.087440695, rho_lo 1.242149148, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (94 pieces) -> PASS
+VALIDATION broken2 (filed: 1 square, 0 families, cyclic, edges [7, 12, 15, 19], side/rho 1.328629370, rho_lo 1.212784313, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([7, 12, 15, 19]), side/rho 1.328629370, rho_lo 1.212784313, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (69 pieces) -> PASS
+VALIDATION broken3 (filed: 1 square, 0 families, cyclic, edges [2, 8, 14, 18], side/rho 1.207676320, rho_lo 1.249279207, side^2 < 2 rho^2 proved, g = rho proved): got 1 square(s), 0 families, 1 cyclic, edges Some([2, 8, 14, 18]), side/rho 1.207676320, rho_lo 1.249279207, side^2 < 2 rho^2 PROVED, side >= rho/sqrt2 proved true, g = rho PROVED (65 pieces) -> PASS
+VALIDATION class test (triangle; door rho/10 at the corner (4/3,0): contains the corner, width/rho 0.09990 <= 1/10 exactly, jambs on the base; the same door does not contain (3,0): true): chamber outside: accepted; pocket turned into M: rejected (a vertex of alpha is in closed M); arc running round M: rejected (not counter-clockwise) (and the inner point of M is inside P: chamber true, round M false, exact); arc leaving along the wall: rejected (not simple) -> PASS
+VALIDATION verdict (nonarrow_26b: 3 squares, large 3/3, phi 3.622/3.622, holds; the verdict table: none large and list complete -> BROKEN, an undecided comparison or a sliding family -> UNDECIDED): got 3 squares, large 3/3, phi lower bounds 3.6220/3.6220, holds -> PASS
+VALIDATION ALL PASS
+ROOM r13a: 13 vertices, 1 squares, 0 families, 1 cyclic, 1 cyclic of side >= rho/sqrt2, rho in [1.604711959, 1.604728006] (eps 1/100000), phi 2.10715/2.04392, g = rho PROVED
+CORNER sq0 c0 on side 0 at parameter 0.786094 (1.461104,-1.938455); angle between L and the wall 40.462 deg (sin^2 = 4.211289e-1 exact)
+TRACE sq0 c0 w10: path of 21 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c0 w10: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c0 w20: path of 21 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c0 w20: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c0 w50: path of 21 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c0 w50: the trace polyline (6 segments) does not cross itself (exact)
+CORNER sq0 c1 on side 1 at parameter 0.873328 (3.599627,-1.127978); angle between L and the wall 89.103 deg (sin^2 = 9.997548e-1 exact)
+TRACE sq0 c1 w10: path of 21 pieces ends RETURN; t_J in piece 5 (corner 2 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c1 w10: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c1 w20: path of 21 pieces ends RETURN; t_J in piece 5 (corner 2 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c1 w20: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c1 w50: path of 21 pieces ends RETURN; t_J in piece 5 (corner 2 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c1 w50: the trace polyline (6 segments) does not cross itself (exact)
+CORNER sq0 c2 on side 5 at parameter 0.242122 (2.789149,1.010545); angle between L and the wall 45.336 deg (sin^2 = 5.058586e-1 exact)
+TRACE sq0 c2 w10: path of 26 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c2 w10: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c2 w20: path of 26 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c2 w20: the trace polyline (6 segments) does not cross itself (exact)
+TRACE sq0 c2 w50: path of 26 pieces ends RETURN; t_J in piece 5 (corner 1 enters the closed door); corridor polyline of 7 points
+TRACE sq0 c2 w50: the trace polyline (6 segments) does not cross itself (exact)
+CORNER sq0 c3 on side 9 at parameter 0.000006 (0.650626,0.200068); angle between L and the wall 78.705 deg (sin^2 = 9.616385e-1 exact)
+TRACE sq0 c3 w10: path of 26 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w10: the trace polyline (10 segments) does not cross itself (exact)
+TRACE sq0 c3 w20: path of 26 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w20: the trace polyline (10 segments) does not cross itself (exact)
+TRACE sq0 c3 w50: path of 26 pieces ends RETURN; t_J in piece 9 (corner 2 enters the closed door); corridor polyline of 11 points
+TRACE sq0 c3 w50: the trace polyline (10 segments) does not cross itself (exact)
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_undecided	cyc_big_4onM	large_f	large_b	large_f_undecided	large_b_undecided	phi_f (proved lower bound)	phi_b (proved lower bound)	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	r13a_sq0_c0_w10_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.17847	2.11273	1.46904	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_pocket	16	1	0	1	1	0	0	1	1	0	0	2.14567	2.08023	1.44886	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_N3	17	5	0	5	3	0	0	4	4	0	0	3.60368	3.60368	2.17764	3	0.9999999	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_N1ch	21	5	0	5	3	0	0	3	3	0	0	3.35428	3.35428	2.19174	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_bigch1.7	21	13	0	13	9	0	0	11	11	0	0	3.92971	3.92971	2.37966	2	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_chamber	21	9	0	9	3	0	0	3	3	0	0	2.36173	2.34257	1.61234	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_bigch1.9	21	17	0	17	13	0	0	15	15	0	0	4.19832	4.19832	2.58563	2	0.9999994	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan2p	17	7	0	5	3	0	0	4	4	0	0	3.80189	3.80189	1.77166	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan1p	17	5	0	3	3	0	0	3	3	0	0	3.78434	3.78434	1.76849	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan30pch	21	7	0	5	3	0	0	3	3	0	0	3.51578	3.51578	1.88202	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan5p	17	7	0	5	3	0	0	4	4	0	0	3.85065	3.85065	1.78173	3	0.9999999	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan10p	17	5	0	3	3	0	0	3	3	0	0	3.91997	3.91997	1.79983	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan30p	17	7	0	5	3	0	0	4	4	0	0	4.07397	4.07397	1.88202	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan5pch	21	7	0	5	3	0	0	3	3	0	0	3.26416	3.37029	1.78173	3	1.0000010	0.09990	true	in class	holds
+SKIP	r13a_sq0_c0_w10_tan5mch	last try: not simple
+ROW	r13a_sq0_c0_w10_tan5m	17	13	0	5	3	0	0	4	4	0	0	2.98921	2.98920	0.00869	1	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan30m	17	11	0	5	5	0	0	5	5	0	0	3.73680	3.73680	2.18967	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan60p	17	5	0	5	3	0	0	4	4	0	0	4.01146	4.01146	2.04329	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan2m	17	7	0	3	1	0	0	2	2	0	0	2.98904	2.98904	0.00347	1	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan1m	17	3	0	1	1	0	0	1	1	0	0	2.10838	2.04488	1.42588	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan60m	17	5	0	5	3	0	0	4	4	0	0	3.70785	3.70785	2.01767	3	0.9999996	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan10m	17	13	0	5	3	0	0	4	4	0	0	2.98981	2.98976	0.01733	1	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_tan30mch	21	9	0	5	3	0	0	4	4	0	0	3.66907	3.66907	2.18967	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_L3	17	9	0	3	3	0	0	3	3	0	0	3.47141	3.47141	2.30130	3	1.0000010	0.09990	true	in class	holds
+SKIP	r13a_sq0_c0_w10_bent2b	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c0_w10_L1ch	21	5	0	3	1	0	0	1	1	0	0	3.32575	3.32575	2.23267	3	1.0000003	0.09990	true	in class	holds
+SKIP	r13a_sq0_c0_w10_bent3ch	last try: not simple
+ROW	r13a_sq0_c0_w10_bent2a	19	7	0	5	3	0	0	5	5	0	0	3.50255	3.50255	2.18687	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_L4ch	21	11	0	5	3	0	0	3	3	0	0	4.04255	4.04255	1.74144	2	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_L1big	21	23	0	11	7	0	0	10	11	0	0	3.51585	3.51585	2.18913	3	0.9999988	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan15	17	5	0	3	3	0	0	3	3	0	0	3.97585	3.97585	1.81912	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan45	17	3	0	3	3	0	0	3	3	0	0	4.08205	4.08205	1.95404	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_bent3	21	17	0	13	5	0	0	12	12	0	0	2.96480	2.96480	1.69497	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_bentN	21	11	0	9	3	0	0	9	9	0	0	3.27530	3.33892	1.89759	3	1.0000001	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_bentNb	21	19	0	13	7	0	0	13	13	0	0	3.69194	3.69194	2.18416	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan75	17	3	0	3	3	0	0	3	3	0	0	3.87110	3.87110	2.16705	3	0.9999994	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan15ch	21	15	0	9	3	0	0	4	3	0	0	2.69999	2.74446	1.81912	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan120	17	5	0	5	3	0	0	4	4	0	0	3.70785	3.70785	2.01767	3	0.9999996	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan45ch	21	7	0	5	3	0	0	4	4	0	0	2.96777	2.96777	1.95404	3	1.0000003	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan105	17	5	0	5	3	0	0	4	4	0	0	3.65831	3.65831	2.22044	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan75ch	21	5	0	5	3	0	0	4	4	0	0	3.36295	3.36295	2.17033	3	1.0000005	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan105ch	21	5	0	5	3	0	0	4	4	0	0	3.29422	3.29422	2.18401	3	0.9999998	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.22397	2.52936	1.49698	3	0.9999997	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan135	17	3	0	3	3	0	0	3	3	0	0	3.42129	3.42129	1.62401	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan150	17	11	0	5	5	0	0	5	5	0	0	3.73680	3.73680	2.18967	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan150ch	21	11	0	7	3	0	0	4	5	0	0	3.00489	3.00489	2.03363	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan135ch	21	7	0	5	3	0	0	4	4	0	0	3.31940	3.31940	2.22867	3	1.0000007	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan165ch	21	13	0	7	1	0	0	3	2	0	0	2.13418	2.06883	1.44179	3	0.9999988	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w10_fan165	17	17	0	7	5	0	0	6	6	0	0	3.08176	3.08176	1.63193	2	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w20_pocket	16	1	0	1	1	0	0	1	1	0	0	2.12639	2.06109	1.43698	3	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_bigch1.7	21	15	0	15	9	0	0	11	11	0	0	3.92829	3.92829	2.38099	2	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.14274	2.07733	1.44706	3	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_N3	17	3	0	3	3	0	0	3	3	0	0	3.58131	3.58131	2.17595	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan1p	17	5	0	3	3	0	0	3	3	0	0	3.78392	3.78392	1.76842	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_chamber	21	11	0	11	3	0	0	3	3	0	0	2.36098	2.34338	1.61284	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan5p	17	5	0	3	3	0	0	3	3	0	0	3.84862	3.84862	1.78130	3	1.0000008	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w10_trace_seg6	27	19	0	15	3	0	0	5	6	0	0	3.03144	3.03144	1.95448	2	1.0000010	0.09990	true	in class	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c0_w20_tan2p	17	5	0	3	3	0	0	3	3	0	0	3.80105	3.80105	1.77151	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_bigch1.9	21	19	0	19	13	0	0	15	15	0	0	4.19716	4.19716	2.58677	2	0.9999998	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_N1ch	21	5	0	5	3	0	0	4	4	0	0	3.35295	3.35295	2.19190	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan60p	17	3	0	3	3	0	0	3	3	0	0	3.99112	3.99112	2.03391	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan30p	17	5	0	3	3	0	0	3	3	0	0	4.06327	4.06327	1.87831	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan10p	17	7	0	5	3	0	0	4	4	0	0	3.91607	3.91607	1.79887	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan5pch	21	7	0	5	3	0	0	4	4	0	0	3.26215	3.37192	1.78130	3	1.0000004	0.04995	true	in class	holds
+SKIP	r13a_sq0_c0_w20_tan5mch	last try: not simple
+ROW	r13a_sq0_c0_w20_tan1m	17	5	0	3	1	0	0	2	2	0	0	3.01398	3.01398	0.00086	1	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan10m	17	13	0	5	3	0	0	4	4	0	0	3.01437	3.01436	0.00866	1	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan30pch	21	7	0	5	3	0	0	4	4	0	0	3.50631	3.50631	1.87831	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan2m	17	7	0	3	1	0	0	2	2	0	0	3.01400	3.01400	0.00173	1	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan30mch	21	9	0	5	3	0	0	3	3	0	0	3.65613	3.65613	2.18371	3	0.9999989	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan60m	17	3	0	3	3	0	0	3	3	0	0	3.68167	3.68167	1.96826	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan5m	17	13	0	5	3	0	0	4	4	0	0	3.01408	3.01407	0.00434	1	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_tan30m	17	11	0	5	5	0	0	5	5	0	0	3.73596	3.73596	2.18371	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_L1ch	21	5	0	3	1	0	0	1	1	0	0	3.32590	3.32590	2.23277	3	1.0000010	0.04995	true	in class	holds
+SKIP	r13a_sq0_c0_w20_bent2b	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c0_w20_L3	17	9	0	3	3	0	0	3	3	0	0	3.45585	3.45585	2.30786	3	1.0000007	0.04995	true	in class	holds
+SKIP	r13a_sq0_c0_w20_bent3ch	last try: not simple
+ROW	r13a_sq0_c0_w20_bent2a	19	9	0	7	3	0	0	6	6	0	0	3.49427	3.49427	2.18552	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_L4ch	21	11	0	5	3	0	0	3	3	0	0	4.05473	4.09058	1.73841	2	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_L1big	21	23	0	11	7	0	0	10	11	0	0	3.51583	3.51583	2.18913	3	1.0000005	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_bent3	21	15	0	11	5	0	0	10	10	0	0	2.93662	2.93662	1.67224	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan15	17	5	0	3	3	0	0	3	3	0	0	3.97017	3.97017	1.81754	3	1.0000005	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_bentN	21	9	0	9	3	0	0	7	7	0	0	3.23669	3.35612	1.88886	3	0.9999995	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan45	17	5	0	5	3	0	0	4	4	0	0	4.06649	4.06649	1.94781	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_bentNb	21	17	0	13	7	0	0	11	11	0	0	3.70841	3.70841	2.19218	3	0.9999989	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan15ch	21	17	0	9	3	0	0	5	4	0	0	2.69605	2.73959	1.81754	3	0.9999993	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan75	17	5	0	5	3	0	0	4	4	0	0	3.84665	3.84665	2.15500	3	1.0000006	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan120	17	3	0	3	3	0	0	3	3	0	0	3.68167	3.68167	1.96826	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan45ch	21	5	0	5	3	0	0	3	3	0	0	2.95721	2.95721	1.94781	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan105	17	3	0	3	3	0	0	3	3	0	0	3.64062	3.64062	2.21587	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan75ch	21	5	0	5	3	0	0	4	4	0	0	3.36308	3.36308	2.17034	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.16539	2.52505	1.46099	3	0.9999988	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan105ch	21	5	0	5	3	0	0	4	4	0	0	3.29231	3.29231	2.18419	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan165	17	15	0	5	5	0	0	5	5	0	0	3.07744	3.07744	1.62393	2	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan135	17	9	0	5	3	0	0	4	4	0	0	3.39741	3.39741	1.62119	2	1.0000006	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan150	17	11	0	5	5	0	0	5	5	0	0	3.73596	3.73596	2.18371	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan135ch	21	7	0	5	3	0	0	4	4	0	0	3.31955	3.31955	2.22876	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan150ch	21	11	0	7	3	0	0	4	5	0	0	3.00475	3.00475	2.03354	3	0.9999998	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w50_pocket	16	1	0	1	1	0	0	1	1	0	0	2.11484	2.04992	1.42986	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w20_fan165ch	21	13	0	7	1	0	0	4	3	0	0	2.12066	2.05540	1.43345	3	0.9999988	0.04995	true	in class	holds
+ROW	r13a_sq0_c0_w50_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.12137	2.05610	1.43389	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_N3	17	3	0	3	3	0	0	3	3	0	0	3.56806	3.56806	2.17500	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w20_trace_seg6	27	19	0	15	3	0	0	5	5	0	0	3.02656	3.02656	1.93249	2	0.9999986	0.04995	true	in class	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c0_w50_chamber	21	9	0	9	3	0	0	3	3	0	0	2.36053	2.34386	1.61315	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_bigch1.7	21	15	0	15	9	0	0	11	11	0	0	3.92745	3.92745	2.38179	2	0.9999986	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan5p	17	7	0	5	3	0	0	4	4	0	0	3.84740	3.84740	1.78105	3	0.9999999	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_bigch1.9	21	19	0	19	13	0	0	15	15	0	0	4.19645	4.19645	2.58746	2	1.0000007	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan1p	17	5	0	3	3	0	0	3	3	0	0	3.78366	3.78366	1.76837	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_N1ch	21	5	0	5	3	0	0	3	3	0	0	3.35216	3.35216	2.19200	3	0.9999989	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan5pch	21	7	0	5	3	0	0	4	4	0	0	3.26094	3.37290	1.78105	3	0.9999991	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan2p	17	5	0	3	3	0	0	3	3	0	0	3.80055	3.80055	1.77142	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan1m	17	5	0	3	1	0	0	2	2	0	0	3.02897	3.02897	0.00033	1	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan60p	17	5	0	5	3	0	0	4	4	0	0	3.97904	3.97904	2.02834	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan2m	17	7	0	3	1	0	0	2	2	0	0	3.02897	3.02897	0.00068	1	1.0000000	0.01998	true	in class	holds
+SKIP	r13a_sq0_c0_w50_tan5mch	last try: not simple
+ROW	r13a_sq0_c0_w50_tan10p	17	5	0	3	3	0	0	3	3	0	0	3.91372	3.91372	1.79830	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan30pch	21	7	0	5	3	0	0	4	4	0	0	3.50064	3.50064	1.87611	3	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan30p	17	7	0	5	3	0	0	4	4	0	0	4.05688	4.05688	1.87610	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan10m	17	13	0	5	3	0	0	4	4	0	0	3.02912	3.02912	0.00345	1	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan5m	17	11	0	3	3	0	0	3	3	0	0	2.64518	2.64518	1.24120	2	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan30m	17	11	0	5	5	0	0	5	5	0	0	3.72273	3.72273	2.18013	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan60m	17	5	0	5	3	0	0	4	4	0	0	3.66600	3.66600	1.93862	3	0.9999995	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_tan30mch	21	9	0	5	3	0	0	4	4	0	0	3.64839	3.64839	2.18013	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_L3	17	11	0	5	5	0	0	5	5	0	0	3.41408	3.41408	2.28860	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c0_w50_bent2b	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c0_w50_bent3	21	15	0	11	5	0	0	10	10	0	0	2.91899	2.91899	1.65927	3	1.0000008	0.01998	true	in class	holds
+SKIP	r13a_sq0_c0_w50_bent3ch	last try: not simple
+ROW	r13a_sq0_c0_w50_bentN	21	9	0	9	3	0	0	8	8	0	0	3.21362	3.36655	1.88372	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_L1ch	21	7	0	5	3	0	0	3	3	0	0	3.32600	3.32600	2.23283	3	0.9999995	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_bent2a	19	9	0	7	3	0	0	6	6	0	0	3.48931	3.48931	2.18474	3	0.9999996	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_L4ch	21	13	0	7	5	0	0	6	6	0	0	4.06207	4.10174	1.73660	2	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_bentNb	21	15	0	11	7	0	0	11	11	0	0	3.71856	3.71856	2.19699	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_L1big	21	27	0	15	11	0	0	14	15	0	0	3.51583	3.51583	2.18913	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan45	17	3	0	3	3	0	0	3	3	0	0	4.05723	4.05723	1.94411	3	0.9999998	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan15ch	21	15	0	9	3	0	0	5	4	0	0	2.69368	2.73667	1.81660	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan15	17	7	0	5	3	0	0	4	4	0	0	3.96676	3.96676	1.81660	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan45ch	21	5	0	5	3	0	0	3	3	0	0	2.95089	2.95089	1.94410	3	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan75	17	5	0	5	3	0	0	4	4	0	0	3.83177	3.83177	2.14684	3	1.0000001	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan75ch	21	7	0	7	5	0	0	5	5	0	0	3.36317	3.36317	2.17035	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan120	17	5	0	5	3	0	0	4	4	0	0	3.66600	3.66600	1.93862	3	0.9999995	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan105	17	5	0	5	3	0	0	4	4	0	0	3.63002	3.63002	2.21322	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan105ch	21	5	0	5	3	0	0	3	3	0	0	3.29116	3.29116	2.18430	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.13040	2.52317	1.43945	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan135	17	3	0	3	3	0	0	3	3	0	0	3.38310	3.38310	1.61950	2	0.9999984	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan150ch	21	11	0	7	3	0	0	4	5	0	0	3.00466	3.00466	2.03348	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan150	17	11	0	5	5	0	0	5	5	0	0	3.72273	3.72273	2.18013	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan165	17	15	0	5	5	0	0	5	5	0	0	3.07485	3.07485	1.61913	2	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan135ch	21	5	0	5	3	0	0	4	4	0	0	3.31965	3.31965	2.22882	3	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w10_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.12707	2.20083	1.43238	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_pocket	16	1	0	1	1	0	0	1	1	0	0	2.12290	2.09624	1.43060	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c0_w50_fan165ch	21	13	0	7	1	0	0	3	2	0	0	2.11255	2.04814	1.42845	3	0.9999988	0.01998	true	in class	holds
+ROW	r13a_sq0_c0_w50_trace_seg6	27	17	0	13	3	0	0	3	5	0	0	3.02360	3.02360	1.91924	2	1.0000010	0.01998	true	in class	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c1_w10_bigch1.7	21	5	0	5	3	0	0	5	5	0	0	3.47712	3.47712	1.43185	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_chamber	21	7	0	7	3	0	0	3	3	0	0	2.22183	2.66496	1.51024	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_N3	17	1	0	1	1	0	0	1	1	0	0	4.08300	4.08300	1.43185	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan1p	17	3	0	1	1	0	0	1	1	0	0	3.96413	3.96413	1.42541	3	1.0000003	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bigch1.9	21	5	0	5	3	0	0	5	5	0	0	3.71032	3.71032	1.43185	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan5p	17	3	0	1	1	0	0	1	1	0	0	4.06098	4.06098	1.42638	3	1.0000003	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.67331	3.32952	1.43185	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan10p	17	3	0	1	1	0	0	1	1	0	0	4.07382	4.07382	1.42727	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan60p	17	3	0	3	1	0	0	2	2	0	0	4.09165	4.09165	1.43068	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan30p	17	3	0	1	1	0	0	1	1	0	0	4.08450	4.08450	1.42923	3	1.0000007	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan1m	17	7	0	5	3	0	0	4	4	0	0	2.98901	3.36206	0.00173	1	0.9999996	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan2p	17	5	0	3	1	0	0	2	2	0	0	3.98848	3.98848	1.42568	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan5m	17	7	0	5	3	0	0	4	4	0	0	2.98921	3.35499	0.00869	1	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan30pch	21	5	0	3	1	0	0	2	2	0	0	3.88857	3.88857	1.42923	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan10m	17	7	0	5	3	0	0	4	4	0	0	2.98981	3.30809	0.01733	1	1.0000006	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan5pch	21	5	0	3	1	0	0	1	1	0	0	3.64037	3.64037	1.42639	3	0.9999998	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan2m	17	5	0	3	3	0	0	3	3	0	0	2.74429	3.36766	1.83773	3	1.0000005	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan30mch	21	5	0	3	1	0	0	1	1	0	0	2.42760	3.26800	1.45010	3	1.0000007	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan5mch	21	7	0	5	3	0	0	4	4	0	0	2.66206	3.14950	1.80454	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan30m	17	3	0	1	1	0	0	1	1	0	0	2.82690	3.26800	1.45010	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_L1ch	21	3	0	3	1	0	0	1	1	0	0	2.66428	3.32932	1.43189	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bent2a	19	5	0	5	1	0	0	4	4	0	0	3.73680	3.73680	1.43189	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_tan60m	17	3	0	3	1	0	0	2	2	0	0	3.52518	3.52518	1.43362	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bent2b	19	5	0	5	1	0	0	4	4	0	0	2.31616	3.32932	1.43189	3	1.0000003	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_L1big	21	5	0	5	4	0	0	5	5	0	0	4.09724	4.19950	1.43189	3	1.0000001	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_L3	17	3	0	3	1	0	0	2	2	0	0	4.06940	4.06940	1.43189	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.09724	4.51252	1.43189	3	1.0000005	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bentNb	21	9	0	7	1	0	0	7	7	0	0	2.45293	3.32952	1.43185	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bent3	21	5	0	5	1	0	0	5	5	0	0	3.53566	3.53566	1.43189	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan45	17	1	0	1	1	0	0	1	1	0	0	4.08860	4.08860	1.43005	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bent3ch	25	9	0	9	1	0	0	7	7	0	0	4.09724	4.11774	1.43189	3	1.0000003	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_bentN	21	7	0	7	1	0	0	5	5	0	0	3.75896	3.75896	1.43185	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan15	17	5	0	3	1	0	0	2	2	0	0	4.07760	4.07760	1.42794	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan75	17	3	0	3	1	0	0	2	2	0	0	4.09435	4.09435	1.43126	3	0.9999997	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan15ch	21	5	0	3	1	0	0	1	1	0	0	2.84620	3.04011	1.42794	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan120	17	3	0	3	1	0	0	2	2	0	0	3.52518	3.52518	1.43362	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan105ch	21	3	0	3	1	0	0	1	1	0	0	2.50141	3.32575	1.43258	3	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan45ch	21	3	0	3	1	0	0	2	2	0	0	2.90881	3.33955	1.43005	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan120ch	21	3	0	3	1	0	0	2	2	0	0	2.28794	3.32049	1.43362	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan105	17	1	0	1	1	0	0	1	1	0	0	3.82943	3.82943	1.43258	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan150	17	3	0	1	1	0	0	1	1	0	0	2.82690	3.26800	1.45010	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan135	17	5	0	3	1	0	0	2	2	0	0	3.18091	3.31113	1.43559	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan75ch	21	3	0	3	1	0	0	1	1	0	0	2.79999	3.33275	1.43126	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan165ch	21	17	0	11	5	0	0	6	7	0	0	2.67889	2.80040	1.81085	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w20_pocket	16	1	0	1	1	0	0	1	1	0	0	2.11495	2.05568	1.42759	3	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan135ch	21	3	0	3	1	0	0	2	2	0	0	2.13394	3.19730	1.43559	3	1.0000007	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan165	17	7	0	5	3	0	0	4	4	0	0	2.99082	3.23778	0.02584	1	0.9999995	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w20_bigch1.7	21	5	0	5	3	0	0	5	5	0	0	3.45284	3.45284	1.42810	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w10_fan150ch	21	5	0	3	1	0	0	1	1	0	0	2.15345	3.01865	1.45010	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c1_w20_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.11699	2.10812	1.42831	3	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w10_trace_seg1	17	1	0	1	1	0	0	1	1	0	0	2.12042	2.05795	1.42961	3	1.0000000	0.09990	true	in class	holds	corridor along the first 1 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c1_w20_N3	17	1	0	1	1	0	0	1	1	0	0	4.05246	4.05246	1.42810	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_chamber	21	11	0	11	3	0	0	3	3	0	0	2.22187	2.66453	1.51029	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.64894	3.35154	1.42810	3	0.9999995	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan1p	17	3	0	1	1	0	0	1	1	0	0	3.96519	3.96519	1.42526	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bigch1.9	21	5	0	5	3	0	0	5	5	0	0	3.68600	3.68600	1.42810	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan5pch	21	5	0	3	1	0	0	2	2	0	0	3.64331	3.64331	1.42573	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan30p	17	3	0	1	1	0	0	1	1	0	0	4.07222	4.07222	1.42700	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan2p	17	3	0	1	1	0	0	1	1	0	0	3.99051	3.99051	1.42539	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan5p	17	5	0	3	1	0	0	2	2	0	0	4.06420	4.06420	1.42573	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan10p	17	3	0	1	1	0	0	1	1	0	0	4.06689	4.06689	1.42614	3	1.0000007	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan30pch	21	5	0	3	1	0	0	1	1	0	0	3.87682	3.87682	1.42700	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan1m	17	5	0	3	3	0	0	3	3	0	0	2.77689	3.36058	1.85246	3	1.0000001	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan2m	17	7	0	5	3	0	0	4	4	0	0	3.01399	3.37061	0.00173	1	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan60p	17	1	0	1	1	0	0	1	1	0	0	4.07579	4.07579	1.42762	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan5m	17	7	0	5	3	0	0	4	4	0	0	3.01408	3.36429	0.00434	1	0.9999993	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan60m	17	1	0	1	1	0	0	1	1	0	0	3.49101	3.49101	1.42881	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan10m	17	7	0	5	3	0	0	4	4	0	0	3.01437	3.34083	0.00866	1	1.0000001	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_L3	17	1	0	1	1	0	0	1	1	0	0	4.03867	4.03867	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan5mch	21	7	0	5	3	0	0	3	3	0	0	2.65906	3.14205	1.80344	3	1.0000006	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_L1ch	21	3	0	3	1	0	0	2	2	0	0	2.63974	3.35143	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan30m	17	5	0	3	1	0	0	2	2	0	0	3.01743	3.32855	0.02496	1	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_tan30mch	21	5	0	3	1	0	0	2	2	0	0	2.42963	3.32856	0.02496	1	0.9999994	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_L1big	21	5	0	5	4	0	0	5	5	0	0	4.07858	4.17494	1.42811	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.07858	4.51656	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bent2a	19	5	0	5	1	0	0	4	4	0	0	3.72177	3.72177	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bent2b	19	3	0	3	1	0	0	3	3	0	0	2.27884	3.35143	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bentN	21	7	0	7	1	0	0	5	5	0	0	3.72273	3.72273	1.42810	3	0.9999991	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bent3	21	5	0	5	1	0	0	5	5	0	0	3.49498	3.49498	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bent3ch	25	9	0	9	1	0	0	8	8	0	0	4.07858	4.09483	1.42811	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan15	17	5	0	3	1	0	0	2	2	0	0	4.06878	4.06878	1.42644	3	0.9999994	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan45	17	5	0	3	1	0	0	2	2	0	0	4.07427	4.07427	1.42735	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_bentNb	21	7	0	7	1	0	0	5	5	0	0	2.43322	3.35153	1.42810	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan45ch	21	5	0	3	1	0	0	1	1	0	0	2.89346	3.34616	1.42735	3	0.9999999	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan15ch	21	5	0	3	1	0	0	1	1	0	0	2.83790	3.04391	1.42644	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan105	17	3	0	3	1	0	0	2	2	0	0	3.79631	3.79631	1.42839	3	1.0000004	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan105ch	21	3	0	3	1	0	0	2	2	0	0	2.47445	3.34964	1.42839	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan120	17	1	0	1	1	0	0	1	1	0	0	3.49101	3.49101	1.42881	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan75	17	3	0	3	1	0	0	2	2	0	0	4.07714	4.08075	1.42786	3	0.9999995	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.25824	3.33444	1.42881	3	0.9999997	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan75ch	21	3	0	3	1	0	0	2	2	0	0	2.77835	3.35315	1.42786	3	1.0000004	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan150	17	5	0	3	1	0	0	2	2	0	0	3.01743	3.32855	0.02496	1	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan135	17	3	0	1	1	0	0	1	1	0	0	3.14697	3.34232	1.42958	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan135ch	21	5	0	3	1	0	0	1	1	0	0	2.12034	3.18403	1.42958	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan150ch	21	5	0	3	1	0	0	1	1	0	0	2.12629	2.98612	1.43204	3	1.0000007	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan165	17	5	0	3	3	0	0	3	3	0	0	2.69387	3.27484	1.75653	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_fan165ch	21	17	0	11	5	0	0	6	8	0	0	2.67892	2.77253	1.81086	3	1.0000001	0.04995	true	in class	holds
+ROW	r13a_sq0_c1_w20_trace_seg1	17	1	0	1	1	0	0	1	1	0	0	2.11373	2.05089	1.42717	3	1.0000000	0.04995	true	in class	holds	corridor along the first 1 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c1_w50_pocket	16	1	0	1	1	0	0	1	1	0	0	2.11025	2.04721	1.42604	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.11106	2.05250	1.42629	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bigch1.7	21	5	0	5	3	0	0	5	5	0	0	3.43827	3.43827	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan1p	17	3	0	1	1	0	0	1	1	0	0	3.96584	3.96584	1.42517	3	1.0000004	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_chamber	21	11	0	11	3	0	0	3	3	0	0	2.22190	2.66428	1.51031	3	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan2p	17	3	0	1	1	0	0	1	1	0	0	3.99173	3.99173	1.42523	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.63431	3.36474	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bigch1.9	21	5	0	5	3	0	0	5	5	0	0	3.67141	3.67141	1.42622	3	1.0000002	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan5pch	21	5	0	3	1	0	0	2	2	0	0	3.64507	3.64507	1.42536	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_N3	17	3	0	3	1	0	0	2	2	0	0	4.03422	4.03422	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan5p	17	5	0	3	1	0	0	2	2	0	0	4.06166	4.06166	1.42536	3	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan30pch	21	5	0	3	1	0	0	1	1	0	0	3.86979	3.86979	1.42583	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan10p	17	5	0	3	1	0	0	2	2	0	0	4.06274	4.06274	1.42551	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan30p	17	3	0	1	1	0	0	1	1	0	0	4.06487	4.06487	1.42583	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan60p	17	1	0	1	1	0	0	1	1	0	0	4.06630	4.06630	1.42605	3	1.0000002	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan10m	17	7	0	5	3	0	0	4	4	0	0	3.02912	3.36049	0.00345	1	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan2m	17	5	0	3	3	0	0	3	3	0	0	2.74204	3.37239	1.83675	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan1m	17	5	0	3	3	0	0	3	3	0	0	2.77644	3.35969	1.85225	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan5mch	21	7	0	5	3	0	0	4	4	0	0	2.65725	3.13758	1.80278	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan30m	17	3	0	1	1	0	0	1	1	0	0	2.76014	3.35553	1.42750	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan5m	17	7	0	5	3	0	0	4	4	0	0	3.02900	3.36986	0.00173	1	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan60m	17	3	0	3	1	0	0	2	2	0	0	3.47064	3.47064	1.42646	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_tan30mch	21	5	0	3	1	0	0	1	1	0	0	2.35690	3.35554	1.42750	3	0.9999995	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_L3	17	1	0	1	1	0	0	1	1	0	0	4.02030	4.02030	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_L1ch	21	3	0	3	1	0	0	2	2	0	0	2.62502	3.36471	1.42622	3	0.9999998	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.06741	4.51906	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_L1big	21	5	0	5	4	0	0	5	5	0	0	4.06741	4.16020	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bent2a	19	3	0	3	1	0	0	3	3	0	0	3.71277	3.71277	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bent2b	19	3	0	3	1	0	0	3	3	0	0	2.25664	3.36470	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bentN	21	7	0	7	1	0	0	6	6	0	0	3.70099	3.70099	1.42622	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan15	17	5	0	3	1	0	0	2	2	0	0	4.06349	4.06349	1.42562	3	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan15ch	21	5	0	3	1	0	0	1	1	0	0	2.83293	3.04621	1.42563	3	0.9999994	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bent3ch	25	9	0	9	1	0	0	7	7	0	0	4.06741	4.08108	1.42622	3	1.0000007	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bent3	21	7	0	7	1	0	0	6	6	0	0	3.47063	3.47063	1.42622	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan45	17	5	0	3	1	0	0	2	2	0	0	4.06569	4.06569	1.42595	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_bentNb	21	7	0	7	1	0	0	6	6	0	0	2.42167	3.36474	1.42622	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan45ch	21	3	0	3	1	0	0	1	1	0	0	2.88426	3.34788	1.42595	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan75	17	3	0	3	1	0	0	2	2	0	0	4.06683	4.09792	1.42613	3	1.0000007	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan75ch	21	3	0	3	1	0	0	2	2	0	0	2.76538	3.36539	1.42613	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan105	17	3	0	3	1	0	0	2	2	0	0	3.77653	3.77653	1.42632	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan135ch	21	5	0	3	1	0	0	2	2	0	0	2.11237	3.17617	1.42671	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan105ch	21	3	0	3	1	0	0	2	2	0	0	2.45827	3.36399	1.42632	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan120	17	3	0	3	1	0	0	2	2	0	0	3.47064	3.47064	1.42646	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan150	17	3	0	1	1	0	0	1	1	0	0	2.76014	3.35553	1.42750	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan135	17	1	0	1	1	0	0	1	1	0	0	3.12681	3.36105	1.42671	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan165	17	5	0	3	3	0	0	3	3	0	0	2.68833	3.29710	1.75587	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_fan120ch	21	3	0	3	1	0	0	2	2	0	0	2.24042	3.32923	1.42646	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w10_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10623	2.06329	1.44562	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c1_w50_fan150ch	21	5	0	3	1	0	0	2	2	0	0	2.11471	2.97276	1.42750	3	0.9999991	0.01998	true	in class	holds
+ROW	r13a_sq0_c1_w50_trace_seg1	17	1	0	1	1	0	0	1	1	0	0	2.10977	2.04670	1.42589	3	1.0000000	0.01998	true	in class	holds	corridor along the first 1 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c2_w10_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.18391	2.08781	1.47002	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c1_w50_fan165ch	21	17	0	11	5	0	0	6	8	0	0	2.67894	2.75673	1.81087	3	1.0000007	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w10_chamber	21	7	0	7	1	0	0	1	1	0	0	2.46816	2.22820	1.55279	3	1.0000583	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_N3	17	1	0	1	1	0	0	1	1	0	0	4.05562	4.05562	1.45901	3	1.0000593	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.73308	2.73308	1.45901	3	1.0000592	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bigch1.7	21	11	0	11	5	0	0	7	7	0	0	3.81949	3.81949	1.84060	3	1.0000600	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	r13a_sq0_c2_w10_tan5pch	last try: not simple
+ROW	r13a_sq0_c2_w10_tan2p_x0.0625	17	3	0	1	1	0	0	1	1	0	0	2.10665	2.04479	1.42622	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan1p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10687	2.04432	1.42564	3	1.0000421	0.09990	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bigch1.9	21	11	0	11	5	0	0	7	7	0	0	3.80073	3.80073	1.89338	3	1.0000578	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan5p_x0.0625	17	3	0	1	1	0	0	1	1	0	0	2.10602	2.04640	1.42817	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	r13a_sq0_c2_w10_tan1m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c2_w10_tan30pch	21	9	0	5	3	0	0	3	3	0	0	2.61589	2.61589	1.78147	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan10p	17	15	0	7	3	0	0	4	4	0	0	3.40540	3.40540	2.36898	2	1.0000597	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+SKIP	r13a_sq0_c2_w10_tan5mch	last try: not simple
+ROW	r13a_sq0_c2_w10_tan30p	17	7	0	3	3	0	0	3	3	0	0	2.90897	3.00817	1.78147	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan10m	17	3	0	1	1	0	0	1	1	0	0	3.89596	3.89596	1.42996	3	1.0000571	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan2m_x0.03125	17	5	0	3	1	0	0	1	1	0	0	2.10667	2.04472	1.42614	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan60p	17	1	0	1	1	0	0	1	1	0	0	3.69431	3.69431	1.49621	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan5m_x0.03125	17	5	0	3	1	0	0	1	1	0	0	2.10618	2.04599	1.42767	3	1.0000574	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan30m	17	5	0	3	1	0	0	2	2	0	0	4.05811	4.05811	1.43716	3	1.0000576	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan30mch	21	5	0	3	1	0	0	1	1	0	0	3.86745	3.86745	1.43715	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_tan60m	17	3	0	3	1	0	0	2	2	0	0	4.05700	4.05700	1.44626	3	1.0000594	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_L3	17	3	0	3	1	0	0	2	2	0	0	3.36937	3.36937	1.52807	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_L1ch	21	3	0	3	1	0	0	1	1	0	0	2.51182	2.23495	1.52807	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bent2b	19	3	0	3	1	0	0	3	3	0	0	3.63517	3.63517	1.52807	3	1.0000585	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bent2a	19	17	0	9	5	0	0	7	7	0	0	3.42292	3.42292	2.15999	2	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.01541	4.21721	1.52807	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_L1big	21	13	0	11	5	0	0	11	8	0	0	3.80263	3.80263	1.88755	3	1.0000600	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bent3	21	19	0	13	5	0	0	10	10	0	0	3.36556	3.36556	2.06662	3	1.0000600	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bent3ch	25	9	0	9	1	0	0	8	8	0	0	3.20186	3.20186	1.52807	3	1.0000586	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan15ch	21	13	0	7	1	0	0	2	2	0	0	2.63222	2.05445	1.43705	3	1.0000589	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bentNb	21	9	0	7	1	0	0	7	7	0	0	3.74612	3.74612	1.45901	3	1.0000581	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_bentN	21	15	0	13	5	0	0	11	11	0	0	3.29931	3.29931	2.18112	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan15	17	13	0	5	3	0	0	3	3	0	0	3.70087	3.70087	2.28316	2	1.0000599	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan75	17	3	0	3	1	0	0	2	2	0	0	3.97023	3.97023	1.47213	3	1.0000600	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan105ch	21	3	0	3	1	0	0	2	2	0	0	2.81915	2.81915	1.45161	3	1.0000585	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan120	17	3	0	3	1	0	0	2	2	0	0	4.05700	4.05700	1.44626	3	1.0000594	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan45	17	3	0	1	1	0	0	1	1	0	0	3.36120	3.36120	1.52933	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.85753	2.85753	1.44626	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan45ch	21	5	0	3	1	0	0	2	2	0	0	2.50955	2.23025	1.52933	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan105	17	1	0	1	1	0	0	1	1	0	0	4.05640	4.05640	1.45160	3	1.0000597	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan75ch	21	3	0	3	1	0	0	2	2	0	0	2.60234	2.60234	1.47213	3	1.0000593	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan150ch	21	5	0	3	1	0	0	1	1	0	0	2.88230	2.88230	1.43716	3	1.0000598	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan150	17	5	0	3	1	0	0	2	2	0	0	4.05811	4.05811	1.43716	3	1.0000576	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan165ch	21	5	0	3	1	0	0	2	2	0	0	2.82247	2.82247	1.43199	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan135	17	3	0	1	1	0	0	1	1	0	0	4.05754	4.05754	1.44169	3	1.0000580	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan135ch	21	5	0	3	1	0	0	2	2	0	0	2.89118	2.89118	1.44168	3	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w10_fan165	17	5	0	3	1	0	0	2	2	0	0	4.02880	4.02880	1.43199	3	1.0000601	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds
+ROW	r13a_sq0_c2_w20_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10618	2.05267	1.43531	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.10635	2.06492	1.44719	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_chamber	21	11	0	11	3	0	0	3	3	0	0	2.62771	2.22773	1.55256	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.72196	2.72196	1.44186	3	1.0000067	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_N3	17	1	0	1	1	0	0	1	1	0	0	4.05774	4.05774	1.44186	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w10_trace_seg6	27	11	0	9	1	0	0	1	1	0	0	3.18090	3.18090	2.23369	2	1.0000602	0.09989	true	OUTSIDE (rho(P) > rho(M) proved)	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c2_w20_bigch1.9	21	13	0	13	5	0	0	7	7	0	0	3.80102	3.80102	1.89316	3	1.0000071	0.04995	true	in class	holds
+SKIP	r13a_sq0_c2_w20_tan5pch	last try: not simple
+ROW	r13a_sq0_c2_w20_bigch1.7	21	11	0	11	5	0	0	7	7	0	0	3.81982	3.81982	1.84040	3	1.0000062	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan1p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10704	2.04415	1.42540	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan2p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10694	2.04440	1.42570	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan5p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10663	2.04521	1.42667	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan30p	17	7	0	5	3	0	0	4	4	0	0	3.01741	3.02063	0.02496	1	1.0000051	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan10p	17	13	0	5	3	0	0	3	3	0	0	3.40675	3.40675	2.36635	2	1.0000063	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan60p	17	3	0	3	1	0	0	2	2	0	0	3.69713	3.69713	1.46620	3	1.0000072	0.04995	true	in class	holds
+SKIP	r13a_sq0_c2_w20_tan5mch	last try: not simple
+ROW	r13a_sq0_c2_w20_tan1m_x0.015625	17	3	0	1	1	0	0	1	1	0	0	2.10705	2.04414	1.42539	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan30pch	21	7	0	5	3	0	0	3	3	0	0	2.62223	2.60653	1.44747	3	1.0000070	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan2m_x0.03125	17	9	0	5	1	0	0	1	1	0	0	2.10696	2.04437	1.42566	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan5m_x0.0625	17	9	0	5	1	0	0	1	1	0	0	2.10671	2.04500	1.42642	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan60m	17	3	0	3	1	0	0	2	2	0	0	4.05853	4.05853	1.43563	3	1.0000032	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan30m	17	5	0	3	1	0	0	2	2	0	0	4.05911	4.05911	1.43114	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan10m	17	3	0	1	1	0	0	1	1	0	0	3.89568	3.89568	1.42756	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.03417	4.26591	1.50893	3	1.0000068	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_L1ch	21	3	0	3	1	0	0	1	1	0	0	2.54699	2.22112	1.50893	3	1.0000058	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_tan30mch	21	5	0	3	1	0	0	1	1	0	0	3.86139	3.86139	1.43114	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_L3	17	1	0	1	1	0	0	1	1	0	0	3.37851	3.37851	1.50893	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bent2b	19	3	0	3	1	0	0	3	3	0	0	3.61197	3.61197	1.50893	3	1.0000068	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bent2a	19	19	0	13	5	0	0	10	10	0	0	3.41734	3.41734	2.14313	2	1.0000063	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bentN	21	13	0	11	5	0	0	9	9	0	0	3.27677	3.27677	2.17448	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_L1big	21	13	0	11	5	0	0	11	8	0	0	3.80295	3.80295	1.88728	3	1.0000071	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bent3	21	17	0	13	5	0	0	11	11	0	0	3.36405	3.36405	2.05456	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bentNb	21	9	0	7	1	0	0	5	5	0	0	3.71557	3.71557	1.44186	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_bent3ch	25	9	0	9	1	0	0	7	7	0	0	3.20714	3.20714	1.50893	3	1.0000063	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan15	17	15	0	5	3	0	0	3	3	0	0	3.70003	3.70003	2.28199	2	1.0000056	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan45	17	3	0	1	1	0	0	1	1	0	0	3.37048	3.37048	1.50997	3	1.0000071	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan15ch	21	15	0	7	1	0	0	3	2	0	0	2.63836	2.04885	1.43109	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan45ch	21	5	0	3	1	0	0	1	1	0	0	2.54507	2.21632	1.50997	3	1.0000067	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan75	17	1	0	1	1	0	0	1	1	0	0	3.96966	3.96966	1.44821	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan105ch	21	3	0	3	1	0	0	2	2	0	0	2.80912	2.80912	1.43824	3	1.0000071	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan120	17	3	0	3	1	0	0	2	2	0	0	4.05853	4.05853	1.43563	3	1.0000032	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan75ch	21	3	0	3	1	0	0	2	2	0	0	2.62152	2.58924	1.44821	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan105	17	3	0	3	1	0	0	2	2	0	0	4.05819	4.05819	1.43825	3	1.0000058	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan135	17	3	0	3	1	0	0	2	2	0	0	4.05881	4.05881	1.43337	3	1.0000071	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan165	17	3	0	1	1	0	0	1	1	0	0	4.02824	4.02824	1.42858	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan135ch	21	3	0	3	1	0	0	2	2	0	0	2.88366	2.88366	1.43337	3	1.0000065	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.84849	2.84849	1.43563	3	1.0000059	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan150	17	5	0	3	1	0	0	2	2	0	0	4.05911	4.05911	1.43114	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan165ch	21	5	0	3	1	0	0	1	1	0	0	2.81877	2.81877	1.42858	3	1.0000072	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w20_fan150ch	21	5	0	3	1	0	0	1	1	0	0	2.87623	2.87623	1.43114	3	1.0000057	0.04995	true	in class	holds
+ROW	r13a_sq0_c2_w50_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10612	2.04729	1.42918	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_pocket2	17	5	0	5	1	0	0	1	1	0	0	2.10618	2.05115	1.43385	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_chamber	21	13	0	13	3	0	0	3	3	0	0	2.63238	2.22740	1.55239	3	0.9999996	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w20_trace_seg6	27	15	0	15	1	0	0	3	3	0	0	3.17039	3.17039	2.23407	2	1.0000056	0.04995	true	in class	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c2_w50_N3	17	3	0	3	1	0	0	2	2	0	0	4.05905	4.05905	1.43176	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bigch1.7	21	11	0	11	5	0	0	7	7	0	0	3.81991	3.81991	1.84023	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan5p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10695	2.04444	1.42574	3	1.0000000	0.01998	true	in class	holds
+SKIP	r13a_sq0_c2_w50_tan5pch	last try: not simple
+ROW	r13a_sq0_c2_w50_bigch1.9	21	11	0	11	5	0	0	7	7	0	0	3.80111	3.80111	1.89299	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan1p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10711	2.04402	1.42524	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan10p	17	19	0	9	3	0	0	6	6	0	0	3.40747	3.40747	2.36472	2	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan2p_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10708	2.04412	1.42536	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_N1ch	21	3	0	3	1	0	0	1	1	0	0	2.71524	2.71524	1.43176	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan60p	17	1	0	1	1	0	0	1	1	0	0	3.69817	3.69817	1.44122	3	1.0000002	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan30p	17	5	0	3	3	0	0	3	3	0	0	2.94184	3.02804	1.67650	3	0.9999994	0.01998	true	in class	holds
+SKIP	r13a_sq0_c2_w50_tan5mch	last try: not simple
+ROW	r13a_sq0_c2_w50_tan10m	17	3	0	1	1	0	0	1	1	0	0	3.89543	3.89543	1.42610	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan1m_x0.03125	17	7	0	3	1	0	0	1	1	0	0	2.10712	2.04402	1.42523	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan30pch	21	7	0	5	3	0	0	4	4	0	0	2.63552	2.60825	1.43396	3	1.0000001	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan5m_x0.0625	17	5	0	3	1	0	0	1	1	0	0	2.10698	2.04436	1.42564	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan2m_x0.03125	17	5	0	3	1	0	0	1	1	0	0	2.10708	2.04411	1.42534	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_L1ch	21	3	0	3	1	0	0	1	1	0	0	2.56807	2.21300	1.49766	3	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan30m	17	3	0	1	1	0	0	1	1	0	0	4.05963	4.05963	1.42752	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan60m	17	3	0	3	1	0	0	2	2	0	0	4.05938	4.05938	1.42930	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_L3	17	3	0	3	1	0	0	2	2	0	0	3.38398	3.38398	1.49766	3	1.0000002	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_L1big	21	15	0	11	5	0	0	11	8	0	0	3.80305	3.80305	1.88707	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_tan30mch	21	5	0	3	1	0	0	1	1	0	0	3.85765	3.85765	1.42752	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bent3	21	17	0	13	5	0	0	11	11	0	0	3.36389	3.36389	2.04729	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bent2b	19	3	0	3	1	0	0	3	3	0	0	3.59799	3.59799	1.49766	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bent2a	19	19	0	13	5	0	0	10	10	0	0	3.41390	3.41390	2.13296	2	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_L4ch	21	3	0	3	1	0	0	1	1	0	0	4.04559	4.29504	1.49766	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bentN	21	13	0	11	5	0	0	10	10	0	0	3.26318	3.26318	2.17046	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan15	17	17	0	7	3	0	0	4	4	0	0	3.69945	3.69945	2.28122	2	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan45ch	21	5	0	3	1	0	0	2	2	0	0	2.56637	2.20816	1.49857	3	0.9999985	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bent3ch	25	7	0	7	1	0	0	5	5	0	0	3.21043	3.21043	1.49766	3	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan15ch	21	15	0	7	1	0	0	3	1	0	0	2.64197	2.04590	1.42750	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_bentNb	21	7	0	5	1	0	0	5	5	0	0	3.69725	3.69725	1.43176	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan75	17	3	0	3	1	0	0	2	2	0	0	3.96922	3.96922	1.43425	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan105	17	3	0	3	1	0	0	2	2	0	0	4.05924	4.05924	1.43034	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan45	17	5	0	3	1	0	0	2	2	0	0	3.37603	3.37603	1.49856	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan75ch	21	3	0	3	1	0	0	2	2	0	0	2.63523	2.58138	1.43425	3	1.0000002	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan105ch	21	3	0	3	1	0	0	2	2	0	0	2.80304	2.80304	1.43034	3	1.0000007	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan120	17	3	0	3	1	0	0	2	2	0	0	4.05938	4.05938	1.42930	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan135	17	3	0	1	1	0	0	1	1	0	0	4.05951	4.05951	1.42841	3	0.9999994	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan120ch	21	3	0	3	1	0	0	1	1	0	0	2.84299	2.84299	1.42930	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan165	17	3	0	1	1	0	0	1	1	0	0	4.02781	4.02781	1.42650	3	0.9999999	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan150	17	3	0	1	1	0	0	1	1	0	0	4.05963	4.05963	1.42752	3	1.0000008	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan135ch	21	5	0	3	1	0	0	2	2	0	0	2.87908	2.87908	1.42841	3	1.0000005	0.01998	true	in class	holds
+ROW	r13a_sq0_c2_w50_fan150ch	21	5	0	3	1	0	0	1	1	0	0	2.87251	2.87251	1.42752	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w10_chamber	last try: not simple
+SKIP	r13a_sq0_c3_w10_bigch1.7	last try: not simple
+SKIP	r13a_sq0_c3_w10_bigch1.9	last try: not simple
+ROW	r13a_sq0_c2_w50_fan165ch	21	5	0	3	1	0	0	1	1	0	0	2.81648	2.81648	1.42650	3	1.0000006	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w10_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10716	2.04393	1.42512	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_pocket2	17	9	0	7	1	0	0	1	1	0	0	2.21261	2.17312	1.47189	3	1.0000000	0.09990	true	in class	holds
+ROW	r13a_sq0_c2_w50_trace_seg6	27	13	0	13	1	0	0	4	4	0	0	3.16399	3.16399	2.23419	2	0.9999997	0.01998	true	in class	holds	corridor along the first 6 of the 6 trace segments to t_J; that part strictly inside the attachment (exact): yes
+ROW	r13a_sq0_c3_w10_tan2p	17	3	0	1	1	0	0	1	1	0	0	2.10715	2.04393	1.42512	3	0.9999993	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_tan5pch	last try: not simple
+ROW	r13a_sq0_c3_w10_tan1p	17	7	0	3	1	0	0	3	3	0	0	2.32007	2.32007	0.00565	2	1.0000008	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_tan10p	17	13	0	7	5	0	0	6	6	0	0	3.09640	3.09640	1.28546	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_N3	17	7	0	5	3	0	0	4	4	0	0	3.34716	3.34716	2.19563	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_N1ch	21	9	0	5	1	0	0	2	2	0	0	2.65818	2.40212	1.62305	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_tan30pch	21	15	0	7	5	0	0	6	6	0	0	3.28804	3.28804	1.97519	3	1.0000006	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_tan2m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_tan5m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_tan5mch	last try: not simple
+SKIP	r13a_sq0_c3_w10_tan10m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_tan30m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_tan30mch	last try: not simple
+SKIP	r13a_sq0_c3_w10_tan60m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_tan1m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w10_tan5p	17	13	0	5	3	0	0	4	4	0	0	3.08884	3.08884	1.17428	3	0.9999997	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_L3	17	7	0	5	3	0	0	4	4	0	0	3.70359	3.70359	2.21880	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_tan60p	17	7	0	5	5	0	0	5	5	0	0	3.75991	3.75991	2.32509	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_tan30p	17	13	0	7	5	0	0	6	6	0	0	3.28804	3.28804	1.97519	3	1.0000010	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_bent2b	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w10_L1ch	21	5	0	3	1	0	0	1	1	0	0	2.81670	2.78278	1.93686	3	1.0000003	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_bent3ch	last try: not simple
+ROW	r13a_sq0_c3_w10_bent2a	19	13	0	7	3	0	0	6	6	0	0	3.05177	3.05177	1.94669	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_bent3	21	13	0	11	5	0	0	11	11	0	0	3.74795	3.74795	2.22071	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_L4ch	21	7	0	5	3	0	0	3	3	0	0	3.78525	3.78525	2.21880	3	1.0000010	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_bentNb	last try: not simple
+ROW	r13a_sq0_c3_w10_L1big	21	27	0	19	15	0	0	17	19	0	0	3.66761	3.66761	2.30053	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_fan15	17	13	0	7	5	0	0	6	6	0	0	3.08979	3.08979	1.41864	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_bentN	21	29	0	21	9	0	0	19	19	0	0	3.40194	3.40194	2.00504	3	1.0000010	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_fan15ch	21	15	0	9	3	0	0	4	5	0	0	2.65078	2.65078	1.47651	3	0.9999990	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w10_fan45ch	21	7	0	5	3	0	0	4	4	0	0	3.44368	3.44368	2.05438	3	0.9999993	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_fan105ch	last try: not simple
+ROW	r13a_sq0_c3_w10_fan45	17	15	0	11	9	0	0	10	10	0	0	3.48564	3.48564	2.04615	3	1.0000009	0.09990	true	in class	holds
+SKIP	r13a_sq0_c3_w10_fan105	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_fan120ch	last try: not simple
+SKIP	r13a_sq0_c3_w10_fan135ch	last try: not simple
+SKIP	r13a_sq0_c3_w10_fan120	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_fan150ch	last try: not simple
+SKIP	r13a_sq0_c3_w10_fan135	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_fan165ch	last try: not simple
+SKIP	r13a_sq0_c3_w10_fan150	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w10_fan165	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w20_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10716	2.04393	1.42512	3	1.0000000	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_chamber	last try: not simple
+SKIP	r13a_sq0_c3_w20_bigch1.7	last try: not simple
+SKIP	r13a_sq0_c3_w20_bigch1.9	last try: not simple
+ROW	r13a_sq0_c3_w10_fan75	17	9	0	7	5	0	0	6	6	0	0	3.83071	3.83071	2.22924	3	0.9999998	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w20_N3	17	7	0	5	3	0	0	4	4	0	0	3.29898	3.29898	2.18109	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w10_fan75ch	21	7	0	5	3	0	0	3	3	0	0	2.82674	2.82674	1.94107	3	1.0000009	0.09990	true	in class	holds
+ROW	r13a_sq0_c3_w20_pocket2	17	9	0	7	1	0	0	1	1	0	0	2.15338	2.10702	1.44313	3	1.0000000	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_tan2p	17	5	0	3	1	0	0	2	2	0	0	2.59633	2.59704	0.00173	1	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_tan1p	17	9	0	5	1	0	0	4	4	0	0	2.59713	2.59747	0.00086	1	1.0000001	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_tan5pch	last try: not simple
+ROW	r13a_sq0_c3_w20_N1ch	21	7	0	5	1	0	0	2	2	0	0	2.68784	2.22854	1.50212	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_tan30p	17	13	0	7	5	0	0	6	6	0	0	3.28804	3.28804	1.97519	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_tan60p	17	9	0	7	5	0	0	6	6	0	0	3.75991	3.75991	2.32509	3	1.0000006	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_tan1m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_tan2m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w20_tan10p	17	13	0	7	5	0	0	6	6	0	0	3.07147	3.07147	1.28546	3	1.0000010	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_tan5mch	last try: not simple
+SKIP	r13a_sq0_c3_w20_tan5m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_tan30m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_tan10m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w20_tan5p	17	11	0	5	3	0	0	4	4	0	0	3.06394	3.06394	1.17428	3	1.0000010	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_tan30mch	last try: not simple
+SKIP	r13a_sq0_c3_w20_tan60m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w20_L1ch	21	5	0	3	1	0	0	1	1	0	0	2.78829	2.73788	1.92753	3	0.9999984	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_tan30pch	21	15	0	7	5	0	0	5	5	0	0	3.28804	3.28804	1.97519	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_L3	17	7	0	5	3	0	0	4	4	0	0	3.65508	3.65508	2.21671	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_bent2a	19	9	0	5	3	0	0	5	5	0	0	2.99100	2.99100	1.93181	3	1.0000009	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_bent2b	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_bent3ch	last try: not simple
+ROW	r13a_sq0_c3_w20_L4ch	21	7	0	5	3	0	0	4	4	0	0	3.75330	3.75330	2.21672	3	1.0000002	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w10_trace_seg10	35	45	0	31	11	0	0	22	20	0	0	2.69988	2.69988	1.33345	2	1.0000010	0.09990	true	in class	holds	corridor along the first 10 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): NO
+SKIP	r13a_sq0_c3_w20_bentNb	last try: not simple
+ROW	r13a_sq0_c3_w20_L1big	21	29	0	19	15	0	0	17	19	0	0	3.69919	3.69919	2.30990	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_bent3	21	11	0	9	5	0	0	9	9	0	0	3.70135	3.70135	2.21870	3	1.0000009	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_fan15	17	11	0	5	5	0	0	5	5	0	0	3.06463	3.06463	1.41864	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_bentN	21	21	0	15	11	0	0	15	15	0	0	3.39186	3.39186	2.00492	3	1.0000008	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_fan45ch	21	5	0	5	3	0	0	4	4	0	0	3.45399	3.45399	2.04877	3	1.0000010	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w20_fan105	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_fan105ch	last try: not simple
+SKIP	r13a_sq0_c3_w20_fan120	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_fan120ch	last try: not simple
+SKIP	r13a_sq0_c3_w20_fan135	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_fan135ch	last try: not simple
+SKIP	r13a_sq0_c3_w20_fan150	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_fan150ch	last try: not simple
+SKIP	r13a_sq0_c3_w20_fan165	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w20_fan165ch	last try: not simple
+ROW	r13a_sq0_c3_w20_fan45	17	13	0	9	9	0	0	9	9	0	0	3.41130	3.41130	2.02679	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_fan15ch	21	17	0	9	3	0	0	5	6	0	0	2.64812	2.64812	1.45563	3	1.0000008	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w20_fan75	17	7	0	5	5	0	0	5	5	0	0	3.78002	3.78002	2.22246	3	1.0000010	0.04995	true	in class	holds
+ROW	r13a_sq0_c3_w50_pocket	16	1	0	1	1	0	0	1	1	0	0	2.10716	2.04393	1.42512	3	1.0000000	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_chamber	last try: not simple
+ROW	r13a_sq0_c3_w20_fan75ch	21	7	0	5	3	0	0	4	4	0	0	2.81395	2.78591	1.93716	3	1.0000010	0.04995	true	in class	holds
+SKIP	r13a_sq0_c3_w50_bigch1.7	last try: not simple
+SKIP	r13a_sq0_c3_w50_bigch1.9	last try: not simple
+ROW	r13a_sq0_c3_w50_N3	17	5	0	3	3	0	0	3	3	0	0	3.27677	3.27677	2.17270	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_pocket2	17	9	0	7	1	0	0	1	1	0	0	2.12507	2.06902	1.43121	3	1.0000000	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_tan1p	17	9	0	3	1	0	0	3	3	0	0	2.39998	2.39999	0.00706	2	1.0000007	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_tan5pch	last try: not simple
+ROW	r13a_sq0_c3_w50_tan2p	17	7	0	3	1	0	0	2	2	0	0	2.62514	2.62542	0.00068	1	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_N1ch	21	7	0	5	1	0	0	2	2	0	0	2.66413	2.12448	1.44966	3	0.9999994	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_tan5p	17	9	0	3	3	0	0	3	3	0	0	3.04901	3.04901	1.17428	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_tan10p	17	11	0	5	5	0	0	5	5	0	0	3.05652	3.05652	1.28546	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_tan1m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w50_tan2m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w50_tan5m	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w50_tan5mch	last try: not simple
+SKIP	r13a_sq0_c3_w50_tan10m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w50_tan60p	17	9	0	7	5	0	0	6	6	0	0	3.75991	3.75991	2.32509	3	1.0000003	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_tan30p	17	13	0	7	5	0	0	6	6	0	0	3.28804	3.28804	1.97519	3	1.0000001	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_tan30mch	last try: not simple
+SKIP	r13a_sq0_c3_w50_tan30m	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w50_tan30pch	21	13	0	7	5	0	0	6	6	0	0	3.28804	3.28804	1.97519	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_tan60m	last try: not simple
+ROW	r13a_sq0_c3_w20_trace_seg10	35	45	0	33	11	0	0	23	22	0	0	2.66514	2.66514	1.24002	2	0.9999995	0.04995	true	in class	holds	corridor along the first 10 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): NO
+ROW	r13a_sq0_c3_w50_L3	17	5	0	3	3	0	0	3	3	0	0	3.62597	3.62597	2.21547	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_bent2b	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w50_L4ch	21	7	0	5	3	0	0	3	3	0	0	3.73433	3.95784	2.21547	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_bent3ch	last try: not simple
+ROW	r13a_sq0_c3_w50_L1ch	21	5	0	3	1	0	0	2	2	0	0	2.61476	2.45716	1.66842	3	1.0000009	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_bentNb	last try: not simple
+ROW	r13a_sq0_c3_w50_bent2a	19	13	0	9	5	0	0	8	8	0	0	2.98285	2.98285	1.91881	3	1.0000001	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_L1big	21	27	0	17	13	0	0	15	17	0	0	3.71872	3.71872	2.31479	3	1.0000009	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_bentN	21	21	0	15	11	0	0	15	15	0	0	3.37655	3.37655	2.00485	3	0.9999986	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_fan45	17	13	0	9	9	0	0	9	9	0	0	3.37391	3.37391	2.01974	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_bent3	21	15	0	13	5	0	0	12	12	0	0	3.67340	3.67340	2.21751	3	0.9999988	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_fan15	17	11	0	5	5	0	0	5	5	0	0	3.04956	3.04956	1.41864	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_fan45ch	21	5	0	5	3	0	0	3	3	0	0	3.46018	3.46018	2.04541	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_fan105	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan105ch	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan120	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan120ch	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan135	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w50_fan75	17	9	0	7	5	0	0	6	6	0	0	3.75054	3.75054	2.22082	3	1.0000010	0.01998	true	in class	holds
+SKIP	r13a_sq0_c3_w50_fan135ch	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan150ch	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan150	last try: a vertex of alpha is in closed M
+SKIP	r13a_sq0_c3_w50_fan165ch	last try: not simple
+SKIP	r13a_sq0_c3_w50_fan165	last try: a vertex of alpha is in closed M
+ROW	r13a_sq0_c3_w50_fan15ch	21	15	0	9	3	0	0	5	6	0	0	2.64652	2.64652	1.44311	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_fan75ch	21	7	0	5	3	0	0	3	3	0	0	2.80807	2.76161	1.93481	3	1.0000010	0.01998	true	in class	holds
+ROW	r13a_sq0_c3_w50_trace_seg10	35	41	0	29	11	0	0	24	24	0	0	2.64933	2.64933	1.19459	2	1.0000010	0.01998	true	in class	holds	corridor along the first 10 of the 10 trace segments to t_J; that part strictly inside the attachment (exact): NO
+DONE 600 jobs; rows with a BROKEN verdict: 0

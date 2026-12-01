@@ -1,0 +1,1620 @@
+% gap_nobottle.tex -- Appendix C: remarks on Sections 5 and 9, curves with g = rho,
+% other loops, the open case. Uses Theorem loc:Mprime, Lemma loc:exit, Lemma str:labels,
+% Definition def:large.
+
+\subsection{Proofs of the stability statements, and two remarks}\label{nb:further}
+
+This subsection contains two remarks on the results of
+Section~\ref{sec:nobottle}, the proofs of Proposition~\ref{nb:R} and
+Corollary~\ref{nb:R1}, and an example of a curve to
+which that corollary applies.
+
+
+\begin{remark}[The radius of the gap]\label{nb:scaleg}
+The reduction of Section~\ref{sec:reduction} works with a radius that depends
+on the curve. Let $r(J)$ be lower semicontinuous under uniform convergence
+with $0<r(J)\le\rho(J)$, for instance $r(J)=g(J)$. If every simple polygon $P$
+in general position has a cyclic square that is $r(P)$-large, then
+every Jordan curve $J$ has an inscribed square of side at least
+$g_{r(J)}(J)>0$: an $r$-large square has side at least $g_r$
+(Lemma~\ref{nb:S}); if $J_n\to J$ and $r(J_n)\to r'$ along a subsequence, then
+$r'\ge r(J)$ and admissible pairs at the radii $r(J_n)$ converge to an
+admissible pair at radius $r'$ (Remark~\ref{rem:uses}), so $\liminf g_{r(J_n)}(J_n)\ge
+g_{r'}(J)\ge g_{r(J)}(J)$, the gap being nondecreasing in the radius
+(Proposition~\ref{str:profile}); and Lemma~\ref{lem:usc} applies. So the
+statement ``every polygon has a cyclic square that is large at the
+radius $g$'' would suffice for the inscribed square problem. It is weaker
+than the corresponding statement at the radius $\rho$, and it follows from
+$S_{\mathrm{cyc}}\ge g/\sqrt2$ by Lemma~\ref{nb:half}; the bound it gives,
+$g_g$, can be far below $g$ ($0.011\,g$ for $P(40)$, floating point). In
+$48$ polygons of the collection it holds, and in all of them already because
+the largest cyclic square has side at least $g$; so the computations do not
+separate it from Conjecture~\ref{conj:sharp}.
+
+At this radius the bridges are almost always empty in the collection: at
+$r=0.999\,g$, in $57$ polygons and both directions, an exact count (the
+program of Table~\ref{tab:bridgex}, which counts special trapezoids of both
+types together) finds no special trapezoid on a bridge in $113$ of $114$ rows,
+so that Theorem~\ref{nb:U} applies there directly, among others to $H(135)$,
+$P(40)$, $D_{15}$ and the $15$-gon of Proposition~\ref{ctr:fifteen}. This
+is not a law. A notch whose two walls converge towards its opening at an angle
+below $60^\circ$ carries a family of special trapezoids with two corners on
+each wall, and when its depth is about $g$ one of them lies on a bridge in each
+direction. Two $16$-gons of this kind, each a dumbbell whose neck gives the
+gap, with one such notch elsewhere, have exactly one special trapezoid on a
+bridge in each direction at radii that bracket $g$: for the first,
+$g\in[1.8996,\,1.9015]$ is enclosed and the count is $1$ and $1$ at
+$r=1.8064$, $1.8996$ and $1.9775$; for the second, $g\in[10.9799,\,10.9909]$
+and the count is $1$ and $1$ at $r=10.97$, $10.9909$ and $11.05$ (exact
+counts; files in \file{results/bridges_g} and \file{results/bgbreak}).
+Both have many cyclic squares that are large at the radius $g$ ($S/g=21.8$
+and $10.6$), so they decide nothing about the statement above; but they show
+that at the radius $g$, as at the radius $\rho$, neither ``no special
+trapezoid on a bridge'' nor ``an even number'' holds in general, the notches
+taking the part that the hubs take at the radius $\rho$.
+\end{remark}
+
+\begin{remark}[Relation to Section~\ref{sec:local}]\label{nb:super}
+Corollary~\ref{nb:X} supersedes Theorem~\ref{loc:R}, and
+Corollary~\ref{nb:C2} supersedes Corollary~\ref{loc:C2}: the radius may go up
+to $\rho$ in place of $0.39\,\rho$, and the bound is $g_r$ in place of
+$\min(r/(2\sqrt2),\,g_{r/2})\le g_r$. Both rest on Theorem~\ref{loc:Mprime}, as
+the earlier statements do. We keep Theorem~\ref{loc:R} because its proof is
+the model for those of Theorems~\ref{loc:P} and~\ref{loc:B1}, which are not
+superseded: there first exit jumps, at the vertices of the polygon. As a
+statement about a single curve, Theorem~\ref{nb:U} tells nothing that a
+computation would not: for a given polygon the inscribed squares can be
+enumerated. Its content is that it holds for whole classes of curves.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{nb:R}]
+(1) Let $c_0$ be an incentre of $J$. Then
+$\operatorname{dist}(c_0,J)=\rho(J)\ge r>\eta$, so the curves
+$(1-u)\gamma+u\gamma_0$, $0\le u\le1$, avoid $c_0$, and $\gamma_0$ has the same
+winding number about $c_0$ as $\gamma$, namely $+1$.
+
+(2) Suppose that $(x_1,\dots,x_4)$ is such a special trapezoid, with
+distances $(s,s,s,b,e,e)$, $s>b$. Put $p=\gamma(x_1)$, $y_i=\gamma_0(x_i)$ and
+$\lambda_i=x_i-x_1$, so that
+$0<\lambda_2<\lambda_3<\lambda_4\le\ell^*(x_1)<1$, and let $\Delta$,
+$\lambda_{\max}$ and the rest be those of Definition~\ref{nb:N} for $t=x_1$,
+$y=y_1$; this is legitimate by (1). By Lemma~\ref{nb:bridge}(1),(2) the arc
+$\gamma([x_1,x_4])$ lies in $\cl B(p,r)$, and it contains the first exit
+$E(p)$, at distance $r$ from $p$, at the parameter $x_1+\ell(x_1)\le x_4$.
+Distances between points of $\gamma_0$ differ by at most $2\eta$ from those
+between the points of $\gamma$ with the same parameters. Hence
+$\Delta \le r+2\eta$ on $[0,\lambda_4]$, so $\lambda_4\le\lambda_{\max}$; and
+$\Delta(\ell(x_1))\ge r-2\eta$, so $\lambda_0$ exists and
+$\lambda_0\le\ell(x_1)\le\lambda_4$. Therefore $\Delta(\lambda_4)\ge d:=d(y_1)$,
+that is $|y_1-y_4|\ge d$, and $b=|\gamma(x_1)-\gamma(x_4)|\ge d-2\eta$. Then
+$s>d-2\eta$ and $\Delta(\lambda_2)=|y_1-y_2|\ge s-2\eta>d-4\eta$, so
+$\lambda_1\le\lambda_2$. As $\lambda_1\le\lambda_2<\lambda_3<\lambda_{\max}$,
+the points $y_2$ and $y_3$ lie in $K(y_1)$. But
+$|y_2-y_3|\ge s-2\eta>d-4\eta\ge\diam K(y_1)$, a contradiction. The hypothesis
+of Theorem~\ref{nb:U} concerns the special trapezoids with
+$\ell(x_1)<x_4-x_1<\ell^*(x_1)$, which are among those excluded.
+
+(3) By (2), Theorem~\ref{nb:U} applies to $J$ at the radius $r\le\rho(J)$; it
+gives the square, the alternative, and side at least $g_r(J)$. For the last
+inequality let $s\ne t$ with $\reach_J(\gamma(s),\gamma(t))\ge r$. Each of
+the two parameter arcs between $s$ and $t$ contains a point $u$ with
+$|\gamma(u)-\gamma(s)|\ge r$, hence with
+$|\gamma_0(u)-\gamma_0(s)|\ge r-2\eta$; so
+$\reach_{J_0}(\gamma_0(s),\gamma_0(t))\ge r-2\eta$, and
+$|\gamma(s)-\gamma(t)|\ge|\gamma_0(s)-\gamma_0(t)|-2\eta\ge
+g_{r-2\eta}(J_0)-2\eta$. Take the infimum over such pairs.
+
+For the last sentence let $c_0'$ be an incentre of $J_0$. Every point of $J$ is
+within $\eta$ of a point of $J_0$, so the open disc of radius
+$\rho(J_0)-\eta$ about $c_0'$ does not meet $J$; and the homotopy of (1)
+avoids $c_0'$, because $|\gamma_0-c_0'|\ge\rho(J_0)>\eta$, so $\gamma$ winds
+once about $c_0'$ as $\gamma_0$ does. Hence that disc lies in the interior of
+$J$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{nb:R1}]
+Reversing both parametrisations if necessary, we may take that of $J$
+counterclockwise. Put $r=R-\eta$. Since $\rho(\partial W)=R>\eta$, the last
+sentence of Proposition~\ref{nb:R} gives $r\le\rho(J)$. Also
+$r\ge40\eta>2\eta$ and $r+2\eta=R+\eta<2R\le L$.
+
+\emph{Property $(N_{r,\eta})$ of $\partial W$.} Let $y\in\partial W$, let $c>0$
+be the distance from $y$ to the first vertex $v$ strictly after $y$, and let
+$\Lambda\ge2R$ be the length of the side that begins at $v$. Going
+counterclockwise from $y$, the distance from $y$ is the path length $u$ on the
+segment from $y$ to $v$, and $\sqrt{c^2+w^2}$ at the point of the next side at
+distance $w$ from $v$. It is strictly increasing along these two segments, and
+at the end of the second it is at least $\Lambda\ge2R>r+2\eta$. So $\Delta$ is
+strictly increasing on $[0,\lambda_{\max}]$, with $\Delta(\lambda_{\max})=r+2\eta$;
+hence $\lambda_0$ exists, $d(y)=r-2\eta$, and $K(y)$ is the set of points of
+these two segments at distance between $r-6\eta$ and $r+2\eta$ from $y$. Let
+$z,z'$ be two points of $K(y)$, $z$ before $z'$. If both are on the first
+segment, $|z-z'|\le8\eta$. If both are on the second, at $w\le w'$, then
+$(w'-w)^2\le w'^2-w^2\le(r+2\eta)^2-(r-6\eta)^2=16\eta r-32\eta^2$. If $z$ is
+on the first, at $u$, and $z'$ on the second, at $w'$, then $c\le r+2\eta$
+and $u\ge r-6\eta$, so $c-u\le8\eta$, and
+$w'^2\le(r+2\eta)^2-c^2\le16\eta r-32\eta^2$ because $c\ge u\ge r-6\eta$; so
+$|z-z'|^2=(c-u)^2+w'^2\le32\eta^2+16\eta r$. In all cases
+\[
+(d(y)-4\eta)^2-|z-z'|^2\ \ge\ (r-6\eta)^2-32\eta^2-16\eta r
+=r\,(r-28\eta)+4\eta^2>0 ,
+\]
+since $r\ge40\eta$. So $\diam K(y)<d(y)-4\eta$.
+
+\emph{The gap of $\partial Q$.} Let $0<r'\le R$ and $a\in\partial Q$, on a
+side $\sigma$. The open disc $B(a,r')$ meets each side in a segment or not at
+all. It does not meet the side opposite to $\sigma$, which is at distance at
+least $2R$ from $a$. A side next to $\sigma$ is perpendicular to it, so the
+point of its line nearest to $a$ is the common vertex; hence the disc meets
+that side only if it contains that vertex, and then the piece in that side
+and the piece in $\sigma$, which contains $a$, have the vertex in common. So
+$\partial Q\cap B(a,r')$ is connected, and $g_{r'}(\partial Q)=r'$ by
+Lemma~\ref{nb:arc}(3). With $r'=r-2\eta=R-3\eta$, Proposition~\ref{nb:R}(3)
+gives a cyclic square of side at least
+$g_r(J)\ge(R-3\eta)-2\eta=R-5\eta$.
+\end{proof}
+
+\begin{remark}\label{nb:Rrem}
+(1) The constant $41$ is not sharp. The proof uses $\eta\le R/41$ only
+through $r\,(r-28\eta)+4\eta^2>0$, $r>6\eta$ and $r+2\eta<2R$, which hold as
+soon as $R-\eta\ge28\eta$; so $\eta\le R/29$ would do with the same proof.
+
+(2) \emph{$C^2$ base curves.} Let $J_0$ be a $C^2$ Jordan curve with
+curvature at most $k$ in absolute value, and let $r,\eta$ satisfy
+$0<2\eta<r$, $6\eta<r$, $k\,(r+2\eta)<2$ and
+\[
+\frac{8\,\eta\,k\,(r+2\eta)}{m}\ \le\ r-6\eta,\qquad
+m=\min\Bigl(\sin\bigl(k(r-6\eta)\bigr),\ \sin\bigl(2\arcsin\tfrac{k(r+2\eta)}2\bigr)\Bigr).
+\]
+Then $J_0$ has $(N_{r,\eta})$, and so every Jordan curve $J$ with a
+parametrisation within $\eta$ of one of $J_0$ and with $r\le\rho(J)$ has a
+cyclic square of side at least $g_r(J)$, with the alternative of
+Proposition~\ref{nb:R}(3). Indeed, by the proof of Lemma~\ref{loc:exit}(2),
+along $J_0$ parametrised by arc length $w$ from $y$ the distance $D$ from $y$
+satisfies $D\,D'\ge\sin(kw)/k$ for $w<\pi/k$ and
+$D(w)\ge\frac2k\sin\frac{kw}2$; so $D$ is strictly increasing until it has
+passed $r+2\eta<2/k$, $d(y)=r-2\eta$, on $K(y)$ one has
+$r-6\eta\le w\le\frac2k\arcsin\frac{k(r+2\eta)}2$ and therefore
+$D'\ge m/(k(r+2\eta))$, and $K(y)$ has length at most
+$8\eta\,k\,(r+2\eta)/m$. The base curve may be a dumbbell with a neck of any
+width, as after Corollary~\ref{nb:C2}; then the bound $g_r(J)$ is at most of
+the order of the width of the neck plus $2\eta$. This adds no curve
+with a square: the condition forces $8\eta k<1$, so $J$ lies in the
+$\frac1{8k}$-neighbourhood of $J_0$, inside the $\frac1{4k}$-neighbourhood of
+Matschke's Corollary~2.13. It adds that the square is cyclic and $r$-large
+(Remark~\ref{nb:Ularge}), of side at least $g_r(J)$.
+\end{remark}
+
+\begin{example}[A curve near a rectangle with no tame arc]\label{nb:B}
+This example illustrates how wild a curve covered by
+Corollary~\ref{nb:R1} may be. It is not a curve beyond the literature:
+by Remark~\ref{nb:Rnew} it has a square by Matschke's Corollary~2.13.
+
+\emph{The spiral.} For a
+point $z$, a unit vector $e$ and $\delta>0$, the \emph{polygonal double
+spiral} $\Sigma(z,\delta,e)$ consists of $z$ and of two arms, the polygonal
+line through the points $z+\delta\sqrt{4/(4+j)}\;\mathrm i^{\,j}e$,
+$j=0,1,2,\dots$ ($\mathrm i$ the quarter turn), and its image under the
+reflection in $z$. It is a Jordan arc of infinite length from $z+\delta e$ to
+$z-\delta e$ in the closed disc of radius $\delta$ about $z$ (on each of the
+four rays the vertices of the two arms alternate, with decreasing distances
+from $z$, so the segments in each quadrant are nested).
+
+\emph{The construction.} Let $Q=[0,6]\times[0,2]$, and let
+$J_1$ be $\partial Q$ with the segment from $(2-\delta_0,0)$ to
+$(2+\delta_0,0)$ replaced by $\Sigma((2,0),\delta_0,e_1)$,
+$\delta_0=\frac1{200}$. Given $J_k$, a Jordan curve made of countably many
+segments that accumulate only at finitely many spiral centres, let $J_{k+1}$
+be obtained by replacing, in each of the finitely many segments $\sigma$ of
+$J_k$ of length at least $1/k$, the part within $\delta$ of its midpoint $m$
+by $\Sigma(m,\delta,e)$, $e$ parallel to $\sigma$, where
+$\delta=\delta(k,\sigma)\le|\sigma|/4$ is so small that the closed disc of radius
+$\delta$ about $m$ meets $J_k$ only in $\sigma$, and that the closed discs of
+one stage are pairwise disjoint (the midpoints are finitely many distinct
+points). The second condition is needed: two spirals of the same stage in
+overlapping discs can cross.
+
+The parametrisation
+$\gamma_{k+1}$ agrees with $\gamma_k$ outside the parameter intervals of the
+replaced parts, so $\sup|\gamma_{k+1}-\gamma_k|\le\Delta_k$, the largest
+$2\delta$ of the stage. The numbers $\delta$ of stage $k$ are chosen so that
+$\Delta_k\le2^{-k}/2400$ and $\Delta_k\le2^{-(k-i)-3}d_i$ for
+$2\le i\le k$, where
+$d_i=\min\{|\gamma_i(s)-\gamma_i(t)|:|s-t|\ge1/i\}>0$; these are finitely
+many conditions at each stage, all known when the stage is carried out, and
+this is how the infinitely many constraints are met. Then $\gamma_k$
+converges uniformly to a map $\gamma$ with
+$\sup|\gamma-\gamma_i|\le d_i/4$ for $i\ge2$, so $\gamma$ is injective, and
+$J_B=\gamma(S^1)$ is a Jordan curve with a parametrisation within
+$\eta=\frac1{100}+\frac1{2400}<\frac1{41}$ of one of $\partial Q$.
+By Corollary~\ref{nb:R1}, $J_B$ has a cyclic square of side
+at least $1-5\eta>0.94$.
+
+\emph{The centres are dense.} Centres and vertices of spirals are never moved.
+Every parameter $s$ is a limit of parameters of centres. Indeed, if $s$ is
+not itself the parameter of a centre, its image at each stage lies on a
+segment $\sigma$ of the current curve; that segment is cut at some later stage,
+and after the cut the image of $s$ lies on a segment at most half as long, a
+remaining piece of $\sigma$ or a segment of the new spiral (this is where
+$\delta\le|\sigma|/4$ is used). The parameter intervals of these segments are
+nested, each contains the parameter of the centre placed at its midpoint, and
+their images under $\gamma$ have diameters tending to $0$: the interval of a
+segment $\sigma$ of $J_k$ is mapped onto $\sigma$ by $\gamma_k$, and
+$\sup|\gamma-\gamma_k|\le\sum_{j\ge k}\Delta_j\le2^{1-k}/2400$, so its image
+under $\gamma$ has diameter at most $|\sigma|+2^{2-k}/2400$. As $\gamma$ is
+injective, the intervals shrink to $s$.
+
+\emph{No tame arc.} At a centre $z$ of a spiral, with $s_j=\delta\sqrt{4/(4+j)}$ the distance
+of the vertex $j$ of an arm from $z$, the
+chord from the vertex $j$ to the vertex $j+1$ is
+$\mathrm i^{\,j}(-s_j+\mathrm i\,s_{j+1})e$, and its direction
+converges along $j\equiv m\pmod 4$ to
+$v_m=\mathrm i^{\,m}(-1+\mathrm i)e/\sqrt2$, $m=0,1,2,3$: four directions a
+quarter turn apart. The directions of the ordered chords of an arc form a
+connected set, and a connected set of directions that contains four
+directions about a quarter turn apart contains an arc of more than a half
+turn. So every sub-arc of $J_B$ has a chord parallel to every line; it
+contains no segment, is not rectifiable, and is not locally monotone, in the
+sense recalled in Remark~\ref{nb:zigzag}.
+
+\emph{No radius for Theorem~\ref{nb:main}.} Moreover $g_r(J_B)<r$ for every
+$r\le\rho(J_B)$, so Theorem~\ref{nb:main} applies to $J_B$ at no radius:
+otherwise Proposition~\ref{nb:F}(2) below, applied at a centre $p$ to
+consecutive vertices of the arm that runs into $p$, would give
+$\langle v_m,\,p-a_*\rangle\ge0$ for all four $m$; as $v_{m+2}=-v_m$ and
+$v_0,v_1$ span the plane, this forces $p=a_*$, against $|p-a_*|=r$. We have
+not decided whether $J_B$ is Liouville regular.
+\end{example}
+
+\subsection{Which curves have no neck}\label{nb:scopesec}
+
+This subsection describes the curves with $g=\rho$, to which
+Theorem~\ref{nb:main} applies at the radius $\rho$: examples, the checks of
+the certificate of Proposition~\ref{nb:25}, and two properties of these
+curves (the condition is not inherited by smaller radii, and it excludes
+spirals).
+
+
+\begin{remark}[Which curves have $g=\rho$]\label{nb:scope}
+By Lemma~\ref{nb:arc}(3), $g=\rho$ means that every open disc of radius $\rho$
+centred on $J$ meets $J$ in a single arc. Two things prevent this. One is a
+neck between two different parts of the curve: two points closer than $\rho$
+with a part of the curve reaching
+distance $\rho$ on either side. The other is a sharp vertex with long sides: a
+polygon with a vertex of angle $\alpha<90^\circ$ whose two sides are longer
+than $\rho$ has $g<\rho$. Indeed, let $v$ be the vertex and choose $d$ with
+$\rho<d<2\rho$, $d\sin\alpha<\rho$ and $d$ less than both sides. Let $a$ be
+the point of one side at distance $d$ from $v$ and $b$ the foot of the
+perpendicular from $a$ to the other side, at distance $d\cos\alpha<d$ from
+$v$. Then $|a-b|=d\sin\alpha<\rho$. The arc from $a$ through $v$ to $b$
+contains $v$, at distance $d>\rho$ from $a$, and all its points are at distance
+at most $d<2\rho$ from $a$; so the point $x$ of Lemma~\ref{nb:arc}(1) lies on
+the other arc. Hence $\reach(a,b)\ge\rho$ and $g\le d\sin\alpha<\rho$. The
+same argument with a radius $r\le\rho$ shorter than both sides gives
+$g_r<r$; so a polygon with a vertex of angle less than $90^\circ$ has $g_r<r$ for
+every small $r$, and one whose sharp vertex has sides longer than $\rho$, an
+equilateral triangle for example, has $r_c=0$.
+
+So Theorem~\ref{nb:main} with $r=\rho$ covers the curves that have neither
+kind of neck. For convex curves it gives nothing new:
+there $S\ge\sqrt2\,\rho$ by Theorem~\ref{cls:convex} and
+Proposition~\ref{cls:convexcor}, whatever $g$ is. The new content is the
+non-convex case: polygons in the shape of an L, T, Z or plus, stars with fat
+points, horseshoes and bent corridors of constant width, all of which have
+$g=\rho$ numerically (Table~\ref{nb:tab}). In \cite{conj} the bound
+$S\ge\sqrt2\,\rho$ was left open for polygons that are not convex but have no
+neck, in an informal sense. For the curves with $g=\rho$, which is the
+precise sense used here, Theorem~\ref{nb:main} settles this with the constant $1$ in place of
+$\sqrt2$; it also settles the question of Remark~\ref{cls:N} and
+Remark~\ref{str:N}, positively.
+
+The constant $1$ cannot be replaced by $\sqrt2$, the value for convex
+curves, nor by any constant above $1.0863$: there is a polygon with $g=\rho$
+and $S<1.0863\,\rho$ (Proposition~\ref{nb:25} below). So for curves with
+$g=\rho$ the best constant lies between $1$ and $1.0863$; whether it is $1$ we
+do not know. The proof stops at $1$ because Lemma~\ref{nb:S}
+uses $s<r$ only to place the short arcs $G_i$ inside the discs $B(p_i,r)$.
+\end{remark}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lll}
+\toprule
+Polygons & $g/\rho$ & $S/\rho$\\
+\midrule
+\multicolumn{3}{l}{\emph{floating point}}\\
+L shapes & $1.000$ & $2.40$ to $2.45$\\
+Z shape & $1.000$ & $2.40$\\
+T shape & $1.000$ & $2.28$\\
+plus shape & $1.000$ & $3.14$\\
+horseshoes & $1.000$ & $4.25$ to $4.45$\\
+$40$ random staircase polygons & $1.000$ & at least $1.66$\\
+star with $5$ fat points & $1.000$ & $1.515$\\
+star with $6$ fat points & $1.000$ & $1.464$\\
+star with $12$ fat points, radii $1.05:1$ & $1.000$ & $1.436$\\
+star with $8$ fat points, radii $1.1:1$, perturbed & $1.000$ & $1.431$\\
+$16$ bent, tapered, Z and U corridors; $259$ random non-convex polygons & above $0.995$ & at least $1.46$\\
+\midrule
+\multicolumn{3}{l}{\emph{enclosed by the program \file{gapx}}}\\
+square with a short spike (Remark~\ref{nb:spike}) & $[0.99899,\,1.00001]$ & $S/g\ge1.99998$\\
+bent tapered L & $[0.99899,\,1.00001]$ & $S/g\ge2.0788$\\
+U corridor & & $S/g\ge5.755$\\
+rounded $8$-pointed star ($16$-gon) & $[0.9980,\,1.0000]$ & $1.5556$\\
+$30$-gon from a search with $g\ge0.98\,\rho$ imposed & $[0.9966,\,1.0000]$ & $1.41424$\\
+\bottomrule
+\end{tabular}
+\caption{Polygons with $g$ equal or close to $\rho$. The upper part is
+floating point: there $g/\rho=1.000$ is a computed value, not a proof that
+$g=\rho$. In the lower part $g/\rho$ is a certified enclosure and $S$ is exact.
+The random polygons are the $259$ of $400$ generated that had $g/\rho>0.995$.
+The search in the last row minimised $S/\rho$ by annealing under the constraint
+$g\ge0.98\,\rho$: fifteen runs from five kinds of start (two polygons close
+to a circle, a regular pentagon, a regular $24$-gon, random polygons) all ended
+with $S/\rho$ between $1.41422$ and $1.41432$, that is, at $\sqrt2$ from above
+(floating point; the starts had $S/\rho$ up to $1.76$). These runs did not
+explore polygons without a square around an incentre, and $\sqrt2$ is not a
+bound for curves with $g=\rho$: see Proposition~\ref{nb:25}, where
+$S/\rho<1.0863$. In the polygons with certified enclosures of
+Appendix~\ref{sec:evidence}, eleven have $g/\rho>0.99$, and the smallest
+$S/\rho$ among them is $1.414$. Polygons with sharp dents or sharp vertices with long sides
+(a triangle with a dent, $g/\rho=0.45$; a dart, $0.63$; a $5$-pointed star,
+$0.79$; a square with a notch, $0.38$) have $g<\rho$ and do not test the
+theorem.}\label{nb:tab}
+\end{table}
+
+None of these numbers tests Theorem~\ref{nb:main} beyond consistency: the
+theorem is not a computation, and no polygon with $g$ close to $\rho$ and
+$S<\rho$ was seen.
+
+
+\paragraph{Checks of the certificate of Proposition~\ref{nb:25}.} The
+certificate that the $26$-gon of Proposition~\ref{nb:25} has $g=\rho$ is
+produced by one program (\texttt{sqrt2n certify}). It was tested against a
+separate counter in rational arithmetic: at $512$ points on each side and three radii
+across the interval every circle meets the polygon in exactly two points, for
+this polygon and for the two earlier ones; with one vertex moved so as to
+narrow the arm the program refuses and the counter finds four points; and on
+random perturbations the program never returned a certificate where the
+counter found a count other than two. The counter is a test at sample points,
+not a second proof. An enclosure by the independent program \file{gapx},
+which knows nothing of the criterion, agrees with it as far as an enclosure
+can: $g/\rho\in[0.99899,\,1.00001]$ and $S/g\in[1.08626,\,1.08737]$, with
+$412\,802$ cells (file \file{nonarrow_26b_gapx.txt} in
+\file{results/gap}). So $S<1.0874\,g$ is certified by two programs, and
+$g=\rho$ exactly by the first alone.
+
+ The same search gave two earlier
+polygons, certified in the same way and each with an enclosure by
+\file{gapx} that agrees: a $25$-gon with $S/\rho\in[1.159480,\,1.159481]$
+(\file{nonarrow_25.poly} and its two reports in \file{results/gap}) and
+a $26$-gon with $S/\rho\in[1.090030,\,1.090031]$
+(\file{certified_26gon.poly} and reports in \file{results/sqrt2n}).
+
+All three have the same shape: a chamber that carries the inscribed disc, and
+one arm of width between $1.07\,\rho$ and $1.09\,\rho$ whose walls are not
+parallel; the three inscribed squares lie in the arm and across its opening, and
+none contains an incentre. The descent that produced them had slowed but not
+stopped, so $1.0863$ says nothing reliable about the best constant:
+we do not know whether the constant $1$ of Theorem~\ref{nb:main} is
+best possible.
+
+In each of the three polygons every inscribed square has two
+neighbouring corners of reach more than $1.557\,\rho$, and the largest reach of
+two neighbouring corners is more than $3.68\,\rho$; so they do not bear on the
+question on reach at the end of Section~\ref{str:thresholds}. These values are
+certified: the squares come from the exact enumeration, the reach of each pair
+is an exact rational squared distance (its maximum over an arc of a polygon is
+attained at a vertex of the polygon or at the end of the arc), and each bound
+is an exact comparison with a certified enclosure of $\rho^2$. For the $26$-gon of
+the proposition the largest neighbouring reaches of its three squares lie in
+$[3.681232,\,3.681237]\,\rho$, $[1.557288,\,1.557291]\,\rho$ and
+$[2.996493,\,2.996497]\,\rho$; for the other $26$-gon the smallest and the
+largest of the three lie in $[1.691213,\,1.691216]\,\rho$ and
+$[4.267461,\,4.267466]\,\rho$, and for the $25$-gon in
+$[1.842814,\,1.842816]\,\rho$ and $[3.766887,\,3.766892]\,\rho$ (program
+\file{reachcert}; as a validation it
+was run on the $69$-gon and the $60$-gon of Section~\ref{str:thresholds} and
+reproduced their certificates, which come from another program; reports
+\file{results/gap/nonarrow_*_reach_cert.txt}).
+
+\begin{remark}[Why the searches stopped at $\sqrt2$]\label{nb:incentre}
+An inscribed square whose closed region contains an incentre $c_0$ has
+side at least $\sqrt2\,\rho$: every point of a closed square of side $s$ is
+within $s/\sqrt2$ of one of its corners, and the corners are on $J$, at
+distance at least $\rho$ from $c_0$. So a curve with $S<\sqrt2\,\rho$ has no
+inscribed square around an incentre. The annealing runs of
+Table~\ref{nb:tab}, which minimised $S/\rho$ under the constraint
+$g\ge0.98\,\rho$ computed by sampling, started from round shapes and stars and
+ended at $\sqrt2$ from above: they never left the region of polygons that
+have a square around an incentre, and the value at which they stop says nothing about curves
+with $g=\rho$ in general. The polygon of Proposition~\ref{nb:25} was found
+by a search that first drives the squares off the incentre, and in which the
+constraint is decided exactly. With the
+constraint decided by sampling instead, the same search produces polygons with $g/\rho=1.000000$ as
+sampled and $S/\rho$ near $1.1$ that do \emph{not} have $g=\rho$: they have a
+vertex of angle $89^\circ$ with long sides, or a zigzag of depth $0.002\,\rho$ at
+distance $\rho$ from another part of the curve, which $400$ samples on a side
+do not see. Under the exact constraint the search reached $1.19$, then
+$1.1595$, $1.0900$ and $1.0863$, each of the last three certified.
+\end{remark}
+
+\begin{remark}[One scale does not control the smaller ones]\label{nb:spike}
+The hypothesis $g=\rho$ does not imply $g_s=s$ for $s<\rho$. Let $Q$ be the
+square of side $4$ with a spike of height $0.1$ and width $0.02$ on one side,
+with vertices
+\[
+(0,0),\ (4,0),\ (4,4),\ (2.01,4),\ (2,4.1),\ (1.99,4),\ (0,4).
+\]
+The program \file{gapx} gives $\rho\in[2.000000,\,2.000020]$ and
+$g\in[1.999000,\,2.000020]$, so $g/\rho\ge0.99949$ (cells of size $1/2000$; result file
+\path{results/gap/spike_square_eps2000.txt}), and the floating-point value
+is $g/\rho=1.0000$. But for $s\le0.09$ a point $a$ of one side of the
+spike at distance $s$ from its tip, and the foot $b$ of the perpendicular
+from $a$ to the other side, have $\reach(a,b)=s$ and
+$|a-b|=s\sin2\alpha=\tfrac{20}{101}\,s$, where $\tan\alpha=0.1$ is the half
+angle of the spike; so $g_s\le0.19802\,s$. The floating-point
+value is $g_s=0.198\,s$ (unconfirmed as an equality; the two points at equal
+distance from the tip are farther apart, $0.1990\,s$), while
+$g_s=s$ again for $s\ge1$ (floating point, unconfirmed). A taller spike on the same square, of height $0.5$
+and width $0.2$, already has $g/\rho=0.9985<1$ (floating point, unconfirmed). So the smallest value of
+$g_s/s$ over all scales $s$, which is a quantity of the kind of the three-point
+constant, is not controlled by $g=\rho$, and a proof of
+Theorem~\ref{nb:main} through small scales and Lemma~\ref{loc:C} would give a
+bound in terms of it. Theorem~\ref{nb:main} works at the one scale at which the
+hypothesis is given. The example also shows, in floating point and unconfirmed, that the set of $r$ with $g_r=r$ need not
+be an interval.
+\end{remark}
+
+\paragraph{The hypothesis $g_r=r$ excludes spirals.} The condition of
+Theorem~\ref{nb:main} is fragile: it is lost when a small spiral is inserted
+anywhere in the curve.
+
+\begin{proposition}[No spiral]\label{nb:F}
+Let $0<r\le\rho$ and suppose that $g_r(J)=r$. For $q=\gamma(t)$ let $t^-,t^+$
+be the parameters of Lemma~\ref{nb:arc}(4), and call $q^-=\gamma(t^-)$ the
+\emph{backward exit} of $q$; so $|q-q^-|=r$.
+\begin{enumerate}
+\item If $q'=\gamma(t)$ and $q=\gamma(s)$ with $s\in(t^-,t)$, then
+\[
+\langle\,q'-q,\ q'-q'^-\rangle\ \ge\ \tfrac12\,|q'-q|^2\ >\ 0 .
+\]
+So all chords from the points of the arc between $q'^-$ and $q'$ to $q'$ lie
+in one open half-plane.
+\item For every $p=\gamma(t_0)$ the backward exits $\gamma(t)^-$ converge, as
+$t$ increases to $t_0$, to a point $a_*$ with $|p-a_*|=r$; and if
+$q_n=\gamma(s_n)$, $q_n'=\gamma(t_n)$ with $s_n<t_n<t_0$, $s_n\to t_0$, and
+the directions $(q_n'-q_n)/|q_n'-q_n|$ converge to $v$, then
+$\langle v,\,p-a_*\rangle\ge0$.
+\end{enumerate}
+The mirror statements hold for the forward exit $\gamma(t^+)$ and the chords
+after a point. In particular $J$ has no spiral: there is no point $p$ of $J$
+such that the ordered chords of the arc before $p$, arbitrarily near $p$,
+take every direction. Consequently a Jordan curve that contains a spiral has
+$g_r<r$ for every $r\in(0,\rho]$, that is, $r_c=0$.
+\end{proposition}
+
+\begin{proof}
+Write $A(a)=J\cap B(a,r)$, an open arc of $J$ through $a$ by
+Lemma~\ref{nb:arc}(4).
+
+(a) We show: if $|a-b|<r$, one of the two arcs between $a$ and $b$, call it
+$\sigma$, lies in $A(a)\cap A(b)$, and any two points of $\sigma$ are at
+distance less than $r$. By Lemma~\ref{nb:arc}(1) there is $x\in J$ with
+$|x-a|\ge2\rho\ge2r$, and then $|x-b|>r$. The arc $A(a)$ contains $a$ and $b$
+and not $x$, so it contains the arc $\sigma$ between $a$ and $b$ that avoids
+$x$; so does $A(b)$. Let $u,v\in\sigma$ in the order $a,u,v,b$. Then
+$|u-b|<r$, because $u\in A(b)$. Let $x_u\in J$ with $|x_u-u|\ge2r$; then
+$|x_u-b|>r$, so $x_u\notin A(b)$, and $x_u$ is not on the part of $\sigma$
+between $u$ and $b$. The arc $A(u)$ contains $u$ and $b$ and not $x_u$, so it
+contains that part of $\sigma$, and with it $v$.
+
+(b) We show: every point $x$ of $\gamma((t^-,t])$ has
+$|x-\gamma(t^-)|\le r$. Let $s\in(t^-,t)$ and $a=\gamma(s)$, so
+$|a-\gamma(t)|<r$. The arc $\sigma$ of (a) for the pair $a,\gamma(t)$ lies in
+$A(\gamma(t))$; the arc $\gamma([s,t])$ lies in $A(\gamma(t))$ and the other
+arc between the two points contains $J\setminus A(\gamma(t))$, which is not
+empty; so $\sigma=\gamma([s,t])$, and by (a) every point of $\gamma([s,t])$
+is within $r$ of $a$. Let $s\to t^-$.
+
+(1) By (b), $|q-q'^-|\le r=|q'-q'^-|$, and
+\[
+\langle q'-q,\ q'-q'^-\rangle
+=\tfrac12\bigl(|q'-q|^2+|q'-q'^-|^2-|q-q'^-|^2\bigr)\ \ge\ \tfrac12|q'-q|^2 .
+\]
+
+(2) Choose $\delta>0$ so that parameter arcs of length less than $\delta$
+have images of diameter less than $r$. Let $t_0-\delta<t_1<t_2<t_0$. The arc
+$\gamma([t_1,t_2])$ is connected, contains $\gamma(t_2)$ and lies in
+$B(\gamma(t_2),r)$, so it lies in $A(\gamma(t_2))$, and
+$t_1\in(t_2^-,t_2)$. We claim that $t_1^-\notin(t_2^-,t_1)$. Otherwise
+$a_1=\gamma(t_1^-)$ lies in $A(\gamma(t_2))$, and as in (b) the arc of (a)
+for the pair $a_1,\gamma(t_2)$ is $\gamma([t_1^-,t_2])$; it contains
+$\gamma(t_1)$, so $|a_1-\gamma(t_1)|<r$, while this distance is $r$. Hence,
+with $t^-$ taken in $(t-1,t)$, the function $t\mapsto t^-$ is nondecreasing
+on $(t_0-\delta,t_0)$; it is bounded by $t_0$, so it has a limit, and
+$a_*$ is its image. $|p-a_*|=r$ by continuity. For the chords, $s_n$ lies in
+$(t_n^-,t_n)$ for large $n$ by what was just shown, so (1) gives
+$\langle q_n'-q_n,\ q_n'-q_n'^-\rangle>0$; divide by $|q_n'-q_n|$ and let
+$n\to\infty$.
+
+The mirror statements follow by applying this to a mirror image of $J$. If
+for every $n$ the ordered chords of the arc $\gamma((t_0-\frac1n,t_0))$ took
+every direction, one could choose chords $q_n,q_n'$ there with direction
+$-(p-a_*)/r$, against (2).
+\end{proof}
+
+\begin{remark}[The hypothesis and local monotonicity]\label{nb:zigzag}
+A Jordan curve is \emph{locally monotone}, in the sense of Stromquist
+\cite{stromquist} as quoted in \cite[footnote~4]{cdm}, if
+every point $p$ has a neighbourhood $U$ and a direction $n$ such that no
+chord of the curve inside $U$ is parallel to $n$;
+\cite[Section~1]{matschke} and
+\cite[Definition~5.10]{ai-rect} recall the definition as: near each parameter
+some linear function is strictly monotone along the curve, which is
+equivalent for a Jordan curve. Proposition~\ref{nb:F} says that under $g_r=r$ the
+ordered chords before a point, and those after it, lie in half-planes in the
+limit. It does \emph{not} follow that the curve is locally monotone. We
+describe an example; the verification that it has $g_r=r$ is a case analysis
+that is only indicated here and is not written out, so the conclusion is
+stated as a claim.
+
+Take a
+rectangle $[-a,a]\times[-b,0]$ with $a,b\ge10r$ and, with $\delta_0=r/100$,
+replace the part $-2\delta_0\le x\le r$ of its top side by the following path
+above it, where $p$ is the origin: the segment from $(-2\delta_0,0)$ to
+$(-\delta_0,\delta_0/2)$; the segment from there to $B_1=(-\delta_0/2,\,\delta_0/4)$ on the line
+$y=-x/2$; then infinitely many teeth $k=1,2,\dots$ with feet $B_k$ on that
+line: with $\xi_k=|x(B_k)|$, the tooth rises from $B_k$ by the length
+$\xi_k/20$ in the direction $(-\sin\alpha_k,\cos\alpha_k)$,
+$\alpha_k=0.3\,\xi_k/r$ (leaning back), and falls in the direction
+$(\sin\varepsilon_k,-\cos\varepsilon_k)$, $\varepsilon_k=\xi_k/r$ (leaning
+forward), until it meets the line again, at $B_{k+1}$; the feet converge to
+$p$; from $p$ the segment to $(r-\delta_0,\delta_0)$, and the segment from there to
+$(r,0)$.
+
+The zigzag has infinite length, the ordered chords of two consecutive teeth
+take every direction between the two edge directions, which tend to
+$\mp90^\circ$, so every neighbourhood of $p$ has chords parallel to every
+line and the curve is not locally monotone at $p$. The claim is that
+$g_r=r$ with
+$r\le\rho$; the verification consists in checking, for each position of the centre, that the
+distance from the centre is monotone along the path where it crosses $r$. In
+the wall-like picture of this example the walls on the two sides of $p$ are
+not collinear, and that is what makes it possible. So, granting the claim, the curves with $g_r=r$
+are not all locally monotone and need not be rectifiable; whether they are
+all in the class of Matschke's Corollary~2.10 we have not examined. The example
+keeps the inscribed squares of the rectangle away from the zigzag, so it is
+not a new curve with a square.
+\end{remark}
+
+\subsection{Radii above the inradius, and other loops}\label{nb:loops}
+
+Theorem~\ref{nb:U} uses $r\le\rho$ in three places: for the parametrisation
+(Lemma~\ref{nb:param}), in Lemma~\ref{nb:S}, and, with room to spare, for the
+first exit to exist. For Conjecture~\ref{conj:sharp} the radii below $\rho$ are
+of no use, since $g_r\le g$ there. The radii above $\rho$ are: a square that
+is outside the loop of first exits at a radius $r\ge\rho$ is $\rho$-large, and
+Lemma~\ref{nb:S} is then applied at the radius $\rho$, where it holds (up to
+$\sqrt2\,\rho$ a form of it survives, Lemma~\ref{nb:S2}). More
+generally any loop that lies on or above the first exit at radius $\rho$ will
+do, and nothing is lost in the size of the square. A higher loop must still
+have arcs shorter than half the curve in some parametrisation, as
+Theorem~\ref{loc:Mprime} requires; this holds exactly when no two loop arcs
+cover the curve (Theorem~\ref{nb:pair}), and always when the arcs stay within
+a distance less than $2\rho$ of their starting points
+(Corollary~\ref{nb:W1}). This subsection proves these statements
+(Theorems~\ref{nb:pair}, \ref{nb:Uprime}, \ref{nb:XR} and~\ref{nb:V}). Apart
+from Theorem~\ref{nb:XR} they give no new class of curves; they state exactly
+what would have to be shown for the curves that Theorem~\ref{nb:U} leaves out
+(Problem~\ref{nb:K}).
+
+For $0<r<2\rho$ the first exit $E(p)$, the arcs $I^E(p)$ and $I^*(p)$, the
+functions $\ell$ and $\ell^*$, jump points, dips and bridges are defined as
+before, and Lemma~\ref{nb:bridge} holds with the same proof: it uses $r$ only
+through Lemma~\ref{nb:arc}(1), in the form that $J$ has a point at distance at
+least $2\rho>r$ from each of its points, and, in part~(4), through $g_r>0$;
+for $r\ge\rho$ we have $g_r\ge g_\rho=g>0$. The function $\ell$ is lower
+semicontinuous for every such $r$, by the proof of Lemma~\ref{loc:exit}(1).
+
+Theorem~\ref{loc:Mprime} needs a parametrisation in which every loop arc is
+shorter than half the curve. Whether there is one is decided by pairs of arcs.
+
+\begin{theorem}[Pair criterion]\label{nb:pair}
+Let $\gamma$ be a positively oriented parametrisation of $J$, let
+$L\colon S^1\to[0,1)$ be upper semicontinuous, and put
+$A(t)=\gamma([t,t+L(t)])$. The following are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] There are an atomless probability measure $\nu$ of full
+support on $J$ and a constant $c<1/2$ with $\nu(A(t))\le c$ for all $t$; that
+is, $J$ has a positively oriented parametrisation in which every arc $A(t)$ has
+length at most $c$.
+\item[\textup{(ii)}] No two of the arcs cover $J$: $A(s)\cup A(t)\ne J$ for
+all $s,t\in S^1$.
+\end{enumerate}
+\end{theorem}
+
+A change of parametrisation is an increasing homeomorphism, so upper
+semicontinuity of $L$ and both conditions do not depend on $\gamma$. Triples of
+arcs play no role. Upper semicontinuity is needed for the constant $c$ to be
+uniform.
+
+\begin{proof}
+(i)$\Rightarrow$(ii): if $A(s)\cup A(t)=J$ then $\nu(A(s))+\nu(A(t))\ge1$.
+
+(ii)$\Rightarrow$(i), \emph{for finitely many arcs.} Let $\Gamma_1,\dots,\Gamma_m$ be
+closed arcs of $S^1$, none of them all of $S^1$, no two of which cover $S^1$.
+Then the sets $C_k=S^1\setminus \Gamma_k$ are non-empty open arcs, and any two of
+them meet. The end points of the $\Gamma_k$ cut $S^1$ into finitely many points and
+finitely many open intervals, the \emph{cells}; each cell lies in $C_k$ or is
+disjoint from it. Consider the game in which one player chooses a cell $x$,
+the other an index $k$, and the pay-off is $1$ if $x\subset C_k$ and $0$
+otherwise. By the minimax theorem for finite games,
+\[
+\max_{\nu}\ \min_k\ \nu(C_k)\;=\;\min_{w}\ \max_x\ d_w(x),\qquad
+d_w(x)=\sum_{k:\ x\subset C_k}w_k ,
+\]
+where $\nu$ runs over the probability vectors on the cells, $\nu(C_k)$ is the
+total mass of the cells in $C_k$, and $w$ runs over the probability vectors on
+the indices. We claim that $\max_xd_w(x)>1/2$ for every $w$. Extend $d_w$ to
+all points $y$ of $S^1$ by $d_w(y)=\sum_{k:\,y\in C_k}w_k$, and suppose
+$d_w\le1/2$ on all cells. A cut point that lies in $C_k$ has both
+neighbouring cells in $C_k$, because $C_k$ is open; so $d_w\le1/2$ at every
+point. Fix a point $y$. The arcs $C_k$ with $w_k>0$ that do not contain $y$
+have total weight $1-d_w(y)\ge1/2$, so there is at least one; they are
+intervals of the line $S^1\setminus\{y\}$, and any two of them meet in it. By
+Helly's theorem on the line they have a common point $z$, and
+$d_w(z)\ge1-d_w(y)$; with $d_w(z)\le1/2$ this gives $d_w(y)\ge1/2$. So
+$d_w=1/2$ at every point of $S^1$. Now let $e$ be an end point of an arc $C_k$
+with $w_k>0$. Every arc $C_j$ that contains $e$ contains the points near $e$,
+and $C_k$ contains points $x$ arbitrarily near $e$ but not $e$; for such $x$,
+$d_w(x)\ge d_w(e)+w_k>1/2$, a contradiction. This proves the claim. The minimum
+over $w$ is attained, so there are $v>1/2$ and a probability vector $\nu$ on
+the cells with $\nu(C_k)\ge v$ for all $k$: the cells contained in $\Gamma_k$ have
+total mass at most $1-v$. Spread the mass of each cell uniformly over that
+cell and mix the result with a small multiple $\theta$ of Lebesgue measure,
+where $(1-\theta)(1-v)+\theta<1/2$: this is an atomless probability measure of
+full support on $S^1$ that gives every $\Gamma_k$ mass at most
+$c=(1-\theta)(1-v)+\theta$.
+
+(ii)$\Rightarrow$(i), \emph{in general.} For $s,t\in S^1$ let $u(s,t)$ be the
+Lebesgue measure of $S^1\setminus\bigl([s,s+L(s)]\cup[t,t+L(t)]\bigr)$. This
+set is open, and non-empty by (ii), so $u>0$. The function $u$ is lower
+semicontinuous: if $(s_n,t_n)\to(s,t)$ and $K$ is a compact subset of that
+open set, then, because $\limsup L(s_n)\le L(s)$ and $\limsup L(t_n)\le L(t)$,
+the arcs $[s_n,s_n+L(s_n)]$ and $[t_n,t_n+L(t_n)]$ are disjoint from $K$ for
+large $n$. Hence $u\ge u_0$ on the compact set $S^1\times S^1$ for some
+$u_0>0$. Let $\varepsilon=u_0/8$ and
+$A_\varepsilon(t)=[t-\varepsilon,\,t+L(t)+\varepsilon]$. Two such arcs leave
+uncovered a set of measure at least $u_0-4\varepsilon>0$; so no two of them
+cover $S^1$, and none is all of $S^1$. By upper semicontinuity every $t$ has a
+$\delta_t\in(0,\varepsilon/2]$ with $L(t')<L(t)+\varepsilon/2$, hence
+$[t',t'+L(t')]\subset A_\varepsilon(t)$, for $|t'-t|<\delta_t$. Finitely many
+of the intervals $(t_k-\delta_{t_k},t_k+\delta_{t_k})$ cover $S^1$; put
+$\Gamma_k=A_\varepsilon(t_k)$. The first part gives a measure with mass at most
+$c<1/2$ on every $\Gamma_k$, and every arc $[t,t+L(t)]$ lies in some $\Gamma_k$. Its
+image under $\gamma$ is the measure $\nu$.
+\end{proof}
+
+\begin{lemma}[Arcs that avoid the opposite ray]\label{nb:W}
+Let $c$ be a point of $D$. For every $p\in J$ let $A(p)$ be a closed arc of
+$J$ that starts at $p$, runs counterclockwise, and does not meet the open ray
+from $c$ in the direction of $c-p$ (the ray opposite to $p$ as seen from $c$).
+Then no two of the arcs $A(p)$, $A(q)$, $p,q\in J$, cover $J$.
+\end{lemma}
+
+\begin{proof}
+The ray from $c$ opposite to $p$ meets $J$, because $c\in D$ and $D$ is
+bounded; so $A(p)\ne J$. Let $p\ne q$ and suppose $A(p)\cup A(q)=J$. The points
+of $J$ just before $p$ are not in $A(p)$, which starts at $p$ and is not all
+of $J$; so they are in $A(q)$, and $A(q)$, a closed arc from $q$
+counterclockwise that contains them, contains the arc of $J$ from $q$
+counterclockwise to $p$. In the same way $A(p)$ contains the arc from $p$
+counterclockwise to $q$. Follow the direction of $x-c$ by a continuous angle
+as $x$ runs along $J$. Along the arc from $p$ to $q$ the direction is never
+opposite to that of $p-c$, so the angle stays within less than $\pi$ of its
+initial value, and its total change $a$ satisfies $|a|<\pi$. Along the arc
+from $q$ to $p$ the direction is never opposite to that of $q-c$, and the
+total change $a'$ satisfies $|a'|<\pi$. So $|a+a'|<2\pi$. But $a+a'$ is the
+total change of the angle once around $J$ counterclockwise, which is $2\pi$
+because $c$ lies in the interior of $J$.
+\end{proof}
+
+\begin{corollary}[Arcs within $2\rho$ of their starting points]\label{nb:W1}
+Let $0<r<2\rho$.
+\begin{enumerate}
+\item If for every $p\in J$ a closed arc $A(p)\subset\cl B(p,r)$ of $J$ is
+given that starts at $p$ and runs counterclockwise, then no two of these arcs
+cover $J$.
+\item $J$ has a positively oriented parametrisation in which every arc $I^*(p)$,
+$p\in J$, formed at the radius $r$, has length at most $c$, for some constant
+$c<1/2$ (which depends on $J$ and $r$).
+\item A cyclic square has at most one index $i$ with
+$T_i\subset B(p_i,r)$.
+\item If $L\colon S^1\to[0,1)$ is upper semicontinuous and
+$\gamma([t,t+L(t)])\subset\cl B(\gamma(t),r)$ for all $t$, then $J$ has a
+positively oriented parametrisation in which all these arcs have length at most
+some $c<1/2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Let $c_0$ be an incentre. A point $x$ of $J$ on the ray from $c_0$ opposite to
+$p$ has $|x-p|=|x-c_0|+|c_0-p|\ge2\rho>r$, so it is not in $A(p)$.
+Lemma~\ref{nb:W} applies with $c=c_0$. (4) follows from (1) and Theorem~\ref{nb:pair}.
+(2) The arcs $I^*(p)$ are closed arcs in $\cl B(p,r)$ that start at $p$, and
+$\ell^*$ is upper semicontinuous with values in $(0,1)$
+(Lemma~\ref{nb:bridge}); apply (4). (3) If $T_i\subset B(p_i,r)$ and
+$T_j\subset B(p_j,r)$ with $i\ne j$, then $T_i$ and $T_j$ are closed arcs that
+start at $p_i$ and $p_j$, run counterclockwise, lie in discs of radius $r$
+about these points, and cover $J$ by Lemma~\ref{str:labels}; this contradicts
+(1), applied with $A(p_i)=T_i$, $A(p_j)=T_j$ and $A(p)=\{p\}$ for the other
+points.
+\end{proof}
+
+For $r\le\rho$ part~(2) is Lemma~\ref{nb:param}, which gives the constant
+$277/576$ for every curve; here the constant depends on the curve, which is
+all that Theorem~\ref{loc:Mprime} needs. Part~(3) is Lemma~\ref{nb:Sprime}
+without the restriction $r\le\rho$.
+
+\begin{remark}[The constant $2$ is sharp; the cover radius]\label{nb:cover}
+Let $J$ be the unit circle with two thin spikes of length $1.5$ pointing
+outwards at the angles $90^\circ$ and $270^\circ$, so that $\rho=1$, and let
+$p$ and $q$ be the points of the circle at $80^\circ$ and $265^\circ$. The arc
+from $p$ counterclockwise to $q$ consists of the first spike, whose points are
+within $1.53$ of $p$, and of points of the circle, within $2$ of $p$; the arc
+from $q$ to $p$ consists of the second spike, within $1.51$ of $q$, and of
+points of the circle, within $2$ of $q$. So for every $r>2\rho$ these two arcs
+lie in $\cl B(p,r)$ and $\cl B(q,r)$, start at $p$ and $q$, and cover $J$:
+Corollary~\ref{nb:W1}(1) fails for every $r>2\rho$, and for $2\rho<r<2.5\rho$,
+where the first exit exists at every point of this curve, the two arcs lie in
+the first-exit arcs $I^E(p)$ and $I^E(q)$, so that by Theorem~\ref{nb:pair} no
+parametrisation makes all first-exit arcs shorter than $1/2$.
+
+For a given curve the right bound is its \emph{cover radius}
+\[
+r_{\rm adm}(J)=\inf_{p\ne q}\ \max\bigl(f(p,q),\,f(q,p)\bigr)\ \ge\ 2\rho ,
+\]
+where $f(p,q)$ is the largest distance from $p$ of a point of the arc from $p$
+counterclockwise to $q$: closed arcs that start at their points and stay
+within a distance $r<r_{\rm adm}$ of them never pair-cover (two that did would
+contain the arcs from $p$ to $q$ and from $q$ to $p$), and for
+$r>r_{\rm adm}$ two first-exit arcs do. The inequality
+$r_{\rm adm}\ge2\rho$ is Corollary~\ref{nb:W1}(1). We use the cover radius only
+to describe examples; in floating point it is $2.0003\,\rho$ for a $72$-gon
+with two spikes as above, and at least $2.001\,\rho$ for each of the $187$
+polygons of the collection used in Section~\ref{nb:missing} (program
+\file{kstat}).
+\end{remark}
+
+\begin{lemma}[A square on a bridge]\label{nb:limit}
+Let $0<r<2\rho$, let $\gamma$ be a positively oriented parametrisation, and let
+$(x_1,x_2,x_3,x_4)$ be a cyclic square with
+\[
+x_4=x_1+\lambda,\qquad \ell(x_1)\le\lambda\le\ell^*(x_1),
+\]
+where $\ell$ and $\ell^*$ are formed at the radius $r$. Then the square is
+$r'$-large, where $r'=\min(r,\rho)$.
+\end{lemma}
+
+\begin{proof}
+Write $q_i=\gamma(x_i)$ and let $b$ be the side. The arc $T_1$ is
+$\gamma([x_1,x_4])$; as $\lambda\ge\ell(x_1)$ it contains $E(q_1)$, at
+distance $r\ge r'$ from $q_1$. By Lemma~\ref{nb:arc}(1) there is $x\in J$ with
+$|x-q_1|\ge2\rho>r$. By Lemma~\ref{nb:bridge}(1),(2),
+$\gamma([x_1,x_4])\subset I^*(q_1)\subset\cl B(q_1,r)$, so $x$ lies on the
+open arc from $x_4$ counterclockwise to $x_1$, which is contained in $T_2$, in
+$T_3$ and in $T_4$. Let $i=2$ or $4$. The arc $T_i$ contains a corner
+neighbouring $q_i$, at distance $b$; so if $b\ge r'$ we are done, and if
+$b<r'\le\rho$ then $|x-q_i|\ge|x-q_1|-|q_1-q_i|\ge2\rho-b>\rho\ge r'$. The arc
+$T_3$ contains $q_1$, at distance $\sqrt2\,b$ from $q_3$; if
+$\sqrt2\,b\ge r'$ we are done, and otherwise
+$|x-q_3|\ge2\rho-\sqrt2\,b>\rho\ge r'$.
+\end{proof}
+
+Lemmas~\ref{nb:S} and~\ref{nb:Sprime} were stated for $r\le\rho$. Their
+proofs use the incentre only through directions that differ by less than
+$180^\circ$ in all, and for this part~(2) of Lemma~\ref{nb:angle}, used twice,
+is enough. It gives them up to the radius $\sqrt2\,\rho$, in
+the following form.
+
+\begin{lemma}[Large squares at radii up to $\sqrt2\,\rho$]\label{nb:S2}
+Let $0<r\le\sqrt2\,\rho$, and let $p_1,\dots,p_4$ be the corners of a cyclic
+square of side $s$.
+\begin{enumerate}
+\item If the square is $r$-large, then $s\ge\rho$, or
+$\reach(p_i,p_{i-1})\ge r$ for some $i$. So for $\rho\le r\le\sqrt2\,\rho$ an
+$r$-large square is non-local and has side at least $\min(\rho,g_r(J))\ge g(J)$.
+\item At most one index $i$ has $T_i\subset B(p_i,r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $s<\rho$ and $\reach(p_i,p_{i-1})<r$ for all $i$. The two arcs
+of $J$ between $p_i$ and $p_{i-1}$ are $T_i$ and $G_i$, and as the square is
+$r$-large $T_i$ contains a point at distance at least $r$ from $p_i$; so
+$G_i\subset B(p_i,r)$ for all four $i$. Let $c_0$ be an incentre. Every
+$x\in J$ lies on some $G_i$, so $|x-p_i|<r\le\sqrt2\,\rho$, and by
+Lemma~\ref{nb:angle}(2) the direction of $x$ seen from $c_0$ makes an angle of
+less than $90^\circ$ with that of $p_i$. Any two corners are at distance at most
+$\sqrt2\,s<\sqrt2\,\rho$, so the direction of $p_i$ makes an angle of less than
+$90^\circ$ with that of $p_1$. So every point of $J$ is seen from $c_0$ within
+less than $180^\circ$ of the direction of $p_1$, and the ray from $c_0$ opposite
+to $p_1$ does not meet $J$, which is impossible. For the second sentence: if
+$s\ge\rho$ the square is non-local by Lemma~\ref{cls:trivial}, and
+$\rho\ge g$; if $\reach(p_i,p_{i-1})\ge r\ge\rho$ it is non-local by
+definition and $s=|p_i-p_{i-1}|\ge g_r\ge g_\rho=g$, because $g_r$ is defined
+and nondecreasing for $r\le\diam J$ (Proposition~\ref{str:profile}(1)) and
+$\sqrt2\,\rho<2\rho\le\diam J$.
+
+(2) Suppose $T_i\subset B(p_i,r)$ and $T_j\subset B(p_j,r)$ with $i\ne j$. By
+Lemma~\ref{str:labels}, $J=T_i\cup T_j$, and $p_j\in T_i$ gives
+$|p_i-p_j|<r\le\sqrt2\,\rho$. Seen from an incentre, every point of $J$ is
+within less than $90^\circ$ of the direction of $p_i$ or of that of $p_j$, and
+these two are within less than $90^\circ$ of each other
+(Lemma~\ref{nb:angle}(2)). So every point of $J$ is seen within less than
+$180^\circ$ of the direction of $p_i$, which is impossible as before.
+\end{proof}
+
+For $r\le\rho$ part~(1) says the same as Lemma~\ref{nb:S}: the reach of two
+points is at least their distance, so both statements say that some
+neighbouring pair has reach at least $r$. (The proof uses $s<\rho$ only to
+have the corners pairwise closer than $\sqrt2\,\rho$; $s<r$ is not needed.)
+Part~(2) is Lemma~\ref{nb:Sprime} for $r\le\rho$, and it is contained in
+Corollary~\ref{nb:W1}(3), which gives the same for every $r<2\rho$ by a
+different argument that does not use this lemma; it is kept here because its
+covering step, like that of part~(1), is formalised in Lean with the hypothesis
+$r\le\sqrt2\,\rho$ (declarations \texttt{isGapPair\_of\_large}, whose
+hypothesis is that the corners are closer than $\sqrt2\,\rho$ to one of them,
+and \texttt{not\_two\_small}, Appendix~\ref{sec:lean}). The bound $\sqrt2\,\rho$ cannot be raised in~(1) by
+this argument, and (1) does not say that the side is at least $r$: for a circle
+of radius $\rho$ every inscribed square is $r$-large for all $r\le2\rho$ and has
+side $\sqrt2\,\rho$.
+
+\begin{remark}\label{nb:Ularge}
+The square that Theorem~\ref{nb:U} produces is $r$-large, in both cases of its
+proof: in Case~(i) this is shown there, and in Case~(ii) the limit square has
+$x_4=x_1+\lambda$ with $\ell(x_1)\le\lambda\le\ell^*(x_1)$, so
+Lemma~\ref{nb:limit} applies with $r'=r$.
+\end{remark}
+
+\begin{theorem}[First exit at a radius above the inradius]\label{nb:Uprime}
+Let $J$ be a Jordan curve with inradius
+$\rho$, and let $\rho\le r<2\rho$. Suppose that
+\begin{enumerate}
+\item[\textup{(T)}] $J$ has no special trapezoid whose first corner is a jump
+point $p$ of the first exit at radius $r$ and whose last corner lies in the dip
+of $p$ strictly between its ends.
+\end{enumerate}
+Then $J$ has a $\rho$-large cyclic square. It
+is non-local, and $S(J)\ge g(J)$. If moreover $r\le\sqrt2\,\rho$, this square
+has side at least $\rho$, or two of its neighbouring corners $a,b$ satisfy
+$\reach(a,b)\ge r$; so its side is at least $\min(\rho,g_r(J))$.
+\end{theorem}
+
+\begin{proof}
+We follow the proof of Theorem~\ref{nb:U} and say what changes. Take the
+parametrisation of Corollary~\ref{nb:W1}(2), in which every arc $I^*(p)$ has
+length at most $c<1/2$; by Lemma~\ref{nb:bridge}(1),
+$0<\ell\le\ell^*\le c<1/2$.
+
+Step~1 is unchanged: for $\lambda=\ell(t)$ or $\lambda=\ell^*(t)$ a cyclic
+quadruple with $x_1=t$, $x_4=t+\lambda$ has $b=r$ and
+$a=|\gamma(x_2)-\gamma(x_1)|\le r$, because
+$\gamma(x_2)\in I^*(\gamma(t))\subset\cl B(\gamma(t),r)$; and for
+$\ell(t)<\lambda<\ell^*(t)$ a special trapezoid is excluded by \textup{(T)}.
+
+Step~2 is unchanged, with $c$ in place of $277/576$: the functions
+$\ell_n(t)=\sup_s(\ell^*(s)-n|s-t|)$ are continuous,
+$0<\ell\le\ell^*\le\ell_n\le c<1/2$, they decrease in $n$, and
+$\ell_n\to\ell^*$ pointwise.
+
+Case~(i): for some $n$ no special trapezoid has $x_4=x_1+\ell_n(x_1)$. Then
+Theorem~\ref{loc:Mprime} gives a cyclic square in which every arc
+$T_i$ has length at least $\ell_n(y_i)\ge\ell(y_i)$, so that $T_i$ contains
+$E(p_i)$, at distance $r\ge\rho$ from $p_i$. The square is $\rho$-large.
+
+Case~(ii): for every $n$ there is such a special trapezoid. As in the proof of
+Theorem~\ref{nb:U}, a subsequence converges to points $x_1,\dots,x_4$ in this
+order on the arc $[x_1,x_1+\lambda]$ with $x_4=x_1+\lambda$ and
+$\ell(x_1)\le\lambda\le\ell^*(x_1)$, with distances $(a,a,a,b,e,e)$ and
+$a\ge b$. By Lemma~\ref{nb:bridge}(4), $\reach(\gamma(x_1),\gamma(x_4))\ge
+r\ge\rho$, so $b\ge g>0$; the four points are distinct and in cyclic order;
+$a>b$ is excluded by Step~1; and for $a=b$ they are the corners of an inscribed
+square, as shown there. By Lemma~\ref{nb:limit} this square is $\rho$-large.
+
+In both cases Lemma~\ref{nb:S}, applied at the radius $\rho$, shows that the
+square is non-local and has side at least $g$.
+
+Now let $r\le\sqrt2\,\rho$. In Case~(i) every $T_i$ contains $E(p_i)$, at
+distance $r$ from $p_i$, so the square is $r$-large, and
+Lemma~\ref{nb:S2}(1) gives side at least $\rho$ or a neighbouring pair of reach
+at least $r$. In Case~(ii) the neighbouring corners $\gamma(x_1)$ and
+$\gamma(x_4)$ have reach at least $r$, as was just shown. A side that joins two
+corners of reach at least $r$ is at least $g_r$, by the definition of $g_r$.
+(For $r>\sqrt2\,\rho$ no form of Lemma~\ref{nb:S} at the radius $r$ is
+available, and only the statement at the radius $\rho$ is claimed.)
+\end{proof}
+
+For $r=\rho$ the theorem is the case $r=\rho$ of Theorem~\ref{nb:U} together
+with Remark~\ref{nb:Ularge}. For $\rho<r<2\rho$ it is a different sufficient
+condition for the same conclusion, because the jump points, the bridges and
+the special trapezoids on them change with $r$. The radius $2\rho$ is the
+natural limit: beyond it the first exit need not exist (the circle), and where
+it exists its arcs need not admit the parametrisation
+(Remark~\ref{nb:cover}).
+
+The radius may also vary along the curve, as long as the first exit does not
+jump.
+
+\begin{theorem}[A radius that varies along the curve]\label{nb:XR}
+Let $J$ be a Jordan curve with inradius
+$\rho$ and $R\colon J\to[\rho,2\rho)$ a continuous function. For $p\in J$ let
+$E_R(p)$ be the first point of $J$ after $p$, counterclockwise, at distance
+$R(p)$ from $p$. Suppose that for every $p$ the curve leaves the closed disc
+$\cl B(p,R(p))$ immediately after $E_R(p)$: every arc of $J$ that starts at
+$E_R(p)$ and runs counterclockwise contains a point outside
+$\cl B(p,R(p))$. Then $J$ has a $\rho$-large cyclic square; it is non-local, and $S(J)\ge g(J)$.
+\end{theorem}
+
+\begin{proof}
+The point $E_R(p)$ exists, because $J$ has a point at distance at least
+$2\rho>R(p)$ from $p$ (Lemma~\ref{nb:arc}(1)). Let $F_R(p)$ be the closed arc
+from $p$ counterclockwise to $E_R(p)$; every point of it other than $E_R(p)$
+is at distance less than $R(p)$ from $p$. In a parametrisation write
+$E_R(\gamma(t))=\gamma(t+\ell_R(t))$, $0<\ell_R(t)<1$.
+
+\emph{Continuity of $\ell_R$.} Fix $t$, put $p=\gamma(t)$,
+$e=t+\ell_R(t)$, and let $\delta>0$ be small. By hypothesis there is
+$x\in(e,e+\delta)$ with $|\gamma(x)-p|>R(p)$. As $R$ and $\gamma$ are
+continuous, $|\gamma(x)-\gamma(t')|>R(\gamma(t'))$ for $t'$ near $t$, so the
+first exit from $\gamma(t')$ comes before $x$:
+$t'+\ell_R(t')<e+\delta$. On the other hand
+$m=\max_{s\in[t,e-\delta]}|\gamma(s)-p|<R(p)$. For $t'$ near $t$ and
+$s\in[t',e-\delta]$ we have
+$|\gamma(s)-\gamma(t')|\le m+|p-\gamma(t')|$ if $s\ge t$ and
+$|\gamma(s)-\gamma(t')|\le2\max_{u\in[t',t]}|\gamma(u)-p|$ if $s<t$, and both
+are less than $R(\gamma(t'))$ when $t'$ is close enough to $t$. So
+$t'+\ell_R(t')>e-\delta$.
+
+\emph{The loop.} The arcs $F_R(p)$ start at $p$ and lie in $\cl B(p,r)$ with
+$r=\max R<2\rho$. By Corollary~\ref{nb:W1}(4) there is a positively oriented parametrisation in which $\ell_R\le c<1/2$; in it $\ell_R$ is a continuous
+function from $S^1$ to $(0,1/2)$. A cyclic quadruple with
+$x_4=x_1+\ell_R(x_1)$ has $b=|\gamma(x_4)-\gamma(x_1)|=R(\gamma(x_1))$ and
+$a=|\gamma(x_2)-\gamma(x_1)|\le R(\gamma(x_1))$, because
+$\gamma(x_2)\in F_R(\gamma(x_1))$; so it is not a special trapezoid.
+Theorem~\ref{loc:Mprime} gives a cyclic square
+$(y_1,\dots,y_4)$, with corners $p_i=\gamma(y_i)$, in which every arc $T_i$
+has length at least $\ell_R(y_i)$; so $T_i$ contains $E_R(p_i)$, at distance
+$R(p_i)\ge\rho$ from $p_i$. The square is $\rho$-large, and
+Lemma~\ref{nb:S} at the radius $\rho$ gives the rest.
+\end{proof}
+
+For a constant $R=r$ the hypothesis is the condition $(X_r)$, and the theorem
+extends Corollary~\ref{nb:X} to the radii $\rho<r<2\rho$, with the conclusion
+at the radius $\rho$. It is not enough to ask that no point $p$ be a jump
+point at the fixed radius $R(p)$: where the curve touches the circle of radius
+$R(p)$ about $p$ from inside and turns back, the first exit at a varying
+radius can jump even if the first exit at the fixed radius $R(p)$ does not.
+For a polygon the hypothesis is explicit. Along a side the squared distance
+from $p$ is strictly convex, so the polygon can touch a circle about $p$ from
+inside only at a vertex; the hypothesis says that, for every $p$, $R(p)$ is
+not the distance from $p$ to a vertex at which the distance from $p$ has a
+local maximum along the polygon that exceeds all distances before it. In
+floating point (program \file{kstat}, which samples $p$), of $187$ polygons
+of the collection $13$ admit a constant radius in $[\rho,2\rho)$ of this kind,
+in some direction, and $28$ more, zigzag bands, admit a variable one but no
+constant one; the hubs, combs and spirals admit neither.
+
+The first exit at a fixed radius is one loop among many.
+
+\begin{theorem}[Loops above first exit]\label{nb:V}
+Let $J$ be a Jordan curve with inradius
+$\rho$, $\gamma$ a positively oriented parametrisation, $\ell_\rho(t)=\tau_\rho(t)-t$
+the first exit at radius $\rho$, and $L\colon S^1\to(0,1)$ a function such
+that
+\begin{enumerate}
+\item[\textup{(a)}] $L(t)\ge\ell_\rho(t)$ for all $t$;
+\item[\textup{(b)}] $\sup L<1/2$;
+\item[\textup{(c)}] there is $\varepsilon>0$ such that no special trapezoid
+$(x_1,x_2,x_3,x_4)$ has $x_4-x_1>L(x_1)$ and the point $(x_1,\,x_4-x_1)$
+within distance $\varepsilon$ of the set
+$H_L=\{(s,u):0<u\le L(s)\}\subset S^1\times(0,1)$,
+\end{enumerate}
+where the distance between $(t,\lambda)$ and $(s,u)$ is
+$\max(|s-t|,|\lambda-u|)$. Then $J$ has an inscribed square, with corners
+$y_1,\dots,y_4$ in cyclic order, such that for every $i$ the arc $T_i$ is
+longer than $L(y_i)$. This square is $\rho$-large; it is non-local, and
+$S(J)\ge g(J)$.
+\end{theorem}
+
+\begin{proof}
+For $n\ge4$ put
+\[
+l_n(t)=\sup_{s\in S^1}\bigl(L(s)-n\,|s-t|\bigr)+\frac1n .
+\]
+This is Lipschitz with constant $n$, hence continuous; $l_n\ge L+1/n>0$; and
+$l_n\le\sup L+1/n<1/2$ for large $n$. Fix $t$ and choose $s$ with
+$L(s)-n|s-t|\ge l_n(t)-2/n$. Then $n|s-t|\le L(s)+2/n\le1$, so $|s-t|\le1/n$,
+and $L(s)\ge l_n(t)-2/n$. The point $(s,u)$ with $u=\min(L(s),l_n(t))$
+belongs to $H_L$, and its distance from $(t,l_n(t))$ is at most $2/n$. So for
+$n>2/\varepsilon$ every point of the graph of $l_n$ lies above the graph of $L$
+and within $\varepsilon$ of $H_L$, and by \textup{(c)} no special trapezoid has
+$x_4=x_1+l_n(x_1)$. For such an $n$ with $l_n<1/2$, Theorem~\ref{loc:Mprime}
+gives a cyclic square $(y_1,\dots,y_4)$ in which the arc $T_i$ has
+length at least $l_n(y_i)>L(y_i)\ge\ell_\rho(y_i)$ for every $i$. Then $T_i$
+contains $\gamma(\tau_\rho(y_i))$, a point at distance $\rho$ from the corner
+$\gamma(y_i)$: the square is $\rho$-large, and Lemma~\ref{nb:S} with $r=\rho$
+gives the rest.
+\end{proof}
+
+\begin{remark}\label{nb:Vrem}
+(1) The condition \textup{(c)} is one-sided: special trapezoids on or below the
+graph of $L$ are allowed. A family of special trapezoids that crosses a bridge
+of the first exit may thus be passed over, by raising the loop above the
+family where it crosses.
+
+(2) Nothing is lost in the size of the square: \textup{(a)} alone gives a
+$\rho$-large square. The price of a higher loop is \textup{(b)}.
+
+(3) The conditions \textup{(a)} and \textup{(c)} do not depend on the
+positively oriented parametrisation. A change of parametrisation $\psi$ sends
+the pair $(t,\lambda)$ to $(\psi(t),\,\psi(t+\lambda)-\psi(t))$; this
+is a homeomorphism of $S^1\times[0,1]$, uniformly continuous with its inverse,
+which maps special trapezoids to special trapezoids, the set $H_L$ to the
+corresponding set, and the first exit to the first exit. So \textup{(b)} asks
+only that the arcs $A(p)=\gamma([t,t+L(t)])$, $p=\gamma(t)$, have measure at
+most some $c<1/2$ for some atomless probability measure of full support on
+$J$. If $L$ is upper semicontinuous, this holds if and only if no two of the
+arcs $A(p)$ cover $J$ (Theorem~\ref{nb:pair}); and no two of them cover $J$
+if every $A(p)$ lies in $\cl B(p,r)$ for one $r<2\rho$, or more generally for
+one $r$ less than the cover radius of $J$ (Corollary~\ref{nb:W1}(4),
+Remark~\ref{nb:cover}). So a loop can fail \textup{(b)} only if one of its
+arcs reaches at least $2\rho$ from its starting point.
+
+(4) Upper semicontinuity of $L$ is not used in Theorem~\ref{nb:V}; it is used
+in (3) only.
+\end{remark}
+
+\subsection{The open case as a problem on loops}\label{nb:missing}
+
+This subsection describes the curves that Theorem~\ref{nb:U} and its variants
+leave out, with examples, states the open case as a problem on loops
+(Problem~\ref{nb:K}), and reduces that problem, for polygons in general
+position, to a finite condition (Proposition~\ref{nb:sat}).
+
+
+For a curve with $g<\rho$ and a radius $r\in(g,\rho]$, some disc $B(a,r)$
+centred on $J$ meets $J$ in several arcs. Two things can then happen. First
+exit may remain continuous: at two parallel walls closer than $r$ the curve
+leaves the disc along the wall on which it started. Then
+Theorem~\ref{nb:U} applies, and the neck enters only through
+Lemma~\ref{nb:S}: the square may have two neighbouring corners on opposite
+sides of the neck, and one obtains side at least $g_r$ instead of $r$.
+Or first exit jumps: the curve touches the circle of radius $r$ about $p$ from
+inside and returns into the disc before leaving it. The pairs that fill such a
+jump are at distance at most $r$, in general less,
+and a special trapezoid may lie on them. For polygons in general position,
+Section~\ref{sec:law} shows that an even number of special trapezoids on the
+bridges still gives an $r$-large square, at every radius $r<2\rho$. What
+remains open, for Conjecture~\ref{conj:sharp}, is the case of polygons whose
+bridges carry an odd number of special trapezoids in both directions at every
+radius from $\rho$ to $2\rho$ (and, as long as the general position
+hypotheses of Section~\ref{sec:law} are not shown to hold generically, the
+polygons that violate them). There are such polygons (the $15$-gon $D_{15}$
+below). For these the loop has to be changed; Problem~\ref{nb:K} below states
+what is needed. Section~\ref{sec:wind} then replaces the loop by a condition
+on finitely many arcs of special trapezoids, shows that neither that
+condition nor the loop of Problem~\ref{nb:K} exists for every polygon, and
+states what remains open in its simplest form (Problem~\ref{wind:prob});
+the simplest case of that is Problem~\ref{one:door}.
+
+\paragraph{Where the hypothesis fails: wedges.} Let two lines meet at an angle
+$\alpha<60^\circ$. For $d>0$ let $x_1,x_4$ be the points of the two lines at
+distance $d$ from the apex and $x_2,x_3$ the points at distance $d+a$, where
+\[
+a=\frac{2d\sin(\alpha/2)}{1-2\sin(\alpha/2)} .
+\]
+Then $|x_1x_2|=|x_3x_4|=a$, $|x_2x_3|=2(d+a)\sin(\alpha/2)=a$, the diagonals
+are equal by symmetry, and $|x_1x_4|=b=2d\sin(\alpha/2)$, so that
+\[
+\frac ba=1-2\sin\frac\alpha2<1 .
+\]
+If the curve runs along the first line away from the apex, round the wide end
+of the wedge, and back along the second line towards the apex, the points
+$x_1,x_2,x_3,x_4$ are in cyclic order and form a special trapezoid, for every
+$d$ for which they are on the curve. (This is consistent with
+Lemma~\ref{loc:twolines}, where the apex lies on the arc between $x_2$ and
+$x_3$.) A bridge whose jump point is on one wall of such a wedge and whose dip
+runs along the other wall carries the member of this family that starts at
+the jump point. This happens in $H(m)$, at the thin exterior wedges between
+the rooms.
+
+\paragraph{The examples.} Table~\ref{nb:anat} is a floating-point computation
+(program \file{bottleneck}, $4000$ sample points on each piece); its counts
+of jump points and of special trapezoids are not certified, except where the
+caption says that the count in rational arithmetic described below agrees.
+Table~\ref{nb:anat}
+gives, for seven polygons and $r=\rho$, the number of jump points, the number
+of special trapezoids on their bridges, and how many of the cyclic squares are $\rho$-large.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Polygon & $g/\rho$ & jump points & trapezoids on bridges & $\rho$-large squares\\
+\midrule
+rectangle $5\times1$ & $1$ & $0$ & $0$ & $2$ of $2$\\
+two rooms and a corridor ($12$-gon of \cite{conj}) & $0.612$ & $0$ & $0$ & $11$ of $11$\\
+two overlapping squares (the octagon above) & $0.424$ & $0$ & $0$ & $8$ of $8$\\
+L with a narrow leg & $0.433$ & $1$ & not generic & $4$ of $6$\\
+$P(40)$ & $0.0104$ & $7$ & $0$ & $1$ of $1$\\
+decimal $41$-gon from the search (Table~\ref{tab:gap}) & $0.762$ & $13$ & $0$ & $1$ of $3$\\
+$H(135)$ & $0.0343$ & $7$ & $2$ & $5$ of $7$\\
+\bottomrule
+\end{tabular}
+\caption{First exit at radius $\rho$, counterclockwise (floating point).
+Theorem~\ref{nb:U} applies when the fourth column is $0$; that this is so is
+computed, not proved. For $H(135)$ and the decimal $41$-gon the fourth column is
+confirmed by the count in rational arithmetic (program \file{bridgex}) at the
+floating-point value of $\rho$, with $r\le\rho$ certified; for $P(40)$ and the
+$12$-gon that count also gives $0$, but there $r\le\rho$ is not certified for the
+radius used. The L is the polygon with vertices $(0,0)$, $(4,0)$,
+$(4,4)$, $(3.5,4)$, $(3.5,3)$, $(0,3)$; it is not in general position: it has
+squares with corners at vertices of the polygon, a one-parameter family of
+inscribed squares,
+and an inscribed square with a corner at its jump point, which the
+floating-point search does not see and which is not a special trapezoid. It is
+listed for its jump only.}\label{nb:anat}
+\end{table}
+
+So a neck between two walls (the corridor, the two overlapping squares)
+produces no jump at any radius. The jumps of $P(40)$ are at its sharp vertices;
+its bridges, and those of the decimal $41$-gon, carry no special trapezoid: according
+to this computation Theorem~\ref{nb:U} applies to both, and for $P(40)$ it
+returns the single inscribed square. In $H(135)$ the two special trapezoids are
+members of the wedge families of the two thin exterior wedges
+($\alpha=1.69^\circ$ and $1.34^\circ$, $b/a=0.9705$ and $0.9766$), with
+$a=29.18$ and $23.33$, where $g=13.83$; the hypothesis of Theorem~\ref{nb:U}
+fails for it at $r=\rho$.
+
+In a scan of $172$ polygons with at most $45$ sides (polygons of the collection
+of Appendix~\ref{sec:evidence}, and spirals, horns and zigzags built to be wild
+near a point), at $r=0.999\,\rho$ and in both directions, the special
+trapezoids on the bridges were counted in rational arithmetic (program
+\file{bridgex}, Table~\ref{tab:bridgex}). In $134$ polygons no bridge carries
+a special trapezoid, in either direction, so that Theorem~\ref{nb:U} applies;
+$27$ others have an even number in some direction, among them two hub
+$16$-gons of a family other than $H(m)$, with two in each direction, like
+$H(135)$; $9$, which are $7$ distinct shapes, have an odd number in both
+directions; and $2$ are not in general position (the L of
+Table~\ref{nb:anat}, and a polygon in which the curve touches a circle
+tangentially at a candidate jump point) and are left undecided. All
+$172$ have an $r$-large cyclic square for this $r$, in both
+directions; the seven shapes of the third kind have between $2$ and $152$ of
+them. The relation $T(r)\equiv B(r)$ of Theorem~\ref{law:L} holds in all $332$
+rows (polygon and direction) of the $166$ polygons whose list of squares is
+complete; the other six have one-parameter families of inscribed squares. These counts are
+exact up to the margins stated in the caption of Table~\ref{tab:bridgex}: the
+squares and what is said of them are decided by rational comparisons, and the
+special trapezoids are counted exactly at a rational point within $2^{-190}$ of
+each jump point, the passage to the jump point itself resting on those margins
+and not on an enclosure. Fourteen polygons of the lists with more than $45$
+sides were not computed. A floating-point count of the same scan
+finds no special trapezoid in $138$ polygons instead of $134$: it misses
+those of the two hub $16$-gons and loses one of their squares, and it never
+finds too many (Section~\ref{law:data}).
+
+\input{gap_bridgex}
+
+\paragraph{An observation in $H(135)$.} If the radius is raised beyond $\rho$,
+the jump point in the wedge whose opening is the neck that realises $g$ moves towards that neck,
+and the special trapezoid moves with it in the wedge family. When the jump
+point reaches the vertex at the neck, the trapezoid has $b=13.8317=g$ and
+$a=14.1627$; just beyond, there is no trapezoid, and a non-local inscribed
+square of side $14.1595=1.024\,g$, with two corners at the neck, has taken its
+place. At the wide end of the same family is a local inscribed square, of side
+$29.60$. The other wedge behaves in the same way (squares of side $17.52$ and
+$35.07$). So here the special trapezoid on the bridge is the trace, on the
+loop of first exits, of a family that joins a local square to a non-local
+square of side about $g$. This is an observation in one polygon, not a
+theorem; and neither of these squares is the largest one, of side $40.72$.
+
+\paragraph{The open statement.} All the data are consistent with the following,
+which by Lemma~\ref{nb:S} implies Conjecture~\ref{conj:sharp}:
+\begin{quote}
+every simple polygon has a $\rho$-large cyclic square.
+\end{quote}
+This is proved when, at some radius
+$r$ with $\rho\le r<2\rho$ and in one direction, no bridge carries a special
+trapezoid (Theorem~\ref{nb:U} with Remark~\ref{nb:Ularge} for $r=\rho$,
+Theorem~\ref{nb:Uprime} above it); when first exit at a continuous radius
+between $\rho$ and $2\rho$ does not jump (Theorem~\ref{nb:XR}); for polygons
+in general position when, at some such radius and in one direction, the
+bridges carry an even number of special trapezoids
+(Corollary~\ref{law:even}; in the generic examples of Table~\ref{nb:anat} the
+number of special trapezoids on the bridges and the number of squares that are
+not $\rho$-large have the same parity, which is the parity law of
+Section~\ref{sec:law}); when some loop on or above the first exit meets
+the conditions of Theorem~\ref{nb:V}; and when no arc of special trapezoids
+from a $\rho$-small marked square has a short base through the incentre
+(Corollary~\ref{wind:Kmin}). By Lemma~\ref{nb:half} it holds whenever some
+cyclic square has side at least $\rho/\sqrt2$.
+
+Recall the least height
+$\mu(Q)=\min_i\max_{x\in T_i}|x-p_i|$ of a cyclic square $Q$
+(Definition~\ref{def:large}; $\mu^+$ and $\mu^-$ for the two directions): $Q$ is $r$-large
+exactly when $\mu(Q)\ge r$. By the parity law the number of special
+trapezoids on the bridges at radius $r$ is even exactly when the number of
+squares with least height at least $r$ is odd. So what first exit at one
+radius can show is decided by the least heights of the squares one is looking
+for: for a polygon in general position at the radii used, it gives a
+$\rho$-large square if and only if in some direction the number of
+$\rho$-large squares is odd or some square has its least height in
+$[\rho,2\rho)$. A polygon with an even number
+of $\rho$-large squares in both directions and no least height between $\rho$ and
+$2\rho$ is left, and no count modulo two on these loops distinguishes it from
+a polygon without any $\rho$-large square. Such polygons exist.
+
+\paragraph{First exit at one radius does not suffice.} The following are
+computations in rational arithmetic (programs \file{bridgex} for the special
+trapezoids on bridges and \file{rlarge} for the squares and their
+least heights; results in \file{results/kstat}), with the reservation of
+Section~\ref{law:data}: the transfer of a count from a rational point near a
+jump point to the jump point rests on margins.
+\begin{itemize}
+\item \emph{A comb with three flared teeth} (inradius $0.5146$; $51$ cyclic
+squares). At $81$ equally spaced radii from $\rho$ to
+$1.995\,\rho$, in both directions, the bridges of the first exit carry $1$,
+$2$ or $3$ special trapezoids and never none: one up to about $1.06\,\rho$,
+where $48$ squares are $r$-large; two up to $1.32\,\rho$ ($47$ squares);
+three beyond ($46$ squares). So hypothesis \textup{(T)} of
+Theorem~\ref{nb:Uprime} fails at each of these radii in both directions; where
+the number of $r$-large squares is even, the parity law shows that it fails
+at every radius in general position, and in between this is known only at the
+radii computed. Corollary~\ref{law:even} does apply to the comb, at the radii
+between about $1.07\,\rho$ and $1.33\,\rho$, given the general position
+hypotheses there.
+\item \emph{The $15$-gon $D_{15}$} with vertices
+\begin{quote}\footnotesize\raggedright
+$(3961684,-3968026)$, $(5758602,-9042692)$, $(8030711,-15282331)$,
+$(10872687,-14463503)$, $(9666997,-15146041)$, $(9448073,-15288887)$,
+$(11225358,-14913795)$, $(11463219,-12966197)$, $(3893865,-1239119)$,
+$(1093717,4516602)$, $(-3727596,5620333)$, $(-11795028,-827505)$,
+$(-1517341,-7651861)$, $(-1212533,-7380722)$, $(1183803,-5169756)$,
+\end{quote}
+found by a search for this property. It has five inscribed squares, three of
+them cyclic, and no one-parameter family of inscribed squares; $\rho\in[5446744.0,\,5446744.6]$. The
+least heights of the three cyclic squares are $\mu^+=0.957\,\rho$, $2.427\,\rho$ and
+$2.753\,\rho$ counterclockwise and $\mu^-=0.909\,\rho$, $2.430\,\rho$ and
+$2.435\,\rho$ clockwise (computed from the exact squares; the comparisons
+with $\rho$ are certified, those with $2\rho$ hold with a difference of $0.4\,\rho$). So
+in each direction exactly two squares are
+$r$-large for every $r\in[\rho,2\rho)$, and by Theorem~\ref{law:L} the bridges
+carry an odd number of special trapezoids at every such radius at which the
+general position hypotheses hold. The count in rational arithmetic gives
+exactly one, in both directions, at each of the $13$ radii
+$r/\rho=1$, $1.05$, $1.1$, $1.2,\dots,1.9$, $1.95$ and $1.99$ (and at $2.05$,
+$2.1$, $2.2$ and $2.28$, which Theorem~\ref{law:L} does not cover). For
+this polygon neither Theorem~\ref{nb:U}, nor Theorem~\ref{nb:Uprime}, nor
+Corollary~\ref{law:even} applies at any radius below $2\rho$, in either
+direction. Yet it has two $\rho$-large squares in each direction, of sides
+$1.67\,\rho$ and $0.34\,\rho$ (floating point, unconfirmed), both non-local; so the open statement and
+Conjecture~\ref{conj:sharp} hold for it. Its cover radius is $2.31\,\rho$ and
+$2.13\,\rho$ in the two directions (floating point), below the two large
+least heights: no first exit at one radius has arcs long enough to see these
+squares. In floating point (program \file{oddcase}) one family of special
+trapezoids crosses a bridge of the first exit at radius $\rho$ and ends at
+the smaller of the two $\rho$-large squares; the loop raised over it reaches
+$2.43\,\rho$ from its points, no two of its arcs cover the polygon, and the
+search finds no special trapezoid on or just above it.
+\end{itemize}
+In floating point, with least heights from the floating-point enumeration of
+squares: each of the $180$ polygons of a collection of $187$ that have an odd
+number of cyclic squares has, in some direction, an odd number of $\rho$-large
+squares ($167$ polygons) or a least height in $[\rho,2\rho)$ ($13$, among them
+the comb, the long-arm $16$-gon and nine spirals); but a search of $20$
+seconds from each of the $187$, towards polygons like $D_{15}$, reached $145$
+polygons with an odd number of cyclic squares, an even number of
+$\rho$-large ones and no least height in $[\rho,2\rho)$, in both directions
+(program \file{kstat}). So such polygons are easy to produce. For them the
+loop has to be changed, and Theorem~\ref{nb:V} says what a changed loop must
+satisfy. The open case is therefore the following.
+
+\begin{problem}[Loops above first exit; the answer is no for an explicit $15$-gon, Proposition~\ref{ctr:fifteen}]\label{nb:K}
+Let $P$ be a simple polygon with inradius $\rho$. Is there, for $P$ or for a
+mirror image of $P$, a positively oriented parametrisation $\gamma$ and an upper
+semicontinuous function $L\colon S^1\to(0,1)$, with $L\ge\ell_\rho$, such that
+\begin{enumerate}
+\item no two of the arcs $\gamma([t,t+L(t)])$, $t\in S^1$, cover $P$, and
+\item for some $\varepsilon>0$ no special trapezoid lies above the graph of
+$L$ within $\varepsilon$ of it, in the sense of \textup{(c)} of
+Theorem~\ref{nb:V}?
+\end{enumerate}
+\end{problem}
+
+By Theorem~\ref{nb:pair}, (1) is the condition \textup{(b)} of
+Theorem~\ref{nb:V} in a suitable parametrisation, and \textup{(a)} and
+\textup{(c)} do not depend on the parametrisation
+(Remark~\ref{nb:Vrem}(3)). So for a polygon for which the answer is yes,
+Theorems~\ref{loc:Mprime} and~\ref{nb:V} give a non-local inscribed square.
+A positive answer for every simple polygon would therefore give, with
+Theorem~\ref{loc:Mprime}, Conjecture~\ref{conj:sharp} for polygons, and by
+Theorem~\ref{thm:reduction} an inscribed square on every Jordan curve. It
+must be presumed hard, and it may be false. By Remark~\ref{nb:Vrem}(2) it
+cannot fail through the size of the square. The condition~(1) is explicit and
+is not where the difficulty lies: it holds automatically for a loop whose
+arcs stay within a distance less than $2\rho$, or less than the cover radius,
+of their starting points (Corollary~\ref{nb:W1}(4), Remark~\ref{nb:cover}).
+The difficulty is~(2).
+
+A more special question is whether there is a radius $\rho\le r<2\rho$ at which the hypothesis
+\textup{(T)} of Theorem~\ref{nb:Uprime} holds; the comb shows that there need
+not be one, and $D_{15}$ that there need not even be one with an even number
+of special trapezoids on the bridges. For $D_{15}$ a loop of the kind asked
+for must contain, in one of its arcs, a whole arc $T_i$ of a $\rho$-large
+square (otherwise both $\rho$-large squares are outside the loop, and by
+Theorem~\ref{law:count} a loop with an even number of squares outside it
+carries a special trapezoid, if the count applies to it); so it must reach at
+least $2.42\,\rho$ from one of its points, beyond the cover radius as computed
+in floating point; the condition~(1) is then not automatic, though the raised
+loop described above satisfies it in floating point. The families of special trapezoids that a loop is forced to pass over
+(Remark~\ref{nb:Vrem}(1)) decide how far it must reach, and we have no bound
+on that.
+
+For a polygon outside the set $B_n$ of Theorem~\ref{el:generic} the question
+can be put in a form that a computation can decide. Fix such a polygon $P$, a
+positively oriented parametrisation $\gamma$ and with it the cylinder
+$S^1\times(0,1]$ of the points $(t,u)$, with the distance of
+Theorem~\ref{nb:V}(c). Let $Z_0\subset S^1\times(0,1)$ be the set of the points
+$(x_1,\,x_4-x_1)$ of special trapezoids (of both types, as in
+Problem~\ref{nb:K}) and $\overline Z$ its closure in $S^1\times(0,1]$. In the
+side parameters the set $Z$ of special trapezoids is given, on each of the
+finitely many choices of sides for the four corners, by polynomial equations
+and inequalities; so it is semialgebraic and has finitely many connected
+components \cite{bcr}, and $\overline Z$, the closure of the union of their
+images, has finitely many connected components $K_1,\dots,K_m$. (The cylinder
+of another parametrisation is a homeomorphic image.) By
+Theorem~\ref{el:structure}(3) a sequence of special trapezoids with
+$x_4-x_1\to0$ cannot leave every compact set of cyclic quadruples, and it
+cannot stay in one, where $x_4-x_1$ is positive and continuous on the closed
+set $Z\cup\mathit{Sq}$; so
+\[
+u_0=\inf\{u:(t,u)\in Z_0\}>0 ,
+\]
+and $\overline Z\subset S^1\times[u_0,1]$ is compact. It consists of $Z_0$,
+of the points $(y_i,a_i)$ of the marked squares ($a_i$ the length of $T_i$),
+and of points with $u=1$, the limits of families that leave every compact
+set of cyclic quadruples ($t_4\to0$).
+
+For a compact set $K$ put $\mathrm{up}_K(t)=\max\{u:(t,u)\in K\}$, and
+$-\infty$ if there is no such $u$; this is upper semicontinuous. For a
+function $L$ write $\overline H_L=\{(t,u):0<u\le L(t)\}$; if $L$ is upper
+semicontinuous this set is closed in $S^1\times(0,1]$. Let $L_0=\ell^*$ be the
+upper semicontinuous envelope of the first exit $\ell_\rho$ at radius $\rho$
+(Lemma~\ref{nb:bridge}), and
+\[
+L_{j+1}=\max\bigl(L_j,\ \max\{\mathrm{up}_{K_i}:\ K_i\text{ meets }
+\overline H_{L_j}\}\bigr).
+\]
+Each $L_j$ is upper semicontinuous with values in $(0,1]$, and $L_j\le
+L_{j+1}$. The set of components used increases with $j$ and there are $m$ of
+them, so $L_j$ is the same for all $j\ge m$; call it $L^{\mathrm{sat}}$, the
+\emph{saturated loop}. Every connected piece of $\overline Z$ that touches the
+region on or below the loop is absorbed whole, and the loop is raised over it.
+By construction a component $K_i$ either lies in
+$\overline H_{L^{\mathrm{sat}}}$ (it was absorbed) or is disjoint from it.
+
+\begin{proposition}[Saturation]\label{nb:sat}
+Let $P$ be a simple $n$-gon, $n\ge5$, outside $B_n$ (that is, satisfying
+\textup{(Z1)--(Z3)} of Theorem~\ref{el:generic}), with a positively oriented parametrisation $\gamma$. There is an upper semicontinuous
+$L\colon S^1\to(0,1)$ with $L\ge\ell_\rho$ satisfying \textup{(1)} and
+\textup{(2)} of Problem~\ref{nb:K} for this $\gamma$ if and only if no two of
+the arcs $\gamma([t,t+L^{\mathrm{sat}}(t)])$, $t\in S^1$, cover $P$. In that
+case $L^{\mathrm{sat}}$ is such a function, and it is the smallest one.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be as in Problem~\ref{nb:K}, with $\varepsilon$ from (2). Being upper
+semicontinuous and at least $\ell_\rho$, it is at least the envelope
+$\ell^*=L_0$. We show $L\ge L_j$ by induction on $j$. Suppose $L\ge L_j$ and
+let $K_i$ meet $\overline H_{L_j}$; then $K_i$ meets $\overline H_L$. The set
+$K_i\cap\overline H_L$ is closed in $K_i$, since $\overline H_L$ is closed in
+$S^1\times(0,1]$. It is also open in $K_i$. Otherwise there are
+$z_k\in K_i\setminus\overline H_L$ converging to a point of $\overline H_L$.
+Take $k$ so large that $z_k$ is within $\varepsilon/2$ of $\overline H_L$. As
+$z_k\in\overline Z$ and the complement of $\overline H_L$ is open, there is a
+point $w=(x_1,\,x_4-x_1)\in Z_0$ of a special trapezoid within
+$\varepsilon/2$ of $z_k$ and outside $\overline H_L$. Then $x_4-x_1>L(x_1)$,
+and $w$ is within $\varepsilon$ of $\overline H_L$, which is the set $H_L$ of
+Theorem~\ref{nb:V}(c) because $L<1$; this contradicts (2). As $K_i$ is
+connected and meets $\overline H_L$, it lies in $\overline H_L$, that is,
+$\mathrm{up}_{K_i}\le L$. (In particular $K_i$ has no point with $u=1$.)
+Hence $L\ge L_{j+1}$. So $L\ge L^{\mathrm{sat}}$; the arcs
+$\gamma([t,t+L^{\mathrm{sat}}(t)])$ are contained in the arcs
+$\gamma([t,t+L(t)])$, and no two of them cover $P$.
+
+Conversely, suppose no two of the arcs of $L^{\mathrm{sat}}$ cover $P$, and
+put $L=L^{\mathrm{sat}}$. No arc $\gamma([t,t+L(t)])$ is all of $P$, so $L<1$
+everywhere; $L$ is upper semicontinuous, $L\ge\ell^*\ge\ell_\rho>0$, and (1)
+holds. For (2), let $K_i$ be a component that was not absorbed. It is compact,
+it lies in $S^1\times[u_0,1]$, and it is disjoint from the set
+$\overline H_L$, whose part with $u\ge u_0/2$ is compact; so its distance
+$d_i$ from that part is positive, and its distance from the rest of
+$\overline H_L$ is at least $u_0/2$. Let $\varepsilon>0$ be smaller than
+$u_0/2$ and than these finitely many $d_i$. Let $w=(x_1,\,x_4-x_1)$ be the
+point of a special trapezoid with $x_4-x_1>L(x_1)$. It lies in some component
+$K_i$, and this was not absorbed, since the absorbed components lie in
+$\overline H_L$. So $w$ is at distance more than $\varepsilon$ from
+$\overline H_L=H_L$, and (2) holds.
+\end{proof}
+
+\begin{corollary}\label{nb:satpar}
+Let $P$ and $\gamma$ be as in Proposition~\ref{nb:sat}, and suppose that no two
+arcs of $L=L^{\mathrm{sat}}$ cover $P$. Then the marked squares $(Q,i)$ with
+$a_i(Q)\le L(y_i)$ are even in number and belong to different squares, and the
+number of cyclic squares with $a_i>L(y_i)$ for all four $i$ is odd.
+Each of these is $\rho$-large and non-local.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{nb:sat}, $L$ satisfies \textup{(2)} with some
+$\varepsilon>0$. Let $l_k$ be the continuous functions of the proof of
+Theorem~\ref{nb:V} for this $L$: $l_k\ge L+1/k$, $l_k\le\max L+1/k<1$ for
+large $k$, and for $k>2/\varepsilon$ with $\max L+2/k\le1$ no special
+trapezoid has $x_4=x_1+l_k(x_1)$ (the estimate of that proof uses only
+$L(s)+2/k\le1$, not $\sup L<1/2$). For each $t$,
+$l_k(t)\to L(t)$: given $\delta>0$ there is $\eta>0$ with $L(s)<L(t)+\delta$
+for $|s-t|<\eta$, and $L(s)-k|s-t|\le1-k\eta<L(t)$ for $|s-t|\ge\eta$ and $k$
+large. The marked squares are finitely many, by \textup{(Z3)}. So for $k$
+large a marked square with $a_i\le L(y_i)$ has $a_i<l_k(y_i)$, and one with
+$a_i>L(y_i)$ has $a_i>l_k(y_i)$: none is on the loop $l_k$, and those below it
+are those with $a_i\le L(y_i)$. Two of these cannot belong to one square: the
+arcs of $L$ at $y_i$ and $y_j$ would contain $T_i$ and $T_j$, which cover $P$
+(Lemma~\ref{str:labels}). Theorem~\ref{law:count}, for a loop with no special
+trapezoid on it, now gives that the number of marked squares below $l_k$ is
+even and the number of cyclic squares outside it is odd. Such a square has
+$a_i>L(y_i)\ge\ell_\rho(y_i)$ for all $i$; as in the proof of
+Theorem~\ref{nb:V} it is $\rho$-large, and non-local by Lemma~\ref{nb:S}.
+\end{proof}
+
+If the problem is posed with special trapezoids of convex type only in (2),
+the same statements hold with $Z^{\mathrm{conv}}$ in place of $Z$, by the same
+proofs; Theorem~\ref{nb:V} holds in that form, because its proof applies the
+theorem on general loops to a single loop and Theorem~\ref{el:main} needs only
+the convex type excluded. The saturated loop of that problem is at most the
+one above.
+
+So for such a polygon and direction the answer is negative exactly when the
+saturation produces two arcs that cover $P$. This happens in particular when a
+family that is absorbed leaves every compact set, $x_4-x_1\to1$ (at an inscribed
+equilateral triangle or a vertex of angle less than $60^\circ$,
+Theorem~\ref{el:structure}), and when two markings of one square are
+absorbed, since two arcs $T_i$, $T_j$ cover $P$. A closed family that winds once
+round the cylinder $S^1\times(0,1)$ does not by itself prevent a positive
+answer: either it stays above the saturated loop or the loop is raised over
+it.
+
+In floating point, with a program (\file{zset}) that follows the
+families numerically and is known to miss some in polygons with very
+different scales, the saturated loop was computed for $173$ polygons in both
+directions; of the $346$ runs $338$ finished, and in all of these no two arcs
+of the saturated loop cover the polygon, the largest reach of a saturated loop
+being $2.59\,\rho$.
+
+A second floating-point program (\file{kstar}),
+which follows each family through the special trapezoids on the bridges by
+continuation and measures by how much two arcs of the resulting loop fail to
+cover the polygon (the \emph{cover margin}, a fraction of the perimeter; the
+answer is negative when it is $0$), screened $375$ polygons with at most $45$
+sides and found none for which the answer is negative in either direction,
+the smallest cover margin being $0.41$; the spirals that the first program had left
+unresolved come out with a positive answer. Searches for a polygon with a
+negative answer, about $195\,000$ evaluations by annealing and by nearly
+greedy descent from hub polygons, reached a smallest cover margin of $0.25$, which
+was still falling when the runs ended and is therefore not a lower bound. All the
+weak points of this program lean towards missing a failure: its special
+trapezoids on bridges come from the floating-point search known to miss some,
+further families under the loop are looked for at sampled first corners only,
+and the squares are the floating-point list. These computations certify
+nothing.
+
+A program that follows
+the arcs from marked squares with certified arithmetic is described in
+Section~\ref{wind:data}; it does not compute the saturated loop, for the
+reason given in Remark~\ref{wind:glue}, and Section~\ref{sec:wind} shows that
+the saturated loop is not needed for the conclusion: a condition on the
+finitely many arcs that the program follows suffices
+(Corollary~\ref{wind:Kmin}). The answer to Problem~\ref{nb:K} is
+negative for some polygons: in the $15$-gon of
+Proposition~\ref{ctr:fifteen} an arc from a $\rho$-small marked square leaves
+every compact set, so the saturated loop has an arc that is all of the polygon, in both
+directions; that polygon has $\rho$-large squares all the same.
+Proposition~\ref{wind:O} says what the two failures of the saturation through
+a single family require, and Theorem~\ref{wind:class} gives a class, defined
+by conditions on the whole saturation and verified for no polygon, in which
+the answer is positive.
+
+\paragraph{Computations for Problem~\ref{nb:K}.} The following is floating
+point throughout (program \file{oddcase}; results in
+\file{results/oddcase}), and it certifies nothing. In particular a count of
+zero special trapezoids is the kind of statement that a floating-point search
+gets wrong: the search of the same kind used for the scan above was shown, by
+the rational computation of Section~\ref{law:data}, to miss special trapezoids
+in some polygons, and never to find too many. The condition \textup{(b)} is
+checked by a numerical estimate of the smallest possible largest measure of a
+loop arc (``mass'' below; it must be less than $1/2$). By
+Theorem~\ref{nb:pair} it would be enough to check that no two loop arcs cover
+the polygon.
+
+In the floating-point count of the scan, $34$ of the $172$ entries had
+a special trapezoid on a bridge at $0.999\,\rho$ in both directions ($25$ with
+an even number in some direction, $9$ with an odd number in both; some shapes
+occur under two names; the count in rational arithmetic adds two hub polygons
+to the $25$, and these were not included in what follows). For these $34$,
+first exit was computed at the radii $r/\rho=1.1$, $1.25$, $1.5$, $1.75$, $2$,
+$2.5$ and $3$, as far as $r<\diam/2$.
+\begin{itemize}
+\item For $33$ of the $34$ there is a direction and a radius among $1.5\,\rho$,
+$1.75\,\rho$ and $2\,\rho$ at which the search finds no special trapezoid on
+any bridge, an $r$-large square exists, and the mass is at most $0.145$. The
+first such radius is $2\rho$ for $25$ entries, $1.75\,\rho$ for $7$ and
+$1.5\,\rho$ for one. At $1.5\,\rho$ and $1.75\,\rho$
+Theorem~\ref{nb:Uprime} applies if the count of zero is right. The radius
+$2\rho$ itself is outside that theorem; for the $25$ entries whose first such
+radius is $2\rho$ the parametrisation rests on the numerical statement about
+the mass (in floating point the cover radius of every polygon of the
+collection exceeds $2\rho$).
+(One entry shows no trapezoid at $1.25\,\rho$ in one direction; its counts
+fail a parity check at other radii and we do not count it.)
+\item The exception is a comb with three flared teeth: the search finds $1$,
+$2$, $2$, $3$, $3$, $3$, $3$, $4$ special trapezoids on the bridges at the
+eight radii from $0.999\,\rho$ to $3\rho$, in both directions. The count in
+rational arithmetic reported above confirms that it has no radius between
+$\rho$ and $1.995\,\rho$, among the $81$ computed, without a special
+trapezoid on a bridge.
+\item At $2.5\,\rho$ and $3\rho$ some polygons have no $r$-large square at
+all ($2$ of $64$ and $6$ of $42$ runs), so a loop cannot be raised
+indefinitely; up to $2\rho$ every run has one.
+\end{itemize}
+For five shapes the special trapezoids above the first exit at radius $\rho$
+were followed from the bridges (Table~\ref{nb:raised}). In each resolved case
+the family through a bridge trapezoid leaves the bridge on one side only and
+ends, above the loop, at a non-local inscribed square; the loop raised
+over the family then meets no special trapezoid that the search finds, and its
+arcs have small mass. For the comb this is the only loop of the kind asked for
+in Problem~\ref{nb:K} that we found.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Polygon & directions & square at the end, side & reach & mass\\
+\midrule
+comb, three flared teeth & both & $1.083\,g$ & $2.6\,\rho$ & $0.032$\\
+long-arm $16$-gon & both & $1.571\,g$ & $1.99\,\rho$ & $0.0004$\\
+$H(135)$ & both & $1.267\,g$ and $1.024\,g$ & $1.95\,\rho$ & $0.054$\\
+$30$-gon, two nearly parallel walls & one & $1.001\,g$ & $1.99\,\rho$ & $0.046$\\
+spiral $27$-gon & both & $5.74\,g$ & $1.6\,\rho$ & $0.077$\\
+\bottomrule
+\end{tabular}
+\caption{Loops raised over the families of special trapezoids that cross the
+bridges of the first exit at radius $\rho$ (floating point; nothing here is
+certified). The third column is the side of the non-local inscribed square at
+which the family through a bridge trapezoid ends. ``Reach'' is the largest
+distance from $p$ of a point of a loop arc that starts at $p$. In the first three polygons and the fourth the bridge
+trapezoids belong to wedge families, with $b/a=1-2\sin(\alpha/2)$ to four
+digits; in the spiral their corners lie on four different sides. The
+polygons are, in the files of the collection, \texttt{comb, 3 flared teeth},
+\file{quasi_prod_K2best_best}, $H(135)$ of Section~\ref{sec:earlier},
+\file{widest_best_K2} and \file{g1_aispiral_alpha1}~\#1.}\label{nb:raised}
+\end{table}
+
+{\sloppy Not resolved: the other direction of the $30$-gon, whose two walls are parallel
+to within $0.01^\circ$, so that the wedge family is nearly a one-parameter family of inscribed squares; a second spiral $27$-gon (file name \file{d_spiral_0.6}\#1),
+where one of five families was followed in one direction and the other
+direction is inconsistent; and two spiral $45$-gons (file names
+\file{g1_aispiral_alpha1}~\#2 and
+\file{g1_aispiral_alpha0.5}\#2), where families were lost or, in one
+direction of the second, the computed set of families to pass over grew
+without stopping.\par} \noindent Whether that growth is real or an error of the program in
+linking the families we cannot say. These four are among the $33$ entries of
+the first item above. Three of the seven shapes with an odd number of bridge
+trapezoids in both directions are thin-wedge shapes like $H(135)$, with one
+bridge trapezoid each; the other four are spirals with between $1$ and $35$.

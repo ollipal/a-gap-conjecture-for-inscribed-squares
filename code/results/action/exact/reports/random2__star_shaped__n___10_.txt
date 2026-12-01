@@ -1,0 +1,9 @@
+(run `actionx validate` first: its output is filed next to these tables)
+POLYGON random2 (star-shaped, n = 10)  vertices 10  squares 1  sliding families 0
+  Area = 809552.000000 (exact rational)   rho in [382.311054951, 382.311437262] (proved)   Area/(pi rho^2) = 1.7630
+  checked exactly for every square: A_0 = A_2, A_1 = A_3, A_0 + A_1 = Area, sum a_j = Area - side^2, alternating sum = A_0 - A_1
+  # kind side/rho  mu_f/rho  mu_b/rho  large(f,b)  reach/rho  A_0/Area    A_1/Area    k0 k1  dist/Area   dist/(pi rho^2)  delta/(pi mu^2)  X_0/Area   X_1/Area
+   0 F    1.64941   2.88490   2.88490   L,L        1.84329  +0.3374980  +0.6625020   0  0  0.3374980     0.59502        0.07149 <1 proved  +0.006211  -0.101249
+ROW	random2 (star-shaped, n = 10)	0	F	1.649410	2.88490	2.88490	L	L	1.843295	L	0.33749796	0.66250204	0.33749796	0.595021	s	0.07149	<1_proved	0	0	in
+  squares with A_0 in the open interval (0, Area) (then one of A_0, A_1 is in [Area/2, Area)): 1 of 1   PREDICTION HOLDS (exact)
+POLY	random2 (star-shaped, n = 10)	10	1	0	1

@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,tikz,microtype,float}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A gap conjecture for inscribed squares},pdfauthor={Olli Paloviita}}
+
+% colours of the figures taken from the earlier notes
+\definecolor{curveC}{HTML}{111111}\definecolor{squareC}{HTML}{D1342F}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{outerC}{HTML}{2A7DE1}
+\definecolor{lostC}{HTML}{B9770E}\definecolor{dotC}{HTML}{111111}\definecolor{looseC}{HTML}{B9770E}\definecolor{markC}{HTML}{7A3DB8}
+\definecolor{inC}{HTML}{2A7DE1}\definecolor{outC}{HTML}{D1342F}\definecolor{sqC}{HTML}{7A3DB8}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+% a statement printed a second time under the number it already has
+\newenvironment{restated}[1]{\begin{trivlist}\item[\hskip\labelsep\textbf{#1.}]\itshape}{\end{trivlist}}
+\newtheorem{problem}{Problem}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+% file and program names: breakable after / _ . and -
+\DeclareRobustCommand{\file}[1]{\path{#1}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
+\newcommand{\reach}{\operatorname{reach}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cl}[1]{\overline{#1}}
+
+\title{A gap conjecture for inscribed squares}
+\author{Olli Paloviita}
+\date{\today}
+
+\makeatletter
+\newcommand\appendixtocstyle{\clearpage\noindent{\normalsize\bfseries Appendices}\par\smallskip
+  \fontsize{7}{8.4}\selectfont\setlength{\parskip}{0pt}\lineskiplimit=-20pt\lineskip=0pt\relax\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.6em}}%
+  \renewcommand*\l@section[2]{\addvspace{0.2em plus 1pt}%
+    \setlength\@tempdima{1.5em}%
+    {\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+     \leavevmode\bfseries\advance\leftskip\@tempdima\hskip-\leftskip
+     ##1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss ##2}\par}}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a Jordan curve $J$ with inradius $\rho$, the \emph{gap} $g(J)$ is the
+least distance between two points of $J$ such that both arcs of $J$ between
+them leave the disc of radius $\rho$ about the first. We conjecture that every
+simple polygon has an inscribed square of side at least $c\,g$ for some
+constant $c>0$, possibly $c=1$, and prove that such a bound would give an
+inscribed square on every Jordan curve; it suffices to have it for curves made of unit edges of the
+integer grid. We prove the bound for several classes of curves, among them
+the curves with $g=\rho$, by an elementary proof of a theorem of Matschke's
+type that locates an inscribed square relative to a loop of pairs of points;
+and we prove a parity law for polygons in general position, separately for
+the two types of inscribed squares whose corners are in cyclic order on the
+curve. Two families of polygons whose inradius grows while their largest
+inscribed square stays bounded show that no bound in terms of the inradius
+alone holds (the big peg conjecture is false); for these families the bound
+by $g$ is proved by a computation in exact rational arithmetic, and it is
+checked in Lean. The inscribed square problem is not
+solved here.
+
+\medskip\noindent\textbf{About this paper.} The author is a software developer and not
+a mathematician. Every statement, proof, computation and summary of the
+literature in this paper was produced and checked by AI systems, and
+none of this paper has been read by a mathematician. R.~E.~Schwartz has seen the earlier note \cite{small}, whose results Section~\ref{sec:earlier} contains. The programs and the data are
+described in Section~\ref{sec:comp}.
+\end{abstract}
+
+\newpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\newpage
+
+\input{gap_m01_intro}
+\input{gap_m02_earlier}
+\input{gap_m03_reduction}
+\input{gap_elementary}
+\input{gap_m05_inradius}
+\input{gap_m06_law}
+\input{gap_m07_point}
+\input{gap_m08_hubs}
+\input{gap_m11_computations}
+\input{gap_m10_problems}
+
+\clearpage
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; theorem numbers are those of version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; theorem numbers are those of version~3).
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real algebraic geometry},
+Ergebnisse der Mathematik 36, Springer, 1998.
+\bibitem{cdm} J.~Cantarella, E.~Denne and J.~McCleary, Square-like quadrilaterals
+inscribed in embedded space curves, preprint (2021), \href{https://arxiv.org/abs/2103.13848}{arXiv:2103.13848}.
+\bibitem{devigili-grid} F.~Devigili, \emph{A counterexample to Conjecture~C of
+Pettersson, Tverberg and \"Osterg\aa rd} (2026),
+\url{https://github.com/fededevi/grid-square-peg-counterexample}.
+\bibitem{devigili} F.~Devigili, \emph{The bottleneck conjecture for inscribed
+squares} (2026; retracted by its author on 30 November 2026, with a statement
+of the retraction in the file \file{README} of the repository),
+\url{https://github.com/fededevi/bottleneck-square-peg}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane,
+Amer.\ J.\ Math.\ 35 (1913), 407--412.
+\bibitem{emch16} A.~Emch, On some properties of the medians of closed continuous
+curves formed by analytic arcs, Amer.\ J.\ Math.\ 38 (1916), no.~1, 6--18.
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{gl-cyclic} J.~E.~Greene and A.~Lobb, Cyclic quadrilaterals and smooth
+Jordan curves, Invent.\ Math.\ 234 (2023), no.~3, 931--935,
+\href{https://arxiv.org/abs/2011.05216}{arXiv:2011.05216}.
+\bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square
+pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179} (2024).
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, \emph{Square pegs between two
+graphs}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798} (2024); to appear in Comment.\ Math.\ Helv.
+\bibitem{gl-measure} J.~E.~Greene and A.~Lobb, \emph{Jordan curves inscribe a
+positive measure of rectangles}, preprint,
+\href{https://arxiv.org/abs/2604.17116}{arXiv:2604.17116} (2026).
+\bibitem{gp} V.~Guillemin and A.~Pollack, \emph{Differential topology},
+Prentice-Hall, 1974.
+\bibitem{hugelmeyer-sqrt3} C.~Hugelmeyer, Every smooth Jordan curve has an
+inscribed rectangle with aspect ratio equal to $\sqrt3$, preprint (2018),
+\href{https://arxiv.org/abs/1803.07417}{arXiv:1803.07417}.
+\bibitem{hugelmeyer-third} C.~Hugelmeyer, Inscribed rectangles in a smooth
+Jordan curve attain at least one third of all aspect ratios, Ann.\ of Math.\
+(2) 194 (2021), no.~2, 497--508,
+\href{https://arxiv.org/abs/1911.07336}{arXiv:1911.07336}.
+\bibitem{hugelmeyer-paths} C.~Hugelmeyer, Inscribed squares and relation
+avoiding paths, preprint (2023),
+\href{https://arxiv.org/abs/2301.01340}{arXiv:2301.01340}.
+\bibitem{lly} B.~Loridant, J.~Luo and Y.~Yang, A core decomposition of compact
+sets in the plane, preprint (2017), \href{https://arxiv.org/abs/1712.06300}{arXiv:1712.06300}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
+Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2).
+\bibitem{meisters} G.~H.~Meisters, Polygons have ears, Amer.\ Math.\ Monthly
+82 (1975), 648--651.
+\bibitem{meyerson} M.~D.~Meyerson, Balancing acts, Topology Proc.\ 6 (1981),
+59--75 (contains H.~Vaughan's proof that every Jordan curve has an inscribed
+rectangle).
+\bibitem{milnor} J.~W.~Milnor, \emph{Topology from the differentiable viewpoint},
+University Press of Virginia, 1965.
+\bibitem{miranda} C.~Miranda, Un'osservazione su un teorema di Brouwer,
+Boll.\ Un.\ Mat.\ Ital.\ (2) 3 (1940), 5--7.
+\bibitem{nadler} S.~B.~Nadler,~Jr., \emph{Continuum theory: an introduction},
+Monographs and Textbooks in Pure and Applied Mathematics 158, Marcel Dekker,
+New York, 1992.
+\bibitem{nw} M.~J.~Nielsen and S.~E.~Wright, Rectangles inscribed in symmetric
+continua, Geom.\ Dedicata 56 (1995), 285--297.
+\bibitem{pak-peg} I.~Pak, The discrete square peg problem, preprint (2008),
+\href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657}.
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{small} O.~Paloviita, \emph{Inscribed squares can be small: a
+counterexample to the big peg conjecture} (2026), file \file{paper/paper.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}.
+\bibitem{annulus} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is
+optimal} (2026), file \file{paper/annulus.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}.
+\bibitem{conj} O.~Paloviita, \emph{The size of inscribed squares in polygons and
+quasicircles: two conjectures} (November 2026), file \file{paper/conjecture.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}.
+\bibitem{pestov} G.~G.~Pestov and V.~K.~Ionin, On the largest circle embedded in a
+closed curve, Dokl.\ Akad.\ Nauk SSSR 127 (1959), 1170--1172 (in Russian).
+\bibitem{pzb} A.~Petrunin and S.~Zamora Barrera, Moon in a puddle and the
+four-vertex theorem, preprint (2021), \href{https://arxiv.org/abs/2107.08455}{arXiv:2107.08455}.
+\bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd,
+A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), no.~3,
+722--728.
+\bibitem{pochuev} G.~Pochuev, \emph{A 10-vertex counterexample to David
+Bernier's sharp polygonal big peg conjecture} (2026),
+\url{https://github.com/Grisha-Pochuev/sharp-big-peg-counterexample}.
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44 (cited after \cite{matschke-survey} and \cite{pak-peg}).
+\bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026),
+\url{https://github.com/HiroSakuraba/Toeplitz.-Round-peg}.
+\bibitem{schwartz-tri} R.~E.~Schwartz, A trichotomy for rectangles inscribed in
+Jordan loops, Geom.\ Dedicata 208 (2020), 177--196,
+\href{https://arxiv.org/abs/1804.00740}{arXiv:1804.00740}.
+\bibitem{schwartz} R.~E.~Schwartz, Rectangles, curves, and Klein bottles,
+Bull.\ Amer.\ Math.\ Soc.\ 59 (2022), no.~1, 1--17.
+\bibitem{ss} R.~E.~Schwartz and Z.~Szab\'o, with J.~Greene and A.~Lobb,
+correspondence of 31 May -- 2 June 2026, communicated by R.~E.~Schwartz,
+26 November 2026, and cited with his permission.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197 (cited after \cite{matschke} and \cite{ai-rect}).
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg
+problem, Forum Math.\ Sigma 5 (2017), e30,
+\href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke}).
+\bibitem{tverberg} H.~Tverberg, A conjecture on polyominoes, with consequences
+for Toeplitz' ``square on a Jordan curve'' problem (1911), Oberwolfach Rep.\
+8 (2011), no.~1, 362--363 (cited after \cite{pto}).
+\end{thebibliography}}
+
+\appendix
+\addtocontents{toc}{\protect\appendixtocstyle}
+\let\oldappsection\section\renewcommand\section{\clearpage\oldappsection}
+
+\section{The general-loop theorem by obstruction theory, and the count of zeros}\label{app:A}
+
+This appendix gives a second proof of Theorem~\ref{loc:Mprime}, in the form
+in which special trapezoids of both types are excluded, independent of
+the one in Section~\ref{sec:elem}: by obstruction theory, following Matschke,
+with two endings. It also proves a count of special trapezoids and squares for
+every injective continuous curve (Theorem~\ref{law:countJ}).
+
+\input{gap_matschke}
+\input{gap_homotopy}
+\input{gap_x_genpos}
+
+\section{Simple classes, and a local form}\label{app:B}
+
+This appendix records the classes of curves for which a bound $S\ge c\,g$
+follows from known theorems (convex, centrally symmetric, in an annulus), with
+the proof that the constant in Matschke's annulus theorem is optimal, and a
+form of the bounds of Section~\ref{sec:nobottle} at radii far below the
+inradius, with the reasons why that method stops there.
+
+\input{gap_classes}
+\input{gap_annulus}
+\input{gap_local}
+
+\section{Deferred proofs, other loops, bad arcs, states and the four laws}\label{app:C}
+
+This appendix continues Sections~\ref{sec:nobottle}, \ref{sec:law}
+and~\ref{sec:point}. It begins with the proofs that were deferred from
+Section~\ref{sec:nobottle} (Sections~\ref{nb:lemmaproofs}
+and~\ref{nb:longproofs}); the proofs deferred from Sections~\ref{sec:point}
+and~\ref{sec:hubs} are in Sections~\ref{wind:moreproofs}
+and~\ref{hub:details}. The other subsections treat: which curves have $g=\rho$, first exits at other radii
+and other loops, the reduction of the open case to finitely many arcs of the
+curve of special trapezoids, and the examples showing that the conditions on
+those arcs are not laws.
+
+Two further notations are used from here on. For a Jordan curve $J$ that has
+a cyclic square,
+\[
+\phi(J)=\sup_Q\,\mu(Q)/\rho(J),
+\]
+the supremum over its cyclic squares; so $J$ has a $\rho$-large cyclic square
+exactly when $\phi(J)\ge1$, the supremum being attained when the cyclic
+squares are finite in number. The heights, $\mu$ and $\phi$ of
+Definition~\ref{def:large} refer to the positive direction along $J$. The
+same definitions with the negative direction (apply them to a mirror image
+of $J$) give $h_i^-(Q)$, $\mu^-(Q)$ and $\phi^-(J)$; where both directions
+occur we write $h_i^+$, $\mu^+$, $\phi^+$ for the quantities of the positive
+direction.
+
+\input{gap_x_inradius}
+\input{gap_m09_stability}
+\input{gap_nobottle}
+\input{gap_law_generic}
+\input{gap_x_point}
+\input{gap_winding}
+\input{gap_badarc}
+\input{gap_counter}
+\input{gap_topends}
+\input{gap_states}
+\input{gap_failure}
+
+\section{Structure of the conjecture: heights, rooms and hubs}\label{sec:structure}
+
+\input{gap_structure}
+
+\section{The last large square, one room and one door, triangle moves}\label{app:E}
+
+This appendix collects what is proved about polygons with exactly one square
+that is large at the scale of the inradius, families that lead from a hub
+polygon to a polygon with one dominant room, and the simplest open case
+(Problem~\ref{one:door}).
+
+\input{gap_last}
+
+\section{Relations to the literature in detail}\label{app:F}
+
+This appendix states what the cited papers prove, with theorem numbers, and
+compares four other methods with the present one: inscribed rectangles
+(Schwartz), the action of Greene and Lobb and of Asano and Ike, the conserved
+integral of Tao, and essential squares in the sense of Matschke.
+
+\input{gap_literature}
+\input{gap_rect}
+
+\input{gap_evidence}
+\input{gap_law_data}
+\input{gap_wind_data}
+\input{gap_polygons}
+\input{gap_x_earlier}
+
+\input{gap_weak}
+
+\input{gap_lean}
+
+\input{gap_notation}
+
+
+\end{document}

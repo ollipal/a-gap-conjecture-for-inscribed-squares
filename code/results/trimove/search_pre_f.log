@@ -1,0 +1,28 @@
+VALIDATION 1 (triangle (0,0),(6,0),(2,3): 3 squares, side^2 4, 8100/1849, 4212/961, no family): 3 squares ["4", "4212/961", "8100/1849"] -> PASS
+VALIDATION 2 (convex pentagon, outward convex move: valid outward move; s = 0 and s = 1 rows equal the direct exact evaluation of the typed pentagon and hexagon; phi >= 2 at every scanned s as (C2) demands): kind Some(false); phi_f/b start 2.374658/2.374658 end 2.251406/2.251406; squares 1 -> 3; rows 57; all phi >= 2: true -> PASS
+VALIDATION 2b (square: apex (2,1) inward, apex (2,5) and (2,4) refused): Some(true) None None -> PASS
+VALIDATION 3 (broken1 at s = 0: filed by rlarge check: squares 1, cyclic 1, phi_f NaN, phi_b NaN): squares 1 cyclic 1 families 0 phi_f 3.622276914 phi_b 3.622276914 -> PASS
+VALIDATION 3f (broken1: float evaluator agrees with the exact one to 1e-5): float squares 1 phi_f 3.6222769 phi_b 3.6222769 -> PASS
+FLOATING POINT search (proposal); objective pre, direction f, polygon perturbed too; every record is confirmed by an EXACT row at its s (and the move tested exactly). 8 chains of 480 s
+b3_best_c0: best pre inf
+
+b3_best_c1: best pre inf
+
+best_r_c0: best pre inf
+
+best_r_c1: best pre inf
+
+broken1_c0: best pre inf
+
+broken1_c1: best pre 3.568491
+[broken1_c1] RECORD pre 3.568491 (IN) phi_f 3.568491 at s 0.4 after 455 s | side 21 t 0.355339 x 0.87614,-0.030057 | EXACT s 0.400000 X rho 1.243113 squares 5 cyclic 5 | phi_f 3.568491 car [2, 8, 17, 21] side/rho 1.0942 corners-on-moving 1 large 5 ALL-LARGE-ON-MOVING | phi_b 3.568491 car [2, 8, 17, 21] side/rho 1.0942 corners-on-moving 1 large 5 ALL-LARGE-ON-MOVING
+POLY 1.994206,3.150623;1.919666,2.125809;0.977789,1.694865;0.847066,0.935722;0.611571,1.09673;0.454416,1.398662;0.063324,1.652835;-0.093796,1.740242;-0.432021,0.526638;-0.528187,0.599266;-0.720079,0.644925;-4.421778,0.487185;-4.477762,-0.618212;-4.019963,-0.585076;-3.46132,-0.71575;-1.150591,-0.678997;-1.17498,-1.085312;-0.045271,-0.746412;-0.108683,-1.616077;0.900733,-1.883992;1.165363,-1.861024;1.261043,-0.365306;1.446991,-0.286925;2.318438,-0.499122;3.476054,-0.14338;3.322918,1.003903;3.190743,3.074478
+
+broken2_c0: best pre 3.846186
+[broken2_c0] RECORD pre 3.846186 (IN) phi_f 3.846186 at s 0.5 after 518 s | side 15 t 0.98 x -0.500342,-0.165115 | EXACT s 0.500000 X rho 1.213540 squares 3 cyclic 1 | phi_f 3.846186 car [7, 12, 16, 20] side/rho 1.2190 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 3.846186 car [7, 12, 16, 20] side/rho 1.2190 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+POLY 3.130921,3.2049;1.861224,3.614998;1.817945,3.239835;1.463691,2.104279;0.880269,1.690315;0.891414,1.73719;0.859384,1.698619;0.819333,1.258702;0.787277,0.94855;0.441384,1.325;0.135109,1.440246;-0.21634,1.632319;-0.531246,0.515821;-3.965098,1.203082;-4.451698,0.381601;-3.73052,0.116297;-0.099648,-1.012897;-0.064914,-1.718153;1.155955,-1.706247;1.21308,-1.320447;1.238621,-0.357898;2.964136,-0.183001;3.208016,0.571981;3.221939,0.844002;3.212308,1.351536;3.831096,1.938773;3.413717,2.624226
+
+broken2_c1: best pre 3.904351
+[broken2_c1] RECORD pre 3.904351 (IN) phi_f 3.904351 at s 0.1 after 497 s | side 7 t 0.525765 x 0.784686,0.233963 | EXACT s 0.100000 X rho 1.215599 squares 1 cyclic 1 | phi_f 3.904351 car [7, 13, 16, 20] side/rho 1.3073 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 3.904351 car [7, 13, 16, 20] side/rho 1.3073 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+POLY 3.04237,3.225504;2.150747,3.296794;1.840156,3.292491;1.476876,2.051975;1.049395,1.756536;0.902304,1.766377;0.846103,1.715213;0.809916,1.247673;0.780803,0.94143;0.371238,1.227861;0.062937,1.524082;-0.220869,1.640309;-0.451399,0.514925;-4.037274,1.002324;-4.464257,0.259374;-3.73834,-0.198371;-0.100355,-1.011726;-0.083211,-1.715234;1.115916,-1.68467;1.241427,-1.284101;1.243575,-0.357967;2.988299,-0.182114;3.201872,0.600916;3.222959,0.843187;3.225531,1.322003;3.811185,1.930769;3.349155,2.644394
+

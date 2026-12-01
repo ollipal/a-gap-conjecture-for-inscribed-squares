@@ -1,0 +1,121 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, sides 1.348666847/1.333419658/1.316460864, rho 1.2415473, phi 3.622/3.622): got 3 squares, 3 cyclic, sides 1.348666847/1.333419658/1.316460864, rho 1.2415473, phi 3.6220/3.6220  -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, 0 families, all cyclic, sides^2 exactly 4, 8100/1849, 4212/961, rho = 18/(11+sqrt13) = 1.2324081): got 3 squares, 0 families, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081 -> PASS
+VALIDATION 3 (same triangle, base declared not a wall of M: no square has all corners on M): PASS
+VALIDATION 4 (trace direction of the corner (10/3,2) is +-(0.857493, 0.514496)): got (0.857493, 0.514496) -> PASS
+VALIDATION ALL PASS
+polygon n26b (closed room M)  vertices 26  simple true
+inscribed squares 3  sliding families 0  rho in [1.241547310, 1.241547434] (PROVED enclosure)
+  #0 side/rho 1.086279 (BIG)  cyclic  theta_f/rho 3.621999  theta_b/rho 3.621999  all corners on M: true  edges [3, 8, 16, 20]
+  #1 side/rho 1.073998 (BIG)  cyclic  theta_f/rho 1.557290  theta_b/rho 1.545351  all corners on M: true  edges [10, 10, 12, 13]
+  #2 side/rho 1.060339 (BIG)  cyclic  theta_f/rho 2.996497  theta_b/rho 2.891140  all corners on M: true  edges [10, 10, 13, 14]
+cyclic 3  cyclic of side >= rho/sqrt2: 3 (with all corners on M: 3)  rho-large fwd 3 bwd 3  phi fwd 3.621999 bwd 3.621999
+(E) holds   (E') holds
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_on_M	large_f	large_b	phi_f	phi_b	Smax_cyc/rho	rho_P/rho_M	door/rho	(E)	(E')
+ROW	n26b_sq0_c0_w10_chamber	34	12	3	12	7	3	7	7	3.65145	3.65145	1.15563	1.0000000	0.09990	holds	holds
+SKIP	n26b_sq0_c0_w10_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c0_w10_tracecorr	30	23	0	15	14	3	15	15	4.28117	4.28117	2.75044	1.0000000	0.09990	holds	holds
+SKIP	n26b_sq0_c0_w20_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c0_w20_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c0_w20_tracecorr	30	27	0	19	16	3	18	18	4.24027	4.24027	2.72257	1.0000000	0.04995	holds	holds
+SKIP	n26b_sq0_c0_w50_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c0_w50_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c0_w50_tracecorr	30	25	0	17	15	3	17	17	4.21425	4.21425	2.70464	1.0000000	0.01998	holds	holds
+SKIP	n26b_sq0_c1_w10_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w10_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w20_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w20_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w50_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w50_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c1_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c2_w10_chamber	34	7	3	7	5	3	5	5	3.65152	3.65152	1.14916	1.0000000	0.09990	holds	holds
+SKIP	n26b_sq0_c2_w10_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w10_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w20_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w20_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w20_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w50_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w50_corridor	no simple attachment (edge too short, corridor too flat, or collision)
+SKIP	n26b_sq0_c2_w50_tracecorr	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c3_w10_chamber	34	13	2	13	5	3	5	5	3.66967	3.66967	1.22455	1.0000000	0.09990	holds	holds
+ROW	n26b_sq0_c3_w10_corridor	30	9	0	7	7	3	7	7	4.44359	4.44359	2.34418	1.0000000	0.09990	holds	holds
+ROW	n26b_sq0_c3_w10_tracecorr	30	11	0	9	7	3	8	8	4.33630	4.33630	2.26277	1.0000000	0.09990	holds	holds
+ROW	n26b_sq0_c3_w20_chamber	34	14	6	14	5	3	5	5	3.64327	3.64327	1.15367	1.0000000	0.04995	holds	holds
+ROW	n26b_sq0_c3_w20_corridor	30	11	0	9	7	3	8	8	4.44614	4.44614	2.34792	1.0000000	0.04995	holds	holds
+ROW	n26b_sq0_c3_w20_tracecorr	30	11	0	9	7	3	8	8	4.34146	4.34146	2.26634	1.0000000	0.04995	holds	holds
+SKIP	n26b_sq0_c3_w50_chamber	no simple attachment (edge too short, corridor too flat, or collision)
+ROW	n26b_sq0_c3_w50_corridor	30	9	0	7	7	3	7	7	4.44767	4.44767	2.35017	1.0000000	0.01998	holds	holds
+ROW	n26b_sq0_c3_w50_tracecorr	30	11	0	9	7	3	8	8	4.34455	4.34455	2.26849	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c0_w10_chamber	34	8	6	8	3	2	3	3	3.62200	3.62200	1.10132	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c0_w10_corridor	30	7	0	7	5	2	6	6	3.80726	4.11403	1.51700	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c0_w10_tracecorr	30	37	0	25	25	2	25	25	4.55957	4.41795	2.81508	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c0_w20_chamber	34	10	6	10	3	2	3	3	3.62200	3.62200	1.09863	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c0_w20_corridor	30	7	0	7	5	2	6	6	3.79321	4.11366	1.51979	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c0_w20_tracecorr	30	41	0	27	25	2	26	26	4.54358	4.40311	2.81034	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c0_w50_chamber	34	10	6	10	3	2	3	3	3.62200	3.62200	1.08628	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c0_w50_corridor	30	5	0	5	5	2	5	5	3.78484	4.11326	1.51924	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c0_w50_tracecorr	30	43	0	27	27	2	27	27	4.53399	4.39422	2.80756	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c1_w10_chamber	34	8	4	8	3	2	3	3	3.62200	3.62200	1.16537	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c1_w10_corridor	30	3	0	3	3	2	3	3	4.08455	4.21600	1.11372	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c1_w10_tracecorr	30	5	0	5	3	2	4	4	4.15130	4.24812	1.11101	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c1_w20_chamber	34	11	4	11	3	2	3	3	3.62200	3.62200	1.15690	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c1_w20_corridor	30	5	0	5	3	2	4	4	4.08455	4.21498	1.10389	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c1_w20_tracecorr	30	5	0	5	3	2	4	4	4.15323	4.24698	1.10197	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c1_w50_chamber	34	11	4	11	3	2	3	3	3.62200	3.62200	1.15690	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c1_w50_corridor	30	7	0	7	5	2	6	6	4.08455	4.21263	1.10141	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c1_w50_tracecorr	30	5	0	5	3	2	4	4	4.14301	4.24278	1.09968	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c2_w10_chamber	34	11	2	11	5	2	5	5	3.93314	3.62200	1.08959	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c2_w10_corridor	30	3	0	3	3	2	3	3	4.98631	4.98631	1.08628	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c2_w10_tracecorr	30	5	0	3	3	2	3	3	4.98631	4.98631	1.08628	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c2_w20_chamber	34	19	8	19	7	2	7	7	3.92113	3.62200	1.09297	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c2_w20_corridor	30	7	0	7	5	2	6	6	4.98631	4.98631	1.08628	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c2_w20_tracecorr	30	5	0	3	3	2	3	3	4.98631	4.98631	1.08628	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c2_w50_chamber	34	11	4	11	7	2	7	7	3.92113	3.62200	1.09297	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c2_w50_corridor	30	5	0	5	5	2	5	5	4.98631	4.98631	1.08628	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c2_w50_tracecorr	30	7	0	5	3	2	4	4	4.98631	4.98631	1.08628	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c3_w10_chamber	34	11	0	11	3	2	3	3	3.62200	3.62200	1.09832	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c3_w10_corridor	30	5	0	5	5	2	5	5	4.35894	3.62200	1.51753	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c3_w10_tracecorr	30	23	0	13	7	2	12	12	4.25068	4.25068	1.84031	1.0000000	0.09990	holds	holds
+ROW	n26b_sq1_c3_w20_chamber	34	14	2	14	3	2	3	3	3.62200	3.62200	1.08628	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c3_w20_corridor	30	5	0	5	5	2	5	5	4.36736	3.62200	1.51696	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c3_w20_tracecorr	30	21	0	11	7	2	11	11	4.24315	4.24315	1.83222	1.0000000	0.04995	holds	holds
+ROW	n26b_sq1_c3_w50_chamber	34	13	0	13	3	2	3	3	3.62200	3.62200	1.08628	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c3_w50_corridor	30	5	0	5	5	2	5	5	4.37281	3.62200	1.51195	1.0000000	0.01998	holds	holds
+ROW	n26b_sq1_c3_w50_tracecorr	30	21	0	11	7	2	11	11	4.23862	4.23862	1.82737	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c0_w10_chamber	34	17	0	17	11	2	11	11	4.06620	4.06620	2.07437	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c0_w10_corridor	30	25	0	25	23	2	24	24	4.36772	4.73458	2.91012	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c0_w10_tracecorr	30	17	0	11	11	2	11	11	4.06997	4.06997	1.92771	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c0_w20_chamber	34	25	0	25	11	2	11	11	4.04399	4.04399	2.07437	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c0_w20_corridor	30	23	0	23	23	2	23	23	4.35040	4.76373	2.90066	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c0_w20_tracecorr	30	19	0	13	11	2	12	12	4.06345	4.06345	1.92453	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c0_w50_chamber	34	21	0	21	11	2	11	11	4.03068	4.03068	2.07437	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c0_w50_corridor	30	25	0	25	23	2	24	24	4.34087	4.78123	2.89499	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c0_w50_tracecorr	30	17	0	11	11	2	11	11	4.05954	4.05954	1.92263	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c1_w10_chamber	34	13	0	13	9	2	9	9	3.77398	3.62200	1.61815	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c1_w10_corridor	30	19	0	19	17	2	18	18	5.72772	5.72772	3.74081	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c1_w10_tracecorr	30	35	0	25	13	2	24	24	3.83055	3.83055	2.09936	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c1_w20_chamber	34	17	0	17	9	2	9	9	3.77398	3.62200	1.61815	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c1_w20_corridor	30	17	0	17	17	2	17	17	5.69200	5.69200	3.71423	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c1_w20_tracecorr	30	31	0	23	13	2	23	23	3.82284	3.82284	2.09685	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c1_w50_chamber	34	13	0	13	9	2	9	9	3.77398	3.62200	1.61815	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c1_w50_corridor	30	19	0	19	17	2	18	18	5.67057	5.67057	3.69829	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c1_w50_tracecorr	30	33	0	25	13	2	24	24	3.81822	3.81822	2.09537	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c2_w10_chamber	34	14	8	14	9	2	9	9	3.63202	3.63202	1.61229	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c2_w10_corridor	30	15	0	15	15	2	15	15	4.82649	4.82649	2.87344	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c2_w10_tracecorr	30	39	0	19	19	2	19	19	4.32228	4.32228	2.71516	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c2_w20_chamber	34	18	6	18	9	2	9	9	3.63202	3.63202	1.61229	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c2_w20_corridor	30	15	0	15	15	2	15	15	4.82364	4.82364	2.85361	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c2_w20_tracecorr	30	37	0	19	19	2	19	19	4.31181	4.31181	2.69729	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c2_w50_chamber	34	17	8	17	9	2	9	9	3.63202	3.63202	1.61229	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c2_w50_corridor	30	15	0	15	15	2	15	15	4.82193	4.82193	2.84173	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c2_w50_tracecorr	30	37	0	19	19	2	19	19	4.30553	4.30553	2.68677	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c3_w10_chamber	34	10	6	10	3	2	3	3	3.62200	3.62200	1.08628	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c3_w10_corridor	30	11	0	11	11	2	11	11	4.81921	4.81921	2.41333	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c3_w10_tracecorr	30	11	0	5	5	2	5	5	3.70646	3.62200	1.12590	1.0000000	0.09990	holds	holds
+ROW	n26b_sq2_c3_w20_chamber	34	7	6	7	3	2	3	3	3.62200	3.62200	1.08628	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c3_w20_corridor	30	13	0	13	11	2	12	12	4.81210	4.81210	2.33761	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c3_w20_tracecorr	30	15	0	9	7	2	8	8	3.68972	3.62200	1.11404	1.0000000	0.04995	holds	holds
+ROW	n26b_sq2_c3_w50_chamber	34	9	4	9	5	2	5	5	3.62200	3.62200	1.08628	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c3_w50_corridor	30	13	0	13	11	2	12	12	4.81367	4.81367	2.30732	1.0000000	0.01998	holds	holds
+ROW	n26b_sq2_c3_w50_tracecorr	30	17	0	9	7	2	8	8	3.70094	3.62200	1.10742	1.0000000	0.01998	holds	holds

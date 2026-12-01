@@ -1,0 +1,25 @@
+## P2 deep bulb [rev]  n = 14  squares 7 (cyclic 7, families 0)  labellings 28  r = 9.207864115 (r <= rho proved by bridgex), rho <= 9.221691514
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 4, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001001 r = 0.999500 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) ARC sq3 lab0 (threshold 0.3475 r): b <= 0.2357 r = 0.1177 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq6 lab0 (threshold 0.3649 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.5647 r; type convex
+(K-min) ARC sq4 lab0 (threshold 0.3395 r): b <= 0.2324 r = 0.1161 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq5 lab0 (threshold 0.3255 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.3526 r; type convex
+(K-min) ARC sq5 lab0 (threshold 0.3255 r): b <= 0.2326 r = 0.1162 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq4 lab0 (threshold 0.3395 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.3526 r; type convex
+(K-min) ARC sq6 lab0 (threshold 0.3649 r): b <= 0.2361 r = 0.1179 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq3 lab0 (threshold 0.3475 r; another square; itself rho-small); W_c start 0 end 0; reach <= 0.5647 r; type convex
+(K-min) squares with no rho-small labelling (rho-large, exact): 3; with a neighbouring pair of reach >= rho_hi (exact): 3
+(K-min)   sq0: side^2 = 282954104788562981/1155888822673225 (side 1.699187 r), largest reach of a neighbouring pair 1.7515 rho_hi: NON-LOCAL (exact)
+(K-min)   sq1: side^2 = 101678510548481/415393140100 (side 1.699128 r), largest reach of a neighbouring pair 1.7538 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 197140025069/929762064 (side 1.581403 r), largest reach of a neighbouring pair 2.1194 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis CERTIFIED; rho-large squares 3
+bridgex: T = 0, B = 4; r-small labellings 4; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): sq3 lab0, sq4 lab0, sq5 lab0, sq6 lab0; reach <= 0.5647 r
+round 1: cells 324  boxes 472  excluded 398  inside fat tubes of taken-in arcs 0  left over 0
+round 1: left-over boxes: 0 recognised as taken-in arcs by a local tube, 0 undecided
+SATURATION: rounds 1; stable yes; other trapezoids in the raised region: none (certified); boxes 472; fat tubes failed 134, smallest fat radius 1.6e-3
+FINAL LOOP: ADMISSIBLE by Corollary nb:W1: every raised arc has reach <= 0.5647 r < 2 r
+Theorem 7 data: interior point c of exact depth >= 1.0010 r; W_c at the ends of taken-in arcs: sq3 lab0: W = 0; sq4 lab0: W = 0; sq5 lab0: W = 0; sq6 lab0: W = 0
+  closing side b along taken-in arcs <= 0.2361 r; 2 depth(c) >= 2.0020 r: b < 2 depth(c) on every taken-in arc: no closing side passes through c (certified); W_c is constant on each of these arcs
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: K* CERTIFIED (at radius r): true saturation computed and admissible
+time 0.3 s

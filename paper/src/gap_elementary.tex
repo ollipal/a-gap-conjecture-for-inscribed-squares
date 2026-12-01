@@ -1,0 +1,683 @@
+% gap_elementary.tex -- main part, Section 4: special trapezoids and the general-loop theorem,
+% with the elementary proof. Labels prefixed el:, and loc: for the items moved from gap_local.tex.
+% Needs the bibliography entries meisters, gp, bcr, pak-book, pak-peg, hugelmeyer-paths.
+
+\section{Special trapezoids and the theorem on general loops}\label{sec:elem}
+
+This section states and proves the theorem on which Sections~\ref{sec:nobottle}
+and~\ref{sec:law} rest. The notion of a special trapezoid and the statement
+for constant loops are Matschke's \cite{matschke}; the proof given here is
+elementary and uses nothing else from \cite{matschke}. All squares in this
+section are cyclic squares (Definition~\ref{def:large}).
+
+Let $\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$ be injective and
+continuous, $J=\gamma(S^1)$. For $x,y\in S^1$ let $y-x\in[0,1)$ be the length of
+the arc $[x,y]$ from $x$ counterclockwise to $y$. A \emph{cyclic quadruple} is
+$(x_1,x_2,x_3,x_4)$ with the $x_i$ pairwise distinct and in counterclockwise
+order; we use the same letters for the parameters and for their points on
+$J$. Its \emph{parameter lengths} are $t_i=x_{i+1}-x_i$ for $i\le3$ and $t_4=x_1-x_4$, so
+$t_1+\dots+t_4=1$. With $d_{ij}=|\gamma(x_i)-\gamma(x_j)|$ put
+\[
+f(x_1,\dots,x_4)=(d_{12},d_{23},d_{34},d_{41},d_{13},d_{24}).
+\]
+If $f=(a,a,a,a,e,e)$, the four points are the corners of a cyclic square in
+the sense of Definition~\ref{def:large} (for the orientation of $J$ given by
+$\gamma$), and the quadruple is that square marked at its first corner $x_1$.
+Each cyclic square is given by four such quadruples. Following \cite[Definition~2.7]{matschke}, the quadruple is a
+\emph{special trapezoid} if
+\[
+f=(a,a,a,b,e,e)\qquad\text{with }a>b .
+\]
+So a special trapezoid has three consecutive equal sides, equal diagonals, and
+its closing side, from the last corner $x_4$ back to the first corner $x_1$, is
+strictly the shortest. Its \emph{size} is $x_4-x_1=1-t_4$. This definition
+is in terms of the six distances only. The points of a special trapezoid or
+of a square are called its \emph{corners}; the word \emph{vertex} is reserved
+for polygons. The four points of a special trapezoid lie on a circle, and
+either they are the corners of a convex isosceles trapezoid in this order
+(\emph{convex type}), or the closed polygon $x_1x_2x_3x_4$ crosses itself
+(\emph{crossed type}); see Lemma~\ref{el:shape}. The definition includes both
+types, and the statements of this paper hold for it as it stands unless the
+type is named.
+
+Let
+\[
+V=\{(a,a,a,b,e,e)\in\mathbb R^6:\ a\ge b\}.
+\]
+A \emph{loop} is a continuous map $\omega=(\omega_1,\omega_4)$ from $S^1$ to
+$\{(x,y)\in(S^1)^2:x\ne y\}$ that generates the fundamental group of that
+cylinder; it \emph{carries} a cyclic quadruple if
+$(x_1,x_4)=\omega(t)$ for some $t$. The loop $\omega_\varepsilon(t)=(t,t+\varepsilon)$
+carries exactly the cyclic quadruples of size $\varepsilon$. For a continuous
+$\ell\colon S^1\to(0,1)$ we also call $\ell$ the loop $t\mapsto(t,t+\ell(t))$; a
+quadruple is \emph{on} $\ell$ if $x_4=x_1+\ell(x_1)$, \emph{below} $\ell$ if
+$x_4-x_1<\ell(x_1)$, and \emph{above} $\ell$ if $x_4-x_1>\ell(x_1)$. The arc
+$\gamma([t,t+\ell(t)])$ is the \emph{loop arc} of $t$.
+
+Matschke proved that if some loop carries no special trapezoid, then $\gamma$
+has a cyclic square \cite[Theorem~2.8 and Corollary~2.9]{matschke},
+and for the loops $\omega_\varepsilon$ he states, as a parity statement for
+generic curves, that the square
+may be taken with all parameter lengths at most $1-\varepsilon$
+\cite[Remark~2.4.2(1)]{matschke}; for a general loop he says that ``an analog
+statement holds''. (His statements are given in full in
+Appendix~\ref{app:A}, Theorem~\ref{loc:matschke}.) For a loop
+$\ell\colon S^1\to(0,1/2)$ the statement is: if $\gamma$ has no special
+trapezoid on $\ell$, then $\gamma$ has a cyclic square that is not contained
+in the half-open arc $[y,y+\ell(y))$ of any of its own corners $y$. It is
+proved in this section, in the stronger form in which only special
+trapezoids of convex type are excluded (Theorem~\ref{el:main}). A second,
+independent proof by obstruction theory, following Matschke's proof of his
+Theorem~2.8, is in Appendix~\ref{app:A}, together with a remark on two
+formulas of \cite{matschke} (Remark~\ref{loc:misprint}); that proof needs no
+general position and gives a count for every injective continuous curve
+(Theorem~\ref{law:countJ}), but not the restriction to the convex type.
+
+The proof has four steps.
+\begin{enumerate}
+\item For a polygon in general position the special trapezoids form a curve in
+the space of cyclic quadruples. Each marked square is an end of
+exactly one arc of that curve, and along every other end the last corner
+approaches the first from behind ($t_4\to0$), so that the end is eventually
+above every loop (Theorem~\ref{el:structure}). Counting ends gives a parity law for all loops
+(Theorem~\ref{el:parity}).
+\item General position holds outside a nowhere dense set of polygons
+(Theorem~\ref{el:generic}; its proof is in Appendix~\ref{app:A},
+Section~\ref{el:genpos-proofs}).
+\item A polygon in general position has an odd number of cyclic squares (Theorem~\ref{el:odd}). This is known: it is Schnirelman's theorem
+for smooth curves and Pak's for polygons, and the proof, by collapsing ears
+of the polygon until a triangle remains, follows Pak's plan; what differs is
+said before Theorem~\ref{el:odd}.
+\item Steps 1 and 3 give the theorem for polygons in general position
+(Theorem~\ref{el:P}); it passes to uniform limits, hence to all Jordan curves
+(Theorem~\ref{el:main}).
+\end{enumerate}
+The facts quoted from the literature are the transversality theorem that
+follows from Sard's theorem \cite[Chapter~2]{gp}, the Tarski--Seidenberg theorem
+and the dimension of semialgebraic sets \cite{bcr}, the implicit function
+theorem, the two ears theorem \cite{meisters}, and, through
+Lemma~\ref{lem:polyapprox}, Carath\'eodory's theorem.
+
+\subsection{The shape of a special trapezoid}\label{el:notation}
+
+For four points $X=(x_1,\dots,x_4)$ of the plane put $d_{ij}=|x_i-x_j|$ and
+\[
+F(X)=\bigl(d_{12}^2-d_{23}^2,\ d_{23}^2-d_{34}^2,\ d_{13}^2-d_{24}^2\bigr),
+\qquad
+\tilde F(X)=\bigl(F(X),\ d_{34}^2-d_{41}^2\bigr).
+\]
+So $F(X)=0$ means $f(X)=(a,a,a,b,e,e)$ for some $a,b,e$, and $\tilde F(X)=0$ means
+$a=b$ in addition. Let $O$ be the set of $X$ with four distinct points, no three
+on a line; it is open.
+
+\begin{lemma}[Two lines]\label{loc:twolines}
+Let $x_1,x_2,x_3,x_4$ be points met in this order when two consecutive sides of
+a simple polygon are traversed. Then $f(x_1,\dots,x_4)\notin V$: the four
+points are neither a special trapezoid nor a square.
+\end{lemma}
+
+The proof, an elementary computation, is in Appendix~\ref{app:A}
+(Section~\ref{el:genpos-proofs}).
+
+\begin{lemma}[Shape]\label{el:shape}
+Let $x_1,\dots,x_4$ be distinct with $F(X)=0$, so
+$f(X)=(a,a,a,b,e,e)$ with $a>0$. Then $b>a$, or $X\in O$ and the four points lie
+on a circle, of radius $R$ say, on which they have, for a suitable orientation
+and origin, the angular positions
+\[
+0,\quad\theta,\quad2\theta,\quad3\theta\qquad\text{with }\ \tfrac\pi2\le\theta<\pi,\ \theta\ne\tfrac{2\pi}3 ,
+\]
+and then $a=2R\sin(\theta/2)$, $e=2R\sin\theta$, $b=2R\,|\sin(3\theta/2)|\le a$. Here
+$b=a$ exactly when $\theta=\pi/2$, the square. (The value $\theta=2\pi/3$ would
+give $x_4=x_1$.)
+\end{lemma}
+
+\begin{proof}
+The triangles $x_1x_2x_3$ and $x_4x_3x_2$ have the same side lengths
+$a,a,e$, in this order of the points, so an isometry $\iota$ of the plane maps
+$x_1,x_2,x_3$ to $x_4,x_3,x_2$.
+
+If $x_1,x_2,x_3$ are collinear, then $x_2$ is the midpoint of $x_1x_3$, $e=2a$,
+and $x_4$, at distance $a$ from $x_3$ and $2a$ from $x_2$, is the reflection of
+$x_2$ in $x_3$; so the four points lie on a line in this order and $b=3a$.
+
+Otherwise $\iota$ is determined by the three points. It exchanges $x_2$ and
+$x_3$, so it is the reflection in the perpendicular bisector $\beta$ of $x_2x_3$ or
+the half-turn about the midpoint of $x_2x_3$. For the half-turn,
+$x_4=x_2+x_3-x_1$: the points $x_1,x_2,x_4,x_3$ are the corners of a
+parallelogram with sides $d_{12}=a$, $d_{13}=e$ and diagonals $d_{23}=a$,
+$d_{14}=b$, and the parallelogram law gives $a^2+b^2=2a^2+2e^2$, so
+$b^2=a^2+2e^2>a^2$. For the reflection, the circle through $x_1,x_2,x_3$ has
+its centre on $\beta$ and therefore contains $x_4$. Put $x_1$ at angle $0$ and
+orient the circle so that $x_2$ is at angle $\theta\in(0,\pi]$, where
+$a=2R\sin(\theta/2)$; then $x_3$, at the same distance from $x_2$ and different
+from $x_1$, is at angle $2\theta$, and $\theta\ne\pi$. The line $\beta$ passes
+through the centre and the point at angle $3\theta/2$, so the reflection maps
+the angle $\alpha$ to $3\theta-\alpha$ and $x_4$ is at angle $3\theta$. Hence
+$e=2R\sin\theta$ and $b=2R|\sin(3\theta/2)|$. Since
+$\sin(3\theta/2)=\sin(\theta/2)\,(3-4\sin^2(\theta/2))$, we have $b\le a$ exactly
+when $\sin^2(\theta/2)\ge1/2$, that is $\theta\ge\pi/2$, with equality only for
+$\theta=\pi/2$; and $\theta\ne2\pi/3$ because $x_4\ne x_1$. The four points are
+distinct points of a circle, so no three are on a line.
+\end{proof}
+
+By the lemma a special trapezoid ($a>b$) is of one of two \emph{types}, which
+are distinguished by $e/a=2\cos(\theta/2)$:
+\begin{itemize}
+\item \emph{convex type}, $\pi/2<\theta<2\pi/3$, that is $e>a$: the points are
+met in the order $x_1,x_2,x_3,x_4$ on the circle, and are the corners of a
+convex isosceles trapezoid;
+\item \emph{crossed type}, $2\pi/3<\theta<\pi$, that is $e<a$: $x_4$ lies on the
+circle between $x_1$ and $x_2$, and the closed polygon $x_1x_2x_3x_4$ crosses
+itself.
+\end{itemize}
+On a convex curve the order along the curve is the order on the
+circle, so only the convex type occurs there; on other curves the crossed type
+can occur. Squares are limits of the convex type only ($\theta\to\pi/2$).
+
+\begin{lemma}[Rank]\label{el:rank}
+At every $X\in O$ the derivative $dF_X\colon\mathbb R^8\to\mathbb R^3$ is onto.
+At every square $X$ the derivative $d\tilde F_X\colon\mathbb R^8\to\mathbb R^4$ is
+onto.
+\end{lemma}
+
+The proof, a direct computation, is in Appendix~\ref{app:A}
+(Section~\ref{el:genpos-proofs}).
+
+\subsection{General position}\label{el:genpos}
+
+A \emph{simple $n$-gon} is a point $v=(v_1,\dots,v_n)\in\mathbb R^{2n}$ such
+that the closed polygonal line with the \emph{sides} $[v_k,v_{k+1}]$ (indices
+modulo $n$) is a Jordan curve and the $v_k$ are distinct; a straight angle at a
+vertex is allowed. The set $\cP_n$ of simple $n$-gons is open in $\mathbb R^{2n}$.
+A point of the side $k$ is $(1-s)v_k+sv_{k+1}$, $0\le s\le1$.
+
+An \emph{incidence type} assigns to each of four corners either a side $k_i$, with a free
+parameter $s_i\in(0,1)$ (the corner is in the open side), or a vertex $m_i$
+(the corner is at $v_{m_i}$, no parameter), such that no vertex receives two
+corners and no closed side three. For an incidence type, the corners are
+$x_i=\sum_mc_{i,m}v_m$, where the row $c_i$ is non-negative, has sum $1$ and is
+supported on $\{k_i,k_i+1\}$ or on $\{m_i\}$; write $X(s,v)$ for the four
+corners.
+
+\begin{lemma}[Transversality]\label{el:T}
+Let $n\ge5$ and fix an incidence type. If $X(s,v)\in O$, the derivative of
+$(s,v)\mapsto F(X(s,v))$, in the free parameters and the $2n$ coordinates of
+the vertices, is onto $\mathbb R^3$. If $X(s,v)$ is a square, the derivative of
+$(s,v)\mapsto \tilde F(X(s,v))$ is onto $\mathbb R^4$.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:A} (Section~\ref{el:genpos-proofs}). The
+hypothesis $n\ge5$ is harmless: a polygon with fewer vertices is treated as
+an $n$-gon, $n\ge5$, by declaring further points of its sides to be
+vertices.
+
+\medskip
+For a simple $n$-gon consider the following conditions, in which a
+\emph{configuration} is four points of the polygon with $F=0$ that lie in $O$.
+\begin{itemize}
+\item[(Z1)] At every configuration with all corners in open sides, the
+$3\times4$ matrix of the derivatives of $F$ in the four side parameters has
+rank $3$.
+\item[(Z2)] No configuration has two corners at vertices; where one corner is
+at a vertex, the $3\times3$ matrix of the derivatives of $F$ in the side
+parameters of the other three corners is invertible.
+\item[(Z3)] Every inscribed square, in any order of its corners along the
+curve, has its corners in open sides, and the $4\times4$ matrix of the
+derivatives of $\tilde F$ in the side parameters is invertible.
+\end{itemize}
+By Lemma~\ref{el:shape}, special trapezoids of both types and squares are
+configurations, and a closed side carries at most two of their corners.
+
+\begin{definition}[General position]\label{el:gp}
+A simple $n$-gon, $n\ge5$, is \emph{in general position} if it satisfies
+\textup{(Z1)}, \textup{(Z2)} and \textup{(Z3)}.
+\end{definition}
+
+\begin{theorem}[General position is generic]\label{el:generic}
+For $n\ge5$ there is a closed subset $B_n$ of $\cP_n$, contained in a
+semialgebraic subset of $\mathbb R^{2n}$ of dimension at most $2n-1$, such that
+every simple $n$-gon outside $B_n$ is in general position. So
+$\cP_n\setminus B_n$ is open and dense in $\cP_n$, and $B_n$ has measure
+zero.
+\end{theorem}
+
+The proof, from Lemma~\ref{el:T} and the transversality theorem, is in
+Appendix~\ref{app:A} (Section~\ref{el:genpos-proofs}). The proofs of
+Lemma~\ref{el:T} and Theorem~\ref{el:generic} use nothing that comes after
+this point. A polygon in $B_n$ may be in general position; the theorems
+below are stated for polygons in general position, and $B_n$ is used only
+where a nowhere dense exceptional set is needed.
+
+A polygon that satisfies (Z3) has finitely many inscribed squares: they are
+isolated among the squares with the same sides, and they cannot accumulate,
+because a limit of inscribed squares of a polygon is an inscribed square
+(Lemma~\ref{el:nosmall} below).
+
+\subsection{The curve of special trapezoids}
+
+Let $P$ be a simple $n$-gon, $n\ge5$, in general position, and let
+$\gamma\colon S^1\to P$ be any parametrisation (a homeomorphism; it need not be
+piecewise linear). Let $\mathcal C$ be the space of cyclic quadruples of
+$\gamma$, an open subset of $(S^1)^4$, with the parameter lengths $t_1,\dots,t_4$, and
+\[
+Z=\{\text{special trapezoids}\}\subset\mathcal C,\qquad
+\mathit{Sq}=\{\text{cyclic squares}\}\subset\mathcal C .
+\]
+A point of $\mathit{Sq}$ is a marked square, and each cyclic square
+gives four points of $\mathit{Sq}$. By Lemma~\ref{el:shape},
+$Z\cup\mathit{Sq}$ is the set of cyclic quadruples with $F=0$ and $a\ge b$; it is
+closed in $\mathcal C$. Let $Z^{\mathrm{conv}}$ and $Z^{\mathrm{cross}}$ be the
+sets of special trapezoids of the two types. The statements that follow are
+topological and do not depend on the choice of $\gamma$.
+
+\begin{theorem}[Structure]\label{el:structure}
+Let $P$ and $\gamma$ be as above.
+\begin{enumerate}
+\item $Z\cup\mathit{Sq}$ is a $1$-dimensional manifold with boundary, closed in
+$\mathcal C$, and its boundary is $\mathit{Sq}$: every marked square is the
+end point of exactly one arc of $Z$.
+\item $Z^{\mathrm{conv}}$ and $Z^{\mathrm{cross}}$ are open and closed in $Z$,
+and $Z^{\mathrm{conv}}\cup\mathit{Sq}$ is closed in $\mathcal C$: marked
+squares are ends of arcs of convex type only.
+\item If a sequence in $Z\cup\mathit{Sq}$ leaves every compact subset of
+$\mathcal C$, then $t_4\to0$ along it; in particular $x_4-x_1\to1$. Each
+limit point of such a sequence is either an inscribed equilateral triangle,
+with $x_1=x_4$ at one of its three points, or a single vertex of $P$ at which
+the two sides make an angle of less than $60^\circ$.
+\end{enumerate}
+Consequently every connected component of $Z\cup\mathit{Sq}$ is a closed curve,
+or an arc with both end points in $\mathit{Sq}$, or an arc with one end point in
+$\mathit{Sq}$ whose other end leaves every compact subset of $\mathcal C$, or
+an arc both of whose ends do; and along every end of the last two kinds
+$t_4\to0$.
+\end{theorem}
+
+\begin{proof}
+(1) Let $q_0\in Z\cup\mathit{Sq}$; its corners form a configuration.
+If all four corners are in open sides, the four side parameters are
+coordinates on $\mathcal C$ near $q_0$, and by (Z1) and the implicit function
+theorem the set $\{F=0\}$ is a smooth curve near $q_0$.
+
+If a corner is at a
+vertex $v_m$, it is the only one, by (Z2). Use as coordinates near $q_0$ the
+side parameters of the other three corners and the signed position $w$ of
+the fourth along $P$ through $v_m$, negative on one side and positive on the
+other. For $w\le0$ and for $w\ge0$ separately, $F$ is given by a polynomial
+in these coordinates, and each of the two polynomials is defined on a full
+neighbourhood of $q_0$; they agree at $w=0$, together with their derivatives
+in the other three coordinates, which form the matrix of (Z2). By the
+implicit function theorem each polynomial has, near $q_0$, a unique branch of
+zeros, a graph over $w$; of each branch the half with the right sign of $w$
+is kept. So $\{F=0\}$ is near $q_0$
+the graph of a continuous function of $w$: for every position of that
+corner near the vertex, on either side, there is exactly one point of
+$\{F=0\}$ near $q_0$. So $\{F=0\}$ is a $1$-manifold near every point of
+$Z\cup\mathit{Sq}$. At a marked square all corners are in open sides and, by
+(Z3), the fourth component $a^2-b^2$ of $\tilde F$ has non-zero derivative along the
+curve $\{F=0\}$; so near it the part with $a\ge b$ is an arc that ends at the
+square. Away from the squares $Z=\{F=0,\ a>b\}$ is open in $\{F=0\}$.
+
+(2) On $Z\cup\mathit{Sq}$ the function $e/a=2\cos(\theta/2)$ is continuous, with
+values in $(0,\sqrt2\,]$ different from $1$ (Lemma~\ref{el:shape}; $e/a=1$ is
+$b=0$). The convex type is $e/a>1$, the crossed type $e/a<1$, and the squares
+have $e/a=\sqrt2$.
+
+(3) Let $q_n\in Z\cup\mathit{Sq}$ leave every compact subset of $\mathcal C$.
+Passing to a subsequence, the four points converge in $P$, and some parameter length tends
+to $0$. Suppose first that $t_i\to0$ for some $i\le3$. Then
+$a=d_{i,i+1}\to0$, and since $b\le a$ the four points converge to one point
+$v$ of $P$. As $\gamma$ is injective, their parameters converge to the
+parameter of $v$; so every parameter length tends to $0$ or $1$ and, after passing to a
+further subsequence, three parameter lengths tend to $0$ and one, $t_j$ say, tends to $1$.
+For large $n$ the four points lie on the two sides of $P$ at $v$ (on one side,
+if $v$ is not a vertex), that is, on two rays $R_1,R_2$ from $v$
+that make an angle $\vartheta\in(0,\pi]$, and they are met in the order
+$x_{j+1},x_{j+2},x_{j+3},x_j$ (indices modulo $4$) when the two sides are
+traversed: first the points on $R_1$, at decreasing distances from $v$,
+then those on $R_2$, at increasing distances. By Lemma~\ref{el:shape} no
+three of the points are on a line. So $\vartheta<\pi$, the point $v$ is not one
+of the four, and two of them are on each ray. Write $c=\cos\vartheta$, so
+$1+c>0$.
+
+\emph{$j=4$} (order $x_1,x_2,x_3,x_4$). This is excluded by
+Lemma~\ref{loc:twolines}: there $b=a\,(1+2\sin(\vartheta/2))>a$.
+
+\emph{$j=1$} (order $x_2,x_3,x_4,x_1$). Let $x_3,x_2$ be at the distances
+$p<p+a$ from $v$ on $R_1$ and $x_4,x_1$ at $q<q+b$ on $R_2$. Then
+\begin{align*}
+d_{12}^2-d_{34}^2&=b(2q+b)+a(2p+a)-2c\,(aq+bp+ab),\\
+d_{13}^2-d_{24}^2&=b(2q+b)-a(2p+a)-2c\,(bp-aq).
+\end{align*}
+Both vanish. Their sum gives $2q+b=c\,(2p+a)$ and their difference
+$2p+a=c\,(2q+b)$, since $a,b>0$; so $c^2=1$, which is false.
+
+\emph{$j=3$} (order $x_4,x_1,x_2,x_3$). This is the previous case with the two
+rays exchanged: with $x_4,x_1$ at $q+b>q$ on $R_1$ and $x_2,x_3$ at
+$p<p+a$ on $R_2$ the two expressions are the same up to sign.
+
+\emph{$j=2$} (order $x_3,x_4,x_1,x_2$). Let $x_3,x_4$ be at $q+a>q$ on
+$R_1$ and $x_1,x_2$ at $q'<q'+a$ on $R_2$. Then
+$d_{13}^2-d_{24}^2=2a\,(q-q')(1+c)$, so $q=q'$, and
+$a=d_{23}=2(q+a)\sin(\vartheta/2)$, $b=d_{41}=2q\sin(\vartheta/2)
+=a\,(1-2\sin(\vartheta/2))$. This requires $\vartheta<60^\circ$. Here the parameter length
+that tends to $1$ is $t_2$, so $t_4\to0$.
+
+So in this first case $t_4\to0$, and $v$ is a vertex with $\vartheta<60^\circ$.
+In the other case $t_1,t_2,t_3$ stay away from $0$ along the subsequence, so
+$t_4\to0$: $x_4$ and $x_1$ converge to one point $p$, and in the limit
+$|p-x_2|=|x_2-x_3|=|x_3-p|$, an inscribed equilateral triangle. As every
+subsequence has a subsequence with $t_4\to0$, the claim holds for the sequence.
+
+The last statement: a connected $1$-manifold with boundary is a circle or an
+interval. Since $Z\cup\mathit{Sq}$ is closed in $\mathcal C$ and locally an
+arc, an open end of a component cannot have a limit point in $\mathcal C$; so
+it leaves every compact subset, and (3) applies.
+\end{proof}
+
+
+For a continuous $\ell\colon S^1\to(0,1)$ put
+\[
+\sigma=x_4-x_1-\ell(x_1)
+\]
+on $\mathcal C$; a cyclic quadruple is on, below or above $\ell$ according as
+$\sigma$ is zero, negative or positive.
+
+\begin{theorem}[Parity for all loops]\label{el:parity}
+Let $P$ and $\gamma$ be as above and let $\ell\colon S^1\to(0,1)$ be continuous.
+Suppose that no marked square is on $\ell$, and that
+$\sigma$ has finitely many zeros on $Z$ and changes sign at
+each. Let $T^{\mathrm{conv}}_\ell$, $T^{\mathrm{cross}}_\ell$ be the numbers of
+special trapezoids of the two types on $\ell$, and $B_\ell$ the number of
+marked squares below $\ell$. Then
+\[
+T^{\mathrm{conv}}_\ell\equiv B_\ell\pmod2,\qquad
+T^{\mathrm{cross}}_\ell\equiv0\pmod2 .
+\]
+\end{theorem}
+
+\begin{proof}
+On a component of $Z\cup\mathit{Sq}$ that is a closed curve, $\sigma$ changes
+sign an even number of times. On an arc the number of sign changes is odd
+exactly when the signs of $\sigma$ near its two ends differ. Near an end that
+leaves every compact set, $\sigma\to1-\ell>0$ by
+Theorem~\ref{el:structure}(3); at an end that is a marked square,
+$\sigma<0$ exactly when the square is below $\ell$. So on each component the
+number of zeros of $\sigma$ has the parity of the number of its end points
+that are marked squares below $\ell$. Each marked square is the end point
+of exactly one component, which is of convex type; components of crossed type
+have no end point in $\mathit{Sq}$. Summing over the components that contain a
+zero of $\sigma$ or a marked square, of which there are finitely many, gives
+both congruences.
+\end{proof}
+
+No bound on $\ell$, no particular parametrisation and no topology beyond the
+classification of $1$-manifolds is used. The law holds with the convex type
+alone and with both types counted.
+
+\subsection{The number of cyclic squares is odd}\label{el:oddsec}
+
+\begin{lemma}[No small squares]\label{el:nosmall}
+Two rays from a point, at any angle, carry no four points that are the corners
+of a square, even if the common point is allowed as a corner. Consequently, for
+$n\ge4$ and a compact subset $K$ of $\cP_n$, the sides of all inscribed squares
+of all polygons in $K$ are bounded below by a positive constant.
+\end{lemma}
+
+\begin{proof}
+Suppose there are four such points. No three corners of a square are
+collinear, so each ray carries at most two of them, apart from the common
+point; hence the rays are not on one line, the common point is not a corner
+(there would be at most three corners), and each ray carries exactly two. If
+the two corners on a ray are
+neighbours in the square, a side of the square lies on each ray, and these two
+sides are opposite, hence parallel; but two rays from a point that are not on
+one line are not parallel. If they are opposite corners, each ray contains a
+diagonal; the two lines meet only in the common point $v$, so $v$ is the
+centre of the square; but the ends of a diagonal lie on opposite sides of the
+centre, and a ray from $v$ contains points on one side of $v$ only. (The first
+statement is formalised in Lean, Appendix~\ref{sec:lean}.) On $K$ the distance
+between two sides that have no common vertex is bounded below by some
+$\kappa>0$. The corners of a square of diameter less than $\kappa$ inscribed
+in a polygon of $K$
+lie on sides any two of which are equal or adjacent; for $n\ge4$ these are at
+most two sides, with a common vertex, and they lie on two rays from it.
+\end{proof}
+
+It follows that along a continuous family of inscribed squares of polygons in
+$K$ two corners never come together. So the order of the corners along the
+curve, cyclic or not, is constant along such a family, and a limit of inscribed
+squares of polygons in $K$ is an inscribed square of the limit polygon, of the
+same order type.
+
+\begin{lemma}[Local invariance]\label{el:local}
+Let $n\ge5$ and let $P_0,P_1\in \cP_n\setminus B_n$ lie in a convex open subset
+of $\cP_n$. Then the numbers of cyclic squares of $P_0$ and $P_1$
+have the same parity.
+\end{lemma}
+
+The proof joins $P_0$ to $P_1$ by a path in general position, along which
+the cyclic squares form a compact $1$-manifold whose boundary consists of the
+cyclic squares of $P_0$ and of $P_1$; it is a transversality argument of the
+same kind as that for Theorem~\ref{el:generic}, and is given with it in
+Appendix~\ref{app:A} (Section~\ref{el:genpos-proofs}). It uses
+Lemmas~\ref{el:T} and~\ref{el:nosmall} only.
+
+\begin{lemma}[Triangles]\label{el:tri}
+A triangle without a right angle has exactly three inscribed squares if it is
+acute and exactly one if it is obtuse. Each has two corners on one side of the
+triangle and one on each of the others, all in the open sides; its corners are
+in cyclic order; and the $4\times4$ matrix of the derivatives of $\tilde F$ in the
+side parameters is invertible.
+\end{lemma}
+
+\begin{proof}
+Two of the four corners lie on one side. If they were opposite corners of the
+square, the other two corners would lie on opposite sides of the line of that
+side, one of them outside the triangle. So they are neighbours, and a side of
+the square lies on a side of the triangle, the \emph{base}, of length $w$ say,
+with the triangle of height $h$ over it. The other two corners are at height
+$s$, the side of the square, on the boundary of the triangle, so they are the
+end points of its section at that height, which has length $w(1-s/h)$; hence
+$s=wh/(w+h)$. Their feet lie on the base exactly when neither angle at the base
+is obtuse, and then, there being no right angle, all four corners are in open
+sides. So there is one square for each side whose two adjacent angles are
+acute: three for an acute triangle, one for an obtuse one; they are different,
+because a square with a side on each of two sides of the triangle would force
+a right angle. Along the boundary the corners are met in the order: the two on
+the base, the one on the next side, the one on the last; this is the order
+round the square. The last statement, on the matrix, is proved in
+Appendix~\ref{app:A} (Section~\ref{el:genpos-proofs}); it uses
+Lemma~\ref{el:rank} only.
+\end{proof}
+
+The next theorem is not new as a statement. That the number of
+inscribed squares of a generic curve is odd is Schnirelman's theorem
+\cite{schnirelman}; for smooth curves a modern proof, which counts the squares
+lying in cyclic order on the curve, is in \cite[Section~2.2 and
+Corollary~2.2]{matschke}. For polygons, that every generic simple polygon has
+an odd number of inscribed squares is a theorem of Pak \cite[Theorem~23.11]{pak-book},
+\cite[Theorem~2.1]{pak-peg}, proved there in outline by collapsing the
+triangles of a triangulation one after another; Pak credits the deformation
+idea to Schnirelman.
+
+The proof given here follows the same plan, and the
+collapse of an ear is Pak's move. It is included for completeness and because
+it counts the squares inscribed in cyclic order. It differs from Pak's in
+these points: the local invariance is proved by transversality and a compact
+$1$-manifold (Lemma~\ref{el:local}) and not event by event; general position
+is an explicit condition (Theorem~\ref{el:generic}); two corners of a square
+on one side are allowed; the deformation ends at a triangle, which has three
+squares or one, with proof (Lemma~\ref{el:tri}); and the squares counted are
+those in cyclic order, where Pak counts all inscribed squares. The parities
+by the order of the corners along the curve are taken up in
+Section~\ref{law:typesec}.
+
+\begin{theorem}[Parity of the number of squares]\label{el:odd}
+Let $n\ge5$. Every simple $n$-gon that satisfies \textup{(Z3)}, in particular
+every one outside $B_n$, has an odd number of cyclic squares.
+\end{theorem}
+
+\begin{proof}
+Every point of the open set $\cP_n$ has a convex open neighbourhood in
+$\cP_n$. So by Lemma~\ref{el:local}, and because $\cP_n\setminus B_n$ is
+dense, there is a locally constant function $p_n\colon \cP_n\to\mathbb Z/2$ such that $p_n(P)$ is
+the parity of the number of cyclic squares of every polygon of
+$\cP_n\setminus B_n$ near $P$. If $P$ satisfies (Z3), then $p_n(P)$ is the parity
+of the number $N(P)$ of its own cyclic squares: each of them persists, as
+exactly one square, in the polygons near $P$, by the implicit function theorem
+in the vertices, and no others appear, by Lemma~\ref{el:nosmall}. So it
+suffices to join $P$ inside $\cP_n$ to a polygon with $p_n=1$; $p_n$ is constant
+along a path in $\cP_n$.
+
+Call a vertex of $P$ \emph{proper} if the angle there is not straight; there
+are at least three proper vertices. If there are at least four, the polygon of the proper vertices has
+an ear \cite{meisters}: a proper vertex $w$, with neighbouring proper vertices $w^-,w^+$, such
+that the closed triangle $w^-ww^+$ meets $P$ only in the two sides $w^-w$ and
+$ww^+$. Move $w$ along the straight segment to the midpoint of $w^-w^+$, and
+move the vertices that lie in the open segments $w^-w$ and $ww^+$ so as to keep
+their barycentric positions on them. At every moment the two moving sides lie
+in that triangle and meet the rest of the polygon only in $w^-$ and $w^+$, and
+the vertices stay distinct; so this is a path in $\cP_n$, the end of the motion
+included, where $w$ has become a straight vertex on the segment $w^-w^+$. At
+its end the number of proper vertices is smaller, by one or more, and still at least
+three. Repeating, we reach a triangle that carries $n-3$ straight vertices.
+Moving its proper vertices slightly and its straight vertices along the sides, which
+is again a path in $\cP_n$, we reach a triangle $\Delta$ without a right angle whose
+straight vertices are not corners of its inscribed squares. As an $n$-gon, $\Delta$
+satisfies (Z3) by Lemma~\ref{el:tri}, the side parameters of the $n$-gon being
+affine functions of those of the triangle; and $N(\Delta)$ is $3$ or $1$. So
+$p_n(P)=p_n(\Delta)=1$.
+\end{proof}
+
+The same proof shows that the inscribed squares whose corners are not in
+cyclic order are even in number, for each of the possible orders: a triangle
+has none (for generic smooth curves this is type~II of
+\cite[Proposition~1]{hugelmeyer-paths}). We do not use this.
+
+A simple polygon with fewer than five vertices that satisfies (Z3) is
+covered as well: declare further points of its sides, away from the corners
+of its squares, to be vertices.
+
+\subsection{The theorem for polygons, and for all Jordan curves}
+
+For a cyclic square $q$ with corners $y_1,\dots,y_4$ and parameter lengths
+$t_1,\dots,t_4$ write $a_i(q)=1-t_{i-1}$ (indices modulo $4$) for the length of
+the arc from $y_i$ counterclockwise through the other three corners. The marked square that starts at $y_i$ is
+on $\ell$ if $a_i=\ell(y_i)$ and below $\ell$ if $a_i<\ell(y_i)$.
+
+\begin{theorem}[Polygons]\label{el:P}
+Let $P$ be a simple $n$-gon, $n\ge5$, in general position, with any
+parametrisation $\gamma$, and let $\ell\colon S^1\to(0,1/2)$ be continuous. Suppose that
+$\gamma$ has no special trapezoid of convex type with $x_4=x_1+\ell(x_1)$. Then
+$\gamma$ has a cyclic square $q$ with $a_i(q)\ge\ell(y_i)$ for
+$i=1,\dots,4$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that some marked square is on $\ell$, say
+$a_1=\ell(y_1)<1/2$. The parameter lengths $t_1,t_2,t_3$ have the sum $a_1$,
+so $a_i=1-t_{i-1}>1/2>\ell(y_i)$ for $i=2,3,4$, and this square has the
+property.
+
+Otherwise the function $\sigma$ has no zero on
+$Z^{\mathrm{conv}}\cup\mathit{Sq}$, so it has a constant sign on each component
+of this set, which is a union of components of $Z\cup\mathit{Sq}$
+(Theorem~\ref{el:structure}(2)). Let a component contain a marked square
+below $\ell$. Then $\sigma<0$ on it, so it has no end that leaves every compact
+subset of $\mathcal C$, because there $\sigma\to1-\ell>0$
+(Theorem~\ref{el:structure}(3)); so it is an arc with two end points in
+$\mathit{Sq}$, both below $\ell$. As each marked square is the end point of
+exactly one component, the number $B_\ell$ of marked squares below $\ell$ is even.
+A cyclic square has at most one marking below $\ell$: for $i\ne j$,
+$a_i+a_j=2-t_{i-1}-t_{j-1}\ge1$, while $\ell<1/2$. So the number of cyclic
+squares with a marking below $\ell$ is $B_\ell$, an even number. By
+Theorem~\ref{el:odd} the number of cyclic squares is odd. Hence some cyclic
+square has no marking below $\ell$, and none on it: $a_i>\ell(y_i)$ for all
+$i$.
+\end{proof}
+
+No transversality of the loop is needed, because there is no crossing to
+count.
+
+\begin{lemma}[Approximation]\label{el:approx}
+Let $\gamma\colon S^1\to\mathbb R^2$ be injective and continuous. There are
+simple $n_k$-gons $P_k$ in general position, $n_k\ge5$, with parametrisations
+$\gamma_k\colon S^1\to P_k$, such that $\gamma_k\to\gamma$ uniformly.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:polyapprox} gives simple polygons with piecewise
+linear parametrisations $\pi_k$ that converge uniformly to some
+parametrisation $\gamma_0$ of $J=\gamma(S^1)$. Now $\gamma=\gamma_0\circ h$ for
+the homeomorphism $h=\gamma_0^{-1}\circ\gamma$ of $S^1$, and
+$\pi_k\circ h\to\gamma$ uniformly; $\pi_k\circ h$ is a parametrisation of the
+same polygon, in general not piecewise linear. Declare further points of the
+sides to be vertices so that $n_k\ge5$; this changes neither the polygon nor
+$\pi_k$. As $\cP_{n}$ is open and $B_{n}$ nowhere dense, the vertices can be
+moved by less than $1/k$ to a point of $\cP_{n_k}\setminus B_{n_k}$, a
+polygon in general position (Theorem~\ref{el:generic}); the
+piecewise linear map $\pi_k'$ with the same break points onto the new polygon
+differs from $\pi_k$ by at most $1/k$ at every point. Put
+$\gamma_k=\pi_k'\circ h$.
+\end{proof}
+
+\begin{theorem}[General loops]\label{el:main}\label{loc:Mprime}
+Let $\gamma\colon S^1\to\mathbb R^2$ be injective and continuous and let
+$\ell\colon S^1\to(0,1/2)$ be continuous. Suppose that $\gamma$ has no special
+trapezoid $(x_1,x_2,x_3,x_4)$ of convex type with $x_4=x_1+\ell(x_1)$. Then
+$\gamma$ has a cyclic square with corners $y_1,\dots,y_4$ such that for each $i$
+the arc from $y_i$ counterclockwise through the other three corners has length
+at least $\ell(y_i)$: the square is not contained in the half-open arc
+$[y,y+\ell(y))$ of any of its own corners $y$. In particular this holds if
+$\gamma$ has no special trapezoid of either type on $\ell$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma_k\to\gamma$ be as in Lemma~\ref{el:approx}; the same $\ell$ is used
+for all $k$.
+
+\emph{Case 1: infinitely many $\gamma_k$ have a special trapezoid of convex type
+on $\ell$.} Their parameters satisfy $x_1\le x_2\le x_3\le x_4=x_1+\ell(x_1)$;
+pass to a subsequence along which they converge. Since $0<\ell<1/2$ and
+$\gamma$ is injective, $\delta=\min_t|\gamma(t)-\gamma(t+\ell(t))|>0$, and in the
+limit $b=|\gamma(x_1)-\gamma(x_4)|\ge\delta$ and $a\ge b$, with
+$d_{12}=d_{23}=d_{34}=a$ and $d_{13}=d_{24}$. The four limit points are
+distinct: neighbours are at distance $a>0$, and $\gamma(x_1)\ne\gamma(x_4)$; if
+$\gamma(x_1)=\gamma(x_3)$ then $x_1=x_3$, hence $x_2=x_1$ and $d_{12}=0$; the
+same for $x_2,x_4$. So the limit is a cyclic quadruple of $\gamma$ with $F=0$
+and $a\ge b>0$. By Lemma~\ref{el:shape} it has an angle $\theta$, a continuous
+function of $e/a$, and $\theta$ is the limit of angles in $(\pi/2,2\pi/3)$ and
+is not $2\pi/3$, as $b>0$. So the limit is a special trapezoid of convex type
+of $\gamma$ on $\ell$, which is excluded, or a cyclic square with
+$x_4=x_1+\ell(x_1)$, which has the required property by the first lines of the
+proof of Theorem~\ref{el:P}.
+
+\emph{Case 2: for all large $k$ there is none.} Theorem~\ref{el:P} gives cyclic
+squares $q_k$ of $\gamma_k$ with $a_i(q_k)\ge\ell(y_i)$ for all $i$.
+So every parameter length of $q_k$ is at most $1-\min\ell$. Pass to a subsequence along
+which the parameters converge. If some parameter length tended to $0$, two neighbouring
+corners would converge to one point, by uniform convergence; the side would
+tend to $0$ and all four corners would converge to one point of $J$; as
+$\gamma$ is injective, three parameter lengths would tend to $0$ and the fourth to $1$,
+which is more than $1-\min\ell$. So the limit parameters are four distinct
+points in counterclockwise order, the limit is a cyclic square of
+$\gamma$, and $a_i\ge\ell(y_i)$ holds in the limit by continuity of $\ell$.
+\end{proof}
+
+The loop condition is itself what keeps the squares from shrinking in the
+limit: a square that shrinks to a point has three parameter lengths tending to $0$. For a
+general Jordan curve no loop need be free of special trapezoids, so
+Theorem~\ref{el:main} says nothing about the inscribed square problem; for
+constant loops it is Theorem~\ref{loc:matschke}(2), which is thereby proved in the form stated there, without a genericity hypothesis.
+
+\begin{remark}[Relation to the parity law and to the second proof]\label{el:lawrel}
+Section~\ref{sec:law} is built on Theorems~\ref{el:parity} and~\ref{el:odd}.
+The second proof of Theorem~\ref{el:main}, in Appendix~\ref{app:A}
+(Section~\ref{hom:sec}), excludes special trapezoids of both types; it needs
+no general position and gives a count for every injective continuous curve
+under a nondegeneracy hypothesis (Theorem~\ref{law:countJ}). Which of the
+limit points listed in Theorem~\ref{el:structure}(3) occur is discussed in
+Proposition~\ref{el:topends} in Appendix~\ref{app:C}.
+\end{remark}
+

@@ -1,0 +1,27 @@
+## dumbbell (neck-idea) [rev]  n = 12  squares 11 (cyclic 11, families 0)  labellings 44  r = 1.114705462 (r <= rho proved by bridgex), rho <= 1.116299540
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 0, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001037 r = 0.999608 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) squares with no rho-small labelling (rho-large, exact): 11; with a neighbouring pair of reach >= rho_hi (exact): 11
+(K-min)   sq0: side^2 = 6051413173/906127220 (side 2.318322 r), largest reach of a neighbouring pair 2.7180 rho_hi: NON-LOCAL (exact)
+(K-min)   sq1: side^2 = 811585577933/122145324020 (side 2.312430 r), largest reach of a neighbouring pair 2.7581 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 580640305757/89347188100 (side 2.286931 r), largest reach of a neighbouring pair 2.7580 rho_hi: NON-LOCAL (exact)
+(K-min)   sq3: side^2 = 948319123321/223566317584 (side 1.847625 r), largest reach of a neighbouring pair 2.7859 rho_hi: NON-LOCAL (exact)
+(K-min)   sq4: side^2 = 179228441153/42642206010 (side 1.839177 r), largest reach of a neighbouring pair 2.8294 rho_hi: NON-LOCAL (exact)
+(K-min)   sq5: side^2 = 1850404698653/450139872250 (side 1.818861 r), largest reach of a neighbouring pair 2.5934 rho_hi: NON-LOCAL (exact)
+(K-min)   sq6: side^2 = 200110260065/52593166224 (side 1.749887 r), largest reach of a neighbouring pair 2.7753 rho_hi: NON-LOCAL (exact)
+(K-min)   sq7: side^2 = 38418423843249/11225323546580 (side 1.659626 r), largest reach of a neighbouring pair 2.6136 rho_hi: NON-LOCAL (exact)
+(K-min)   sq8: side^2 = 20935458095921/6236057784100 (side 1.643713 r), largest reach of a neighbouring pair 2.5858 rho_hi: NON-LOCAL (exact)
+(K-min)   sq9: side^2 = 215615394149/64654368980 (side 1.638252 r), largest reach of a neighbouring pair 2.6239 rho_hi: NON-LOCAL (exact)
+(K-min)   sq10: side^2 = 12517309596023541/23042714774992900 (side 0.661193 r), largest reach of a neighbouring pair 2.8740 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis CERTIFIED; rho-large squares 11
+bridgex: T = 0, B = 0; r-small labellings 0; arcs from r-small labellings leaving the small set: 0
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): ; reach <= 0.0000 r
+SATURATION: rounds 0; stable yes; other trapezoids in the raised region: none (certified); boxes 0; fat tubes failed 0, smallest fat radius inf
+FINAL LOOP: nothing taken in: the loop is first exit itself; ADMISSIBLE (Corollary nb:W1)
+Theorem 7 data: interior point c of exact depth >= 1.0010 r; W_c at the ends of taken-in arcs: (none)
+  closing side b along taken-in arcs <= 0.0000 r; 2 depth(c) >= 2.0021 r: nothing taken in
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): (none)
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: K* CERTIFIED (at radius r): true saturation computed and admissible
+time 0.3 s

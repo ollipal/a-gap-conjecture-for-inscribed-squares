@@ -1,0 +1,82 @@
+VALIDATION: 3-4-5 triangle, rho enclosure contains 1: true.  Triangle (0,0),(4,0),(1,3): squares 3 (want 3), families 0 (want 0), cyclic 3 (want 3), base square of side 12/7 found: true, its forward squared thresholds = {576, 522, 400, 720}/49: true  => PASS
+== run1_best: 139 vertices (cap of the search 140: below the cap)
+inscribed squares 35, sliding families 0, cyclic 23   (EXACT)
+rho in [21.531264718, 21.531266872] (PROVED).  Lengths below are sqrt(exact rational) / rho_lo, rounded; relative width of rho 1e-7.
+-- direction forward: phi in [1.4224444, 1.4224445] (exact threshold, proved rho); carrier #4 
+   #4  side 0.48377  edges [5, 53, 87, 126]  m_0..3 = 2.719901 1.422445 3.330779 3.189347  at vertices [32, 109, 32, 32]  min = m_1 = 1.422445  (1.0000 of phi)
+   #1  side 0.73450  edges [84, 93, 101, 122]  m_0..3 = 1.131911 4.206919 3.975875 3.265718  at vertices [119, 32, 32, 32]  min = m_0 = 1.131911  (0.7958 of phi)
+   #0  side 0.79360  edges [84, 93, 118, 131]  m_0..3 = 1.125753 4.197444 3.862652 3.127080  at vertices [119, 32, 32, 32]  min = m_0 = 1.125753  (0.7914 of phi)
+   #2  side 0.73225  edges [92, 93, 120, 126]  m_0..3 = 1.081658 4.194253 3.801877 3.172952  at vertices [119, 32, 32, 32]  min = m_0 = 1.081658  (0.7604 of phi)
+   #3  side 0.70574  edges [92, 93, 105, 122]  m_0..3 = 1.071901 4.200230 3.938673 3.270540  at vertices [119, 32, 32, 32]  min = m_0 = 1.071901  (0.7536 of phi)
+   #21 side 0.09467  edges [47, 48, 56, 57]  m_0..3 = 0.992546 2.518863 2.598748 2.549999  at vertices [53, 32, 32, 32]  min = m_0 = 0.992546  (0.6978 of phi)
+   #19 side 0.11185  edges [48, 55, 56, 48]  m_0..3 = 2.655969 2.737895 2.664191 0.819420  at vertices [32, 32, 32, 53]  min = m_3 = 0.819420  (0.5761 of phi)
+   #22 side 0.06948  edges [48, 49, 54, 55]  m_0..3 = 0.670623 2.717593 2.784628 2.767407  at vertices [53, 32, 32, 32]  min = m_0 = 0.670623  (0.4715 of phi)
+   #12 side 0.34015  edges [128, 132, 136, 138]  m_0..3 = 0.661446 3.214385 2.884619 2.815806  at vertices [133, 32, 32, 32]  min = m_0 = 0.661446  (0.4650 of phi)
+   #11 side 0.35621  edges [0, 126, 132, 136]  m_0..3 = 2.828199 0.651015 3.229730 2.880396  at vertices [32, 133, 32, 32]  min = m_1 = 0.651015  (0.4577 of phi)
+   #23 side 0.06634  edges [49, 54, 55, 49]  m_0..3 = 2.720962 2.786464 2.776826 0.646271  at vertices [32, 32, 32, 53]  min = m_3 = 0.646271  (0.4543 of phi)
+   #5  side 0.39497  edges [3, 122, 135, 137]  m_0..3 = 2.829131 0.623163 3.135107 2.743897  at vertices [32, 133, 32, 32]  min = m_1 = 0.623163  (0.4381 of phi)
+   #13 side 0.31443  edges [131, 135, 136, 138]  m_0..3 = 0.603111 3.121432 2.807702 2.803193  at vertices [133, 32, 32, 32]  min = m_0 = 0.603111  (0.4240 of phi)
+   #8  side 0.38714  edges [0, 122, 135, 136]  m_0..3 = 2.854863 0.596767 3.224695 2.837648  at vertices [32, 133, 32, 32]  min = m_1 = 0.596767  (0.4195 of phi)
+   #14 side 0.26869  edges [131, 136, 137, 138]  m_0..3 = 0.588825 3.008642 2.745216 2.812941  at vertices [133, 32, 32, 32]  min = m_0 = 0.588825  (0.4140 of phi)
+   #24 side 0.04174  edges [84, 91, 92, 84]  m_0..3 = 3.451228 3.475829 3.509515 0.271062  at vertices [32, 32, 32, 90]  min = m_3 = 0.271062  (0.1906 of phi)
+   #16 side 0.12127  edges [85, 90, 91, 91]  m_0..3 = 0.244909 3.400652 3.513812 3.472770  at vertices [91, 32, 32, 32]  min = m_0 = 0.244909  (0.1722 of phi)
+   #17 side 0.12077  edges [84, 87, 90, 91]  m_0..3 = 0.239046 3.335020 3.406767 3.503637  at vertices [91, 32, 32, 32]  min = m_0 = 0.239046  (0.1681 of phi)
+   #18 side 0.11736  edges [84, 90, 90, 91]  m_0..3 = 0.237018 3.348672 3.461724 3.494560  at vertices [91, 32, 32, 32]  min = m_0 = 0.237018  (0.1666 of phi)
+   #29 side 0.01588  edges [87, 89, 90, 90]  m_0..3 = 0.031661 3.283634 3.279171 3.294421  at vertices [90, 32, 32, 32]  min = m_0 = 0.031661  (0.0223 of phi)
+   #32 side 0.01351  edges [88, 89, 89, 90]  m_0..3 = 0.029601 3.286569 3.275865 3.284144  at vertices [89, 32, 32, 32]  min = m_0 = 0.029601  (0.0208 of phi)
+   #30 side 0.01460  edges [88, 89, 90, 90]  m_0..3 = 0.029122 3.282388 3.278284 3.292310  at vertices [90, 32, 32, 32]  min = m_0 = 0.029122  (0.0205 of phi)
+   #31 side 0.01416  edges [87, 89, 89, 90]  m_0..3 = 0.028925 3.287451 3.276235 3.284909  at vertices [89, 32, 32, 32]  min = m_0 = 0.028925  (0.0203 of phi)
+   TIES (exact comparison of rational squares; nothing undecided): other squares within 1e-6 of phi: 0; within 1%: 0; within 5%: 0; within 10%: 0
+   CARRIER #4: side 0.483768 rho, diagonal 0.684152 rho; minimising labelling i = 1; other labellings tied at 1e-6: 0, within 1%: 0
+      threshold point: vertex 109 at distance 1.4224445 rho from corner y_1 = (-9.029149, -0.385068); m / diagonal = 2.07914; m / side = 2.94034
+      vertices of the arc T_1: 91; other vertices tied with the threshold vertex at 1e-6: 15; within 1%: 47; within 5%: 52; the farthest five: v109 1.42244, v103 1.42244, v95 1.42244, v96 1.42244, v65 1.42244
+      threshold vertex 109 is an end of the carrier's own edges: [] (indices of corners); it is a convex corner of the polygon (exact turn sign)
+      corner y_0 = (-16.405498, 6.969214) on edge 5; nearest end of that edge: vertex 5 at 0.001053 rho
+      corner y_1 = (-9.029149, -0.385068) on edge 53; nearest end of that edge: vertex 53 at 0.000538 rho
+      corner y_2 = (-1.674866, 6.991280) on edge 87; nearest end of that edge: vertex 87 at 0.026948 rho
+      corner y_3 = (-9.051215, 14.345563) on edge 126; nearest end of that edge: vertex 126 at 0.003618 rho
+-- direction backward: phi in [1.8967568, 1.8967569] (exact threshold, proved rho); carrier #4 
+   #4  side 0.48377  edges [5, 53, 87, 126]  m_0..3 = 3.189347 1.896757 2.884444 3.330779  at vertices [32, 60, 32, 32]  min = m_1 = 1.896757  (1.0000 of phi)
+   #0  side 0.79360  edges [84, 93, 118, 131]  m_0..3 = 1.434740 3.532292 4.197444 3.862652  at vertices [93, 32, 32, 32]  min = m_0 = 1.434740  (0.7564 of phi)
+   #2  side 0.73225  edges [92, 93, 120, 126]  m_0..3 = 1.340241 3.633884 4.194253 3.801877  at vertices [93, 32, 32, 32]  min = m_0 = 1.340241  (0.7066 of phi)
+   #1  side 0.73450  edges [84, 93, 101, 122]  m_0..3 = 1.320588 3.543374 4.206919 3.975875  at vertices [93, 32, 32, 32]  min = m_0 = 1.320588  (0.6962 of phi)
+   #3  side 0.70574  edges [92, 93, 105, 122]  m_0..3 = 1.319391 3.581231 4.200230 3.938673  at vertices [93, 32, 32, 32]  min = m_0 = 1.319391  (0.6956 of phi)
+   #21 side 0.09467  edges [47, 48, 56, 57]  m_0..3 = 1.023476 2.468536 2.518863 2.598748  at vertices [53, 32, 32, 32]  min = m_0 = 1.023476  (0.5396 of phi)
+   #5  side 0.39497  edges [3, 122, 135, 137]  m_0..3 = 2.743897 0.906002 3.209971 3.135107  at vertices [32, 133, 32, 32]  min = m_1 = 0.906002  (0.4777 of phi)
+   #19 side 0.11185  edges [48, 55, 56, 48]  m_0..3 = 2.579926 2.655969 2.737895 0.878052  at vertices [32, 32, 32, 53]  min = m_3 = 0.878052  (0.4629 of phi)
+   #8  side 0.38714  edges [0, 122, 135, 136]  m_0..3 = 2.837648 0.831392 3.239855 3.224695  at vertices [32, 133, 32, 32]  min = m_1 = 0.831392  (0.4383 of phi)
+   #11 side 0.35621  edges [0, 126, 132, 136]  m_0..3 = 2.880396 0.827096 3.183267 3.229730  at vertices [32, 133, 32, 32]  min = m_1 = 0.827096  (0.4361 of phi)
+   #12 side 0.34015  edges [128, 132, 136, 138]  m_0..3 = 0.823674 3.152777 3.214385 2.884619  at vertices [133, 32, 32, 32]  min = m_0 = 0.823674  (0.4343 of phi)
+   #14 side 0.26869  edges [131, 136, 137, 138]  m_0..3 = 0.822817 3.070562 3.008642 2.745216  at vertices [133, 32, 32, 32]  min = m_0 = 0.822817  (0.4338 of phi)
+   #13 side 0.31443  edges [131, 135, 136, 138]  m_0..3 = 0.820140 3.117376 3.121432 2.807702  at vertices [133, 32, 32, 32]  min = m_0 = 0.820140  (0.4324 of phi)
+   #22 side 0.06948  edges [48, 49, 54, 55]  m_0..3 = 0.680316 2.699945 2.717593 2.784628  at vertices [52, 32, 32, 32]  min = m_0 = 0.680316  (0.3587 of phi)
+   #23 side 0.06634  edges [49, 54, 55, 49]  m_0..3 = 2.711091 2.720962 2.786464 0.648712  at vertices [32, 32, 32, 52]  min = m_3 = 0.648712  (0.3420 of phi)
+   #24 side 0.04174  edges [84, 91, 92, 84]  m_0..3 = 3.485151 3.451228 3.475829 0.274247  at vertices [32, 32, 32, 90]  min = m_3 = 0.274247  (0.1446 of phi)
+   #17 side 0.12077  edges [84, 87, 90, 91]  m_0..3 = 0.237499 3.433915 3.335020 3.406767  at vertices [90, 32, 32, 32]  min = m_0 = 0.237499  (0.1252 of phi)
+   #16 side 0.12127  edges [85, 90, 91, 91]  m_0..3 = 0.234432 3.358227 3.400652 3.513812  at vertices [90, 32, 32, 32]  min = m_0 = 0.234432  (0.1236 of phi)
+   #18 side 0.11736  edges [84, 90, 90, 91]  m_0..3 = 0.232918 3.382606 3.348672 3.461724  at vertices [90, 32, 32, 32]  min = m_0 = 0.232918  (0.1228 of phi)
+   #32 side 0.01351  edges [88, 89, 89, 90]  m_0..3 = 0.042078 3.294821 3.286569 3.275865  at vertices [89, 32, 32, 32]  min = m_0 = 0.042078  (0.0222 of phi)
+   #31 side 0.01416  edges [87, 89, 89, 90]  m_0..3 = 0.041849 3.296096 3.287451 3.276235  at vertices [89, 32, 32, 32]  min = m_0 = 0.041849  (0.0221 of phi)
+   #30 side 0.01460  edges [88, 89, 90, 90]  m_0..3 = 0.040386 3.296396 3.282388 3.278284  at vertices [89, 32, 32, 32]  min = m_0 = 0.040386  (0.0213 of phi)
+   #29 side 0.01588  edges [87, 89, 90, 90]  m_0..3 = 0.040230 3.298863 3.283634 3.279171  at vertices [89, 32, 32, 32]  min = m_0 = 0.040230  (0.0212 of phi)
+   TIES (exact comparison of rational squares; nothing undecided): other squares within 1e-6 of phi: 0; within 1%: 0; within 5%: 0; within 10%: 0
+   CARRIER #4: side 0.483768 rho, diagonal 0.684152 rho; minimising labelling i = 1; other labellings tied at 1e-6: 0, within 1%: 0
+      threshold point: vertex 60 at distance 1.8967569 rho from corner y_0 = (-16.405498, 6.969214); m / diagonal = 2.77242; m / side = 3.92080
+      vertices of the arc T_1: 91; other vertices tied with the threshold vertex at 1e-6: 0; within 1%: 13; within 5%: 22; the farthest five: v60 1.89676, v63 1.89009, v61 1.88990, v64 1.88946, v65 1.88844
+      threshold vertex 60 is an end of the carrier's own edges: [] (indices of corners); it is a convex corner of the polygon (exact turn sign)
+      corner y_0 = (-16.405498, 6.969214) on edge 5; nearest end of that edge: vertex 5 at 0.001053 rho
+      corner y_1 = (-9.029149, -0.385068) on edge 53; nearest end of that edge: vertex 53 at 0.000538 rho
+      corner y_2 = (-1.674866, 6.991280) on edge 87; nearest end of that edge: vertex 87 at 0.026948 rho
+      corner y_3 = (-9.051215, 14.345563) on edge 126; nearest end of that edge: vertex 126 at 0.003618 rho
+INCIRCLE.  Rational point p = (-33.190185967, -11.283281834) with exact depth d(p) = 21.531244325 = 0.999999053 rho_lo.  The contact set below is read off p with tolerance 1e-4 d(p): exact distances from p, NOT a proof that p is the incentre.
+   contacts (6): edge 17 (at its end vertex 18, 1.0000000 d(p)); edge 18 (at its start vertex 18, 1.0000000 d(p)); edge 29 (at its end vertex 30, 1.0000695 d(p)); edge 30 (at its start vertex 30, 1.0000695 d(p)); edge 41 (at its end vertex 42, 1.0000529 d(p)); edge 42 (in its interior, 1.0000000 d(p))
+   forward carrier #4: |centre - p| = 1.40625 rho; p inside the square: false; distance from p to the closed square 1.15072 rho => the incircle does NOT meet the square (margin 0.151 rho; p is the incentre only to the tolerance above); threshold vertex 109 is at 2.40950 rho from p; contact edges that are carrier edges: []
+      corner distances from p: 1.1517, 1.2310, 1.6920, 1.6352
+   backward carrier #4: |centre - p| = 1.40625 rho; p inside the square: false; distance from p to the closed square 1.15072 rho => the incircle does NOT meet the square (margin 0.151 rho; p is the incentre only to the tolerance above); threshold vertex 60 is at 2.10315 rho from p; contact edges that are carrier edges: []
+      corner distances from p: 1.1517, 1.2310, 1.6920, 1.6352
+CONSTRAINTS (exact comparisons).  size (larger side of the bounding box) = 4.0324 rho.  The search refuses edges and vertex-to-edge distances below 3e-4 size = 0.00121 rho.
+   shortest edge 0.00128 rho; smallest vertex-to-other-edge distance 0.00128 rho
+   edges shorter than 1e-3 rho: 0 []
+   edges shorter than twice the search limit: 13 [17, 65, 66, 68, 104, 106, 110, 112, 113, 116, 119, 124, 125]
+   (vertex, non-neighbouring edge) pairs closer than twice the search limit: 0 []
+   vertices collinear with their neighbours to 1e-3 (sine of the turn): 0 []

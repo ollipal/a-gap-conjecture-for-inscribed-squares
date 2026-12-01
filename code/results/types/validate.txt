@@ -1,0 +1,30 @@
+validation: types: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle-shaped hole 13-14-15: the square of the hole on its side 14 (side 84/13, corners on sides 3, 4, 4, 5), met clockwise by the counterclockwise curve: expected simple, counterclockwise, no sliding family, one such square, of type III, got simple true, counterclockwise true, families 0, type III: PASS
+validation: triangle-shaped hole 13-14-15: parities of the numbers of squares by type: expected N_I odd, N_III even, N_II even, got N_I 19 N_III 6 N_II 24: PASS
+validation: triangle-shaped hole 13-14-15: traversed the other way (the order of the corners along the curve and the sense of the curve both reverse: every type must stay): expected sense of the curve reversed, type of every square unchanged, got sense reversed true, types unchanged true, N_I 19 N_III 6 N_II 24: PASS
+validation: triangle-shaped hole 13-14-15: mirror image (same counts by type; raw trapezoid counts conv+, conv-, cross+, cross- exchange in pairs): expected N_I 19 N_III 6 N_II 24, B_I 0 B_III 0, J 6, raw trapezoids [0, 0, 0, 0], no flag, got N_I 19 N_III 6 N_II 24, B_I 0 B_III 0, J 6, raw trapezoids [0, 0, 0, 0], flags [] []: PASS
+validation: 12-gon through the corners of the unit square: the unit square (corners on sides 0, 1, 6, 7), met in the order (0,0), (1,0), (0,1), (1,1): expected simple, counterclockwise, no sliding family, one such square, of type II, got simple true, counterclockwise true, families 0, type II: PASS
+validation: 12-gon through the corners of the unit square: parities of the numbers of squares by type: expected N_I odd, N_III even, N_II even, got N_I 9 N_III 2 N_II 6: PASS
+validation: 12-gon through the corners of the unit square: traversed the other way (the order of the corners along the curve and the sense of the curve both reverse: every type must stay): expected sense of the curve reversed, type of every square unchanged, got sense reversed true, types unchanged true, N_I 9 N_III 2 N_II 6: PASS
+validation: 12-gon through the corners of the unit square: mirror image (same counts by type; raw trapezoid counts conv+, conv-, cross+, cross- exchange in pairs): expected N_I 9 N_III 2 N_II 6, B_I 0 B_III 0, J 3, raw trapezoids [0, 0, 0, 0], no flag, got N_I 9 N_III 2 N_II 6, B_I 0 B_III 0, J 3, raw trapezoids [0, 0, 0, 0], flags [] []: PASS
+validation: 15-gon D15: parities of the numbers of squares by type: expected N_I odd, N_III even, N_II even, got N_I 3 N_III 0 N_II 2: PASS
+validation: 15-gon D15: traversed the other way (the order of the corners along the curve and the sense of the curve both reverse: every type must stay): expected sense of the curve reversed, type of every square unchanged, got sense reversed true, types unchanged true, N_I 3 N_III 0 N_II 2: PASS
+validation: 15-gon D15: mirror image (same counts by type; raw trapezoid counts conv+, conv-, cross+, cross- exchange in pairs): expected N_I 3 N_III 0 N_II 2, B_I 1 B_III 0, J 4, raw trapezoids [0, 1, 0, 0], no flag, got N_I 3 N_III 0 N_II 2, B_I 1 B_III 0, J 4, raw trapezoids [0, 1, 0, 0], flags [] []: PASS
+validation: 15-gon D15: the mirror test covers a bridge trapezoid (the test is not empty): expected T >= 1, got T = 1: PASS
+validation: bridge trapezoid of the 10-gon 1/2,-1/2;-1,1;-7/5,1;-7/5,28/5;18/5,28/5;18/5,3;7,0;1,0;1,-8;-3,-8 at r = 7: x1 = (0,0) on side 0 is a jump point touching v6 = (7,0); with x4 on the dip side 6 exactly the trapezoid (0,0), (-7/5,24/5), (18/5,24/5), (11/5,0) (a = 5, b = 11/5, e = 6: convex; det = -24: clockwise): expected 1 jump point, raw trapezoids [conv+, conv-, cross+, cross-] = [0, 1, 0, 0], no flag, got 1 jump point (t = 0.333333333333, |p - x1|^2 < 1e-30: true), raw trapezoids [0, 1, 0, 0], flags []: PASS
+validation: the same trapezoid in the mirror image x -> -x (det = +24: counterclockwise): expected 1 jump point, raw trapezoids [1, 0, 0, 0], no flag, got 1 jump point, raw trapezoids [1, 0, 0, 0], flags []: PASS
+validation: all bridge trapezoids of this jump point (x4 on sides 6 and 7), curve and mirror image: raw + and - exchange: expected mirror counts [2, 0, 0, 0], at least the one above, no flag, got counts [0, 2, 0, 0], mirror [2, 0, 0, 0], flags [] []: PASS
+validation: NEGATIVE triangle 13-14-15 (convex: no square of type III or II may be reported): expected N_I 3 N_III 0 N_II 0, got N_I 3 N_III 0 N_II 0: PASS
+validation: types: 22 of 22 cases PASS
+VALIDATE	acute triangle	fwd	curve ccw	N_I 3 N_III 0 N_II 0	ok (all type I, odd)
+VALIDATE	acute triangle	bwd	curve cw	N_I 3 N_III 0 N_II 0	ok (all type I, odd)
+VALIDATE	obtuse triangle	fwd	curve ccw	N_I 1 N_III 0 N_II 0	ok (all type I, odd)
+VALIDATE	obtuse triangle	bwd	curve cw	N_I 1 N_III 0 N_II 0	ok (all type I, odd)
+VALIDATE	convex pentagon	fwd	curve ccw	N_I 1 N_III 0 N_II 0	ok (all type I, odd)
+VALIDATE	convex pentagon	bwd	curve cw	N_I 1 N_III 0 N_II 0	ok (all type I, odd)

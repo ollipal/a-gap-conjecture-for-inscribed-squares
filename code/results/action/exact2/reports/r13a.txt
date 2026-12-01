@@ -1,0 +1,7 @@
+POLYGON r13a  vertices 13  squares 1  sliding families 0   Area/(pi rho^2) = 2.0211   rho in [1.604711959, 1.604872430] (proved, eps 1/10000; decimals in units of rho use the lower end)
+  checked exactly for every cyclic square: U_0 + U_1 = Area, dist(U_0, Area Z) = dist(A_0, Area Z), min|U_j| = short-arc value, min|U_j| <= W pi min(mu_f, mu_b)^2 (Lemma A); each W_j is attained at a rational point where an independent quadrant count gives the same value
+  #  kind side/rho  mu/rho    dist/Area  dist/(pi rho^2) vs1/2  W_0 W_1  W   U_0/Area    min|U|/(W pi mu^2)
+   0 F     1.42515   2.04396 0.2898043     0.58573      A     1   1   1  +0.2898043  0.14020
+WROW	r13a	0	F	1.425149	2.043960	0.28980426	0.585728	A	1	1	1	0.28980426	0.140201
+  largest dist among the 1 cyclic squares (exact comparison): square 0, dist/(pi rho^2) = 0.58573 (> 1/2 PROVED), W = 1, mu/rho = 2.04396
+WPOLY	r13a	13	1	1	0	0	0.585728	A	1	2.043960	0.289804	top_is_cyclic

@@ -1,0 +1,22 @@
+validation: sqrt2n certify: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: octagon (1,0),(3,0),(4,1),(4,3),(3,4),(1,4),(0,3),(0,1), rho = 2, all angles 135 degrees: circles of radius in [2, 2.000001] about boundary points meet it twice: expected PROVED, got PROVED: PASS
+validation: NEGATIVE right triangle 3-4-5 (g = 3/5 < rho = 1: 4 points about a = (2.9, 0)): must not be proved: expected NOT PROVED, got NOT PROVED: PASS
+validation: NEGATIVE two 4 x 4 rooms joined by a corridor of width 1 (g = 1 < rho = 2): must not be proved: expected NOT PROVED, got NOT PROVED: PASS
+validation: sqrt2n certify: 9 of 9 cases PASS
+vertices 26  simple true
+inscribed squares 3   families 0   largest side 1.348666847  (side^2 = 48367107722658071919055475502738511070046291716724169/26591372544987180183300712402702216476390760000000000)
+  side 1.348666847  edges [3, 8, 16, 20]
+  side 1.333419658  edges [10, 10, 12, 13]
+  side 1.316460864  edges [10, 10, 13, 14]
+inradius rho in [1.2415473102, 1.2415485517]  (PROVED: witness and covering, eps = 1/1000000)
+PROVED: for every point a of the polygon and every r in [rho_lo, rho_hi] the circle of radius r about a meets the polygon in exactly 2 points (101 pieces, deepest bisection 9)
+hence g_r = r on that interval, and g = rho EXACTLY
+S / rho in [1.086278, 1.086279]
+S^2 < 2 rho_lo^2 (exact comparison): true   families of squares: 0
+PROVED: g = rho and S < sqrt2 * rho

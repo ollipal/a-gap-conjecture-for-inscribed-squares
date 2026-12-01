@@ -1,0 +1,77 @@
+VALIDATION ok  : order test: 0123, 1230, 3210, 2103, 0321 cyclic; 0132, 0213, 0231, 0312 crossed; a repeated position undecided
+VALIDATION ok  : decimals: 2/3 down 0.66666, up 0.66667; -2/3 down -0.66667
+VALIDATION ok  : unit square: a sliding family is reported (9 quadruples), so upper bounds must come out UNDECIDED
+VALIDATION ok  : unit square: exact lower bound of delta is 1/2 = rho (dist^2 = 1/4 at a point of a cyclic square)
+VALIDATION ok  : unit square: upper bound of delta over the listed squares in [1/2, 1/2 + 1e-4]
+VALIDATION ok  : unit square: rho in [0.500000, 0.500006] contains 1/2; g in [0.499500, 0.500006] contains 1/2 (g = rho)
+VALIDATION ok  : right triangle 4,4: squares 2 (cyclic 2), families 1; delta in [1.171569, 1.171584] contains 4 - 2 sqrt2 = 1.171572... (exact comparison)
+VALIDATION ok  : H(135): squares 7 cyclic 7 families 0 (filed: 7, all cyclic, none)
+VALIDATION ok  : integer 41-gon: squares 7 families 0 cyclic 3 (filed 7, 0, 3); largest square cyclic, side^2 = 184609714 (filed 184609714)
+VALIDATION ok  : integer 41-gon: dist(centre of the largest square)^2 == side^2 / 2 exactly (the square is empty: delta = S / sqrt2)
+VALIDATION ok  : integer 41-gon: branch and bound gives lower bound^2 == side^2/2 and S/sqrt2 <= upper bound <= S/sqrt2 + 1e-4 S
+VALIDATION ok  : integer 41-gon: g in [13586.979863, 13587.115736] (filed [13586.979863, 13587.115736])
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the enclosure of delta/g; '>= 1/sqrt2' is PROVED (2 delta^2 = S^2 >= g_hi^2, exact), '< 1/sqrt2' is not, upper bound 0.70712
+           row: 41	7	0	3	0	17788.755158	17788.933047	13586.979863	13587.115736	pair	0.70710	0.70712	0.70712	delta/g < 1/sqrt2: not proved	delta/g >= 1/sqrt2: PROVED	tolerance met: true	cells 1007	g_lo: proved	deep point (-29.000000000, 2943.000000000) in square #0
+VALIDATION PASSED
+VALIDATION ok  : threading counts: triangle (0,0),(4,0),(0,4) against the square [-1,1]^2: 1 corner inside, 2 edges meeting
+VALIDATION ok  : point in closed square: (1,1) in, (1, 1.001) out, for [-1,1]^2
+VALIDATION ok  : integer 41-gon by `detail`: squares 7 cyclic 3 families 0 (filed 7, 3, 0); attaining square #Some(0) (filed #0)
+VALIDATION ok  : integer 41-gon: attaining square has dist(deep point)^2 == side^2 / 2 exactly, side^2 = 184609714
+VALIDATION ok  : integer 41-gon: 1/sqrt2 lies in the certified enclosure [0.70710, 0.70747] of delta/g (exact comparison); g_hi 13587.115736 (filed 13587.115736)
+VALIDATION ok  : fingers on the integer 41-gon: 10 candidates, every one simple (exact) with 41 + 3k corners
+VALIDATION (depthinf part) PASSED
+ANATOMY record b3 (from decimal 41-gon)
+  name	n	squares	families	cyclic (exact)	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >=	delta/g <= (cyclic)	delta/g <= (all squares)	attaining square	its side/g (fp of exact)	delta/(side/sqrt2) (fp of exact)	corners in it	edges meeting it	S_cyc/g (fp of exact)	deep cyclic squares side/g:depth/g (fp of exact lower bounds)	g_lo note
+  record b3 (from decimal 41-gon)	67	19	0	11	17.912679	17.912859	13.845123	13.847893	pair	0.66958	0.66973	0.66973	#1	1.2721	0.7444	6	10	1.6492	1.272:0.670 1.206:0.670 1.235:0.670 1.184:0.670 1.649:0.670	proved
+  squares, largest first (side and depth: fp prints of exact numbers; depth enclosure [sqrt of exact dist^2 at a rational point, proved upper bound]; counts exact):
+  #	cyclic	side/g	depth/g lower	depth/g upper	depth/(side/sqrt2)	polygon corners in closed square	polygon edges meeting it	edges of its corners	centre (fp)	deep point (fp)
+  0	cyclic	1.6492	0.66958	0.66959	0.5742	7	11	[4, 31, 57, 66]	(-0.8296, 0.0407)	(-2.0541, 3.6033)
+  1	cyclic	1.2721	0.66958	0.66959	0.7444	6	10	[6, 31, 57, 66]	(-0.9425, 2.0673)	(-2.0542, 3.6033)
+  2	cyclic	1.2346	0.66958	0.66959	0.7670	4	8	[4, 29, 57, 66]	(-0.0335, 2.1564)	(-2.0542, 3.6033)
+  3	cyclic	1.2060	0.66958	0.66959	0.7852	4	8	[6, 30, 57, 66]	(-0.7856, 2.4024)	(-2.0541, 3.6032)
+  4	cyclic	1.1836	0.66958	0.66959	0.8001	5	9	[0, 6, 30, 57]	(-0.6695, 2.6040)	(-2.0543, 3.6032)
+  5	crossed	0.2177	0.09097	0.09098	0.5909	2	6	[49, 50, 54, 53]	(-23.3121, -33.4291)	(-24.1730, -34.6732)
+  6	crossed	0.2159	0.09077	0.09078	0.5945	2	5	[49, 51, 54, 52]	(-23.3025, -33.4310)	(-24.1525, -34.6659)
+  7	crossed	0.1124	0.04211	0.04212	0.5298	1	4	[8, 11, 13, 12]	(9.5265, 21.9310)	(9.9978, 22.5588)
+  8	cyclic	0.0970	0.05454	0.05455	0.7951	0	5	[27, 31, 30, 29]	(-11.9756, 8.6809)	(-11.8206, 8.7126)
+  9	cyclic	0.0908	0.05454	0.05455	0.8493	0	4	[28, 31, 30, 29]	(-11.8625, 8.6400)	(-11.8206, 8.7126)
+  10	crossed	0.0812	0.03198	0.03200	0.5571	0	3	[8, 11, 12, 11]	(9.3895, 21.5303)	(9.4710, 22.0900)
+  11	crossed	0.0684	0.02658	0.02659	0.5493	1	5	[60, 64, 64, 61]	(11.3559, -18.9519)	(11.0586, -18.9109)
+  12	cyclic	0.0551	0.02658	0.02659	0.6820	0	4	[60, 64, 63, 61]	(11.0138, -19.1176)	(11.0590, -18.9104)
+  13	crossed	0.0498	0.01953	0.01954	0.5549	1	4	[61, 63, 64, 62]	(11.8196, -18.6471)	(11.4746, -18.6046)
+  14	cyclic	0.0462	0.02657	0.02659	0.8132	0	3	[60, 63, 63, 61]	(11.0869, -18.9511)	(11.0586, -18.9108)
+  15	crossed	0.0174	0.00809	0.00811	0.6595	0	3	[37, 37, 38, 39]	(-34.3031, 10.3102)	(-34.1966, 10.3657)
+  16	crossed	0.0122	0.00496	0.00497	0.5755	0	3	[37, 38, 39, 38]	(-34.4022, 10.2312)	(-34.3174, 10.2411)
+  17	cyclic	0.0059	0.00293	0.00294	0.7016	1	3	[8, 8, 10, 11]	(13.0549, 23.6236)	(13.0239, 23.5974)
+  18	cyclic	0.0059	0.00356	0.00357	0.8535	0	3	[8, 9, 10, 10]	(13.1052, 23.6845)	(13.1140, 23.6839)
+  attaining square #1: side/g 1.2721 (fp); its deep point is held by the edges (fp, within 1 per cent of the depth): e29 at 0.6696 g, e30 at 0.6696 g, e57 at 0.6696 g, e58 at 0.6696 g, e4 at 0.6696 g, e5 at 0.6696 g
+  polygon corners in the closed attaining square (exact list): [0, 5, 6, 30, 31, 58]
+  certified pair (|a - b| = g_hi, reach >= rho proved): a (4.8376, 28.4836) b (10.4982, 15.8455); nearest corner of the attaining square: 1.1149 g from a, 0.4491 g from b (fp); centre of the square to the midpoint of the pair: 1.5789 g (fp); midpoint in the closed attaining square: false (exact); in some cyclic square: false (exact); a in the closed attaining square: false, b: false (exact)
+ANATOMY b4 best: b3 c3 (0.65647 fp)
+  name	n	squares	families	cyclic (exact)	rho_lo	rho_hi	g_lo	g_hi	g_hi from	delta/g >=	delta/g <= (cyclic)	delta/g <= (all squares)	attaining square	its side/g (fp of exact)	delta/(side/sqrt2) (fp of exact)	corners in it	edges meeting it	S_cyc/g (fp of exact)	deep cyclic squares side/g:depth/g (fp of exact lower bounds)	g_lo note
+  b4 best: b3 c3 (0.65647 fp)	69	19	0	11	17.962958	17.963139	14.091503	14.094323	pair	0.65645	0.65660	0.65660	#2	1.2238	0.7586	4	8	1.6534	1.224:0.656 1.162:0.656 1.653:0.656 1.257:0.656 1.179:0.656	proved
+  squares, largest first (side and depth: fp prints of exact numbers; depth enclosure [sqrt of exact dist^2 at a rational point, proved upper bound]; counts exact):
+  #	cyclic	side/g	depth/g lower	depth/g upper	depth/(side/sqrt2)	polygon corners in closed square	polygon edges meeting it	edges of its corners	centre (fp)	deep point (fp)
+  0	cyclic	1.6534	0.65645	0.65647	0.5615	7	11	[4, 31, 58, 68]	(-0.8409, -0.1079)	(-2.0673, 3.6368)
+  1	cyclic	1.2570	0.65645	0.65647	0.7386	6	10	[6, 31, 58, 68]	(-0.9621, 2.0445)	(-2.0673, 3.6367)
+  2	cyclic	1.2238	0.65645	0.65647	0.7586	4	8	[4, 29, 58, 68]	(-0.0310, 2.1146)	(-2.0674, 3.6369)
+  3	cyclic	1.1794	0.65645	0.65647	0.7871	4	8	[6, 30, 58, 68]	(-0.7770, 2.4429)	(-2.0672, 3.6367)
+  4	cyclic	1.1620	0.65645	0.65646	0.7989	4	8	[0, 6, 30, 58]	(-0.6857, 2.6020)	(-2.0675, 3.6367)
+  5	crossed	0.2092	0.08483	0.08484	0.5736	2	5	[50, 52, 55, 54]	(-23.3127, -33.3775)	(-24.1455, -34.6016)
+  6	crossed	0.2053	0.08472	0.08474	0.5836	2	5	[50, 52, 55, 53]	(-23.3141, -33.3993)	(-24.1316, -34.5971)
+  7	crossed	0.1115	0.04132	0.04133	0.5242	1	4	[8, 11, 13, 12]	(9.4837, 21.9217)	(9.9563, 22.5582)
+  8	cyclic	0.0952	0.05349	0.05350	0.7945	0	5	[27, 31, 30, 29]	(-11.9795, 8.6793)	(-11.8294, 8.7139)
+  9	cyclic	0.0892	0.05349	0.05351	0.8484	0	4	[28, 31, 30, 29]	(-11.8677, 8.6389)	(-11.8292, 8.7137)
+  10	crossed	0.0807	0.03176	0.03177	0.5566	0	3	[8, 11, 12, 11]	(9.4055, 21.5640)	(9.4880, 22.1298)
+  11	crossed	0.0686	0.02813	0.02815	0.5797	1	5	[61, 65, 65, 62]	(11.3076, -18.9717)	(11.0469, -18.8815)
+  12	crossed	0.0597	0.02714	0.02715	0.6426	1	4	[62, 64, 65, 63]	(11.5136, -18.7772)	(11.0973, -18.8472)
+  13	cyclic	0.0576	0.02813	0.02814	0.6910	0	4	[61, 65, 64, 62]	(11.0080, -19.0852)	(11.0469, -18.8816)
+  14	cyclic	0.0485	0.02813	0.02815	0.8198	0	3	[61, 64, 64, 62]	(11.0671, -18.9402)	(11.0468, -18.8816)
+  15	crossed	0.0478	0.02121	0.02123	0.6280	0	3	[38, 38, 39, 40]	(-34.2064, 10.6227)	(-33.8999, 10.7658)
+  16	crossed	0.0412	0.01699	0.01701	0.5830	0	3	[38, 39, 40, 39]	(-34.3068, 10.5519)	(-34.0211, 10.6222)
+  17	cyclic	0.0071	0.00354	0.00356	0.7016	1	3	[8, 8, 10, 11]	(13.0364, 23.6284)	(12.9983, 23.5961)
+  18	cyclic	0.0067	0.00382	0.00383	0.8047	0	3	[8, 9, 10, 10]	(13.0884, 23.6822)	(13.0975, 23.6840)
+  attaining square #2: side/g 1.2238 (fp); its deep point is held by the edges (fp, within 1 per cent of the depth): e4 at 0.6565 g, e5 at 0.6565 g, e29 at 0.6565 g, e30 at 0.6565 g, e59 at 0.6565 g, e58 at 0.6565 g
+  polygon corners in the closed attaining square (exact list): [0, 5, 30, 59]
+  certified pair (|a - b| = g_hi, reach >= rho proved): a (4.7469, 28.5362) b (10.3451, 15.6014); nearest corner of the attaining square: 1.1459 g from a, 0.3568 g from b (fp); centre of the square to the midpoint of the pair: 1.5144 g (fp); midpoint in the closed attaining square: false (exact); in some cyclic square: false (exact); a in the closed attaining square: false, b: false (exact)
+ROWS 2 of 2

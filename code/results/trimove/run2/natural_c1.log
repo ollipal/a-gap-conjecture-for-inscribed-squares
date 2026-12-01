@@ -1,0 +1,20 @@
+VALIDATION 1 (triangle (0,0),(6,0),(2,3): 3 squares, side^2 4, 8100/1849, 4212/961, no family): 3 squares ["4", "4212/961", "8100/1849"] -> PASS
+VALIDATION 2 (convex pentagon, outward convex move: valid outward move; s = 0 and s = 1 rows equal the direct exact evaluation of the typed pentagon and hexagon; phi >= 2 at every scanned s as (C2) demands): kind Some(false); phi_f/b start 2.374658/2.374658 end 2.251406/2.251406; squares 1 -> 3; rows 57; all phi >= 2: true -> PASS
+VALIDATION 2b (square: apex (2,1) inward, apex (2,5) and (2,4) refused): Some(true) None None -> PASS
+VALIDATION 2c (rho shortcut: pentagon, small notch on a side away from the incircle: shortcut taken, enclosure meets the full one, same squares; deep notch to (2,2): shortcut refused, row equal to the full one): small: short true rho [2.2708170, 2.2708196] full [2.2708173, 2.2708196]; deep: short false rho 1.3624904 full 1.3624904 -> PASS
+VALIDATION 3 (broken1 at s = 0: filed by rlarge check: squares 1, cyclic 1, phi_f NaN, phi_b NaN): squares 1 cyclic 1 families 0 phi_f 3.622276914 phi_b 3.622276914 -> PASS
+VALIDATION 3f (broken1: float evaluator agrees with the exact one to 1e-5): float squares 1 phi_f 3.6222769 phi_b 3.6222769 -> PASS
+-: cannot read
+c1_143139: 89 vertices, float phi_f 1.431389 phi_b 2.369687, 7 candidate sides, 163 valid moves (validity EXACT)
+LARGEST DROP direction f: side 62 t 0.168309 x -14.645488,11.921166 (float ratio 0.99935); EXACT rows:
+  s 0.000000 X rho 18.152191 squares 29 cyclic 11 | phi_f 1.431336 car [18, 44, 60, 62] side/rho 0.9928 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 2.369600 car [18, 44, 60, 62] side/rho 0.9928 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+  s 0.002891 X rho 18.152191 squares 29 cyclic 11 | phi_f 1.430402 car [18, 44, 60, 63] side/rho 0.9935 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 2.369340 car [18, 44, 60, 63] side/rho 0.9935 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+  s 1.000000 X rho 18.152191 squares 37 cyclic 19 | phi_f 2.647716 car [1, 23, 62, 83] side/rho 1.8578 corners-on-moving 1 large 9 ALL-LARGE-ON-MOVING | phi_b 2.647716 car [1, 23, 62, 83] side/rho 1.8578 corners-on-moving 1 large 9 ALL-LARGE-ON-MOVING
+LARGEST DROP direction b: side 44 t 0.95 x 25.056027,5.589859 (float ratio 0.95389); EXACT rows:
+  s 0.000000 X rho 18.152191 squares 29 cyclic 11 | phi_f 1.431336 car [18, 44, 60, 62] side/rho 0.9928 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 2.369600 car [18, 44, 60, 62] side/rho 0.9928 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+  s 0.937500 X rho 18.152187 squares 31 cyclic 13 | phi_f 2.258770 car [22, 44, 59, 65] side/rho 1.5663 corners-on-moving 1 thr@x_s large 3 ALL-LARGE-ON-MOVING | phi_b 2.260415 car [22, 44, 59, 64] side/rho 1.5441 corners-on-moving 1 large 3 ALL-LARGE-ON-MOVING
+  s 1.000000 X rho 18.152193 squares 33 cyclic 15 | phi_f 2.311268 car [22, 44, 59, 65] side/rho 1.5673 corners-on-moving 1 thr@x_s large 5 ALL-LARGE-ON-MOVING | phi_b 2.311268 car [22, 44, 59, 65] side/rho 1.5673 corners-on-moving 1 thr@x_s large 5 ALL-LARGE-ON-MOVING
+LOWEST PRECONDITION POINT direction f: side 62 t 0.168309 x -14.645488,11.921166 s 0.002890625 float phi 1.43045; EXACT row:
+  s 0.002891 X rho 18.152191 squares 29 cyclic 11 | phi_f 1.430402 car [18, 44, 60, 63] side/rho 0.9935 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING | phi_b 2.369340 car [18, 44, 60, 63] side/rho 0.9935 corners-on-moving 1 large 1 ALL-LARGE-ON-MOVING
+LOWEST PRECONDITION POINT direction b: side 44 t 0.95 x 25.056027,5.589859 s 0.9375 float phi 2.26041; EXACT row:
+  s 0.937500 X rho 18.152187 squares 31 cyclic 13 | phi_f 2.258770 car [22, 44, 59, 65] side/rho 1.5663 corners-on-moving 1 thr@x_s large 3 ALL-LARGE-ON-MOVING | phi_b 2.260415 car [22, 44, 59, 64] side/rho 1.5441 corners-on-moving 1 large 3 ALL-LARGE-ON-MOVING

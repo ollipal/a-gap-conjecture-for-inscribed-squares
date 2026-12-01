@@ -1,0 +1,17 @@
+ROOM r13a  vertices 13  simple true  polygon -3.491787000,-0.720765000;2.808848000,-2.269804000;3.714325000,-0.962362000;3.758602000,0.520255000;3.504727000,0.755551000;2.908503000,0.953780000;2.415555000,1.188229000;2.227872000,1.353124000;1.106740000,1.349284000;0.650638000,0.200066000;-1.390824000,0.517926000;-3.177491000,0.852803000;-3.567894000,-0.007281000
+  inscribed squares 1  sliding families 0  rho in [1.604713614, 1.604713774] (PROVED enclosure, eps 1/10000000)
+  g = rho PROVED (38 pieces, deepest bisection 9)
+  cyclic 1  cyclic of side >= rho/sqrt2: 1 (undecided 0)  largest cyclic / rho 1.425147  largest any / rho 1.425147  phi 2.1072/2.0440
+  #0 side/rho 1.425147 (BIG) cyclic side^2 = 2357356118515306734048336142676132059751404612876632601726501/450724019146273795453676338723551268467465521284820000000000  edges [0, 1, 5, 9]
+     side^2 >= 2 rho^2 (exact, against the enclosure): PROVED   side/rho_lo 1.425147152
+     corner 0 on side 0 at 0.786094 (1.461104,-1.938455): angle(L, wall) 40.4621 deg (sin^2 = 4.211289e-1, exact rational), kappa 0.9131
+     corner 1 on side 1 at 0.873328 (3.599627,-1.127978): angle(L, wall) 89.1028 deg (sin^2 = 9.997548e-1, exact rational), kappa 1.3270
+     corner 2 on side 5 at 0.242122 (2.789149,1.010545): angle(L, wall) 45.3357 deg (sin^2 = 5.058586e-1, exact rational), kappa 0.9439
+     corner 3 on side 9 at 0.000006 (0.650626,0.200068): angle(L, wall) 78.7050 deg (sin^2 = 9.616385e-1, exact rational), kappa 1.3799
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS

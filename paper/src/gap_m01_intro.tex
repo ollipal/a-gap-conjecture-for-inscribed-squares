@@ -1,0 +1,378 @@
+% gap_m01_intro.tex -- main part, Section 1: introduction with the main results displayed.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The problem}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+\emph{inscribed square}, that is, four points that are the corners of a square
+\cite{toeplitz}. The answer is yes for convex curves (Emch \cite{emch}), for
+smooth curves (Schnirelman \cite{schnirelman}), for polygons (see the
+references before Theorem~\ref{el:odd}), and for many further classes
+described below; for arbitrary Jordan curves the question is open. A Jordan
+curve is a uniform limit of polygons, and a limit of inscribed squares is an
+inscribed square unless the squares shrink to a point. So the problem would
+be solved by a lower bound for the size of an inscribed square of a polygon
+in terms of a quantity that stays bounded away from zero along polygons
+approximating a given Jordan curve. This paper proposes such a quantity, the
+gap, proves the reduction, and proves the bound for several classes of
+curves. It does not prove the bound for all polygons.
+
+\subsection*{What is known}
+
+The statements below are quoted with the theorem numbers of the versions
+named in the bibliography; Appendix~\ref{app:F} gives them at greater length.
+Four sources were not available to us and are cited after other papers, as
+the bibliography says: \cite{toeplitz}, \cite{schnirelman}, \cite{tverberg}
+and \cite{stromquist}.
+
+\emph{Regularity.} Stromquist proved that locally monotone curves have
+inscribed squares \cite{stromquist} (near each parameter some linear function
+is strictly monotone along the curve; the definition is taken from
+\cite[Section~1]{matschke} and \cite[Definition~5.10]{ai-rect}). For smooth
+Jordan curves Greene and Lobb proved that rectangles of every aspect ratio
+are inscribed \cite{gl-rect}, and that a rectifiable Jordan curve enclosing
+more than half the area of the disc of the same diameter has an inscribed
+square \cite[Theorem~A and its corollary]{gl-floer}. Tao treated the union of
+two $(1-\varepsilon)$-Lipschitz graphs \cite[Theorem~1.2]{tao}, and Greene
+and Lobb two graphs with Lipschitz constant below $1+\sqrt2$
+\cite{gl-graphs}. In two preprints Asano and Ike prove that every Jordan
+curve which they call \emph{Liouville regular} inscribes rectangles of every
+aspect ratio, the square included, and that rectifiable curves, locally
+monotone curves and planar quasicircles are of this kind
+\cite[Theorem~1.3]{ai-rect}, \cite[Theorems~1.6 and~1.7]{ai-liouville}.
+Schwartz proved a trichotomy for the rectangles inscribed in an arbitrary
+Jordan curve \cite[Theorem~1.1]{schwartz-tri}. We do not know a description
+of the curves that remain open; Tao singles out, as the basic obstruction,
+the squares of approximating curves concentrating into a singular point
+\cite[Section~1]{tao}.
+
+\emph{Size and position.} Matschke proved that a closed curve in the annulus
+$1\le|x|\le1+\sqrt2$ that generates its fundamental group inscribes a square of
+side at least $\sqrt2$ \cite[Theorem~1.3]{matschke}. By another method, for a
+Jordan curve $\gamma$ parametrised by the circle, he proved: if some loop of
+pairs of parameters that generates the fundamental group of the space of
+pairs carries no \emph{special trapezoid} (Section~\ref{sec:elem}), then
+$\gamma$ has an inscribed square \cite[Theorem~2.8 and
+Corollary~2.9]{matschke}. Consequences are inscribed squares on the curves of
+an open and dense neighbourhood, in the $C^0$ topology, of the locally
+monotone curves (Corollary~2.12), and on every continuously embedded curve
+in the $\frac1{4k}$-neighbourhood of a $C^2$ curve with curvature at most
+$k$ (Corollary~2.13). So the existence of inscribed squares on wild curves
+that are uniformly close to a tame curve is due to Matschke. No statement of
+this paper is new as an existence statement: on every curve for which an
+inscribed square is obtained below, one was known to exist. What is added is
+where the square is with respect to a loop, and hence how large it is.
+
+\subsection*{Earlier work on the size of inscribed squares, and the gap}
+
+\emph{The big peg conjecture.} The first candidate for a quantity that keeps
+squares from shrinking is the inradius $\rho$, the radius of a largest disc
+in the interior of the curve. The \emph{big peg conjecture} says that there
+is a universal $\varepsilon_0>0$ such that every polygon has an inscribed
+square of side at least $\varepsilon_0\rho$. It is recorded by Schwartz
+\cite[Conjecture~3.5]{schwartz}, and Matschke's survey states that a bound of
+this kind for piecewise linear curves would solve the inscribed square
+problem \cite[p.~346]{matschke-survey}. A conjecture of the same kind for
+curves made of unit edges of the integer grid, with the side $i$ of a largest
+axis-parallel square in the interior in the role of the inradius, was stated
+by Tverberg in 2011 \cite{tverberg} and is Conjecture~C of Pettersson,
+Tverberg and \"Osterg\aa rd, who show that it implies the inscribed square
+problem and verify it by computer for curves in a box of side at most $13$
+\cite{pto}.
+
+\emph{The families $H(m)$ and $P(m)$.} The big peg conjecture is false
+\cite{small}. Section~\ref{sec:earlier} gives a family of $16$-gons $H(m)$
+that contain discs of radius $2m$ and all have the same largest inscribed
+square, of side exactly $\sqrt{3988088116}/1551=40.7165\ldots$
+(Theorem~\ref{sm:hub}: every integer $m\ge135$ and every real $m\ge12711$;
+each $H(m)$ has exactly seven inscribed squares). A second family, of
+$13$-gons $P(m)$, shows the same with exactly one inscribed square, of side
+less than $37$ and varying slightly with $m$ (Theorem~\ref{sm:rooms}: every
+real $m\ge171$, and $m\in\{20,40,80,100\}$). In these polygons three large
+parts, the \emph{rooms}, meet at a small part, the \emph{hub}, through narrow
+passages. The large squares of a room would need a corner in a passage and
+are lost; the squares that remain are of the size of the hub.
+
+\emph{A first measure of narrow passages.} The note \cite{conj} measured the
+narrowest passage of a polygon by a length $r^*$, the radius at which a disc
+moving in the interior is first trapped, and recorded an observation: in
+every polygon examined there, $S\ge\min(\sqrt2\,\rho,\,2r^*)$ for the side $S$
+of the largest inscribed square (floating point, unconfirmed). The length
+$r^*$ cannot serve in a reduction to polygons: a narrow passage enters it
+however little of the curve lies behind it, and along polygons approximating
+a wild curve $r^*$ can tend to zero.
+
+\emph{Devigili's grid curve and bottleneck width.} Devigili drew two
+consequences from the polygons $P(m)$. First, a grid curve built from them
+refutes Conjecture~C \cite{devigili-grid}. Second, he proposed the
+\emph{bottleneck conjecture} \cite{devigili}: every Jordan curve has an
+inscribed square of side at least $c\,\nu$, where the \emph{bottleneck width}
+$\nu$ is the least distance between two points of the curve such that both
+arcs between them reach a quarter of the diameter of the curve away from the
+first. The width $\nu$ is positive for every Jordan curve, and he gave a
+reduction of the inscribed square problem to his conjecture. The bottleneck
+conjecture is false, and its author retracted it on 30 November 2026. The
+retraction \cite{devigili} states that polygons with $S/\nu<0.0066$ were
+found by the author of the present paper, and that for a family built on the
+hub polygons $S/\nu$ tends to zero, so that the conjecture fails for every
+constant $c$; the mechanism it names is a long arm with nearly parallel
+walls, which makes the bottleneck width large and carries no square. His
+reduction, his theorem for convex curves and his grid curve are not affected
+(Section~\ref{sm:motivation}).
+
+The gap $g$ defined below differs from $\nu$ in the threshold: it uses the
+inradius $\rho$ in place of a quarter of the diameter. A long arm makes the
+diameter large, so that only cross sections of the arm count for $\nu$; but
+an arm narrower than $\rho$ does not raise $\rho$, so the narrow doorways of
+the hub still count for $g$, and $g$ stays at their width. On the
+counterexamples to the bottleneck conjecture whose computation finished, $S\ge
+g$ is proved in exact arithmetic: on Devigili's family $G(m)$ for
+$m\in\{100,300,10^3,10^4,10^6\}$, where $\nu$ grows to millions while $g$
+stays about $10.4$, $S/g\ge6.64$; on a $21$-gon of the same report
+$S/g\ge2.75$; and on Pochuev's $10$-gon, $H(m)$ and $P(m)$ as well
+(Appendix~\ref{ev:bottle}). For one of them, the
+$16$-gon \file{arm16} with $S/\nu<0.0066$, the computation did not finish.
+
+\emph{The gap.} For two points $a\ne b$ of a Jordan curve $J$ let
+$\reach(a,b)$ be the smaller of the two largest distances from $a$ on the two
+arcs between $a$ and $b$, and let
+\[
+g(J)=\inf\{\,|a-b| : a\ne b\in J,\ \reach(a,b)\ge\rho(J)\,\}.
+\]
+A pair $(a,b)$ that is admitted in this infimum and has $|a-b|<\rho$ is a
+\emph{neck}: two points of the curve that are close while the curve has a
+part of the size of the inradius on either side of them. So $g$ is the least
+width of a neck, and $g=\rho$ if there is none. The definition is that of the
+bottleneck width with the inradius in place of a quarter of the
+diameter; the gap is positive on every Jordan curve and lower
+semicontinuous. It measures narrow passages as $r^*$ does, but leaves out
+those that have only a small part of the curve behind them; and since the
+radius in the definition is the inradius, two points facing each other across an arm, at
+distance at least $\rho$ from both ends of the arm, form an admissible pair,
+so that $g$ is at most the width of an arm that is longer than $2\rho$. The
+conjecture of this paper is the analogue for $g$ of the observation of
+\cite{conj}: every simple polygon has an inscribed square of side at least
+$g$ (Conjecture~\ref{conj:sharp}), or at least $c\,g$ for a constant $c>0$
+(Conjecture~\ref{conj:gap}). An inscribed square is \emph{non-local} if two
+of its neighbouring corners, in one of the two orders $(a,b)$, satisfy
+$\reach(a,b)\ge\rho$ (Definition~\ref{def:large}); its side is at least $g$.
+
+Figure~\ref{fig:gapintro} shows the definitions on an $11$-gon. Its values are
+exact or certified enclosures, computed by the program \file{figgap}
+(Table~\ref{tab:comp}): the polygon has exactly five inscribed squares, the
+largest of side $S=\sqrt{100861/2178}=6.80507\ldots$, and
+$\rho\in[4.131183,\,4.131226]$, $g\in[1.99998,\,2]$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.9\textwidth]{figures/gap.pdf}
+\caption{The gap of an $11$-gon.\protect\footnotemark{} The disc (blue) is a
+largest disc in the interior, of radius $\rho$. The dashed circle has radius
+$\rho$ about the vertex $a$; both arcs of the polygon from $a$ to $b$ leave
+it, so $(a,b)$ is an admissible pair, and $g=|ab|$ up to the certified
+enclosure $g\in[1.99998,\,2]$. The grey pair $a',b'$ near the right vertex
+is closer, but the short arc between them stays inside the disc of radius
+$\rho$ about $a'$, so it is not admissible. The largest inscribed square
+(green) has side $S\approx6.805\ge g$.}\label{fig:gapintro}
+\end{figure}
+\footnotetext{Vertices $(0,2)$, $(7,0)$, $(9,4)$, $(13,3)$, $(18,1)$,
+$(21,6)$, $(17,12)$, $(12,7)$, $(9,6)$, $(6,10)$, $(1,9)$.}
+
+\subsection*{Main results}
+
+Throughout, $S(J)$ is the supremum of the sides of the squares inscribed in
+$J$, and convergence of curves is uniform convergence of parametrisations
+(Section~\ref{sec:semi}).
+
+\begin{mainthm}[Reduction; Lemmas~\ref{lem:basic} and~\ref{lem:semi}, Theorem~\ref{thm:reduction}]\label{main:A}
+For every Jordan curve $J$, $0<g(J)\le\rho(J)$, and $g$ is lower
+semicontinuous under uniform convergence. If there is a constant $c>0$ such
+that every simple polygon $P$ has an inscribed square of side at least
+$c\,g(P)$, then every Jordan curve $J$ has an inscribed square of side at
+least $c\,g(J)$.
+\end{mainthm}
+
+The form of the reduction is known: it is the compactness argument of
+\cite[Theorem~1]{pto}, stated there for grid curves with $i/\sqrt2$ in place
+of $g$; it is stated in one paragraph in Matschke's survey
+\cite[p.~346]{matschke-survey}; and Devigili gives it for his bottleneck
+width \cite{devigili}. What is added here is the functional $g$ with its two
+properties. As in \cite{pto}, it suffices to consider grid curves: the
+hypothesis of Theorem~\ref{main:A} for the Jordan curves made of unit edges
+of the integer grid, with a given $c$, implies it for all simple polygons
+(Proposition~\ref{grid:equiv}).
+
+\begin{conjecture}[The gap conjecture]\label{conj:gap}
+There is a constant $c>0$ such that every simple polygon $P$ has an inscribed
+square of side at least $c\,g(P)$.
+\end{conjecture}
+
+\begin{conjecture}[Sharp form]\label{conj:sharp}
+Every simple polygon $P$ has an inscribed square of side at least $g(P)$.
+\end{conjecture}
+
+The value $1$ is the natural one: the bound $S\ge g$ holds in every class
+treated in this paper, and no larger constant is possible, since there is a
+polygon with $S/g<1.00002$ (Theorem~\ref{main:F},
+Proposition~\ref{prop:constant}).
+The sharp form follows from the statement that every simple polygon has a
+non-local inscribed square, which is equivalent to the same statement for
+all Jordan curves (Proposition~\ref{str:dense}). Both forms are open, and
+each is a strengthening of the inscribed square problem.
+
+The next theorem is the tool. For an injective continuous
+$\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$, a \emph{special
+trapezoid} is a quadruple of parameters $x_1,x_2,x_3,x_4$ in cyclic order
+whose points have three equal consecutive sides $a$, equal diagonals, and a
+fourth side $b<a$ from the last point to the first
+\cite[Definition~2.7]{matschke}; it is of \emph{convex type} if the four
+points, in this order, are the corners of a convex quadrilateral
+(Section~\ref{el:notation}).
+
+\begin{mainthm}[General loops; Theorem~\ref{el:main}]\label{main:B}
+Let $\gamma\colon S^1\to\mathbb R^2$ be injective and continuous and
+$\ell\colon S^1\to(0,1/2)$ continuous. If $\gamma$ has no special trapezoid of
+convex type with $x_4=x_1+\ell(x_1)$, then $\gamma$ has an inscribed square,
+with corners $y_1,\dots,y_4$ in cyclic order, that is not contained in the arc
+$[y_i,y_i+\ell(y_i))$ for any of its corners $y_i$.
+\end{mainthm}
+
+For constant $\ell$ this is Matschke's Theorem~2.8 with his
+Remark~2.4.2(1); for a general loop, existence of the square is his
+Corollary~2.9, and the position of the square with respect to the loop is
+asserted in \cite{matschke} without proof. Section~\ref{sec:elem} gives an
+elementary proof: for a polygon in general position the special trapezoids
+form a curve; each end of it is an inscribed square or leaves every loop
+behind (its first and last corners come together;
+Theorem~\ref{el:structure}), and the number of cyclic squares is odd.
+A second proof, by obstruction theory following Matschke, is in
+Appendix~\ref{app:A}.
+
+Let $g_r$ be the gap with a radius $r$ in place of $\rho$.
+
+\begin{mainthm}[Squares at the scale of the inradius; Theorems~\ref{nb:U} and~\ref{nb:main}, Corollaries~\ref{nb:C2}, \ref{nb:poly} and~\ref{nb:long}]\label{main:C}
+Let $J$ be a Jordan curve with inradius $\rho$ and let $0<r\le\rho$.
+\begin{enumerate}
+\item If no special trapezoid lies on a bridge of the first exit at radius
+$r$ (its first corner a jump point of the first exit, its last corner in the
+dip of that point, strictly between the ends of the dip;
+Section~\ref{sec:nobottle}), then $J$ has an inscribed
+square, with corners in cyclic order, of side at least $g_r(J)$.
+\item If $g_r(J)=r$, that is, if every open disc of radius $r$ centred on $J$
+meets $J$ in a single arc, then $J$ has an inscribed square, with corners in
+cyclic order, of side at least $r$. For $r=\rho$: if $g(J)=\rho(J)$ then
+$S(J)\ge\rho(J)$.
+\item The hypothesis of \textup{(1)} holds with $r=\rho$, so that $J$ has a
+non-local inscribed square and $S(J)\ge g(J)$, for $C^2$ curves with curvature
+less than $2/\rho$ in absolute value, for polygons with all sides at least
+$\rho$ and all interior angles in $[90^\circ,270^\circ]$, and for polygons all
+of whose sides are longer than $2\rho$.
+\end{enumerate}
+\end{mainthm}
+
+The classes in (3) contain curves with arbitrarily narrow necks. The
+constant $1$ in (2) cannot be replaced by any constant above $1.0863$: a
+$26$-gon has $g=\rho$ and $S<1.0863\,\rho$ (Proposition~\ref{nb:25},
+computer-assisted). A curve with $g=\rho$ has no spiral
+(Proposition~\ref{nb:F} in Appendix~\ref{app:C}), and we do not know a curve
+with $g=\rho$ whose inscribed square does not also follow from an earlier
+theorem. The hypothesis of (1) is stable under uniformly small changes of a
+base curve with an explicit property, with a bound for the side
+(Proposition~\ref{nb:R} and Corollary~\ref{nb:R1} in Appendix~\ref{app:C});
+as an existence statement this is within Matschke's Corollary~2.13.
+
+\begin{mainthm}[Parity law; Theorems~\ref{law:L} and~\ref{law:types}]\label{main:D}
+Let $P$ be a simple polygon with at least five vertices, in general position,
+traversed counterclockwise, and let $0<r<2\rho$ be a radius in general
+position for $P$ (conditions \textup{(Z1)} to \textup{(Z3)} of
+Section~\ref{el:genpos} and \textup{(G2)} to \textup{(G4)} of
+Section~\ref{law:sec}).
+\begin{enumerate}
+\item The number of special trapezoids on the bridges of the first exit at
+radius $r$ and the number of $r$-large cyclic squares
+(Definition~\ref{def:large}) are of different parity.
+\item Call a cyclic square, or a special trapezoid, of \emph{type~I} if its
+corners, in their order along $P$, go counterclockwise round it, and of
+\emph{type~III} otherwise. Let $T_{\rm I}(r)$ and $T_{\rm III}(r)$ be the
+numbers of special trapezoids of convex type on the bridges that are of
+type~I and of type~III. Then the number of $r$-large squares of type~I has
+the parity of $1+T_{\rm I}(r)$, and the number of $r$-large squares of
+type~III has the parity of $T_{\rm III}(r)$.
+\end{enumerate}
+\end{mainthm}
+
+General position holds outside a closed nowhere dense set of polygons
+(Theorem~\ref{el:generic}) and, for such a polygon, outside a finite set of
+radii (Theorem~\ref{law:generic} in Appendix~\ref{app:C}). By (2) an
+$r$-large square exists unless $T_{\rm I}(r)$ is odd and $T_{\rm III}(r)$ is
+even, and there are two, one of each type, if $T_{\rm I}(r)$ is even and
+$T_{\rm III}(r)$ is odd. That the squares of type~I are odd in number and
+those of type~III even is known (Section~\ref{law:typesec}); the division of
+the special trapezoids into the two types, and the law for each, are what is
+added.
+
+\begin{mainthm}[A dichotomy at every interior point; Theorems~\ref{wind:point} and~\ref{wind:jordan}, Corollary~\ref{fail:convex}]\label{main:E}
+Let $J$ be a Jordan curve, $c$ an interior point of $J$ and
+$d=\operatorname{dist}(c,J)$. Then $J$ has an inscribed square whose closed
+region contains $c$, of side at least $\sqrt2\,d$, or an inscribed special
+trapezoid of convex type whose short base contains $c$, with all sides at
+least $2d$. For a convex curve and $c$ the centre of a maximal inscribed
+disc, where $d=\rho$, the first alternative holds.
+\end{mainthm}
+
+\begin{mainthm}[The hub families and the constant; computer-assisted; Theorems~\ref{hub:H} and~\ref{hub:P}, Proposition~\ref{prop:constant}]\label{main:F}
+For every real $m\ge28$ the polygon $H(m)$, and for every real $m\ge6$ the
+polygon $P(m)$, is simple and has a non-local inscribed square; so
+$S\ge g$ for these polygons. There is a simple $41$-gon with integer vertices
+for which $1\le S/g<1.00002$.
+\end{mainthm}
+
+For comparison, the circle has $S/g=\sqrt2$. Theorem~\ref{main:F} says only that the
+polygon is simple and that one named inscribed square is non-local; this
+holds for $m\ge28$ and $m\ge6$. The number of inscribed squares and the
+largest square are known only in the smaller ranges of
+Theorems~\ref{sm:hub} and~\ref{sm:rooms}.
+
+The proofs are computations in exact rational arithmetic. The statements on
+$H(m)$ and $P(m)$ have been formalised in Lean~4, in a form that bounds the
+inradius through the height of the polygon; what exactly is formalised, and
+what is not, is said in Section~\ref{sec:comp}. No topological statement of
+this paper (Theorems~\ref{main:B} to~\ref{main:E}, and the reduction as a
+whole) is formalised.
+
+\subsection*{What is not proved, and the appendices}
+
+The classes of Theorem~\ref{main:C} do not contain, as classes, the examples
+that make the problem hard: hubs with thin wedges between their rooms, and
+polygons with long sharp spikes. Section~\ref{sec:problems} states the open
+problems, and Section~\ref{sec:comp} lists the computer-assisted statements.
+The appendices contain:
+a second proof of Theorem~\ref{main:B}, and the proofs deferred from
+Sections~\ref{el:notation} to~\ref{el:oddsec} (Appendix~\ref{app:A});
+simple classes, the optimality of the constant in Matschke's annulus theorem,
+and a local form of Theorem~\ref{main:C} (Appendix~\ref{app:B});
+the proofs deferred from Sections~\ref{sec:nobottle}, \ref{sec:point}
+and~\ref{sec:hubs}, stability under small changes of the curve, other loops,
+the reduction of the open case to finitely many arcs of the curve of special
+trapezoids, and the examples showing that the conditions on those arcs are
+not laws (Appendix~\ref{app:C});
+the structure of the conjecture, rooms and hubs
+(Appendix~\ref{sec:structure});
+the last large square and the case of one room with one door
+(Appendix~\ref{app:E});
+the relation to rectangles, to the action of Greene and Lobb, to Tao's
+integral and to essential squares (Appendix~\ref{app:F});
+the searches and the data, with Table~\ref{tab:gap} of the values of $S/g$
+(Appendix~\ref{sec:evidence});
+limitations (Appendix~\ref{sec:weak});
+the formalisation report (Appendix~\ref{sec:lean});
+and a list of notation and terms (Appendix~\ref{app:notation}).
+
+To our knowledge the reach of a pair of points, the gap, the condition
+$g=\rho$, and a conjectured bound for the inscribed squares of a general
+polygon in terms of them do not occur in the literature cited here; the
+nearest notions are Devigili's bottleneck width, Matschke's regions and his
+neighbourhood of a curve of bounded curvature, and the disc that contains
+three of the four arcs in the proof of Lemma~5.1 of \cite{gl-floer}. A lower
+bound of a local kind, in other terms, is due to Cantarella, Denne and
+McCleary~\cite{cdm}.

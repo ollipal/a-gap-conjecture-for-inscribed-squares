@@ -1,0 +1,35 @@
+VALIDATION: 3-4-5 triangle, rho enclosure contains 1: true.  Triangle (0,0),(4,0),(1,3): squares 3 (want 3), families 0 (want 0), cyclic 3 (want 3), base square of side 12/7 found: true, its forward squared thresholds = {576, 522, 400, 720}/49: true  => PASS
+== fold run1_best, pull = arc.  The bracket is found in FLOATING point; its two ends are decided EXACTLY below.
+start (EXACT): 139 vertices, squares 35, cyclic 23; forward carrier side 10.416141 (absolute), edges [5, 53, 87, 126], labelling m_1, threshold vertex v109 at 30.627030 (absolute); arc T_1 has 91 vertices
+FLOATING scan (proposal): t, phi_fwd, squares
+   t 0.0005000  phi 3.008719  squares 39  JUMP
+   t 0.0002500  phi 3.002509  squares 39  JUMP
+   t 0.0001250  phi 3.000353  squares 39  JUMP
+   t 0.0000625  phi 2.999331  squares 39  JUMP
+   t 0.0000313  phi 2.998785  squares 39  JUMP
+   t 0.0000156  phi 2.995065  squares 37  JUMP
+   t 0.0000078  phi 1.422434  squares 35
+   t 0.0000117  phi 2.995009  squares 37  JUMP
+   t 0.0000098  phi 1.422431  squares 35
+   t 0.0000107  phi 2.994997  squares 37  JUMP
+   t 0.0000103  phi 1.422432  squares 35
+   t 0.0000105  phi 1.422432  squares 35
+   t 0.0000106  phi 1.422432  squares 35
+floating bracket of the jump: t in (0.0000106, 0.0000107]
+EXACT, start:
+   start: 139 vertices, inscribed squares 35, families 0, cyclic 23 (EXACT); rho in [21.531263387, 21.531284919] (PROVED); 62 s
+   forward: phi in [1.4224432, 1.4224446] (exact threshold, proved rho); carrier side 0.48377 rho, edges [5, 53, 87, 126], labelling m_1, threshold vertex v109; second square: theta ratio 0.79575, side 0.73450 rho, edges [84, 93, 101, 122]
+   backward: phi in [1.8967552, 1.8967571] (exact threshold, proved rho); carrier side 0.48377 rho, edges [5, 53, 87, 126], labelling m_1, threshold vertex v60; second square: theta ratio 0.75642, side 0.79360 rho, edges [84, 93, 118, 131]
+EXACT, lower end t_lo = 0.0000106 (polygon as printed in results/flooranat/run2/fold_run1best_arc_lo.poly):
+   t_lo: 139 vertices, inscribed squares 35, families 0, cyclic 23 (EXACT); rho in [21.531264622, 21.531266775] (PROVED); 109 s
+   forward: phi in [1.4224293, 1.4224294] (exact threshold, proved rho); carrier side 0.48377 rho, edges [5, 53, 87, 126], labelling m_1, threshold vertex v68; second square: theta ratio 0.79576, side 0.73450 rho, edges [84, 93, 101, 122]
+   backward: phi in [1.8967568, 1.8967570] (exact threshold, proved rho); carrier side 0.48377 rho, edges [5, 53, 87, 126], labelling m_1, threshold vertex v60; second square: theta ratio 0.75642, side 0.79360 rho, edges [84, 93, 118, 131]
+   t_lo verdict: no jump (exact: theta <= theta_start)
+EXACT, upper end t_hi = 0.0000107 (polygon as printed in results/flooranat/run2/fold_run1best_arc_hi.poly):
+   t_hi: 139 vertices, inscribed squares 37, families 0, cyclic 25 (EXACT); rho in [21.531240410, 21.531455722] (PROVED); 81 s
+   forward: phi in [2.9949659, 2.9949959] (exact threshold, proved rho); carrier side 2.11730 rho, edges [18, 36, 77, 111], labelling m_0, threshold vertex v78; second square: theta ratio 1.00000, side 2.11730 rho, edges [18, 37, 77, 111]
+   backward: phi in [2.9949659, 2.9949959] (exact threshold, proved rho); carrier side 2.11730 rho, edges [18, 36, 77, 111], labelling m_1, threshold vertex v78; second square: theta ratio 1.00000, side 2.11730 rho, edges [18, 37, 77, 111]
+   t_hi verdict: JUMPED (exact: theta^2 > 1.1025 theta_start^2); squares 37 against 35 at the start
+FOLD|run1_best|arc|0.0000106|0.0000107|start 139|1.4224446|0.48377|1.8967571|0.48377||lo 139|1.4224294|0.48377|1.8967570|0.48377||hi 139|2.9949959|2.11730|2.9949959|2.11730|
+(fields: name|pull|t_lo|t_hi|start n|phi_fwd upper end|carrier side/rho|phi_bwd upper end|carrier side/rho| ... the same for lo and hi)
+Not excluded: a jump inside (0, t_lo) that the floating scan missed; only the two ends are exact.

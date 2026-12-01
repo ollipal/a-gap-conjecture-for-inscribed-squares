@@ -1,0 +1,17 @@
+ROOM r9a  vertices 9  simple true  polygon 2.265344000,-0.452475000;2.862380000,-0.591783000;4.923459000,0.019267000;5.267243000,0.994939000;4.751589000,1.501168000;4.392329000,2.701319000;3.148560000,2.557381000;1.683479000,2.124065000;1.888037000,0.823895000
+  inscribed squares 1  sliding families 0  rho in [1.469037026, 1.469037172] (PROVED enclosure, eps 1/10000000)
+  g = rho PROVED (13 pieces, deepest bisection 3)
+  cyclic 1  cyclic of side >= rho/sqrt2: 1 (undecided 0)  largest cyclic / rho 1.414216  largest any / rho 1.414216  phi 2.1527/2.1527
+  #0 side/rho 1.414216 (BIG) cyclic side^2 = 202566360191616877220609495599611962855310078060184924541/46932161712581395556330714626245817721775120250000000000  edges [1, 4, 6, 8]
+     side^2 >= 2 rho^2 (exact, against the enclosure): PROVED   side/rho_lo 1.414215657
+     corner 0 on side 1 at 0.436658 (3.762366,-0.324963): angle(L, wall) 0.1438 deg (sin^2 = 6.302598e-6, exact rational), kappa 1.0034
+     corner 1 on side 4 at 0.000771 (4.751312,1.502094): angle(L, wall) 0.1433 deg (sin^2 = 6.251259e-6, exact rational), kappa 1.0001
+     corner 2 on side 6 at 0.153101 (2.924255,2.491040): angle(L, wall) 0.1429 deg (sin^2 = 6.216655e-6, exact rational), kappa 0.9992
+     corner 3 on side 8 at 0.125287 (1.935309,0.663983): angle(L, wall) 0.1434 deg (sin^2 = 6.267567e-6, exact rational), kappa 1.0033
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (builder: corridor at 5 degrees to the base of the triangle: simple (exact), 7 vertices, door width 0.1): PASS
+VALIDATION ALL PASS

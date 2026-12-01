@@ -1,0 +1,39 @@
+== scan_P.tsv  (doorcont scan 4390 1 5 3; doorcont scan 11390 100000 3 3)
+rows 14940 | odd number of squares 14939 even 1 | parity_ok (all three polygons odd, pure = room squares minus door squares) 14939
+no mixed square: 917 | a room has a door square and J has no mixed square: 917
+door squares odd in both rooms: 3749 of which without mixed square 0
+door squares odd in exactly one room: 7401 of which without mixed square 917
+door squares even in both rooms: 3790 of which without mixed square 0
+LEMMA  min over samples of (smallest mixed square)/min(w,etaA,etaB): 0.70864 (seed 108803)   with depths dA,dB instead: 0.74261    [claim: >= 0.70711]
+CONVEX min over samples of (smallest pure square)/(sqrt2 rho of its room): 1.00604 (seed 100814)   [claim: >= 1]
+THEOREM min over samples of (smallest square)/bound: 1.00217 (seed 108803)   [claim: >= 1]
+all rows: min S/w 0.48812 (seed 2950)  min S/g 1.45377 (seed 3983)  min (largest mixed)/w 0.06973 (seed 4195)
+blunt, eta >= w, rho >= w: 648 rows | no mixed square 0 | door square but no mixed square 0
+   min S/w 1.78619 (seed 763)  min S/g 1.85283 (seed 105840)  min (largest mixed)/w 1.31201 (seed 105393)  min (smallest mixed)/w 1.31201 (seed 105393)  min smallest/bound 1.85546
+
+== scan_general.tsv  (doorcont scan 10760 500000 3 2)
+rows 9982 | odd number of squares 9979 even 3 | parity_ok (all three polygons odd, pure = room squares minus door squares) 9979
+no mixed square: 1628 | a room has a door square and J has no mixed square: 1628
+door squares odd in both rooms: 2295 of which without mixed square 0
+door squares odd in exactly one room: 4976 of which without mixed square 1628
+door squares even in both rooms: 2711 of which without mixed square 0
+LEMMA  min over samples of (smallest mixed square)/min(w,etaA,etaB): 0.71523 (seed 501942)   with depths dA,dB instead: 0.74133    [claim: >= 0.70711]
+CONVEX min over samples of (smallest pure square)/(sqrt2 rho of its room): 1.00459 (seed 509484)   [claim: >= 1]
+THEOREM min over samples of (smallest square)/bound: 1.01149 (seed 501942)   [claim: >= 1]
+all rows: min S/w 0.03278 (seed 500884)  min S/g 1.45965 (seed 509664)  min (largest mixed)/w 0.0021 (seed 501484)
+blunt, eta >= w, rho >= w: 865 rows | no mixed square 3 | door square but no mixed square 3
+   min S/w 1.8974 (seed 509483)  min S/g 1.8974 (seed 509483)  min (largest mixed)/w 1.23245 (seed 509330)  min (smallest mixed)/w 1.19341 (seed 500007)  min smallest/bound 1.68774
+
+== hub_P.tsv  (doorcont hub 5000 1 3 1)
+rows 2703 | odd number of squares 2703 | parity_ok (J and rooms odd, pure = sum of room squares minus door squares) 2703
+no pure square: 442 | no non-pure square: 44
+LEMMA  min (smallest non-pure square)/min(shortest door, delta): 0.78188 (seed 4015)   [claim for rooms with (P): >= 0.70711]
+THEOREM min (smallest square)/bound: 1.10575 (seed 4015)   [claim: >= 1]
+min S/(shortest door): 1.10232 (seed 3979)   | delta >= door and rho >= door: 9 rows, min S/door 3.04064 (seed 3058)
+
+== hub_noP.tsv  (doorcont hub 2500 900000 3 0)
+rows 1841 | odd number of squares 1841 | parity_ok (J and rooms odd, pure = sum of room squares minus door squares) 1841
+no pure square: 704 | no non-pure square: 37
+LEMMA  min (smallest non-pure square)/min(shortest door, delta): 0.8176 (seed 900120)   [claim for rooms with (P): >= 0.70711]
+THEOREM min (smallest square)/bound: 1.15626 (seed 900120)   [claim: >= 1]
+min S/(shortest door): 0.90089 (seed 901536)   | delta >= door and rho >= door: 1 rows, min S/door 2.87838 (seed 902180)

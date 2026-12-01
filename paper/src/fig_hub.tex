@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=0.0094cm,y=0.0094cm,line join=round,baseline=(current bounding box.south)]
+\path[draw=curveC, line width=0.6pt, fill=black!5] (-244.921,2.261) -- (-167.151,0.113) -- (-12.884,-3.499) -- (-10.806,-1.744) -- (-9.168,-1.273) -- (-5.227,-3.755) -- (-316.736,-8.280) -- (-291.336,-136.867) -- (-235.571,-236.571) -- (-63.778,-232.374) -- (-1.893,-242.223) -- (0.629,-15.815) -- (4.471,-12.181) -- (7.649,-293.239) -- (187.698,-263.929) -- (225.733,-247.766) -- (238.961,-234.515) -- (238.061,-2.255) -- (212.425,-22.382) -- (174.148,-33.396) -- (15.602,-5.413) -- (1.883,7.122) -- (28.124,150.178) -- (22.574,183.361) -- (1.119,231.102) -- (2.838,236.223) -- (-53.850,300.720) -- (-182.618,313.436) -- (-239.350,243.111) -- (-402.925,250.948) -- cycle;
+\path[draw=rhoC, line width=0.9pt, fill=rhoC, fill opacity=0.13] (-124.777,148.042) circle (148.88);
+\node[rhoC, font=\scriptsize, align=center] at (-124.777,148.042) {largest disc\\$\rho=148.9$};
+\draw[hubC, line width=1.0pt] (-24,-24) rectangle (30,16);
+\node[hubC, font=\scriptsize, anchor=west] at (60,75) {hub, enlarged in (b)};
+\draw[hubC, line width=0.5pt] (58,70) -- (30,18);
+\node[font=\scriptsize] at (-95,-185) {room};
+\node[font=\scriptsize] at (120,-140) {room};
+\node[font=\scriptsize] at (-330,215) {room};
+\draw[looseC, line width=2.2pt, opacity=0.55, line join=round] (3.598,5.555) -- (15.602,-5.413) -- (174.148,-33.396) -- (212.425,-22.382) -- (238.061,-2.255) -- (238.961,-234.515) -- (225.733,-247.766) -- (187.698,-263.929) -- (7.649,-293.239) -- (4.471,-12.181) -- (0.629,-15.815) -- (-1.893,-242.223) -- (-63.778,-232.374) -- (-235.571,-236.571) -- (-291.336,-136.867) -- (-316.736,-8.280) -- (-5.227,-3.755);
+\draw[looseC, dashed, line width=0.9pt] (3.598,5.555) -- (-235.571,-236.571);
+\fill[looseC] (-235.571,-236.571) circle (1.8pt) node[below left, font=\scriptsize, inner sep=1pt] {$x$};
+\node[looseC, font=\scriptsize, fill=black!5, inner sep=1pt] at (-150,-70) {reach $340.3$};
+\node[font=\footnotesize, anchor=south west] at (-415,325) {(a) the whole polygon};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.150cm,y=0.150cm,line join=round,baseline=(current bounding box.south)]
+\begin{scope}
+\clip (-24,-24) rectangle (30,16);
+\path[draw=curveC, line width=0.7pt, fill=black!5] (-244.921,2.261) -- (-167.151,0.113) -- (-12.884,-3.499) -- (-10.806,-1.744) -- (-9.168,-1.273) -- (-5.227,-3.755) -- (-316.736,-8.280) -- (-291.336,-136.867) -- (-235.571,-236.571) -- (-63.778,-232.374) -- (-1.893,-242.223) -- (0.629,-15.815) -- (4.471,-12.181) -- (7.649,-293.239) -- (187.698,-263.929) -- (225.733,-247.766) -- (238.961,-234.515) -- (238.061,-2.255) -- (212.425,-22.382) -- (174.148,-33.396) -- (15.602,-5.413) -- (1.883,7.122) -- (28.124,150.178) -- (22.574,183.361) -- (1.119,231.102) -- (2.838,236.223) -- (-53.850,300.720) -- (-182.618,313.436) -- (-239.350,243.111) -- (-402.925,250.948) -- cycle;
+\path[draw=squareC, line width=1.0pt, fill=squareC, fill opacity=0.13] (-5.233,-3.751) -- (4.236,-12.403) -- (12.888,-2.933) -- (3.419,5.719) -- cycle;
+\draw[doorC, line width=2.2pt, dash pattern=on 4pt off 3pt] (4.471,-12.181) -- (12.905,-2.949);
+\draw[doorC, line width=2.2pt, dash pattern=on 4pt off 3pt] (-5.227,-3.755) -- (3.558,-13.044);
+\draw[doorC, line width=2.2pt, dash pattern=on 4pt off 3pt] (-5.227,-3.755) -- (3.424,5.713);
+\fill[doorC] (4.471,-12.181) circle (2pt);
+\fill[doorC] (12.905,-2.949) circle (2pt);
+\fill[doorC] (-5.227,-3.755) circle (2pt);
+\fill[doorC] (3.558,-13.044) circle (2pt);
+\fill[doorC] (-5.227,-3.755) circle (2pt);
+\fill[doorC] (3.424,5.713) circle (2pt);
+\end{scope}
+\draw[hubC, line width=1.0pt] (-24,-24) rectangle (30,16);
+\node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (13.088,-10.565) {12.50};
+\node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.234,-11.400) {12.79};
+\node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.301,3.979) {12.83};
+\fill[looseC] (3.598,5.555) circle (2.6pt) node[above right, font=\footnotesize, inner sep=2pt] {$a$};
+\fill[looseC] (-5.227,-3.755) circle (2.6pt) node[left, font=\footnotesize, inner sep=4pt] {$b$};
+\node[squareC, font=\footnotesize] at (3.8,-3.3) {12.83};
+\node[font=\scriptsize, text=black!60] at (24,2) {outside};
+% key
+\draw[doorC, line width=2.2pt, dash pattern=on 4pt off 3pt] (5,13) -- (9,13);
+\node[doorC, font=\scriptsize, anchor=west] at (9.6,13) {neck, with width};
+\path[draw=squareC, line width=1.0pt, fill=squareC, fill opacity=0.13] (5.8,9.2) rectangle (8.2,11.0);
+\node[squareC, font=\scriptsize, anchor=west] at (9.6,10.1) {largest square};
+\fill[looseC] (7,7.2) circle (2.6pt);
+\node[looseC, font=\scriptsize, anchor=west] at (9.6,7.2) {pair $a,b$ giving $T$};
+\node[font=\scriptsize] at (-18,11.5) {room};
+\node[font=\scriptsize] at (-18,-20) {room};
+\node[font=\scriptsize] at (24,-20) {room};
+\node[font=\footnotesize, anchor=south west] at (-24,16) {(b) the hub, enlarged};
+\end{tikzpicture}

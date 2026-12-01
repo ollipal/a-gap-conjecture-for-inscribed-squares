@@ -1,0 +1,38 @@
+armtest eval: 6 polygons, eps = 1/100, nu true
+ROW	name	n	squares	families	S	rho_lo	rho_hi	g_lo	g_hi	S/g_lo	S/g_hi	cyclic	phi+	phi-	Rf	Rb	verdict	nu_lo	nu_hi	S/nu_lo	S/nu_hi	error
+issue_quasi_prod_hub3_best: vertices 21  simple true
+  inscribed squares 1 (isolated)   sliding families 0   largest side S = 68749.591663840   (list complete)
+  sides: 68749.591664
+  rho in [226465.094257650, 226467.358908593]  (PROVED: witness and covering)
+  cyclic squares 1   phi+ 2.641822  phi- 2.767115  (max theta / rho_lo over the isolated cyclic squares)   (R) forward HOLDS (proved)   backward HOLDS (proved)
+  g in [24713.473277541, 24963.104320749]  PROVED (856 cells)   g/rho in [0.109126, 0.110229]   pair a=(-5717812.93591,6250557.93784) e7 b=(-5716294.68417,6225641.04620) e6
+  S/g in [2.754048, 2.781867]   S>=g PROVED
+  nu_(1/4) in [444643.535520170, 449134.884363808]  PROVED (588 cells)   diam/4 = 2496298.996078   S/nu in [0.153071, 0.154617]   pair a=(-5147278.3941,-817225.6646) b=(-5593390.1602,-869249.0877)
+ROW	issue_quasi_prod_hub3_best	21	1	0	68749.591663840	226465.094257650	226467.358908593	24713.473277541	24963.104320749	2.754048	2.781867	1	2.641822	2.767115	1	1	S>=g PROVED	444643.535520170	449134.884363808	0.153071	0.154617	
+arm_family_G1000000: vertices 16  simple true
+  inscribed squares 5 (isolated)   sliding families 0   largest side S = 68.965489385   (list complete)
+  sides: 68.965489 29.000093 28.999917 14.000012 10.381847
+  rho in [2999997.111112893, 3000027.111084004]  (PROVED: witness and covering)
+  cyclic squares 5   phi+ 3.333353  phi- 3.333357  (max theta / rho_lo over the isolated cyclic squares)   (R) forward HOLDS (proved)   backward HOLDS (proved)
+  g in [10.277996650, 10.381814798]  PROVED (588 cells)   g/rho in [0.000003, 0.000003]   pair a=(-5999961.00000,-2.00000) e2 b=(-5999961.00000,8.38181) e0
+  S/g in [6.642913, 6.710013]   S>=g PROVED
+  nu_(1/4) in [2728180.142461116, 2755737.517637491]  PROVED (390 cells)   diam/4 = 64588247.571193   S/nu in [0.000025, 0.000025]   pair a=(-187460140.1869,3000066.4127) b=(-187471075.6983,5755782.2327)
+ROW	arm_family_G1000000	16	5	0	68.965489385	2999997.111112893	3000027.111084004	10.277996650	10.381814798	6.642913	6.710013	5	3.333353	3.333357	1	1	S>=g PROVED	2728180.142461116	2755737.517637491	0.000025	0.000025	
+paloviita_P100: vertices 13  simple true
+  inscribed squares 1 (isolated)   sliding families 0   largest side S = 31.469394030   (list complete)
+  sides: 31.469394
+  rho in [300.881591797, 300.884600613]  (PROVED: witness and covering)
+  cyclic squares 1   phi+ 3.147140  phi- 3.145621  (max theta / rho_lo over the isolated cyclic squares)   (R) forward HOLDS (proved)   backward HOLDS (proved)
+  g in [1.231077284, 1.243512408]  PROVED (396 cells)   g/rho in [0.004092, 0.004133]   pair a=(4.75696,-316.87947) e5 b=(3.51345,-316.88159) e4
+  S/g in [25.306860, 25.562485]   S>=g PROVED
+  nu_(1/4) in [1.964640300, 1.984485152]  PROVED (396 cells)   diam/4 = 480.172951   S/nu in [15.857712, 16.017891]   pair a=(3.8194,-496.1723) b=(5.8039,-496.1607)
+ROW	paloviita_P100	13	1	0	31.469394030	300.881591797	300.884600613	1.231077284	1.243512408	25.306860	25.562485	1	3.147140	3.145621	1	1	S>=g PROVED	1.964640300	1.984485152	15.857712	16.017891	
+paloviita_P10000: vertices 13  simple true
+  inscribed squares 1 (isolated)   sliding families 0   largest side S = 30.489127989   (list complete)
+  sides: 30.489128
+  rho in [30000.838455200, 30001.138463585]  (PROVED: witness and covering)
+  cyclic squares 1   phi+ 3.073902  phi- 3.073895  (max theta / rho_lo over the isolated cyclic squares)   (R) forward HOLDS (proved)   backward HOLDS (proved)
+  g in [1.202436710, 1.214582535]  PROVED (374 cells)   g/rho in [0.000040, 0.000040]   pair a=(4.71472,-30017.13844) e5 b=(3.50014,-30017.13847) e4
+  S/g in [25.102558, 25.356119]   S>=g PROVED
+  nu_(1/4) in [1.914405862, 1.933743295]  PROVED (416 cells)   diam/4 = 47764.971643   S/nu in [15.766895, 15.926157]   pair a=(3.7963,-47780.9717) b=(5.7300,-47780.9716)
+ROW	paloviita_P10000	13	1	0	30.489127989	30000.838455200	30001.138463585	1.202436710	1.214582535	25.102558	25.356119	1	3.073902	3.073895	1	1	S>=g PROVED	1.914405862	1.933743295	15.766895	15.926157	

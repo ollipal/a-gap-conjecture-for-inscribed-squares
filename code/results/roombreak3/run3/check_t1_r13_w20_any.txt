@@ -1,0 +1,68 @@
+CHECK results/roombreak3/run3/t1_r13_w20a_f_c11_best.poly: 29 vertices; eps 1/10000000
+  polygon -3.491787000000,-0.720765000000;2.808848000000,-2.269804000000;3.714325000000,-0.962362000000;3.758602000000,0.520255000000;3.504727000000,0.755551000000;2.908503000000,0.953780000000;2.415555000000,1.188229000000;2.227872000000,1.353124000000;1.106740000000,1.349284000000;0.650638000000,0.200066000000;325316102770399103/500000000000000000,10003345110484591/50000000000000000;-0.528409000000,0.786741000000;0.312855000000,0.470544000000;0.650476000000,0.200227000000;0.657441000000,0.219006000000;0.727633000000,0.537305000000;0.733162000000,0.756255000000;0.804250000000,1.246859000000;0.674180000000,1.442200000000;-1.169858000000,2.356930000000;-1.977152000000,2.073502000000;-1.694019000000,1.644366000000;-1.178344000000,0.649819000000;-2.593955000000,1.286889000000;-1.184255000000,0.610544000000;8928611500271307/15625000000000000,331872934597179/1562500000000000;-1.390824000000,0.517926000000;-3.177491000000,0.852803000000;-3.567894000000,-0.007281000000
+  simple (exact): true
+  class test (walls of M, jambs on the open side, alpha strictly outside M, inside of M inside P; exact): passes
+  rho(M) in [1.604713614, 1.604713774]  rho(P) in [1.604713581, 1.604713742]  -> the enclosures overlap (rho(P) = rho(M) not excluded, not proved)
+  door width/rho 0.049950; width <= rho/10 (exact): true
+  corner 3 of the square of M (side 1.425130 rho) is on the door side at parameter 0.000005677; door [0.000002838, 0.038799088]; in the open door (exact): true
+  inscribed squares 53  sliding families 0 (list complete)
+  #0 CROSSED side/rho 1.541960  edges [0, 24, 18, 26]
+  #1 CROSSED side/rho 1.539990  edges [0, 25, 18, 26]
+  #2 cyclic  side/rho 1.425180  theta_f/rho 2.107340 (LARGE)  theta_b/rho 2.044190 (LARGE)  corners on M 3  edges [0, 1, 5, 13]
+  #3 cyclic  side/rho 1.425130  theta_f/rho 2.107170 (LARGE)  theta_b/rho 2.043940 (LARGE)  corners on M 3  edges [0, 1, 5, 10]
+  #4 CROSSED side/rho 1.345360  edges [0, 24, 20, 27]
+  #5 cyclic  side/rho 1.343440  theta_f/rho 2.098550 (LARGE)  theta_b/rho 2.305840 (LARGE)  corners on M 2  edges [0, 0, 10, 23]
+  #6 CROSSED side/rho 1.320230  edges [0, 25, 20, 27]
+  #7 CROSSED side/rho 1.168360  edges [0, 0, 24, 23]
+  #8 CROSSED side/rho 1.165970  edges [0, 0, 25, 23]
+  #9 CROSSED side/rho 0.958570  edges [18, 19, 26, 25]
+  #10 CROSSED side/rho 0.934080  edges [18, 19, 26, 24]
+  #11 cyclic  side/rho 0.921270  theta_f/rho 1.677530 (LARGE)  theta_b/rho 1.421110 (LARGE)  corners on M 1  edges [18, 19, 23, 25]
+  #12 cyclic  side/rho 0.920540  theta_f/rho 1.687280 (LARGE)  theta_b/rho 1.420870 (LARGE)  corners on M 1  edges [18, 19, 22, 25]
+  #13 cyclic  side/rho 0.886520  theta_f/rho 1.616700 (LARGE)  theta_b/rho 1.386110 (LARGE)  corners on M 0  edges [18, 19, 23, 24]
+  #14 cyclic  side/rho 0.885200  theta_f/rho 1.626250 (LARGE)  theta_b/rho 1.385850 (LARGE)  corners on M 0  edges [18, 19, 22, 24]
+  #15 cyclic  side/rho 0.843570  theta_f/rho 1.931620 (LARGE)  theta_b/rho 1.664220 (LARGE)  corners on M 1  edges [18, 18, 21, 25]
+  #16 cyclic  side/rho 0.829110  theta_f/rho 1.412140 (LARGE)  theta_b/rho 1.628250 (LARGE)  corners on M 1  edges [10, 18, 20, 26]
+  #17 cyclic  side/rho 0.824450  theta_f/rho 1.892940 (LARGE)  theta_b/rho 1.621010 (LARGE)  corners on M 0  edges [18, 18, 21, 24]
+  #18 cyclic  side/rho 0.823920  theta_f/rho 1.419310 (LARGE)  theta_b/rho 1.614190 (LARGE)  corners on M 1  edges [11, 18, 20, 26]
+  #19 cyclic  side/rho 0.701460  theta_f/rho 1.071060 (LARGE)  theta_b/rho 1.034570 (LARGE)  corners on M 2  edges [8, 8, 18, 10]
+  #20 CROSSED side/rho 0.700910  edges [8, 18, 10, 14]
+  #21 CROSSED side/rho 0.699500  edges [8, 18, 10, 25]
+  #22 CROSSED side/rho 0.699380  edges [8, 18, 10, 24]
+  #23 CROSSED side/rho 0.699080  edges [8, 18, 10, 12]
+  #24 cyclic  side/rho 0.699000  theta_f/rho 1.033950 (LARGE)  theta_b/rho 1.030940 (LARGE)  corners on M 1  edges [8, 18, 10, 10]
+  #25 cyclic  side/rho 0.698950  theta_f/rho 1.230530 (LARGE)  theta_b/rho 1.495620 (LARGE)  corners on M 0  edges [10, 18, 18, 21]
+  #26 cyclic  side/rho 0.696980  theta_f/rho 1.225510 (LARGE)  theta_b/rho 1.498320 (LARGE)  corners on M 0  edges [11, 18, 18, 21]
+  #27 CROSSED side/rho 0.695870  edges [8, 18, 11, 25]
+  #28 CROSSED side/rho 0.695370  edges [8, 18, 11, 24]
+  #29 cyclic  side/rho 0.692530  theta_f/rho 1.029980 (LARGE)  theta_b/rho 1.025790 (LARGE)  corners on M 1  edges [8, 18, 11, 10]
+  #30 CROSSED side/rho 0.691390  edges [8, 18, 11, 12]
+  #31 CROSSED side/rho 0.688440  edges [8, 18, 11, 14]
+  #32 cyclic  side/rho 0.688210  theta_f/rho 1.070360 (LARGE)  theta_b/rho 1.024820 (LARGE)  corners on M 2  edges [8, 8, 18, 11]
+  #33 CROSSED side/rho 0.257430  edges [21, 21, 22, 26]
+  #34 CROSSED side/rho 0.220490  edges [21, 22, 26, 22]
+  #35 CROSSED side/rho 0.207820  edges [21, 21, 23, 26]
+  #36 CROSSED side/rho 0.202030  edges [21, 22, 26, 23]
+  #37 CROSSED side/rho 0.190420  edges [21, 23, 26, 22]
+  #38 CROSSED side/rho 0.168760  edges [21, 23, 26, 23]
+  #39 CROSSED side/rho 0.157690  edges [11, 11, 24, 25]
+  #40 cyclic  side/rho 0.154750  theta_f/rho 1.627010 (LARGE)  theta_b/rho 1.653500 (LARGE)  corners on M 2  edges [10, 25, 25, 11]
+  #41 CROSSED side/rho 0.150810  edges [21, 22, 26, 25]
+  #42 CROSSED side/rho 0.150100  edges [10, 24, 24, 11]
+  #43 cyclic  side/rho 0.129250  theta_f/rho 1.712690 (LARGE)  theta_b/rho 1.748820 (LARGE)  corners on M 1  edges [10, 25, 24, 11]
+  #44 CROSSED side/rho 0.113680  edges [21, 23, 26, 25]
+  #45 cyclic  side/rho 0.053400  theta_f/rho 0.574270 (small)  theta_b/rho 0.576750 (small)  corners on M 0  edges [10, 10, 12, 11]
+  #46 CROSSED side/rho 0.036910  edges [21, 21, 22, 23]
+  #47 CROSSED side/rho 0.032450  edges [21, 22, 23, 22]
+  #48 cyclic  side/rho 0.000140  theta_f/rho 0.820650 (small)  theta_b/rho 0.820500 (small)  corners on M 1  edges [8, 13, 12, 10]
+  #49 cyclic  side/rho 0.000120  theta_f/rho 0.820640 (small)  theta_b/rho 0.820510 (small)  corners on M 2  edges [8, 8, 13, 12]
+  #50 cyclic  side/rho 0.000120  theta_f/rho 0.820650 (small)  theta_b/rho 0.820510 (small)  corners on M 1  edges [8, 13, 10, 10]
+  #51 cyclic  side/rho 0.000120  theta_f/rho 0.820640 (small)  theta_b/rho 0.820510 (small)  corners on M 2  edges [8, 8, 13, 10]
+  #52 cyclic  side/rho 0.000040  theta_f/rho 0.820520 (small)  theta_b/rho 0.820520 (small)  corners on M 0  edges [10, 10, 13, 12]
+  CARRIER forward: #2  side/rho 1.425180  threshold/rho 2.107340 (proved lower bound)  corners on walls of M 3  edges [0, 1, 5, 13]  corners (1.460425,-1.938288) (3.599287,-1.128468) (2.789467,1.010394) (0.650605,0.200574)
+  CARRIER backward: #5  side/rho 1.343440  threshold/rho 2.305840 (proved lower bound)  corners on walls of M 2  edges [0, 0, 10, 23]  corners (-3.073046,-0.823714) (-0.979527,-1.338415) (-0.464827,0.755103) (-2.558345,1.269804)
+  CARRIER both (largest min of the two thresholds): #5  side/rho 1.343440  threshold/rho 2.098550 (proved lower bound)  corners on walls of M 2  edges [0, 0, 10, 23]  corners (-3.073046,-0.823714) (-0.979527,-1.338415) (-0.464827,0.755103) (-2.558345,1.269804)
+  COUNT cyclic 25; of side >= rho/sqrt2 11 (undecided 0); rho-large forward 19 (undecided 0), backward 19 (undecided 0); large both ways (one square) 19
+ROW	name	n	squares	families	cyclic	cyc_big	cyc_big_undecided	cyc_big_4onM	large_f	large_b	large_f_undecided	large_b_undecided	phi_f (proved lower bound)	phi_b (proved lower bound)	carrier_side/rho	carrier_corners_on_M	rho_P/rho_M	door/rho	door_has_corner	class	P has a rho(P)-large cyclic square
+ROW	t1_r13_w20a_f_c11_best.poly	29	53	0	25	11	0	0	19	19	0	0	2.10734	2.30584	1.34344	2	1.0000000	0.04995	true	in class	holds
+  VERDICT: P has a rho(P)-large cyclic square in both directions: holds

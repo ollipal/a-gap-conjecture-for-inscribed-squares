@@ -1,0 +1,23 @@
+VALIDATION 1 (nonarrow_26b: 3 squares, 3 cyclic, 3 of side >= rho/sqrt2, largest/rho 1.0863, rho 1.2415473, phi 3.622/3.622, g = rho certified): got 3 squares, 3 cyclic, 3 big, largest/rho 1.0863, rho 1.2415473, phi 3.6220/3.6220, g = rho PROVED -> PASS
+VALIDATION 2 (triangle (0,0),(6,0),(2,3): 3 squares, sides^2 exactly 4, 8100/1849, 4212/961, rho = 1.2324081, g = rho NOT provable): got 3 squares, sides^2 ["4212/961", "8100/1849", "4"], rho 1.2324081, g = rho not proved -> PASS
+VALIDATION 3 (exact trace of the corner (10/3,2): along the ray from (0,0), other corners along their sides, sin^2 = 729/850): got sin^2 729/850, ray true, along true -> PASS
+VALIDATION 4 (pent2: 1 square, 1 big cyclic, side/rho 1.7248, g = rho): got 1 squares, 1 big cyclic, side/rho 1.7248, g = rho PROVED -> PASS
+VALIDATION 4 (hept1: 1 square, 1 big cyclic, side/rho 1.9478, g = rho): got 1 squares, 1 big cyclic, side/rho 1.9478, g = rho PROVED -> PASS
+VALIDATION 5 (convexity, exact: unit square 0 reflex vertices, L-shape 1): got (0, 0), (1, 0) -> PASS
+VALIDATION 6 (incentre enclosure of the triangle (0,0),(6,0),(2,3): one box round (2.3027756, 1.2324081)): got 1 box(es), [2.3027744, 2.3027773] x [1.2324071, 1.2324085] -> PASS
+VALIDATION 6b (4 x 2 rectangle, incentres = segment (1,1)-(3,1): one box containing the segment): PASS
+VALIDATION 7 (box in square, exact three states, expect [1, -1, 0, 1, -1]): got [1, -1, 0, 1, -1] -> PASS
+VALIDATION ALL PASS
+TABLE  eps 1/10000000.  Columns are exact unless marked; decimals are renderings.
+ROOM broken1  n 27  reflex vertices 9  straight 0  => NOT CONVEX  rho in [1.242149148, 1.242149272]  g = rho PROVED (94 pieces, depth 9)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [2.093904243, 2.093904479] x [0.835477256, 0.835478201]  (width/rho 1.90e-7, 7.61e-7; 4 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.087440695  side^2 < 2 rho^2 PROVED  edges [3, 8, 17, 21]  incentre box 0: OUTSIDE the closed square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 0 (exact)
+ROOM broken2  n 27  reflex vertices 10  straight 0  => NOT CONVEX  rho in [1.212784313, 1.212784434]  g = rho PROVED (69 pieces, depth 6)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [2.008799879, 2.008800250] x [0.943962752, 0.943962999]  (width/rho 3.06e-7, 2.04e-7; 4 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.328629370  side^2 < 2 rho^2 PROVED  edges [7, 12, 15, 19]  incentre box 0: OUTSIDE the closed square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 0 (exact)
+ROOM broken3  n 25  reflex vertices 10  straight 0  => NOT CONVEX  rho in [1.249279207, 1.249279332]  g = rho PROVED (65 pieces, depth 6)  squares 1 (families 0)  cyclic 1
+  incentre box 0: [2.105146561, 2.105147039] x [0.801008953, 0.801009671]  (width/rho 3.83e-7, 5.75e-7; 5 cells)  every incentre is in one of the 1 box(es) (PROVED)
+  square #0 cyclic side/rho 1.207676320  side^2 < 2 rho^2 PROVED  edges [2, 8, 14, 18]  incentre box 0: OUTSIDE the closed square (PROVED)
+  N_c0 (cyclic squares surrounding every point of box 0): 0 (exact)

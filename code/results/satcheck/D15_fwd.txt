@@ -1,0 +1,21 @@
+## D15 [fwd]  n = 15  squares 5 (cyclic 3, families 0)  labellings 12  r = 5441296.728105723 (r <= rho proved by bridgex), rho <= 5449467.419723812
+(K-min) labellings with threshold < rho_hi (treated as rho-small): 1, of which 0 have threshold in [r, rho_hi)
+(K-min) interior point c, exact depth >= 1.001001 r = 0.999500 rho_hi; chords through c have length >= 2 depth(c)
+(K-min) ARC sq1 lab0 (threshold 0.9582 r): b <= 0.6320 r = 0.3157 x 2 depth(c); b < 2 depth(c) along the arc: no closing side through c (certified); ends at sq2 lab3 (threshold 2.4293 r; another square; its square has no rho-small labelling); W_c start 0 end 0; reach <= 2.4301 r; type convex
+(K-min) squares with no rho-small labelling (rho-large, exact): 2; with a neighbouring pair of reach >= rho_hi (exact): 2
+(K-min)   sq0: side^2 = 82689011006995.812500 (exact rational with 121 digits) (side 1.671173 r), largest reach of a neighbouring pair 2.4285 rho_hi: NON-LOCAL (exact)
+(K-min)   sq2: side^2 = 3398600052594.007324 (exact rational with 113 digits) (side 0.338803 r), largest reach of a neighbouring pair 2.4342 rho_hi: NON-LOCAL (exact)
+(K-min) VERDICT: hypothesis CERTIFIED; rho-large squares 2
+bridgex: T = 1, B = 1; r-small labellings 1; arcs from r-small labellings leaving the small set: 1
+level 1: T = number of leaving arcs: each crosses the bridged graph once and NO other special trapezoid lies on a bridge (exact count)
+level-1 arcs (by start labelling): sq1 lab0, sq2 lab3; reach <= 2.4301 r
+round 1: cells 507  boxes 140239  excluded 59308  inside fat tubes of taken-in arcs 11065  left over 0
+round 1: left-over boxes: 0 recognised as taken-in arcs by a local tube, 0 undecided
+SATURATION: rounds 1; stable yes; other trapezoids in the raised region: none (certified); boxes 140239; fat tubes failed 2, smallest fat radius 1.3e-2
+FINAL LOOP: ADMISSIBLE by the pair test (Theorem nb:pair): no two arcs cover; reach <= 2.4301 r
+Theorem 7 data: interior point c of exact depth >= 1.0010 r; W_c at the ends of taken-in arcs: sq1 lab0: W = 0; sq2 lab3: W = 0
+  closing side b along taken-in arcs <= 0.6324 r; 2 depth(c) >= 2.0020 r: b < 2 depth(c) on every taken-in arc: no closing side passes through c (certified); W_c is constant on each of these arcs
+  bases x4x1 at the non-small square ends of taken-in arcs (exact): sq2 lab3 (threshold 2.4293 r): open base inside P
+  hypotheses of Theorem 7 at these squares: (W0) W = 0 at every end; (IE) all inside or all outside, none meeting P  [the bases realising L^sat elsewhere along the arcs are not examined]
+VERDICT: K* CERTIFIED (at radius r): true saturation computed and admissible
+time 0.2 s

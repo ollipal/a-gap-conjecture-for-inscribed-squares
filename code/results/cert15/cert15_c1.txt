@@ -1,0 +1,57 @@
+validation: cert15: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: winding number of the unit square, counterclockwise, about (1/2, 1/2): expected 1, got 1: PASS
+validation: winding number of the unit square, clockwise, about (1/2, 1/2): expected -1, got -1: PASS
+validation: winding number of the unit square about the outside point (2, 2): expected 0, got 0: PASS
+validation: NEGATIVE winding number of the unit square about (1, 1/2), a point ON the path: must be undecided: expected undecided, got undecided: PASS
+validation: winding number of the unit square about every point of the box [1/4, 3/4]^2 (inside): expected 1, got 1: PASS
+validation: NEGATIVE winding number about the box [1/2, 3/2] x [1/4, 3/4], which meets the side x = 1: must be undecided: expected undecided, got undecided: PASS
+validation: determinant of [[2,0,0,0],[0,3,0,0],[0,0,1,1],[0,0,1,2]] (= 2 * 3 * (2 - 1)): expected 6, got 6: PASS
+validation: determinant of a matrix with two equal rows: expected 0, got 0: PASS
+validation: system of the square on sides 0,1,1,2 of the triangle 3-4-5 (one isolated square, side 60/37): expected nonsingular, got nonsingular: PASS
+validation: NEGATIVE system of the squares on sides 0,1,2,3 of the unit square (a sliding family): must be singular: expected singular, got singular: PASS
+validation: interval product [1, 2] * [-1, 3] and difference [1, 2] - [-1, 3]: expected [-2, 6] [-2, 3], got [-2, 6] [-2, 3]: PASS
+validation: cert15: 17 of 17 cases PASS
+# cert15: exact check (cert59 with every labelling printed) (rational arithmetic throughout; decimals below are formatting only)
+vertices 15   simple true   twice signed area 1747680.903 (counterclockwise as given)
+inscribed squares 3   sliding families 0
+squares: all corners strictly inside their sides and all 4x4 systems nonsingular: true   (smallest distance of a corner parameter from 0 or 1: 5.859e-2)
+witness point (-1088.750350952, -238.225448608) inside P with exact depth^2 = 4461476468006220527293816379581369 / 45393767109217170227200000000
+inradius rho in [313.502631597, 313.503642309]   (lower: exact depth of the witness; upper: covering, 441 cells examined)
+every point of depth >= rho_lo (so every incentre) lies in the box x in [-1088.753616, -1088.742188], y in [-238.227081, -238.223816]  (10 cells of half-width 0.000977 kept; box 0.011429 x 0.003265)
+inscribed squares whose region contains the whole incentre box: 1
+
+## direction fwd: cyclic squares 3, labellings 12
+  sq0 (index 0 in this direction) lab0  side 523.758755 = 1.6707 rho  threshold 1703.904037 = 5.435055 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-863.397877, -517.552998)  x4 = (-1368.732237, -379.856162)
+  sq0 (index 0 in this direction) lab1  side 523.758755 = 1.6707 rho  threshold 959.153030 = 3.059474 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-725.701041, -12.218638)  x4 = (-863.397877, -517.552998)
+  sq0 (index 0 in this direction) lab2  side 523.758755 = 1.6707 rho  threshold 1296.481531 = 4.135473 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-1231.035401, 125.478198)  x4 = (-725.701041, -12.218638)
+  sq0 (index 0 in this direction) lab3  side 523.758755 = 1.6707 rho  threshold 1750.218103 = 5.582786 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-1368.732237, -379.856162)  x4 = (-1231.035401, 125.478198)
+  sq1 (index 1 in this direction) lab0  side 223.691956 = 0.7135 rho  threshold 1498.337483 = 4.779346 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 0   x1 = (-107.012792, -219.698524)  x4 = (-289.415868, -90.210265)
+  sq1 (index 1 in this direction) lab1  side 223.691956 = 0.7135 rho  threshold 1696.396874 = 5.411109 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (22.475466, -37.295449)  x4 = (-107.012792, -219.698524)
+  sq1 (index 1 in this direction) lab2  side 223.691956 = 0.7135 rho  threshold 1498.488019 = 4.779826 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-159.927609, 92.192810)  x4 = (22.475466, -37.295449)
+  sq1 (index 1 in this direction) lab3  side 223.691956 = 0.7135 rho  threshold 1401.150513 = 4.469342 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-289.415868, -90.210265)  x4 = (-159.927609, 92.192810)
+  sq2 (index 2 in this direction) lab0  side 180.947604 = 0.5772 rho  threshold 305.645443 = 0.974937 rho_lo  SMALL (threshold < rho_lo, exact)  W about the incentre box: 0   x1 = (-450.573448, 993.870095)  x4 = (-609.023096, 906.487348)
+  sq2 (index 2 in this direction) lab1  side 180.947604 = 0.5772 rho  threshold 1863.314387 = 5.943537 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-537.956196, 1152.319743)  x4 = (-450.573448, 993.870095)
+  sq2 (index 2 in this direction) lab2  side 180.947604 = 0.5772 rho  threshold 1722.902926 = 5.495657 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-696.405843, 1064.936996)  x4 = (-537.956196, 1152.319743)
+  sq2 (index 2 in this direction) lab3  side 180.947604 = 0.5772 rho  threshold 1610.076764 = 5.135768 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 1   x1 = (-609.023096, 906.487348)  x4 = (-696.405843, 1064.936996)
+  [fwd] rho-small labellings (exact): 1   undecided: 0   cyclic squares with no small labelling (rho-large, exact): 2 of 3
+
+## direction rev: cyclic squares 3, labellings 12
+  sq0 (index 0 in this direction) lab0  side 523.758755 = 1.6707 rho  threshold 1750.218103 = 5.582786 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-1368.732237, -379.856162)  x4 = (-863.397877, -517.552998)
+  sq0 (index 0 in this direction) lab1  side 523.758755 = 1.6707 rho  threshold 1296.481531 = 4.135473 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-1231.035401, 125.478198)  x4 = (-1368.732237, -379.856162)
+  sq0 (index 0 in this direction) lab2  side 523.758755 = 1.6707 rho  threshold 1181.697747 = 3.769339 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-725.701041, -12.218638)  x4 = (-1231.035401, 125.478198)
+  sq0 (index 0 in this direction) lab3  side 523.758755 = 1.6707 rho  threshold 1092.839315 = 3.485902 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-863.397877, -517.552998)  x4 = (-725.701041, -12.218638)
+  sq1 (index 1 in this direction) lab0  side 223.691956 = 0.7135 rho  threshold 1312.777204 = 4.187452 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: 0   x1 = (-289.415868, -90.210265)  x4 = (-107.012792, -219.698524)
+  sq1 (index 1 in this direction) lab1  side 223.691956 = 0.7135 rho  threshold 1498.488019 = 4.779826 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-159.927609, 92.192810)  x4 = (-289.415868, -90.210265)
+  sq1 (index 1 in this direction) lab2  side 223.691956 = 0.7135 rho  threshold 1696.396874 = 5.411109 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (22.475466, -37.295449)  x4 = (-159.927609, 92.192810)
+  sq1 (index 1 in this direction) lab3  side 223.691956 = 0.7135 rho  threshold 1611.061380 = 5.138909 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-107.012792, -219.698524)  x4 = (22.475466, -37.295449)
+  sq2 (index 2 in this direction) lab0  side 180.947604 = 0.5772 rho  threshold 266.144336 = 0.848938 rho_lo  SMALL (threshold < rho_lo, exact)  W about the incentre box: 0   x1 = (-609.023096, 906.487348)  x4 = (-450.573448, 993.870095)
+  sq2 (index 2 in this direction) lab1  side 180.947604 = 0.5772 rho  threshold 1722.902926 = 5.495657 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-696.405843, 1064.936996)  x4 = (-609.023096, 906.487348)
+  sq2 (index 2 in this direction) lab2  side 180.947604 = 0.5772 rho  threshold 1863.314387 = 5.943537 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-537.956196, 1152.319743)  x4 = (-696.405843, 1064.936996)
+  sq2 (index 2 in this direction) lab3  side 180.947604 = 0.5772 rho  threshold 1759.515047 = 5.612441 rho_lo  not small (threshold >= rho_hi, exact)  W about the incentre box: -1   x1 = (-450.573448, 993.870095)  x4 = (-537.956196, 1152.319743)
+  [rev] rho-small labellings (exact): 1   undecided: 0   cyclic squares with no small labelling (rho-large, exact): 2 of 3
