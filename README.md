@@ -1,5 +1,7 @@
 # A gap conjecture for inscribed squares
 
+[![DOI](https://zenodo.org/badge/github/1479731897.svg)](https://doi.org/10.5281/zenodo.24730428)
+
 Does every closed curve in the plane that does not cross itself contain four points that form
 a square? This is the inscribed square problem of Toeplitz (1911), still open for general
 curves. This repository holds a paper that proposes a conjecture implying it, proves it for
