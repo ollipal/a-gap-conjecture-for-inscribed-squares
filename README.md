@@ -9,9 +9,14 @@ several classes of curves, and contains the computations and formal proofs behin
 
 **📄 Paper: [paper/paper.pdf](paper/paper.pdf)**
 
-> **Disclaimer.** The author is a software developer, not a mathematician. Everything here,
-> including the statements, proofs, programs and the summary of the literature, was produced
-> and checked by AI systems. No mathematician has read it. Corrections are welcome. Please open an issue.
+> **Disclaimer.** I am a software developer, not a mathematician. The paper was produced very
+> quickly with the help of AI tools, which also produced and checked the statements, proofs,
+> programs and the summary of the literature. No mathematician has read it, and much of it goes
+> into mathematics I cannot fully follow, so I cannot vouch for all of it. I am making it public
+> because someone who can judge it might find ideas worth developing further, and because the
+> dead ends are recorded too, so that nobody needs to walk them again. The main part (about 50
+> pages, up to the references) is the paper proper. The appendices hold the details, the
+> computations and the routes that did not work. Corrections are welcome. Please open an issue.
 
 ## The conjecture
 
