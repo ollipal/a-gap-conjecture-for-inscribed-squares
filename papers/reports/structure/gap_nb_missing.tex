@@ -1,0 +1,551 @@
+% gap_nb_missing.tex -- moved from paper B (appendix): the open case as a problem on loops.
+\subsection{The open case as a problem on loops}\label{nb:missing}
+
+This subsection describes the curves that the theorem on no special trapezoid on a bridge of \cite{pB} and its variants
+leave out, with examples, states the open case as a problem on loops
+(Problem~\ref{nb:K}), and reduces that problem, for polygons in general
+position, to a finite condition (Proposition~\ref{nb:sat}).
+
+
+For a curve with $\gE<\rho$ and a radius $r\in(\gE,\rho]$, some disc $B(a,r)$
+centred on $J$ meets $J$ in several arcs. Two things can then happen. First
+exit may remain continuous: at two parallel walls closer than $r$ the curve
+leaves the disc along the wall on which it started. Then
+the theorem on no special trapezoid on a bridge of \cite{pB} applies, and the neck enters only through
+the lemma that an $r$-large square has side at least $\gEr{r}$ of \cite{pB}: the square may have two neighbouring corners on opposite
+sides of the neck, and one obtains side at least $\gEr{r}$ instead of $r$.
+Or first exit jumps: the curve touches the circle of radius $r$ about $p$ from
+inside and returns into the disc before leaving it. The pairs that fill such a
+jump are at distance at most $r$, in general less,
+and a special trapezoid may lie on them. For polygons in general position,
+the section on the parity law of \cite{pD} shows that an even number of special trapezoids on the
+bridges still gives an $r$-large square, at every radius $r<2\rho$. What
+remains open, for the earlier form $S\ge \gE$ of the gap conjecture \cite{pC}, is the case of polygons whose
+bridges carry an odd number of special trapezoids in both directions at every
+radius from $\rho$ to $2\rho$ (and, as long as the general position
+hypotheses of the section on the parity law of \cite{pD} are not shown to hold generically, the
+polygons that violate them). There are such polygons (the $15$-gon $D_{15}$
+below). For these the loop has to be changed; Problem~\ref{nb:K} below states
+what is needed. Section~\ref{sec:wind} then replaces the loop by a condition
+on finitely many arcs of special trapezoids, shows that neither that
+condition nor the loop of Problem~\ref{nb:K} exists for every polygon, and
+states what remains open in its simplest form (the problem on polygons without a $\rho$-large square there);
+the simplest case of that is the problem ``one room and one door'' of the report \cite{rRoutes}.
+
+\paragraph{Where the hypothesis fails: wedges.} Let two lines meet at an angle
+$\alpha<60^\circ$. For $d>0$ let $x_1,x_4$ be the points of the two lines at
+distance $d$ from the apex and $x_2,x_3$ the points at distance $d+a$, where
+\[
+a=\frac{2d\sin(\alpha/2)}{1-2\sin(\alpha/2)} .
+\]
+Then $|x_1x_2|=|x_3x_4|=a$, $|x_2x_3|=2(d+a)\sin(\alpha/2)=a$, the diagonals
+are equal by symmetry, and $|x_1x_4|=b=2d\sin(\alpha/2)$, so that
+\[
+\frac ba=1-2\sin\frac\alpha2<1 .
+\]
+If the curve runs along the first line away from the apex, round the wide end
+of the wedge, and back along the second line towards the apex, the points
+$x_1,x_2,x_3,x_4$ are in cyclic order and form a special trapezoid, for every
+$d$ for which they are on the curve. (This is consistent with
+the lemma on two lines of \cite{pB}, where the apex lies on the arc between $x_2$ and
+$x_3$.) A bridge whose jump point is on one wall of such a wedge and whose dip
+runs along the other wall carries the member of this family that starts at
+the jump point. This happens in $H(m)$, at the thin exterior wedges between
+the rooms.
+
+\paragraph{The examples.} Table~\ref{nb:anat} is a floating-point computation
+(program \file{bottleneck}, $4000$ sample points on each piece); its counts
+of jump points and of special trapezoids are not certified, except where the
+caption says that the count in rational arithmetic described below agrees.
+Table~\ref{nb:anat}
+gives, for seven polygons and $r=\rho$, the number of jump points, the number
+of special trapezoids on their bridges, and how many of the cyclic squares are $\rho$-large.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Polygon & $\gE/\rho$ & jump points & trapezoids on bridges & $\rho$-large squares\\
+\midrule
+rectangle $5\times1$ & $1$ & $0$ & $0$ & $2$ of $2$\\
+two rooms and a corridor ($12$-gon of \cite{conj}) & $0.612$ & $0$ & $0$ & $11$ of $11$\\
+two overlapping squares (the octagon above) & $0.424$ & $0$ & $0$ & $8$ of $8$\\
+L with a narrow leg & $0.433$ & $1$ & not generic & $4$ of $6$\\
+$P(40)$ & $0.0104$ & $7$ & $0$ & $1$ of $1$\\
+decimal $41$-gon from the search (\cite{pC}) & $0.762$ & $13$ & $0$ & $1$ of $3$\\
+$H(135)$ & $0.0343$ & $7$ & $2$ & $5$ of $7$\\
+\bottomrule
+\end{tabular}
+\caption{First exit at radius $\rho$, counterclockwise (floating point, unconfirmed).
+The theorem on no special trapezoid on a bridge of \cite{pB} applies when the fourth column is $0$; that this is so is
+computed, not proved. For $H(135)$ and the decimal $41$-gon the fourth column is
+confirmed by the count in rational arithmetic (program \file{bridgex}) at the
+floating-point value of $\rho$, with $r\le\rho$ certified; for $P(40)$ and the
+$12$-gon that count also gives $0$, but there $r\le\rho$ is not certified for the
+radius used. The L is the polygon with vertices $(0,0)$, $(4,0)$,
+$(4,4)$, $(3.5,4)$, $(3.5,3)$, $(0,3)$; it is not in general position: it has
+squares with corners at vertices of the polygon, a one-parameter family of
+inscribed squares,
+and an inscribed square with a corner at its jump point, which the
+floating-point search does not see and which is not a special trapezoid. It is
+listed for its jump only.}\label{nb:anat}
+\end{table}
+
+So a neck between two walls (the corridor, the two overlapping squares)
+produces no jump at any radius. The jumps of $P(40)$ are at its sharp vertices;
+its bridges, and those of the decimal $41$-gon, carry no special trapezoid: according
+to this computation the theorem on no special trapezoid on a bridge of \cite{pB} applies to both, and for $P(40)$ it
+returns the single inscribed square. In $H(135)$ the two special trapezoids are
+members of the wedge families of the two thin exterior wedges
+($\alpha=1.69^\circ$ and $1.34^\circ$, $b/a=0.9705$ and $0.9766$), with
+$a=29.18$ and $23.33$, where $\gE=13.83$; the hypothesis of the theorem on no special trapezoid on a bridge of \cite{pB}
+fails for it at $r=\rho$.
+
+In a scan of $172$ polygons with at most $45$ sides (polygons of the collection
+of the searches of version~1 \cite{v1} of \cite{pC}, and spirals, horns and zigzags built to be wild
+near a point), at $r=0.999\,\rho$ and in both directions, the special
+trapezoids on the bridges were counted in rational arithmetic (program
+\file{bridgex}, Table~\ref{tab:bridgex}). In $134$ polygons no bridge carries
+a special trapezoid in at least one of the two directions, so that the theorem on no special trapezoid on a bridge of \cite{pB} applies;
+$27$ others have an even number in some direction, among them two hub
+$16$-gons of a family other than $H(m)$, with two in each direction, like
+$H(135)$; $9$, which are $7$ distinct shapes, have an odd number in both
+directions; and $2$ are not in general position (the L of
+Table~\ref{nb:anat}, and a polygon in which the curve touches a circle
+tangentially at a candidate jump point) and are left undecided. All
+$172$ have an $r$-large cyclic square for this $r$, in both
+directions; the seven shapes of the third kind have between $2$ and $152$ of
+them. The relation $T(r)\equiv B(r)$ of the parity law of \cite{pD} holds in all $332$
+rows (polygon and direction) of the $166$ polygons whose list of squares is
+complete; the other six have one-parameter families of inscribed squares. These counts are
+exact up to the margins stated in the caption of Table~\ref{tab:bridgex}: the
+squares and what is said of them are decided by rational comparisons, and the
+special trapezoids are counted exactly at a rational point within $2^{-190}$ of
+each jump point, the passage to the jump point itself resting on those margins
+and not on an enclosure. Fourteen polygons of the lists with more than $45$
+sides were not computed. A floating-point count of the same scan
+finds no special trapezoid in $138$ polygons instead of $134$: it misses
+those of the two hub $16$-gons and loses one of their squares, and it never
+finds too many (Section~\ref{law:data}).
+
+\input{gap_bridgex}
+
+\paragraph{An observation in $H(135)$.} If the radius is raised beyond $\rho$,
+the jump point in the wedge whose opening is the neck that realises $\gE$ moves towards that neck,
+and the special trapezoid moves with it in the wedge family. When the jump
+point reaches the vertex at the neck, the trapezoid has $b=13.8317=\gE$ and
+$a=14.1627$; just beyond, there is no trapezoid, and a non-local inscribed
+square of side $14.1595=1.024\,\gE$, with two corners at the neck, has taken its
+place. At the wide end of the same family is a local inscribed square, of side
+$29.60$. The other wedge behaves in the same way (squares of side $17.52$ and
+$35.07$). So here the special trapezoid on the bridge is the trace, on the
+loop of first exits, of a family that joins a local square to a non-local
+square of side about $\gE$. This is an observation in one polygon, not a
+theorem; and neither of these squares is the largest one, of side $40.72$.
+
+\paragraph{The open statement.} All the data are consistent with the following,
+which by the lemma that an $r$-large square has side at least $\gEr{r}$ of \cite{pB} implies the earlier form $S\ge \gE$ of the gap conjecture \cite{pC}:
+\begin{quote}
+every simple polygon has a $\rho$-large cyclic square.
+\end{quote}
+This is proved when, at some radius
+$r$ with $\rho\le r<2\rho$ and in one direction, no bridge carries a special
+trapezoid (the theorem on no special trapezoid on a bridge of \cite{pB} with the remark that the square of the theorem on no special trapezoid on a bridge is $r$-large of \cite{pB} for $r=\rho$,
+the theorem on first exit at a radius above the inradius of \cite{pB} above it); when first exit at a continuous radius
+between $\rho$ and $2\rho$ does not jump (the theorem on a radius that varies along the curve of \cite{pB}); for polygons
+in general position when, at some such radius and in one direction, the
+bridges carry an even number of special trapezoids
+(the corollary on evenly many bridge trapezoids of \cite{pD}; in the generic examples of Table~\ref{nb:anat} the
+number of special trapezoids on the bridges and the number of squares that are
+not $\rho$-large have the same parity, which is the parity law of
+the section on the parity law of \cite{pD}); when some loop on or above the first exit meets
+the conditions of the theorem on loops above first exit of \cite{pB}; and when no arc of special trapezoids
+from a $\rho$-small marked square has a short base through the incentre
+(Corollary~\ref{wind:Kmin}). By the lemma that squares of side at least $r/\sqrt2$ are $r$-large of \cite{pB} it holds whenever some
+cyclic square has side at least $\rho/\sqrt2$, and by
+the corollary on an endpoint gap of at least $r/\sqrt2$ of \cite{pB} whenever $\gE\ge\rho/\sqrt2$; for $r=\rho$ it is
+enough that no bridge carries a special trapezoid of convex type
+(the remark that the region is the set below the first exit of \cite{pB}).
+
+Recall the least height
+$\mu(Q)=\min_i\max_{x\in T_i}|x-p_i|$ of a cyclic square $Q$
+(the definition of cyclic squares, heights and $r$-large squares of \cite{pB}; $\mu^+$ and $\mu^-$ for the two directions): $Q$ is $r$-large
+exactly when $\mu(Q)\ge r$. By the parity law the number of special
+trapezoids on the bridges at radius $r$ is even exactly when the number of
+squares with least height at least $r$ is odd. So what first exit at one
+radius can show is decided by the least heights of the squares one is looking
+for: for a polygon in general position at the radii used, it gives a
+$\rho$-large square if and only if in some direction the number of
+$\rho$-large squares is odd or some square has its least height in
+$[\rho,2\rho)$. A polygon with an even number
+of $\rho$-large squares in both directions and no least height between $\rho$ and
+$2\rho$ is left, and no count modulo two on these loops distinguishes it from
+a polygon without any $\rho$-large square. Such polygons exist.
+
+\paragraph{First exit at one radius does not suffice.} The following are
+computations in rational arithmetic (programs \file{bridgex} for the special
+trapezoids on bridges and \file{rlarge} for the squares and their
+least heights; results in \file{results/kstat}), with the reservation of
+Section~\ref{law:data}: the transfer of a count from a rational point near a
+jump point to the jump point rests on margins.
+\begin{itemize}
+\item \emph{A comb with three flared teeth} (inradius $0.5146$; $51$ cyclic
+squares). At $81$ equally spaced radii from $\rho$ to
+$1.995\,\rho$, in both directions, the bridges of the first exit carry $1$,
+$2$ or $3$ special trapezoids and never none: one up to about $1.06\,\rho$,
+where $48$ squares are $r$-large; two up to $1.32\,\rho$ ($47$ squares);
+three beyond ($46$ squares). So hypothesis \textup{(T)} of
+the theorem on first exit at a radius above the inradius of \cite{pB} fails at each of these radii in both directions; where
+the number of $r$-large squares is even, the parity law shows that it fails
+at every radius in general position, and in between this is known only at the
+radii computed. The corollary on evenly many bridge trapezoids of \cite{pD} does apply to the comb, at the radii
+between about $1.07\,\rho$ and $1.33\,\rho$, given the general position
+hypotheses there.
+\item \emph{The $15$-gon $D_{15}$} with vertices
+\begin{quote}\footnotesize\raggedright
+$(3961684,-3968026)$, $(5758602,-9042692)$, $(8030711,-15282331)$,
+$(10872687,-14463503)$, $(9666997,-15146041)$, $(9448073,-15288887)$,
+$(11225358,-14913795)$, $(11463219,-12966197)$, $(3893865,-1239119)$,
+$(1093717,4516602)$, $(-3727596,5620333)$, $(-11795028,-827505)$,
+$(-1517341,-7651861)$, $(-1212533,-7380722)$, $(1183803,-5169756)$,
+\end{quote}
+found by a search for this property. It has five inscribed squares, three of
+them cyclic, and no one-parameter family of inscribed squares; $\rho\in[5446744.0,\,5446744.6]$. The
+least heights of the three cyclic squares are $\mu^+=0.957\,\rho$, $2.427\,\rho$ and
+$2.753\,\rho$ counterclockwise and $\mu^-=0.909\,\rho$, $2.430\,\rho$ and
+$2.435\,\rho$ clockwise (computed from the exact squares; the comparisons
+with $\rho$ are certified, those with $2\rho$ hold with a difference of $0.4\,\rho$). So
+in each direction exactly two squares are
+$r$-large for every $r\in[\rho,2\rho)$, and by the parity law of \cite{pD} the bridges
+carry an odd number of special trapezoids at every such radius at which the
+general position hypotheses hold. The count in rational arithmetic gives
+exactly one, in both directions, at each of the $13$ radii
+$r/\rho=1$, $1.05$, $1.1$, $1.2,\dots,1.9$, $1.95$ and $1.99$ (and at $2.05$,
+$2.1$, $2.2$ and $2.28$, which the parity law of \cite{pD} does not cover). For
+this polygon neither the theorem on no special trapezoid on a bridge of \cite{pB}, nor the theorem on first exit at a radius above the inradius of \cite{pB}, nor
+the corollary on evenly many bridge trapezoids of \cite{pD} applies at any radius below $2\rho$, in either
+direction. Yet it has two $\rho$-large squares in each direction, of sides
+$1.67\,\rho$ and $0.34\,\rho$ (floating point, unconfirmed), both non-local; so the open statement and
+the earlier form $S\ge \gE$ of the gap conjecture \cite{pC} hold for it. Its cover radius is $2.31\,\rho$ and
+$2.13\,\rho$ in the two directions (floating point, unconfirmed), below the two large
+least heights: no first exit at one radius has arcs long enough to see these
+squares. In floating point (program \file{oddcase}) one family of special
+trapezoids crosses a bridge of the first exit at radius $\rho$ and ends at
+the smaller of the two $\rho$-large squares; the loop raised over it reaches
+$2.43\,\rho$ from its points, no two of its arcs cover the polygon, and the
+search finds no special trapezoid on or just above it.
+\end{itemize}
+In floating point, with least heights from the floating-point enumeration of
+squares: each of the $180$ polygons of a collection of $187$ that have an odd
+number of cyclic squares has, in some direction, an odd number of $\rho$-large
+squares ($167$ polygons) or a least height in $[\rho,2\rho)$ ($13$, among them
+the comb, the long-arm $16$-gon and nine spirals); but a search of $20$
+seconds from each of the $187$, towards polygons like $D_{15}$, reached $145$
+polygons with an odd number of cyclic squares, an even number of
+$\rho$-large ones and no least height in $[\rho,2\rho)$, in both directions
+(program \file{kstat}). So such polygons are easy to produce. For them the
+loop has to be changed, and the theorem on loops above first exit of \cite{pB} says what a changed loop must
+satisfy. The open case is therefore the following.
+
+\begin{problem}[Loops above first exit]\label{nb:K}
+Let $P$ be a simple polygon with inradius $\rho$. Is there, for $P$ or for a
+mirror image of $P$, a positively oriented parametrisation $\gamma$ and an upper
+semicontinuous function $L\colon S^1\to(0,1)$, with $L\ge\ell_\rho$, such that
+\begin{enumerate}
+\item no two of the arcs $\gamma([t,t+L(t)])$, $t\in S^1$, cover $P$, and
+\item for some $\varepsilon>0$ no special trapezoid lies above the graph of
+$L$ within $\varepsilon$ of it, in the sense of \textup{(c)} of
+the theorem on loops above first exit of \cite{pB}?
+\end{enumerate}
+The answer is not always yes: Proposition~\ref{ctr:fifteen} gives an
+explicit $15$-gon for which it is no (see the end of this subsection). This
+is not used in this report.
+\end{problem}
+
+By the pair criterion of \cite{pB}, (1) is the condition \textup{(b)} of
+the theorem on loops above first exit of \cite{pB} in a suitable parametrisation, and \textup{(a)} and
+\textup{(c)} do not depend on the parametrisation
+(part~(3) of the remark after the theorem on loops above first exit of \cite{pB}). So for a polygon for which the answer is yes,
+the theorem on general loops and the theorem on loops above first exit of \cite{pB} give a non-local inscribed square.
+A positive answer for every simple polygon would therefore give, with
+the theorem on general loops of \cite{pB}, the earlier form $S\ge \gE$ of the gap conjecture \cite{pC} for polygons, and by
+the reduction theorem of \cite{pC} an inscribed square on every Jordan curve. It
+must be presumed hard, and it may be false. By part~(2) of the remark after the theorem on loops above first exit of \cite{pB} it
+cannot fail through the size of the square. The condition~(1) is explicit and
+is not where the difficulty lies: it holds automatically for a loop whose
+arcs stay within a distance less than $2\rho$, or less than the cover radius,
+of their starting points (part~(4) of the corollary on arcs within $2\rho$ of their starting points of \cite{pB}, Remark~\ref{nb:cover}).
+The difficulty is~(2).
+
+A more special question is whether there is a radius $\rho\le r<2\rho$ at which the hypothesis
+\textup{(T)} of the theorem on first exit at a radius above the inradius of \cite{pB} holds; the comb shows that there need
+not be one, and $D_{15}$ that there need not even be one with an even number
+of special trapezoids on the bridges. For $D_{15}$ a loop of the kind asked
+for must contain, in one of its arcs, a whole arc $T_i$ of a $\rho$-large
+square (otherwise both $\rho$-large squares are outside the loop, and by
+the theorem on the count for a loop of \cite{pD} a loop with an even number of squares outside it
+carries a special trapezoid, if the count applies to it); so it must reach at
+least $2.42\,\rho$ from one of its points, beyond the cover radius as computed
+in floating point; the condition~(1) is then not automatic, though the raised
+loop described above satisfies it in floating point. The families of special trapezoids that a loop is forced to pass over
+(part~(1) of the remark after the theorem on loops above first exit of \cite{pB}) decide how far it must reach, and we have no bound
+on that.
+
+For a polygon outside the set $B_n$ of the theorem that general position is generic of \cite{pK} the question
+can be put in a form that a computation can decide. Fix such a polygon $P$, a
+positively oriented parametrisation $\gamma$ and with it the cylinder
+$S^1\times(0,1]$ of the points $(t,u)$, with the distance of
+part~(c) of the theorem on loops above first exit of \cite{pB}. Let $Z_0\subset S^1\times(0,1)$ be the set of the points
+$(x_1,\,x_4-x_1)$ of special trapezoids (of both types, as in
+Problem~\ref{nb:K}) and $\overline Z$ its closure in $S^1\times(0,1]$. In the
+side parameters the set $Z$ of special trapezoids is given, on each of the
+finitely many choices of sides for the four corners, by polynomial equations
+and inequalities; so it is semialgebraic and has finitely many connected
+components \cite{bcr}, and $\overline Z$, the closure of the union of their
+images, has finitely many connected components $K_1,\dots,K_m$. (The cylinder
+of another parametrisation is a homeomorphic image.) By
+part~(3) of the structure theorem for special trapezoids of \cite{pB} a sequence of special trapezoids with
+$x_4-x_1\to0$ cannot leave every compact set of cyclic quadruples, and it
+cannot stay in one, where $x_4-x_1$ is positive and continuous on the closed
+set $Z\cup\mathit{Sq}$; so
+\[
+u_0=\inf\{u:(t,u)\in Z_0\}>0 ,
+\]
+and $\overline Z\subset S^1\times[u_0,1]$ is compact. It consists of $Z_0$,
+of the points $(y_i,a_i)$ of the marked squares ($a_i$ the length of $T_i$),
+and of points with $u=1$, the limits of families that leave every compact
+set of cyclic quadruples ($t_4\to0$).
+
+For a compact set $K$ put $\mathrm{up}_K(t)=\max\{u:(t,u)\in K\}$, and
+$-\infty$ if there is no such $u$; this is upper semicontinuous. For a
+function $L$ write $\overline H_L=\{(t,u):0<u\le L(t)\}$; if $L$ is upper
+semicontinuous this set is closed in $S^1\times(0,1]$. Let $L_0=\ell^*$ be the
+upper semicontinuous envelope of the first exit $\ell_\rho$ at radius $\rho$
+(the lemma on first exit and bridges of \cite{pB}), and
+\[
+L_{j+1}=\max\bigl(L_j,\ \max\{\mathrm{up}_{K_i}:\ K_i\text{ meets }
+\overline H_{L_j}\}\bigr).
+\]
+Each $L_j$ is upper semicontinuous with values in $(0,1]$, and $L_j\le
+L_{j+1}$. The set of components used increases with $j$ and there are $m$ of
+them, so $L_j$ is the same for all $j\ge m$; call it $L^{\mathrm{sat}}$, the
+\emph{saturated loop}. Every connected piece of $\overline Z$ that touches the
+region on or below the loop is absorbed whole, and the loop is raised over it.
+By construction a component $K_i$ either lies in
+$\overline H_{L^{\mathrm{sat}}}$ (it was absorbed) or is disjoint from it.
+
+\begin{proposition}[Saturation]\label{nb:sat}
+Let $P$ be a simple $n$-gon, $n\ge5$, outside $B_n$ (that is, satisfying
+\textup{(Z1)--(Z3)} of the theorem that general position is generic of \cite{pK}), with a positively oriented parametrisation $\gamma$. There is an upper semicontinuous
+$L\colon S^1\to(0,1)$ with $L\ge\ell_\rho$ satisfying \textup{(1)} and
+\textup{(2)} of Problem~\ref{nb:K} for this $\gamma$ if and only if no two of
+the arcs $\gamma([t,t+L^{\mathrm{sat}}(t)])$, $t\in S^1$, cover $P$. In that
+case $L^{\mathrm{sat}}$ is such a function, and it is the smallest one.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be as in Problem~\ref{nb:K}, with $\varepsilon$ from (2). Being upper
+semicontinuous and at least $\ell_\rho$, it is at least the envelope
+$\ell^*=L_0$. We show $L\ge L_j$ by induction on $j$. Suppose $L\ge L_j$ and
+let $K_i$ meet $\overline H_{L_j}$; then $K_i$ meets $\overline H_L$. The set
+$K_i\cap\overline H_L$ is closed in $K_i$, since $\overline H_L$ is closed in
+$S^1\times(0,1]$. It is also open in $K_i$. Otherwise there are
+$z_k\in K_i\setminus\overline H_L$ converging to a point of $\overline H_L$.
+Take $k$ so large that $z_k$ is within $\varepsilon/2$ of $\overline H_L$. As
+$z_k\in\overline Z$ and the complement of $\overline H_L$ is open, there is a
+point $w=(x_1,\,x_4-x_1)\in Z_0$ of a special trapezoid within
+$\varepsilon/2$ of $z_k$ and outside $\overline H_L$. Then $x_4-x_1>L(x_1)$,
+and $w$ is within $\varepsilon$ of $\overline H_L$, which is the set $H_L$ of
+part~(c) of the theorem on loops above first exit of \cite{pB} because $L<1$; this contradicts (2). As $K_i$ is
+connected and meets $\overline H_L$, it lies in $\overline H_L$, that is,
+$\mathrm{up}_{K_i}\le L$. (In particular $K_i$ has no point with $u=1$.)
+Hence $L\ge L_{j+1}$. So $L\ge L^{\mathrm{sat}}$; the arcs
+$\gamma([t,t+L^{\mathrm{sat}}(t)])$ are contained in the arcs
+$\gamma([t,t+L(t)])$, and no two of them cover $P$.
+
+Conversely, suppose no two of the arcs of $L^{\mathrm{sat}}$ cover $P$, and
+put $L=L^{\mathrm{sat}}$. No arc $\gamma([t,t+L(t)])$ is all of $P$, so $L<1$
+everywhere; $L$ is upper semicontinuous, $L\ge\ell^*\ge\ell_\rho>0$, and (1)
+holds. For (2), let $K_i$ be a component that was not absorbed. It is compact,
+it lies in $S^1\times[u_0,1]$, and it is disjoint from the set
+$\overline H_L$, whose part with $u\ge u_0/2$ is compact; so its distance
+$d_i$ from that part is positive, and its distance from the rest of
+$\overline H_L$ is at least $u_0/2$. Let $\varepsilon>0$ be smaller than
+$u_0/2$ and than these finitely many $d_i$. Let $w=(x_1,\,x_4-x_1)$ be the
+point of a special trapezoid with $x_4-x_1>L(x_1)$. It lies in some component
+$K_i$, and this was not absorbed, since the absorbed components lie in
+$\overline H_L$. So $w$ is at distance more than $\varepsilon$ from
+$\overline H_L=H_L$, and (2) holds.
+\end{proof}
+
+\begin{corollary}\label{nb:satpar}
+Let $P$ and $\gamma$ be as in Proposition~\ref{nb:sat}, and suppose that no two
+arcs of $L=L^{\mathrm{sat}}$ cover $P$. Then the marked squares $(Q,i)$ with
+$a_i(Q)\le L(y_i)$ are even in number and belong to different squares, and the
+number of cyclic squares with $a_i>L(y_i)$ for all four $i$ is odd.
+Each of these is $\rho$-large and non-local.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{nb:sat}, $L$ satisfies \textup{(2)} with some
+$\varepsilon>0$. Let $l_k$ be the continuous functions of the proof of
+the theorem on loops above first exit of \cite{pB} for this $L$: $l_k\ge L+1/k$, $l_k\le\max L+1/k<1$ for
+large $k$, and for $k>2/\varepsilon$ with $\max L+2/k\le1$ no special
+trapezoid has $x_4=x_1+l_k(x_1)$ (the estimate of that proof uses only
+$L(s)+2/k\le1$, not $\sup L<1/2$). For each $t$,
+$l_k(t)\to L(t)$: given $\delta>0$ there is $\eta>0$ with $L(s)<L(t)+\delta$
+for $|s-t|<\eta$, and $L(s)-k|s-t|\le1-k\eta<L(t)$ for $|s-t|\ge\eta$ and $k$
+large. The marked squares are finitely many, by \textup{(Z3)}. So for $k$
+large a marked square with $a_i\le L(y_i)$ has $a_i<l_k(y_i)$, and one with
+$a_i>L(y_i)$ has $a_i>l_k(y_i)$: none is on the loop $l_k$, and those below it
+are those with $a_i\le L(y_i)$. Two of these cannot belong to one square: the
+arcs of $L$ at $y_i$ and $y_j$ would contain $T_i$ and $T_j$, which cover $P$
+(the lemma $T_i\cup T_j=J$ of \cite{pB}). The theorem on the count for a loop of \cite{pD}, for a loop with no special
+trapezoid on it, now gives that the number of marked squares below $l_k$ is
+even and the number of cyclic squares outside it is odd. Such a square has
+$a_i>L(y_i)\ge\ell_\rho(y_i)$ for all $i$; as in the proof of
+the theorem on loops above first exit of \cite{pB} it is $\rho$-large, and non-local by the lemma that an $r$-large square has side at least $\gEr{r}$ of \cite{pB}.
+\end{proof}
+
+If the problem is posed with special trapezoids of convex type only in (2),
+the same statements hold with $Z^{\mathrm{conv}}$ in place of $Z$, by the same
+proofs; the theorem on loops above first exit of \cite{pB} holds in that form, because its proof applies the
+theorem on general loops to a single loop and the theorem on general loops of \cite{pB} needs only
+the convex type excluded. The saturated loop of that problem is at most the
+one above.
+
+So for such a polygon and direction the answer is negative exactly when the
+saturation produces two arcs that cover $P$. This happens in particular when a
+family that is absorbed leaves every compact set, $x_4-x_1\to1$ (at an inscribed
+equilateral triangle or a vertex of angle less than $60^\circ$,
+the structure theorem for special trapezoids of \cite{pB}), and when two markings of one square are
+absorbed, since two arcs $T_i$, $T_j$ cover $P$. A closed family that winds once
+round the cylinder $S^1\times(0,1)$ does not by itself prevent a positive
+answer: either it stays above the saturated loop or the loop is raised over
+it.
+
+In floating point, with a program (\file{zset}) that follows the
+families numerically and is known to miss some in polygons with very
+different scales, the saturated loop was computed for $173$ polygons in both
+directions; of the $346$ runs $338$ finished, and in all of these no two arcs
+of the saturated loop cover the polygon, the largest reach of a saturated loop
+being $2.59\,\rho$.
+
+A second floating-point program (\file{kstar}),
+which follows each family through the special trapezoids on the bridges by
+continuation and measures by how much two arcs of the resulting loop fail to
+cover the polygon (the \emph{cover margin}, a fraction of the perimeter; the
+answer is negative when it is $0$), screened $375$ polygons with at most $45$
+sides and found none for which the answer is negative in either direction,
+the smallest cover margin being $0.41$; the spirals that the first program had left
+unresolved come out with a positive answer. Searches for a polygon with a
+negative answer, about $195\,000$ evaluations by annealing and by nearly
+greedy descent from hub polygons, reached a smallest cover margin of $0.25$, which
+was still falling when the runs ended and is therefore not a lower bound. All the
+weak points of this program lean towards missing a failure: its special
+trapezoids on bridges come from the floating-point search known to miss some,
+further families under the loop are looked for at sampled first corners only,
+and the squares are the floating-point list. These computations certify
+nothing.
+
+A program that follows
+the arcs from marked squares with certified arithmetic is described in
+Section~\ref{wind:data}; it does not compute the saturated loop, for the
+reason given there (the certified loops are lower bounds), and Section~\ref{sec:wind} shows that
+the saturated loop is not needed for the conclusion: a condition on the
+finitely many arcs that the program follows suffices
+(the corollary cited above). The answer to Problem~\ref{nb:K} is
+negative for some polygons: in the $15$-gon with a bad arc of
+Proposition~\ref{ctr:fifteen} an arc from a $\rho$-small marked square leaves
+every compact set, so the saturated loop has an arc that is all of the polygon, in both
+directions; that polygon has $\rho$-large squares all the same.
+Section~\ref{wind:sat} says what the two failures of the saturation through
+a single family require, and gives a class, defined
+by conditions on the whole saturation and verified for no polygon, in which
+the answer is positive.
+
+\paragraph{Computations for Problem~\ref{nb:K}.} The following is floating
+point throughout (program \file{oddcase}; results in
+\file{results/oddcase}), and it certifies nothing. In particular a count of
+zero special trapezoids is the kind of statement that a floating-point search
+gets wrong: the search of the same kind used for the scan above was shown, by
+the rational computation of Section~\ref{law:data}, to miss special trapezoids
+in some polygons, and never to find too many. The condition \textup{(b)} is
+checked by a numerical estimate of the smallest possible largest measure of a
+loop arc (``mass'' below; it must be less than $1/2$). By
+the pair criterion of \cite{pB} it would be enough to check that no two loop arcs cover
+the polygon.
+
+In the floating-point count of the scan, $34$ of the $172$ entries had
+a special trapezoid on a bridge at $0.999\,\rho$ in both directions ($25$ with
+an even number in some direction, $9$ with an odd number in both; some shapes
+occur under two names; the count in rational arithmetic adds two hub polygons
+to the $25$, and these were not included in what follows). For these $34$,
+first exit was computed at the radii $r/\rho=1.1$, $1.25$, $1.5$, $1.75$, $2$,
+$2.5$ and $3$, as far as $r<\diam/2$.
+\begin{itemize}
+\item For $33$ of the $34$ there is a direction and a radius among $1.5\,\rho$,
+$1.75\,\rho$ and $2\,\rho$ at which the search finds no special trapezoid on
+any bridge, an $r$-large square exists, and the mass is at most $0.145$. The
+first such radius is $2\rho$ for $25$ entries, $1.75\,\rho$ for $7$ and
+$1.5\,\rho$ for one. At $1.5\,\rho$ and $1.75\,\rho$
+the theorem on first exit at a radius above the inradius of \cite{pB} applies if the count of zero is right. The radius
+$2\rho$ itself is outside that theorem; for the $25$ entries whose first such
+radius is $2\rho$ the parametrisation rests on the numerical statement about
+the mass (in floating point the cover radius of every polygon of the
+collection exceeds $2\rho$).
+(One entry shows no trapezoid at $1.25\,\rho$ in one direction; its counts
+fail a parity check at other radii and we do not count it.)
+\item The exception is a comb with three flared teeth: the search finds $1$,
+$2$, $2$, $3$, $3$, $3$, $3$, $4$ special trapezoids on the bridges at the
+eight radii from $0.999\,\rho$ to $3\rho$, in both directions. The count in
+rational arithmetic reported above confirms that it has no radius between
+$\rho$ and $1.995\,\rho$, among the $81$ computed, without a special
+trapezoid on a bridge.
+\item At $2.5\,\rho$ and $3\rho$ some polygons have no $r$-large square at
+all ($2$ of $64$ and $6$ of $42$ runs), so a loop cannot be raised
+indefinitely; up to $2\rho$ every run has one.
+\end{itemize}
+For five shapes the special trapezoids above the first exit at radius $\rho$
+were followed from the bridges (Table~\ref{nb:raised}). In each resolved case
+the family through a bridge trapezoid leaves the bridge on one side only and
+ends, above the loop, at a non-local inscribed square; the loop raised
+over the family then meets no special trapezoid that the search finds, and its
+arcs have small mass. For the comb this is the only loop of the kind asked for
+in Problem~\ref{nb:K} that we found.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Polygon & directions & square at the end, side & reach & mass\\
+\midrule
+comb, three flared teeth & both & $1.083\,\gE$ & $2.6\,\rho$ & $0.032$\\
+long-arm $16$-gon & both & $1.571\,\gE$ & $1.99\,\rho$ & $0.0004$\\
+$H(135)$ & both & $1.267\,\gE$ and $1.024\,\gE$ & $1.95\,\rho$ & $0.054$\\
+$30$-gon, two nearly parallel walls & one & $1.001\,\gE$ & $1.99\,\rho$ & $0.046$\\
+spiral $27$-gon & both & $5.74\,\gE$ & $1.6\,\rho$ & $0.077$\\
+\bottomrule
+\end{tabular}
+\caption{Loops raised over the families of special trapezoids that cross the
+bridges of the first exit at radius $\rho$ (floating point; nothing here is
+certified). The third column is the side of the non-local inscribed square at
+which the family through a bridge trapezoid ends. ``Reach'' is the largest
+distance from $p$ of a point of a loop arc that starts at $p$. In the first four polygons the bridge
+trapezoids belong to wedge families, with $b/a=1-2\sin(\alpha/2)$ to four
+digits; in the spiral their corners lie on four different sides. The
+polygons are, in the files of the collection, \texttt{comb, 3 flared teeth},
+\file{quasi_prod_K2best_best}, $H(135)$ of \cite{pA},
+\file{widest_best_K2} and \file{g1_aispiral_alpha1}~\#1.}\label{nb:raised}
+\end{table}
+
+{\sloppy Not resolved: the other direction of the $30$-gon, whose two walls are parallel
+to within $0.01^\circ$, so that the wedge family is nearly a one-parameter family of inscribed squares; a second spiral $27$-gon (file name \file{d_spiral_0.6}\#1),
+where one of five families was followed in one direction and the other
+direction is inconsistent; and two spiral $45$-gons (file names
+\file{g1_aispiral_alpha1}~\#2 and
+\file{g1_aispiral_alpha0.5}\#2), where families were lost or, in one
+direction of the second, the computed set of families to pass over grew
+without stopping.\par} \noindent Whether that growth is real or an error of the program in
+linking the families we cannot say. These four are among the $33$ entries of
+the first item above. Three of the seven shapes with an odd number of bridge
+trapezoids in both directions are thin-wedge shapes like $H(135)$, with one
+bridge trapezoid each; the other four are spirals with between $1$ and $35$.

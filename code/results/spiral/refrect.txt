@@ -1,0 +1,351 @@
+=== VALIDATION (aborts on failure) ===
+  sin(1) enclosure [0.8414709848078927, 0.8414709848079003] known 0.8414709848078965 : ok
+  cos(1) enclosure [0.5403023058681355, 0.5403023058681435] known 0.5403023058681398 : ok
+  sin(100) enclosure [-0.5063656411098059, -0.5063656411097175] known -0.5063656411097588 : ok
+  exp(1) enclosure [2.7182818284590238, 2.7182818284590655] known 2.718281828459045 : ok
+  exp(-10) enclosure [0.000045399929762478464, 0.00004539992976249151] known 0.000045399929762484854 : ok
+  cos(pi/3) enclosure [0.49999999999999656, 0.5000000000000047] known 0.5 : ok
+  sin(pi/3) enclosure [0.8660254037844339, 0.8660254037844435] known 0.8660254037844386 : ok
+  cos(pi/6) enclosure [0.8660254037844343, 0.8660254037844428] known 0.8660254037844386 : ok
+  pw log spiral g(3) = e^(-1.5) enclosure [0.22313016014842518, 0.22313016014843415] known 0.22313016014842982 : ok
+  recip g(8) = 1/8 enclosure [0.12499999999999997, 0.12500000000000006] known 0.125 : ok
+  derivative refused on a box containing a kink, given on a smooth box: ok
+  level: 1/theta, u for theta = 60, h = 2 in [29.99999999999994, 30.00000000000006] contains 30: ok
+  exact rectangle, phi = 1 pi/2: residual encloses 0: true; with P1, P3 exchanged it excludes 0: n/a (square: the exchange is the clockwise square); side ratio = tan(phi/2): true
+  exact rectangle, phi = 1 pi/3: residual encloses 0: true; with P1, P3 exchanged it excludes 0: true; side ratio = tan(phi/2): true
+  exact rectangle, phi = 2 pi/3: residual encloses 0: true; with P1, P3 exchanged it excludes 0: true; side ratio = tan(phi/2): true
+  exact rectangle, phi = 1 pi/8: residual encloses 0: true; with P1, P3 exchanged it excludes 0: true; side ratio = tan(phi/2): true
+  exact rectangle, phi = 7 pi/8: residual encloses 0: true; with P1, P3 exchanged it excludes 0: true; side ratio = tan(phi/2): true
+  refmono E1 square, t0 in [78.0989105870584, 78.0989105873798] meets the refmono enclosure [78.09891058705857, 78.09891058737931]: true
+  refmono E1 square, t1 in [1478.6018482787836, 1478.601848279109] meets the refmono enclosure [1478.6018482787838, 1478.6018482791085]: true
+  refmono E1 square, t2 in [76.85316088028429, 76.85316088060632] meets the refmono enclosure [76.85316088028446, 76.85316088060587]: true
+  refmono E1 square, t3 in [39.777583024362194, 39.777583024683274] meets the refmono enclosure [39.777583024362364, 39.77758302468279]: true
+  NEGATIVE 1: box of radius 5e-9 around that square with t0 moved by 0.01: rejected (correct)
+  NEGATIVE 2: the same box tested for phi = pi/3: rejected (correct, it is a square)
+  NEGATIVE 3: same square with the opposite orientation: rejected (correct)
+  NEGATIVE 4: no-cliff test (phi = pi/2) on an interval containing a cliff: not certified (correct)
+  POSITIVE: no-cliff test (phi = pi/2) on e^(-theta/2), b = 1, [0, 5]: certified (pencil: (1 - e^(-pi/8))^2/2 = 0.0526 < e^(-7 pi/8) = 0.0640)
+  NEGATIVE 5: no-cliff test (phi = pi/2) on e^(-0.6 theta), b = 1: not certified (pencil: 0.0705 > 0.0370)
+  --- pipeline at phi = pi/2 (must reproduce refmono E1: a = 6, b = 223, the same square) ---
+
+=== VALIDATION RUN: phi = pi/2, g = 1/theta (refmono E1) ===
+  phi = 1 pi/2, q = 48/25, h = 2/1, delta0 = 1/25, theta = 60, L = 55
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.03872883017963126, 0.03872883017963785], delta0 in [0.03999999999999999, 0.040000000000000015]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.041666666666665846, 0.041666666666667414]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.039999999999999, 2.0400000000000014]
+  g(theta) in [0.01666666666666666, 0.016666666666666673]
+  u (g(u) = h g(theta)) in [29.999999999999932, 30.000000000000053];  P = theta - u in [29.999999999999943, 30.00000000000007]
+  (W1) g(theta + L) >= g(theta)/q                                certified  g(theta+L)/g(theta) in [0.5217391304347819, 0.5217391304347834]
+  (W2) L >= P + 19 pi/4 + phi/2                                  certified  P + 19 pi/4 + phi/2 in [45.707963267948884, 45.70796326794906]
+  a = 6 (least integer >= 1 with 2 pi a - pi/4 - phi/2 >= P: certified), A_F in [36.128315516282605, 36.128315516282655]
+  f = u + A_F >= theta                                           certified  f in [66.12831551628253, 66.12831551628273]
+  f < theta + 2 pi                                               certified  
+  z (g(z) = delta0 g(theta)) in [1499.9999999999966, 1500.0000000000025]
+  z > theta + L                                                  certified  
+  b = 223, B_S in [1398.7941290108547, 1398.7941290108563], s = z - B_S in [101.20587098914028, 101.20587098914781]
+  s in [theta + A_S + pi/4, theta + A_S + 9 pi/4), b >= 1 integer certified  theta + A_S + pi/4 in [99.26990816987237, 99.26990816987245]
+  s <= theta + L (proof of WR)                                   certified  
+  Theorem HR is checked at the f64 points f = 66.12831551628263, s = 101.20587098914405 with (a, b) = (6, 223):
+  f in F: g(f - A_F) + g(f + B_F) - 2 g(f) > 0                   certified  value/g in [0.2262163372357746, 0.22621633723578247]
+  s in S: 2 g(s) - g(s - A_S) - g(s + B_S) > 0                   certified  value/g in [0.1890900687849484, 0.18909006878495155]
+  s >= f + pi/2                                                  certified  
+  no cliff in [f, s - pi/2]                                      certified  1 pieces, least margin/g >= 2.333e-2
+  hypotheses: 14 certified, 0 undecided  => Theorem HR applies; now the rectangle itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -5.018e-3 / 3.308e-3
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-10): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 1 pi/2, P_j = r(t_j) e^(i t_j), with
+    t0 = m + beta in [78.09891058705838, 78.09891058737979]   g(t)/g in [0.7682565550369599, 0.7682565550401229]
+    t1 = psi_in   in [1478.6018482787838, 1478.601848279109]   g(t)/g in [0.040578875286698554, 0.04057887528670757]
+    t2 = m - beta in [76.85316088028429, 76.85316088060631]   g(t)/g in [0.7807095936263668, 0.7807095936296395]
+    t3 = psi_out  in [39.7775830243622, 39.77758302468326]   g(t)/g in [1.50838727337375, 1.5083872733859276]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.5271576011952588, 0.527157601821726], |P1P2|^2/g in [0.5271576011929906, 0.5271576018239774]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.0000000005951414937305428, 0.0000000005951328556133761], ratio in [0.9999999994036716, 1.0000000005963445], tan(phi/2) in [0.999999999999987, 1.0000000000000138]
+  m in (f + pi/4, s - pi/4)                                      certified  m in [77.4760357336713, 77.4760357339931]
+  beta in (0, pi/4)                                              certified  beta in [0.6228748532260365, 0.6228748535477496]
+  psi_out - (m - 2 pi a) in [0, phi/2)                           certified  in [0.0006591334466037323, 0.0006591340895027998]
+  (m + 2 pi b) - psi_in in [0, 3 pi/4 - phi/2]                   certified  in [0.024510955609684967, 0.02451095625769995]
+  all parameters in [u - phi/2, z + 3 pi/4 - phi/2] (Prop. WR)   certified  window contains [29.214601836602608, 1501.570796326791]
+  total: 22 certified, 0 undecided
+
+  pipeline at phi = pi/2: all certified, (a, b) = (6, 223), the four boxes meet the refmono enclosures: ok
+  NEGATIVE: logarithmic spiral g = e^(-0.01 theta), (q, h) = (3/2, 9/5): (W1), (W2) certified impossible at 100 of 100 points
+  NEGATIVE: logarithmic spiral g = e^(-0.2 theta), (q, h) = (3/2, 9/5): (W1), (W2) certified impossible at 100 of 100 points
+  NEGATIVE: logarithmic spiral g = e^(-2 theta), (q, h) = (3/2, 9/5): (W1), (W2) certified impossible at 100 of 100 points
+  WR on 1/theta, phi = 2 pi/3, (q, h) = (3/2, 9/5): certified false at theta = 287, true at 288 (exact threshold 18 (19 pi/4 + pi/3) = 287.46): ok
+=== VALIDATION PASSED ===
+
+=== CONSTANTS of the note (interval arithmetic) ===
+  squares, phi = pi/2, (q, h, delta0) = (48/25, 1961/1000, 1/25):
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.03872883017963126, 0.03872883017963785], delta0 in [0.03999999999999999, 0.040000000000000015]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.041666666666665846, 0.041666666666667414]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.000999999999999, 2.0010000000000012]
+    c = 1/20: e^0.65232 < q, e^0.6735 > h, hence q^c + h^(-c) - 2 >= 0.00003942345519059031 > 0: true
+  phi = 2 pi/3, (q, h, delta0) = (3/2, 9/5, 27/100); c = 1: q + 1/h = 3/2 + 5/9 = 37/18 > 2 (exact)
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.20955988548011031, 0.20955988548012722], delta0 in [0.2699999999999999, 0.27000000000000013]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.3333333333333323, 0.3333333333333342]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.069999999999999, 2.070000000000001]
+  phi = 4 pi/5 (144 degrees), (q, h, delta0) = (27/20, 153/100, 19/40); c = 1: q + 1/h = 27/20 + 100/153 = 6131/3060 > 2 (exact)
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.4693579452096873, 0.46935794520971175], delta0 in [0.4749999999999999, 0.47500000000000014]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.48148148148148046, 0.48148148148148234]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.004999999999999, 2.0050000000000012]
+  phi = 7 pi/8, (q, h, delta0) = (6/5, 34/25, 131/200):
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.6443160472261562, 0.6443160472261846], delta0 in [0.6549999999999998, 0.6550000000000002]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.6666666666666655, 0.6666666666666675]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.0149999999999992, 2.015000000000001]
+    c = 9/4: e^0.1823 < q, e^0.3076 > h, hence q^c + h^(-c) - 2 >= 0.007605365822202169 > 0: true
+  tau(0.8133 pi) in [0.28880694579771277, 0.28880694579772626] > sqrt(3)/6 in [0.2886751345948127, 0.288675134594813] > tau(0.8135 pi) in [0.2885076631235886, 0.28850766312360243]: true
+  (so 0.8133 pi < phi_+ < 0.8135 pi, i.e. 146.39 < phi_+ < 146.43 degrees; acute angle pi - phi_+ between 33.57 and 33.61 degrees)
+  2 sqrt3 t^2 - 12 t + sqrt3 at t = sqrt3 + sqrt10/2 in [-0.00000000000009059419880941279, 0.00000000000008792966355031241] (encloses 0: true)
+
+=== R1: phi = 2 pi/3 on g = 1/theta, Proposition WR ===
+  phi = 2 pi/3, q = 3/2, h = 9/5, delta0 = 27/100, theta = 300, L = 149.5
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.20955988548011031, 0.20955988548012722], delta0 in [0.2699999999999999, 0.27000000000000013]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.3333333333333323, 0.3333333333333342]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.069999999999999, 2.070000000000001]
+  g(theta) in [0.0033333333333333327, 0.0033333333333333344]
+  u (g(u) = h g(theta)) in [166.6666666666663, 166.66666666666697];  P = theta - u in [133.333333333333, 133.33333333333374]
+  (W1) g(theta + L) >= g(theta)/q                                certified  g(theta+L)/g(theta) in [0.667408231368186, 0.6674082313681876]
+  (W2) L >= P + 19 pi/4 + phi/2                                  certified  P + 19 pi/4 + phi/2 in [149.30309598908107, 149.30309598908192]
+  a = 22 (least integer >= 1 with 2 pi a - pi/4 - phi/2 >= P: certified), A_F in [136.39748104335675, 136.39748104335695]
+  f = u + A_F >= theta                                           certified  f in [303.06414771002295, 303.064147710024]
+  f < theta + 2 pi                                               certified  
+  z (g(z) = delta0 g(theta)) in [1111.1111111111086, 1111.1111111111131]
+  z > theta + L                                                  certified  
+  b = 107, B_S in [670.2064327658222, 670.206432765823], s = z - B_S in [440.9046783452855, 440.90467834529096]
+  s in [theta + A_S + pi/4, theta + A_S + 9 pi/4), b >= 1 integer certified  theta + A_S + pi/4 in [439.80087308474566, 439.800873084746]
+  s <= theta + L (proof of WR)                                   certified  
+  Theorem HR is checked at the f64 points f = 303.06414771002346, s = 440.90467834528823 with (a, b) = (22, 107):
+  f in F: g(f - A_F) + g(f + B_F) - 2 g(f) > 0                   certified  value/g in [0.12755081488739414, 0.12755081488740058]
+  s in S: 2 g(s) - g(s - A_S) - g(s + B_S) > 0                   certified  value/g in [0.09709629773430414, 0.09709629773430786]
+  s >= f + pi/2                                                  certified  
+  no cliff in [f, s - pi/2]                                      certified  1 pieces, least margin/g >= 6.822e-2
+  hypotheses: 14 certified, 0 undecided  => Theorem HR applies; now the rectangle itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -4.743e-4 / 3.342e-4
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-9): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 2 pi/3, P_j = r(t_j) e^(i t_j), with
+    t0 = m + beta in [347.9766895245639, 347.976689530025]   g(t)/g in [0.86212671430715, 0.8621267143206817]
+    t1 = psi_in   in [1019.4755463368451, 1019.4755463423149]   g(t)/g in [0.29426895139990633, 0.29426895140148585]
+    t2 = m - beta in [347.1106353098825, 347.1106353153493]   g(t)/g in [0.864277753193734, 0.8642777532073475]
+    t3 = psi_out  in [209.47738298549288, 209.47738299095477]   g(t)/g in [1.4321355160950893, 1.4321355161324334]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.45598196259926665, 0.4559819747309837], |P1P2|^2/g in [0.15199398604711048, 0.15199399306294717]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.000000018182463115710864, 0.000000018181895988045775], ratio in [1.7320507760610684, 1.732050839076834], tan(phi/2) in [1.7320508075688488, 1.7320508075689018]
+  m in (f + pi/4, s - pi/4)                                      certified  m in [347.54366241722306, 347.5436624226873]
+  beta in (0, pi/4)                                              certified  beta in [0.4330271046072765, 0.43302711007123684]
+  psi_out - (m - 2 pi a) in [0, phi/2)                           certified  in [0.1637973207564016, 0.1637973316826731]
+  (m + 2 pi b) - psi_in in [0, 3 pi/4 - phi/2]                   certified  in [0.3689439431236678, 0.36894395405818164]
+  all parameters in [u - phi/2, z + 3 pi/4 - phi/2] (Prop. WR)   certified  window contains [165.6194691154704, 1112.4201080501039]
+  total: 22 certified, 0 undecided
+
+  R2 staircase: flats start at [0.0, 24.25, 68.875, 151.25, 303.5]
+
+=== R2: phi = 2 pi/3 on a staircase (drops by 1.822), theta = start of flat 1, Proposition WR ===
+  phi = 2 pi/3, q = 3/2, h = 9/5, delta0 = 27/100, theta = 24.25, L = 44
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.20955988548011031, 0.20955988548012722], delta0 in [0.2699999999999999, 0.27000000000000013]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.3333333333333323, 0.3333333333333342]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.069999999999999, 2.070000000000001]
+  g(theta) in [0.5220457767610112, 0.5220457767610205]
+  u (g(u) = h g(theta)) in [24.005088889624094, 24.005088889624144];  P = theta - u in [0.24491111037585608, 0.24491111037590588]
+  (W1) g(theta + L) >= g(theta)/q                                certified  g(theta+L)/g(theta) in [0.9516314373528537, 0.9516314373528887]
+  (W2) L >= P + 19 pi/4 + phi/2                                  certified  P + 19 pi/4 + phi/2 in [16.21467376612396, 16.214673766124037]
+  a = 1 (least integer >= 1 with 2 pi a - pi/4 - phi/2 >= P: certified), A_F in [4.450589592585536, 4.450589592585545]
+  f = u + A_F >= theta                                           certified  f in [28.455678482209628, 28.45567848220969]
+  f < theta + 2 pi                                               certified  
+  z (g(z) = delta0 g(theta)) in [179.62329275045425, 179.62329275082215]
+  z > theta + L                                                  certified  
+  b = 23, B_S in [142.4188669627372, 142.4188669627374], s = z - B_S in [37.204425787716836, 37.20442578808494]
+  s in [theta + A_S + pi/4, theta + A_S + 9 pi/4), b >= 1 integer certified  theta + A_S + pi/4 in [32.10398163397447, 32.1039816339745]
+  s <= theta + L (proof of WR)                                   certified  
+  Theorem HR is checked at the f64 points f = 28.45567848220966, s = 37.20442578790089 with (a, b) = (1, 23):
+  f in F: g(f - A_F) + g(f + B_F) - 2 g(f) > 0                   certified  value/g in [0.07997692385842561, 0.07997692385854833]
+  s in S: 2 g(s) - g(s - A_S) - g(s + B_S) > 0                   certified  value/g in [0.7076289460582075, 0.7076289460582873]
+  s >= f + pi/2                                                  certified  
+  no cliff in [f, s - pi/2]                                      certified  1 pieces, least margin/g >= 1.349e-1
+  hypotheses: 14 certified, 0 undecided  => Theorem HR applies; now the rectangle itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -5.594e-2 / 3.705e-1
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-12): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 2 pi/3, P_j = r(t_j) e^(i t_j), with
+    t0 = m + beta in [30.624132615902678, 30.62413261590333]   g(t)/g in [0.9928436085404793, 0.9928436085405159]
+    t1 = psi_in   in [174.16086337455224, 174.16086337455457]   g(t)/g in [0.2704855861099526, 0.27048558610996964]
+    t2 = m - beta in [29.6257033773666, 29.625703377367746]   g(t)/g in [0.9939611768671264, 0.9939611768671635]
+    t3 = psi_out  in [24.024924167773076, 24.024924167773484]   g(t)/g in [1.7163191992968194, 1.7163191992985452]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.6830287608987641, 0.6830287609030153], |P1P2|^2/g in [0.22767625363208768, 0.22767625363516633]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.0000000000049145263827661035, 0.000000000004909335705617915], ratio in [1.7320508075603533, 1.7320508075774232], tan(phi/2) in [1.7320508075688488, 1.7320508075689018]
+  m in (f + pi/4, s - pi/4)                                      certified  m in [30.12491799663463, 30.124917996635553]
+  beta in (0, pi/4)                                              certified  beta in [0.49921461926746585, 0.4992146192683651]
+  psi_out - (m - 2 pi a) in [0, phi/2)                           certified  in [0.18319147831710578, 0.1831914783184452]
+  (m + 2 pi b) - psi_in in [0, 3 pi/4 - phi/2]                   certified  in [0.4773166872104752, 0.4773166872138859]
+  all parameters in [u - phi/2, z + 3 pi/4 - phi/2] (Prop. WR)   certified  window contains [22.95789133842755, 180.93228968944993]
+  total: 22 certified, 0 undecided
+
+=== R3: phi = 7 pi/8 on g = 1/theta, Theorem HR directly, (a, b) = (3, 4), f = 60, s = 260 ===
+  phi = 7 pi/8
+  normalisation: g = g(f) in [0.01666666666666666, 0.016666666666666673]
+  Theorem HR is checked at the f64 points f = 60, s = 260 with (a, b) = (3, 4):
+  f in F: g(f - A_F) + g(f + B_F) - 2 g(f) > 0                   certified  value/g in [0.08369124828262041, 0.0836912482826268]
+  s in S: 2 g(s) - g(s - A_S) - g(s + B_S) > 0                   certified  value/g in [0.00017754436753765119, 0.00017754436753851017]
+  s >= f + pi/2                                                  certified  
+  no cliff in [f, s - pi/2]                                      certified  9 pieces, least margin/g >= 8.768e-3
+  hypotheses: 4 certified, 0 undecided  => Theorem HR applies; now the rectangle itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -2.448e-3 / 3.884e-5
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-8): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 7 pi/8, P_j = r(t_j) e^(i t_j), with
+    t0 = m + beta in [149.11680114155726, 149.1168011625992]   g(t)/g in [0.40236914641546695, 0.4023691464722462]
+    t1 = psi_in   in [173.86187225965423, 173.86187228075414]   g(t)/g in [0.34510154073983085, 0.3451015407817131]
+    t2 = m - beta in [148.7291935154896, 148.72919353658534]   g(t)/g in [0.40341777275381224, 0.4034177728110337]
+    t3 = psi_out  in [130.24073000754984, 130.24073002859654]   g(t)/g in [0.4606853784282839, 0.4606853785027307]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.057502015774990096, 0.057502032534116475], |P1P2|^2/g in [0.0022751308856651894, 0.002275134228366108]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.00000044007970504107464, 0.0000004400792617762526], ratio in [5.027337279234722, 5.027341705018565], tan(phi/2) in [5.027339492125739, 5.027339492125967]
+  m in (f + pi/4, s - pi/4)                                      certified  m in [148.92299732852334, 148.92299734959235]
+  beta in (0, pi/4)                                              certified  beta in [0.19380380248595933, 0.19380382355478798]
+  psi_out - (m - 2 pi a) in [0, phi/2)                           certified  in [0.16728857949621553, 0.16728862161201621]
+  (m + 2 pi b) - psi_in in [0, 3 pi/4 - phi/2]                   certified  in [0.19386627648751184, 0.19386631865648954]
+  total: 11 certified, 0 undecided
+
+  R4 staircase: flats start at [0.0, 24.25, 60.5, 114.75, 196.0]
+
+=== R4: phi = 7 pi/8 on a staircase (drops by 1.377), theta = start of flat 1, Proposition WR ===
+  phi = 7 pi/8, q = 6/5, h = 34/25, delta0 = 131/200, theta = 24.25, L = 35.5
+  (P1) (S - C x)^2 < delta0, x = q^(-1/2)                        certified  (S - C x)^2 in [0.6443160472261562, 0.6443160472261846], delta0 in [0.6549999999999998, 0.6550000000000002]
+  (P2) 1 + delta0 < 2/q                                          certified  2/q - 1 in [0.6666666666666655, 0.6666666666666675]
+  (P3) h + delta0 > 2                                            certified  h + delta0 in [2.0149999999999992, 2.015000000000001]
+  g(theta) in [0.7117703227626065, 0.7117703227626129]
+  u (g(u) = h g(theta)) in [24.009777578321884, 24.009777578321934];  P = theta - u in [0.24022242167806593, 0.24022242167811572]
+  (W1) g(theta + L) >= g(theta)/q                                certified  g(theta+L)/g(theta) in [0.9804709885358065, 0.9804709885358247]
+  (W2) L >= P + 19 pi/4 + phi/2                                  certified  P + 19 pi/4 + phi/2 in [16.537234312175105, 16.537234312175183]
+  a = 1 (least integer >= 1 with 2 pi a - pi/4 - phi/2 >= P: certified), A_F in [4.123340357836598, 4.123340357836608]
+  f = u + A_F >= theta                                           certified  f in [28.13311793615848, 28.133117936158545]
+  f < theta + 2 pi                                               certified  
+  z (g(z) = delta0 g(theta)) in [114.54931253386465, 114.54931253386488]
+  z > theta + L                                                  certified  
+  b = 13, B_S in [79.91426312569033, 79.91426312569041], s = z - B_S in [34.63504940817423, 34.63504940817456]
+  s in [theta + A_S + pi/4, theta + A_S + 9 pi/4), b >= 1 integer certified  theta + A_S + pi/4 in [32.10398163397447, 32.1039816339745]
+  s <= theta + L (proof of WR)                                   certified  
+  Theorem HR is checked at the f64 points f = 28.133117936158513, s = 34.635049408174396 with (a, b) = (1, 13):
+  f in F: g(f - A_F) + g(f + B_F) - 2 g(f) > 0                   certified  value/g in [0.06299475326047468, 0.06299475326054643]
+  s in S: 2 g(s) - g(s - A_S) - g(s + B_S) > 0                   certified  value/g in [0.3353350638456331, 0.33533506384577205]
+  s >= f + pi/2                                                  certified  
+  no cliff in [f, s - pi/2]                                      certified  1 pieces, least margin/g >= 3.846e-2
+  hypotheses: 14 certified, 0 undecided  => Theorem HR applies; now the rectangle itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -5.856e-2 / 2.678e-1
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-12): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 7 pi/8, P_j = r(t_j) e^(i t_j), with
+    t0 = m + beta in [30.420728351288737, 30.420728351289664]   g(t)/g in [0.9965776870907871, 0.9965776870908059]
+    t1 = psi_in   in [111.15264600326233, 111.15264600326712]   g(t)/g in [0.6985418141772161, 0.6985418141772367]
+    t2 = m - beta in [29.52199369473924, 29.521993694743024]   g(t)/g in [0.9970753996143784, 0.997075399614399]
+    t3 = psi_out  in [24.04797139359945, 24.047971393600243]   g(t)/g in [1.2951112725272906, 1.295111272528625]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.7237667716982675, 0.7237667717077023], |P1P2|^2/g in [0.028636650102565605, 0.02863665010549215]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.000000000028759632066198593, 0.000000000028742102141279348], ratio in [5.027339491981027, 5.027339492270636], tan(phi/2) in [5.027339492125739, 5.027339492125967]
+  m in (f + pi/4, s - pi/4)                                      certified  m in [29.97136102301398, 29.971361023016357]
+  beta in (0, pi/4)                                              certified  beta in [0.44936732827285636, 0.4493673282752122]
+  psi_out - (m - 2 pi a) in [0, phi/2)                           certified  in [0.35979567776267624, 0.359795677765856]
+  (m + 2 pi b) - psi_in in [0, 3 pi/4 - phi/2]                   certified  in [0.5001240130814607, 0.50012401308868]
+  all parameters in [u - phi/2, z + 3 pi/4 - phi/2] (Prop. WR)   certified  window contains [22.635330792376404, 115.53106023811142]
+  total: 22 certified, 0 undecided
+
+=== SUMMARY of the runs by a theorem of the note ===
+  R1-R4 fully certified: true
+
+=== OTHER CHIRALITY (no theorem in the note; certified existence only) ===
+
+=== X1: phi = pi/3 on g = 1/theta ===
+  phi = 1 pi/3, pattern (a, b) = (3, 4), m searched in [60, 400]; no hypothesis is checked
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -2.744e-3 / 2.414e-5
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-9): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 1 pi/3, with
+    t0 = m + beta in [151.30869346303217, 151.30869346706098]   g(t)/g(m1) in [0.3965403350274887, 0.39654033503804786]
+    t1 = psi_in   in [176.40311594406916, 176.40311594809822]   g(t)/g(m1) in [0.34013004632896227, 0.3401300463367315]
+    t2 = m - beta in [151.14345360759594, 151.14345361162893]   g(t)/g(m1) in [0.3969738587168526, 0.39697385872744584]
+    t3 = psi_out  in [132.3381074090135, 132.3381074130454]   g(t)/g(m1) in [0.45338414741516375, 0.45338414742897765]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.002702156911561734, 0.0027021576209858454], |P1P2|^2/g in [0.008106471183828729, 0.008106472413805925]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.00000010357032916539628, 0.00000010357034775559834], ratio in [0.5773502093953775, 0.5773503289841648], tan(phi/2) in [0.5773502691896197, 0.5773502691896338]
+  beta in (0, pi/4)                                              certified  beta in [0.08261992570162131, 0.08261992973251613]
+    psi_out - (m - 2 pi a) in [-0.038410208792811325, -0.0384102007297713]
+    psi_in - (m + 2 pi b) in [0.044301176005745894, 0.04430118406591533]
+  total: 4 certified, 0 undecided
+
+=== X2: phi = pi/8 on g = 1/theta ===
+  phi = 1 pi/8, pattern (a, b) = (3, 4), m searched in [60, 400]; no hypothesis is checked
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right end of the m-range: -2.854e-3 / 2.409e-5
+  float sign changes on a grid of 4001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 1.0e-8): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 1 pi/8, with
+    t0 = m + beta in [152.80498601253478, 152.80498603235796]   g(t)/g(m1) in [0.392657344226283, 0.3926573442772226]
+    t1 = psi_in   in [177.9368814985943, 177.93688151841383]   g(t)/g(m1) in [0.337198221571568, 0.33719822160912755]
+    t2 = m - beta in [152.42719420470686, 152.42719422457756]   g(t)/g(m1) in [0.3936305480477411, 0.3936305480990563]
+    t3 = psi_out  in [133.6036072648179, 133.60360728468433]   g(t)/g(m1) in [0.4490896707014142, 0.4490896707681932]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [0.002110379652100368, 0.00211038259344237], |P1P2|^2/g in [0.05333806554897088, 0.05333808035093586]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.0000004176906984147951, 0.0000004176911779701731], ratio in [0.19891228427102467, 0.19891245048830344], tan(phi/2) in [0.19891236737965606, 0.19891236737965998]
+  beta in (0, pi/4)                                              certified  beta in [0.18889589397861065, 0.18889591382554738]
+    psi_out - (m - 2 pi a) in [-0.16292694211122696, -0.16292690239760074]
+    psi_in - (m + 2 pi b) in [0.18805014140806972, 0.1880501810747717]
+  total: 4 certified, 0 undecided
+
+  X1, X2 certified: true
+
+=== OTHER PATTERN: form I, both diagonals across turns (no theorem in the note; certified existence only) ===
+
+=== Y0: phi = pi/2 on g = 1/theta, j = 2 (control: Theorem A of the paper gives a square with m in [24 pi, 48 pi]) ===
+  phi = 1 pi/2, pattern (j, -j) with j = 2, m searched in [20, 400]; no hypothesis is checked
+  float sign changes of E1 + E3 on the curve E1 = E3, grid of 2001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 1.0e-8): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 1 pi/2, with
+    t0 in [125.75406189967106, 125.75406191441222]   g(t)/g(t0) in [0.9999999998827769, 1.0000000001172233]
+    t1 in [139.95438416483444, 139.95438417956893]   g(t)/g(t0) in [0.8985360668539099, 0.8985360670538384]
+    t2 in [122.72513276001817, 122.7251327747474]   g(t)/g(t0) in [1.0246805935869947, 1.0246805938300925]
+    t3 in [111.66778234153043, 111.66778235626523]   g(t)/g(t0) in [1.126144526614353, 1.1261445268949617]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [2.0181877384204423, 2.018187853010471], |P1P2|^2/g in [2.018187738078273, 2.0181878533526736]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.00000002841508001482118, 0.000000028415082771149168], ratio in [0.9999999715844948, 1.000000028415498], tan(phi/2) in [0.999999999999987, 1.0000000000000138]
+  |t0 - t2 - pi| < 1 (diagonal P0P2 across the centre)           certified  eta = t0 - t2 - pi in [-0.11266352866612996, -0.11266349919574335]
+  t1, t3 within 1 of m + pi/2 + phi + 2 pi j, m - pi/2 + phi - 2 pi j certified  offsets in [0.006823552305547763, 0.006823581775478261] and [-0.005444388690307279, -0.005444359220120986]
+  order t3 < t2 < t0 < t1 (four different turns)                 certified  
+  total: 6 certified, 0 undecided
+
+=== Y1: phi = pi/3 on g = 1/theta, j = 2 ===
+  phi = 1 pi/3, pattern (j, -j) with j = 2, m searched in [20, 400]; no hypothesis is checked
+  float sign changes of E1 + E3 on the curve E1 = E3, grid of 2001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 1.0e-7): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 1 pi/3, with
+    t0 in [188.71370189190077, 188.71370199101256]   g(t)/g(t0) in [0.9999999994748026, 1.0000000005251974]
+    t1 in [202.3508100396672, 202.35081013876925]   g(t)/g(t0) in [0.9326066041568278, 0.9326066051033788]
+    t2 in [185.65410553336912, 185.6541056324391]   g(t)/g(t0) in [1.0164800894062582, 1.0164800904825328]
+    t3 in [174.11045149152108, 174.11045159060353]   g(t)/g(t0) in [1.083873484721265, 1.0838734859073225]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [1.0065292392301488, 1.0065297934373247], |P1P2|^2/g in [3.0195880667824393, 3.019589031220418]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.0000002172389464630056, 0.0000002172389433646548], ratio in [0.577350143766704, 0.5773503946125185], tan(phi/2) in [0.5773502691896197, 0.5773502691896338]
+  |t0 - t2 - pi| < 1 (diagonal P0P2 across the centre)           certified  eta = t0 - t2 - pi in [-0.08199639412812322, -0.08199619594635575]
+  t1, t3 within 1 of m + pi/2 + phi + 2 pi j, m - pi/2 + phi - 2 pi j certified  offsets in [-0.01745826440946985, -0.017458066216192943] and [0.01651706975252409, 0.01651726792621844]
+  order t3 < t2 < t0 < t1 (four different turns)                 certified  
+  total: 6 certified, 0 undecided
+
+=== Y2: phi = 7 pi/8 (acute diagonal angle pi/8) on g = 1/theta, j = 2 ===
+  phi = 7 pi/8, pattern (j, -j) with j = 2, m searched in [20, 400]; no hypothesis is checked
+  float sign changes of E1 + E3 on the curve E1 = E3, grid of 2001 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED RECTANGLE (Krawczyk, box radius 3.2e-9): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = e^(i phi) (P2 - P0), phi = 7 pi/8, with
+    t0 in [72.63932143948648, 72.63932144366721]   g(t)/g(t0) in [0.9999999999424446, 1.0000000000575555]
+    t1 in [88.55428693336258, 88.55428693750241]   g(t)/g(t0) in [0.8202801236573893, 0.820280123742949]
+    t2 in [70.08176219867462, 70.08176220281887]   g(t)/g(t0) in [1.036493934459951, 1.0364939345809006]
+    t3 in [59.72578241818079, 59.72578242235701]   g(t)/g(t0) in [1.2162138107427372, 1.21621381089778]
+  four parameters pairwise distinct                              certified  
+  both sides > 0 (non-degenerate)                                certified  |P0P1|^2/g in [3.59299594992117, 3.5929959908820908], |P1P2|^2/g in [0.14216094120661094, 0.14216094935898782]
+  shape: cos(angle at P1) encloses 0, |P0P1|/|P1P2| meets tan(phi/2) certified  cos in [-0.0000000171542998341996, 0.000000017154294897444802], ratio in [5.027339405867754, 5.027339578383952], tan(phi/2) in [5.027339492125739, 5.027339492125967]
+  |t0 - t2 - pi| < 1 (diagonal P0P2 across the centre)           certified  eta = t0 - t2 - pi in [-0.5840334169221794, -0.5840334085972033]
+  t1, t3 within 1 of m + pi/2 + phi + 2 pi j, m - pi/2 + phi - 2 pi j certified  offsets in [0.30768459707431356, 0.3076846053768066] and [-0.24648603579933595, -0.2464860274604774]
+  order t3 < t2 < t0 < t1 (four different turns)                 certified  
+  total: 6 certified, 0 undecided
+
+  Y0-Y2 certified: true

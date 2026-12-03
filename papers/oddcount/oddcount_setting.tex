@@ -1,0 +1,106 @@
+% oddcount_setting.tex -- paper K, Section 2: definitions, the rank lemma and general
+% position (moved from paper B, gap_elementary.tex; the definitions of cyclic squares and
+% of F, F-tilde and O are restated from there).
+\section{Setting}\label{od:setting}
+
+Let $J$ be a Jordan curve in the plane with its positive (counterclockwise)
+orientation. An \emph{inscribed square} of $J$ is a set of four points of $J$
+that are the corners of a square. It is \emph{inscribed in cyclic order}, for
+short a \emph{cyclic square}, if its corners, taken in their order around the
+square in one of the two senses, follow one another in the positive direction
+along $J$ \cite[Definition~\extB{def:large}]{pB}. The points of a square
+are called its \emph{corners}; the word \emph{vertex} is reserved for
+polygons.
+
+For four points $X=(x_1,\dots,x_4)$ of the plane put $d_{ij}=|x_i-x_j|$ and
+\[
+F(X)=\bigl(d_{12}^2-d_{23}^2,\ d_{23}^2-d_{34}^2,\ d_{13}^2-d_{24}^2\bigr),
+\qquad
+\tilde F(X)=\bigl(F(X),\ d_{34}^2-d_{41}^2\bigr);
+\]
+in Appendix~\ref{el:genpos-proofs} the map $\tilde F$ is also written $H$.
+So $F(X)=0$ means $(d_{12},d_{23},d_{34},d_{41},d_{13},d_{24})=(a,a,a,b,e,e)$
+for some $a,b,e$, and $\tilde F(X)=0$ means $a=b$ in addition. Let $O$ be the set of $X$ with four
+distinct points, no three on a line; it is open. These are the notations of
+\cite[Section~\extB{el:notation}]{pB}, where $F=0$ describes the special
+trapezoids; here $F$ enters only through general position.
+
+\begin{lemma}[Rank]\label{el:rank}
+At every $X\in O$ the derivative $dF_X\colon\mathbb R^8\to\mathbb R^3$ is onto.
+At every square $X$ the derivative $d\tilde F_X\colon\mathbb R^8\to\mathbb R^4$ is
+onto.
+\end{lemma}
+
+The proof, a direct computation, is in Appendix~\ref{el:genpos-proofs}.
+
+\subsection{General position}\label{el:genpos}
+
+A \emph{simple $n$-gon} is a point $v=(v_1,\dots,v_n)\in\mathbb R^{2n}$ such
+that the closed polygonal line with the \emph{sides} $[v_k,v_{k+1}]$ (indices
+modulo $n$) is a Jordan curve and the $v_k$ are distinct; a straight angle at a
+vertex is allowed. The set $\cP_n$ of simple $n$-gons is open in $\mathbb R^{2n}$.
+A point of the side $k$ is $(1-s)v_k+sv_{k+1}$, $0\le s\le1$.
+
+An \emph{incidence type} assigns to each of four corners either a side $k_i$, with a free
+parameter $s_i\in(0,1)$ (the corner is in the open side), or a vertex $m_i$
+(the corner is at $v_{m_i}$, no parameter), such that no vertex receives two
+corners and no closed side three. For an incidence type, the corners are
+$x_i=\sum_mc_{i,m}v_m$, where the row $c_i$ is non-negative, has sum $1$ and is
+supported on $\{k_i,k_i+1\}$ or on $\{m_i\}$; write $X(s,v)$ for the four
+corners.
+
+\begin{lemma}[Transversality]\label{el:T}
+Let $n\ge5$ and fix an incidence type. If $X(s,v)\in O$, the derivative of
+$(s,v)\mapsto F(X(s,v))$, in the free parameters and the $2n$ coordinates of
+the vertices, is onto $\mathbb R^3$. If $X(s,v)$ is a square, the derivative of
+$(s,v)\mapsto \tilde F(X(s,v))$ is onto $\mathbb R^4$.
+\end{lemma}
+
+The proof is in Appendix~\ref{el:genpos-proofs}. The
+hypothesis $n\ge5$ is harmless: a polygon with fewer vertices is treated as
+an $n$-gon, $n\ge5$, by declaring further points of its sides to be
+vertices.
+
+\medskip
+For a simple $n$-gon consider the following conditions, in which a
+\emph{configuration} is four points of the polygon with $F=0$ that lie in $O$.
+\begin{itemize}
+\item[(Z1)] At every configuration with all corners in open sides, the
+$3\times4$ matrix of the derivatives of $F$ in the four side parameters has
+rank $3$.
+\item[(Z2)] No configuration has two corners at vertices; where one corner is
+at a vertex, the $3\times3$ matrix of the derivatives of $F$ in the side
+parameters of the other three corners is invertible.
+\item[(Z3)] Every inscribed square, in any order of its corners along the
+curve, has its corners in open sides, and the $4\times4$ matrix of the
+derivatives of $\tilde F$ in the side parameters is invertible.
+\end{itemize}
+The squares are configurations (no three corners of a square are on a line),
+and so are the special trapezoids of the companion paper
+\cite[Lemma~\extB{el:shape}]{pB}; this paper does not use the latter.
+
+\begin{definition}[General position]\label{el:gp}
+A simple $n$-gon, $n\ge5$, is \emph{in general position} if it satisfies
+\textup{(Z1)}, \textup{(Z2)} and \textup{(Z3)}.
+\end{definition}
+
+\begin{theorem}[General position is generic]\label{el:generic}
+For $n\ge5$ there is a closed subset $B_n$ of $\cP_n$, contained in a
+semialgebraic subset of $\mathbb R^{2n}$ of dimension at most $2n-1$, such that
+every simple $n$-gon outside $B_n$ is in general position. So
+$\cP_n\setminus B_n$ is open and dense in $\cP_n$, and $B_n$ has measure
+zero.
+\end{theorem}
+
+The proof, from Lemma~\ref{el:T} and the transversality theorem, is in
+Appendix~\ref{el:genpos-proofs}. The proofs of
+Lemma~\ref{el:T} and Theorem~\ref{el:generic} use nothing that comes after
+this point. A polygon in $B_n$ may be in general position; the theorems
+below are stated for polygons in general position, and $B_n$ is used only
+where a nowhere dense exceptional set is needed.
+
+A polygon that satisfies (Z3) has finitely many inscribed squares: they are
+isolated among the squares with the same sides, and they cannot accumulate,
+because a limit of inscribed squares of a polygon is an inscribed square
+(Lemma~\ref{el:nosmall} below).
+

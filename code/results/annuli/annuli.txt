@@ -1,0 +1,123 @@
+validation: annuli: cases with answers known independently, run before anything else
+validation: sign on [3, inf) of (m - 1)(m - 2) (both roots below 3): expected sign +, got sign +: PASS
+validation: NEGATIVE sign on [0, inf) of (m - 1)(m - 2) (two roots on the ray): expected undecided, got undecided: PASS
+validation: NEGATIVE sign on [0, inf) of (m - 4)^2 (double root on the ray): expected undecided, got undecided: PASS
+validation: sign of 7 - 4 sqrt3 = (2 - sqrt3)^2 > 0: expected 1, got 1: PASS
+validation: NEGATIVE sign of 5 - 3 sqrt3 (25 < 27): expected -1, got -1: PASS
+validation: (2 + sqrt3)(2 - sqrt3) = 1: expected 1 + (0) sqrt3, got 1 + (0) sqrt3: PASS
+validation: Theorem sm:rooms item 2: the disc of radius 2m about (3m,-4m) is inside P(m), every real m >= 171: expected inside, got inside: PASS
+validation: Theorem sm:rooms item 2 at m = 20: expected inside, got inside: PASS
+validation: NEGATIVE: the disc of radius 3m about (3m,-4m) is NOT inside P(m) (m >= 171): expected not shown, got not shown: PASS
+validation: NEGATIVE: P(m) in the square of half-side 9m + 7 about (-3m,-3m) (vertex 7 is at distance 9m + 8): expected item 3 fails, got item 3 fails: PASS
+validation: NEGATIVE: winding number of P(m) about (20m, 20m), outside: expected 0, got 0: PASS
+validation: inradius of P(100): enclosure consistent with the known enclosure [300.8816, 300.8846] (enclose_rho, eps = 1e-5): expected an overlapping enclosure of width < 0.005, got [300.881592, 300.884601]: PASS
+validation: annuli: 12 of 12 cases PASS
+
+annuli: exact rational arithmetic, Sturm sequences on [m0, infinity), Q(sqrt3) exact
+
+==== family P: data/rooms13.txt, 13 vertices
+-- SQUARE annulus, centre c(m) = (-3m, -3m), inner r(m) = 3m - 4 (least integer k for every real m >= 171)
+ every real m >= 171: ALL PASS
+  [PASS] inner size r(m) = 3 m + -4 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 8 (attained at a vertex: least possible)
+ m = 20: ALL PASS
+  [PASS] inner size r(m) = 3 m + -4 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 8 (attained at a vertex: least possible)
+ m = 40: ALL PASS
+  [PASS] inner size r(m) = 3 m + -4 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 8 (attained at a vertex: least possible)
+ m = 80: ALL PASS
+  [PASS] inner size r(m) = 3 m + -4 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 8 (attained at a vertex: least possible)
+ m = 100: ALL PASS
+  [PASS] inner size r(m) = 3 m + -4 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 8 (attained at a vertex: least possible)
+  ratio R/r = (9 m + 8) / (3 m + -4) -> 3 as m -> infinity
+-- CIRCULAR annulus, centre c(m) = (-3m, -3m), inner r(m) = 3m - 3 (least integer k for every real m >= 171)
+ every real m >= 171: ALL PASS
+  [PASS] inner size r(m) = 3 m + -3 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 124 m + 68 (attained at a vertex: least possible)
+ m = 20: ALL PASS
+  [PASS] inner size r(m) = 3 m + -3 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 124 m + 68 (attained at a vertex: least possible)
+ m = 40: ALL PASS
+  [PASS] inner size r(m) = 3 m + -3 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 124 m + 68 (attained at a vertex: least possible)
+ m = 80: ALL PASS
+  [PASS] inner size r(m) = 3 m + -3 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 124 m + 68 (attained at a vertex: least possible)
+ m = 100: ALL PASS
+  [PASS] inner size r(m) = 3 m + -3 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 124 m + 68 (attained at a vertex: least possible)
+  ratio (R/r)^2 = (106 m^2 + 124 m + 68) / (3 m + -3)^2 -> 106/9 as m -> infinity, R/r -> 3.431876713662
+-- limit shape of P (hub collapsed to the origin)
+  [PASS] P: K^2 = max (dx^2 + dy^2) = 265 (K < 16.278821): every vertex of P(m)/m is within K/m of the limit vertex
+  [PASS] P: no side of the limit polygon meets the open room (-6,0)^2 (sides not shown: [])
+  [PASS] P: limit polygon winds 1 times about (-3,-3)
+  [PASS] P: SQUARE: T = [-6,0]^2 (centre (-3,-3), half-side 3) is the closed room; max |v - c|_inf / 3 = 3 (expected 3)
+  [PASS] P: DISC: the disc of radius 3 about (-3,-3) lies in the closed room; max |v - c|^2 = 106 (expected 106), lambda^2 = 106/9 (lambda = sqrt(106)/3 = 3.431876713662)
+  [PASS] P: no side of the limit polygon meets the open room Q = {x<0, 0<y<6, 6x-y+48>0} (sides not shown: [])
+  [PASS] P: limit polygon winds 1 times about (-4,2) in Q
+  [PASS] P: TRIANGLE: normals n0 = ((1+6a)/2, (6-a)/2), n1 = ((1-6a)/2, (6+a)/2), n2 = (-1,-6), a = sqrt3: n_i.n_i = 37, n_i.n_j = -37/2 (120 degrees apart)
+  [PASS] P: inner triangle {n_i.(x - c) <= h}, h = 111/(9 + a/2) = 11.250731217195, c = ((11278 - 9246a)/1177, (210 + 24a)/107): its vertices c - 2h n_i/37 lie in the closed room Q
+  [PASS] P: TRIANGLE: least lambda with the limit polygon in the outer triangle {n_i.(x - c) <= lambda h}: 2055/407 + (-8/33) sqrt3 = 4.629248944275; Matschke's lambda* = (6165 - 296 sqrt3)/1221: EQUAL
+RESULT P: lambda_square = 3, lambda_disc^2 = 106/9, lambda_triangle = 2055/407 + (-8/33) sqrt3 (4.629248944275); limit part ALL PASS
+
+==== family H: data/hub16.txt, 16 vertices
+-- SQUARE annulus, centre c(m) = (-3m, -3m), inner r(m) = 3m - 39 (least integer k for every real m >= 135)
+ every real m >= 135: ALL PASS
+  [PASS] inner size r(m) = 3 m + -39 is positive
+  [PASS] 1. every side misses the closed inner square (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer square, half-side R(m): R(m) = 9 m + 49 (attained at a vertex: least possible)
+  ratio R/r = (9 m + 49) / (3 m + -39) -> 3 as m -> infinity
+-- CIRCULAR annulus, centre c(m) = (-3m, -3m), inner r(m) = 3m - 23 (least integer k for every real m >= 135)
+ every real m >= 135: ALL PASS
+  [PASS] inner size r(m) = 3 m + -23 is positive
+  [PASS] 1. every side misses the closed inner disc (sides not shown to miss it: [])
+  [PASS] 2. winding number about the centre = 1
+  [PASS] 3. every vertex in the closed outer disc, R(m)^2: R(m)^2 = 106 m^2 + 912 m + 2410 (attained at a vertex: least possible)
+  ratio (R/r)^2 = (106 m^2 + 912 m + 2410) / (3 m + -23)^2 -> 106/9 as m -> infinity, R/r -> 3.431876713662
+-- limit shape of H (hub collapsed to the origin)
+  [PASS] H: K^2 = max (dx^2 + dy^2) = 16825 (K < 129.711218): every vertex of H(m)/m is within K/m of the limit vertex
+  [PASS] H: no side of the limit polygon meets the open room (-6,0)^2 (sides not shown: [])
+  [PASS] H: limit polygon winds 1 times about (-3,-3)
+  [PASS] H: SQUARE: T = [-6,0]^2 (centre (-3,-3), half-side 3) is the closed room; max |v - c|_inf / 3 = 3 (expected 3)
+  [PASS] H: DISC: the disc of radius 3 about (-3,-3) lies in the closed room; max |v - c|^2 = 106 (expected 106), lambda^2 = 106/9 (lambda = sqrt(106)/3 = 3.431876713662)
+  [PASS] H: no side of the limit polygon meets the open room Q = {x<0, 0<y<6, 6x-y+48>0} (sides not shown: [])
+  [PASS] H: limit polygon winds 1 times about (-4,2) in Q
+  [PASS] H: TRIANGLE: normals n0 = ((1+6a)/2, (6-a)/2), n1 = ((1-6a)/2, (6+a)/2), n2 = (-1,-6), a = sqrt3: n_i.n_i = 37, n_i.n_j = -37/2 (120 degrees apart)
+  [PASS] H: inner triangle {n_i.(x - c) <= h}, h = 111/(9 + a/2) = 11.250731217195, c = ((11278 - 9246a)/1177, (210 + 24a)/107): its vertices c - 2h n_i/37 lie in the closed room Q
+  [PASS] H: TRIANGLE: least lambda with the limit polygon in the outer triangle {n_i.(x - c) <= lambda h}: 2055/407 + (-8/33) sqrt3 = 4.629248944275; Matschke's lambda* = (6165 - 296 sqrt3)/1221: EQUAL
+RESULT H: lambda_square = 3, lambda_disc^2 = 106/9, lambda_triangle = 2055/407 + (-8/33) sqrt3 (4.629248944275); limit part ALL PASS
+
+==== cross-check: the 31-gon of the annulus note (results/annuli/ring31.txt) against B. Matschke's note of 27 November 2026
+  winding number about the centre: 1
+  inscribed squares: 3 (continuous families: 0)
+  r^2 = 91767255297511349341452969/223315660100  [EQUAL to Matschke's]
+  R^2 = 239510286515090929/100  [EQUAL to Matschke's]
+  largest side^2 = 218345098069381948294258772447802701252937355246617468228227127852646721/271265072962234470888146945252386091370270386953869211729  [EQUAL to Matschke's]
+  R^2 < (2.414225337337)^2 r^2: true
+  largest side^2 < 2 r^2: true
+  largest side / r = 1.399556713673 (floating point, for display)
+  R / r = 2.414225337337 (floating point, for display)

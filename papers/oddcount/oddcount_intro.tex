@@ -1,0 +1,66 @@
+% oddcount_intro.tex -- paper K, Section 1: introduction.
+\section{Introduction}\label{od:intro}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+inscribed square, four points of the curve that are the corners of a square
+\cite{toeplitz}. This paper proves a parity statement for polygons: a simple
+polygon with at least five vertices in general position has an odd number of
+\emph{cyclic squares}, inscribed squares whose corners follow one another
+along the curve in their order round the square
+(Theorem~\ref{el:odd}). General position is an explicit condition, made of
+three conditions \textup{(Z1)}--\textup{(Z3)} on the quadruples of points of
+the polygon with three equal consecutive distances and equal diagonals
+(Definition~\ref{el:gp}); it holds outside a closed subset of measure zero of
+the space of simple $n$-gons (Theorem~\ref{el:generic}), and the odd count
+needs only the condition \textup{(Z3)} on the squares.
+
+\emph{Known before.} The statement is not new. That the number of inscribed
+squares of a generic curve is odd is Schnirelman's theorem
+\cite{schnirelman}; for smooth curves a modern proof, which counts the squares
+lying in cyclic order on the curve, is in \cite[Section~2.2 and
+Corollary~2.2]{matschke}. For polygons, that every generic simple polygon has
+an odd number of inscribed squares is a theorem of Pak
+\cite[Theorem~23.11]{pak-book}, \cite[Theorem~2.1]{pak-peg}, proved there in
+outline by collapsing the triangles of a triangulation one after another;
+Pak credits the deformation idea to Schnirelman. For the polygons of an open
+dense class defined by Schwartz, the number of gracefully inscribed squares is
+odd \cite[Corollary~3.5]{schwartz-tri}; a graceful square is a cyclic square
+whose corners run along the curve in the counterclockwise order round the
+square, so for that class his corollary implies the odd count of cyclic
+squares and says more (see the literature report \cite{rLit}). His class is
+defined by a condition different from the general position used here.
+
+\emph{Added here.} A complete proof for polygons in general position in the
+sense of Definition~\ref{el:gp}, counting the squares in cyclic order. It
+follows Pak's plan, and the collapse of an ear is Pak's move; what differs
+is said before Theorem~\ref{el:odd}: the local invariance of the parity is
+proved by transversality and a compact $1$-manifold
+(Lemma~\ref{el:local}), general position is explicit and generic
+(Theorem~\ref{el:generic}), two corners of a square on one side are allowed,
+and the deformation ends at a triangle, whose squares are counted with proof
+(Lemma~\ref{el:tri}).
+
+\emph{Not proved here.} The remark after Theorem~\ref{el:odd}, that the
+inscribed squares whose corners are not in cyclic order are even in number
+for each of the possible orders, is not proved in this paper: the
+argument is only indicated, and no statement proved here or in the
+companion papers depends on it.
+
+\emph{Relation to the companion papers.} The notions of a cyclic square and
+the maps $F$ and $\tilde F$ are those of the companion paper on the position
+and size of inscribed squares \cite{pB}; they are restated in
+Section~\ref{od:setting}, and no proof of this paper uses anything from
+\cite{pB} or from the other companion papers. In the other direction,
+\cite{pB} uses general position, its genericity and the odd count in the
+proofs of its theorems on loops and on regions of pairs
+\cite[Theorems~\extB{el:P}, \extB{el:main}, \extB{el:PW} and~\extB{el:E}]{pB},
+and the parity laws of \cite{pD} rest on them as well.
+
+\emph{Computation.} Lemma~\ref{el:T} was also tested by an exact
+computation, described after its proof in Appendix~\ref{el:genpos-proofs}; the
+test does not replace the proof.
+
+\paragraph{Organisation.} Section~\ref{od:setting} gives the definitions, the
+rank lemma and general position, Section~\ref{el:oddsec} the odd count, and
+Appendix~\ref{el:genpos-proofs} the proofs of the general-position
+statements.

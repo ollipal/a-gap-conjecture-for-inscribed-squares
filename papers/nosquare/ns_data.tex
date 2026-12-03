@@ -1,0 +1,169 @@
+\section{Certified examples}\label{ns:data}
+
+The numbers in this section are enclosures proved by interval arithmetic
+(outward rounding after every operation, Taylor series with explicit
+remainders) together with the Krawczyk test or the Poincar\'e--Miranda
+theorem on boxes whose sides are certified to carry the required signs. Each
+program prints a validation block first (known values of elementary functions,
+at least one known answer, such as a known square on an ellipse or a square
+certified by another program, and at least one negative case) and aborts if it
+fails. The result files are in \file{code/results/} of the repository; we name
+for each table the file that certifies it. Printed enclosures were rounded
+outwards to the number of digits shown here. Counts are counts of certified
+boxes; where pairwise distinctness of boxes was not proved we say so. None of
+the theorems of Sections~\ref{sp:log} and~\ref{sp:action} depends on these
+data, except parts (b) and (c) of Theorem~\ref{sp:steep}, which rest on the
+computation of Subsection~\ref{sp:steepdata}.
+
+\subsection{Actions of squares on \texorpdfstring{$r=\theta^{-1/2}$}{r = theta\^{}(-1/2)} and on other powers}
+
+\emph{Actions of the squares of Theorem~A}
+(\file{actlevel/summary.txt}, part~B; recertified with big-integer interval
+arithmetic and an independent Krawczyk test in
+\file{actlevel/refactlevel.txt}, section~B). Table~\ref{sp:tab-A} lists, for
+$j=1,\dots,6$, a certified square in $Q_j$; in each case the recertified zero
+lies in the box of the first program. For $j=1$, $\tau\in[0.00855925878,0.00855925879]$.
+Corollary~\ref{sp:Uj} predicts $Um\to\pi/4=0.78539\ldots$
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlll}
+\toprule
+$j$ & $m=(u_0+u_2)/2$ & $U$ & $Um$\\
+\midrule
+1 & $[36.3700183,36.3700184]$ & $[0.0211977323422,0.0211977323423]$ & $[0.7709619137,0.7709619138]$\\
+2 & $[124.2395973,124.2395974]$ & $[0.0062847523940,0.0062847523941]$ & $[0.7808151068,0.7808151069]$\\
+3 & $[262.4283610,262.4283611]$ & $[0.0029843174266,0.0029843174267]$ & $[0.7831695312,0.7831695313]$\\
+4 & $[450.9007818,450.9007819]$ & $[0.0017389272167,0.0017389272168]$ & $[0.7840836415,0.7840836416]$\\
+5 & $[689.6470226,689.6470227]$ & $[0.0011375845640,0.0011375845641]$ & $[0.7845318076,0.7845318077]$\\
+6 & $[978.6632632,978.6632633]$ & $[0.0008018942014,0.0008018942015]$ & $[0.7847843960,0.7847843961]$\\
+\bottomrule
+\end{tabular}
+\caption{Squares of the type of Theorem~A on $r=\theta^{-1/2}$ and
+their local actions (\file{actlevel/refactlevel.txt}, section~B).}
+\label{sp:tab-A}
+\end{table}
+
+\emph{Squares of approximate shape $\sigma_0$}
+(\file{actlevel/summary.txt}, part~C; recertified in
+\file{actlevel/refactlevel.txt}, section~C). For eight generic shapes
+$\sigma_0$, squares were certified at scales $R_0=30$ to $3\cdot10^5$, 37 in
+all, with largest parameter up to $1.2\cdot10^7$; on each the three
+expressions of $U$ in Proposition~\ref{sp:U3} agree. Table~\ref{sp:tab-shape}
+gives the squares at $R_0=3\cdot10^5$ (side about $2.6\cdot10^{-3}$), the
+limit $u(\sigma_0)$ of Theorem~\ref{sp:Lambda}, and the certified difference.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+$\sigma_0$ & $u(\sigma_0)$ & $U$ at $R_0=3\cdot10^5$ & $10^6(U-u(\sigma_0))$\\
+\midrule
+$0.5+0.2i$ & $[-0.4087586256,-0.4087586255]$ & $[-0.4087625297,-0.4087625296]$ & $[-3.905,-3.904]$\\
+$0.2+0.6i$ & $[0.6208565661,0.6208565662]$ & $[0.6208590049,0.6208590050]$ & $[2.438,2.439]$\\
+$0.85+0.05i$ & $[-1.7724328927,-1.7724328926]$ & $[-1.7724471332,-1.7724471331]$ & $[-14.241,-14.240]$\\
+$0.05+0.81i$ & $[1.5376962604,1.5376962605]$ & $[1.5377027541,1.5377027542]$ & $[6.493,6.494]$\\
+$1.6+0.3i$ & $[-0.7181598088,-0.7181598087]$ & $[-0.7181440711,-0.7181440710]$ & $[15.737,15.738]$\\
+$0.3+1.7i$ & $[0.6427641222,0.6427641223]$ & $[0.6427130056,0.6427130057]$ & $[-51.117,-51.116]$\\
+$0.1+0.35i$ & $[0.2248312737,0.2248312738]$ & $[0.2248349117,0.2248349118]$ & $[3.638,3.639]$\\
+$2.5+i$ & $[-0.1986033103,-0.1986033102]$ & $[-0.1985723215,-0.1985723214]$ & $[30.988,30.989]$\\
+\bottomrule
+\end{tabular}
+\caption{Squares of approximate shape $\sigma_0$ on $r=\theta^{-1/2}$ and their
+local actions (\file{actlevel/refactlevel.txt}, section~C).}
+\label{sp:tab-shape}
+\end{table}
+
+\emph{A pattern-seeded search} (\file{actlevel/summary.txt}, part~A; not
+recertified). Over parameters up to $2000$, $3473$ boxes on $r=\theta^{-1/2}$
+were certified to contain a square ($104$ candidates undecided; pairwise
+distinctness of the boxes not proved). All have $0<|U|\le0.335444$, and the
+$1088$ with all parameters at least $1000$ have $|U|\le0.021433$. The search
+seeds patterns of nearly centred squares; this is consistent with
+Corollary~\ref{sp:Uj} and with the last sentence of
+Proposition~\ref{sp:U3}. It does not contradict Theorem~\ref{sp:Lambda},
+whose squares have other shapes.
+
+\emph{Other powers.} From \file{actlevel/summary.txt}, parts~D and~E,
+recertified in \file{actlevel/refactlevel.txt}: on $r=\theta^{-1}$ (Liouville regular),
+$32$ squares of the eight shapes, $R_0=10^2$ to $10^{10}$: $|U|$ between
+$5.4\cdot10^{-7}$ and $9.5\cdot10^{-3}$, and $|U|\le1/t_{\min}$ in all cases, as in
+Theorem~\ref{sp:contrast}(2). On $r=\theta^{-1/4}$ (not regular), $32$
+squares, $R_0=10$ to $1000$: $|U|$ between $10.5$ and $11738.6$, and the
+closed form of the proof of Theorem~\ref{sp:contrast}(4) contains the
+computed $U$ in all cases.
+
+\subsection{Resonant logarithmic spirals}
+
+\file{spiral/summary.txt} (Task~4) certifies, by the Krawczyk test on boxes
+in $(t_1,t_2,t_3,\kappa)$ with $t_0=0$, squares on $\mathcal S_\kappa$ for 21
+distinct pitches $\kappa^*$ (22 boxes). \file{spiral/refnonreg.txt}, section~D,
+evaluates over these boxes: $T_{\min}=(\max_k\theta_k-\min_k\theta_k)/(2\pi)$,
+$\kappa^*T_{\min}^2>1/(4\pi)$ in all 21 cases (least value in
+$[0.1708,0.1709]$), and $|\Delta|>\pi/2$ in all 21 cases (least
+$|\Delta|\ge0.86\pi$), consistent with Proposition~\ref{sp:LS} and
+Lemma~\ref{sp:R0}. \file{actlevel/refactlevel.txt}, section~T, evaluates over
+the whole boxes: the identities of Lemma~\ref{sp:logid}, the triple $(a,b,k)$
+of nearest integers to $(A/\pi,B/\pi,\Delta/\pi)$ (counter-clockwise
+labelling), the distance to it, the selection rule of
+Section~\ref{sp:resonant}, and $\kappa_0/\kappa^*-1$. Table~\ref{sp:tab-res}
+shows the result; each enclosure of $\kappa^*$ lies in
+$[\kappa,\kappa+10^{-10}]$ for the value $\kappa$ shown.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrlll}
+\toprule
+ & $\kappa^*$ & $(a,b,k)$ & dist.\ $\le$ & $\kappa^*T_{\min}^2\ge$ & $\kappa_0/\kappa^*-1$\\
+\midrule
+1 & $0.0102532171$ & $(8,14,-2)$ & $0.15$ & $0.495$ & $[-0.060,-0.059]$\\
+2 & $0.0114167587$ & $(9,-5,1)$ & $0.11$ & $0.234$ & $[-0.005,-0.004]$\\
+3 & $0.0130874369$ & $(0,10,-2)$ & $0.13$ & $0.327$ & $[-0.028,-0.027]$\\
+4 & $0.0160363822$ & $(7,-3,1)$ & $0.12$ & $0.199$ & $[-0.008,-0.007]$\\
+5 & $0.0226950002$ & $(2,8,-2)$ & $0.18$ & $0.357$ & $[-0.066,-0.064]$\\
+6 & $0.0242634990$ & $(0,16,-8)$ & $0.32$ & $1.550$ & $[-0.181,-0.179]$\\
+7 & $0.0266086669$ & $(0,22,-14)$ & $0.41$ & $3.209$ & $[-0.309,-0.307]$\\
+8 & $0.0270571660$ & $(5,-1,1)$ & $0.14$ & $0.170$ & $[-0.020,-0.019]$\\
+9 & $0.0309781177$ & $(2,10,-4)$ & $0.28$ & $0.758$ & $[-0.144,-0.143]$\\
+10 & $0.0347542138$ & $(2,12,-6)$ & $0.35$ & $1.217$ & $[-0.216,-0.214]$\\
+11 & $0.0353084709$ & $(2,-14,-8)$ & $0.39$ & $1.766$ & $[-0.249,-0.248]$\\
+12 & $0.0377478894$ & $(2,16,-10)$ & $0.47$ & $2.303$ & $[-0.331,-0.330]$\\
+13 & $0.0383544664$ & $(0,6,-2)$ & $0.22$ & $0.344$ & $[-0.078,-0.077]$\\
+14 & $0.0454889246$ & $(1,7,-3)$ & $0.28$ & $0.565$ & $[-0.126,-0.125]$\\
+15 & $0.0486304029$ & $(0,8,-4)$ & $0.32$ & $0.772$ & $[-0.182,-0.181]$\\
+16 & $0.0524118473$ & $(0,10,-6)$ & $0.38$ & $1.296$ & $[-0.272,-0.271]$\\
+17 & $0.0540146893$ & $(0,12,-8)$ & $0.42$ & $1.916$ & $[-0.346,-0.345]$\\
+18 & $0.0547486881$ & $(0,14,-10)$ & $0.45$ & $2.630$ & $[-0.407,-0.406]$\\
+19 & $0.0551013610$ & $(0,16,-12)$ & $0.47$ & $3.432$ & $[-0.459,-0.458]$\\
+20 & $0.0552751193$ & $(1,17,-13)$ & $0.49$ & $4.165$ & $[-0.481,-0.480]$\\
+21 & $0.1002746561$ & $(1,-3,-1)$ & $0.28$ & $0.198$ & $[-0.207,-0.206]$\\
+\bottomrule
+\end{tabular}
+\caption{The 21 certified resonant pitches. ``dist.'' bounds the largest of
+the distances of $A/\pi,B/\pi,\Delta/\pi$ from $a,b,k$; $\kappa_0=2k/(\pi(a^2-b^2))$
+(\file{spiral/summary.txt}, \file{spiral/refnonreg.txt} section~D,
+\file{actlevel/refactlevel.txt} section~T).}
+\label{sp:tab-res}
+\end{table}
+
+\subsection{Steep symmetric double coils}\label{sp:steepdata}
+
+\file{steepcert/steepcert.txt}. The program is \file{steepcert}; its source
+is in \file{code/rust/src/bin/}. It works with the square with
+corners $\pm1\pm i$ and a position $O$ of the centre of the coil, and uses
+the criteria of Lemma~\ref{sp:pair}(ii) and~(iii) as described after
+Lemma~\ref{sp:far}. Its validation block checks enclosures of $e$, $\log2$,
+$\sin$ and $\cos$ at $1$ and $3$ and of $\pi$, $\pi/2$; the pair routine on
+two points of the logarithmic double spiral of pitch $1/2$ (the condition
+holds for $\lambda=2.01$ and fails for $\lambda=1.99$, and fails for the
+wrong chirality); the known answer $\lambda=6/5$ of
+Theorem~\ref{sp:steep}(a) on $[-9,9]^2$ for both chiralities ($1736$ boxes
+discarded, none undecided); and a negative control (a box about the point
+$O_1$ of (c) is not discarded for chirality $-1$ and $\lambda=9/2$). Then:
+for $\lambda=4$, $O\in[-9,9]^2$, each chirality, $3964$ boxes discarded, $0$
+undecided, least box side $1.758\cdot10^{-2}$ (part (b)); and at $O_1$, the
+three consecutive pair conditions hold with pairwise distinct radii (part
+(c)). The file also certifies $\lambda=4.25$ and the binary64 number nearest
+to $4.3$ in the same way; these are not used. A rerun gives the same file
+byte for byte.
+

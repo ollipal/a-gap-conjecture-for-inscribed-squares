@@ -1,0 +1,190 @@
+\section{Introduction}\label{sp:intro}
+
+A Jordan curve in the plane \emph{inscribes} a square if four of its points
+are the corners of a square. Whether every Jordan curve does is Toeplitz's
+question \cite{toeplitz}; see \cite{matschke-survey} for a survey. Greene and
+Lobb proved that every smooth Jordan curve inscribes a rectangle of every
+similarity class \cite{gl-rect}.
+
+\paragraph{Why spirals.} Asano and Ike \cite{ai-rect} introduced a class of
+Jordan curves, called \emph{Liouville regular} in \cite{ai-liouville}, and
+proved that every Liouville regular Jordan curve inscribes a rectangle of
+every similarity class \cite[Theorem~1.3]{ai-rect}. A Jordan curve that is a
+finite union of Liouville regular Jordan arcs inscribes a rectangle of every
+similarity class \cite[Corollary~2.8]{ai-liouville}. So if a Jordan curve $J$
+has no inscribed square, then it has a point $x$ such that no sub-arc of $J$
+containing $x$ in its relative interior is Liouville regular: otherwise
+finitely many regular sub-arcs cover $J$ by compactness, and $J$, cut at
+finitely many points into sub-arcs of these, is a finite union of regular
+arcs (sub-arcs of regular arcs are regular
+\cite[Lemma~2.2]{ai-liouville}). These results are preprints, and we do not
+reprove them.
+
+The model of such a point is the centre of a spiral. For a \emph{monotone
+spiral} $r=r(\theta)$, with $r$ of class $C^1$, strictly decreasing and
+tending to $0$, the following are equivalent: the spiral, completed by its
+centre, is Liouville regular; $\int^\infty r^2\,d\theta<\infty$; the spiral
+has finite $2$-variation \cite[the proposition on monotone spirals]{nVariation}. For the spirals
+$r=\theta^{-\alpha}(\log\theta)^{-\beta}$ the equivalence of the first two
+conditions is \cite[Theorem~6.3]{ai-liouville}: such a spiral is Liouville
+regular if and only if $2\alpha>1$, or $2\alpha=1$ and $2\beta>1$. So
+$r=\theta^{-1/2}$ is the borderline power, and it is not Liouville regular.
+This paper asks which spirals have inscribed squares near their centre.
+
+\paragraph{Main result.} Every monotone spiral $r^2=g(\theta)$, with $g$
+positive, continuous and non-increasing to $0$ and the curve injective, whose
+area integral $\int^\infty g\,d\theta$ diverges has inscribed squares in every
+neighbourhood of its centre (Theorem~\ref{sp:M}). For $g$ of class $C^1$ and
+strictly decreasing these are exactly the monotone spirals that are not
+Liouville regular. The same conclusion holds if $\int^\infty g^c\,d\theta=\infty$
+for some $c\ge1/20$, and it holds for rectangles whose diagonals make an angle
+greater than $\epsilon_0=2\arctan(2\sqrt3-\sqrt{10})$, about $33.6$ degrees
+(Theorem~\ref{sp:MR}). For strictly decreasing $g$ it also holds
+if the halving length of $g$, the angle over which $g$ falls to half its
+value, tends to infinity (Theorem~\ref{sp:T}). For Jordan curves
+Theorem~\ref{sp:M} says:
+if a sub-arc of a Jordan curve is, up to a similarity, a monotone spiral with
+$g$ of class $C^1$ and strictly decreasing that is not Liouville regular,
+then the curve has
+inscribed squares, with corners on that arc, in every neighbourhood of the
+centre of the spiral (Remark~\ref{sp:Mnot}, where it is also said what the
+theorem does not cover). The theorem says nothing about a point that is
+non-regular for another reason, and at such a point squares need not exist:
+the companion paper \cite{pH} describes a Jordan arc, $C^1$ off one end point
+and not Liouville regular, that has no inscribed square near that point.
+
+\paragraph{Known before.} The regularity statements just quoted and the
+theorem of Asano and Ike for regular curves. We did not find statements about
+squares near the centre of a spiral in the papers cited.
+
+\paragraph{Added here.}
+\begin{enumerate}
+\item \emph{Monotone spirals} (Section~\ref{sp:monotone}). Theorem~M
+(Theorem~\ref{sp:M}), as above. Its proof uses a window criterion: if $r^2$
+has fallen more behind a point $f$ than it will fall ahead of it, less behind
+a later point $s$ than ahead of it, at the lags of a pattern $(a,b)$ of
+turns, and the spiral has no ``cliff'' between, there is a square
+(Theorem~\ref{sp:H}); no derivative and no bound on the pitch are needed,
+and $g$ may be constant on intervals shorter than a turn. A
+flat stretch over which $r^2$ falls by at most the factor $48/25$ and which
+is longer than the preceding halving by $7\pi$ satisfies the criterion
+(Proposition~\ref{sp:W}), and a divergent integral of $g^c$
+forces such stretches arbitrarily far out (Lemma~\ref{sp:Vlem}, for any pair
+of forward and backward factors). If $g$ is strictly decreasing and the
+halving length tends to infinity the criterion applies as well
+(Theorem~\ref{sp:T}); this gives squares near the centre under the
+hypotheses of Theorem~\ref{sp:E} below without its pitch bound, but not the
+kind of square nor the bound on its position that Theorem~\ref{sp:E} gives.
+The same scheme gives rectangles (Subsection~\ref{sp:rect}): a window
+criterion (Theorem~\ref{sp:HR}), rectangles of every shape near the centre
+when $\int^\infty g^c=\infty$ for some $c$ above an explicit shape-dependent
+exponent (Theorem~\ref{sp:MR}), with $c=1$ exactly for acute diagonal angles
+above $\epsilon_0$, and rectangles of every shape on strictly decreasing
+spirals for which the angle over which $g$ falls by a shape-dependent factor
+$Q$ tends to infinity (Theorem~\ref{sp:TR}; for squares $Q=3+2\sqrt2$, which
+contains Theorem~\ref{sp:T}). Theorem~\ref{sp:M} has no hypothesis on the pitch
+(Remark~\ref{sp:Mclass}); a pitch that stays, averaged over a window, in a
+band with positive lower end gives a Liouville regular centre
+(Proposition~\ref{sp:band}). At a point of a Jordan curve whose two arms are
+monotone spirals, either an arm carries squares near the point or some
+sub-arc through the point is Liouville regular (Theorem~\ref{sp:twoarms},
+which does not use the theorem of Asano and Ike); so a curve without
+inscribed square has no point with two monotone spiral arms at which no
+sub-arc is regular, while one such arm, with convergent integral, is not
+excluded (Remark~\ref{sp:twoarmsrem}).
+\item \emph{Strands} (Section~\ref{sp:strands}). The window criterion needs
+only three strands of an arc crossing a sector about any point, one above
+and one below the middle one (Theorem~\ref{sp:Hstar}). Consequences: squares
+near the centre of polar graphs whose radius oscillates by at most a few per
+cent and whose envelope does not fall too fast (Theorem~\ref{sp:Mstar}), of
+coils whose turns converge in shape to a curve with a non-degenerate square
+when only the area diverges (Corollary~\ref{sp:F3}), and on the non-regular
+arc of Asano and Ike \cite[Proposition~6.6]{ai-liouville}
+(Proposition~\ref{sp:AI}).
+\item \emph{Arms that reverse} (Section~\ref{sp:hairpin}). For an arm along
+which the distance to the centre decreases but whose sense of rotation
+reverses at hairpins, a three-strand balance always changes sign between two
+consecutive hairpins (Lemma~\ref{sp:balance}; no hypothesis on the pitch).
+Hence a hairpin pair whose three stretches are thin and whose pitch is small
+carries a square, with explicit constants (Theorem~\ref{sp:C},
+Corollary~\ref{sp:Ccor}), and so does a stretch shorter than its two
+neighbours under the same kind of hypotheses (Proposition~\ref{sp:short}).
+\item \emph{Square equations} (Section~\ref{sp:equations}). Exact equations
+for squares with two opposite corners on a polar curve $r^2=g(\theta)$
+(Lemmas~\ref{sp:formI} and~\ref{sp:formII}), and a function of the four
+corner parameters of any $C^1$ curve whose critical points are the inscribed
+squares (Proposition~\ref{sp:V}); its critical value at a square is the
+local action of the square, the sum of the areas swept by two opposite arcs
+between corners (Lemma~\ref{sp:U1}).
+\item \emph{Squares near the centre} (Section~\ref{sp:centre}). The spiral
+$r=\theta^{-1/2}$ contains, for every integer $j\ge1$, a square whose four
+corners have parameters between about $6\pi j^2-2\pi j$ and
+$12\pi j^2+2\pi j+\pi$ (Theorem~\ref{sp:A}). Every spiral $r^2=g(\theta)$ with $g$ of class $C^1$,
+$g'<0$, $g\to0$ and $g'/g\to0$ has squares in every neighbourhood of its
+centre (Corollary~\ref{sp:E1}); a quantitative form needs only that the pitch
+is at most $2.5\cdot10^{-6}$ and that $r^2$ drops by less than $1$ per cent
+over any fixed number of turns, eventually (Theorem~\ref{sp:E}). This covers
+all spirals $r=\theta^{-\alpha}(\log\theta)^{-\beta}$ with $\alpha>0$, or
+$\alpha=0$ and $\beta>0$, regular or not. For
+monotone spirals with abrupt changes of pitch there is a second mechanism
+(Theorem~\ref{sp:G}), which gives a square at a junction of two logarithmic
+spirals (Proposition~\ref{sp:J}) and squares near the centre of spirals made
+of nearly circular bands and short transits (Corollary~\ref{sp:BT}). Coils
+whose turns, rescaled, converge to a curve with a non-degenerate inscribed
+square have squares near their centre (Theorem~\ref{sp:F}); this applies to
+elliptical spirals (Corollary~\ref{sp:F2}).
+\end{enumerate}
+
+\paragraph{Computation.} Section~\ref{sp:data} gives tables of squares and
+rectangles whose existence is proved by interval arithmetic; Theorem~\ref{sp:M}
+for strictly decreasing $g$ is also formalised in Lean~4
+(Section~\ref{sp:monotone}).
+
+\paragraph{What stays open.} Theorem~\ref{sp:M} gives squares near the centre
+of every monotone spiral, with $g$ of class $C^1$ and strictly decreasing,
+that is not Liouville regular. Spirals whose radius is not monotone
+(``wild coils'', for example coils within coils), coils that are not polar
+graphs, and Jordan arcs that are not smooth away from one point are covered
+only under further hypotheses (Sections~\ref{sp:strands}
+and~\ref{sp:hairpin}). Among monotone spirals, those with $\int^\infty g^{1/20}<\infty$
+for which the angle over which $g$ falls by the factor $3+2\sqrt2$ does not
+tend to infinity are not covered (Remark~\ref{sp:Mnot}); the
+logarithmic spirals are among them, and there the answer depends on the
+pitch (see the companion paper below). These questions are collected in Section~\ref{sp:open}.
+Theorems~\ref{sp:E}, \ref{sp:T} and~\ref{sp:M} show that squares near the
+centre of a spiral are not tied to non-regularity: they give them on regular
+and non-regular spirals alike. A Jordan curve that contains a similar copy of
+a tail, with the centre, of a spiral that has squares near its centre has an
+inscribed square.
+
+\paragraph{The companion paper.} The negative results on spirals are in the
+companion paper \cite{pL}, which uses the equations of
+Section~\ref{sp:equations} and the squares of Section~\ref{sp:centre}: a
+logarithmic spiral whose pitch is at least $1/4$ has no inscribed square
+\cite[the corollary on logarithmic spirals of pitch at least~$1/4$]{pL}, and
+neither has a symmetric double coil whose pitch is at least $1/4$ everywhere
+\cite[the theorem on steep symmetric double coils]{pL} (both computer-assisted); a real analytic arc
+can wind any number of times inside an annulus as thin as one likes without
+four points that are the corners of a square \cite[the corollary on arcs in a thin annulus]{pL};
+where a slowly varying pitch crosses a non-degenerate resonance of
+logarithmic spirals there is a square \cite[the theorem on crossing a
+resonance]{pL}; and on $r=\theta^{-1/2}$ the local actions of squares
+shrinking to the centre accumulate at every real number
+\cite[the theorem on the set of limit actions]{pL}. No proof in this paper
+uses that paper.
+
+\paragraph{Conventions.} Statements of other papers are cited by their
+numbers in the arXiv versions named in the references, statements of papers
+of this collection by their names. The
+Poincar\'e--Miranda theorem \cite{miranda,kulpa} is used in this form: if
+$F=(F_1,F_2)$ is continuous on a rectangle $[a_1,b_1]\times[a_2,b_2]$, $F_1$
+has opposite strict signs on the two sides $\{a_1\}\times[a_2,b_2]$ and
+$\{b_1\}\times[a_2,b_2]$, and $F_2$ has opposite strict signs on the two
+sides $[a_1,b_1]\times\{a_2\}$ and $[a_1,b_1]\times\{b_2\}$, then $F$ has a
+zero in the rectangle. A \emph{square} always has four distinct corners. We
+write $[x,y]=\Imag(\bar xy)$ for complex numbers $x,y$. Numbers called
+\emph{certified} are enclosures proved by interval arithmetic in the programs
+named in Section~\ref{sp:data}; no statement in Sections~\ref{sp:equations}
+to~\ref{sp:hairpin} depends on them unless this is said. Some statements are
+also formalised in Lean~4 with Mathlib (files in \file{code/lean/Gap/} of the
+repository); where this is so it is said at the statement.

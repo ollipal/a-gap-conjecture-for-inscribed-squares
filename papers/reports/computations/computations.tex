@@ -1,0 +1,50 @@
+% Report: Polygons, formalisation, notation.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{report}
+\input{../../common/preamble}
+\hypersetup{pdftitle={Polygons, formalisation, notation},pdfauthor={Olli Paloviita}}
+\title{Polygons, formalisation, notation}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785086}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report collects the reference material of the collection on inscribed
+squares: the vertices of the polygons used in certified statements, a report
+on what has been formalised in Lean~4 with Mathlib and in which form, and a
+table of notation and terminology with the place where each term is defined.
+It is a record, not a paper.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\section{Introduction}
+
+This is a report, not a paper. It is a record of partial results, of the
+structure of the open case and of routes that did not lead to a proof, kept so
+that they need not be repeated. In this report ``the gap'' without qualification means the endpoint gap $\gE$
+of the preliminaries of \cite{pB}, measured from the endpoints of an admissible
+pair ($\gEr{r}$ at a radius $r$); the midpoint gap of the companion papers is
+written $\gm$, and $\gm\ge \gE$. ``The gap conjecture in its earlier form'', or
+``the gap conjecture'' without qualification, is $S\ge \gE$ (the sharp form), or its
+weak form $S\ge c\,\gE$. The conjecture of \cite{pC} is now stated for the
+midpoint gap, as $S\ge\min(\sqrt2\,\rho,\gm)$ with the weak form $S\ge c\,\gm$,
+and it implies the earlier form. The text was written as part of a single manuscript, and where it
+says ``this paper'' it means that manuscript, whose parts are now the papers,
+notes and reports of this collection: the papers \cite{pA,pB,pC,pD,nVariation,pF,pG,pH,pI,pJ,pK,pL,nAnnulus}
+(among them \cite{pK}, split from \cite{pB}, and \cite{pL}, split from
+\cite{pF}), the notes and the reports.
+
+Section~\ref{sec:polys} lists the vertices of the polygons that the
+certified statements of the companion papers are about.
+Section~\ref{sec:lean} says exactly which statements have been formalised in
+Lean, in which form, and what is assumed. Section~\ref{app:notation} lists the
+symbols and terms used throughout the collection, each with the document
+where it is defined.
+
+\section{Polygons}\label{sec:polys}
+\input{gap_polygons}
+\input{gap_lean}
+\input{gap_notation}
+\input{../../common/refs}
+\end{document}

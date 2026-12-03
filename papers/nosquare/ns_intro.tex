@@ -1,0 +1,106 @@
+\section{Introduction}\label{ns:intro}
+
+A Jordan curve in the plane \emph{inscribes} a square if four of its points
+are the corners of a square. Whether every Jordan curve does is Toeplitz's
+question \cite{toeplitz}; see \cite{matschke-survey} for a survey. Greene and
+Lobb proved that every smooth Jordan curve inscribes a rectangle of every
+similarity class \cite{gl-rect}.
+
+\paragraph{Why spirals.} Asano and Ike \cite{ai-rect} introduced a class of
+Jordan curves, called \emph{Liouville regular} in \cite{ai-liouville}, and
+proved that every Liouville regular Jordan curve inscribes a rectangle of
+every similarity class \cite[Theorem~1.3]{ai-rect}. A Jordan curve that is a
+finite union of Liouville regular Jordan arcs inscribes a rectangle of every
+similarity class \cite[Corollary~2.8]{ai-liouville}. So if a Jordan curve
+has no inscribed square, then it has a point such that no sub-arc of the
+curve containing the point in its relative interior is Liouville regular
+(sub-arcs of regular arcs are regular \cite[Lemma~2.2]{ai-liouville}). These
+results are preprints, and we do not reprove them. The model of such a point
+is the centre of a spiral. For the spirals
+$r=\theta^{-\alpha}(\log\theta)^{-\beta}$, Liouville regularity holds if and
+only if $2\alpha>1$, or $2\alpha=1$ and $2\beta>1$
+\cite[Theorem~6.3]{ai-liouville}; so $r=\theta^{-1/2}$ is the borderline
+power, and it is not Liouville regular.
+
+The companion paper \cite{pF} proves that a monotone spiral $r^2=g(\theta)$,
+with $g$ positive, continuous and non-increasing to $0$ and the curve
+injective, has inscribed squares in every neighbourhood of its centre
+whenever the area integral $\int^\infty g\,d\theta$ diverges
+\cite[Theorem~M]{pF}, and gives squares near the centre of many other
+spirals, regular or not. This paper is about the other direction: spirals
+that wind infinitely often around their centre and have no inscribed square
+at all, and the actions of the squares that shrink to the centre where
+squares do exist.
+
+\paragraph{Known before.} The regularity statements just quoted; the theorem
+of Asano and Ike for regular curves; Greene and Lobb's action of an
+inscribed rectangle, defined for real analytic Jordan curves in
+\cite{gl-floer} and for smooth ones in \cite{gl-graphs}, and their No
+shrinkout lemma \cite[Lemma~5.1]{gl-floer}, whose proof shows that under a
+bound on length the actions of rectangles shrinking to a point tend to $0$
+modulo the area. We did not find statements about squares on logarithmic
+spirals in the papers cited.
+
+\paragraph{Added here.}
+\begin{enumerate}
+\item \emph{Logarithmic spirals} (Section~\ref{sp:log}). The logarithmic
+spiral $e^{(i-\kappa)\theta}$ has no inscribed square if $\kappa\ge1$
+(Proposition~\ref{sp:N}). More generally, a symmetric double coil
+$\{\pm e^{u+i\Theta(u)}\}$ with its centre, $\Theta$ monotone and
+$\lambda$-Lipschitz in $u=\log r$, has no inscribed square if
+$\lambda\le6/5$, and, by a computer-assisted proof, if $\lambda\le4$, that
+is, if the pitch is at least $1/4$ everywhere, however it oscillates; some
+coil of this kind with pitch at least $2/9$ everywhere has a square
+(Theorem~\ref{sp:steep}). So $e^{(i-\kappa)\theta}$ has no inscribed square
+for $\kappa\ge1/4$ (Corollary~\ref{sp:steeplog}, computer-assisted). These coils are
+rectifiable, hence Liouville regular (Remark~\ref{sp:steeprem}). If
+$\kappa T^2\le1/(4\pi)$ and $T\ge1$, no four of
+its points within $T$ consecutive turns are the corners of a square
+(Proposition~\ref{sp:LS}); so a real analytic arc can wind any number of
+times inside an annulus as thin as one likes without containing a square
+(Corollary~\ref{sp:thin}). Where a slowly varying pitch crosses a
+non-degenerate resonant pitch of logarithmic spirals there is a square
+(Theorem~\ref{sp:R}; the constants in it are not explicit).
+\item \emph{Actions} (Section~\ref{sp:action}). For a square with corners on
+an arc we use the local action of \cite{pF}, the sum of the areas swept by
+two opposite arcs between corners, which modulo the area of a closing curve
+is Greene and Lobb's action (Remark~\ref{sp:GL}). On $r=\theta^{-1/2}$ the
+actions of the squares of \cite[the theorem on the spiral
+$r=\theta^{-1/2}$]{pF} tend to $0$ (Corollary~\ref{sp:Uj}), but the set of
+limits of actions of squares shrinking to the centre is all of $\mathbb R$
+(Theorem~\ref{sp:Lambda}), by squares at every small
+scale, with shapes as close as one likes to any prescribed generic shape
+(Theorem~\ref{sp:S}). For $r=\theta^{-\alpha}$ the actions of squares
+shrinking to the centre have the single limit $0$ modulo the area if and
+only if $\alpha>1/2$ (Theorem~\ref{sp:contrast}).
+\end{enumerate}
+
+\paragraph{Computation.} Theorem~\ref{sp:steep}(b) and~(c), and so
+Corollary~\ref{sp:steeplog}, rest on a computation in interval arithmetic
+(Section~\ref{ns:data}). Twenty-one
+non-degenerate resonant pitches, to which Theorem~\ref{sp:R} applies, are
+certified (Section~\ref{sp:resonant}), and
+Section~\ref{ns:data} gives tables of squares and their actions on power
+spirals whose existence is proved by interval arithmetic.
+
+\paragraph{What stays open.} Which logarithmic spirals of pitch below $1/4$
+have squares, the least pitch bound that excludes squares on steep double
+coils, the best constant in Proposition~\ref{sp:LS}, explicit constants in
+Theorem~\ref{sp:R}, and actions on spirals other than powers; these
+questions are collected in Section~\ref{ns:open}.
+
+\paragraph{The companion paper.} This paper uses, by citation, the local
+action and the square equations of \cite{pF} and its squares on
+$r=\theta^{-1/2}$; the notation is recalled at the start of
+Section~\ref{sp:action}. No proof in \cite{pF} uses this paper. The
+logarithmic spirals show that the conclusion of the theorems of \cite{pF}
+is false for some monotone spirals of finite area and true for others.
+
+\paragraph{Conventions.} Statements of other papers are cited by their
+numbers in the arXiv versions named in the references, statements of papers
+of this collection by their names. A \emph{square} always has four distinct
+corners. We write $[x,y]=\Imag(\bar xy)$ for complex numbers $x,y$. Numbers
+called \emph{certified} are enclosures proved by interval arithmetic in the
+programs named in Section~\ref{ns:data}; no statement in
+Sections~\ref{sp:log} and~\ref{sp:action} depends on them unless this is
+said.

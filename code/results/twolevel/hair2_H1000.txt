@@ -1,0 +1,20 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+# H1000: S0 40.716513 (exact), G0~13.977349 (float, unconfirmed); hair width 0.001 G0; targets top 4
+STEP 0: sq0c1L0.05: n 20 S 40.031545 (exact) S/G0~2.8640 (G0 float) squares 11  top 40.0315[0, 8, 15, 15] 39.0680[1, 11, 15, 15] 39.0243[0, 11, 15, 15] 35.8846[0, 0, 2, 1] 29.0919[5, 11, 11, 6] 17.0556[0, 0, 3, 2]
+STEP 1: sq0c1L0.05: n 24 S 39.346577 (exact) S/G0~2.8150 (G0 float) squares 17  top 39.3466[0, 10, 19, 19] 39.0680[1, 15, 19, 19] 39.0243[0, 15, 19, 19] 35.8846[0, 0, 2, 1] 29.0919[5, 15, 15, 6] 17.0556[0, 0, 3, 2]
+STEP 2: sq0c3L0.05: n 28 S 39.337895 (exact) S/G0~2.8144 (G0 float) squares 23  top 39.3379[0, 9, 19, 22] 39.1261[1, 15, 19, 22] 39.1234[1, 15, 19, 20] 39.0861[0, 15, 19, 22] 39.0832[0, 15, 19, 20] 39.0680[1, 15, 19, 19]
+step 3: no hair decreases the top sides; stop

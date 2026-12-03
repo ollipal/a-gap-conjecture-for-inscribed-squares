@@ -1,0 +1,86 @@
+% Paper D: Parity laws for inscribed squares.
+\documentclass[11pt,a4paper]{article}
+% References to the numbers of papers B (trapezoids.tex), C (gap.tex), G
+% (scales.tex) and K (oddcount.tex) are taken from their .aux files: \extB{label}
+% prints the number of the label in paper B, \extC{label} that in paper C,
+% \extG{label} that in paper G, \extK{label} that in paper K. The files
+% ../build/trapezoids.aux, ../build/gap.aux, ../build/scales.aux and
+% ../build/oddcount.aux are written by papers/build.sh (tectonic
+% --keep-intermediates), which builds K, B, G, D, C twice so that the numbers converge. xr-hyper must be
+% loaded before hyperref (in the preamble).
+\usepackage{xr-hyper}
+\input{../common/preamble}
+% (the titles stored in the .aux files of papers B and C use these macros)
+\newcommand{\mrad}{\operatorname{mr}}
+\newcommand{\reachm}{\operatorname{reach_m}}
+\externaldocument[B-]{../build/trapezoids}
+\newcommand{\extB}[1]{\ref*{B-#1}}
+\externaldocument[C-]{../build/gap}
+\newcommand{\extC}[1]{\ref*{C-#1}}
+\externaldocument[G-]{../build/scales}
+\newcommand{\extG}[1]{\ref*{G-#1}}
+\externaldocument[K-]{../build/oddcount}
+\newcommand{\extK}[1]{\ref*{K-#1}}
+\hypersetup{pdftitle={Parity laws for inscribed squares},pdfauthor={Olli Paloviita}}
+\title{Parity laws for inscribed squares}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784976}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A special trapezoid of a closed curve, in the sense of Matschke, is an
+inscribed quadrilateral with three equal consecutive sides, equal diagonals
+and a shorter fourth side, its short base. A cyclic square is an inscribed
+square whose corners follow one another along the curve in their order round
+the square. This paper proves parity laws that join the two. Let $\rho$ be
+the inradius, the radius of the largest disc inside the curve. For a polygon
+in general position and all but finitely many radii $r$ with $0<r<2\rho$, the
+number of special trapezoids whose short base joins a point $p$ to a point
+where the curve, after first reaching distance $r$ from $p$, dips back to
+within $r$ of it, and the number of cyclic squares that are large at radius
+$r$, have different parity. The law holds separately for squares whose
+corners run counterclockwise and for the others.
+
+For every injective continuous curve and every continuous choice of a length
+along the curve at each point, under a nondegeneracy hypothesis, the number
+of special trapezoids whose short base spans that length and the number of
+cyclic squares not contained in such a stretch are finite and of different
+parity. If $c$ is an interior point of a Jordan curve at distance $d$ from
+it, then the curve has a cyclic square whose region contains $c$, of side at
+least $\sqrt2\,d$, or a special trapezoid whose short base contains $c$, with
+all sides at least $2d$; for a convex curve and $c$ the centre of a largest
+inscribed disc, the square exists.
+
+Finally, a transfer law: when one side of a polygon in general position is
+replaced by an arc, the number of squares with exactly one corner on the side
+and the number with exactly one corner on the arc differ in parity by the
+number of right isosceles triangles inscribed in the rest of the polygon,
+with a vertex at an end of the side, whose missing fourth corner lies between
+the side and the arc. With the odd count of cyclic squares this gives, for a
+curve without inscribed squares, a necessary condition of one bit at every
+chord that cuts off a polygonal arc. These conditions follow from identities
+that hold for every polygonal arc, so they exclude no kind of singular point
+of such a curve; exact computations on random polygons confirm that they can
+all be met. The paper builds on companion papers on the position and size of
+inscribed squares and on the odd count.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{parity_intro}
+\input{gap_m06_law}
+\input{gap_m07_point}
+\input{parity_transfer}
+\clearpage
+\appendix
+\section{The count for every curve, by zeros of a section}\label{app:count}
+\input{gap_hom_count}
+\section{Deferred proofs}\label{app:deferredD}
+This appendix contains the proofs deferred from Sections~\ref{sec:law}
+and~\ref{sec:point}, and general position in the radius.
+
+\input{gap_law_generic}
+\input{gap_x_point}
+\def\thisdoc{pD}
+\input{../common/refs}
+\end{document}

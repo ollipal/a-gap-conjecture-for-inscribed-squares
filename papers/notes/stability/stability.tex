@@ -1,0 +1,55 @@
+% Note: Inscribed squares near tame curves.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{note}
+\input{../../common/preamble}
+\hypersetup{pdftitle={Inscribed squares near tame curves},pdfauthor={Olli Paloviita}}
+\title{Inscribed squares near tame curves}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785059}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit condition on a Jordan curve $J_0$ under which every Jordan
+curve with a parametrisation within $\eta$ of one of $J_0$, however wild, has
+an inscribed square with corners in cyclic order, of side at least
+$\gEr{r-2\eta}(J_0)-2\eta$, where $\gEr{r}$ is the endpoint gap at radius $r$. For the
+boundary of a rectangle of sides $L\ge2R$ and $\eta\le R/41$ the side is at
+least $R-5\eta$; an example shows that such a curve may contain no segment and
+no rectifiable or locally monotone arc. The existence of a square on these
+curves follows from Matschke's stability results; what is added is the
+explicit condition and distance, base curves that are not smooth, and a lower
+bound for the side.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\section{Introduction}\label{nb:intro}
+
+Let $J$ be a Jordan curve with inradius $\rho$. For $a\ne b$ in $J$ the
+\emph{reach} $\reach(a,b)$ is the smaller, over the two arcs of $J$ from $a$
+to $b$, of the largest distance from $a$ on the arc, and the \emph{endpoint gap at
+radius $r$} is $\gEr{r}(J)=\inf\{|a-b|:\reach(a,b)\ge r\}$ (the preliminaries of
+\cite{pB}). The theorem on no special trapezoid on a bridge of \cite{pB}
+says, for $0<r\le\rho$: if no special trapezoid of $J$ lies on a bridge of the
+first exit at radius $r$, then $J$ has a cyclic inscribed square of side at
+least $\gEr{r}(J)$. This note gives a condition on a base curve $J_0$,
+property $(N_{r,\eta})$ (Definition~\ref{nb:N}), under which every Jordan curve
+uniformly within $\eta$ of $J_0$ satisfies that hypothesis
+(Proposition~\ref{nb:R}), and verifies it for rectangles
+(Corollary~\ref{nb:R1}) and for $C^2$ curves (Remark~\ref{nb:Rrem}).
+Example~\ref{nb:B} is a curve covered by the corollary with no tame arc.
+
+\emph{Known before.} Matschke's Corollary~2.13 \cite{matschke}: every curve
+within $1/(4k)$, in the $C^0$ metric, of a $C^2$ curve of curvature at most $k$
+has an inscribed square; and his Corollary~2.12: the curves without a special
+trapezoid of some size form an open neighbourhood of the locally monotone
+curves. By a sketch in Remark~\ref{nb:Rnew}, the existence of a square on the
+curves treated here follows from these. \emph{Added here.} An explicit
+condition on the base curve, with no genericity and no count of its squares;
+an explicit distance $\eta$; base curves that are not smooth; and a square that
+is cyclic, of side at least $\gEr{r}(J)\ge \gEr{r-2\eta}(J_0)-2\eta$.
+
+\input{gap_m09_stability}
+\input{gap_stab_proofs}
+\input{../../common/refs}
+\end{document}

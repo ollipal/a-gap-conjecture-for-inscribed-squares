@@ -1,0 +1,213 @@
+% gap_m02_earlier.tex -- main part, Section 2: the counterexample to the big peg conjecture
+% (from the earlier note "Inscribed squares can be small: a counterexample to the big peg
+% conjecture"), and the motivation for the gap (from "The size of inscribed squares in
+% polygons and quasicircles: two conjectures").
+
+\section{The inradius does not bound inscribed squares}\label{sec:earlier}
+
+This section states the two theorems and the corollary, describes the
+method, and gives the two families. Further figures, the counts of the
+computation and an independent check are in Section~\ref{sm:data}.
+
+\subsection{The big peg conjecture}
+
+Schwartz~\cite{schwartz} records the big peg conjecture as follows; the
+conjecture is not due to him. Call a polygon \emph{wide} if the
+bounded component of its complement contains a disc of radius~$1$.
+
+\begin{quote}
+\textbf{Conjecture 3.5 of \cite{schwartz} (Big peg conjecture).} There is some
+$\varepsilon_0>0$ with the following property. Every wide polygon has an
+inscribed square of sidelength at least~$\varepsilon_0$.
+\end{quote}
+
+A theorem marked \emph{computer-assisted} is one whose proof is a
+computation in exact rational arithmetic or with certified interval
+enclosures; the program and the result file are named in the proof.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rlrl@{\quad}rlrl}\toprule
+$i$&$H(m)$&$i$&$H(m)$&$i$&$P(m)$&$i$&$P(m)$\\\midrule
+0&$(-8m-4,\;15)$&8&$(55,\;-7m+4)$&0&$(-8m,\;3)$&7&$(6m+8,\;-8m+2)$\\
+1&$(15,\;15)$&9&$(6m+49,\;-8m-3)$&1&$(-3,\;-3)$&8&$(6m+5,\;1)$\\
+2&$(-128,\;-21)$&10&$(6m+38,\;14)$&2&$(-6m+3,\;-1)$&9&$(9,\;0)$\\
+3&$(-6m+39,\;-2)$&11&$(71,\;11)$&3&$(-6m-2,\;-6m+1)$&10&$(0,\;9)$\\
+4&$(-6m+6,\;-6m+16)$&12&$(-10,\;101)$&4&$(4,\;-6m-2)$&11&$(4,\;6m+1)$\\
+5&$(39,\;-6m+13)$&13&$(25,\;6m+6)$&5&$(3,\;-16)$&12&$(-7m-8,\;6m+1)$\\
+6&$(12,\;-95)$&14&$(-7m-3,\;6m-10)$&6&$(7,\;-7m-1)$\\
+7&$(41,\;-12)$&15&$(-8m+5,\;3m-3)$\\\bottomrule
+\end{tabular}
+\caption{The vertices of the $16$-gon $H(m)$ and of the $13$-gon $P(m)$, in
+counterclockwise order. Side $i$ joins vertex $i$ to vertex $i+1$, indices
+modulo $16$, respectively $13$. Vertices $1$, $2$, $6$, $7$, $11$, $12$ of
+$H(m)$ and vertices $1$, $5$, $9$, $10$ of $P(m)$ do not depend on $m$. The
+files \file{data/hub16.txt} and \file{data/rooms13.txt} store the
+vertices in this order, each as four numbers $x\ y\ d\ e$ meaning
+$(mx+d,\;my+e)$.}\label{sm:tabhub}\label{sm:tabrooms}
+\end{table}
+
+\begin{theorem}[computer-assisted]\label{sm:hub}
+Let $H(m)$ be the $16$-gon of Table~\ref{sm:tabhub}. For every integer
+$m\ge135$:
+\begin{enumerate}
+\item $H(m)$ is a simple polygon;
+\item $H(m)$ contains the disc of radius $2m$ centred at $(3m,-4m)$;
+\item $H(m)$ has exactly seven inscribed squares. The largest is the same square
+for every $m$: its corners lie on three lines that do not depend on $m$, and its
+side is exactly $\sqrt{3988088116}/1551=40.7165\ldots$
+\end{enumerate}
+The same holds for every real $m\ge12711$.
+\end{theorem}
+
+So the disc grows without bound and the largest square does not change at
+all. A smaller family shows the same with a single inscribed square, at the
+price of a side that varies slightly with $m$.
+
+\begin{theorem}[computer-assisted]\label{sm:rooms}
+Let $P(m)$ be the $13$-gon of Table~\ref{sm:tabrooms}. For every real
+$m\ge171$, and also for $m\in\{20,40,80,100\}$:
+\begin{enumerate}
+\item $P(m)$ is a simple polygon;
+\item $P(m)$ contains the disc of radius $2m$ centred at $(3m,-4m)$;
+\item $P(m)$ has exactly one inscribed square, and its side is less than $37$.
+\end{enumerate}
+\end{theorem}
+
+The proofs are computations in exact rational arithmetic, described in
+Section~\ref{sm:method}; the programs and the data files
+\file{data/hub16.txt} and \file{data/rooms13.txt} are in the repository
+of \cite{small}.
+
+\begin{corollary}\label{sm:bigpeg}
+The big peg conjecture is false: for every $\varepsilon_0>0$ there is a wide
+polygon all of whose inscribed squares have side less than $\varepsilon_0$.
+\end{corollary}
+
+\begin{proof}
+For every integer $m\ge135$ the polygon $H(m)$ scaled by $1/(2m)$ is wide,
+and its largest inscribed square has side less than $20.36/m$. Likewise, for
+$m\ge171$, $P(m)$ scaled by $1/(2m)$ is wide and its only inscribed square
+has side less than $18.5/m$.
+\end{proof}
+
+The inscribed square problem itself is untouched, since every one of these
+polygons has a square. What fails is the hope of proving it by a size bound in
+terms of the inradius alone. Theorems~\ref{sm:hub} and~\ref{sm:rooms} give
+discs in the polygons and so lower bounds $\rho\ge2m$ for the inradius;
+enclosures of $\rho$ for some values of $m$ are in \cite{pC}.
+
+\paragraph{Earlier work.} The stronger guess that the bound is $\sqrt2$ times
+the inradius, as for a circle, was first refuted by Z.~Szab\'o and
+R.~E.~Schwartz in May and June 2026, in unpublished correspondence with
+J.~Greene and A.~Lobb~\cite{ss}: polygons with $5$ to $9$ sides whose largest
+inscribed square has side down to about $1.135$ times the inradius, and an
+explicit family of pentagons with limiting ratio $(2+\sqrt2)/3\approx1.138$.
+That correspondence asks whether the ratio can tend to zero and leaves it open.
+Independently, the same guess was posed as a challenge by D.~Bernier and
+refuted by G.~Pochuev~\cite{pochuev} in August 2026 with a $10$-gon of ratio
+$1.4104$, verified by exhaustive enumeration. Schulz's research
+log~\cite{schulz} improves the ratio $1.4104$ to $1.4084$, proves a bound of
+this kind for several families of polygons, and names the existence of some
+universal positive constant as the remaining question;
+Theorems~\ref{sm:hub} and~\ref{sm:rooms} answer it in the negative. We are
+not aware of an earlier counterexample to the conjecture as stated above. (A
+pentagon with integer vertices and ratio below $1.3623$ is
+Proposition~\ref{sm:pentagon}.)
+
+\paragraph{A consequence for grid curves.} Since a disc of radius $\rho$
+contains an axis-parallel square of side $\sqrt2\,\rho$, Conjecture~C of
+\cite{pto} is a form of the big peg conjecture for
+grid curves: it asks for an inscribed square with lattice corners of side at
+least $i(J)/\sqrt2\ge\rho(J)$. Starting from grid curves that approximate
+$P(m)$, Devigili found a grid curve with $i(J)=10$ whose largest inscribed
+lattice square has side $\sqrt{41}$ \cite{devigili-grid}; since
+$2\cdot41<10^2$, it violates the conjectured bound. Grid curves are taken up
+in \cite{pC}.
+
+\subsection{Method}\label{sm:method}
+
+\begin{lemma}\label{sm:linear}
+Write a square as $p,\;p+v,\;p+v+Rv,\;p+Rv$ with $R$ the quarter turn. Given four
+lines $L_0,\dots,L_3$, the condition that the $j$-th corner lies on $L_j$
+for each $j$ is a system of four linear equations in $(p,v)\in\mathbb R^4$.
+\end{lemma}
+
+Each corner is linear in $(p,v)$ and each line is one linear equation, so the
+lemma is immediate. For a polygon with $n$ sides we solve the system for every
+ordered choice of four sides, $n^4$ in all. A unique solution with $v\neq0$ is an
+inscribed square exactly when each corner lies on its closed side. A singular but
+consistent system is harmless if it forces $v=0$; otherwise it would signal a
+one-parameter family of inscribed squares, which does not occur for the
+polygons below. With
+rational vertices every step is exact, so the list of inscribed squares is
+complete.
+
+For a family of polygons whose vertices are $m\,(x_i,y_i)+(d_i,e_i)$ with
+integers $x_i,y_i,d_i,e_i$, the same computation is done with $m$ as a
+symbol. Every decision becomes the sign of a polynomial in $m$, which is
+constant beyond its largest real root. Sturm sequences locate that root for each
+of the polynomials involved. For $H(m)$ the largest root is below $12711$,
+for $P(m)$ below $171$; above these values the list of inscribed squares is
+given by the same choices of sides. For $H(m)$ the integers from $135$ to
+$12711$ were treated one at a time.
+
+A disc with centre $c$ lies in the closed region of a polygon if $c$ is an
+interior point and the distance from $c$ to every side is at least the
+radius; these distances are computed exactly. The counts and the details are
+in Section~\ref{sm:data}.
+
+\subsection{The family $H(m)$: a square that does not change}
+
+$H(m)$ has three rooms of size about $6m$ meeting at a hub of six vertices that
+do not depend on~$m$ (Figure~\ref{sm:fighub}). Side~$0$, from vertex $0$ to vertex
+$1$, lies on the line $y=15$ for every $m$; side $6$ joins vertices $6$ and $7$ and
+side $11$ joins vertices $11$ and $12$, all four of them vertices of the hub. The largest
+square has one corner on side $0$, one on side $6$ and two on side $11$:
+\[
+\bigl(\tfrac{19576}{1551},\,15\bigr),\quad
+\bigl(\tfrac{61822}{1551},\,-\tfrac{23675}{1551}\bigr),\quad
+\bigl(\tfrac{108762}{1551},\,\tfrac{18571}{1551}\bigr),\quad
+\bigl(\tfrac{66516}{1551},\,\tfrac{65511}{1551}\bigr).
+\]
+Since those three lines are the same for every $m$, so is the square.
+
+\begin{figure}[H]\centering\input{fig_hub16}
+\caption{Top: $H(m)$ for $m=200$, $400$ and $800$, all drawn at one scale;
+polygon and disc double from one to the next. Each arrow points to the hub,
+where the three rooms meet. The largest inscribed square is drawn there, to
+scale; it is a speck. At the foot of each arrow: that hub enlarged, in the same
+window of the plane, $320$ units wide. The red square is identical in the three.
+Only the directions of the long walls change, and less and less as $m$ grows.
+The six smaller inscribed squares are not drawn.}\label{sm:fighub}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{sm:hub}]
+The computation of Section~\ref{sm:method} is carried out with $m$ as a
+symbol for all real $m\ge12711$ (\file{verify_all_m.py} with the option
+\file{--constant}, which also shows that the side of the square above does
+not depend on $m$ and that the other six squares are strictly smaller), and
+with rational arithmetic for each integer $m$ from $135$ to $12711$
+(\file{check_range.py}).
+\end{proof}
+
+The other six squares are smaller for every $m$ covered by the theorem; as
+$m\to\infty$ their sides tend to $39.08$, $39.03$, $36$, $29$, $17$ and $14$
+(floating point, unconfirmed). For $m=133$ and $134$ the polygon has nine
+inscribed squares, two of them of the size of the rooms. A heuristic
+explanation of why the large squares of the rooms disappear is
+Remark~\ref{sm:why}.
+
+\subsection{The family $P(m)$: a single square}
+
+$P(m)$ has three rooms of size about $6m$ around a hub of four vertices that do
+not depend on~$m$ (Figure~\ref{sm:figrooms}),
+with two thin slits between neighbouring rooms. It has a single inscribed
+square. Its side is not constant: it decreases towards $30.4795\ldots$ as
+$m\to\infty$ (floating point, unconfirmed).
+
+\begin{proof}[Proof of Theorem~\ref{sm:rooms}]
+By the computation of Section~\ref{sm:method}: for the four listed values of $m$ with rational
+arithmetic (\file{verify.py}), and for all $m\ge171$ with $m$ symbolic
+(\file{verify_all_m.py}). Of the $13^4$ choices of sides exactly one yields a
+square.
+\end{proof}

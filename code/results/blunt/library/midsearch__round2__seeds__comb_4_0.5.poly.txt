@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon midsearch__round2__seeds__comb_4_0.5.poly: 18 corners
+rho in [0.517578125, 0.517583301] PROVED
+G = g_mid in [0.341607084, 0.345057666] (certified by gapmid / refined)   G/rho <= 0.666677
+corners with interior angle < 48.19 deg (tip pairs sharp): [17:36.9]
+levels: N = 71: certified graph loop; also with arc < L/2; c = 0.341607 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 71): height: d >= 0.187500 (exact lower bound), F >= 0.093750 (exact lower bound), forward arc length in [0.0147, 0.2075] L (float)
+graph loop with forward arc < L/2 on every cell (N = 71): height: d >= 0.187500 (exact lower bound), F >= 0.093750 (exact lower bound), forward arc length in [0.0147, 0.2075] L (float)
+QUESTION B: certified c = 0.341607084 (N = 71; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 0.990000
+  loop: height: d >= 0.375000 (exact lower bound), F >= 0.187500 (exact lower bound), forward arc length in [0.0294, 0.2075] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 0.341607084  (min(sqrt2 rho_lo, G_lo) = 0.341607084)   (S = 1.500000000 known)
+ROW	midsearch__round2__seeds__comb_4_0.5.poly	18	0.517578125	0.341607084	0.345057666	CERTIFIED GRAPH LOOP	c<0.99G	0.341607084	0.341607084	71	0.9s

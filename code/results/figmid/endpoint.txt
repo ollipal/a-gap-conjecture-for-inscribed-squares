@@ -1,0 +1,12 @@
+== figure endpoint: the ENDPOINT gap g of the version-1 11-gon
+polygon (11 vertices): 0,2;7,0;9,4;13,3;18,1;21,6;17,12;12,7;9,6;6,10;1,9
+simple, no two sides parallel, no right angle (exact)
+inscribed squares: 5 (complete list, no family; exact); largest side^2 = 100861/2178 (exact), S in [6.805071, 6.805073] (rounded outwards)
+gapx (eps 1/100000): inradius rho in [4.131183720, 4.131225032]   (PROVED: witness and covering, eps = 1/100000)
+gapx: g <= 2.000000000   PROVED: a = (9.000000, 4.000000) on edge 1, b = (9.000000, 6.000000) on edge 7, reach(a, b) = 9.433981132 >= rho_hi (exact comparison)
+rho in [4.131183, 4.131226] and g in [1.999979, 2.000001] (PROVED by gapx; its 9-decimal output widened by 1e-9, here rounded outwards to 6 decimals)
+red pair (exact): a = (9, 4), b = (9, 6); |a-b|^2 = 4 (exact); reach from a: 89 >= rho_hi^2 (exact): both arcs leave the disc of radius rho about a; realises g
+grey pair (exact): a' = (207/10, 11/2), b' = (103/5, 33/5); |a'-b'|^2 = 61/50 < g_lo^2; reach from a' (short arc a' -> (21,6) -> b') ^2 = 61/50 < rho_lo^2 (exact): NOT admissible
+blue disc: centre (4599189/1000000, 2491221/500000), exact depth^2 = 106666737105681/6250000000000 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 4.131184
+MIDPOINT gap of the same polygon: g_mid in [1.998000, 2.000001] (PROVED, eps 1/1000; rounded outwards), g_mid/rho in [0.483633, 0.484123]; realised at a = (9.0000, 4.0000), b = (9.0000, 6.0000)
+drawn in floating point from the exact data above; label positions chosen in floating point

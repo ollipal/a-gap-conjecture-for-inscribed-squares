@@ -1,0 +1,423 @@
+% gap_homotopy.tex -- appendix A: a second ending of the obstruction-theoretic proof of
+% Theorem loc:Mprime, by a count of zeros modulo 2. Uses the notation and the map h of the
+% proof of Theorem loc:Mprime in gap_matschke.tex. Labels are prefixed hom:. The proof of
+% the count (Theorem law:countJ) with these tools is in paper D (parity/gap_hom_count.tex).
+
+\subsection{A proof of Theorem~\ref{loc:Mprime} by counting zeros of a section}\label{hom:sec}
+
+This subsection proves Theorem~\ref{loc:Mprime} once more, without anything
+from the proof in \cite{matschke}; with the same tools
+\cite[Appendix~\extD{app:count}]{pD} proves the count of
+\cite[Theorem~\extD{law:countJ}]{pD}.
+
+The proof of Theorem~\ref{loc:Mprime} in Section~\ref{loc:msec} takes from
+\cite[proof of Theorem~2.8]{matschke} the relative obstruction class and the
+formula $w_4(u)-w_4(u_0)=i(t,u)-i(t,u_0)$; for the reference section and the
+ellipse it refers to Lemmas~\ref{hom:t} and~\ref{hom:ellipse} below
+(Remark~\ref{loc:misprint}). Here the section $t$ is written
+down (Lemma~\ref{hom:t}); the obstruction class and the intersection number are
+replaced by the number of zeros modulo $2$ of a section, whose two properties
+are proved in Section~\ref{hom:zeros} from Sard's theorem and the classification
+of compact $1$-manifolds; and the facts about the ellipse are proved directly
+(Lemma~\ref{hom:ellipse}). The statement proved is that of
+Section~\ref{sec:elem}; only the proof differs.
+
+This is the third proof of Theorem~\ref{loc:Mprime} in this paper. It is a
+second ending of the
+argument of Section~\ref{loc:msec}, with which it shares the space
+$\cP^\varepsilon$, the map $h$, the computations on $F_4$ and $H_4$ and the
+reference section (Remark~\ref{hom:diff}). It is independent of the
+elementary proof of
+Section~\ref{sec:elem}, with which it shares only the definitions, the
+isometry argument for quadruples $(a,a,a,b,e,e)$, proved twice, and standard
+theorems. It works directly with an arbitrary injective
+continuous curve, with no general position and no passage to a limit, and it
+gives the count for such curves (\cite[Theorem~\extD{law:countJ}]{pD}), which the elementary proof gives for polygons
+in general position only. It does not give that special trapezoids of crossed
+type may be ignored, nor anything on general position.
+
+\subsubsection{Zeros of a section, counted modulo $2$}\label{hom:zeros}
+
+\emph{Setting.} $X$ is a compact Hausdorff space, $A\subset X$ is closed,
+$N=X\setminus A$ carries the structure of a smooth $n$-manifold without
+boundary, and $E\to X$ is a vector bundle of rank $n$ whose restriction to $N$
+is a smooth vector bundle. Fix a norm on the fibres of $E$. Sections are
+continuous. For a section $s$ over a subset, $Z(s)$ is its set of zeros.
+
+Let $U\subset N$ be open and $s$ a section of $E$ over $U$ with $Z(s)$ compact.
+Call $s$ \emph{nice} if it is smooth on a neighbourhood of $Z(s)$ and at each
+zero its derivative (in a local trivialisation, a map $\mathbb R^n\to\mathbb
+R^n$) is invertible; then $Z(s)$ is finite. A \emph{compact homotopy} between
+two sections over $U$ is a section $\mathcal H$ of the pulled-back bundle over
+$U\times[0,1]$ that restricts to them at $0$ and $1$ and has $Z(\mathcal H)$ compact.
+
+\begin{lemma}\label{hom:cob}
+If two nice sections $s_0,s_1$ over $U$ are joined by a compact homotopy, then
+$\#Z(s_0)\equiv\#Z(s_1)\pmod2$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal H$ be the homotopy. Reparametrising $[0,1]$ we may assume $\mathcal H(\cdot,\vartheta)=s_0$
+for $\vartheta\le\delta$ and $\mathcal H(\cdot,\vartheta)=s_1$ for $\vartheta\ge1-\delta$. Choose a
+compact $K\subset U$ whose interior contains the projection of $Z(\mathcal H)$, and open
+sets $V_i\subset O_i\subset\operatorname{int}K$ with $Z(s_i)\subset V_i$,
+$\overline{V_i}\subset O_i$, $s_i$ smooth on $O_i$. Let $m>0$ be smaller than
+$|\mathcal H|$ on $\partial K\times[0,1]$, than $|s_0|$ on $K\setminus V_0$ and than
+$|s_1|$ on $K\setminus V_1$. Let $\mathcal H^{\rm sm}$ be a smooth section over a
+neighbourhood of $K\times[0,1]$ with $|\mathcal H^{\rm sm}-\mathcal H|<m/2$ there, and let
+$\chi\colon U\times[0,1]\to[0,1]$ be smooth, equal to $1$ on
+$V_0\times[0,\delta/2]\cup V_1\times[1-\delta/2,1]$ and with support in
+$O_0\times[0,\delta)\cup O_1\times(1-\delta,1]$, where $\mathcal H$ is smooth. Then
+$\mathcal H'=\chi \mathcal H+(1-\chi)\mathcal H^{\rm sm}$ is smooth, $|\mathcal H'-\mathcal H|<m/2$, and $\mathcal H'=\mathcal H$ where
+$\chi=1$. Hence on $K\times[0,\delta/2]$ the zeros of $\mathcal H'$ are exactly
+$Z(s_0)\times[0,\delta/2]$, and there $\mathcal H'$ is transversal to the zero section,
+as is its restriction to $\vartheta=0$; likewise at the other end.
+
+Choose smooth sections $\sigma_1,\dots,\sigma_k$ of $E$ over a neighbourhood of
+$K$ that span every fibre, and a smooth $\beta\colon[0,1]\to[0,1]$ that vanishes
+on $[0,\delta/4]\cup[1-\delta/4,1]$ and is positive elsewhere. For
+$a\in\mathbb R^k$ put $\mathcal H_a=\mathcal H'+\beta(\vartheta)\sum_ja_j\sigma_j$. Where $\beta>0$ the
+map $(p,\vartheta,a)\mapsto \mathcal H_a(p,\vartheta)$ is a submersion onto the fibres, so by the
+transversality theorem (Sard's theorem applied to the projection of its zero
+set to $\mathbb R^k$; \cite[Chapter~2, \S3]{gp}) $\mathcal H_a$ is transversal to the zero section on
+$\operatorname{int}K\times(\delta/4,1-\delta/4)$ for almost every $a$; where
+$\beta=0$ it equals $\mathcal H'$, which is transversal there, and $\beta$ vanishes to
+infinite order at $\delta/4$ and $1-\delta/4$, so that the derivatives of $\mathcal H_a$
+and $\mathcal H'$ agree there. Take such an $a$ so small
+that $|\mathcal H_a-\mathcal H'|<m/2$. Then $\mathcal H_a$ has no zero on $\partial K\times[0,1]$, so
+$Z=Z(\mathcal H_a)\cap(K\times[0,1])$ is compact and lies in
+$\operatorname{int}K\times[0,1]$; it is a $1$-dimensional submanifold with
+boundary, and its boundary is $Z(s_0)\times\{0\}\cup Z(s_1)\times\{1\}$. A
+compact $1$-manifold has an even number of boundary points
+\cite[Appendix]{milnor}.
+\end{proof}
+
+\begin{lemma}\label{hom:nice}
+Every section $s$ over $U$ with $Z(s)$ compact is joined by a compact homotopy
+to a nice section, which may be taken equal to $s$ outside any given
+neighbourhood of $Z(s)$.
+\end{lemma}
+
+\begin{proof}
+Let $K_0\subset\operatorname{int}K_1$, $K_1\subset U$ be compact neighbourhoods
+of $Z(s)$ inside the given one, $m=\min|s|$ on
+$K_1\setminus\operatorname{int}K_0$, and $\chi$ a continuous function with
+values in $[0,1]$, equal to $1$ on $K_0$ and with support in $K_1$. Take a
+smooth section $\sigma$ over a neighbourhood of $K_1$ with $|\sigma-s|<m$ on
+$K_1$ and transversal to the zero section (a smooth approximation, moved by a
+small generic combination of spanning sections as in the previous proof). Put
+$s'=s+\chi(\sigma-s)$. On $K_1\setminus\operatorname{int}K_0$ we have
+$|s'-s|<m\le|s|$, so the zeros of $s'$ lie in $\operatorname{int}K_0$, where
+$s'=\sigma$: $s'$ is nice. The homotopy $s+\lambda\chi(\sigma-s)$ has its zeros
+in $K_0\times[0,1]$.
+\end{proof}
+
+\begin{proposition}\label{hom:e}
+In the setting above there is a unique function $e$, with values in
+$\mathbb Z/2$, on the sections over open sets $U\subset N$ with compact zero
+set, such that $e(s)\equiv\#Z(s)$ for nice $s$ and $e$ is constant along
+compact homotopies. It has the following properties.
+\begin{enumerate}
+\item If $e(s)\ne0$ then $s$ has a zero.
+\item If $Z(s)$ is the disjoint union of compact sets $Z_1$, $Z_2$ with
+disjoint open neighbourhoods $U_1$, $U_2$, then
+$e(s)=e(s|_{U_1})+e(s|_{U_2})$.
+\item Let $s$, $\tilde s$ be sections of $E$ over $X$ without zeros on $A$.
+If $s|_A$ and $\tilde s|_A$ are joined by a homotopy of sections of $E|_A$
+without zeros, then $e(s|_N)=e(\tilde s|_N)$. In particular $e(s|_N)$
+depends only on $s|_A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Define $e(s)=\#Z(s')$ for a nice $s'$ joined to $s$ by a compact homotopy
+(Lemma~\ref{hom:nice}); compact homotopies can be concatenated, so by
+Lemma~\ref{hom:cob} this does not depend on $s'$ and is constant along compact
+homotopies. (1) A section without zeros is nice. (2) Apply
+Lemma~\ref{hom:nice} with a neighbourhood of $Z(s)$ inside $U_1\cup U_2$. (3)
+Let $u_\vartheta$ be the homotopy on $A$. On the closed subset
+$X\times\{0\}\cup A\times[0,1]\cup X\times\{1\}$ of $X\times[0,1]$ the sections
+$s$, $u_\vartheta$, $\tilde s$ fit together to a continuous section of the
+pulled-back bundle. It extends to a section $\mathcal H$ over $X\times[0,1]$: over a
+compact Hausdorff space a section given on a closed set extends, by Tietze's
+theorem on the compact supports of a finite partition of unity subordinate to
+trivialising open sets. (The bundle $E$ is locally trivial over all of $X$,
+also at $A$, because a free action of a finite group on a compact Hausdorff
+space is a covering.) $Z(\mathcal H)$ is
+closed in $X\times[0,1]$ and misses $A\times[0,1]$, so it is a compact subset
+of $N\times[0,1]$, and $\mathcal H$ is a compact homotopy from $s|_N$ to $\tilde s|_N$.
+\end{proof}
+
+No orientation, no structure of $X$ near $A$ and no smoothness of the
+sections is used; in the application $A$ is a boundary with corners, and
+this is why the count is set up on the open manifold $N$.
+
+For an isolated zero $p$ of a section $s$ put
+$\operatorname{ind}_2(s,p)=e(s|_U)$ for an open $U\ni p$ with
+$Z(s)\cap U=\{p\}$; by (2) it does not depend on $U$, and if $Z(s)$ is finite
+then $e(s)=\sum_p\operatorname{ind}_2(s,p)$. It equals the parity of the local
+degree; we do not use this.
+
+\begin{lemma}\label{hom:ind}
+\begin{enumerate}
+\item If $s$ is differentiable at the zero $p$ with invertible derivative,
+then $p$ is isolated and $\operatorname{ind}_2(s,p)=1$.
+\item $\operatorname{ind}_2$ is unchanged under a diffeomorphism of a
+neighbourhood of $p$ and a change of local trivialisation.
+\item Let $G\colon U\to\mathbb R^k$ be continuous with the single zero $q_0$
+and $D\colon U\to(0,\infty)$ continuous. Then
+$\Psi(q,\vartheta)=\bigl((1-\vartheta)G(q),\ (1-\vartheta)D(q)-\vartheta\bigr)$ on $U\times(0,1)$
+has the single zero $(q_0,\vartheta_0)$, $\vartheta_0=D(q_0)/(1+D(q_0))$, and
+$\operatorname{ind}_2(\Psi,(q_0,\vartheta_0))=\operatorname{ind}_2(G,q_0)$.
+\item Let $c\colon I\to I'$ be continuous on an interval, let
+$\Phi\colon I'\times V\to\mathbb R^k$ be smooth with every $\Phi(c,\cdot)$ a
+diffeomorphism onto an open set, and $H(x,y)=(x,\Phi(c(x),y))$ on $I\times V$.
+If $\zeta$ is continuous near $q_0=H(p_0)$ with an isolated zero at $q_0$, then
+$\operatorname{ind}_2(\zeta\circ H,p_0)=\operatorname{ind}_2(\zeta,q_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In a chart and a trivialisation let $L$ be the derivative. On a small ball
+$|s(x)-L(x-p)|<|L(x-p)|$ for $x\ne p$, so $(1-\lambda)s+\lambda L(\cdot-p)$ is a
+compact homotopy on that ball to a nice section with one zero. (2) Nice
+sections and compact homotopies are carried over. (3) The zero is as stated
+because $G(q)=0$ only for $q=q_0$. With $D_0=D(q_0)$ the homotopy
+$\bigl((1-\vartheta)^{1-\lambda}G(q),\ (1-\vartheta)((1-\lambda)D(q)+\lambda D_0)-\vartheta\bigr)$
+has the single zero $(q_0,\vartheta_0)$ for every $\lambda$ and ends at
+$(G(q),\psi(\vartheta))$, $\psi(\vartheta)=D_0-(1+D_0)\vartheta$. If $G_\lambda$ is a compact
+homotopy from $G$ to a nice $G'$, then $(G_\lambda(q),\psi(\vartheta))$ is a compact
+homotopy to a nice map with $\#Z(G')$ zeros. (4) Write $q_0=(x_0,z_0)$,
+$p_0=(x_0,y_0)$. For continuous $c'$ near $c$ put
+$H_{c'}(x,y)=(x,\Phi(c'(x),y))$; it is injective, and
+$H_{c'}(p)=q_0$ has the solution $p=(x_0,y)$ with $\Phi(c'(x_0),y)=z_0$, which
+depends continuously on $c'(x_0)$ by the implicit function theorem. Let $D'$ be
+a neighbourhood of $q_0$ with $Z(\zeta)\cap D'=\{q_0\}$ and $D$ a closed ball about
+$p_0$ with $H(D)\subset\operatorname{int}D'$. Choose a smooth $\tilde c$ so
+close to $c$ that for $c_\lambda=(1-\lambda)c+\lambda\tilde c$ all
+$H_{c_\lambda}(D)\subset D'$ and the solutions $p_\lambda$ lie in the interior
+of $D$. Then $\zeta\circ H_{c_\lambda}$ is a compact homotopy on
+$\operatorname{int}D$ with zero set $\{(p_\lambda,\lambda)\}$, and
+$H_{\tilde c}$ is a diffeomorphism near $p_1$; apply (2).
+\end{proof}
+
+\subsubsection{The reference section}
+
+We use the notation of the proof of Theorem~\ref{loc:Mprime}:
+$\cP^\varepsilon$, its facets $F_i$, $H_i$, the collars $C_i$, the numbers
+$0<\varepsilon<\min\ell\le\max\ell<\varepsilon'<1/2$, the map $h$ with
+(h1)--(h3), the action of $\mathbb Z/4$ on $\mathbb R^6$, and $\Delta$. The
+generator acts on $\mathbb R^6$ by
+$(v_1,\dots,v_6)\mapsto(v_2,v_3,v_4,v_1,v_6,v_5)$.
+
+\begin{lemma}\label{hom:t}
+Put $\theta_i=\min\bigl(1,\max\bigl(0,(t_i-(1-\varepsilon'))/(\varepsilon'-\varepsilon)\bigr)\bigr)$
+on $\cP^\varepsilon$; at most one $\theta_i$ is nonzero. With $e_i$ the $i$-th
+unit vector of $\mathbb R^4$ let
+\[
+t'(x;t_1,\dots,t_4)=(c_1,c_2,c_3,c_4,0,0)+\Delta,\qquad
+(c_1,\dots,c_4)=-\Bigl(\bigl(1-\textstyle\sum_i\theta_i\bigr)(t_1,\dots,t_4)+\sum_i\theta_ie_i\Bigr).
+\]
+Then $t'\colon\cP^\varepsilon\to\mathbb R^6/\Delta$ is continuous and
+$\mathbb Z/4$-equivariant, and
+\begin{enumerate}
+\item $t'=(1,1,1,0,0,0)+\Delta$ on $F_4$;
+\item $c_4=0>\min(c_1,c_2,c_3)$ on $H_4$;
+\item $t'\ne0$ on $\partial\cP^\varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The collars are pairwise disjoint, so at most one $\theta_i$ is nonzero, and
+$\theta_i=0$ on the inner boundary of $C_i$; so $t'$ is continuous. The formula
+is carried into itself by $(x;t_1,t_2,t_3,t_4)\mapsto(x+t_1;t_2,t_3,t_4,t_1)$
+together with the cyclic shift of $(c_1,\dots,c_4)$. (1) On $F_4$,
+$\theta_4=1$ and $c=(0,0,0,-1)\equiv(1,1,1,0)$ modulo $(1,1,1,1)$. (2) $H_4$
+does not meet $C_4$, so $c_4=-(1-\sum\theta_i)t_4=0$. Outside the collars
+$\min(c_1,c_2,c_3)=-\max(t_1,t_2,t_3)\le-1/3$; in $C_i$, $i\le3$,
+$c_i=-((1-\theta_i)t_i+\theta_i)\le-t_i<-1/2$. (3) $t'=0$ means
+$c_1=\dots=c_4$; this fails on $F_4$ by (1) and on $H_4$ by (2), hence on all
+facets by equivariance.
+\end{proof}
+
+\subsubsection{The ellipse}
+
+\begin{lemma}\label{hom:ellipse}
+Let $\mathcal E=\{x^2/A^2+y^2/B^2=1\}$ with $A>B>0$.
+\begin{enumerate}
+\item $\mathcal E$ has exactly one inscribed square, with corners
+$(\pm c,\pm c)$, $c=AB/\sqrt{A^2+B^2}$.
+\item With corners $P_i=(A\cos\varphi_i,B\sin\varphi_i)$ in counterclockwise
+order, the map $(\varphi_1,\dots,\varphi_4)\mapsto
+(d_{12}-d_{23},\,d_{23}-d_{34},\,d_{34}-d_{41},\,d_{13}-d_{24})$ has at the
+square the Jacobian determinant
+\[
+\frac{4\sqrt2\,A^2B^2\,(A^2-B^2)}{A^2+B^2}\ \ne\ 0 .
+\]
+\item $\mathcal E$ carries no four points in counterclockwise order with
+$f=(a,a,a,b,e,e)$, $a>b$, whose arc from $x_1$ through $x_2,x_3$ to $x_4$ has
+at most half the length of $\mathcal E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An affine map carries $\mathcal E$ to a circle and an inscribed
+parallelogram to a parallelogram inscribed in the circle, which is a rectangle
+centred at the centre; so an inscribed parallelogram of $\mathcal E$ is centred
+at the origin. A square centred at the origin with a corner
+$r(\cos\psi,\sin\psi)$ has the corner $r(-\sin\psi,\cos\psi)$; both lie on
+$\mathcal E$ only if $(\cos^2\psi-\sin^2\psi)(A^{-2}-B^{-2})=0$, so
+$\cos^2\psi=\sin^2\psi$.
+
+(2) Put $p=A^2$, $q=B^2$, $R=\sqrt{p+q}$. The square is $P_1=(c,c)$,
+$P_2=(-c,c)$, $P_3=(-c,-c)$, $P_4=(c,-c)$, with tangent vectors
+$dP_i/d\varphi_i$ equal to $R^{-1}$ times $(-p,q)$, $(-p,-q)$, $(p,-q)$,
+$(p,q)$. Since $\partial d_{ij}/\partial\varphi_i$ is the scalar product of the
+unit vector from $P_j$ to $P_i$ with $dP_i/d\varphi_i$, the gradients of
+$d_{12},d_{23},d_{34},d_{41}$ are $R^{-1}$ times
+\[
+(-p,p,0,0),\quad(0,-q,q,0),\quad(0,0,-p,p),\quad(q,0,0,-q),
+\]
+and those of $d_{13}$, $d_{24}$ are $(q-p)/(\sqrt2R)$ times $(1,0,1,0)$ and
+$-(q-p)/(\sqrt2R)$ times $(0,1,0,1)$. The rows of the Jacobian matrix are
+therefore $R^{-1}$ times
+\[
+(-p,\,p+q,\,-q,\,0),\quad(0,\,-q,\,p+q,\,-p),\quad(-q,\,0,\,-p,\,p+q),\quad
+\tfrac{q-p}{\sqrt2}(1,1,1,1).
+\]
+The first three rows have sum of entries $0$. Adding the first three columns to
+the fourth therefore gives the determinant
+\[
+R^{-4}\cdot\frac{q-p}{\sqrt2}\cdot4\cdot
+\det\begin{pmatrix}-p&p+q&-q\\0&-q&p+q\\-q&0&-p\end{pmatrix}
+=R^{-4}\cdot\frac{q-p}{\sqrt2}\cdot4\cdot\bigl(-2pq(p+q)\bigr),
+\]
+which is the value stated. (For $B=1$ and $A=1.2$, $2$, $4$ it is about $1.46893$,
+$13.5765$, $79.8615$.)
+
+(3) The triangles $x_1x_2x_3$ and $x_4x_3x_2$ have equal sides, so an isometry
+of the plane exchanges $x_2$, $x_3$ and maps $x_1$ to $x_4$. It is the
+half-turn about the midpoint of $x_2x_3$ or the reflection in the perpendicular
+bisector of $x_2x_3$. In the first case $x_4-x_1=(x_2-x_1)+(x_3-x_1)$ and the
+parallelogram law gives $b^2=a^2+2e^2>a^2$. So $x_1x_4$ and $x_2x_3$ are
+parallel chords of $\mathcal E$ with a common perpendicular bisector; they lie
+on two distinct lines, since four points of an ellipse are not collinear. The
+midpoints of parallel chords lie on the diameter conjugate to their direction;
+here it is perpendicular to them, so it is an axis of $\mathcal E$. Chords
+perpendicular to an axis are longer the nearer they are to the centre; since
+$b<a$, the chord $x_1x_4$ is farther from the centre than $x_2x_3$, on the same
+side or not, so $x_2,x_3$ lie on the arc of $\mathcal E$ cut off by the line
+$x_1x_4$ on the side of the centre. That arc is strictly more than half of
+$\mathcal E$, since of the chords perpendicular to an axis the one through the
+centre is the longest, and $x_1x_4$ is not that one.
+\end{proof}
+
+\subsubsection{Proof of Theorem~\ref{loc:Mprime}}
+
+\begin{theorem}\label{hom:M}
+Theorem~\ref{loc:Mprime} holds; its proof needs, beyond elementary geometry,
+only Proposition~\ref{hom:e}.
+\end{theorem}
+
+\begin{proof}
+As in the first proof we may assume that no cyclic square has
+$x_4=x_1+\ell(x_1)$, so that \eqref{loc:missV} holds. Let
+$X=B=\cP^\varepsilon/(\mathbb Z/4)$, $A=\partial\cP^\varepsilon/(\mathbb Z/4)$
+and $N=X\setminus A$. The action
+$(x;t_1,t_2,t_3,t_4)\mapsto(x+t_1;t_2,t_3,t_4,t_1)$ is free and smooth and
+preserves the interior of $\cP^\varepsilon$, an open subset of
+$S^1\times\{t_1+\dots+t_4=1\}$; so $N$ is a smooth $4$-manifold, $X$ is compact
+Hausdorff, and $E=\cP^\varepsilon\times_{\mathbb Z/4}(\mathbb R^6/\Delta)$ is a
+vector bundle of rank $4$ over $X$, smooth over $N$. Sections of $E$ are the
+equivariant maps $\cP^\varepsilon\to\mathbb R^6/\Delta$. Let $s$ be the section
+given by $f\circ h$, $t$ the section of $E|_A$ given by $t'$
+(Lemma~\ref{hom:t}), and $u=s|_A$.
+
+We show first that $u$ is nowhere a nonnegative multiple of $t$. On $F_4$, by
+Lemma~\ref{hom:t}(1), the relation
+\[
+f(h(p))\equiv\lambda\,(1,1,1,0,0,0)\pmod\Delta\qquad\text{with }\lambda\ge0
+\]
+means $d_{12}=d_{23}=d_{34}=d_{41}+\lambda$ and $d_{13}=d_{24}$, that is,
+$f(h(p))\in V$. By (h2) and \eqref{loc:missV} this does not happen. On $H_4$:
+by (h3), $d_{41}=0$ for $h(p)$. Suppose that
+\[
+f(h(p))-\lambda\,(c_1,c_2,c_3,c_4,0,0)\in\Delta\qquad\text{with }\lambda>0 .
+\]
+Then $d_{i,i+1}-\lambda c_i=d_{41}-\lambda c_4=-\lambda c_4$ for $i\le3$, so
+$c_i-c_4=d_{i,i+1}/\lambda\ge0$ and $c_4\le\min(c_1,c_2,c_3)$, against
+Lemma~\ref{hom:t}(2); and $f(h(p))\in\Delta$ would make all four sides $0$,
+which is impossible because no parameter length $t_i$ of $h(p)$ equals $1$ and $\gamma$ is
+injective. On the other facets the same holds by equivariance. (A point may lie
+on several facets; one of them suffices.)
+
+\emph{Homotopy.} Consequently $(1-\vartheta)u-\vartheta t$, $0\le\vartheta\le1$, is a homotopy
+of sections of $E|_A$ without zeros from $u$ to $-t$, and by
+Proposition~\ref{hom:e}(3)
+\[
+e(s|_N)=e(s_-|_N)\qquad\text{for every section $s_-$ of $E$ over $X$ with }s_-|_A=-t .
+\]
+
+\emph{The ellipse.} Let $\gamma_0$ parametrise an ellipse with $A>B$
+counterclockwise by arclength divided by the perimeter (a smooth regular
+parametrisation, so that the section below is smooth near the square), $f_0$ its distance map, and $s_0$ the section of
+$E$ given by $f_0$ on $\cP^\varepsilon$ (no map $h$). On $F_4$ the quadruples
+have $x_4=x_1+\varepsilon$ with $\varepsilon<1/2$: by
+Lemma~\ref{hom:ellipse}(3) none is a special trapezoid; none is a square,
+because by symmetry the parameter lengths of the square are
+$(\alpha,\tfrac12-\alpha,\alpha,\tfrac12-\alpha)$,
+all less than $1/2<1-\varepsilon$; and if two neighbours coincide then
+$f_0\notin V$ as before. On $H_4$ the argument above applies to $f_0$. So
+$s_0|_A$ is nowhere a nonnegative multiple of $t$, and
+$e(s_0|_N)=e(s_-|_N)$. The zeros of $s_0$ in $N$ are the cyclic quadruples
+with $f_0\in\Delta$ modulo the choice of the first corner. Four distinct points with four equal
+sides and equal diagonals are the corners of a square, so by
+Lemma~\ref{hom:ellipse}(1) there is exactly one zero. Near it $s_0$ is smooth,
+and in the trivialisation of $\mathbb R^6/\Delta$ by
+$(v_1-v_2,v_2-v_3,v_3-v_4,v_5-v_6)$ its derivative is the matrix of
+Lemma~\ref{hom:ellipse}(2) times the invertible diagonal matrix
+$(d\varphi_i/dx_i)$. So $s_0|_N$ is nice with one zero and $e(s_0|_N)=1$.
+
+\emph{Conclusion.} Hence $e(s|_N)=1$, and by Proposition~\ref{hom:e}(1) there
+is $p$ in the interior of $\cP^\varepsilon$ with $f(h(p))\in\Delta$. By (h1),
+$h(p)$ is a cyclic quadruple in $W$, and it is a square.
+\end{proof}
+
+\begin{remark}[What this subsection uses, and how it differs from the first proof]\label{hom:diff}
+The proof of Theorem~\ref{loc:Mprime} in Section~\ref{loc:msec} and the one
+given here share the space $\cP^\varepsilon$,
+the map $h$ with (h1)--(h3), and the two computations on $F_4$ and $H_4$. They
+differ as follows. (i) The section $t$ is given by a formula
+(Lemma~\ref{hom:t}); the first proof needs a section with the properties (1),
+(2); for the formula given in \cite{matschke} see Remark~\ref{loc:misprint}(1), so the
+first proof uses this lemma too. (ii) The first proof concludes with the relative
+class $w_4$, the intersection number $i(t,u)$ and the difference formula, all
+quoted; here both $u$ and the ellipse section are joined to $-t$ by a
+straight-line homotopy, and Proposition~\ref{hom:e}, proved above, finishes.
+The base $B$ is not used as a manifold with boundary: only its interior is a
+manifold, and the boundary, with its corners, enters as a closed set. (iii) The
+ellipse (one square, nondegenerate for every $A>B$, no special trapezoid of
+size at most $1/2$ in the arclength parametrisation) is proved in
+Lemma~\ref{hom:ellipse}; the first proof quotes $w_4(u_0)=1$ and
+$i(t,u_0)=0$. (iv) For the count, proved with these tools in
+\cite[Appendix~\extD{app:count}]{pD}, the first proof quotes two facts on sums of
+local degrees; there the trapezoids on the loop are turned into zeros in the
+interior of a slightly larger space by a collar, and the count is again
+Proposition~\ref{hom:e}. The count is made on the quotient by $\mathbb Z/4$
+(upstairs every zero would be counted four times); the action is free, so
+there are no fixed points to consider. The hypothesis $\ell<1/2$ is used
+twice: the collars $C_i$ are disjoint, and a quadruple with $a_1\le\varepsilon'$
+has $a_2,a_3,a_4>1/2>\ell$.
+
+What is used without proof: Sard's theorem in the form of the parametric
+transversality theorem, smooth approximation of continuous sections, the
+classification of compact $1$-manifolds, Tietze's extension theorem, and the
+implicit function theorem. Nothing is taken from the proof in \cite{matschke}
+beyond the parameter space $\cP$ and the idea of the map $h$; the statement
+and the notion of a special trapezoid are Matschke's. The definition of a
+special trapezoid is the metric one, so the hypothesis of Theorem~\ref{hom:M}
+excludes special trapezoids of both types, convex and crossed
+(Section~\ref{sec:elem}), and $t_\ell$ in \cite[Theorem~\extD{hom:count}]{pD} counts both;
+this proof does not show that the crossed type may be ignored, which
+Theorem~\ref{el:main} does.
+\end{remark}

@@ -1,0 +1,82 @@
+% gap_cA_hubs.tex -- paper C, Appendix A: the hub families, verification of the conditions.
+\section{The hub families: verification of the conditions}\label{app:hubs}
+
+This appendix lists the conditions that the programs \file{hubmid} and
+\file{hubproof} verify in the proofs of Theorems~\ref{hub:mid}
+and~\ref{hub:g}, and the validation of the programs. The vertices and sides
+of $H(m)$ and $P(m)$ are numbered as in Section~\ref{sec:hubs}, and $m_0=28$
+for $H(m)$, $m_0=6$ for $P(m)$. Every condition is the statement that a
+polynomial in $m$ with rational coefficients has no zero and a given sign on
+$[m_0,\infty)$, decided by a Sturm chain as described in the proof of
+Theorem~\ref{hub:mid}.
+
+\begin{enumerate}
+\item \emph{The polygon is simple.} For each pair of non-adjacent sides ($104$
+pairs for $H(m)$, $65$ for $P(m)$), the two ends of one of them lie strictly on
+one side of the line of the other for all $m\ge m_0$: a product of two
+orientation determinants is positive on the half-line. So two non-adjacent
+closed sides are disjoint. The orientation determinant of each three
+consecutive vertices keeps a sign, so two adjacent sides are not collinear and
+meet only in their common vertex.
+\item \emph{The square.} The corners $z+w$, $z+\mathrm iw$, $z-w$, $z-\mathrm iw$
+of a square lie on the lines of four given sides exactly when $(z,w)$ solves a
+system of four linear equations, which is solved by Cramer's rule. Its
+determinant keeps a sign; $|w|^2>0$; each corner has its parameter on its side
+strictly between $0$ and $1$; and the four corners are met in the stated order
+along the polygon. For $H(m)$ the corners and the side do not depend on $m$:
+sides $6$ and $11$ join vertices of the hub, which do not move, and side $0$
+lies on the line $y=15$. For $P(m)$ the square depends on $m$; the square of
+its side is $3590596013/1385329$ at $m=6$, so the side is $50.91\ldots$
+there.
+\item \emph{The area.} Twice the area is $255m^2-412m+7648$ for $H(m)$ and
+$252m^2+127m+117$ for $P(m)$, by the shoelace formula, and positive.
+\item \emph{Two far vertices, from the midpoint} (item~4m of the output of
+\file{hubmid}; Theorem~\ref{hub:mid}). For a pair of neighbouring corners
+$a,b$ of the square, on sides $e$ and $e'$ in this order along the polygon,
+one arc between them contains the vertices $e+1,\dots,e'$ of the polygon and
+the other arc the remaining ones. With $m_{ab}=\frac12(a+b)$, on each arc
+there is a vertex $w$ of the polygon with
+$3\,|w-m_{ab}|^2-\operatorname{Area}>0$ for all $m\ge m_0$. For $H(m)$ this
+holds for the pair on sides $0$ and $6$ with the vertices $4$ and $0$, for
+the pair on sides $6$ and $11$ with the vertices $8$ and $0$, and for the
+pair on sides $11$ and $0$ with the vertices $14$ and $4$. For $P(m)$ it
+holds for the pair on sides $10$ and $1$, with the vertices $12$ and $3$; for
+the other pairs of $P(m)$ the test does not succeed on the whole half-line,
+and nothing is claimed for them.
+\item \emph{Two far vertices, from a corner} (item~4 of the output of both
+programs; Theorem~\ref{hub:g}). The same with $3\,|v-a|^2-\operatorname{Area}>0$,
+the distance being measured from the corner $a$. For $H(m)$ this holds for
+the pairs on sides $(0,6)$, $(6,11)$ and $(11,0)$, measured from either
+corner, with the vertices $4$ and $0$, $8$ or $9$ and $0$, $14$ and $4$ of the
+polygon as far points. For $P(m)$ it holds for the pair on sides $(1,5)$
+measured from the corner on side $5$, for the pair on sides $(5,8)$ measured
+from the corner on side $8$, and for the pair on sides $(10,1)$ measured from
+either corner, with the vertices $3$ and $0$, $6$ and $0$, and $12$ and $3$ or
+$6$ of the polygon as far points.
+\end{enumerate}
+
+\paragraph{Validation.} The program \file{hubmid} prints $19$ validation
+cases before its result and stops if one fails
+(\file{results/hubmid/H_from28.txt}): the Sturm routine on polynomials with
+known zeros, among them three negative cases that must be reported as
+undecided (two zeros on the half-line, a zero at its end, a double zero on
+it); the midpoint reach of two pairs on the unit square computed by hand,
+one of them not midpoint-admissible; a family of triangles with a square known by
+hand; a sliding family and a local square of $H(m)$, which must fail; the
+reproduction of item~4 of \file{hubproof} for both families; and, for
+$H(30)$, $H(100)$, $H(1000)$, $P(100)$ and $P(1000)$, the comparison of the
+exact midpoint reach of the pairs with a sampling of the arcs and of the
+side of the square with the certified enclosure of $\gm$ by the independent
+program \file{gapmid}: in all five, $S$ is at least the upper end of the
+enclosure. For \file{hubproof}, the conditions were confirmed at sampled
+values of $m$, among them $28$, $28.5$, $50.25$ and $10^8/7$, by a separate
+program in integer arithmetic that tests the intersection of all pairs of
+sides directly, and the squares agree with the exact enumeration of all
+inscribed squares at $m=135$, $200$, $1000$ for $H(m)$ and at $m=40$, $171$,
+$1000$ for $P(m)$.
+
+The statements of Theorem~\ref{hub:g} have been formalised in Lean~4 for
+every real $m$ in their range, in a form that bounds the inradius through
+half the height of the polygon and not through the area; the report
+\cite{rComp} says what exactly is formalised. Theorem~\ref{hub:mid} is not
+formalised.

@@ -1,0 +1,63 @@
+qsearch: search for a simple polygon with NO m-large cyclic square (2026-12-02)
+Program: code/rust/src/bin/qsearch.rs.  F(J) = max over cyclic squares of min_i FT_i / rho
+(FT_i = max distance from the midpoint of side y_{i+3} y_i to the long arc T_i); J has an
+m-large square iff F >= 1.  Exact part (squares, FT_i) copied from results/sharp/mlarge;
+rho by exact::enclose_rho; G by gapmid.
+
+VALIDATION (printed by every run; all PASS)
+ 3-4-5 triangle: mu^2 = 369/49 exactly, 2 cyclic squares                         PROVED exact
+ perturbed 2x2 square: 1 square, m-large, F in [2.158816, 2.159032] (~sqrt5)      certified
+ P(100): 1 square, m-large; FT_i/rho = 3.378582, 3.317263, 3.145974, 3.33818;
+   F in [3.145660, 3.145974]                                                      certified
+ NEGATIVE: 101x100 room with a 4.5-wide 6-deep pocket: 2 pocket squares NOT
+   m-large, mu/rho = 0.139, 0.105                                                 certified
+ Cross-check against archived results/sharp/mlarge on 20 library polygons
+   (crosscheck_mlarge.txt): same verdict on all 20 (all have an m-large square; F values not compared).
+LIBRARY SCAN (4936 distinct polygons with n <= 120 from code/results/**/*.poly)
+ float F for all: library_scan_float.txt (FLOATING POINT, UNCONFIRMED).
+ The 25 smallest float F, re-checked exactly (squares exact, families 0, rho to 1e-5):
+ library_cert_top25.txt.  Ten smallest F (certified), with G/rho (gapmid, certified):
+greedy/best_q.poly	F in [1.501971, 1.501986]	HAS m-large square (certified)	G/rho in [0.2156, 0.2158]
+flooranat/run2/run4_max/q1_max.poly	F in [1.502079, 1.502094]	HAS m-large square (certified)	G/rho in [0.1336, 0.1338]
+flooranat/run2/run4_max_best.poly	F in [1.502102, 1.502117]	HAS m-large square (certified)	G/rho in [0.2235, 0.2237]
+badarc/S1/best_counterexample_69.poly	F in [1.586180, 1.586196]	HAS m-large square (certified)	G/rho in [0.4532, 0.4537]
+nsmall/chain69/state0_b1_end.poly	F in [1.592766, 1.592782]	HAS m-large square (certified)	G not computed (gapmid timeout 900 s)
+badarc/S1/best_round1_best_q.poly	F in [1.606009, 1.606025]	HAS m-large square (certified)	G/rho in [0.0719, 0.0720]
+nsmall/chain69/r1_v2_bwd.poly	F in [1.608785, 1.608801]	HAS m-large square (certified)	G/rho in [0.0708, 0.0709]
+greedy/round1_best_q.poly	F in [1.624601, 1.624617]	HAS m-large square (certified)	G/rho in [0.2226, 0.2228]
+nsmall/chain69/r2_v2_bwd.poly	F in [1.627686, 1.627702]	HAS m-large square (certified)	G/rho in [0.0581, 0.0581]
+nsmall/chain69/r2_v1_bwd.poly	F in [1.640509, 1.640526]	HAS m-large square (certified)	G/rho in [0.0239, 0.0239]
+ No library polygon has F < 1.  Smallest certified F = 1.50197 (greedy/best_q).
+ Caveat: polygons outside the float top 25 were not certified; float squares can miss
+ squares (F could then be smaller exactly than in floating point).
+
+SEARCH (float pre-screen; every accepted polygon: exact simple, exact complete list of
+squares with no sliding family, F from the exact list with float rho; best re-certified)
+ round 1 (1500 s each) and round 2 (900 s, restarted from round 1):
+ seed              start F   best F (certified, rho to 1e-6)        squares  cyclic
+ P(100)            3.146     [1.666717, 1.666719]  P100_r2_best      3        1
+ finger (b)        2.236     [1.666694, 1.666696]  finger_r2_best    1        1
+ lobeS2 (d)        2.475     [1.666724, 1.666726]  lobeS2_r2_best    1        1
+ dumbbell+finger   3.227     [1.667073, 1.667074]  dumbbell_finger_r2_best 1 1
+ H(100)            3.231     [2.186377, 2.186379]  H100_r2_best      23       23
+ All certified: HAS m-large square.  Nothing with F < 1; nothing below 1.02.
+ Lowest certified F found by search: 1.666694 (best_F_finger_r2.poly).
+ Seeds (c) (slit circles, n = 60-72) were generated but not searched: exact squares per
+ step too slow at n = 60.
+
+OBSERVATIONS (floating point proposals, certified only for the polygons listed)
+ - Four unrelated seeds converge to the same plateau: one cyclic square of side
+   1.4907 rho (= 2 sqrt5 / 3 rho to 4 digits) with F = 1.6667 (= 5/3 to 4 digits).  The
+   descent removes the rooms and all other squares; the one surviving square is large and
+   its worst arc is still 5/3 rho from the side midpoint.  Not proved to be a bound: the
+   library has F = 1.502 with several small squares (side 0.53 rho) and 7 m-large squares.
+ - F is a max over squares; lowering it requires confining every square at once.  The
+   search found no move that confines the last square: removing squares leaves a large
+   square, keeping small rooms keeps a square whose long arcs go round the whole body
+   (P(100): FT/rho ~ 3.1-3.4).
+ - (C1)-type configuration (all squares confined) was never approached: min F seen 1.50.
+
+NOT DONE
+ - search from the library minima (n ~ 90: exact squares per step too slow);
+ - seeds (c) searched; dovetail finger as in the notes reproduced only crudely;
+ - G of nsmall/chain69/state0_b1_end (gapmid did not finish in 900 s).

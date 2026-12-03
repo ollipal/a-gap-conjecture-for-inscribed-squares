@@ -1,0 +1,198 @@
+% A master file may set \def\thisdoc{pA}, {pB}, {pC}, {pD}, {pG}, {pJ}, {pK} or {pM} before this file is
+% input; the entry of that document is then omitted (a paper does not list
+% itself), and papers B, C, D, G and K omit the entries small and annulus, which they
+% do not cite. Documents that do not set \thisdoc are unaffected. With
+% \thisdoc = pA the entry small, and with \thisdoc = pM the entry annulus, says "this
+% paper" instead of citing pA or nAnnulus.
+\def\refdocpA{pA}\def\refdocpB{pB}\def\refdocpC{pC}\def\refdocpD{pD}\def\refdocpG{pG}\def\refdocpF{pF}\def\refdocpH{pH}\def\refdocpI{pI}\def\refdocpJ{pJ}\def\refdocpK{pK}\def\refdocpL{pL}\def\refdocpM{pM}
+\newif\ifrefBC\refBCfalse
+\ifx\thisdoc\refdocpB\refBCtrue\fi
+\ifx\thisdoc\refdocpC\refBCtrue\fi
+\ifx\thisdoc\refdocpD\refBCtrue\fi
+\ifx\thisdoc\refdocpG\refBCtrue\fi
+\ifx\thisdoc\refdocpK\refBCtrue\fi
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; theorem numbers are those of version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; theorem numbers are those of version~3).
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real algebraic geometry},
+Ergebnisse der Mathematik 36, Springer, 1998.
+\bibitem{bg-interp} H.~Boedihardjo and X.~Geng, \emph{Simple piecewise geodesic
+interpolation of simple and Jordan curves with applications}, preprint,
+\href{https://arxiv.org/abs/1309.1576}{arXiv:1309.1576} (2013).
+\bibitem{cdm} J.~Cantarella, E.~Denne and J.~McCleary, Square-like quadrilaterals
+inscribed in embedded space curves, preprint (2021), \href{https://arxiv.org/abs/2103.13848}{arXiv:2103.13848}.
+\bibitem{chambers} G.~R.~Chambers, \emph{On the square peg problem}, preprint,
+\href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
+\bibitem{devigili-grid} F.~Devigili, \emph{A counterexample to Conjecture~C of
+Pettersson, Tverberg and \"Osterg\aa rd} (2026),
+\url{https://github.com/fededevi/grid-square-peg-counterexample}.
+\bibitem{devigili} F.~Devigili, \emph{The bottleneck conjecture for inscribed
+squares} (2026; retracted by its author on 30 November 2026, with a statement
+of the retraction in the file \file{README} of the repository),
+\url{https://github.com/fededevi/bottleneck-square-peg}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane,
+Amer.\ J.\ Math.\ 35 (1913), 407--412.
+\bibitem{emch16} A.~Emch, On some properties of the medians of closed continuous
+curves formed by analytic arcs, Amer.\ J.\ Math.\ 38 (1916), no.~1, 6--18.
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{gl-cyclic} J.~E.~Greene and A.~Lobb, Cyclic quadrilaterals and smooth
+Jordan curves, Invent.\ Math.\ 234 (2023), no.~3, 931--935,
+\href{https://arxiv.org/abs/2011.05216}{arXiv:2011.05216}.
+\bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square
+pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179} (2024).
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, \emph{Square pegs between two
+graphs}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798} (2024); to appear in Comment.\ Math.\ Helv.
+\bibitem{gl-measure} J.~E.~Greene and A.~Lobb, \emph{Jordan curves inscribe a
+positive measure of rectangles}, preprint,
+\href{https://arxiv.org/abs/2604.17116}{arXiv:2604.17116} (2026).
+\bibitem{gp} V.~Guillemin and A.~Pollack, \emph{Differential topology},
+Prentice-Hall, 1974.
+\bibitem{hugelmeyer-sqrt3} C.~Hugelmeyer, Every smooth Jordan curve has an
+inscribed rectangle with aspect ratio equal to $\sqrt3$, preprint (2018),
+\href{https://arxiv.org/abs/1803.07417}{arXiv:1803.07417}.
+\bibitem{hugelmeyer-third} C.~Hugelmeyer, Inscribed rectangles in a smooth
+Jordan curve attain at least one third of all aspect ratios, Ann.\ of Math.\
+(2) 194 (2021), no.~2, 497--508,
+\href{https://arxiv.org/abs/1911.07336}{arXiv:1911.07336}.
+\bibitem{hugelmeyer-paths} C.~Hugelmeyer, Inscribed squares and relation
+avoiding paths, preprint (2023),
+\href{https://arxiv.org/abs/2301.01340}{arXiv:2301.01340}.
+\bibitem{kulpa} W.~Kulpa, The Poincar\'e--Miranda theorem, Amer.\ Math.\
+Monthly 104 (1997), no.~6, 545--550.
+\bibitem{li-pan} X.~Li and Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite
+$p$-variation}, preprint, \href{https://arxiv.org/abs/2609.04918}{arXiv:2609.04918} (2026).
+\bibitem{lly} B.~Loridant, J.~Luo and Y.~Yang, A core decomposition of compact
+sets in the plane, preprint (2017), \href{https://arxiv.org/abs/1712.06300}{arXiv:1712.06300}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
+Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2).
+\bibitem{meisters} G.~H.~Meisters, Polygons have ears, Amer.\ Math.\ Monthly
+82 (1975), 648--651.
+\bibitem{meyerson} M.~D.~Meyerson, Balancing acts, Topology Proc.\ 6 (1981),
+59--75 (contains H.~Vaughan's proof that every Jordan curve has an inscribed
+rectangle).
+\bibitem{milnor} J.~W.~Milnor, \emph{Topology from the differentiable viewpoint},
+University Press of Virginia, 1965.
+\ifx\thisdoc\refdocpA\else\ifx\thisdoc\refdocpC\else
+\bibitem{munkres} J.~R.~Munkres, \emph{Topology}, 2nd ed., Prentice Hall,
+2000 (Theorem~66.2, p.~404).
+\fi\fi
+\bibitem{miranda} C.~Miranda, Un'osservazione su un teorema di Brouwer,
+Boll.\ Un.\ Mat.\ Ital.\ (2) 3 (1940), 5--7.
+\bibitem{nadler} S.~B.~Nadler,~Jr., \emph{Continuum theory: an introduction},
+Monographs and Textbooks in Pure and Applied Mathematics 158, Marcel Dekker,
+New York, 1992.
+\bibitem{nw} M.~J.~Nielsen and S.~E.~Wright, Rectangles inscribed in symmetric
+continua, Geom.\ Dedicata 56 (1995), 285--297.
+\bibitem{pak-peg} I.~Pak, The discrete square peg problem, preprint (2008),
+\href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657}.
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\ifrefBC\else
+\bibitem{small} O.~Paloviita, \emph{Inscribed squares can be small: a
+counterexample to the big peg conjecture} (2026), file \file{paper/paper.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}
+(an earlier version of \ifx\thisdoc\refdocpA this paper\else\cite{pA}\fi).
+\fi
+\ifrefBC\else
+\bibitem{annulus} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is
+optimal} (2026), file \file{paper/annulus.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}
+(an earlier version of \ifx\thisdoc\refdocpM this paper\else\cite{nAnnulus}\fi).
+\fi
+\bibitem{conj} O.~Paloviita, \emph{The size of inscribed squares in polygons and
+quasicircles: two conjectures} (November 2026), file \file{paper/conjecture.pdf} in \emph{Inscribed squares: how large must they be?}, version 2.0.1, \href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}.
+\bibitem{v1} O.~Paloviita, \emph{A gap conjecture for inscribed squares},
+version~1 (2026), \href{https://doi.org/10.5281/zenodo.24730428}{doi:10.5281/zenodo.24730428}.
+\bibitem{pestov} G.~G.~Pestov and V.~K.~Ionin, On the largest circle embedded in a
+closed curve, Dokl.\ Akad.\ Nauk SSSR 127 (1959), 1170--1172 (in Russian).
+\bibitem{pzb} A.~Petrunin and S.~Zamora Barrera, Moon in a puddle and the
+four-vertex theorem, preprint (2021), \href{https://arxiv.org/abs/2107.08455}{arXiv:2107.08455}.
+\bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd,
+A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), no.~3,
+722--728.
+\bibitem{pochuev} G.~Pochuev, \emph{A 10-vertex counterexample to David
+Bernier's sharp polygonal big peg conjecture} (2026),
+\url{https://github.com/Grisha-Pochuev/sharp-big-peg-counterexample}.
+\bibitem{rohde-schramm} S.~Rohde and O.~Schramm, \emph{Basic properties of SLE},
+\href{https://arxiv.org/abs/math/0106036}{arXiv:math/0106036} (2001).
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44 (cited after \cite{matschke-survey} and \cite{pak-peg}).
+\bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026),
+\url{https://github.com/HiroSakuraba/Toeplitz.-Round-peg}.
+\bibitem{schwartz-tri} R.~E.~Schwartz, A trichotomy for rectangles inscribed in
+Jordan loops, Geom.\ Dedicata 208 (2020), 177--196,
+\href{https://arxiv.org/abs/1804.00740}{arXiv:1804.00740}.
+\bibitem{schwartz} R.~E.~Schwartz, Rectangles, curves, and Klein bottles,
+Bull.\ Amer.\ Math.\ Soc.\ 59 (2022), no.~1, 1--17.
+\bibitem{ss} R.~E.~Schwartz and Z.~Szab\'o, with J.~Greene and A.~Lobb,
+correspondence of 31 May -- 2 June 2026, communicated by R.~E.~Schwartz,
+26 November 2026, and cited with his permission.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197 (cited after \cite{matschke} and \cite{ai-rect}).
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg
+problem, Forum Math.\ Sigma 5 (2017), e30,
+\href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke}).
+\bibitem{tverberg} H.~Tverberg, A conjecture on polyominoes, with consequences
+for Toeplitz' ``square on a Jordan curve'' problem (1911), Oberwolfach Rep.\
+8 (2011), no.~1, 362--363 (cited after \cite{pto}).
+\bibitem{werness} B.~M.~Werness, \emph{Regularity of Schramm--Loewner evolutions,
+annular crossings, and rough path theory}, preprint,
+\href{https://arxiv.org/abs/1107.3524}{arXiv:1107.3524} (2011).
+\bibitem{yang-area} D.~Yang, \emph{Notes on area operator, geometric $2$-rough paths
+and Young integral when $p^{-1}+q^{-1}=1$}, preprint,
+\href{https://arxiv.org/abs/1204.0112}{arXiv:1204.0112} (2012).
+\ifx\thisdoc\refdocpA\else
+\bibitem{pA} O.~Paloviita, \emph{Inscribed squares can be small}, this collection, \href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
+\fi
+\ifx\thisdoc\refdocpB\else
+\bibitem{pB} O.~Paloviita, \emph{Position and size of inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784961}{doi:10.5281/zenodo.24784961}.
+\fi
+\ifx\thisdoc\refdocpC\else
+\bibitem{pC} O.~Paloviita, \emph{A gap conjecture for inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784965}{doi:10.5281/zenodo.24784965}.
+\fi
+\ifx\thisdoc\refdocpD\else
+\bibitem{pD} O.~Paloviita, \emph{Parity laws for inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784976}{doi:10.5281/zenodo.24784976}.
+\fi
+\ifx\thisdoc\refdocpG\else
+\bibitem{pG} O.~Paloviita, \emph{Confined arcs and the size of inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784991}{doi:10.5281/zenodo.24784991}.
+\fi
+\ifx\thisdoc\refdocpF\else
+\bibitem{pF} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, this collection, \href{https://doi.org/10.5281/zenodo.24784987}{doi:10.5281/zenodo.24784987}.
+\fi
+\ifx\thisdoc\refdocpH\else
+\bibitem{pH} O.~Paloviita, \emph{A non-regular arc with no inscribed square}, this collection, \href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\fi
+\ifx\thisdoc\refdocpI\else
+\bibitem{pI} O.~Paloviita, \emph{Inscribed squares on curves with one singular point}, this collection, \href{https://doi.org/10.5281/zenodo.24785010}{doi:10.5281/zenodo.24785010}.
+\fi
+\ifx\thisdoc\refdocpJ\else
+\bibitem{pJ} O.~Paloviita, \emph{What a counterexample to the inscribed square problem must look like}, this collection, \href{https://doi.org/10.5281/zenodo.24785018}{doi:10.5281/zenodo.24785018}.
+\fi
+\ifx\thisdoc\refdocpK\else
+\bibitem{pK} O.~Paloviita, \emph{An odd number of inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24785028}{doi:10.5281/zenodo.24785028}.
+\fi
+\ifx\thisdoc\refdocpL\else
+\bibitem{pL} O.~Paloviita, \emph{Spirals without inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24785035}{doi:10.5281/zenodo.24785035}.
+\fi
+\bibitem{rRoutes} O.~Paloviita, \emph{Routes that did not work}, report, this collection, \href{https://doi.org/10.5281/zenodo.24785073}{doi:10.5281/zenodo.24785073}.
+\ifx\thisdoc\refdocpM\else
+\bibitem{nAnnulus} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is optimal}, this collection, \href{https://doi.org/10.5281/zenodo.24785038}{doi:10.5281/zenodo.24785038}.
+\fi
+\bibitem{nPolygons} O.~Paloviita, \emph{A bound for every polygon, and a local form}, note, this collection, \href{https://doi.org/10.5281/zenodo.24785051}{doi:10.5281/zenodo.24785051}.
+\bibitem{nStability} O.~Paloviita, \emph{Inscribed squares near tame curves}, note, this collection, \href{https://doi.org/10.5281/zenodo.24785059}{doi:10.5281/zenodo.24785059}.
+\bibitem{nVariation} O.~Paloviita, \emph{Inscribed rectangles in curves of finite $2$-variation}, this collection, \href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
+\bibitem{rStructure} O.~Paloviita, \emph{Structure of the open case}, report, this collection, \href{https://doi.org/10.5281/zenodo.24785067}{doi:10.5281/zenodo.24785067}.
+\bibitem{rLit} O.~Paloviita, \emph{Relations to the literature}, report, this collection, \href{https://doi.org/10.5281/zenodo.24785082}{doi:10.5281/zenodo.24785082}.
+\bibitem{rComp} O.~Paloviita, \emph{Polygons, formalisation, notation}, report, this collection, \href{https://doi.org/10.5281/zenodo.24785086}{doi:10.5281/zenodo.24785086}.
+\end{thebibliography}}

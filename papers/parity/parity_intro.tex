@@ -1,0 +1,137 @@
+% parity_intro.tex -- paper D, Section 1: introduction. The paragraphs on the three main
+% theorems were moved from the introduction of paper B (gap_intro.tex).
+\section{Introduction}\label{sec:introD}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+inscribed square \cite{toeplitz}; the question is open for general curves.
+For a polygon in general position the inscribed squares whose corners follow
+one another along the curve (\emph{cyclic squares}) are odd in number, and
+Matschke's \emph{special trapezoids} \cite[Definition~2.7]{matschke} form a
+curve each end of which is a cyclic square or leaves every loop behind
+\cite[Theorem~\extK{el:odd}]{pK}, \cite[Theorem~\extB{el:structure}]{pB}. This paper
+counts the ends of that curve in three situations and obtains parity laws
+that join squares and special trapezoids.
+
+A special trapezoid of an injective continuous
+$\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$ is a quadruple of
+parameters $x_1,x_2,x_3,x_4$ in cyclic order whose points have three equal
+consecutive sides $a$, equal diagonals, and a fourth side $b<a$ from the last
+point to the first, the \emph{short base}; it is of \emph{convex type} if the
+four points, in this order, are the corners of a convex quadrilateral. The
+definitions of cyclic squares, $r$-large squares, the first exit, jump
+points, bridges and general position are those of \cite{pB} and are recalled
+where they are used.
+
+\paragraph{Parity law (Theorems~\ref{law:L} and~\ref{law:types}).} Let $P$ be
+a simple polygon with at least five vertices in general position, $\rho$ its
+inradius, and $0<r<2\rho$ a radius in general
+position for $P$ (conditions (G2)--(G4) of Section~\ref{law:sec}, which hold
+for all but finitely many radii). The number of special trapezoids on the bridges of the
+first exit at radius $r$ and the number of $r$-large cyclic squares are of
+different parity. Split both into \emph{type~I}, whose corners in their order
+along $P$ go counterclockwise round them, and \emph{type~III}: then the number
+of $r$-large squares of type~I has the parity of $1+T_{\rm I}(r)$, and that of
+type~III the parity of $T_{\rm III}(r)$, where $T_{\rm I}$, $T_{\rm III}$ count
+the special trapezoids of convex type on the bridges.
+\emph{Known before.} Squares of type~I are odd in number, of type~III even
+(Hugelmeyer \cite[Proposition~1]{hugelmeyer-paths}, for smooth curves; see
+Section~\ref{law:typesec}); a parity relation between special trapezoids of a
+given size and large squares, for generic numbers and loops given in the
+parameter, is stated by Matschke \cite[Remark~2.4.2(1)]{matschke}.
+\emph{Added here.} A count of the actual numbers joining large squares and the
+special trapezoids on bridges, at a radius instead of a parameter length, and
+separately for each type.
+
+\paragraph{A count for every curve (Theorem~\ref{law:countJ}).} For an
+injective continuous curve and a continuous loop, under a nondegeneracy
+hypothesis, the number of special trapezoids on the loop and the number of
+cyclic squares outside it are finite and of different parity.
+\emph{Known before.} The relation goes back to Matschke: for a curve without
+inscribed squares the special trapezoids on a loop are odd in number modulo
+$2$ \cite[Theorem~2.8]{matschke}, and for the generic numbers, defined after
+a perturbation, the parities of the special trapezoids of a given size and of
+the squares that are large in his sense differ, for a constant loop, with the
+remark that an analogous statement holds for an arbitrary loop
+\cite[Remarks~2.11 and~2.4.2(1)]{matschke}; his loops are given in the
+parameter of the curve.
+\emph{Added here.} The count as a statement about the actual, finite numbers,
+for a general loop and every injective continuous curve under an explicit
+nondegeneracy hypothesis. We did not find this form in the sources we
+checked.
+
+\paragraph{A dichotomy at every interior point (Theorems~\ref{wind:point}
+and~\ref{wind:jordan}, Corollary~\ref{fail:convex}).} Let $c$ be an interior
+point of a Jordan curve $J$ and $d=\operatorname{dist}(c,J)$. Then $J$ has a
+cyclic square whose closed region contains $c$, of side at least $\sqrt2\,d$,
+or a special trapezoid of convex type whose short base contains $c$, with all
+sides at least $2d$. For a convex curve and $c$ the centre of a maximal
+inscribed disc the first alternative holds.
+\emph{Known before.} The first alternative alone, an inscribed square of
+side at least $\sqrt2\,d$ whenever the curve contains a disc of radius $d$,
+is asked for in Matschke's survey \cite[p.~346]{matschke-survey} and proved
+there for curves in the annulus of radii $1$ and $1+\sqrt2$
+\cite[Theorem~1.3]{matschke}; in general it is false \cite{pA}, so a second
+alternative is needed. We did not find the dichotomy, or a result placing an
+inscribed square around a prescribed interior point, in the sources we
+checked; the search was not exhaustive. The nearest results we know are the
+gracefully inscribed squares of Schwartz \cite{schwartz-tri} and the squares
+centred at the centre of a centrally symmetric curve (Nielsen and Wright
+\cite{nw}).
+\emph{Added here.} A large square around any interior point, or a special
+trapezoid across it.
+
+\paragraph{Squares through a door (Section~\ref{sec:transfer}).} Let $K$ be a
+simple polygon, $[a,b]$ one of its sides, $F$ the rest of $K$, and $H$ an arc
+from $a$ to $b$ meeting $F$ only in $a$, $b$. In general position the number
+of squares of $K$ with exactly one corner in the open side and the number of
+squares of $F\cup H$ with exactly one corner on $H$ differ in parity by the
+number of right isosceles triangles inscribed in $F$ with a vertex at $a$ or
+$b$ whose fourth corner lies in the region between $[a,b]$ and $H$
+(Theorem~\ref{tr:B}); the law holds separately for cyclic and non-cyclic
+squares, and no finer, and has a form for one curve
+(Theorem~\ref{tr:Bone}). With the odd count it gives an identity for every
+polygonal arc closed by a chord, for cyclic squares
+(Theorem~\ref{tr:arc}; the form for all orders rests on an unproved remark of
+\cite{pK} and is not proved). For a curve without inscribed squares whose
+fixed part is polygonal, $H$ arbitrary, it gives a local necessary condition
+of one bit at every admissible chord (Theorem~\ref{tr:free},
+Corollary~\ref{tr:nec}) and, contrapositively, an existence criterion
+(Corollary~\ref{tr:exist}), which is not new in kind.
+\emph{Known before.} The odd count \cite[Theorem~\extK{el:odd}]{pK}. The
+curve traced by the fourth corners of the right isosceles triangles inscribed
+in a curve is classical (Jerrard, as described by Pak
+\cite[Section~1 and Remark~3.5]{pak-peg}), and Pak's proof follows the parity
+of the squares while a side of a polygon moves \cite[Theorem~2.1]{pak-peg};
+both concern one closed curve. We did not find a relation between the squares
+of two curves that share an arc in the sources we checked; the search was not
+exhaustive.
+\emph{Added here.} The law, its one-curve form and the arc identity. The law
+came out of an attempt to transfer squares through a door that did not
+reach its goal \cite{rRoutes}.
+
+\paragraph{Computation.} An exact computation on random polygons shows that
+the conditions at a chord can all be met at once, so the parities exclude no
+class of bad points (Section~\ref{tr:negsec}); the computations for the
+parity law are in the report \cite{rStructure}.
+
+\paragraph{What is used from \cite{pB} and \cite{pK}.} The definitions (cyclic and marked
+squares, heights, $r$-large squares \cite[Definition~\extB{def:large}]{pB};
+special trapezoids and loops \cite[Section~\extB{sec:elem}]{pB}; general
+position \cite[Section~\extK{el:genpos}]{pK}; the first exit, jump points, dips and
+bridges \cite[Section~\extB{sec:nobottle}]{pB}); the curve of special
+trapezoids and its ends \cite[Theorem~\extB{el:structure}]{pB}; the parity
+for all loops \cite[Theorem~\extB{el:parity}]{pB}; that a polygon in general
+position has an odd number of cyclic squares
+\cite[Theorem~\extK{el:odd}]{pK}; the facts on first exits at radii below
+$2\rho$ \cite[Section~\extB{nb:below2rho}]{pB}; and, for the count for every
+curve, the tools of the second proof of the theorem on general loops
+\cite[Section~\extB{hom:sec}]{pB}. Nothing in \cite{pB} uses this paper.
+
+\paragraph{Organisation.} Section~\ref{sec:law} proves the parity law and its
+form by type, Section~\ref{sec:point} the dichotomy at a point, and
+Section~\ref{sec:transfer} the transfer law and its consequences for a curve
+without squares; that section uses from \cite{pK} the odd count, the
+definition of general position (condition (Z3) in particular) and, in a
+remark, the theorem that general position is generic. Appendix~\ref{app:count} proves the count for every curve;
+Appendix~\ref{app:deferredD} contains the deferred proofs and general
+position in the radius.

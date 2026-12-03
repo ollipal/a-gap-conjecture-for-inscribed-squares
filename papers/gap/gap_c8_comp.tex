@@ -1,0 +1,173 @@
+% gap_c8_comp.tex -- paper C, Section 8: computations.
+\section{Computations}\label{sec:comp}
+
+\paragraph{Arithmetic.} Three kinds of computation occur in this paper and
+are kept apart. \emph{Exact rational}: every number is a rational number and
+every decision is an exact comparison; the list of inscribed squares of a
+polygon with rational vertices (the method is described in \cite{pA}) is of
+this kind, and so is every count. \emph{Certified interval}: a quantity such
+as $\rho$, $\gE$ or $\gm$ is enclosed between two rational numbers by a
+covering argument in rational arithmetic. \emph{Floating point}: used in
+searches to propose polygons; every such value is marked ``floating point,
+unconfirmed'' where it stands, and none is used as a premise of a statement.
+A program that cannot decide a case reports it as undecided; the undecided
+cases are named in Section~\ref{sec:evidence} and Appendix~\ref{sec:earlier}.
+
+\paragraph{The enclosure of $\gm$.} For a simple polygon with rational
+vertices the program \file{gapmid} first encloses $\rho$ by
+$\rho_-\le\rho\le\rho_+$ (a witness disc and a covering) and lists the
+inscribed squares exactly; if some choice of four sides leaves a
+one-parameter family of squares, it says so, and $S$ is then a lower bound
+only. \emph{Upper bound:} an explicit pair of rational points $a,b$ of the
+polygon, proposed by a floating-point scan, for which
+$\reachm(a,b)^2\ge\rho_+^2$ is an exact comparison; on a polygonal arc the
+largest distance from $m$ is attained at a vertex of the arc or at an end,
+so the midpoint reach of a rational pair is computed exactly. Then
+$\gm\le|a-b|$. \emph{Lower bound:} a number $\gamma_-$ such that every pair
+at distance less than $\gamma_-$ has midpoint reach less than $\rho_-$. The
+pairs of points on two sides are covered by cells, products of two
+subsegments, and a cell is closed if the distance of the two subsegments is
+at least $\gamma_-$, or if for one of the two arcs the largest distance of
+its vertices and ends from the midpoint of the cell, increased by the
+largest displacement of the midpoint within the cell, is less than
+$\rho_-$; a cell that is not closed is divided. Pairs on one side have
+midpoint reach equal to half their distance. If a cell is still undecided at
+depth $70$ the program stops and reports that the lower bound is not proved;
+this happens when a pair has midpoint reach equal to $\rho$ within the
+enclosure of $\rho$. The program \file{gapx} does the same for $\gE$, with
+distances from $a$, and \file{midattack} contains copies of both.
+
+\paragraph{The ratios.} The ratio columns $\gm/\rho$, $S/\rho$, $S/\gm$ and
+$S/M$ of Tables~\ref{tab:midcert} and~\ref{tab:midattack}, with
+$M=\min(\sqrt2\,\rho,\gm)$, the ratios of Proposition~\ref{mid:sharp2} and
+the ratio $\gm/\rho$ of the $26$-gon (Appendix~\ref{sec:earlier}) are computed in integer arithmetic from the
+numbers printed by the certifying programs: $S$ to nine decimals, taken with
+an error of at most $10^{-9}$, the enclosures $\rho_-\le\rho\le\rho_+$ and
+$\gamma_-\le\gm\le\gamma_+$, and $1.414213562<\sqrt2<1.414213563$. The
+lower end of $S/M$ is
+\[
+\frac{S-10^{-9}}{\min(1.414213563\,\rho_+,\gamma_+)}
+\]
+rounded down, and the upper end
+\[
+\frac{S+10^{-9}}{\min(1.414213562\,\rho_-,\gamma_-)}
+\]
+rounded up; for a polygon
+with a one-parameter family of squares only the lower end is given. In the
+same way $\gm/\rho\in[\gamma_-/\rho_+,\,\gamma_+/\rho_-]$ and
+$S/\gm\in[(S-10^{-9})/\gamma_+,\,(S+10^{-9})/\gamma_-]$, rounded outwards.
+The ratio lines printed by \file{gapmid} (rounded to nearest) and by
+\file{midattack} (truncated) are not used: in several rows they are too
+narrow in the last digit. The ratios are
+computed by the program \file{refratio} in exact integer arithmetic (result
+file \file{results/sharp/table_ratio.txt}; for the $26$-gon, the same
+program applied to \file{results/verify/gapmid_nonarrow_26b.txt}). The
+program prints a validation block first: the square of side $2$, where
+$S/M=\sqrt2$, the $3$-$4$-$5$ triangle, where $S/M=\frac{18}7$, and as
+cases that must be rejected or flagged a ratio $S/M=1/\sqrt2<1$, a lower
+bound only, a reversed enclosure and an input with ten decimals.
+
+\paragraph{Validation.} Each certifying program prints, before its result,
+a block of cases with answers known independently, among them at least one
+case that must be rejected, and stops if a case fails. For \file{gapmid}
+there are $11$ cases, among them the $3$-$4$-$5$ triangle, where $\rho=1$ and
+$\gm=\frac23$; the square of side $2$, where $\gm=2=2\rho$; a dumbbell of two
+rooms joined by a corridor of width $1$, where $\rho=2$ and $\gm=1$; and a
+polygon that is not simple, which must be refused. The three values of $\gm$
+are hand computations and are not proved in this paper. For \file{hubmid}
+see Appendix~\ref{app:hubs}. The programs of Section~\ref{sec:open} print
+such blocks as well: \file{gapj} $13$ cases (among them two scales that must
+be found bad and one that must be refused), \file{barrier} $19$,
+\file{margcert} $27$ (among them wrong certificates that must be rejected),
+\file{boxj} $46$ (among them boxes that must be refused and scales that
+must be found bad), and \file{gapscale}, \file{mcensus} and \file{qsearch}
+their own. The
+program \file{gapj} decides, for a rational $\tau^2$, whether the scale
+$\tau$ is good for the joint criterion of Theorem~\ref{c:J}: it covers the
+pairs of points closer than $\tau$ by cells and closes a cell when one of
+the two arcs satisfies one of the three criteria for every pair of the
+cell, in exact arithmetic on squared lengths; it answers \emph{bad} only
+with an exact pair neither of whose arcs satisfies a criterion, and
+\emph{undecided} otherwise.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+Statement & Program & Result files & Arithmetic\\
+\midrule
+Theorem~\ref{hub:mid}: $S\ge\gm$ for $H(m)$, $P(m)$ & \file{hubmid} & \file{hubmid/H_from28.txt}, \file{hubmid/P_from6.txt} & exact\\
+Proposition~\ref{mid:sharp}: a $32$-gon with $S/\gm<0.707343$ & \file{gapmid} & \file{midsearch/cert/run2_sup3_2.txt} & exact, interval\\
+Proposition~\ref{mid:sharp2}(1): the $41$-gon, $S/\gm<1.00002$ & \file{gapx}, \file{gapmid} & \file{gap/descent_41_fine.txt}, \file{verify/gapmid_gon41.txt} & exact, interval\\
+Proposition~\ref{mid:sharp2}(2): four polygons with $S/\gm<1.0021$ & \file{gapmid} & \file{sharp/sharp_*.gapmid.txt} & exact, interval\\
+Table~\ref{tab:midcert}: candidates of the descent & \file{gapmid} (candidates from \file{midsearch}, float) & \file{midsearch/cert/}, \file{midsearch/round2/cert/} & exact, interval\\
+Table~\ref{tab:midattack}: designed attacks & \file{midattack} & \file{midattack/out_lobes.txt}, \file{out_search.txt}, \file{round2/out_desc.txt}, \file{round2/out_slit.txt}, \file{round2/out_b4.txt} & exact, interval\\
+Section~\ref{sec:evidence}: $\gm$ of $G(100)$, $G(1000)$; Appendix~\ref{sec:earlier}: $\gm$ of the $41$-gon and the $26$-gon & \file{gapmid} & \file{verify/gapmid_arm_family_G1000.txt}, \file{verify/gapmid_arm_family_G100_eps200.txt}, \file{verify/gapmid_gon41.txt}, \file{verify/gapmid_nonarrow_26b.txt} & exact, interval\\
+Theorem~\ref{hub:g}: $H(m)$, $P(m)$ have a non-local square & \file{hubproof} & \file{hubproof/} & exact\\
+Proposition~\ref{prop:constant}: the integer $41$-gon & \file{gapx} & \file{gap/descent_41_fine.txt} & exact, interval\\
+Section~\ref{sec:gridtest}: the conjecture, $S\ge\gm/\sqrt2$, Theorem~\ref{c:M}(1) and $\gm\ge \gE$ on the grid curves with at most $15$ cells & \file{refined} & \file{refined/grid_total.txt}, \file{refined/grid_n*.txt}, \file{refined/validation_grid.txt}, \file{refined/crosscheck.txt} & exact, interval\\
+Proposition~\ref{grid:small}: grid curves with at most $16$ cells & \file{gridall}, \file{gridall2} & \file{gridall/}, \file{gridall/run2/} & exact, interval\\
+Table~\ref{tab:gap}: $S/\gE$ for seventeen polygons & \file{gapx} & \file{gap/}, \file{attack2/} & exact, interval\\
+Table~\ref{tab:bottle}: polygons of the bottleneck conjecture, $515$ polygons with arms & \file{armtest} & \file{armtest/} & exact, interval\\
+Table~\ref{tab:attacks}: designed attacks on $S\ge \gE$ & \file{attack2}, \file{gapx} & \file{attack2/} & interval; $\vartheta$ float\\
+Figures~\ref{fig:neck} and~\ref{fig:noneck} & \file{figmid} & \file{figmid/neck.txt}, \file{figmid/noneck.txt} & exact, interval\\
+Figure~\ref{fig:gapintro}: the $11$-gon & \file{figmid} (calls \file{gapx}) & \file{figmid/endpoint.txt} & exact, interval\\
+\bottomrule
+\end{tabular}
+\caption{The computer-assisted statements. The programs are in the directory
+\file{code/rust/src/bin/} and the result files in the directory
+\file{code/results/} of the repository of this collection; only the rest of
+each path is given.
+The last column names the kinds of arithmetic used: \emph{exact} (exact
+rational arithmetic; for the hub families symbolic in $m$), \emph{interval}
+(a certified enclosure of $\rho$, $\gE$ or $\gm$) and \emph{float} (floating
+point, unconfirmed). The upper part is for the midpoint gap, the lower part
+for the earlier form.}\label{tab:comp}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+Statement & Program & Result files & Arithmetic\\
+\midrule
+Proposition~\ref{hub:joint}: $P(100)$, $H(100)$ by the joint criterion & \file{gapj} & \file{barriers/P100.gapj.txt}, \file{barriers/H100.gapj.txt} & exact\\
+Propositions~\ref{lim:barrier}, \ref{lim:pos}, Table~\ref{tab:limits}: barrier examples and positive examples & \file{barrier}, \file{gapj}, \file{gapmid}, \file{gapx}, \file{margcert} & \file{barriers/} (with \file{summary.txt}), \file{marginal/} & exact, interval\\
+Section~\ref{sec:census}: the scale version and marginal pairs on the library & \file{gapscale}, \file{margcert} & \file{census/scale_named.txt}, \file{census/scale_library.txt}, \file{census/not_covered.txt}, \file{marginal/} & exact, interval; angles float\\
+Proposition~\ref{lim:barrier}\textup{(5)}, level-set form at $\tau=\frac12$; Corollary~\ref{c:box}\textup{(3)} \cite{pG} & \file{refvscale}, \file{gapj} & \file{barriers/refvscale.txt}, \file{barriers/common21b.gapj.txt} & exact\\
+Proposition~\ref{lim:horn}, Remark~\ref{open:induction}: the $42$-gon, the obtuse triangle & \file{refladder} & \file{ladder/refladder.txt}, \file{ladder/horn_m4_G2_T5.poly} & exact\\
+Section~\ref{sec:census}: the joint criterion on the library & \file{jcensus} & \file{jcensus/summary.txt}, \file{jcensus/table.tsv}, \file{jcensus/residual_list.txt} & exact; descriptive ratios float\\
+Section~\ref{sec:census}: the box theorem on the library, the residual and marginal polygons and the barriers & \file{boxj} & \file{boxj/summary.txt}, \file{boxj/residual.tsv}, \file{boxj/residual115_uncovered.tsv}, \file{boxj/*.out.txt} & exact; interior point proposed in float\\
+Section~\ref{sec:mlargeopen}: census of squares that are m-large at $\rho$; the search & \file{mcensus}, \file{qsearch}, \file{qsearch2} & \file{census/mcensus.txt}, \file{qsearch/}, \file{qsearch/round2/} & exact, interval; search float\\
+\bottomrule
+\end{tabular}
+\caption{The computer-assisted statements of Sections~\ref{sec:hubs}
+and~\ref{sec:open} on the joint criterion and on the limits of the methods;
+conventions as in Table~\ref{tab:comp}. The certificate that a polygon has
+no marginal pair is a covering in interval arithmetic with outward
+rounding; the angles quoted in Section~\ref{sec:census} are floating
+point, unconfirmed, and decide nothing.}\label{tab:comp2}
+\end{table}
+
+\paragraph{Files and reproduction.} Paths such as \file{results/\dots} and
+\file{data/\dots} in this paper are relative to the directory \file{code/} of
+the repository of this collection; its version~1 is archived as \cite{v1},
+and the result files cited here belong to the present version of that
+repository. The file \file{code/REPRODUCE.md} of the repository
+gives the command for each result file, among them those of the programs
+\file{barrier}, \file{gapj}, \file{gapscale}, \file{mcensus},
+\file{margcert}, \file{qsearch} and \file{jointtest}; the script
+\file{code/reproduce.sh} reruns the certificates that take less than a
+minute each and compares the outputs byte for byte (for two programs up to
+the printed run times); \file{REPRODUCE.md} lists the slower runs that it
+does not repeat. The descents
+of \file{midsearch} depend on random seeds and time limits and are not
+reproduced; what is cited from them is certified by \file{gapmid}.
+
+\paragraph{Formalisation.} Nothing about the midpoint gap has been
+formalised. For the earlier form, parts have been formalised in Lean~4 with
+Mathlib: the plane geometry and real analysis around the definitions of the
+reach and the endpoint gap, the reduction (Theorem~\ref{thm:reduction}) in an
+abstract form in which the approximation by polygons and one topological
+statement about the limit curve are hypotheses, and Theorem~\ref{hub:g} for
+every real $m$ in its range, with the inradius bounded through half the
+height of the polygon. The report \cite{rComp} lists the declarations and
+says what is not formalised; no topological statement is.

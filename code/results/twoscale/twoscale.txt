@@ -1,0 +1,154 @@
+twoscale: certified computations for moonshot-two-scale-coils.md
+
+VALIDATION (the program aborts if any line fails)
+  V0 sin(1), cos(1), exp(1) enclose the known values; sin(pi) contains 0; sin^2+cos^2(100) contains 1: ok
+  V1 ellipse: Krawczyk-certified square, side^2 in [3.2000000000, 3.2000000000] contains 16/5, 5 cos^2 t0 contains 1: ok
+  V2 square C1 of results/spiral/summary.txt reproduced: certified enclosures [125.7540618997, 125.7540619143] [139.9543841648, 139.9543841794] [122.7251327600, 122.7251327746] [111.6677823415, 111.6677823561] lie inside the quoted boxes: ok
+  V3 negative controls: t0 moved by 0.01 is rejected and F excludes 0 on that box; wrong orientation rejected: ok
+  V4 exclusion routine on a case covered by Proposition LS (kappa = 0.01, T = 2, kappa T^2 = 0.04 <= 1/(4 pi)):
+     32 non-trivial right triples enumerated, undecided 0; no fourth corner on the piece: NO SQUARE, certified. Agrees with LS: ok
+  V5 control at the certified resonant kappa = 0.0270571660362571 (midpoint of the enclosure in summary.txt), T = 3:
+     69 triples, 4 UNDECIDED (a fourth corner cannot be separated from the spiral), as it must be: ok
+  V7 two pieces k1 = 0.02, k2 = 0.03, r = 0.7, T = 3: complete enumeration of 2+2 adjacent squares gives 2 certified, 0 undecided;
+     the independent float search + Krawczyk finds 1 certified squares and every one of them is in the enumerated list: ok
+     2+2 opposite on the same two pieces (impossible by the British flag identity): enumeration gives 0 certified, 0 undecided: ok
+  V6 British flag identity |W|^2 = e^(-2k al) + e^(-2k ga) - 1 holds on a certified triple: ok
+
+A. Theorem B (junction square), check of the pencil proof. u = pi kappa.
+   Rectangle x in [-1.8u, -1.2u], y in [2.2u, 2.8u] for al = -5pi/2 + x, ga = -3pi/2 + y.
+   E1 = Re F, E2 = Im F of F = e^(w al) - 1 - i (e^(w ga) - 1). Claimed signs: E1 > 0 on x = -1.2u,
+   E1 < 0 on x = -1.8u, E2 < 0 on y = 2.2u, E2 > 0 on y = 2.8u; and for all (x, y) in the rectangle
+   -Re W in [1 + 3.39u, 1 + 4.6u + 8.9u^2], -Im W in [u - 2.92u^2, u + 8.8u^2]  (the bounds of the pencil proof).
+   kappa in [1e-8, 0.01] covered by 27638 intervals of ratio 1.0005, each side in 16 pieces:
+   four signs: CERTIFIED on every interval.
+   bounds on W over the whole rectangle (the box enclosure of W is cruder than the pencil bound, so failure here is not a refutation): UNDECIDED on at least one interval.
+
+B. Junction squares: 2-turn piece e^((i-kappa) t), 0 <= t <= 4 pi, and the ray [1, oo) on the real axis.
+   Corners: P0 = (a, 0) on the ray, P1, P2, P3 on the piece (P2 the corner opposite to P0). Krawczyk in 4 unknowns.
+   kappa = 0.01: CERTIFIED square, s = 1: a in [1.0251813778, 1.0251813778], t1 [1.4970374999, 1.4970374999], t2 [9.3919517375, 9.3919517375], t3 [4.7572041173, 4.7572041173]
+      1 < a < e^(2 pi kappa) = 1.0648477733 and 0 < t1, t2, t3 < 4 pi: certified; (a - 1)/(pi kappa) = 0.8015 (floating point)
+   kappa = 0.003: CERTIFIED square, s = 1: a in [1.0088224405, 1.0088224405], t1 [1.5476904625, 1.5476904625], t2 [9.4152357207, 9.4152357207], t3 [4.7263057979, 4.7263057979]
+      1 < a < e^(2 pi kappa) = 1.0190283303 and 0 < t1, t2, t3 < 4 pi: certified; (a - 1)/(pi kappa) = 0.9361 (floating point)
+   kappa = 0.001: CERTIFIED square, s = 1: a in [1.0030732402, 1.0030732402], t1 [1.5629939189, 1.5629939189], t2 [9.4216236374, 9.4216236374], t3 [4.7170764610, 4.7170764610]
+      1 < a < e^(2 pi kappa) = 1.0063029659 and 0 < t1, t2, t3 < 4 pi: certified; (a - 1)/(pi kappa) = 0.9782 (floating point)
+   kappa = 0.0001: CERTIFIED square, s = 1: a in [1.0003134691, 1.0003134691], t1 [1.5700114485, 1.5700114485], t2 [9.4244636757, 9.4244636757], t3 [4.7128599682, 4.7128599682]
+      1 < a < e^(2 pi kappa) = 1.0006285160 and 0 < t1, t2, t3 < 4 pi: certified; (a - 1)/(pi kappa) = 0.9978 (floating point)
+   kappa = 0.00001: CERTIFIED square, s = 1: a in [1.0000314090, 1.0000314090], t1 [1.5707177922, 1.5707177922], t2 [9.4247465436, 9.4247465436], t3 [4.7124361018, 4.7124361018]
+      1 < a < e^(2 pi kappa) = 1.0000628338 and 0 < t1, t2, t3 < 4 pi: certified; (a - 1)/(pi kappa) = 0.9998 (floating point)
+
+C. Complete enumeration (branch and bound + Krawczyk) for one piece, kappa = 0.01:
+   N3 = number of non-trivial right isosceles triples (al, ga) with |al|, |ga| <= 2 pi T (up to +0.02);
+   'piece': certified absence of a square with all four corners on the piece;
+   'outer ray': squares with three corners on the piece and the fourth on the real axis at 1 < a <= 1.5;
+   'inner ray': the same with 0 <= a < e^(-2 pi kappa T). (|z4|^2 = |z1|^2+|z3|^2-|z2|^2 < 2, so a <= 1.5 loses nothing.)
+   T = 1: N3 = 8 (undecided boxes 0, ambiguous pairs 0, boxes 291); piece: NO SQUARE (certified); outer ray: 0 certified, 0 undecided; inner ray: 0 certified, 0 undecided
+   T = 1.25: N3 = 14 (undecided boxes 0, ambiguous pairs 0, boxes 559); piece: NO SQUARE (certified); outer ray: 0 certified, 0 undecided; inner ray: 1 certified, 0 undecided
+      inner: a [0.8739704498, 0.8739704498] t1 [6.2168086552, 6.2168086552] t2 [0.0013550983, 0.0013550983] t3 [6.3510984869, 6.3510984869]
+   T = 2: N3 = 32 (undecided boxes 0, ambiguous pairs 0, boxes 1057); piece: NO SQUARE (certified); outer ray: 1 certified, 0 undecided; inner ray: 3 certified, 0 undecided
+      outer: a [1.0251813778, 1.0251813778] t1 [1.4970374999, 1.4970374999] t2 [9.3919517375, 9.3919517375] t3 [4.7572041173, 4.7572041173]
+      inner: a [0.8818742587, 0.8818742587] t1 [12.5014640840, 12.5014640840] t2 [6.2209037797, 6.2209037797] t3 [6.2818558474, 6.2818558474]
+      inner: a [0.8739704498, 0.8739704498] t1 [6.2168086552, 6.2168086552] t2 [0.0013550983, 0.0013550983] t3 [6.3510984869, 6.3510984869]
+      inner: a [0.8473819884, 0.8473819884] t1 [7.9038559624, 7.9038559624] t2 [3.1112503016, 3.1112503016] t3 [10.9113000324, 10.9113000324]
+
+D. How far beyond kappa T^2 <= 1/(4 pi) = 0.0796 is a piece free of squares? Certified by enumeration.
+   kappa = 0.01, T = 3, kappa T^2 = 0.0900: 70 triples; NO SQUARE on the piece (certified)
+   kappa = 0.01, T = 4, kappa T^2 = 0.1600: 126 triples; NO SQUARE on the piece (certified)
+   kappa = 0.01, T = 5, kappa T^2 = 0.2500: 199 triples; NO SQUARE on the piece (certified)
+   kappa = 0.02, T = 3, kappa T^2 = 0.1800: 70 triples; NO SQUARE on the piece (certified)
+   kappa = 0.05, T = 2, kappa T^2 = 0.2000: 29 triples; NO SQUARE on the piece (certified)
+
+F. Two concentric pieces: squares with two adjacent corners on each (2+2 pattern), by the exact reduction of the note:
+   outer e^((i-k1) t), 0 <= t <= 2 pi T1; inner r e^((i-k2) t), 0 <= t <= 2 pi T2. Float Newton on the chord equation in (a, b)
+   proposes, the position t0 comes from the linear equation, Krawczyk on the full 4-unknown square system certifies.
+   The float search is a grid of seeds and is NOT exhaustive: a count 0 is not a proof of absence.
+   k1 = 0.002, k2 = 0.003, r = 0.7, T1 = 20, T2 = 20: 2599 float solutions (a, b) of the chord equation, 1162 of them with a position in range (floating point), 1156 CERTIFIED squares
+      t0 [123.1812507781, 123.1812507809] t1 [36.4531776505, 36.4531776534] | t2 [0.0479932447, 0.0479932475] t3 [121.4105086029, 121.4105086057]
+      t0 [122.2333717416, 122.2333717476] t1 [40.8803034340, 40.8803034400] | t2 [3.4443285880, 3.4443285940] t3 [116.1316047074, 116.1316047135]
+   k1 = 0.002, k2 = 0.003, r = 0.5, T1 = 20, T2 = 20: 2599 float solutions (a, b) of the chord equation, 694 of them with a position in range (floating point), 694 CERTIFIED squares
+      t0 [117.0336387979, 117.0336388052] t1 [73.5900712246, 73.5900712319] | t2 [4.8575093449, 4.8575093522] t3 [116.8899386354, 116.8899386427]
+      t0 [111.1131397534, 111.1131397593] t1 [68.1672603397, 68.1672603456] | t2 [0.2470499886, 0.2470499945] t3 [109.6812810214, 109.6812810274]
+   k1 = 0.002, k2 = 0.002, r = 0.6, T1 = 20, T2 = 20: 2652 float solutions (a, b) of the chord equation, 0 of them with a position in range (floating point), 0 CERTIFIED squares
+   k1 = 0.0005, k2 = 0.0008, r = 0.6, T1 = 12, T2 = 12: 927 float solutions (a, b) of the chord equation, 32 of them with a position in range (floating point), 28 CERTIFIED squares
+      t0 [53.8972859088, 53.8972859777] t1 [17.3412834660, 17.3412835349] | t2 [6.1678468237, 6.1678468926] t3 [71.3022583736, 71.3022584425]
+      t0 [43.6484864848, 43.6484864957] t1 [12.6640156382, 12.6640156491] | t2 [12.8416536418, 12.8416536527] t3 [68.6473846226, 68.6473846335]
+   k1 = 0.00002, k2 = 0.00003, r = 0.6, T1 = 12, T2 = 12: 809 float solutions (a, b) of the chord equation, 4 of them with a position in range (floating point), 0 CERTIFIED squares
+   k1 = 0.002, k2 = 0.003, r = 0.35, T1 = 20, T2 = 20: 2599 float solutions (a, b) of the chord equation, 0 of them with a position in range (floating point), 0 CERTIFIED squares
+
+E. Pitch kink, COMPLETE certified search over all patterns. Arc = outer e^((i-ka) t), -2 pi T <= t <= 0, followed by
+   inner e^((i-kb) t), 0 <= t <= 2 pi T (one arc, corner in the pitch at t = 0). Patterns: 4+0 on either piece (enumeration
+   of triples), 3+1 both ways, 2+2 adjacent, 2+2 opposite. 'SQUARE-FREE' is printed only if every count is 0 with 0 undecided.
+   Counts are of labelled solutions: every 2+2 square is counted twice (the side or diagonal on the outer piece in
+   either direction); 3+1 squares are counted once. The number of squares is 3+1 counts + half of the 2+2 counts.
+   kb = 0.02, ka/kb = 1.3, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.02, ka/kb = 1.1, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.02, ka/kb = 1.5, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 1; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  1 CERTIFIED square(s)
+      3+1: three at [-5.6888169279, -5.6888169279] [-11.7301142462, -11.7301142461] [-5.2137370219, -5.2137370218] (right angle at the middle one), fourth at [7.1034151806, 7.1034151807]
+   kb = 0.02, ka/kb = 2, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.02, ka/kb = 3, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 1; 2+2 adjacent: 2; 2+2 opposite: 0; undecided 0  =>  3 CERTIFIED square(s)
+      3+1: three at [0.4474431980, 0.4474431980] [8.3717603660, 8.3717603660] [3.8141174792, 3.8141174792] (right angle at the middle one), fourth at [-0.9839993236, -0.9839993236]
+      3+1: three at [-1.5330530527, -1.5330530527] [-6.3957709232, -6.3957709232] [-5.1112980384, -5.1112980384] (right angle at the middle one), fourth at [2.7946451785, 2.7946451785]
+      adjacent: outer [-10.8400428548, -10.8400428548] [-10.2593123046, -10.2593123046] | inner [8.8916944942, 8.8916944943] [1.3375850224, 1.3375850224]
+      adjacent: outer [-10.2593123046, -10.2593123046] [-10.8400428548, -10.8400428547] | inner [1.3375850224, 1.3375850224] [8.8916944942, 8.8916944943]
+   kb = 0.02, ka/kb = 5, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 3; 2+2 adjacent: 2; 2+2 opposite: 0; undecided 0  =>  5 CERTIFIED square(s)
+      3+1: three at [0.9394428598, 0.9394428598] [8.8637600277, 8.8637600278] [4.3061171410, 4.3061171410] (right angle at the middle one), fourth at [-0.4919996618, -0.4919996618]
+      3+1: three at [-0.6699060330, -0.6699060329] [-6.6179889063, -6.6179889063] [-6.0885345027, -6.0885345027] (right angle at the middle one), fourth at [6.6680107558, 6.6680107558]
+      3+1: three at [-3.7537862967, -3.7537862967] [-8.8305140515, -8.8305140515] [-7.7679931468, -7.7679931468] (right angle at the middle one), fourth at [0.0239803653, 0.0239803653]
+      adjacent: outer [-4.9774553430, -4.9774553430] [-4.5194375581, -4.5194375581] | inner [8.1600806809, 8.1600806809] [1.0626788137, 1.0626788137]
+      adjacent: outer [-4.5194375581, -4.5194375581] [-4.9774553430, -4.9774553430] | inner [1.0626788137, 1.0626788137] [8.1600806809, 8.1600806809]
+   kb = 0.02, ka/kb = 0.9, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.02, ka/kb = 0.7, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 2; 3 outer + 1 inner: 2; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  4 CERTIFIED square(s)
+      3+1: three at [2.1740748701, 2.1740748701] [8.3424400275, 8.3424400276] [1.9500507317, 1.9500507317] (right angle at the middle one), fourth at [-4.2193352904, -4.2193352904]
+      3+1: three at [0.0717981636, 0.0717981636] [6.3605485717, 6.3605485717] [6.2264968207, 6.2264968207] (right angle at the middle one), fourth at [-0.0464312032, -0.0464312032]
+      3+1: three at [-0.0723515899, -0.0723515899] [-6.3503706159, -6.3503706158] [-6.2660185008, -6.2660185008] (right angle at the middle one), fourth at [0.0197639819, 0.0197639820]
+   kb = 0.02, ka/kb = 0.5, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 2; 3 outer + 1 inner: 2; 2+2 adjacent: 2; 2+2 opposite: 0; undecided 0  =>  5 CERTIFIED square(s)
+      3+1: three at [3.8618089862, 3.8618089863] [10.0301741437, 10.0301741437] [3.6377848478, 3.6377848479] (right angle at the middle one), fourth at [-2.5316011743, -2.5316011742]
+      3+1: three at [0.0903706449, 0.0903706449] [6.3791210530, 6.3791210530] [6.2450693020, 6.2450693020] (right angle at the middle one), fourth at [-0.0278587219, -0.0278587219]
+      3+1: three at [-0.0606974512, -0.0606974512] [-6.3412577555, -6.3412577555] [-6.2803056878, -6.2803056878] (right angle at the middle one), fourth at [0.0042090792, 0.0042090792]
+      adjacent: outer [-0.9299129909, -0.9299129905] [-12.1000600146, -12.1000600143] | inner [1.8968176947, 1.8968176951] [9.9407438665, 9.9407438668]
+      adjacent: outer [-12.1000600146, -12.1000600143] [-0.9299129909, -0.9299129905] | inner [9.9407438665, 9.9407438668] [1.8968176947, 1.8968176950]
+   kb = 0.01, ka/kb = 1.1, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.01, ka/kb = 1.3, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.01, ka/kb = 2, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 1; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  1 CERTIFIED square(s)
+      3+1: three at [-4.3969925234, -4.3969925233] [-10.5332008856, -10.5332008855] [-4.1073567719, -4.1073567719] (right angle at the middle one), fourth at [8.3103105959, 8.3103105959]
+   kb = 0.01, ka/kb = 0.9, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 1; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  2 CERTIFIED square(s)
+      3+1: three at [0.0238412217, 0.0238412219] [6.3083933606, 6.3083933607] [6.2435286096, 6.2435286097] (right angle at the middle one), fourth at [-0.0370739528, -0.0370739527]
+      3+1: three at [-0.0277359879, -0.0277359877] [-6.3087971114, -6.3087971112] [-6.2537785614, -6.2537785613] (right angle at the middle one), fourth at [0.0304846479, 0.0304846480]
+   kb = 0.01, ka/kb = 1.05, T = 3: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 2; 2+2 opposite: 0; undecided 0  =>  1 CERTIFIED square(s)
+      adjacent: outer [-10.7202052363, -10.7202052295] [-15.6376789207, -15.6376789139] | inner [4.6958293940, 4.6958294008] [12.8023956377, 12.8023956445]
+      adjacent: outer [-15.6376789206, -15.6376789140] [-10.7202052363, -10.7202052296] | inner [12.8023956377, 12.8023956444] [4.6958293941, 4.6958294008]
+   kb = 0.01, ka/kb = 1.1, T = 3: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 2; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  3 CERTIFIED square(s)
+      3+1: three at [1.1733588458, 1.1733588464] [15.4016021731, 15.4016021737] [4.5392993498, 4.5392993504] (right angle at the middle one), fourth at [-6.5550289850, -6.5550289845]
+      3+1: three at [-2.6794767683, -2.6794767679] [-13.7760553877, -13.7760553872] [-6.0524497454, -6.0524497449] (right angle at the middle one), fourth at [8.1769843684, 8.1769843688]
+      3+1: three at [-3.3507368147, -3.3507368141] [-15.7537996155, -15.7537996149] [-3.0266841575, -3.0266841569] (right angle at the middle one), fourth at [15.6583666382, 15.6583666388]
+   kb = 0.01, ka/kb = 1.3, T = 3: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 1; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  1 CERTIFIED square(s)
+      3+1: three at [-13.7412075938, -13.7412075937] [-18.6362809125, -18.6362809124] [-4.5919925583, -4.5919925582] (right angle at the middle one), fourth at [3.4781342183, 3.4781342184]
+   kb = 0.01, ka/kb = 2, T = 3: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 2; 3 outer + 1 inner: 6; 2+2 adjacent: 2; 2+2 opposite: 0; undecided 0  =>  9 CERTIFIED square(s)
+      3+1: three at [2.6433652975, 2.6433652975] [15.0962896002, 15.0962896003] [2.4192816807, 2.4192816807] (right angle at the middle one), fourth at [-3.7509680256, -3.7509680255]
+      3+1: three at [6.0984752177, 6.0984752177] [14.0568183529, 14.0568183529] [3.1302790429, 3.1302790429] (right angle at the middle one), fourth at [-1.6812740549, -1.6812740549]
+      3+1: three at [-8.6369092307, -8.6369092307] [-13.5151677558, -13.5151677558] [-5.7845288986, -5.7845288986] (right angle at the middle one), fourth at [2.2522770748, 2.2522770749]
+      adjacent: outer [-6.5954305700, -6.5954305694] [-5.2468349225, -5.2468349219] | inner [15.1762081832, 15.1762081839] [10.7475856036, 10.7475856042]
+      adjacent: outer [-5.2468349225, -5.2468349219] [-6.5954305700, -6.5954305693] | inner [10.7475856035, 10.7475856042] [15.1762081832, 15.1762081839]
+   kb = 0.01, ka/kb = 0.9, T = 3: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 1; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  2 CERTIFIED square(s)
+      3+1: three at [0.0238412218, 0.0238412219] [6.3083933606, 6.3083933607] [6.2435286096, 6.2435286097] (right angle at the middle one), fourth at [-0.0370739528, -0.0370739527]
+      3+1: three at [-0.0277359879, -0.0277359877] [-6.3087971114, -6.3087971112] [-6.2537785614, -6.2537785613] (right angle at the middle one), fourth at [0.0304846479, 0.0304846480]
+   kb = 0.01, ka/kb = 1.02, T = 4: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.01, ka/kb = 1.1, T = 4: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 2; 3 outer + 1 inner: 3; 2+2 adjacent: 4; 2+2 opposite: 0; undecided 0  =>  7 CERTIFIED square(s)
+      3+1: three at [1.8171921933, 1.8171921936] [20.5048080352, 20.5048080355] [1.4977335836, 1.4977335839] (right angle at the middle one), fourth at [-10.9077536801, -10.9077536798]
+      3+1: three at [1.1733588458, 1.1733588464] [15.4016021731, 15.4016021737] [4.5392993498, 4.5392993504] (right angle at the middle one), fourth at [-6.5550289850, -6.5550289845]
+      3+1: three at [-2.6794767683, -2.6794767679] [-13.7760553877, -13.7760553872] [-6.0524497454, -6.0524497449] (right angle at the middle one), fourth at [8.1769843684, 8.1769843688]
+      adjacent: outer [-4.8567509626, -4.8567509595] [-16.0908583019, -16.0908582988] | inner [4.1528045589, 4.1528045620] [24.8534004412, 24.8534004443]
+      adjacent: outer [-14.3437962219, -14.3437962211] [-7.8009479888, -7.8009479880] | inner [23.5617210670, 23.5617210678] [10.6574764419, 10.6574764427]
+   kb = 0.004, ka/kb = 0.9, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 2; 3 outer + 1 inner: 2; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  4 CERTIFIED square(s)
+      3+1: three at [3.2999656093, 3.2999656101] [9.5585269162, 9.5585269170] [3.2509236409, 3.2509236417] (right angle at the middle one), fourth at [-3.0076472942, -3.0076472934]
+      3+1: three at [0.0186608272, 0.0186608275] [6.3020627314, 6.3020627317] [6.2766104790, 6.2766104793] (right angle at the middle one), fourth at [-0.0061597292, -0.0061597289]
+      3+1: three at [-0.0181690038, -0.0181690036] [-6.3010160897, -6.3010160895] [-6.2786479930, -6.2786479928] (right angle at the middle one), fourth at [0.0047108428, 0.0047108431]
+   kb = 0.004, ka/kb = 1.3, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 0; 3 outer + 1 inner: 0; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  SQUARE-FREE (certified)
+   kb = 0.004, ka/kb = 3, T = 2: 4+0 outer none, 4+0 inner none; 3 inner + 1 outer: 1; 3 outer + 1 inner: 4; 2+2 adjacent: 0; 2+2 opposite: 0; undecided 0  =>  5 CERTIFIED square(s)
+      3+1: three at [0.1100684670, 0.1100684670] [7.9818844768, 7.9818844768] [3.3007343442, 3.3007343443] (right angle at the middle one), fourth at [-1.4301157862, -1.4301157861]
+      3+1: three at [-0.2239335080, -0.2239335080] [-4.9570406480, -4.9570406480] [-3.4427077571, -3.4427077571] (right angle at the middle one), fourth at [4.4290064346, 4.4290064346]
+      3+1: three at [-4.8998808366, -4.8998808365] [-11.1005029982, -11.1005029982] [-4.7364190631, -4.7364190631] (right angle at the middle one), fourth at [7.7470648825, 7.7470648825]
+
+G. Fourth-corner spirals, kappa = 0.01, T = 2: offset of W Lambda from Lambda in units of the gap between turns,
+   o = frac( (-ln|W|/kappa - arg W) / (2 pi) )  (floating point, unconfirmed; the triples themselves are certified).
+   32 triples; 16 with offset within 1/4 of 0 (small squares between neighbouring turns), 16 within 1/4 of 1/2 (large squares).
+   sorted offsets: 0.0006 0.0007 0.0022 0.0029 0.1117 0.1235 0.1440 0.2131 0.3054 0.3130 0.3245 0.3479 0.4296 0.4592 0.4623 0.4921 0.5225 0.5248 0.5504 0.5605 0.6042 0.6357 0.7324 0.7345 0.7645 0.8387 0.8750 0.8753 0.9971 0.9978 0.9993 0.9994

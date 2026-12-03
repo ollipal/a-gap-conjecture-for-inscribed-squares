@@ -1,0 +1,186 @@
+VALIDATE ok   rectangle 4x1: lambda0^2 = 1
+VALIDATE ok   NEGATIVE rectangle 4x1: lambda0^2 != 16
+VALIDATE ok   rectangle 2x3: lambda0^2 = 4
+VALIDATE ok   L-shape: lambda0^2 = 1
+VALIDATE ok   thin L: lambda0^2 = 1/4
+VALIDATE ok   triangle: lambda0 = +inf
+VALIDATE ok   square 4: lambda0^2 = 16
+VALIDATE ok   crossing segments distance 0 (a)
+VALIDATE ok   crossing segments distance 0 (b)
+VALIDATE ok   skew segments d^2 = 5 (b)
+VALIDATE ok   triangle around c: not h-set
+VALIDATE ok   arc to the right of c: h-set
+VALIDATE ok   NEGATIVE: half circle through c's line (c on hull boundary): not h-set
+VALIDATE ok   nearly half circle, strictly above: h-set
+VALIDATE ok   segment through c: not h-set
+VALIDATE ok   rectangle 4x1: (L) holds (S=1 >= min(1, 1/2))
+VALIDATE ok   3-4-5 triangle: (L) holds (S = 12/7 >= rho = 1)
+VALIDATE ok   3-4-5 triangle: S = 12/7 exactly
+VALIDATE ok   3-4-5 triangle: rho = 1 enclosed
+VALIDATE ok   NEGATIVE: fake S=sqrt(0.1) < min(1, 1/2) detected as failure
+VALIDATE ok   square 4: deep point depth^2 >= 3.99
+VALIDATE ok   rectangle: unit corner square has exactly 3 h-set short arcs about (2,1/2)
+VALIDATE ok   NEGATIVE: the long arc carries the two far vertices
+VALIDATE ok   open-square test
+VALIDATE all passed
+INPUT 71 polygons; duplicates 41; more than 70 vertices 3; unreadable 0
+ROW	paloviita_arm16	16	squares=3	families=0	S=1.456678048	lambda0=0.082147545	pair=1,15	rho=[122.172079994,122.294252074]	S/min(lam,rho)=17.732460(float)	lam/rho=0.0007(float)	L_HOLDS_PROVED
+ZROW	paloviita_arm16	r_c/rho_lo=0.915302486	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+ROW	arm_family_G100	16	squares=5	families=0	S=68.995611715	lambda0=10.347926893	pair=0,2	rho=[297.651739484,297.949391223]	S/min(lam,rho)=6.667578(float)	lam/rho=0.0348(float)	L_HOLDS_PROVED
+ZROW	arm_family_G100	r_c/rho_lo=0.991959154	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	arm_family_G300	16	squares=5	families=0	S=68.975050694	lambda0=10.370531827	pair=0,2	rho=[897.509409989,898.406919399]	S/min(lam,rho)=6.651062(float)	lam/rho=0.0116(float)	L_HOLDS_PROVED
+ZROW	arm_family_G300	r_c/rho_lo=0.997665498	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	arm_family_G1000	16	squares=5	families=0	S=68.968308180	lambda0=10.378433402	pair=0,2	rho=[2997.546922767,3000.544469690]	S/min(lam,rho)=6.645349(float)	lam/rho=0.0035(float)	L_HOLDS_PROVED
+ZROW	arm_family_G1000	r_c/rho_lo=0.999303247	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	arm_family_G10000	16	squares=5	families=0	S=68.965766938	lambda0=10.381479747	pair=0,2	rho=[29995.474188346,30025.469662535]	S/min(lam,rho)=6.643154(float)	lam/rho=0.0003(float)	L_HOLDS_PROVED
+ZROW	arm_family_G10000	r_c/rho_lo=1.000000002	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	arm_family_G1000000	16	squares=5	families=0	S=68.965489385	lambda0=10.381814798	pair=0,2	rho=[2999995.462041752,3002995.457503794]	S/min(lam,rho)=6.642913(float)	lam/rho=0.0000(float)	L_HOLDS_PROVED
+ZROW	arm_family_G1000000	r_c/rho_lo=1.000000005	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	paloviita_H30	16	squares=15	families=0	S=242.685902440	lambda0=13.151366768	pair=4,7	rho=[87.955943322,88.043899265]	S/min(lam,rho)=18.453284(float)	lam/rho=0.1495(float)	L_HOLDS_PROVED
+ZROW	paloviita_H30	r_c/rho_lo=0.999959457	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	paloviita_H100	16	squares=9	families=0	S=575.627354213	lambda0=13.766122613	pair=4,7	rho=[297.643781017,297.941424798]	S/min(lam,rho)=41.814778(float)	lam/rho=0.0463(float)	L_HOLDS_PROVED
+ZROW	paloviita_H100	r_c/rho_lo=0.999049292	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=0
+ROW	paloviita_H1000	16	squares=7	families=0	S=40.716512751	lambda0=13.977348778	pair=4,7	rho=[2997.439438698,3000.436878136]	S/min(lam,rho)=2.913035(float)	lam/rho=0.0047(float)	L_HOLDS_PROVED
+ZROW	paloviita_H1000	r_c/rho_lo=0.999932645	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=0
+ROW	paloviita_H10000	16	squares=7	families=0	S=40.716512751	lambda0=13.997742061	pair=4,7	rho=[29997.487463637,30027.484951100]	S/min(lam,rho)=2.908791(float)	lam/rho=0.0005(float)	L_HOLDS_PROVED
+ZROW	paloviita_H10000	r_c/rho_lo=0.999995381	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=0
+ROW	paloviita_P30	13	squares=1	families=0	S=33.996842899	lambda0=2.404292931	pair=0,2	rho=[90.886783325,90.977670108]	S/min(lam,rho)=14.140059(float)	lam/rho=0.0265(float)	L_HOLDS_PROVED
+ZROW	paloviita_P30	r_c/rho_lo=1.000105693	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	paloviita_P1000	13	squares=1	families=0	S=30.576013702	lambda0=2.427916567	pair=3,5	rho=[3000.597823028,3003.598420851]	S/min(lam,rho)=12.593519(float)	lam/rho=0.0008(float)	L_HOLDS_PROVED
+ZROW	paloviita_P1000	r_c/rho_lo=1.000092608	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	pochuev_10gon	10	squares=1	families=0	S=1692.471135338	lambda0=371.005390796	pair=2,4	rho=[1201.200630265,1202.401830895]	S/min(lam,rho)=4.561851(float)	lam/rho=0.3089(float)	L_HOLDS_PROVED
+ZROW	pochuev_10gon	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	issue_quasi_prod_hub3_best	21	squares=1	families=0	S=68749.591663840	lambda0=16651.134933437	pair=14,16	rho=[226460.971249927,226687.432221177]	S/min(lam,rho)=4.128823(float)	lam/rho=0.0735(float)	L_HOLDS_PROVED
+ZROW	issue_quasi_prod_hub3_best	r_c/rho_lo=0.999358413	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	issue_quasi_prod_comb_best	21	squares=1	families=0	S=67963.934412833	lambda0=12445.896950584	pair=1,20	rho=[226869.958594398,227096.828552992]	S/min(lam,rho)=5.460750(float)	lam/rho=0.0549(float)	L_HOLDS_PROVED
+ZROW	issue_quasi_prod_comb_best	r_c/rho_lo=0.999998338	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	paloviita_P100	13	squares=1	families=0	S=31.469394030	lambda0=2.421856519	pair=3,5	rho=[300.841361432,301.142202794]	S/min(lam,rho)=12.993913(float)	lam/rho=0.0081(float)	L_HOLDS_PROVED
+ZROW	paloviita_P100	r_c/rho_lo=1.000134596	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	paloviita_P10000	13	squares=1	families=0	S=30.489127989	lambda0=2.428506104	pair=3,5	rho=[29999.249977994,30029.249227972]	S/min(lam,rho)=12.554685(float)	lam/rho=0.0001(float)	L_HOLDS_PROVED
+ZROW	paloviita_P10000	r_c/rho_lo=1.000054171	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	rectangle_10x1	4	squares=2	families=8	S=1.000000000	lambda0=1.000000000	pair=0,2	rho=[0.500000000,0.500500000]	S/min(lam,rho)=2.000000(float)	lam/rho=2.0000(float)	L_HOLDS_PROVED
+ZROW	rectangle_10x1	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/best_F_finger_r2.poly	26	squares=1	families=0	S=149.068347118	lambda0=0.969912399	pair=15,17	rho=[100.000028589,100.100028618]	S/min(lam,rho)=153.692588(float)	lam/rho=0.0097(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/best_F_finger_r2.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/marginal/octagon_perturbed_b.poly	8	squares=5	families=0	S=11.864631897	lambda0=3.000077365	pair=0,3	rho=[5.928292961,5.934221254]	S/min(lam,rho)=3.954775(float)	lam/rho=0.5061(float)	L_HOLDS_PROVED
+ZROW	results/marginal/octagon_perturbed_b.poly	r_c/rho_lo=1.000148979	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/marginal/octagon_perturbed_a.poly	8	squares=5	families=0	S=11.833227373	lambda0=3.005768711	pair=1,3	rho=[5.913301214,5.919214516]	S/min(lam,rho)=3.936839(float)	lam/rho=0.5083(float)	L_HOLDS_PROVED
+ZROW	results/marginal/octagon_perturbed_a.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/marginal/octagon.poly	8	squares=5	families=0	S=11.868222443	lambda0=3.000000000	pair=0,3	rho=[5.930732080,5.936662812]	S/min(lam,rho)=3.956074(float)	lam/rho=0.5058(float)	L_HOLDS_PROVED
+ZROW	results/marginal/octagon.poly	r_c/rho_lo=0.999973618	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/marginal/octagon_top37.poly	8	squares=7	families=0	S=37.224168635	lambda0=3.000000000	pair=0,3	rho=[19.288283263,19.307571547]	S/min(lam,rho)=12.408056(float)	lam/rho=0.1555(float)	L_HOLDS_PROVED
+ZROW	results/marginal/octagon_top37.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/marginal/octagon_top7.poly	8	squares=5	families=0	S=7.805471125	lambda0=3.000000000	pair=0,3	rho=[3.955747970,3.959703718]	S/min(lam,rho)=2.601824(float)	lam/rho=0.7584(float)	L_HOLDS_PROVED
+ZROW	results/marginal/octagon_top7.poly	r_c/rho_lo=1.000030289	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/sharp/sharp_51.poly	51	squares=1	families=0	S=1.350981956	lambda0=0.010108037	pair=27,29	rho=[1.242915186,1.244158101]	S/min(lam,rho)=133.654229(float)	lam/rho=0.0081(float)	L_HOLDS_PROVED
+ZROW	results/sharp/sharp_51.poly	r_c/rho_lo=1.000000001	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/sharp/sharp_47.poly	47	squares=11	families=0	S=13.625207508	lambda0=0.003896092	pair=19,21	rho=[14.923788269,14.938712057]	S/min(lam,rho)=3497.147435(float)	lam/rho=0.0003(float)	L_HOLDS_PROVED
+ZROW	results/sharp/sharp_47.poly	r_c/rho_lo=1.000006945	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=4
+ROW	results/sharp/sharp_48.poly	48	squares=1	families=0	S=1.353842810	lambda0=0.019908521	pair=19,21	rho=[1.287766861,1.289054628]	S/min(lam,rho)=68.003185(float)	lam/rho=0.0155(float)	L_HOLDS_PROVED
+ZROW	results/sharp/sharp_48.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/sharp/finger_square.poly	8	squares=5	families=53	S=4.000000000	lambda0=0.020000000	pair=2,5	rho=[2.000000000,2.002000000]	S/min(lam,rho)=200.000000(float)	lam/rho=0.0100(float)	L_HOLDS_PROVED
+ZROW	results/sharp/finger_square.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/sharp/finger_dumbbell.poly	16	squares=15	families=386	S=20.000000000	lambda0=0.020000000	pair=11,14	rho=[10.000000000,10.010000000]	S/min(lam,rho)=1000.000000(float)	lam/rho=0.0020(float)	L_HOLDS_PROVED
+ZROW	results/sharp/finger_dumbbell.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=0
+ROW	results/sharp/sharp_43.poly	43	squares=9	families=0	S=13.630614246	lambda0=0.056894897	pair=25,27	rho=[15.068049283,15.083117332]	S/min(lam,rho)=239.575339(float)	lam/rho=0.0038(float)	L_HOLDS_PROVED
+ZROW	results/sharp/sharp_43.poly	r_c/rho_lo=1.000046419	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=6
+ROW	results/hubproof/P171.poly	13	squares=1	families=0	S=31.051677392	lambda0=2.424690008	pair=3,5	rho=[513.837459602,514.351297062]	S/min(lam,rho)=12.806452(float)	lam/rho=0.0047(float)	L_HOLDS_PROVED
+ZROW	results/hubproof/P171.poly	r_c/rho_lo=1.000080944	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/hubproof/H135.poly	16	squares=7	families=0	S=40.716512751	lambda0=13.828354502	pair=4,7	rho=[402.637897177,403.040535074]	S/min(lam,rho)=2.944422(float)	lam/rho=0.0343(float)	L_HOLDS_PROVED
+ZROW	results/hubproof/H135.poly	r_c/rho_lo=0.999937991	census(0..4 h-set arcs)=[0, 0, 0, 7, 0]	noncyclic_small=0
+ROW	results/hubproof/gon41.poly	41	squares=7	families=0	S=13587.115735137	lambda0=81.462856288	pair=34,36	rho=[17785.692307964,17803.478000272]	S/min(lam,rho)=166.789091(float)	lam/rho=0.0046(float)	L_HOLDS_PROVED
+ZROW	results/hubproof/gon41.poly	r_c/rho_lo=1.000175052	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=4
+ROW	results/hubproof/P40.poly	13	squares=1	families=0	S=33.058979945	lambda0=2.411046105	pair=3,5	rho=[120.859375000,120.980234375]	S/min(lam,rho)=13.711467(float)	lam/rho=0.0199(float)	L_HOLDS_PROVED
+ZROW	results/hubproof/P40.poly	r_c/rho_lo=1.000261411	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/hubproof/gon69.poly	69	squares=29	families=0	S=14.842414724	lambda0=0.063979927	pair=36,38	rho=[16.373099552,16.389472651]	S/min(lam,rho)=231.985491(float)	lam/rho=0.0039(float)	L_HOLDS_PROVED
+ZROW	results/hubproof/gon69.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 21, 0]	noncyclic_small=8
+ROW	results/gap/nonarrow_25.poly	25	squares=3	families=0	S=1.393000182	lambda0=0.061944515	pair=4,6	rho=[1.201294670,1.202495964]	S/min(lam,rho)=22.487870(float)	lam/rho=0.0516(float)	L_HOLDS_PROVED
+ZROW	results/gap/nonarrow_25.poly	r_c/rho_lo=1.000087272	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+ROW	results/gap/nonarrow_26b.poly	26	squares=3	families=0	S=1.348666847	lambda0=0.121657913	pair=7,9	rho=[1.241547310,1.242788857]	S/min(lam,rho)=11.085731(float)	lam/rho=0.0980(float)	L_HOLDS_PROVED
+ZROW	results/gap/nonarrow_26b.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+ROW	results/gap/best_gap_40.poly	40	squares=3	families=0	S=12.402601698	lambda0=0.637337323	pair=16,18	rho=[15.464410183,15.479874593]	S/min(lam,rho)=19.460027(float)	lam/rho=0.0412(float)	L_HOLDS_PROVED
+ZROW	results/gap/best_gap_40.poly	r_c/rho_lo=1.000376531	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+ROW	results/gap/best_gap_41.poly	41	squares=7	families=0	S=13.638360506	lambda0=0.119622061	pair=34,36	rho=[17.804470308,17.822274778]	S/min(lam,rho)=114.012085(float)	lam/rho=0.0067(float)	L_HOLDS_PROVED
+ZROW	results/gap/best_gap_41.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=4
+ROW	results/qsearch/runs/P100_best.poly	29	squares=3	families=0	S=281.162348249	lambda0=0.134690987	pair=22,24	rho=[188.603704625,188.792308330]	S/min(lam,rho)=2087.462228(float)	lam/rho=0.0007(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/P100_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=2
+ROW	results/qsearch/runs/dumbbell_finger_best.poly	27	squares=3	families=0	S=160.528277938	lambda0=1.887554536	pair=9,11	rho=[107.658231619,107.765889851]	S/min(lam,rho)=85.045637(float)	lam/rho=0.0175(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/dumbbell_finger_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=2
+ROW	results/qsearch/runs/lobeS2_best.poly	25	squares=1	families=0	S=152.219411117	lambda0=4.210933716	pair=7,9	rho=[102.112704622,102.214817327]	S/min(lam,rho)=36.148612(float)	lam/rho=0.0412(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/lobeS2_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/runs/finger_best.poly	27	squares=1	families=0	S=158.039511291	lambda0=1.064377814	pair=16,18	rho=[106.018173200,106.124191373]	S/min(lam,rho)=148.480652(float)	lam/rho=0.0100(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/finger_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/runs/P100_r2_best.poly	32	squares=3	families=0	S=149.078346876	lambda0=0.054139324	pair=25,27	rho=[100.002180676,100.102182857]	S/min(lam,rho)=2753.605635(float)	lam/rho=0.0005(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/P100_r2_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=2
+ROW	results/qsearch/runs/H100_r2_best.poly	38	squares=23	families=0	S=174.166565094	lambda0=0.895937053	pair=2,8	rho=[100.764431339,100.865195771]	S/min(lam,rho)=194.395984(float)	lam/rho=0.0089(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/H100_r2_best.poly	r_c/rho_lo=1.000061672	census(0..4 h-set arcs)=[0, 0, 0, 16, 0]	noncyclic_small=0
+ROW	results/qsearch/runs/dumbbell_finger_r2_best.poly	29	squares=1	families=0	S=149.106686783	lambda0=1.709853285	pair=25,27	rho=[100.004673734,100.104678408]	S/min(lam,rho)=87.204375(float)	lam/rho=0.0171(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/dumbbell_finger_r2_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/runs/lobeS2_r2_best.poly	28	squares=1	families=0	S=149.046089228	lambda0=1.054334650	pair=22,24	rho=[99.980715713,100.080696429]	S/min(lam,rho)=141.365068(float)	lam/rho=0.0105(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/lobeS2_r2_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/runs/H100_best.poly	33	squares=29	families=0	S=185.623571043	lambda0=0.509157526	pair=13,17	rho=[105.852897415,105.958750313]	S/min(lam,rho)=364.570023(float)	lam/rho=0.0048(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/runs/H100_best.poly	r_c/rho_lo=0.998901004	census(0..4 h-set arcs)=[0, 0, 0, 20, 0]	noncyclic_small=0
+ROW	results/qsearch/round2/hub_s100_10.poly	13	squares=9	families=0	S=534.368990620	lambda0=3.906137657	pair=4,6	rho=[299.247957698,299.547205655]	S/min(lam,rho)=136.802396(float)	lam/rho=0.0131(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/round2/hub_s100_10.poly	r_c/rho_lo=0.999999801	census(0..4 h-set arcs)=[0, 0, 0, 6, 0]	noncyclic_small=2
+ROW	results/qsearch/round2/s_hub25_best.poly	27	squares=1	families=0	S=162.029948610	lambda0=1.579856609	pair=10,12	rho=[108.692392248,108.801084641]	S/min(lam,rho)=102.559908(float)	lam/rho=0.0145(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/round2/s_hub25_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/round2/troom12.poly	12	squares=13	families=24	S=118.083051717	lambda0=6.000000000	pair=3,6	rho=[60.245829134,60.306074963]	S/min(lam,rho)=19.680509(float)	lam/rho=0.0996(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/round2/troom12.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 10, 0]	noncyclic_small=0
+ROW	results/qsearch/round2/s_hub10_best.poly	27	squares=1	families=0	S=142.102802259	lambda0=2.485597258	pair=19,21	rho=[95.323006927,95.418329934]	S/min(lam,rho)=57.170486(float)	lam/rho=0.0261(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/round2/s_hub10_best.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/round2/hub_s100_25.poly	13	squares=11	families=0	S=459.302298217	lambda0=3.726957031	pair=4,6	rho=[299.245278941,299.544524220]	S/min(lam,rho)=123.237884(float)	lam/rho=0.0125(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/round2/hub_s100_25.poly	r_c/rho_lo=1.000007579	census(0..4 h-set arcs)=[0, 0, 0, 6, 0]	noncyclic_small=4
+ROW	results/qsearch/seeds/small1.poly	13	squares=9	families=0	S=833.819263204	lambda0=2.421856519	pair=3,5	rho=[300.703281653,301.003984935]	S/min(lam,rho)=344.289291(float)	lam/rho=0.0081(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/small1.poly	r_c/rho_lo=0.999938737	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/small2.poly	13	squares=13	families=0	S=734.451106615	lambda0=3.189415151	pair=4,6	rho=[299.247640089,299.546887729]	S/min(lam,rho)=230.277675(float)	lam/rho=0.0107(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/small2.poly	r_c/rho_lo=1.000001838	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=2
+ROW	results/qsearch/seeds/lobeS.poly	13	squares=11	families=0	S=1134.524772407	lambda0=3.275896690	pair=4,6	rho=[479.247276736,479.726524012]	S/min(lam,rho)=346.324955(float)	lam/rho=0.0068(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/lobeS.poly	r_c/rho_lo=1.000003314	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=2
+ROW	results/qsearch/seeds/lobeS2.poly	13	squares=11	families=0	S=1565.151166573	lambda0=3.539030154	pair=4,6	rho=[749.248134897,749.997383032]	S/min(lam,rho)=442.254261(float)	lam/rho=0.0047(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/lobeS2.poly	r_c/rho_lo=1.000001545	census(0..4 h-set arcs)=[0, 0, 0, 6, 0]	noncyclic_small=2
+ROW	results/qsearch/seeds/finger.poly	10	squares=8	families=53	S=200.000000000	lambda0=30.000000000	pair=2,7	rho=[99.999999988,100.099999988]	S/min(lam,rho)=6.666667(float)	lam/rho=0.3000(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/finger.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/lobeE.poly	13	squares=5	families=0	S=1136.887313085	lambda0=1.121259622	pair=3,5	rho=[480.714009874,481.194723884]	S/min(lam,rho)=1013.937620(float)	lam/rho=0.0023(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/lobeE.poly	r_c/rho_lo=0.999711728	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/slit4_400.poly	60	squares=15	families=229	S=1414.213562829	lambda0=15.996800960	pair=11,13	rho=[597.858923000,598.456781923]	S/min(lam,rho)=88.406024(float)	lam/rho=0.0268(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/slit4_400.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/lobeN.poly	13	squares=3	families=0	S=869.393008905	lambda0=0.790907480	pair=0,2	rho=[480.879325418,481.360204743]	S/min(lam,rho)=1099.234779(float)	lam/rho=0.0016(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/lobeN.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/slit4_700.poly	60	squares=47	families=229	S=1414.213562829	lambda0=15.998955204	pair=11,13	rho=[412.534143753,412.946677897]	S/min(lam,rho)=88.394120(float)	lam/rho=0.0388(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/slit4_700.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/qsearch/seeds/dumbbell_finger.poly	18	squares=32	families=391	S=230.705439901	lambda0=20.000000000	pair=1,8	rho=[100.238230355,100.338468585]	S/min(lam,rho)=11.535272(float)	lam/rho=0.1995(float)	L_HOLDS_PROVED
+ZROW	results/qsearch/seeds/dumbbell_finger.poly	r_c/rho_lo=0.999999998	census(0..4 h-set arcs)=[0, 0, 0, 15, 0]	noncyclic_small=0
+ROW	results/sharp/descents/out_waist.poly	31	squares=1	families=0	S=1.692559683	lambda0=0.019084161	pair=12,14	rho=[1.194630892,1.195825523]	S/min(lam,rho)=88.689236(float)	lam/rho=0.0160(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/out_waist.poly	r_c/rho_lo=1.000002622	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/sharp/descents/out_ch26.poly	52	squares=9	families=0	S=1.324614731	lambda0=0.011558815	pair=32,34	rho=[1.233305789,1.234539095]	S/min(lam,rho)=114.597799(float)	lam/rho=0.0094(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/out_ch26.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 9, 0]	noncyclic_small=0
+ROW	results/sharp/descents/s26.poly	45	squares=3	families=0	S=1.352514740	lambda0=0.000155626	pair=26,28	rho=[1.230428371,1.231658799]	S/min(lam,rho)=8690.785304(float)	lam/rho=0.0001(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/s26.poly	r_c/rho_lo=1.000000001	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+ROW	results/sharp/descents/br.poly	40	squares=1	families=0	S=1.346471379	lambda0=0.067620842	pair=15,17	rho=[1.249097425,1.250346522]	S/min(lam,rho)=19.912077(float)	lam/rho=0.0541(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/br.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/sharp/descents/out_house.poly	27	squares=1	families=0	S=2.889596958	lambda0=0.039341311	pair=10,12	rho=[2.042761545,2.044804307]	S/min(lam,rho)=73.449433(float)	lam/rho=0.0193(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/out_house.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/sharp/descents/ch26.poly	34	squares=11	families=2	S=1.352778153	lambda0=0.018604586	pair=19,21	rho=[1.241547310,1.242788857]	S/min(lam,rho)=72.712079(float)	lam/rho=0.0150(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/ch26.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 11, 0]	noncyclic_small=0
+ROW	results/sharp/descents/house.poly	8	squares=5	families=53	S=4.000000000	lambda0=1.200000000	pair=2,5	rho=[2.000000000,2.002000000]	S/min(lam,rho)=3.333333(float)	lam/rho=0.6000(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/house.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 2, 0]	noncyclic_small=0
+ROW	results/sharp/descents/waist.poly	10	squares=7	families=49	S=3.000000000	lambda0=0.751834739	pair=1,3	rho=[0.850000000,0.850850000]	S/min(lam,rho)=3.990239(float)	lam/rho=0.8845(float)	L_HOLDS_PROVED
+ZROW	results/sharp/descents/waist.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+SUMMARY (L): HOLDS_PROVED 71 FAILS_PROVED 0 UNDECIDED 0 SKIPPED 0 (with sliding families: 11)
+SUMMARY (L): smallest S/min(lambda0,rho) (float ranking):
+  2.000000  rectangle_10x1
+  2.601824  results/marginal/octagon_top7.poly
+  2.908791  paloviita_H10000
+  2.913035  paloviita_H1000
+  2.944422  results/hubproof/H135.poly
+  3.333333  results/sharp/descents/house.poly
+  3.936839  results/marginal/octagon_perturbed_a.poly
+  3.954775  results/marginal/octagon_perturbed_b.poly
+  3.956074  results/marginal/octagon.poly
+  3.990239  results/sharp/descents/waist.poly
+  4.128823  issue_quasi_prod_hub3_best
+  4.561851  pochuev_10gon
+  5.460750  issue_quasi_prod_comb_best
+  6.642913  arm_family_G1000000
+  6.643154  arm_family_G10000
+SUMMARY (Z): violations (four h-set short arcs, s^2 < 2 r_c^2) 0; census of cyclic squares with s^2 < 2 r_c^2 by number of h-set short arcs 0..4: [0, 0, 0, 249, 0]; non-cyclic/degenerate small squares 44

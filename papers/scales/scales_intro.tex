@@ -1,0 +1,244 @@
+% scales_intro.tex -- paper G, Section 1: introduction.
+\section{Introduction}\label{sec:introG}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+inscribed square \cite{toeplitz}; the question is open for general curves.
+Every Jordan curve is a uniform limit of polygons, which have inscribed
+squares, but the squares of the approximating polygons may shrink to a
+point, so what is wanted is a lower bound for the side of a square in terms
+of a quantity that survives the limit. This paper proves lower bounds for
+the side under a hypothesis on the curve itself: a condition on the arcs
+that join close points of the curve, at a scale that may be constant or may
+vary along the curve. The bounds hold for every Jordan curve that satisfies
+the hypothesis, with no regularity assumed. We do not prove that the
+hypothesis survives a limit, and no existence of a square on a curve where
+none was known is claimed. The notation is that of the companion paper
+\cite{pB} and is recalled at the end of this introduction: $J$ is a Jordan
+curve with inradius $\rho$, $S(J)$ the supremum of the sides of its
+inscribed squares, $\gEr{r}$ the endpoint gap at radius $r$ and $\gm$ the
+midpoint gap.
+
+\paragraph{The joint theorem and the width gap (Theorems~\ref{jt:J}
+and~\ref{jt:U}).} The theorems of \cite{pB} on the endpoint and the midpoint gap each use one kind of disc, and each is
+defeated by a thin finger or a sharp corner, which is a neck at every small
+radius. Call an arc of $J$ with end points $p,q$ \emph{confined} at the
+scale $\tau$ if it lies in a strip of width less than $\tau$, or in the open
+disc of radius $\min(\sqrt2\,\tau,\rho)$ about $p$ or about $q$, or in the
+open disc of radius $\frac{\sqrt5}2\tau$ about the midpoint of $pq$. If
+$\tau<\frac2{\sqrt5}\rho$ and every two points of $J$ closer than $\tau$ are
+joined by a confined arc, then $J$ has a cyclic square of side at least
+$\tau$, and for none of its sides the arc through the other two corners is
+confined (Corollary~\ref{jt:scale}). The general statement
+(Theorem~\ref{jt:J}) has a parameter for each criterion, and a fourth
+criterion, the distance of the arc from the line through its end points,
+with no condition coupling the parameters. It gives the side
+$\min(\sqrt2\,\rho,\Gamma)$ with $\Gamma$ the infimum of the distances of
+two points neither of whose arcs is confined; it
+contains \cite[Theorem~\extB{mid:B}\textup{(1)}]{pB} and \cite[Corollary~\extB{nb:Rgap}]{pB}, the
+latter with one square that is $r$-large for both directions along the
+curve (Corollary~\ref{jt:R}). Fingers, corners and thin walls are confined
+by the strip, whatever their length; what is not confined at the scale
+$\tau$ is a part of the curve at least $\tau$ wide behind a door narrower
+than $\tau$. With the strip alone: let the \emph{width gap} $g_W(J)$ be the
+supremum of the $c<\rho$ such that every two points closer than $c$ are
+joined by an arc of width less than $c$. Then $S(J)\ge g_W(J)$ for every
+Jordan curve (Theorem~\ref{jt:U}). For a simple polygon this gives
+$S\ge\min(\lambda_0,\rho)$, where $\lambda_0$ is the least distance between
+two sides without a common vertex (Proposition~\ref{jt:poly}); $\lambda_0$
+is at most the shortest side, so this bound does not pass to limits. The
+width gap is positive for regular $C^1$ curves and is zero for a rectifiable
+curve with rooms behind doors at every scale (Proposition~\ref{jt:C1},
+Example~\ref{jt:J0}). The proofs rest on the region theorem in a form whose
+hypotheses on the region do not mention the curve (\cite[Theorem~\extB{el:E}]{pB} with
+\textup{(S1)}, \textup{(S2)}), and on two lemmas on half-planes that do not
+contain the incentre: the curve is not the union of two sets each in such a
+half-plane, and a cyclic square whose four short arcs each lie in such a
+half-plane has side at least $\sqrt2\,\rho$ (Lemmas~\ref{jt:C}
+and~\ref{jt:Z}).
+\emph{Known before.} As for \cite[Theorem~\extB{mid:B}]{pB}: apart from
+Devigili's theorem for convex curves \cite{devigili} and Matschke's bounds
+for curves in annuli \cite{matschke}, we know of no lower bound for the
+side of an inscribed square in terms of a neck or a width of the curve; our
+search was not exhaustive. Two earlier results are close in form.
+Cantarella, Denne and McCleary \cite{cdm} prove that every embedded closed
+curve of finite total curvature without cusps has an inscribed square, by
+excluding small squares on the approximating curves: an arc through the
+four corners of an inscribed square has total curvature at least $\pi$,
+and on such a curve arcs that shrink to a point have total curvature less
+than $\pi$. Their condition has the form of our good scales, a condition on
+the arcs whose chord is below one scale; it is stated in terms of total
+curvature, requires rectifiability, and gives no explicit bound.
+Chambers \cite{chambers} measures an inscribed square by the length of the
+shortest arc of the curve through its four corners, which is the arc we
+call $T_i$, and proves that on a $C^2$ Jordan curve of curvature at most
+$\kappa$ this length is at least $\pi/\kappa$ for every inscribed square
+\cite[Lemma~3.1]{chambers}. He states no bound for the side, and observes
+that there is none in terms of the curvature alone: a $C^2$ curve of
+arbitrarily small curvature can have an inscribed square of arbitrarily
+small side. Our bounds are for the side of one square, in terms of the
+inradius and of the arcs between nearby points, and need no smoothness.
+\emph{Added here.} The joint theorem; the bound $S\ge g_W$; the bound
+$S\ge\min(\lambda_0,\rho)$ for polygons. No existence of a square on a curve
+where none was known is claimed: the classes in which we prove $g_W>0$,
+polygons and regular $C^1$ curves, have inscribed squares by classical
+theorems, and we have not determined whether some curve with a good scale
+is outside the reach of the earlier existence theorems
+(Remark~\ref{jt:exist}).
+
+\paragraph{Variable scales and boxes (Theorems~\ref{jt:VS}
+and~\ref{jt:box}).} The proof of the joint theorem uses its hypothesis at
+one pair of points at a time. So an interior point $o$ at distance $r_o$
+from the curve may take the place of the incentre and of $\rho$, and the
+scale may be any continuous function of the oriented pair with values
+below $\frac2{\sqrt5}r_o$, provided that short arcs are confined at their
+own scale and that every pair closer than its scale has an arc confined at
+that scale. The side of the square is then at least the scale at one of
+its own four pairs of neighbouring corners (Theorem~\ref{jt:VS}); it need
+not be at least the supremum of the scale (Remark~\ref{jt:VSrem}). The
+closing pair of every special trapezoid of convex type is \emph{fat}: its
+arc is wider than the chord and reaches farther than $\sqrt2$ chords from
+both ends and $\frac{\sqrt5}2$ chords from the midpoint of the chord
+(Lemma~\ref{jt:fatlem}). So the pairs across a \emph{box} can be taken out
+of the hypothesis of the scale form (Theorem~\ref{jt:box}): a box consists
+of the pairs with one point in each of two sub-arcs of an arc $H$ of the
+curve, where $H$ lies in a half-plane that does not contain $o$ and no
+pair on the frontier of the box is fat. With one box: let a segment on a side of a
+convex polygon be replaced by an arbitrary Jordan arc that lies in the
+closed disc on that segment as diameter and meets the polygon only in its
+two end points. If the disc is small compared with its distances from the
+ends of the side and from the other sides and with the inradius, the new
+curve has an inscribed square whose side is bounded below in terms of the
+polygon and the disc, whatever the arc (Theorem~\ref{jt:exc}). Finally, a
+Jordan curve without an inscribed square has, for every $\delta>0$ and
+$r'<\frac12\diam J$, a \emph{fat ladder}, a continuous family of fat
+pairs, from a pair whose arc has diameter less than $\delta$ to one whose
+arc has diameter more than $r'$; the ladder may depend on $\delta$ and
+$r'$ (Theorem~\ref{jt:E}, Corollary~\ref{jt:ladder}), and some point of
+the curve has such ladders starting in each of its neighbourhoods
+(Proposition~\ref{jt:lset}).
+\emph{Known before.} We did not search the literature for statements of
+this kind, and claim nothing about their novelty.
+\emph{Added here.} The variable-scale and box theorems, the bound for the
+$21$-gon, the excision theorem and the ladder statement. No new existence of
+a square is claimed: we have not compared the curves of the excision
+theorem with the classes covered by earlier existence theorems
+(Remark~\ref{jt:excrem}), and we know no curve that satisfies the
+hypothesis of Theorem~\ref{jt:E} and on which no square is known by other
+means.
+
+\paragraph{Examples.} The examples show that each extension does
+something the earlier theorems cannot; they are computer-assisted (the
+first in part), by computations in exact arithmetic. For a $23$-gon the joint theorem gives a square of side at
+least $1\ge\gm$ where no theorem with one criterion gives more than
+$0.045$ (Proposition~\ref{jt:exA}). For the hub polygons $P(100)$ and
+$H(100)$ of \cite{pA}, on which the theorems of \cite{pB} on the endpoint
+and the midpoint gap hold at no radius, the hypothesis of the joint theorem
+holds at a scale $\tau\ge\gm$ (Proposition~\ref{jt:hubs}). On the
+$21$-gon of \cite[Proposition~\extC{lim:barrier}]{pC}, for which no
+constant scale between $\gm$ and $\frac2{\sqrt5}\rho$ is good for the
+joint criterion, one box gives $S\ge\frac{39}{10}>7.8\,\gm$
+(Proposition~\ref{jt:c21}).
+
+\paragraph{What is used from \cite{pB}.} The proofs of this paper use the
+following from \cite{pB}: the definitions recalled in the
+next paragraph; the shape of a special trapezoid of convex type and the
+length of its diagonal \cite[Lemmas~\extB{el:shape}
+and~\extB{el:ptolemy}]{pB}; above all the theorem on regions of pairs in
+its form with hypotheses \textup{(S1)} and \textup{(S2)}
+\cite[Theorem~\extB{el:E}]{pB}, which is restated below; the distance of
+the second corner of a trapezoid from the midpoint of its closing side and
+the continuity of the midpoint radius \cite[Lemmas~\extB{mid:A}
+and~\extB{mid:radius}\textup{(1)}]{pB}; and the inequalities
+$0<\gEr{r}\le r$ and $\gms{\sigma}\le2\sigma$ \cite[Lemmas~\extB{nb:arc}\textup{(2)}
+and~\extB{mid:basic}\textup{(2)}]{pB}. The examples use in addition the
+$16$-gon of \cite[Proposition~\extB{mid:finger}]{pB}, with the distances
+computed there. The other statements of \cite{pB} that are cited are cited
+for comparison. No proof in \cite{pB} uses this
+paper.
+
+\paragraph{Notation and conventions from \cite{pB}.} A Jordan curve is
+$J=\gamma(S^1)$ with $\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$
+injective and continuous; $D$ is its interior, $B(p,r)$ the open disc,
+$\rho=\max_{x\in\cl D}\operatorname{dist}(x,J)$ the inradius, and an
+\emph{incentre} is a point of $D$ at distance $\rho$ from $J$. $S(J)$ is
+the supremum of the sides of the inscribed squares of $J$ (four corners on
+$J$, in any order), and $0$ if there is none. Two points $a\ne b$ of $J$
+divide $J$ into two closed arcs $A_1$, $A_2$. With $m=\frac12(a+b)$,
+\[
+\reach(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-a|,\qquad
+\reachm(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-m|
+\]
+are the \emph{reach} and the \emph{midpoint reach} of the pair; the first
+is measured from $a$ and is not symmetric. The \emph{endpoint gap}
+$\gEr{r}(J)$ at radius $r$ is the infimum of $|a-b|$ over the pairs with
+$\reach(a,b)\ge r$, the \emph{midpoint gap} $\gms{\sigma}(J)$ at radius
+$\sigma$ that over the pairs with $\reachm(a,b)\ge\sigma$, and
+$\gm=\gms{\rho}$ \cite[Definitions~\extB{def:reach}
+and~\extB{def:mid}]{pB}. A pair is \emph{marginal} if $\reachm(a,b)=\rho$
+and $|a-b|\le\frac2{\sqrt5}\rho$.
+
+An inscribed square is \emph{cyclic} if its corners, in their order
+around the square in one of the two senses, follow one another in the
+positive direction along $J$. For a cyclic square with corners
+$p_1,\dots,p_4$ in this order, indices modulo $4$, the \emph{short arc}
+$G_i$ is the arc of $J$ from $p_{i-1}$ in the positive direction to $p_i$,
+and $T_i$ is the arc from $p_i$ in the positive direction through the
+other three corners to $p_{i-1}$; so $G_i$ and $T_i$ are the two arcs
+between the neighbouring corners $p_{i-1}$ and $p_i$. A \emph{marking} of
+the square is the choice of a first corner $p_i$. The square is
+\emph{$r$-large} if no $T_i$ lies in $B(p_i,r)$, and \emph{m-large at
+$\sigma$} if no $T_i$ lies in the disc $B(\frac12(p_i+p_{i-1}),\sigma)$
+\cite[Definitions~\extB{def:large} and~\extB{mid:mlarge}]{pB}.
+
+For $x,y\in S^1$ let $y-x\in[0,1)$ be the length of the parameter arc
+$[x,y]$ from $x$ counterclockwise to $y$; the same letter is used for a
+parameter and for its point on $J$. Four parameters $x_1,x_2,x_3,x_4$ in
+counterclockwise order are a \emph{special trapezoid} if
+\[
+|x_1-x_2|=|x_2-x_3|=|x_3-x_4|=a,\qquad|x_4-x_1|=b<a,\qquad|x_1-x_3|=|x_2-x_4|=e
+\]
+for the distances of the points; $b$ is its \emph{closing side}. It is of
+\emph{convex type} if $e>a$; the four points are then the corners, in this
+order, of a convex isosceles trapezoid
+\cite[Section~\extB{el:notation}]{pB}. The \emph{cylinder of pairs} is
+$\mathcal A=S^1\times(0,1)$: the point $(t,\lambda)$ stands for the
+oriented pair of the points $\gamma(t)$, $\gamma(t+\lambda)$, for its
+\emph{parameter arc} $[t,t+\lambda]$, its \emph{forward arc}
+$\gamma([t,t+\lambda])$ and its \emph{backward arc}
+$\gamma([t+\lambda,t+1])$. The \emph{closing pair} of a special trapezoid
+is $(x_1,x_4-x_1)$; its forward arc runs from $x_1$ through $x_2$ and
+$x_3$ to $x_4$. The closing pairs of the four markings of a cyclic square
+with corners $p_i=\gamma(y_i)$ are $(y_i,a_i)$, where $a_i$ is the length
+of the parameter arc from $y_i$ counterclockwise through the other three
+corners; the forward arc of $(y_i,a_i)$ is $T_i$ and its backward arc is
+$G_i$. For $W\subset\mathcal A$, $\cl W$ is the closure in $\mathcal A$ and
+$\partial W=\cl W\setminus W$. In this notation the theorem on which the
+paper rests reads as follows.
+
+\begin{restated}{Theorem~\extB{el:E} of \cite{pB}}
+Let $\gamma\colon S^1\to\mathbb R^2$ be injective and continuous, and let
+$W$ be an open subset of $\mathcal A$ such that
+\begin{enumerate}
+\item[\textup{(a)}] $S^1\times(0,\varepsilon]\subset W$ for some
+$\varepsilon>0$;
+\item[\textup{(S1)}] $W\subset S^1\times(0,c]$ for some $c<1$;
+\item[\textup{(S2)}] there are no two points $(t,\lambda)\in\cl W$ and
+$(t',\lambda')\in W$ whose parameter arcs together cover $S^1$;
+\item[\textup{(c)}] no special trapezoid of convex type of $\gamma$ has its
+closing pair on $\partial W$.
+\end{enumerate}
+Then $\gamma$ has a cyclic square none of whose four markings has its
+closing pair in $W$: $(y_i,a_i)\notin W$ for $i=1,\dots,4$.
+\end{restated}
+
+Hypothesis \textup{(S1)} follows from \textup{(a)} and \textup{(S2)} (the
+remark after the theorem in \cite{pB}).
+
+\paragraph{Organisation.} Section~\ref{sec:joint} defines confined arcs and
+h-sets, proves the covering lemma and the lemma on the size of a square,
+the joint theorem
+and its corollaries, the width gap and the bound for polygons, and gives
+the examples. Section~\ref{sec:boxes} lets the scale vary along the curve,
+cuts boxes out of the hypothesis, applies this to the $21$-gon of
+\cite{pC}, proves the excision theorem, and proves that a Jordan curve has
+an inscribed square unless it has fat ladders.

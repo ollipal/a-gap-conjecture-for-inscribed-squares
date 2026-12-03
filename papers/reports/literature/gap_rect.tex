@@ -1,0 +1,160 @@
+% gap_rect.tex -- appendix F: rectangles with a long diagonal; then gap_action.
+\subsection{Rectangles with a long diagonal, and the limits of the argument
+for squares}\label{rect:sec}
+
+This subsection builds the reach into the domain of Vaughan's argument for
+inscribed rectangles \cite{meyerson}: take only the admissible pairs and ask
+what the topology of that set of pairs gives. For rectangles this gives a
+statement (Proposition~\ref{rect:C}), in a simple form, because a cut at a
+level of the distance is enough. For squares it gives nothing, for a reason
+stated at the end.
+
+The proposition is Vaughan's argument with the M\"obius band cut at a level
+of the distance. We have not found it in the literature on inscribed
+rectangles cited in this report (\cite{meyerson},
+\cite{hugelmeyer-sqrt3,hugelmeyer-third}, \cite{gl-rect,gl-cyclic},
+\cite{schwartz-tri,schwartz}, \cite{ai-rect}, \cite{matschke}); it is so
+close to Vaughan's proof that it may be known, and we do not claim it as new.
+A size statement for rectangles is in a preprint of Greene and Lobb
+\cite[Corollary~2.2]{gl-measure}: for every Jordan curve and every
+$\epsilon>0$ there are rectangles of half-diagonal squared at least
+$\epsilon$ for a set of angles of measure at least
+$(\mathrm{Area}-\pi\epsilon)/R^2$, where $2R$ is the diameter. Neither
+statement implies the other as far as we can see: the proposition below is
+for polygons, bounds the diagonal by nearly $2\rho$ and says nothing about
+angles.
+
+\begin{proposition}[A rectangle with diagonal nearly $2\rho$]\label{rect:C}
+Let $J$ be a simple polygon with inradius $\rho$. For every $t<2\rho$ there
+are four distinct points of $J$ that are the corners of a rectangle, not
+contained in a line, with diagonal at least $t$.
+\end{proposition}
+
+The constant $2$ cannot be raised: a regular $n$-gon with inradius $\rho$ has
+diameter at most $2\rho/\cos(\pi/n)$, and no inscribed rectangle has a longer
+diagonal. The end point $t=2\rho$ is not claimed. Nothing is said about the
+sides: the rectangle may be arbitrarily thin. A chord of length at least
+$2\rho$ exists trivially, through an incentre; what the proposition adds is a
+second chord with the same midpoint and the same length. For $t\ge\rho$ both
+diagonals are admissible pairs from either end, since a pair at distance at least
+$\rho$ has reach at least $\rho$. The statement is for polygons. For a general
+Jordan curve the rectangles of approximating polygons may degenerate in the
+limit to a chord, and we have no proof; Vaughan's theorem gives a rectangle on
+every Jordan curve, with no bound on its size.
+
+\begin{proof}
+Let $\mathit{Mb}$ be the space of unordered pairs $\{p,q\}$ of points of $J$, a
+M\"obius band whose boundary $\partial\mathit{Mb}$ is the set of pairs with $p=q$, and
+put $l\{p,q\}=|p-q|$ and $F\{p,q\}=(\tfrac12(p+q),\,|p-q|)\in\mathbb
+R^2\times[0,\infty)$. For $t>0$ let $D_t=\{l\ge t\}$, $E_t=\{l=t\}$ and
+$V_t=\{l\le t\}$. Coefficients are $\mathbb Z/2$ throughout, and a loop in $\mathit{Mb}$
+is \emph{one-sided} if it is not zero in $H_1(\mathit{Mb})$.
+
+\emph{Step 1: regular levels.} For all but finitely many $t>0$, $E_t$ is a
+compact topological $1$-manifold in the interior of $\mathit{Mb}$, and $D_t$ and $V_t$
+are compact surfaces, with boundary $E_t$ and $E_t\cup\partial\mathit{Mb}$. Indeed $\mathit{Mb}$
+is divided into cells by the pairs of sides. On a cell of two non-parallel
+sides $l^2$ is a positive definite quadratic polynomial in the two side
+parameters whose only critical point is where the two lines meet; for a simple
+polygon that point is in the closed cell only for adjacent sides, at the
+common vertex, with value $0$. On a cell of two parallel sides, a side with
+itself included, there is one critical value. On a cell of a vertex and a side
+there is one critical point. Exclude these finitely many values and the
+distances between vertices. At any other level $t$ the function has, at each
+point of a wall between two cells, a non-zero derivative along the wall, so
+the level arcs of the two cells meet the wall transversally and join to an
+arc, and $D_t$ is locally a half-plane there.
+
+\emph{Step 2: a one-sided loop in $D_t$ gives a rectangle.} Let $t'<t$ be
+regular levels and suppose that $D_t$ contains a one-sided loop. We claim that
+$F$ is not injective on $D_{t'}$. Suppose it is. Let $\Sigma$ be the component
+of $D_{t'}$ that contains the loop. The loop lies where $l\ge t>t'$, in the
+interior of $\Sigma$, and has a M\"obius band as neighbourhood there; so
+$\Sigma$ is a compact non-orientable surface. $F$ restricted to $\Sigma$ is an
+embedding; it maps the boundary circles of $\Sigma$, on which $l=t'$, to
+pairwise disjoint Jordan curves $k_i$ in the plane at height $t'$ and the
+interior of $\Sigma$ strictly above that plane. By the Schoenflies theorem
+each $k_i$ bounds a closed disc $\Delta_i$ in the plane. Close $k_i$ by the
+graph of $x\mapsto t'-\operatorname{dist}(x,k_i)$ over $\Delta_i$, which lies
+below the plane except along $k_i$. Two of the discs are disjoint or nested;
+if $\Delta_i\subset\Delta_j$, a shortest segment from a point $x$ of
+$\Delta_i$ to $k_j$ crosses $k_i$ before it arrives, so
+$\operatorname{dist}(x,k_i)<\operatorname{dist}(x,k_j)$ and the two graphs are
+disjoint. The union of $F(\Sigma)$ and the graphs is a closed non-orientable
+surface embedded in $\mathbb R^3$, which is impossible (by Alexander duality,
+for topological embeddings; this is the step of Vaughan's proof). So there are
+two different pairs in $D_{t'}$ with the same midpoint and the same length,
+at least $t'$. If they had a point in common they would be equal, and if the
+four points were on one line the two segments, with the same midpoint and
+length, would be equal. So the four points are distinct and are the corners
+of a rectangle not contained in a line.
+
+\emph{Step 3: if $D_t$ contains no one-sided loop, $V_t$ contains a path that
+sweeps the curve.} Let $t$ be regular and suppose that no loop in $D_t$ is
+one-sided. Then $H_1(D_t)\to H_1(\mathit{Mb})$ is zero (a class of $H_1(D_t)$ is a sum
+of loops, and if its image were not zero one of the loops would be one-sided),
+hence $H^1(\mathit{Mb})\to H^1(D_t)$ is zero. By Lefschetz duality for $\mathit{Mb}$ and for
+$D_t$, and excision, this is the map $H_1(\mathit{Mb},\partial\mathit{Mb})\to
+H_1(\mathit{Mb},V_t)=H_1(D_t,E_t)$. So, by the exact sequence of the triple
+$(\mathit{Mb},V_t,\partial\mathit{Mb})$, the generator of $H_1(\mathit{Mb},\partial\mathit{Mb})=\mathbb Z/2$ comes
+from $H_1(V_t,\partial\mathit{Mb})$. A relative cycle in the surface $V_t$ is a sum of
+loops and of arcs with their ends on $\partial\mathit{Mb}$, and one of them is not zero
+in $H_1(\mathit{Mb},\partial\mathit{Mb})$. If it is a loop, it is one-sided, because
+$H_1(\partial\mathit{Mb})\to H_1(\mathit{Mb})$ is zero. If it is an arc, consider the annulus of
+ordered pairs $(\gamma(u),\gamma(u+\theta))$, $0\le\theta\le1$, which covers
+$\mathit{Mb}$ twice with both boundary circles over $\partial\mathit{Mb}$: a lift of the arc runs
+from $\theta=0$ to $\theta=1$, since an arc whose lift returns to the same
+boundary circle can be pushed into $\partial\mathit{Mb}$ and is zero.
+
+\emph{Step 4: such a path contains a chord through an incentre.} Let $c_0$ be an
+incentre. For an ordered pair $(p,q)=(\gamma(u),\gamma(u+\theta))$ let
+$\sigma$ be the arc of $J$ from $p$ to $q$ over the parameters from $u$ to
+$u+\theta$, followed by the segment from $q$ back to $p$. If the segment
+$[p,q]$ does not contain $c_0$, the winding number of $\sigma$ about $c_0$ is
+defined, and it is constant along a path of such pairs. Along the lift of the
+arc of Step~3 it would be $0$ at $\theta=0$, where $\sigma$ is a point of $J$,
+and $\pm1$ at $\theta=1$, where $\sigma$ is $J$. Along a lift of a one-sided
+loop, which ends at the pair with which it began in the other order, the two
+closed paths $\sigma$ at the ends add up to $J$ as cycles, so their winding
+numbers differ. In both cases some pair $\{p,q\}$ on the path has $c_0$ on the
+segment $[p,q]$. Since $p$ and $q$ are on $J$, at distance at least $\rho$
+from $c_0$, $|p-q|=|p-c_0|+|c_0-q|\ge2\rho$.
+
+\emph{Conclusion.} Given $t<2\rho$ take regular levels $t<t'<t''<2\rho$. All
+pairs of $V_{t''}$ have length at most $t''<2\rho$, so by Step~4 the path of
+Step~3 does not exist in $V_{t''}$, so $D_{t''}$ contains a one-sided loop,
+and by Step~2 there is a rectangle with diagonal at least $t'>t$.
+\end{proof}
+
+The incentre enters only in Step~4, through the fact that every segment
+through $c_0$ with both ends on $J$ has length at least $2\rho$; so $2\rho$ may
+be replaced by the supremum, over the interior points $c$, of the length of the
+shortest such segment through $c$. The statement is the analogue for
+rectangles of the dichotomy at an interior point of \cite{pD}; for rectangles there is no second
+alternative.
+
+\paragraph{Why this gives nothing for squares.} Two things made the argument work: the map $F$ goes to $\mathbb R^3$,
+where a closed non-orientable surface cannot be embedded, and the boundary of
+the domain $D_t$ lies in a plane, where it can be closed off. For squares one
+has to record also the direction of the chord, modulo a quarter turn; the
+target then has dimension $4$, a surface in it has isolated double points in
+general and there is no obstruction to embedding, so only counts remain. The
+number of squares with both diagonals in a domain of pairs changes by one
+whenever, along a deformation of the curve, a square has a diagonal on the
+boundary of the domain, and nothing makes such events come in pairs. For the
+domain $D_t$ that count concerns squares with diagonal at least $t$, large in
+the ordinary sense, which is not where the open case lies: the single square
+of $P(40)$ has side about $0.27346\,\rho$ (certified in $[0.273457,\,0.273461]\,\rho$; the remark on what the tools that see only sizes cannot do of \cite{rRoutes}), so its diagonal
+is less than $0.387\,\rho$ and it is outside $D_\rho$. It is inside the domain of
+admissible pairs, those of reach at least $\rho$. But the boundary of that domain
+does not lie at one level of the distance, since pairs on bridges are shorter
+than $\rho$, and a square can leave the domain through its boundary. That exit
+is a diagonal of the square whose reach comes down to $\rho$, the event
+studied in \cite{rRoutes}. (If a cyclic square has a
+$\rho$-small marking at the corner $p_i$, the arc from $p_i$ to the opposite
+corner lies in $B(p_i,\rho)$ and that diagonal, taken from $p_i$, is not
+admissible; so a square all of whose diagonals are admissible from both ends is
+$\rho$-large, and asking for one is a slightly stronger form of the open
+statement, not a new handle on it.)
+
+\input{gap_action}

@@ -1,0 +1,65 @@
+validation: midattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g 3/5, g_mid 2/3): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.599406, 0.600006] g_mid [0.666007, 0.666673]: PASS
+validation: dumbbell (rho 2, g 1, g_mid 1): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g [0.999000, 1.000000] g_mid [0.999000, 1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.999000, 1.000010] g_mid [1.998000, 2.000000]: PASS
+validation: P(100) (gapx/gapmid/armtest: S 31.469394, g [1.2311,1.2435], g_mid [1.2423,1.2435]): expected enclosures inside the known ones (+-1e-4), got 1 squares S 31.469394, g [1.242269, 1.243512], g_mid [1.242274, 1.243518]: PASS
+validation: reach_m^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach_a^2 of (1,0),(1,2) on the 2x2 square: expected 5, got 5: PASS
+validation: midattack: 12 of 12 cases PASS
+validation: midattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g 3/5, g_mid 2/3): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.599406, 0.600006] g_mid [0.666007, 0.666673]: PASS
+validation: dumbbell (rho 2, g 1, g_mid 1): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g [0.999000, 1.000000] g_mid [0.999000, 1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.999000, 1.000010] g_mid [1.998000, 2.000000]: PASS
+validation: P(100) (gapx/gapmid/armtest: S 31.469394, g [1.2311,1.2435], g_mid [1.2423,1.2435]): expected enclosures inside the known ones (+-1e-4), got 1 squares S 31.469394, g [1.242269, 1.243512], g_mid [1.242274, 1.243518]: PASS
+validation: reach_m^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach_a^2 of (1,0),(1,2) on the 2x2 square: expected 5, got 5: PASS
+validation: midattack: 12 of 12 cases PASS
+eval: rho-eps 1/100000, eps 1/1000
+lobes_s_100: n 13  squares 1  families 0  S 31.469394030 (list complete)
+  rho in [300.881591797, 300.884600613] PROVED
+  g     in [1.242268896, 1.243512408] PROVED   pair a=(3.5135,-316.8842) e4  b=(4.7569,-316.8769) e5  reach 300.884601
+  g_mid in [1.242274201, 1.243517718] PROVED   pair a=(3.5135,-316.8848) e4  b=(4.7570,-316.8801) e5  reach 300.884601
+  S/g in [25.306860, 25.332]   S/g_mid in [25.306752, 25.332]   order undecided
+ROW	lobes_s_100	13	1	0	31.469394030	300.881591797	300.884600613	1.242268896	1.243512408	1.242274201	1.243517718	25.306860	25.332	25.306752	25.332	order undecided
+lobes_s_30: n 13  squares 13  families 0  S 554.183401796 (list complete)
+  rho in [299.248131032, 299.251123514] PROVED
+  g     in [14.303503242, 14.317821063] PROVED   pair a=(-3.0000,-3.0000) e0  b=(3.0000,-16.0000) e4  reach 302.829985
+  g_mid in [20.882458433, 20.903361795] PROVED   pair a=(-13.1616,-2.7427) e0  b=(3.0000,-16.0000) e4  reach 299.251124
+  S/g in [38.705848, 38.744]   S/g_mid in [26.511688, 26.538]   gmid>=g PROVED
+ROW	lobes_s_30	13	13	0	554.183401796	299.248131032	299.251123514	14.303503242	14.317821063	20.882458433	20.903361795	38.705848	38.744	26.511688	26.538	gmid>=g PROVED
+lobes_s_25: n 13  squares 11  families 0  S 459.302298217 (list complete)
+  rho in [299.248164427, 299.251156909] PROVED
+  g     in [71.798871089, 71.870741831] PROVED   pair a=(-67.2969,-1.0417) e0  b=(3.0000,-16.0000) e4  reach 299.251157
+  g_mid in [148.099792151, 148.248040191] PROVED   pair a=(3.0000,-16.0000) e4  b=(3.4718,132.2473) e10  reach 299.251157
+  S/g in [6.390671, 6.3970]   S/g_mid in [3.098201, 3.1013]   gmid>=g PROVED
+ROW	lobes_s_25	13	11	0	459.302298217	299.248164427	299.251156909	71.798871089	71.870741831	148.099792151	148.248040191	6.390671	6.3970	3.098201	3.1013	gmid>=g PROVED
+lobes_s_20: n 13  squares 11  families 0  S 480.912154582 (list complete)
+  rho in [299.247932207, 299.250924686] PROVED
+  g     in [127.927628355, 128.055684039] PROVED   pair a=(125.0464,-1.4613) e7  b=(-3.0000,-3.0000) e0  reach 299.250925
+  g_mid in [269.192086886, 269.461548434] PROVED   pair a=(-266.1035,-2.1141) e1  b=(3.0000,-16.0000) e4  reach 299.250925
+  S/g in [3.755492, 3.7592]   S/g_mid in [1.784715, 1.7865]   gmid>=g PROVED
+ROW	lobes_s_20	13	11	0	480.912154582	299.247932207	299.250924686	127.927628355	128.055684039	269.192086886	269.461548434	3.755492	3.7592	1.784715	1.7865	gmid>=g PROVED
+lobes_e_35: n 13  squares 3  families 0  S 548.048052590 (list complete)
+  rho in [300.731367974, 300.734375288] PROVED
+  g     in [10.595995116, 10.606601718] PROVED   pair a=(-3.0000,-3.0000) e0  b=(4.5000,4.5000) e9  reach 329.083576
+  g_mid in [10.595995116, 10.606601718] PROVED   pair a=(-3.0000,-3.0000) e0  b=(4.5000,4.5000) e9  reach 329.536227
+  S/g in [51.670466, 51.722]   S/g_mid in [51.670466, 51.722]   order undecided
+ROW	lobes_e_35	13	3	0	548.048052590	300.731367974	300.734375288	10.595995116	10.606601718	10.595995116	10.606601718	51.670466	51.722	51.670466	51.722	order undecided
+lobes_n_60: n 13  squares 3  families 0  S 547.745491574 (list complete)
+  rho in [300.881853461, 300.884862279] PROVED
+  g     in [0.564626004, 0.565191196] PROVED   pair a=(-303.8763,-0.7349) e0  b=(-303.8795,-1.3001) e1  reach 300.884863
+  g_mid in [0.564626502, 0.565191694] PROVED   pair a=(-303.8765,-0.7349) e0  b=(-303.8802,-1.3001) e1  reach 300.884863
+  S/g in [969.133093, 970.10]   S/g_mid in [969.132238, 970.10]   order undecided
+ROW	lobes_n_60	13	3	0	547.745491574	300.881853461	300.884862279	0.564626004	0.565191196	0.564626502	0.565191694	969.133093	970.10	969.132238	970.10	order undecided

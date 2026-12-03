@@ -1,0 +1,116 @@
+Validation gaps in hubmid, midattack, midsearch (read from code/rust/src/bin/*.rs on 2026-12-02;
+no source was changed). Format required by REPRODUCE.md "Validation printed first": cases with
+independently known answers, at least one NEGATIVE case, and a closing line
+"validation: <program>: k of k cases PASS"; on failure "... FAIL; nothing is computed", exit 1.
+
+======================================================================================
+1. hubmid  (rust/src/bin/hubmid.rs, fn validation, lines 334-411)
+======================================================================================
+What it checks (19 cases, via selfcheck::Checks, so it prints the standard closing line and
+aborts with exit 1 on a failure):
+  a. 6 Sturm-sign cases of sign_on_ray, 3 of them NEGATIVE (two roots on the ray, a zero at the
+     start of the ray, a double root on the ray: must report "undecided").
+  b. 2 reachm^2 cases on the unit square (1/2 by hand; NEGATIVE 1/16 < rho^2).
+  c. The linear family m*(3-4-5 triangle), sides 0,1,1,2: items 1-4 pass and side^2 at m0 = 1
+     is 3600/1369 (the square on the hypotenuse, 60/37).
+  d. Exact reachm of the 4 neighbouring pairs of that triangle vs dense float sampling (< 1e-6).
+  e. NEGATIVE: family m*(unit square), sides 0,1,2,3 must fail exactly item 2a (sliding family).
+  f. (data-dependent) NEGATIVE control 1 of results/hubproof/controls.txt: H, sides 0,0,2,1,
+     m0 = 12711, must fail exactly items 2d 4 4m.
+  g. (data-dependent) item 4 of hubproof reproduced for H (sides 0,6,11,11, m0 = 28, 6 pairs) and
+     P (sides 1,5,8,10, m0 = 6, 4 pairs).
+  h. (data-dependent) 5 single-m cases H(30), H(100), H(1000), P(100), P(1000): some neighbouring
+     pair admissible (reachm^2 > Area/3), S^2 >= (lower end of gapmid's g_mid)^2, exact vs sampled
+     reachm within 1e-6.
+
+What it does not catch:
+  * The validation reads the HARD-CODED paths "data/hub16.txt" and "data/rooms13.txt"
+    (main(), line 417), not the family file given on the command line (a[1]). Cases f, g, h (8 of
+    19) are the only ones that use family data, and they use those fixed files. Cases a-e (11 of 19)
+    use no data file at all. So a run of `hubmid WRONGFILE m0 e0,e1,e2,e3` passes the whole
+    validation block (19 of 19 PASS) whatever WRONGFILE contains: nothing ties the polygon that
+    is then proved to the H or P of the paper. Only if data/hub16.txt or data/rooms13.txt
+    themselves were wrong would f-h (probably) fail; if they are missing, one case "family files"
+    FAILs.
+  * The family file read for the main computation is not identified: no hash, vertex count or
+    first-vertex check is printed or compared.
+  * Case h checks only S >= lower end of g_mid; it does not recompute g_mid, and the quoted
+    enclosures are rounded to nearest (for H(1000) [13.9634, 13.9773] is narrower than gapmid's
+    certified [13.963371430, 13.977348778] in the last digit; see Paper C, gap_c3_proved.tex
+    around line 484), then converted through f64 (lo*10000).round(). Rounding the lower end UP
+    makes the check slightly stronger than certified, so it is not unsound here, but the quoted
+    numbers are not the certified ones.
+  * Case h requires adm > 0 (some admissible pair) but
+    does not check that the admissible pair is the pair used in item 4m of the main run.
+What should be added:
+  1. Run the data-dependent cases on the family file actually given (a[1]), and in addition
+     check its identity: print and compare a SHA-256 (or vertex count n = 16 for H / 13 for P and
+     the exact first vertex polynomial) against the values recorded for data/hub16.txt and
+     data/rooms13.txt; refuse an unknown family unless a flag such as --unknown-family is given,
+     and then say in the output that cases f-h did not test this family.
+  2. A NEGATIVE case that feeds a deliberately altered family (e.g. hub16 with one coefficient
+     changed) and requires the identity check, or the reproduction of item 4, to fail.
+  3. Quote gapmid's enclosures outward-rounded ([13.9633, 13.9774] for H(1000)) as exact
+     rationals, not f64 literals.
+
+======================================================================================
+2. midattack  (rust/src/bin/midattack.rs, fn validate, lines 199-237)
+======================================================================================
+What it checks (Checks "midattack", standard closing line, exit 1 on failure):
+  * c.library(): shared cases of selfcheck.rs -- exact::inscribed_squares on the 13-14-15 and
+    3-4-5 triangles (exact side^2), exact::enclose_rho on the 13-14-15 triangle (rho = 4) and on
+    the square of circumradius 1 (rho^2 = 1/2). All positive cases.
+  * eval() on 3 polygons with known rho, g, g_mid: 3-4-5 triangle (1, 3/5, 2/3), dumbbell
+    (2, 1, 1), 2x2 square (1, -, 2); the known value must lie in the enclosure and the enclosure
+    must be narrower than 0.004. (The triangle distinguishes reach_a from reach_m: 3/5 vs 2/3.)
+  * P(100) (a copy of the polygon inside the source): 1 square, no family, S = 31.469394 (+-1e-6,
+    floating comparison), g and g_mid enclosures inside the known ones +-1e-4 (f64 comparison).
+  * exact reach_m^2 = 2 and reach_a^2 = 5 for (1,0),(1,2) on the 2x2 square.
+What it does not catch:
+  * No NEGATIVE case of its own, and c.library() has none either: the block never shows that
+    the program refuses a non-simple polygon, reports an undecided enclosure as undecided
+    (rather than returning a wrong interval), or rejects an input whose known value lies OUTSIDE
+    the returned enclosure. A program that returned a fixed wide-but-<0.004 interval around the
+    right numbers on these few inputs would pass; a program that silently accepted a bow-tie
+    would pass.
+  * The P(100) checks use f64 with tolerance 1e-4 against rounded values, so they cannot detect
+    an enclosure that is wrong by less than 1e-4 at either end.
+  * `eval` with an input file runs validate() first (good), but `scan` does not (it is labelled
+    floating point, so this is acceptable, but should be stated).
+What should be added:
+  1. NEGATIVE: the bow-tie 0,0;1,1;1,0;0,1 must be refused (error NOT SIMPLE), as in gapx and
+     gapmid.
+  2. NEGATIVE: an input/eps combination where the enclosure cannot close (e.g. G(100) with the
+     default eps, which gapmid reports undecided) must come back as undecided, not as an interval.
+  3. NEGATIVE: a known value just outside the enclosure must make `inside` false (a test of the
+     test), e.g. check that 3/5 is NOT inside the g_mid enclosure of the 3-4-5 triangle (2/3).
+  4. Compare P(100) to the certified file values as exact rationals (outward rounded), not f64.
+
+======================================================================================
+3. midsearch  (rust/src/bin/midsearch.rs, fn validation, lines 120-138)
+======================================================================================
+What it checks: the FLOAT evaluator (proposal only) on the 3-4-5 triangle (rho 1, g_mid 2/3),
+the 2x2 square (rho 1, g_mid 2, S 2) and the dumbbell (rho 2, g_mid 1), tolerances 1e-6 on rho
+and S, 1e-4 on g_mid; the float "paper g" of the 3-4-5 triangle (0.6); and one NEGATIVE case: the
+bow-tie is refused by the exact qualification (exact_ok). On failure it prints
+"validation FAILED" and exits 1.
+What it does not catch / does not follow:
+  * It does not use selfcheck::Checks and does not print the standard closing line
+    "validation: midsearch: k of k cases PASS" (on success it prints nothing after the cases; on
+    failure "validation FAILED" instead of "validation: midsearch: j of k cases FAIL; nothing is
+    computed"). Scripts that grep for the standard closing line will not find it, and the number
+    of cases is not stated.
+  * The case lines are "validation: <case>: expected ..., got ...: PASS" only for the first four;
+    the NEGATIVE line has no expected/got part.
+  * Only one exact check (simplicity); the exact qualification of the rational (9-digit) vertices
+    written out is not tested on a near-degenerate case (e.g. a polygon simple in f64 but not after
+    rounding to 9 decimals, or vice versa).
+  * S is not tested on a polygon with a sliding family (the float S can be wrong there); the two
+    triangles use NaN for S, i.e. S is not checked at all on them.
+What should be added:
+  1. Use doorways::selfcheck::Checks (c.case / c.eq / c.finish) so that the block ends with
+     "validation: midsearch: 6 of 6 cases PASS" and fails with the standard line.
+  2. Write the NEGATIVE case in the standard form (expected error NOT SIMPLE, got ...).
+  3. A NEGATIVE qualification case on the rounding boundary (two vertices that coincide after
+     rounding to 9 decimals must be refused).
+  4. Check float S on the 3-4-5 triangle (largest square 12/7) instead of NaN.

@@ -1,0 +1,17 @@
+COMPLETE n = 3: in-memory enumeration, 4 threads, 0.0 s; fixed polyominoes 6, free hole-free with simple boundary 2, checksum 382408817b3968f5
+curves 2   verdicts [fails PROVED, holds PROVED, undecided]:
+  (R) S >= min(sqrt2 rho, G)                    [0, 2, 0]
+  (W) S >= G/sqrt2                              [0, 2, 0]
+  (T) Theorem B                                 [0, 2, 0]
+  (O) G >= g                                    [0, 2, 0]
+  (Q) a lattice cyclic square m-large at rho    [0, 2, 0]   ('fails' = no LATTICE cyclic square is m-large: not a violation, family members untested)
+  G <= (2/sqrt5) rho                            [2, 0, 0]   (here [no, yes, undecided])
+  G: exact (lo = hi) 2   upper end an explicit pair 1   cell budget hit 0   cells/curve 28 (max 28)
+  histogram of G/rho (UPPER end sqrt(G_hi^2/rho_lo^2)), bins of 0.1 from 0, last >= 2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+  min S/min(sqrt2 rho, G) (lower end: S / min(sqrt2 rho_hi, G_hi)): 1.414213562  (ratio of squares 1099511627776/549755813888)
+      S^2 1 | rho^2 [0.250000000,0.250000000] exact | G^2 [1.000000000,1.000000000] exact (upper end = 4 rho_hi^2) | g^2 [0.250000000,0.250000000] exact | G/rho in [2.000000,2.000000] | S/G in [1.000000,1.000000] | cyclic lattice squares 3 (Q) 4*best^2 13 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  min S/G (lower end S/G_hi): 1.000000000  (ratio of squares 1099511627776/1099511627776)
+      S^2 1 | rho^2 [0.250000000,0.250000000] exact | G^2 [1.000000000,1.000000000] exact (upper end = 4 rho_hi^2) | g^2 [0.250000000,0.250000000] exact | G/rho in [2.000000,2.000000] | S/G in [1.000000,1.000000] | cyclic lattice squares 3 (Q) 4*best^2 13 | poly 0,0;1,0;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2)]
+  min G/rho (upper end G_hi/rho_lo): 1.707108355  (ratio of squares 1099511627776/377292047112)
+      S^2 2 | rho^2 [0.343145118,0.343147315] | G^2 [1.000000000,1.000000000] exact | g^2 [0.343145081,0.343147315] | G/rho in [1.707103,1.707108] | S/G in [1.414214,1.414214] | cyclic lattice squares 4 (Q) 4*best^2 13 | poly 0,0;2,0;2,1;1,1;1,2;0,2 | cells [(0, 0), (0, 1), (1, 0)]
+  listed (verdict not 'holds' for R, W, T, O, Q): 0 (first 0 below)

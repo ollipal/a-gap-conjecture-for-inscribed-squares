@@ -1,0 +1,29 @@
+validation: qsearch (exact F: copy of results/sharp/mlarge; float F: proposals only)
+validation: 3-4-5 triangle: expected mu^2 369/49, 2 cyclic; got Some("369/49"), 2: PASS
+validation: perturbed 2x2 square: expected m-large, F ~ sqrt5 = 2.2361 (tol 0.1); got squares 1 cyclic 1 m-large 1 F in [2.158816,2.159032], float F 2.159032: PASS
+validation: P(100): expected 1 square, m-large; got squares 1 m-large 1 F in [3.145660,3.145974] (side/rho 0.104592 FT/rho [3.378582, 3.317263, 3.145974, 3.33818]), float F 3.145943: PASS
+validation: NEGATIVE pocket square: expected >= 1 pocket square with mu/rho < 0.2 (not m-large); got pocket squares mu/rho [0.1388506991960245, 0.10521250487163947], families 0, rho 49.8027: PASS
+validation: all PASS
+LIST results/greedy/best_q.poly (jitter 0)
+  rho in [22926.105542, 22926.334803]  squares 21  families 0
+  #0 side/rho 0.917338 mu/rho 1.154622 m-LARGE  corners on edges [9, 25, 32, 37]  T0: edges 9..37 FT/rho 1.1546 at v34; T1: edges 25..9 FT/rho 3.1931 at v55; T2: edges 32..25 FT/rho 3.2730 at v65; T3: edges 37..32 FT/rho 2.6598 at v65
+  #1 side/rho 0.898965 mu/rho 1.114703 m-LARGE  corners on edges [12, 28, 32, 37]  T0: edges 12..37 FT/rho 1.1147 at v34; T1: edges 28..12 FT/rho 3.1732 at v55; T2: edges 32..28 FT/rho 3.2451 at v65; T3: edges 37..32 FT/rho 2.6384 at v65
+  #2 side/rho 0.849730 mu/rho 1.155599 m-LARGE  corners on edges [9, 24, 31, 35]  T0: edges 9..35 FT/rho 1.1556 at v34; T1: edges 24..9 FT/rho 3.2154 at v55; T2: edges 31..24 FT/rho 3.3288 at v65; T3: edges 35..31 FT/rho 2.7786 at v65
+  #3 side/rho 0.827201 mu/rho 1.120800 m-LARGE  corners on edges [12, 25, 32, 35]  T0: edges 12..35 FT/rho 1.1208 at v34; T1: edges 25..12 FT/rho 3.2166 at v55; T2: edges 32..25 FT/rho 3.3057 at v65; T3: edges 35..32 FT/rho 2.7559 at v65
+  #4 side/rho 0.820308 mu/rho 0.931049 confined  corners on edges [3, 5, 11, 86]  T0: edges 3..86 FT/rho 3.0636 at v53; T1: edges 5..3 FT/rho 3.4790 at v54; T2: edges 11..5 FT/rho 3.1987 at v55; T3: edges 86..11 FT/rho 0.9310 at v4
+  #5 side/rho 0.794056 mu/rho 0.918931 confined  corners on edges [3, 5, 10, 86]  T0: edges 3..86 FT/rho 3.0530 at v53; T1: edges 5..3 FT/rho 3.4584 at v54; T2: edges 10..5 FT/rho 3.1956 at v55; T3: edges 86..10 FT/rho 0.9189 at v6
+  #6 side/rho 0.564677 NOT cyclic
+  #7 side/rho 0.557380 mu/rho 1.034487 m-LARGE  corners on edges [77, 79, 85, 86]  T0: edges 77..86 FT/rho 1.0345 at v84; T1: edges 79..77 FT/rho 2.0581 at v53; T2: edges 85..79 FT/rho 2.3913 at v51; T3: edges 86..85 FT/rho 2.6154 at v53
+  #8 side/rho 0.548408 NOT cyclic
+  #9 side/rho 0.538700 mu/rho 1.014929 m-LARGE  corners on edges [79, 79, 85, 86]  T0: edges 79..86 FT/rho 1.0149 at v84; T1: edges 79..79 FT/rho 2.0715 at v53; T2: edges 85..79 FT/rho 2.3840 at v51; T3: edges 86..85 FT/rho 2.6094 at v53
+  #10 side/rho 0.530157 mu/rho 1.501986 m-LARGE  corners on edges [0, 11, 36, 77]  T0: edges 0..77 FT/rho 2.3870 at v54; T1: edges 11..0 FT/rho 2.7294 at v55; T2: edges 36..11 FT/rho 2.6202 at v55; T3: edges 77..36 FT/rho 1.5020 at v4
+  #11 side/rho 0.081698 mu/rho 0.538150 confined  corners on edges [7, 14, 13, 8]  T0: edges 7..14 FT/rho 0.5381 at v11; T1: edges 8..7 FT/rho 3.1599 at v55; T2: edges 13..8 FT/rho 3.1119 at v55; T3: edges 14..13 FT/rho 3.1446 at v55
+  #12 side/rho 0.075997 mu/rho 0.517890 confined  corners on edges [8, 8, 14, 13]  T0: edges 8..8 FT/rho 3.1453 at v55; T1: edges 13..8 FT/rho 3.0966 at v55; T2: edges 14..13 FT/rho 3.1200 at v55; T3: edges 8..14 FT/rho 0.5179 at v11
+  #13 side/rho 0.056293 mu/rho 0.227965 confined  corners on edges [9, 9, 12, 11]  T0: edges 9..9 FT/rho 2.8959 at v55; T1: edges 11..9 FT/rho 2.8574 at v55; T2: edges 12..11 FT/rho 2.8679 at v55; T3: edges 9..12 FT/rho 0.2280 at v11
+  #14 side/rho 0.054896 mu/rho 0.316237 confined  corners on edges [9, 9, 13, 12]  T0: edges 9..9 FT/rho 2.9733 at v55; T1: edges 12..9 FT/rho 2.9359 at v55; T2: edges 13..12 FT/rho 2.9468 at v55; T3: edges 9..13 FT/rho 0.3162 at v11
+  #15 side/rho 0.024065 NOT cyclic
+  #16 side/rho 0.018775 NOT cyclic
+  #17 side/rho 0.014693 NOT cyclic
+  #18 side/rho 0.010910 NOT cyclic
+  #19 side/rho 0.008479 mu/rho 0.023056 confined  corners on edges [17, 18, 20, 20]  T0: edges 17..20 FT/rho 0.0231 at v20; T1: edges 18..17 FT/rho 3.4075 at v55; T2: edges 20..18 FT/rho 3.4082 at v55; T3: edges 20..20 FT/rho 3.4141 at v55
+  #20 side/rho 0.007550 mu/rho 0.019255 confined  corners on edges [18, 19, 20, 20]  T0: edges 18..20 FT/rho 0.0193 at v20; T1: edges 19..18 FT/rho 3.4062 at v55; T2: edges 20..19 FT/rho 3.4067 at v55; T3: edges 20..20 FT/rho 3.4120 at v55

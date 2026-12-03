@@ -1,0 +1,32 @@
+validation: qsearch (exact F: copy of results/sharp/mlarge; float F: proposals only)
+validation: 3-4-5 triangle: expected mu^2 369/49, 2 cyclic; got Some("369/49"), 2: PASS
+validation: perturbed 2x2 square: expected m-large, F ~ sqrt5 = 2.2361 (tol 0.1); got squares 1 cyclic 1 m-large 1 F in [2.158816,2.159032], float F 2.159032: PASS
+validation: P(100): expected 1 square, m-large; got squares 1 m-large 1 F in [3.145660,3.145974] (side/rho 0.104592 FT/rho [3.378582, 3.317263, 3.145974, 3.33818]), float F 3.145943: PASS
+validation: NEGATIVE pocket square: expected >= 1 pocket square with mu/rho < 0.2 (not m-large); got pocket squares mu/rho [0.1388506991960245, 0.10521250487163947], families 0, rho 49.8027: PASS
+validation: all PASS
+start: exact F 1.502094 (float rho)  m-large 7  [60s]
+checkpoint 1: ACCEPT exact F 1.501594 m-large 10  [168s]
+checkpoint 2: ACCEPT exact F 1.500826 m-large 7  [265s]
+checkpoint 3: ACCEPT exact F 1.499441 m-large 7  [370s]
+checkpoint 4: ACCEPT exact F 1.487679 m-large 7  [494s]
+checkpoint 5: ACCEPT exact F 1.483978 m-large 7  [592s]
+checkpoint 6: ACCEPT exact F 1.482926 m-large 7  [714s]
+checkpoint 7: ACCEPT exact F 1.481798 m-large 7  [817s]
+checkpoint 8: ACCEPT exact F 1.481037 m-large 7  [927s]
+checkpoint 9: ACCEPT exact F 1.479664 m-large 7  [1053s]
+checkpoint 10: ACCEPT exact F 1.478463 m-large 7  [1166s]
+checkpoint 11: ACCEPT exact F 1.477063 m-large 7  [1274s]
+checkpoint 12: ACCEPT exact F 1.476597 m-large 7  [1371s]
+checkpoint 13: ACCEPT exact F 1.475608 m-large 7  [1488s]
+checkpoint 14: ACCEPT exact F 1.474005 m-large 7  [1652s]
+checkpoint 15: ACCEPT exact F 1.473389 m-large 7  [1768s]
+checkpoint 16: ACCEPT exact F 1.472617 m-large 7  [1871s]
+checkpoint 17: ACCEPT exact F 1.472604 m-large 7  [1968s]
+checkpoint 18: ACCEPT exact F 1.471866 m-large 7  [2094s]
+checkpoint 19: ACCEPT exact F 1.471712 m-large 7  [2192s]
+checkpoint 20: ACCEPT exact F 1.471625 m-large 9  [2311s]
+checkpoint 21: ACCEPT exact F 1.469250 m-large 9  [2414s]
+checkpoint 22: ACCEPT exact F 1.468682 m-large 9  [2525s]
+checkpoint 23: ACCEPT exact F 1.468375 m-large 9  [2641s]
+checkpoint 24: ACCEPT exact F 1.468278 m-large 9  [2743s]
+CSEARCH	results/flooranat/run2/run4_max/q1_max.poly	start F 1.502094	best F 1.468278 (exact squares, float rho: unconfirmed)	m-large 9	checkpoints 24 accepted 24	-> results/qsearch/round2/cs_q1_max.poly

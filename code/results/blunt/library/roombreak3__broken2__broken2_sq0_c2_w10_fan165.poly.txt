@@ -1,0 +1,15 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak3__broken2__broken2_sq0_c2_w10_fan165.poly: 31 corners
+rho in [1.212784313, 1.212796441] PROVED
+G = g_mid in [0.031357779, 0.031357779] (certified by gapmid / refined)   G/rho <= 0.025856
+corners with interior angle < 48.19 deg (tip pairs sharp): [18:33.5]
+levels: N = 80: NO LOOP on node grid (exact);  |  N = 144: NO LOOP on node grid (exact);  |  N = 272: cells: no loop, nodes: loop (refine);  |  N = 528: certified graph loop; none with arc < L/2;
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 528): height: d >= 0.085568 (exact lower bound), F >= 0.042784 (exact lower bound), forward arc length in [0.0031, 0.5095] L (float)
+no certified graph loop with forward arc < L/2 at this N
+N = 144: 8-connected path of 76 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 15, q on edge 16, F at v16) (p on edge 14, q on edge 16, F at v16) (p on edge 13, q on edge 16, F at v16) (p on edge 13, q on edge 17, F at v16) (p on edge 12, q on edge 18, F at v16) (p on edge 12, q on edge 18, F at v14) (p on edge 11, q on edge 18, F at v14) (p on edge 11, q on edge 19, F at v14) (p on edge 11, q on edge 20, F at v14) (p on edge 10, q on edge 20, F at v14) (p on edge 10, q on edge 21, F at v14) (p on edge 9, q on edge 21, F at v14) (p on edge 8, q on edge 21, F at v14) (p on edge 7, q on edge 22, F at v14) (p on edge 6, q on edge 23, F at v14) (p on edge 5, q on edge 23, F at v14) (p on edge 4, q on edge 23, F at v14) (p on edge 3, q on edge 24, F at v14) (p on edge 2, q on edge 24, F at v14) (p on edge 2, q on edge 25, F at v14) (p on edge 1, q on edge 25, F at v14) (p on edge 0, q on edge 25, F at v14) (p on edge 0, q on edge 25, F at v18) (p on edge 0, q on edge 26, F at v18) (p on edge 0, q on edge 27, F at v18) (p on edge 30, q on edge 28, F at v18) (p on edge 29, q on edge 28, F at v14) (p on edge 29, q on edge 29, F at v14)
+corners attaining F on the path: v14 (angle 107.3), v16 (angle 345.0), v18 (angle 33.5)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	roombreak3__broken2__broken2_sq0_c2_w10_fan165.poly	31	1.212784313	0.031357779	0.031357779	CERTIFIED GRAPH LOOP	noBloop	-	-	528	3.0s

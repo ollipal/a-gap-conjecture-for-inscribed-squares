@@ -1,0 +1,7 @@
+validation: qsearch (exact F: copy of results/sharp/mlarge; float F: proposals only)
+validation: 3-4-5 triangle: expected mu^2 369/49, 2 cyclic; got Some("369/49"), 2: PASS
+validation: perturbed 2x2 square: expected m-large, F ~ sqrt5 = 2.2361 (tol 0.1); got squares 1 cyclic 1 m-large 1 F in [2.158816,2.159032], float F 2.159032: PASS
+validation: P(100): expected 1 square, m-large; got squares 1 m-large 1 F in [3.145660,3.145974] (side/rho 0.104592 FT/rho [3.378582, 3.317263, 3.145974, 3.33818]), float F 3.145943: PASS
+validation: NEGATIVE pocket square: expected >= 1 pocket square with mu/rho < 0.2 (not m-large); got pocket squares mu/rho [0.1388506991960245, 0.10521250487163947], families 0, rho 49.8027: PASS
+validation: all PASS
+SEARCH	results/qsearch/runs/H100_best.poly	seed 14	start F 2.218372	best F 2.186503 (exact squares, float rho: unconfirmed)	m-large(float rho) 16	n 38	tries 3139 exact evals 593	-> results/qsearch/runs/H100_r2_best.poly

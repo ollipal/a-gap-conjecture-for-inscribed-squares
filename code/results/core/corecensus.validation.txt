@@ -1,0 +1,13 @@
+validation: corecensus: cases with answers known independently, run before anything else
+validation: two_arcs on the bumped square: forward arc has 4 points, backward 6: expected 4,6, got 4,6: PASS
+validation: cut: twice the area of the bumped square without the bump = 32: expected 32, got 32: PASS
+validation: cut: chord^2 = 1: expected 1, got 1: PASS
+validation: in_disc: the bump lies in B(m, 6/5): expected true, got true: PASS
+validation: NEGATIVE in_disc: the rest of the square does not lie in B(m, 2): expected false, got false: PASS
+validation: NEGATIVE in_disc: the bump is not in B(m, 1) (corner at distance sqrt(5)/2): expected false, got false: PASS
+validation: NEGATIVE pipeline: 3-4-5 triangle at tau = 1 refused, no cut: expected UNDECIDED.., 0 cuts, got UNDECIDED(OUT), 0 cuts: PASS
+validation: pipeline: 100-square with a 20 x 25 room behind a 10 x 5 neck at tau = 11: one door cut, core = the square with a stub, GOOD: expected CORE_GOOD, 1 cut (door), 20000 <= 2 area <= 20100, got CORE_GOOD, 1 cut [door chord/tau 0.9981 removed 6 corners], 2 area 320725/16: PASS
+INFO chords inserted 1, of which sides of the final core 1
+validation: NEGATIVE squares: the core is a square (sliding families reported): expected families > 0, got families 27, with 1, without 2: PASS
+validation: pipeline: the same polygon at tau = 9: GOOD with no cut: expected CORE_GOOD, 0 cuts, got CORE_GOOD, 0 cuts: PASS
+validation: corecensus: 10 of 10 cases PASS

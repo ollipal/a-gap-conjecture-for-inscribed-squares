@@ -1,0 +1,101 @@
+% gap_hom_count.tex -- paper D, appendix A: the proof of Theorem law:countJ (Theorem hom:count)
+% by a count of zeros modulo 2. Moved from gap_homotopy.tex of paper B, which keeps the
+% tools (Section hom:zeros, Lemmas hom:t, hom:ellipse, hom:ind, Theorem hom:M); they are
+% cited from paper B by \extB.
+
+\input{gap_law_countJ}
+
+Fix the parametrisation $\gamma$ and use on cyclic quadruples the coordinates
+$(x_1,\dots,x_4)$ and on the quadruples with $x_4=x_1+\ell(x_1)$ the coordinates
+$(x_1,x_2,x_3)$. The map $\pi$, the map $G_\ell$ and the notions of a
+\emph{nondegenerate} cyclic square and a \emph{regular} special trapezoid on
+the loop are those defined before Theorem~\ref{law:countJ}: isolated zeros of
+$\pi\circ f$, respectively of $G_\ell$, with $\operatorname{ind}_2=1$. By
+\cite[Lemma~\extB{hom:ind}(1)]{pB} an invertible derivative suffices. (The index
+$\operatorname{ind}_2$ is the parity of the local degree; we do not use this.)
+
+\begin{theorem}\label{hom:count}
+Theorem~\ref{law:countJ} holds: if no cyclic square is on the loop, every cyclic
+square outside the loop is nondegenerate and every special trapezoid with
+$x_4=x_1+\ell(x_1)$ is regular, then both are finite in number and
+$t_\ell+n_\ell\equiv1\pmod2$. The proof needs, beyond elementary geometry, only
+\cite[Proposition~\extB{hom:e}]{pB} and \cite[Lemma~\extB{hom:ind}]{pB}.
+\end{theorem}
+
+\begin{proof}
+The squares outside the loop are isolated zeros of $\pi\circ f$. Their set is
+compact: a limit of them has $f\in\Delta$ and all $a_i\ge\ell(y_i)>0$; if one
+of its parameter lengths $t_i$ were $0$, a side would be $0$, hence all four sides, the four
+points would coincide, one $t_i$ would be $1$ and some $a_i$ would be $0$. So the
+limit is a cyclic square, and it is outside the loop because none is on it.
+Hence there are finitely many squares outside the loop, and we may choose
+$\varepsilon'$ different from all their $a_i$, so that none of them lies on the
+inner boundary of a collar $C_i$. Fix $0<\varepsilon_0<\varepsilon$.
+
+\emph{A collar.} On $R_4=\{1-\varepsilon\le t_4\le1-\varepsilon_0\}\subset
+\cP^{\varepsilon_0}$ write $a=1-t_4$ and
+\[
+\kappa(x;t)=\bigl(x;\tfrac\varepsilon at_1,\tfrac\varepsilon at_2,\tfrac\varepsilon at_3,1-\varepsilon\bigr)\in F_4,
+\qquad\vartheta=\frac{\varepsilon-a}{\varepsilon-\varepsilon_0}\in[0,1];
+\]
+$(\kappa,\vartheta)$ is a homeomorphism of $R_4$ onto $F_4\times[0,1]$, smooth with
+smooth inverse where all $t_i>0$. Define $R_i$, $\kappa$, $\vartheta$ for $i\le3$
+by equivariance; the $R_i$ are pairwise disjoint. Let
+$s^+\colon\cP^{\varepsilon_0}\to\mathbb R^6/\Delta$ be $f\circ h$ on
+$\cP^\varepsilon$ and $(1-\vartheta)\,f\circ h\circ\kappa-\vartheta\,t'\circ\kappa$ on
+the $R_i$; it is continuous and equivariant. Let $t^+=t'$ on $\cP^\varepsilon$
+and $t^+=t'\circ\kappa$ on the $R_i$. We apply \cite[Section~\extB{hom:zeros}]{pB} to
+$X^+=\cP^{\varepsilon_0}/(\mathbb Z/4)$ with its boundary $A^+$ and interior
+$N^+$, as in the proof of \cite[Theorem~\extB{hom:M}]{pB}.
+
+Next, on $A^+$ the section $s^+$ is nowhere a nonnegative multiple of $t^+$.
+On $\{t_i=1-\varepsilon_0\}$, $s^+=-t^+\ne0$. On $H_i\cap\cP^\varepsilon$ this
+was shown in the proof of \cite[Theorem~\extB{hom:M}]{pB}; that part of the proof uses
+neither \cite[(\extB{loc:missV})]{pB} nor that there is no trapezoid on the loop. On
+$H_i\cap R_j$ put $p'=\kappa(p)\in F_j\cap H_i$; if
+$(1-\vartheta)f(h(p'))-\vartheta t'(p')=\lambda\,t'(p')$ modulo $\Delta$ with $\lambda\ge0$, then
+either $\vartheta=1$ and $t'(p')=0$, or $f(h(p'))$ is a nonnegative multiple of
+$t'(p')$; both are excluded, the second because $p'\in H_i$. Hence, as before,
+$e(s^+|_{N^+})=e(s_-|_{N^+})$ for every section $s_-$ with boundary values
+$-t^+$. The same construction for the ellipse gives $s_0^+$, with the same
+conclusion. Its zeros in $N^+$ are the square and the points of the open
+collars with $(1-\vartheta)f_0(p')=\vartheta t'(p')$, $p'\in F_j$, of which there are
+none by \cite[Lemma~\extB{hom:ellipse}(3)]{pB}; on the interface $F_j$ it has no zero. So
+$e(s_0^+|_{N^+})=1$, and therefore $e(s^+|_{N^+})=1$.
+
+\emph{Zeros of $s^+$.} (a) In the interior of $\cP^\varepsilon$: the points $p$
+with $h(p)$ a cyclic square outside the loop, one orbit for each square, since
+$h$ maps this interior bijectively onto the quadruples with all
+$a_i>\ell(y_i)$ (Lemma~\ref{law:h}). Near such $p$
+the map $h$ is the identity, or, in the open collar $C_4$ and the coordinates
+$(x;t_1,t_2,t_3)$, of the form $(x,\Phi(\ell(x),t))$ with
+$\Phi(c,t)=\frac{A_c(a)}at$, $a=t_1+t_2+t_3$, where $A_c$ is the increasing
+affine bijection $[\varepsilon,\varepsilon']\to[c,\varepsilon']$; $\Phi$ is
+smooth in $(c,t)$ and a diffeomorphism in $t$. By
+\cite[Lemma~\extB{hom:ind}(4),(2)]{pB} the zero has
+$\operatorname{ind}_2=\operatorname{ind}_2(\pi\circ f,h(p))=1$. (b) On the
+interfaces $F_j$: none, because no square is on the loop. (c) In the open collar of $R_4$: in
+the trivialisation by $\pi$, where $t'\circ\kappa=(0,0,1,0)$,
+\[
+\pi\circ s^+=\bigl((1-\vartheta)G_1,\ (1-\vartheta)G_2,\ (1-\vartheta)D-\vartheta,\ (1-\vartheta)G_3\bigr),
+\]
+with $(G_1,G_2,G_3)=G_\ell\circ h\circ\kappa$ and
+$D=(d_{34}-d_{41})\circ h\circ\kappa$. A zero has $G_\ell(h(p'))=0$ and
+$\vartheta=D/(1+D)\in(0,1)$, so $D>0$: $h(p')$ is a special trapezoid on the loop
+(not degenerate, since then $a=0<b$); conversely each special trapezoid on the
+loop gives exactly one zero, and $\mathbb Z/4$ permutes the four collars. Such
+a zero is isolated. On a neighbourhood $U$ of $p'$ in the open facet on which
+$D>0$ and $p'$ is the only zero of $G_\ell\circ h$, \cite[Lemma~\extB{hom:ind}(3)]{pB}
+applies in the coordinates $(\kappa,\vartheta)$ (the order of the target
+coordinates here, $(G_1,G_2,D\text{-part},G_3)$, differs from that of the lemma
+by a permutation, which does not matter): the index is that of
+$G_\ell\circ h|_{F_4}$ at $p'$. On the
+open facet, in the coordinates $(x;t_1,t_2)$, $h$ is
+$(x,\frac{\ell(x)}\varepsilon t)$ followed by a linear map to
+$(x_1,x_2,x_3)$, so by \cite[Lemma~\extB{hom:ind}(4),(2)]{pB} the index is
+$\operatorname{ind}_2(G_\ell,h(p'))=1$.
+
+All zeros are isolated and $Z(s^+|_{N^+})$ is compact, so they are finitely
+many, and $1=e(s^+|_{N^+})=n_\ell+t_\ell$ in $\mathbb Z/2$.
+\end{proof}
+

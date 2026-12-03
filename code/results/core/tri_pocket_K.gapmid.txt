@@ -1,0 +1,8 @@
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+tri_pocket_K: n 5  squares 1 (families 0)  S 2.307692308
+rho in [1.354429015, 1.354442559] PROVED
+g_mid in [0.490723967, 0.491215182] PROVED (428 cells, 1 rounds)   g_mid/rho in [0.362307, 0.362673]
+S/g_mid >= 4.697925 PROVED
+ROW	tri_pocket_K	5	1	2.307692308	1.354429015	1.354442559	0.490723967	0.491215182	4.697925	4.702628

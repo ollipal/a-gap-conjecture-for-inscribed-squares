@@ -12,4 +12,4 @@ Result: on all twelve polygons `S >= sqrt2 r*` is TRUE (exact comparison), and s
 and the sharp three-point conjecture of that note. None of them refutes the earlier note.
 The polygons with g = rho and S < sqrt2 rho all have pinches: r* is about rho / 2.
 
-Note: `drafts/rstar-26gon.md` in the solution repository.
+Note: `drafts/rstar-26gon.md` (the author's working notes, not part of this repository).

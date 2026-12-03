@@ -1,0 +1,2708 @@
+% Paper I: Inscribed squares on curves with one singular point.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={Inscribed squares on curves with one singular point},pdfauthor={Olli Paloviita}}
+\title{Inscribed squares on curves with one singular point}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785010}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{fact}[theorem]{Fact}
+\begin{document}
+\maketitle
+\begin{abstract}
+A closed curve without self-intersections inscribes a square if four of its
+points are the corners of a square. Greene and Lobb proved that such a curve
+of finite length does so when it encloses more than half the area of a
+circle of the same diameter. We remove the assumption on length, with a
+correction term: the excess of area must be more than twice the amount by
+which the area swept by the segment from a fixed point to a point moving
+along smooth approximating curves oscillates over short arcs. For a curve of
+finite length away from one point, this amount can be made at most the
+oscillation of the swept area on the two sides of that point. These two
+theorems use only the invariants of Greene and Lobb.
+
+Given theorems of Asano and Ike, a curve that is a set of zero area and a
+shape of rectangle determine one positive number: curves of zero area that
+are regular in their sense (Liouville regular) and approach the given curve
+carry rectangles of
+that shape whose action, the area swept between the corners, has a distance
+from the multiples of the enclosed area tending to this number. If the given
+curve has no inscribed rectangle of that shape and finite length away from
+one point, closing off that point with short arcs creates rectangles with
+corners on these arcs that shrink into the point, with this value; if the
+curve sweeps little area near small discs approaching the point, every short
+arc in such a disc that itself sweeps little area carries such a rectangle
+with exactly one corner on it. If the points near which a curve is not
+regular form a closed set containing no arc, finitely many arbitrarily short
+arcs close the curve off into regular curves, and if the curve has no
+square, every square of these curves has a corner on an added arc and lies
+near the bad set.
+Outside the range of Greene and Lobb's criteria the results on this number
+rest on a named premise: a step of Asano and Ike's proof that we have not been
+able to check independently. Whether every curve of finite length away from one point inscribes a
+square remains open.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+%======================================================================
+\section{Introduction}\label{op:intro}
+
+A Jordan curve in the plane \emph{inscribes} a rectangle $Q$ if four points
+of the curve are the corners of a rectangle similar to $Q$. Whether every
+Jordan curve inscribes a square is Toeplitz's question \cite{toeplitz}; see
+\cite{matschke-survey} for a survey.
+
+\paragraph{Known before.} Greene and Lobb proved that a rectifiable Jordan
+curve that encloses more than half the area of a circle of the same diameter
+inscribes a square \cite[Theorem~A and its corollary]{gl-floer}; more
+generally, a rectifiable Jordan curve of area $A$ and half-diameter $R$
+inscribes a $\theta$-rectangle (diagonals meeting at the angle $\theta$) for
+every $\theta<A/R^2$ \cite[Theorem~B]{gl-measure}, and every Jordan curve
+inscribes $\theta$-rectangles for a set of angles $\theta$ of measure at
+least $A/R^2$ \cite[Theorem~A]{gl-measure}. Without the length bound they
+note that the squares produced by their method can only shrink to points of
+non-rectifiability \cite[remark after Lemma~5.1]{gl-floer}. Asano and Ike
+proved that every rectifiable Jordan curve inscribes a rectangle of every
+shape \cite[Corollary~1.4]{ai-rect}, and more generally every Liouville
+regular one \cite[Theorem~1.3]{ai-rect}, \cite[Definition~1.2]{ai-liouville},
+with no condition on the area. So a Jordan curve without an inscribed square
+has a point near which it is not Liouville regular. Their proof attaches to
+every Jordan curve of measure zero and every angle a critical level of a
+limit sheaf, strictly between $0$ and the area \cite[Lemma~4.8]{ai-rect}, and
+uses regularity only to exclude that this level is carried by the diagonal
+\cite[Remarks~4.2 and~5.7, proof of Theorem~1.3]{ai-rect}. These results are
+preprints; we use them as stated and do not reprove them. One step in the
+proof of \cite[Lemma~4.6]{ai-rect}, in its continuous case, we have not been
+able to check independently and therefore name it as a premise; where a
+statement of this paper needs it, it is named as Premise~(P)
+(Section~\ref{op:P}).
+
+\paragraph{Added here.}
+\begin{itemize}
+\item \emph{Theorem~\ref{op:thmA}.} Let $\gamma$ be any Jordan curve, of area
+$A$ and half-diameter $R$, and $\omega$ the oscillation of the swept area of
+a sequence of smooth curves converging uniformly to $\gamma$ along arcs of
+short parameter length (Definition~\ref{op:def-omega}). If
+$A-\frac\pi2R^2>2\omega$, then $\gamma$ inscribes a square; there is a
+version for every rectangle. For $\omega=0$ this is not new: it is the
+criterion of Greene and Lobb, and it is contained in the theorem of Asano and
+Ike, which needs no area condition (Remark~\ref{op:omega0}). The content is
+the case $\omega>0$, which concerns curves that need not be Liouville
+regular. The proof uses the invariants of Greene and Lobb and nothing of
+Asano and Ike; it does not depend on Premise~(P).
+\item \emph{Theorem~\ref{op:thmB}.} If $\gamma$ is rectifiable except near one
+point $x$, then $\omega$ can be taken to be at most the oscillation $\Omega$
+of the swept area about $x$ on the two sides of $x$
+(Definition~\ref{op:def-Omega}). So $A-\frac\pi2R^2>2\Omega$ gives a square.
+This does not depend on Premise~(P) either.
+\item \emph{Theorem~\ref{op:pinned}} (pinned hung rectangles), given the
+statements of Asano and Ike listed in Section~\ref{op:P}. For a Jordan curve
+$\gamma$ of measure zero and an angle $\theta$ let $\delta_*>0$ be the
+distance of the critical level of Asano and Ike to the multiples of the area.
+Every sequence of Liouville regular curves of measure zero converging to
+$\gamma$ carries $\theta$-rectangles $Q_n$ with $d(Q_n)\to\delta_*$, where
+$d(Q)$ is the distance to the multiples of the area of the area swept along
+the curve between the corners of $Q$ (Definition~\ref{op:def-d}). If $\gamma$
+has no $\theta$-rectangle and satisfies (H) at $x$, then for any sequence of
+arcs closing off $x$ (plugs) of sizes tending to $0$ there are rectangles
+hung on them that shrink into $x$ with $d(Q_n)\to\delta_*$. For
+$\theta R^2<A$ (for squares: $A>\frac\pi2R^2$) this needs no more; for other
+angles it is stated under Premise~(P), the continuous case of
+\cite[Lemma~4.6]{ai-rect}. Around it: sheaf-side spectrality
+(Proposition~\ref{op:spec}), an oscillation criterion $\delta_*>2\omega$
+(Theorem~\ref{op:osc}), the bound $a\le\theta R^2$
+(Proposition~\ref{op:amono}), a weak plug criterion
+(Corollary~\ref{op:weakplug}), and, for a square-free curve with one bad
+point, hung squares with $d(Q)$ bounded below and the arcs of the curve they
+force (Theorem~\ref{op:bigsquare} to Remark~\ref{op:portrait}).
+\item \emph{Theorem~\ref{op:slow}} (slow discs), given
+Theorem~\ref{op:pinned} and so under the same premises. Along a family of
+inscribed rectangles with fixed angle the swept area $U$ is constant
+(Lemma~\ref{op:identity}, Corollary~\ref{op:famcor}), and along a family of
+rectangles with three corners on the curve the alternating sum of the swept
+areas at these corners changes exactly by the area swept by the free fourth
+corner (Proposition~\ref{op:follow}). If $\gamma$
+satisfies (H), has no $\theta$-rectangle, and the two sides sweep little area
+near a sequence of small discs approaching $x$ (\emph{slow} discs,
+Definition~\ref{op:defslow}), then far enough along the sequence every plug
+in such a disc whose own swept
+area is small carries a hung rectangle with exactly one corner on the plug,
+the other three on $\gamma$ outside the disc, and $d(Q)$ close to $\delta_*$;
+rectangles with two or more corners on the plug have $d(Q)$ close to $0$.
+Around it: a criterion in terms of the fourth corners of rectangles with
+three corners on the retained arc (Corollary~\ref{op:slowcrit}), a lower bound
+for the swept area of a plug that avoids them (Corollary~\ref{op:wall}), and
+the transport of the value along a coil (Proposition~\ref{op:channel}). Its
+examples carry no new case of existence (Examples~\ref{op:exslow}
+and~\ref{op:expower}).
+\item \emph{Theorem~\ref{op:Khung}} (closed sets of bad points), given
+\cite[Theorem~1.3]{ai-rect} and statements of \cite{ai-liouville}. If the
+points near which a Jordan curve is not Liouville regular lie in a closed
+set $K$ containing no arc, then finite systems of plugs over $K$ of
+arbitrarily small size exist (Theorem~\ref{op:Kexist}, with no premise), the
+plugged curves are Liouville regular, and if the curve has no square, every
+square of every plugged curve has a corner on a plug off the curve, is small,
+and lies near $K$; hung $\theta$-rectangles with the pinned value exist on
+every such sequence (Proposition~\ref{op:Kpinned}), but countably many bad
+points do not reduce to one (Remark~\ref{op:Kcount}). For $K$ one point this is Lemma~\ref{op:hung}; it does
+not solve the one-bad-point problem (Remark~\ref{op:Krem}).
+\item \emph{Proposition~\ref{op:propC} and Corollary~\ref{op:corD}.} If a
+Jordan curve has no inscribed square, then its inscribed rectangles with
+diagonal angle near $\frac\pi2$ are small, and so are those of every curve
+uniformly close to it (a compactness argument). If the curve is rectifiable
+off one point $x$, then on rectifiable approximating curves whose swept areas
+converge away from $x$, the nearly square rectangles with a swept area away
+from the multiples of the area lie near $x$. If the curve is $C^1$ off $x$
+and inscribes no nearly square rectangles near $x$ for an interval of angles,
+then it inscribes no rectangle at all for an interval of angles around the
+square. The last statement is conditional; we know no curve to which it
+applies.
+\item \emph{Corollary~\ref{op:corE}.} The spectral invariants of Greene and
+Lobb, computed on smooth approximants that enclose the same area as the
+Jordan curve, converge to a limit that depends only on the curve (for a
+curve of positive measure this is an invariant of approximation from
+inside only). This is a combination of an estimate of
+Asano and Ike, which they credit to Guillermou, with the Hofer bound of Greene
+and Lobb, plus a cut-off step; that estimate is about planar curves and does
+not involve Premise~(P). It gives no positivity; the corresponding
+question is open (Problem~\ref{op:S5}), but the consequences for which it was
+wanted now follow from Theorem~\ref{op:pinned}.
+\end{itemize}
+We did not find these statements in the papers cited; the ingredients are
+theirs. We did no literature search beyond these papers.
+
+\paragraph{What it means.} The companion paper \cite{pH} shows that squares
+cannot always be found locally at a singular point: it gives an arc, $C^1$
+off one end point and not Liouville regular, with no inscribed square near
+that point. This is why the theorems here are global: they produce a square
+somewhere on the curve and say nothing about where. The same arc, closed along
+its axis, is the worked example of a plug that creates no small rectangles
+near the bad point for an interval of shapes (Remark~\ref{op:companions}).
+
+\paragraph{Conventions.} Statements of other papers are cited by their
+numbers in the arXiv versions named in the references, statements of papers
+of this collection by their names. Nothing in this paper is computed; there
+are no numerical results.
+
+%======================================================================
+\section{Setting and quoted statements}\label{op:setting}
+
+\subsection{Curves, rectangles and swept area}
+
+Let $\T=\R/\Z$. A \emph{Jordan curve} is a continuous injective map
+$\gamma:\T\to\R^2$; we use the same letter for its image. $A(\gamma)$ is the
+area of the bounded component of $\R^2\setminus\gamma$ (the \emph{inner
+domain}) and $R(\gamma)$ is half the diameter of $\gamma$. A \emph{smooth
+Jordan curve} is a Jordan curve whose image is a smooth embedded closed
+curve; the parametrisation itself is only required to be continuous and
+injective. Uniform convergence of Jordan curves means uniform convergence of
+the maps on $\T$, and $\|\cdot\|$ is the supremum norm.
+
+For $X=(x_1,x_2)$ write $X\times dX=x_1\,dx_2-x_2\,dx_1$. For a rectifiable
+path $\sigma$ and a point $o$ the \emph{swept area} about $o$ is the
+Riemann--Stieltjes integral
+\[
+S(o;\sigma)=\frac12\int_\sigma (X-o)\times dX .
+\]
+For a rectifiable Jordan curve $c$ traversed once, $S(o;c)=\pm A(c)$
+(Green's formula; for rectifiable Jordan curves see the references in the
+proof of \cite[Proposition~5.8]{ai-rect}).
+
+For $0<\theta<\pi$, a \emph{$\theta$-rectangle} is a quadruple
+$(q_0,q_1,q_2,q_3)$ with
+\[
+q_0=m+e,\quad q_1=m+\rho_\theta e,\quad q_2=m-e,\quad q_3=m-\rho_\theta e,
+\]
+where $m\in\R^2$, $e\neq0$ and $\rho_\theta$ is the rotation by $\theta$. Its
+corners are distinct, its diagonals meet at the angle $\theta$, $m$ is its
+centre and $|e|$ its \emph{half-diagonal}. A $\frac\pi2$-rectangle is a
+square. The same four points in the order $(q_1,q_2,q_3,q_0)$ form a
+$(\pi-\theta)$-rectangle. The rectangle is \emph{inscribed} in a curve if its
+four corners lie on the curve.
+
+\begin{definition}\label{op:def-d}
+Let $c$ be a rectifiable Jordan curve and $Q=(q_0,q_1,q_2,q_3)$ an inscribed
+$\theta$-rectangle. Let $\alpha$ be an arc of $c$ from $q_0$ to $q_1$ and
+$\beta$ an arc of $c$ from $q_2$ to $q_3$, and
+\[
+U(\alpha,\beta)=S(0;\alpha)+S(0;\beta),\qquad d(Q)=\dist\big(U(\alpha,\beta),A(c)\Z\big).
+\]
+\end{definition}
+
+\begin{lemma}\label{op:d-welldef}
+$d(Q)$ does not depend on the choice of $\alpha$ and $\beta$, nor on the
+labelling of the four corners as long as they are taken in their order
+around the rectangle.
+\end{lemma}
+
+\begin{proof}
+Two arcs from $q_0$ to $q_1$ differ by a closed path that runs around $c$ an
+integer number of times, so $S(0;\cdot)$ changes by an element of $A(c)\Z$;
+the same for $\beta$. Under the cyclic shift $(q_1,q_2,q_3,q_0)$ the new
+number $U'$ uses arcs from $q_1$ to $q_2$ and from $q_3$ to $q_0$; then
+$U+U'$ is $S(0;\cdot)$ of a closed path on $c$, an element of $A(c)\Z$, so
+$U'\equiv-U$ modulo $A(c)$. Reversing the order, $(q_0,q_3,q_2,q_1)$, uses
+arcs from $q_0$ to $q_3$ and from $q_2$ to $q_1$, the reversals of arcs from
+$q_3$ to $q_0$ and from $q_1$ to $q_2$; so the new number is $-U'\equiv U$.
+The distance to $A(c)\Z$ is unchanged in each case.
+\end{proof}
+
+\begin{lemma}[base point]\label{op:base}
+If $q_0+q_2=q_1+q_3$, then $U(\alpha,\beta)=S(o;\alpha)+S(o;\beta)$ for every
+point $o$.
+\end{lemma}
+
+\begin{proof}
+$S(o;\sigma)=S(0;\sigma)-\frac12\,o\times(\text{end}-\text{start})$, and the
+corrections add up to $-\frac12\,o\times(q_1-q_0+q_3-q_2)=0$.
+\end{proof}
+
+\subsection{Statements quoted from Greene and Lobb}
+
+For a smooth Jordan curve $c$ and $0\le\theta\le\pi$ let $l(c,\theta)$ be the
+spectral invariant of Greene and Lobb in the normalisation of
+\cite[Section~2]{gl-measure} (it is $l_2$ in
+\cite[Theorem~1.1]{gl-graphs}). Their construction is for real analytic
+curves in \cite{gl-floer} and is extended to smooth curves in
+\cite[Section~2.1]{gl-graphs}.
+
+\begin{fact}\label{op:GL}
+Let $c$ be a smooth Jordan curve, $A=A(c)$, $R=R(c)$.
+\begin{enumerate}
+\item[(i)] $l(c,0)=0$, $l(c,\pi)=A$, $l(c,\cdot)$ is non-decreasing and
+Lipschitz with constant $R^2$ \cite[Section~2]{gl-measure},
+\cite[Proposition~4.1]{gl-floer}.
+\item[(ii)] $l(c,\theta_1+\theta_2)\le l(c,\theta_1)+l(c,\theta_2)$ for
+$\theta_1,\theta_2\ge0$, $\theta_1+\theta_2\le\pi$ (the Triangle Inequality
+of \cite[Section~2]{gl-measure}).
+\item[(iii)] For $0<\theta<\pi$ there is an inscribed $\theta$-rectangle $Q$
+of $c$ with $\dist(l(c,\theta),A\Z)=d(Q)$.
+\end{enumerate}
+\end{fact}
+
+Item (iii) combines two statements. Spectrality \cite[Section~2]{gl-measure},
+\cite[Theorem~1.1]{gl-graphs}: $l(c,\theta)$ is the action of an
+intersection point that corresponds to an inscribed $\theta$-rectangle. And
+the computation of that action in \cite[Section~3]{gl-floer} and in the proof
+of \cite[Lemma~5.1]{gl-floer}: modulo $A\Z$ it is the swept area $U$ of
+Definition~\ref{op:def-d}, for paths that join the ends of one diagonal to
+their images under the rotation. Greene and Lobb leave the bookkeeping of
+signs and orientations to the reader; we use only the distance to $A\Z$,
+which does not depend on it.
+
+From (ii) and monotonicity: if $k$ is a positive integer with $k\theta\ge\pi$,
+then
+\begin{equation}\label{op:Ak}
+A\le k\,l(c,\theta),
+\end{equation}
+since $l(c,\pi)\le l(c,\theta)+l(c,\pi-\theta)$, and repeating,
+$l(c,\pi)\le (k-1)\,l(c,\theta)+l(c,\pi-(k-1)\theta)$ with
+$0\le\pi-(k-1)\theta\le\theta$ when $k$ is the least such integer. This is
+the first step of the proof of \cite[Theorem~B]{gl-measure}.
+
+\subsection{Elementary lemmas}
+
+\begin{lemma}[area of approximants]\label{op:area}
+If Jordan curves $c_k$ converge uniformly to a Jordan curve $\gamma$, then
+$R(c_k)\to R(\gamma)$ and $\liminf_k A(c_k)\ge A(\gamma)$. If $\gamma$ has
+measure zero, $A(c_k)\to A(\gamma)$.
+\end{lemma}
+
+\begin{proof}
+$|\diam c_k-\diam\gamma|\le2\|c_k-\gamma\|$. Let $K$ be a compact subset of
+the inner domain $D$ of $\gamma$ and $\epsilon=\dist(K,\gamma)>0$. If
+$\|c_k-\gamma\|<\epsilon$, the straight-line homotopy from $c_k$ to $\gamma$
+avoids every point $p$ of $K$, so $c_k$ winds around $p$ as $\gamma$ does,
+$\pm1$ times, and $K$ lies in the inner domain of $c_k$. Hence $\liminf
+A(c_k)\ge\Area(K)$ for every $K$, and $\liminf A(c_k)\ge A(\gamma)$. In the
+same way a point $p$ outside $\cl D$ with $\dist(p,\gamma)>\|c_k-\gamma\|$
+lies outside $c_k$, so the inner domain of $c_k$ lies in $D$ together with
+the $\|c_k-\gamma\|$-neighbourhood of $\gamma$, whose area tends to the
+measure of $\gamma$.
+\end{proof}
+
+\begin{lemma}[corners that converge to one point]\label{op:shrink}
+Let continuous maps $c_k:\T\to\R^2$ converge uniformly to a Jordan curve
+$\gamma$, and let $t^k\in\T$ with $c_k(t^k)\to y=\gamma(t_y)$. Then $t^k\to
+t_y$.
+\end{lemma}
+
+\begin{proof}
+If $t^*$ is a limit point of $(t^k)$, then
+$|c_k(t^k)-\gamma(t^*)|\le\|c_k-\gamma\|+|\gamma(t^k)-\gamma(t^*)|$ tends to
+$0$ along a subsequence, so $\gamma(t^*)=y$ and $t^*=t_y$ by injectivity.
+$\T$ is compact.
+\end{proof}
+
+\begin{lemma}[approximation of rectifiable curves]\label{op:approx}
+Let $c$ be a rectifiable Jordan curve. There are smooth Jordan curves $c_n$
+with $\|c_n-c\|\to0$ and a constant $C$ such that for all $s\le t\le s+1$ and
+every point $o$
+\[
+\Big|\,S\big(o;c_n|_{[s,t]}\big)-S\big(o;c|_{[s,t]}\big)\Big|\le C\,\|c_n-c\|\,(1+|o|).
+\]
+\end{lemma}
+
+\begin{proof}
+This is the construction in the proof of \cite[Proposition~5.8]{ai-rect}. Let
+$\phi$ be a homeomorphism from the closed unit disc onto the closure of the
+inner domain of $c$, holomorphic inside (Riemann mapping and
+Carath\'eodory theorems). The curves $u\mapsto\phi((1-\frac1n)e^{2\pi iu})$
+are smooth Jordan curves, and their lengths converge to the length of $c$ by
+the Riesz--Privalov theorem, as stated there; let $\Lambda$ bound them. The
+boundary map $u\mapsto\phi(e^{2\pi iu})$ equals $c\circ h$ for a homeomorphism
+$h$ of $\T$; put $c_n(t)=\phi((1-\frac1n)e^{2\pi i h^{-1}(t)})$. Uniform
+continuity of $\phi$ on the closed disc gives $\|c_n-c\|\to0$. For the
+estimate write $c=(x,y)$, $c_n=(x_n,y_n)$ and integrate by parts:
+\[
+\int_s^t y_n\,dx_n-\int_s^t y\,dx=\int_s^t(y_n-y)\,dx_n+\big[y(x_n-x)\big]_s^t-\int_s^t(x_n-x)\,dy,
+\]
+which is at most $\|c_n-c\|\,(\Lambda+2\|c\|+\operatorname{length}(c))$ in
+modulus; the same for $x\,dy$. The term with $o$ is
+$\frac12\,o\times\big((c_n-c)(t)-(c_n-c)(s)\big)$, at most $|o|\,\|c_n-c\|$.
+\end{proof}
+
+%======================================================================
+\section{The area criterion for every Jordan curve}\label{op:A}
+
+\begin{definition}\label{op:def-omega}
+Let $\gamma$ be a Jordan curve and $(\gamma_k)$ a sequence of smooth Jordan
+curves converging uniformly to $\gamma$. Let $f_k(t)=S(0;\gamma_k|_{[0,t]})$
+for $t\in\R$ (the curve lifted to $\R$), and
+\[
+\Delta_k(\delta)=\sup\{|f_k(t)-f_k(s)|:\ s\le t\le s+\delta\},\qquad
+\omega\big((\gamma_k)\big)=\lim_{\delta\to0}\ \limsup_{k\to\infty}\Delta_k(\delta)\in[0,\infty].
+\]
+\end{definition}
+
+The limit in $\delta$ exists because $\Delta_k$ is non-decreasing in
+$\delta$. The number $\omega$ does not change if the base point $0$ is
+replaced by another point $o$: the increments change by
+$\frac12\,o\times(\gamma_k(t)-\gamma_k(s))$, and
+$\limsup_k\sup_{t-s\le\delta}|\gamma_k(t)-\gamma_k(s)|$ is at most the
+modulus of continuity of $\gamma$ at $\delta$, which tends to $0$.
+
+\begin{theorem}\label{op:thmA}
+Let $\gamma$ be a Jordan curve, $A=A(\gamma)$, $R=R(\gamma)$, and
+$\omega=\omega((\gamma_k))$ for some sequence of smooth Jordan curves
+converging uniformly to $\gamma$.
+\begin{enumerate}
+\item[(a)] If $A-\frac\pi2R^2>2\omega$, then $\gamma$ inscribes a square.
+\item[(b)] Let $0<\theta<\pi$ and let $k(\theta)$ be the least integer with
+$k(\theta)\,\theta\ge\pi$. If
+\[
+A-\theta R^2>2\omega\quad\text{and}\quad
+\max\Big(\frac{A}{k(\theta)},\ A-(\pi-\theta)R^2\Big)>2\omega,
+\]
+then $\gamma$ inscribes a $\theta$-rectangle.
+\end{enumerate}
+\end{theorem}
+
+Since a $\theta$-rectangle is a $(\pi-\theta)$-rectangle, the condition in
+(b) may be checked for either angle. Part (a) is (b) for $\theta=\frac\pi2$,
+where $k=2$ and the second condition follows from the first.
+
+\begin{proof}
+Write $A_k=A(\gamma_k)$, $R_k=R(\gamma_k)$, $l_k=l(\gamma_k,\theta)$. By
+Fact~\ref{op:GL}(iii) there is a $\theta$-rectangle $Q_k$ inscribed in
+$\gamma_k$ with $d(Q_k)=\dist(l_k,A_k\Z)=\min(l_k,A_k-l_k)$, the last because
+$0\le l_k\le A_k$. By Fact~\ref{op:GL}(i), $l_k\le\theta R_k^2$ (Lipschitz
+from $0$) and $l_k\ge A_k-(\pi-\theta)R_k^2$ (Lipschitz from $\pi$); by
+\eqref{op:Ak}, $l_k\ge A_k/k(\theta)$. Hence
+\[
+d(Q_k)\ge\min\Big(A_k-\theta R_k^2,\ \max\big(A_k/k(\theta),\,A_k-(\pi-\theta)R_k^2\big)\Big),
+\]
+and by Lemma~\ref{op:area} the $\liminf$ of the right side is at least
+$\mu:=\min\big(A-\theta R^2,\max(A/k(\theta),A-(\pi-\theta)R^2)\big)$, which
+is $>2\omega$ by hypothesis.
+
+Let $\rho_k$ be the half-diagonal of $Q_k$. If $\rho_k\ge\rho>0$ along a
+subsequence, a further subsequence of the $Q_k$ converges (centres and the
+vectors $e$ are bounded) to a $\theta$-rectangle with half-diagonal at least
+$\rho$, whose corners are limits of points of $\gamma_k$ and so lie on
+$\gamma$. This is the claim.
+
+Otherwise $\rho_k\to0$, and along a subsequence the four corners of $Q_k$
+converge to one point $y=\gamma(t_y)$. Let $t_i^k$ be the parameters of the
+corners on $\gamma_k$. By Lemma~\ref{op:shrink} they converge to $t_y$, so
+there are lifts of them to $\R$ in an interval $N_k$ of length $\delta_k\to0$.
+Take for $\alpha$ the arc of $\gamma_k$ over the parameter interval between
+$t_0^k$ and $t_1^k$ inside $N_k$, and for $\beta$ that between $t_2^k$ and
+$t_3^k$. Then $U(\alpha,\beta)=f_k(t_1^k)-f_k(t_0^k)+f_k(t_3^k)-f_k(t_2^k)$
+and
+\[
+d(Q_k)\le|U(\alpha,\beta)|\le2\,\Delta_k(\delta_k).
+\]
+For fixed $\delta>0$ and large $k$, $\delta_k\le\delta$, so
+$\limsup_k d(Q_k)\le2\limsup_k\Delta_k(\delta)$; letting $\delta\to0$,
+$\limsup_k d(Q_k)\le2\omega<\mu\le\liminf_k d(Q_k)$, a contradiction.
+\end{proof}
+
+\begin{remark}[the case $\omega=0$]\label{op:omega0}
+If $\gamma$ is rectifiable and $\gamma_k=c_k$ are the curves of
+Lemma~\ref{op:approx}, the $f_k$ converge uniformly on compact subsets of
+$\R$ to the continuous function $t\mapsto S(0;\gamma|_{[0,t]})$, so $\omega=0$
+and Theorem~\ref{op:thmA}(a) is the criterion of Greene and Lobb
+\cite[Theorem~A and its corollary]{gl-floer}; (b) with $\omega=0$ asks only
+$\theta<A/R^2$, which is \cite[Theorem~B]{gl-measure}. More generally, if the
+$\gamma_k$ are $C^1$ embeddings and $\omega=0$, then the $f_k$ are bounded
+and asymptotically equicontinuous on every compact interval, a subsequence
+converges uniformly on compact sets (Arzel\`a--Ascoli), and since
+$\frac12(x\,d\xi-\xi\,dx)=-\xi\,dx+\frac12d(x\xi)$, with the last term
+converging uniformly along $\gamma_k$, the curve $\gamma$ is Liouville
+regular in the sense of \cite[Definition~1.2]{ai-liouville}; then every
+rectangle is inscribed by \cite[Theorem~1.3]{ai-rect}, with no area
+condition. The restriction to $C^1$ embeddings costs nothing: if the
+$\gamma_k$ are smooth Jordan curves with continuous parametrisations, replace
+the parametrisation of $\gamma_k$ by a $C^1$ embedding
+$\gamma_k\circ\tau_k$ onto the same image, with $\tau_k$ a homeomorphism of
+$\T$ within $\epsilon_k\to0$ of the identity; this replaces $f_k$ by
+$f_k\circ\tau_k$ up to a constant and $\Delta_k(\delta)$ by at most
+$\Delta_k(\delta+2\epsilon_k)$, so $\omega$ is still $0$. The theorem is of
+interest only for curves and sequences with $\omega>0$.
+\end{remark}
+
+%======================================================================
+\section{One singular point}\label{op:B}
+
+\paragraph{Hypothesis (H).} $\gamma$ is a Jordan curve, $x$ a point of
+$\gamma$, and every closed sub-arc of $\gamma$ that does not contain $x$ is
+rectifiable. Such a curve has measure zero (it is a point and a countable
+union of rectifiable arcs). We parametrise so that $\gamma(0)=x$; the
+\emph{in-side} is
+$t$ near $1$, the \emph{out-side} $t$ near $0$. A Jordan curve $\gamma$ is
+\emph{$C^1$ off $x$} if $\gamma(0)=x$ and $\gamma$ is continuously
+differentiable with non-vanishing derivative on $(0,1)$; such a curve
+satisfies (H).
+
+\begin{definition}\label{op:def-Omega}
+Under (H) let $F(t)=\frac12\int_{1/2}^t(\gamma-x)\times d\gamma$ for
+$0<t<1$ (an oriented Riemann--Stieltjes integral over the parameter
+interval, so $F(t)=S(x;\gamma|_{[1/2,t]})$ for $t\ge\frac12$), and for $h>0$
+\begin{align*}
+\omega_{\rm in}(h)&=\sup\{|F(t)-F(s)|:\ \tfrac12<s<t<1,\ \gamma([s,t])\subset \cl{D}(x,h)\},\\
+\omega_{\rm out}(h)&=\sup\{|F(t)-F(s)|:\ 0<s<t<\tfrac12,\ \gamma([s,t])\subset \cl{D}(x,h)\},\\
+\Omega&=\lim_{h\to0}\big(\omega_{\rm in}(h)+\omega_{\rm out}(h)\big)\in[0,\infty],
+\end{align*}
+where $\cl D(x,h)$ is the closed disc. $\Omega$ is the \emph{two-sided
+oscillation} of the swept area at $x$; the limit exists by monotonicity.
+\end{definition}
+
+If $\gamma$ is rectifiable, $F$ extends continuously to $[0,1]$ and
+$\Omega=0$.
+
+\begin{lemma}[ladder plugs]\label{op:ladder}
+Assume (H). For $0<r<|\gamma(\frac12)-x|$ let
+$a_r=\max\{t\in[0,\frac12]:|\gamma(t)-x|\le r\}$ and
+$b_r=\min\{t\in[\frac12,1]:|\gamma(t)-x|\le r\}$. Then $0<a_r<\frac12<b_r<1$,
+$|\gamma(a_r)-x|=|\gamma(b_r)-x|=r$, and $|\gamma(t)-x|>r$ for
+$a_r<t<b_r$. Let $\gamma^r$ equal $\gamma$ on $[a_r,b_r]$ and run along the
+segment from $\gamma(b_r)$ to $\gamma(a_r)$, linearly, on $[b_r,1+a_r]$. Then
+$\gamma^r$ is a rectifiable Jordan curve, $\|\gamma^r-\gamma\|\to0$ as $r\to0$,
+$a_r\to0$, $b_r\to1$, and $|S(x;\sigma)|\le r^2/2$ for every sub-segment
+$\sigma$ of the segment.
+\end{lemma}
+
+\begin{proof}
+The sets are closed and contain $0$, $1$ and, by continuity, points near
+them; $r<|\gamma(\frac12)-x|$ excludes $\frac12$. If $|\gamma(a_r)-x|<r$,
+points just after $a_r$ would also be in the disc, against maximality; the
+same for $b_r$, and the inequality between them is the definition. The
+segment has distinct end points on the circle of radius $r$ about $x$, so its
+interior lies in the open disc, which $\gamma([a_r,b_r])$ does not meet:
+$\gamma^r$ is injective. It is rectifiable by (H). For $\epsilon>0$ the number
+$m(\epsilon)=\min\{|\gamma(t)-x|:\epsilon\le t\le1-\epsilon\}$ is positive,
+and $r<m(\epsilon)$ gives $a_r<\epsilon$, $b_r>1-\epsilon$; so $\gamma^r$ and
+$\gamma$ differ only on parameters in $(-\epsilon,\epsilon)$, where both lie
+within $\max_{|t|\le\epsilon}|\gamma(t)-x|$ of $x$, which tends to $0$. A
+sub-segment $\sigma$ lies in the closed disc of radius $r$ about $x$, and
+$|S(x;\sigma)|$ is the area of a triangle with vertex $x$ and two sides of
+length at most $r$.
+\end{proof}
+
+\begin{theorem}\label{op:thmB}
+Assume (H). There is a sequence of smooth Jordan curves converging uniformly
+to $\gamma$ with $\omega\le\Omega$. Consequently, with $A=A(\gamma)$ and
+$R=R(\gamma)$:
+\begin{enumerate}
+\item[(a)] if $A-\frac\pi2R^2>2\Omega$, then $\gamma$ inscribes a square;
+\item[(b)] if $0<\theta<\pi$, $A-\theta R^2>2\Omega$ and
+$\max(A/k(\theta),A-(\pi-\theta)R^2)>2\Omega$, then $\gamma$ inscribes a
+$\theta$-rectangle.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{op:thmA} only the first sentence needs proof. Translating, we
+may assume $x=0$; then $F(t)=S(0;\gamma|_{[1/2,t]})$ and, by the remark after
+Definition~\ref{op:def-omega}, $\omega$ may be computed with the base point
+$0=x$. Take $r_j\to0$ and write $P_j(t)=S(0;\gamma^{r_j}|_{[1/2,t]})$ ($t\in\R$).
+By Lemma~\ref{op:approx} there is a smooth Jordan curve $\gamma_j$ with
+$\|\gamma_j-\gamma^{r_j}\|\le1/j$ and with all increments of its primitive
+within $1/j$ of the corresponding increments of $P_j$ over intervals of
+length at most $1$. Then $\gamma_j\to\gamma$ uniformly by
+Lemma~\ref{op:ladder}, and $\Delta_j(\delta)\le\Delta^P_j(\delta)+2/j$, where
+$\Delta^P_j$ is defined from $P_j$ as $\Delta_k$ from $f_k$.
+
+Fix $0<\eta<\frac14$ and $0<\delta<\eta$. An interval $[s,t]$ with
+$t-s\le\delta$ lies, modulo $1$, either in $[\eta,1-\eta]$ or in
+$(-2\eta,2\eta)$. Let $j$ be so large that $a_{r_j}<\eta$ and
+$b_{r_j}>1-\eta$. In the first case $P_j=F$ on $[s,t]$, and the increment is at
+most $m_\eta(\delta)=\sup\{|F(t)-F(s)|:\ s,t\in[\eta,1-\eta],\ |t-s|\le\delta\}$,
+which tends to $0$ with $\delta$ because $F$ is continuous on
+$[\eta,1-\eta]$ by (H). In the second case the arc of $\gamma^{r_j}$ over
+$[s,t]$ consists of at most an arc of $\gamma$ with parameters in
+$[1-2\eta,b_{r_j}]$, a piece of the segment, and an arc of $\gamma$ with
+parameters in $[a_{r_j},2\eta]$. All of them lie in $\cl D(x,h(\eta))$ with
+$h(\eta)=\max_{|u|\le2\eta}|\gamma(u)-x|$, and $1-2\eta>\frac12>2\eta$. So the
+increment is at most $\omega_{\rm in}(h(\eta))+r_j^2/2+\omega_{\rm out}(h(\eta))$
+by Lemma~\ref{op:ladder}. Hence
+\[
+\limsup_j\Delta_j(\delta)\le\max\big(m_\eta(\delta),\ \omega_{\rm in}(h(\eta))+\omega_{\rm out}(h(\eta))\big).
+\]
+Let $\delta\to0$, then $\eta\to0$; $h(\eta)\to0$, and $\omega\le\Omega$.
+\end{proof}
+
+\begin{remark}\label{op:Bremarks}
+(1) If $\Omega=0$ the theorem gives nothing beyond Remark~\ref{op:omega0}; it
+is of interest only for points $x$ with $\Omega>0$, which we call \emph{bad}.
+A curve with a bad point that is $C^1$ off it is not Liouville regular by
+\cite[Lemma~6.2]{ai-liouville}, which we quote and do not use. We have not
+checked an explicit non-regular curve with $A-\frac\pi2R^2>2\Omega$; the
+coils of \cite[Proposition~6.6]{ai-liouville} with suitably limited numbers
+of turns are candidates, and we do not claim them.
+
+(2) \emph{Squares of plugged curves.} Assume (H) and that $\gamma$ has no
+inscribed square. Each $\gamma^r$ is rectifiable and so inscribes a square
+\cite[Corollary~1.4]{ai-rect}. Every such square has a corner on the open
+segment, since otherwise its four corners lie on $\gamma$; and these squares
+shrink to $x$ as $r\to0$: otherwise a subsequence with sides bounded below
+would converge to a square whose corners lie on $\gamma$ (the segment lies in
+$\cl D(x,r)$ and $x\in\gamma$). So a square-free curve of this kind has a
+point that no short segment can close off without creating a square. This is
+a restatement, not a reduction: it is equivalent to saying that $\gamma$ has
+no square away from $x$.
+\end{remark}
+
+%======================================================================
+\section{Rectangles on approximating curves: the pinned value}\label{op:P}
+
+This section uses the sheaf-theoretic invariant of Asano and Ike instead of
+the spectral invariants of Greene and Lobb. Its main result,
+Theorem~\ref{op:pinned}, says that for a Jordan curve $\gamma$ of measure
+zero and an angle $\theta$ there is one positive number $\delta_*$ such that
+every sequence of Liouville regular curves of measure zero converging to
+$\gamma$ carries inscribed $\theta$-rectangles $Q_n$ with
+$d(Q_n)\to\delta_*$. For a curve with one bad point and no $\theta$-rectangle
+such rectangles hang on every sequence of short arcs closing off the bad
+point. For $\theta R^2<A$ this is proved given the statements listed next;
+for the other angles it is stated under Premise~(P) below.
+
+\paragraph{Premises.} Everything in this section is \emph{given Asano--Ike}:
+we use the following statements of \cite{ai-rect} as stated there and do not
+reprove them, nor the sheaf theory they cite. Section~2.2 (the category, the
+translations, the interleaving distance, the isomorphism~(2.1)),
+Proposition~2.2 (completeness), Proposition~2.3 (microsupport of a limit),
+Proposition~2.4 (limit constructible objects at distance zero are
+isomorphic), Proposition~2.5 (a limit constructible object over a point is a
+sum of interval modules, those of length at least $\epsilon$ locally finite),
+Remark~2.6 ($\mu hom$ and the enrichment), Lemma~2.7 and its proof (the fibre sequence
+through $\mu hom$), Section~2.3 with Lemma~2.8 (kernels of Hamiltonian
+homeomorphisms) and Remark~3.9 (cut-off of the Hamiltonian),
+Proposition~3.1, the formula~(3.2), Corollary~3.7 and Proposition~3.11 (the
+unit circle), Section~3.2 (the action of $R_\theta$ and its contact lift),
+the definitions of $V_{C,\theta}$ and of $a(\theta,C)$ in Section~4,
+Lemma~4.3 and the estimate in its proof, the proof of Lemma~4.8 (which shows $0<a(\theta,C)<\pi$ once
+$\tau v\ne0$ is known), Proposition~5.1 with Remark~5.4, the first two
+paragraphs of the proof of Theorem~1.3 (the microsupport of a quantization as
+a Legendrian lift, and the Hamiltonian homeomorphism for a curve of measure
+zero), and the microsupport estimate for limits in the untwisted category,
+which \cite[Section~2.2, after~(2.1)]{ai-rect} states as similar to
+Proposition~2.3. We refer to this list as \emph{(AI)}. It does not contain
+Lemmas~4.4 to~4.7 of \cite{ai-rect}.
+
+\paragraph{Premise (P).} \emph{Lemma~4.6 of \cite{ai-rect} holds in its
+continuous case, that is, for every compactly supported Hamiltonian
+homeomorphism. Consequently (\cite[Lemma~4.7]{ai-rect}), for every Jordan curve
+$\gamma$ of measure zero and every $\theta\in(0,\pi)$, the class $\tau v$ of
+Section~\ref{op:Psetup} is non-zero in $H^1\mathrm{Hom}(F_\gamma,R_\theta
+F_\gamma)$.}
+
+Only the consequence is used below. The step concerned is the passage, in
+the proof of \cite[Lemma~4.6]{ai-rect}, from Hamiltonian diffeomorphisms to
+Hamiltonian homeomorphisms. We have not been able to check this step
+independently and therefore name it as a premise; we do not use it
+silently.
+
+\emph{Where (P) is used.} When $\theta R^2<A$ (for squares: $A>\frac\pi2R^2$)
+the class $\tau v$ is non-zero by Proposition~\ref{op:amono}(b), given (AI)
+only, and (P) is not needed. Premise~(P) is carried by
+Theorem~\ref{op:pinned}(b) and, outside that range, by
+Proposition~\ref{op:spec} (last sentence), Theorem~\ref{op:osc},
+Theorem~\ref{op:bigsquare}, Propositions~\ref{op:anatomy}
+and~\ref{op:lateral}, Corollaries~\ref{op:lateralcor} and~\ref{op:weakplug}
+and Remark~\ref{op:portrait}, and by Theorem~\ref{op:slow} and
+Corollaries~\ref{op:slowcrit} and~\ref{op:wall} of Section~\ref{op:Q}, and by
+Proposition~\ref{op:Kpinned} of Section~\ref{op:K}; the other statements of
+these two sections use neither (AI) nor (P). It is not used in
+Lemmas~\ref{op:crit}, \ref{op:fibre} and~\ref{op:stab},
+Propositions~\ref{op:diag}, \ref{op:nonasym}, \ref{op:amono}
+and~\ref{op:LS}, nor in Theorem~\ref{op:pinned}(a). Outside this section,
+Theorems~\ref{op:thmA} and~\ref{op:thmB}, Proposition~\ref{op:propC} and
+Corollary~\ref{op:corD} use nothing of \cite{ai-rect} beyond the classical
+approximation of a rectifiable curve in Lemma~\ref{op:approx}, and
+Corollary~\ref{op:corE} uses only the planar estimates in the proofs of
+\cite[Proposition~5.1 and Lemma~5.3]{ai-rect}; none of them depends on (P).
+Theorem~1.3 and Corollary~1.4 of \cite{ai-rect} are quoted as stated in
+Remarks~\ref{op:omega0}, \ref{op:Bremarks}(2) and~\ref{op:companions}, in the
+last sentence of Lemma~\ref{op:hung}, in Section~\ref{op:K} and in
+Problems~\ref{op:onebad} and~\ref{op:closing}; what is said there is given
+those two statements.
+
+\subsection{The invariant of Asano and Ike}\label{op:Psetup}
+
+We follow \cite{ai-rect} and normalise the area to $\pi$: for a Jordan curve
+$\gamma$ of measure zero and area $A$ every statement below is applied to
+$\sqrt{\pi/A}\,\gamma$, and levels, $d(Q)$, $\omega$ and $\Omega$ are then
+multiplied by $A/\pi$. Write $T^*$ for the cotangent bundle, $N=\R^2$ so
+that $T^*N=\R^2\times\R^2\supset\gamma\times\gamma$, $\Delta_\gamma$ for the
+diagonal of $\gamma\times\gamma$, $C_0$ for the unit circle, $H(z,w)=|z-w|^2/4$
+and $R_\theta$ for its flow, which turns the segment $zw$ about its midpoint
+by $\theta$. Coefficients are in the field with two elements.
+
+The objects are twisted sheaves on $N\times\R/\pi\Z$ modulo those with
+microsupport in $\{\tau\le0\}$ \cite[Section~2.2]{ai-rect}; $T_a$ is the
+translation by $a$ in the last variable, $\tau_{a,a'}:T_a\to T_{a'}$
+($a\le a'$) the natural map, $T_\pi$ a shift of degree, and $d_{\rm int}$ the
+interleaving distance (we keep the letter $d$ for $d(Q)$). For an object
+$\mathcal F$, $SS_\bullet(\mathcal F)$
+is its microsupport on $\{\tau=1\}$, a subset of $T^*N\times\R/\pi\Z$, and
+$\rho$ is the projection to $T^*N$. By \cite[Proposition~5.1 and
+Remark~5.4]{ai-rect}, if smooth Jordan curves $c_n$ of area $\pi$ converge
+uniformly to $\gamma$, their quantizations form, after translation, a Cauchy
+sequence whose limit $F_\gamma$ is independent of the sequence up to
+translation; $F_\gamma=K(\varphi\times\varphi)F_{C_0}$ when
+$\gamma=\varphi(C_0)$ for a compactly supported Hamiltonian homeomorphism
+$\varphi$, which exists because $\gamma$ has measure zero (proof of
+\cite[Theorem~1.3]{ai-rect}). Put $V=V_{\gamma,\theta}=l_!q_*\mathcal
+Hom^*(F_\gamma,R_\theta F_\gamma)$ \cite[Section~4]{ai-rect}, a limit
+constructible object over a point, with
+$\mathrm{Hom}(F_\gamma,T_{-c}R_\theta F_\gamma)=\Gamma_{[c,\infty)}(\R;V)$; we
+say that an element of this group is \emph{at level $c$}. Let $v$ be the
+generator of $H^1\mathrm{End}(F_\gamma)=H^1(S^1)$ \cite[Proposition~3.1,
+(3.2)]{ai-rect} and $\tau:F_\gamma\to R_\theta F_\gamma$ the continuation
+map. Then \cite[Section~4]{ai-rect}
+\[
+a(\theta,\gamma)=\sup\{a\ge0:\ \tau v\ \text{is in the image of}\
+\Gamma_{[a,\infty)}(\R;V)[1]\},
+\]
+a number in $(0,\infty]$. It is positive by Lemma~4.3 there (the image of
+$\tau v$ in the sections of $\mu hom(F_\gamma,R_\theta F_\gamma)[1]$
+vanishes) and the fibre sequence of Lemma~2.7; this needs no premise. It is
+infinite if $\tau v=0$. If $\tau v\ne0$, then $a(\theta,\gamma)<\pi$, by
+Proposition~2.5 and Corollary~3.7 ($F\to T_\pi F$ is zero): this is the proof
+of \cite[Lemma~4.8]{ai-rect}, which states $0<a(\theta,C)<\pi$ and takes
+$\tau v\ne0$ from Lemma~4.7. So $0<a(\theta,\gamma)<\pi$ holds under
+Premise~(P), and without it when $\theta R^2<A$
+(Proposition~\ref{op:amono}(b), which does not use Proposition~2.5 either).
+For a curve of area $A$, $a(\theta,\gamma)$ is $A/\pi$ times the value for the
+rescaled curve, and, when $\tau v\ne0$,
+\[
+\delta_*(\theta,\gamma)=\dist\big(a(\theta,\gamma),A\Z\big)>0.
+\]
+In \cite{ai-rect} the level appears with both signs (in the outline
+of Section~4 and at the end of the proof of Theorem~4.1); every statement
+below is invariant under $c\mapsto-c$ and $c\mapsto c+\pi$, and we write
+$N(c)=\dist(c,\pi\Z)$ and $S_{\pm c}$ where the sign is not determined.
+
+For a level $c$ let $S_c=SS_\bullet(F_\gamma)\cap
+T_cSS_\bullet(R_\theta F_\gamma)$, a compact set; $\rho(S_c)$ lies in
+$(\gamma\times\gamma)\cap R_\theta(\gamma\times\gamma)$, and a point of it
+off $\Delta_\gamma$ is a pair of opposite corners $(z,w)$ of a
+$\theta$-rectangle whose other diagonal $(z',w')$ satisfies
+$(z,w)=R_\theta(z',w')$ (\cite[end of the proof of Theorem~4.1]{ai-rect}). The
+contact lift of $R_\theta$ is the product of $R_\theta$ and the identity of
+$\R/\pi\Z$ \cite[Section~3.2]{ai-rect} in the gauge of the symmetric primitive
+$\frac12(\xi\,dx-x\,d\xi)$, that is, after the change of coordinate
+$t\mapsto t+\frac12(x_1\xi_1+x_2\xi_2)$ on $T^*N\times\R/\pi\Z$, which we make
+from now on: since $H$ is a quadratic form, the symmetric primitive applied
+to its Hamiltonian vector field is $H$ (Euler's identity). On
+$\rho^{-1}(\Delta)$ the statement holds in every gauge, since $H$ and $dH$
+vanish there, and the change of coordinate does not change the difference of
+two levels over one point. The symmetric gauge is the one of the swept area:
+$S(0;\cdot)$ is a primitive of $-\frac12(\xi\,dx-x\,d\xi)$ along a curve. For
+$z\in\gamma$
+let $\mathsf A(z)\subset\R/\pi\Z$ be the fibre of $SS_\bullet(F_\gamma)$ over
+$(z,z)$; then $S_c\cap\rho^{-1}(\Delta_\gamma)$ is not empty only for $c$ in
+$\mathsf D(\gamma)=\bigcup_{z\in\gamma}(\mathsf A(z)-\mathsf A(z))$. Let
+$\mathrm{Crit}(V)$ be the set of $c$ with $(c;1)\in SS(V)$.
+
+\emph{Liouville primitives.} If smooth Jordan curves $\gamma_k$ converge
+uniformly to $\gamma$ and the functions $f_k$ of
+Definition~\ref{op:def-omega} converge uniformly on compact subsets of $\R$,
+we call the limit $f$ a \emph{Liouville primitive} of $\gamma$ (in the
+symmetric gauge). A Jordan curve has a Liouville primitive in this sense if
+and only if it is Liouville regular in the sense of
+\cite[Definition~1.2]{ai-liouville}. That definition asks for $C^1$
+embeddings $c_n$ of the circle converging uniformly to $\gamma$ whose
+primitives $\int\xi\,dx$ converge uniformly on compact sets. If $\gamma$ is
+Liouville regular, the $c_n$ may be taken smooth
+\cite[Remark~1.3]{ai-liouville}; they are then smooth Jordan curves in our
+sense, and by the identity in Remark~\ref{op:omega0} their functions $f_n$
+are minus the primitives of $\xi\,dx$ plus $\frac12x\xi$ along $c_n$ up to
+constants, so they converge uniformly on compact sets. Conversely, if
+$f_k\to f$ as above, reparametrise the $\gamma_k$ as $C^1$ embeddings as at
+the end of Remark~\ref{op:omega0}; this replaces $f_k$ by
+$f_k\circ\tau_k-f_k(\tau_k(0))$, which still converges to $f$ uniformly on
+compact sets because $f$ is continuous and $\tau_k$ tends to the identity,
+and the same identity gives the convergence of the primitives of $\xi\,dx$.
+For $\gamma$ of measure zero, $f(t+1)-f(t)=\pm A$ (Green's formula for the
+$\gamma_k$ and Lemma~\ref{op:area}), so Definition~\ref{op:def-d} and
+Lemma~\ref{op:d-welldef} carry over with $U=f(t_1)-f(t_0)+f(t_3)-f(t_2)$ for
+lifts of the corner parameters; we write $d(Q)$ for this number too. For a
+rectifiable curve and the curves of Lemma~\ref{op:approx},
+$f(t)=S(0;\gamma|_{[0,t]})$ and this is the $d(Q)$ of
+Definition~\ref{op:def-d}.
+
+\subsection{Critical levels and rectangles}
+
+\begin{lemma}[critical levels]\label{op:crit}
+Given (AI), let $\gamma$ be a Jordan curve of measure zero and area $\pi$.
+(a) If $V$ is locally constant near $[c_1,c_2]$, then
+$\Gamma_{[c_2,\infty)}(\R;V)\to\Gamma_{[c_1,\infty)}(\R;V)$ is an
+isomorphism. (b) If $\tau v\ne0$, then $a(\theta,\gamma)\in\mathrm{Crit}(V)$.
+(c) If $c\in\mathrm{Crit}(V)$, then $S_c$ or $S_{-c}$ is not empty.
+\end{lemma}
+
+\begin{proof}
+(a) The cone is $R\mathrm{Hom}(k_{[c_1,c_2)},V)$, which vanishes for a sheaf
+that is constant on a neighbourhood of $[c_1,c_2]$. (b) $a=a(\theta,\gamma)$
+is finite because $\tau v\ne0$ and $F\to T_\pi F$ is zero. Otherwise $V$ is
+locally constant on an interval $J\ni a$ (objects over a point have
+microsupport in $\tau\ge0$); $\tau v$ lifts to some $c_1<a$ in $J$, hence by
+(a) to some $c_2>a$ in $J$, against the supremum. (c) In dimension one
+$(c;1)\in SS(V)$ exactly when $c$ is a limit of points $c_k$ with
+$\Gamma_{[c_k,\infty)}(V)_{c_k}\ne0$. By the proof of
+\cite[Lemma~2.7]{ai-rect} for the pair $(F,T_{-c_k}R_\theta F)$ that group is
+the group of sections of $\mu hom$ over $\{\tau>0\}$, which is supported on
+the cone over $S_{\pm c_k}$; so there are points $p_k\in S_{\pm c_k}$. These
+sets lie in the compact set $\gamma\times\gamma\times\R/\pi\Z$
+(\cite[Proposition~2.3]{ai-rect} applied to $K(\varphi_n\times\varphi_n)
+F_{C_0}$) and are closed, so a subsequence of $(p_k)$ converges to a point of
+$S_{\pm c}$.
+\end{proof}
+
+\begin{lemma}[the fibre of levels]\label{op:fibre}
+Given (AI), let smooth Jordan curves $c_n$ of area $\pi$ converge uniformly to
+$\gamma$, with $f_n$ as in Definition~\ref{op:def-omega} (parameter in
+$\R$). Then for a constant $\kappa$, a sign $\varepsilon=\pm1$ that depends
+on the conventions only, and along a subsequence,
+$SS_\bullet(F_\gamma)$ lies in the set of points
+$\big((\gamma(s_1),\gamma(s_2)),t\big)$ with
+$t\in\kappa+\varepsilon L(s_1,s_2)$, where
+$L(s_1,s_2)$ is the set of limits modulo $\pi$ of
+$f_n(s_1^n)+f_n(s_2^n)$ over sequences $s_i^n\to s_i$.
+\end{lemma}
+
+\begin{proof}
+$SS_\bullet(F_{c_n})$ is a Legendrian lift of $c_n\times c_n$, the image of
+the lift of $C_0\times C_0$ under the contact lift of
+$\varphi_n\times\varphi_n$; a Legendrian lift of a connected Lagrangian is
+the graph of a constant minus a primitive of the Liouville form; in the
+symmetric gauge the form is $\frac12(\xi\,dx-x\,d\xi)$ on each factor, with
+primitive $-f_n$ along $c_n$, so the lift is
+$\{((c_n(s_1),c_n(s_2)),\kappa_n+\varepsilon(f_n(s_1)+f_n(s_2)))\}$, with
+$\varepsilon$ the sign fixed by the orientation conventions; no statement
+below depends on it. (This is the use made of the lift in the proof of
+\cite[Theorem~1.3]{ai-rect}.) The translations that
+make the sequence Cauchy are absorbed in $\kappa_n$; pass to a subsequence
+with $\kappa_n$ convergent modulo $\pi$ and apply
+\cite[Proposition~2.3]{ai-rect}.
+\end{proof}
+
+\begin{proposition}[the diagonal sees only the bad point]\label{op:diag}
+Given (AI), assume (H) and area $\pi$. Then $\mathsf A(z)$ is one point for
+$z\ne x$; for every $c\notin\pi\Z$ the set $S_c\cap\rho^{-1}(\Delta_\gamma)$
+lies over $(x,x)$ and over levels in $\mathsf D_x=\mathsf A(x)-\mathsf A(x)$;
+and if $\Omega<\infty$, then $\mathsf D_x\subset[-2\Omega,2\Omega]+\pi\Z$.
+\end{proposition}
+
+\begin{proof}
+Take $x=0$ and for $c_n$ the smooth curves $\gamma_j$ of the proof of
+Theorem~\ref{op:thmB}, rescaled to area $\pi$ by factors tending to $1$
+(Lemma~\ref{op:area}). Their primitives converge uniformly on compact
+subsets of the complement of the parameter $0$ of $x$
+(Lemma~\ref{op:noshrink} and the paragraph after it). For $z=\gamma(s_z)\ne
+x$ both parameters in Lemma~\ref{op:fibre} tend to $s_z$, where $f_n$
+converges locally uniformly to a continuous $f$; the only level is
+$\kappa+2\varepsilon f(s_z)$. For the last claim: in the plugged curve $\gamma^r$, every
+value of the primitive at a parameter near that of $x$ is within
+$\omega_{\rm in}(h)$ of its value at the foot $\gamma(b_r)$ (a piece inside
+$\cl D(x,h)$ on the in-side), or within $r^2/2$ of it (the chord), or within
+$\omega_{\rm out}(h)$ of its value at $\gamma(a_r)$, which differs from the
+value at $\gamma(b_r)$ by at most $r^2/2$ (Lemma~\ref{op:ladder}). So these
+values lie in an interval of length
+$\omega_{\rm in}(h)+\omega_{\rm out}(h)+r^2$, as real numbers, and the smooth
+curves add at most $2/j$. Let $r,h\to0$ along a subsequence for which the
+value at the foot converges modulo $\pi$: the cluster set of the primitives
+at the parameter of $x$ lies in an arc of length $\Omega$, so $\mathsf A(x)$
+lies in an arc of length $2\Omega$.
+\end{proof}
+
+Only an inclusion is obtained: \cite[Proposition~2.3]{ai-rect} is an
+inclusion.
+
+\begin{proposition}[spectrality on the sheaf side]\label{op:spec}
+Given (AI), let $\gamma$ be a Liouville regular Jordan curve of measure zero
+and $f$ a Liouville primitive. Every $c\in\mathrm{Crit}(V_{\gamma,\theta})$
+outside $\pi\Z$ is, up to sign and modulo $\pi$, the number $U$ of an
+inscribed $\theta$-rectangle $Q$, so $N(c)=d(Q)$. If $\tau v\ne0$ (by (P),
+or when $\theta R^2<A$ by Proposition~\ref{op:amono}), $\gamma$ has an
+inscribed $\theta$-rectangle with $d(Q)=\delta_*(\theta,\gamma)>0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{op:crit}(c) there is a point of $S_{\pm c}$. By
+Lemma~\ref{op:fibre} with uniform convergence, $SS_\bullet(F_\gamma)$ lies in
+the graph $\{t=\kappa+\varepsilon(f(s_1)+f(s_2))\}$; over the diagonal only levels in
+$\pi\Z$ occur, so the point lies over $(z,w)=R_\theta(z',w')$ off the
+diagonal: four distinct points, a $\theta$-rectangle with diagonals $z'w'$
+and $zw$. The contact lift of $R_\theta$ is the identity on the level in the
+symmetric gauge, so $c=\pm(f(z)+f(w)-f(z')-f(w'))$ modulo $\pi$ (values of
+$f$ at the parameters), the sum of the increments of $f$ along paths on
+$\gamma$ from $z'$ to $z$ and from $w'$ to $w$: this is $U$ for
+$q_0=z'$, $q_1=z$, $q_2=w'$, $q_3=w$, which satisfy $q_0+q_2=q_1+q_3$. The
+last sentence follows with Lemma~\ref{op:crit}(b) and $0<a<\pi$.
+\end{proof}
+
+For the unit circle $a(\theta,C_0)=\theta$ by \cite[Proposition~3.11]{ai-rect},
+and $U=\theta$ for each of its $\theta$-rectangles. The proposition says
+nothing about the invariants of Greene and Lobb.
+
+\begin{theorem}[oscillation]\label{op:osc}
+Given (AI), let $\gamma$ be a Jordan curve of measure zero and $0<\theta<\pi$,
+and assume (P) or $\theta R^2<A$.
+\begin{enumerate}
+\item[(a)] If $\gamma$ has no $\theta$-rectangle, then $a(\theta,\gamma)\in
+\mathsf D(\gamma)$ (area normalised to $\pi$).
+\item[(b)] If $\delta_*(\theta,\gamma)>2\omega$ for the number $\omega$ of
+Definition~\ref{op:def-omega} of one sequence of smooth Jordan curves
+converging uniformly to $\gamma$, then $\gamma$ inscribes a
+$\theta$-rectangle.
+\item[(c)] Under (H): if $\delta_*(\theta,\gamma)>2\Omega$, then $\gamma$
+inscribes a $\theta$-rectangle.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{op:crit}(b),(c) the set $S_{\pm a}$ is not empty; without a
+$\theta$-rectangle it lies over $\Delta_\gamma$. (b) Normalise the area to
+$\pi$; rescaling the curves of the sequence by factors tending to $1$ does
+not change $\omega$. Fix $z=\gamma(s_z)$. $\mathsf A(z)$ is determined by
+$F_\gamma$, and Lemma~\ref{op:fibre} may be applied along any subsequence.
+Choose, by a diagonal argument, a subsequence along which $\kappa_n$ and, for
+a sequence $\delta_j\to0$, the infimum and the supremum of $f_n$ on
+$[s_z-\delta_j,s_z+\delta_j]$ converge modulo $\pi$. Along it the cluster set
+of $f_n$ at $s_z$ lies in an arc of length at most $\omega$, so $\mathsf
+A(z)-\mathsf A(z)\subset[-2\omega,2\omega]+\pi\Z$. This is done for each $z$
+separately. Hence $\mathsf D(\gamma)\subset[-2\omega,2\omega]+\pi\Z$, and
+(a) gives a $\theta$-rectangle when $N(a(\theta,\gamma))>2\omega$. (c)
+Theorem~\ref{op:thmB} gives a sequence with $\omega\le\Omega$; apply (b).
+\end{proof}
+
+Theorem~\ref{op:osc} is not comparable with Theorems~\ref{op:thmA}
+and~\ref{op:thmB}: it holds for every angle and uses no invariant of Greene
+and Lobb, but $\delta_*$ has no lower bound in terms of the geometry of
+$\gamma$ (Proposition~\ref{op:amono} bounds it from above only), while the
+margin $A-\frac\pi2R^2$ is explicit.
+
+\subsection{The pinned value}
+
+\begin{lemma}[critical levels are limits of critical levels]\label{op:stab}
+Given (AI), let $\gamma_n$ be Liouville regular Jordan curves of measure zero
+and area $\pi$ converging uniformly to $\gamma$ (of measure zero and area
+$\pi$). Then
+$d_{\rm int}(V_{\gamma_n,\theta},V_{\gamma,\theta})\to0$, and every
+$c\in\mathrm{Crit}(V_{\gamma,\theta})$ is the limit of points
+$c_n\in\mathrm{Crit}(V_{\gamma_n,\theta})$.
+\end{lemma}
+
+\begin{proof}
+Choose smooth Jordan curves $c_n'$ of area $\pi$ within $1/n$ of $\gamma_n$
+with $d_{\rm int}(F_{c_n'},F_{\gamma_n})<1/n$ up to translation ($F_{\gamma_n}$ is the
+limit of its own smooth approximants). Then $c_n'\to\gamma$ uniformly, so by
+\cite[Proposition~5.1]{ai-rect} $(F_{c_n'})$ is Cauchy with limit $F_\gamma$
+up to translation, and $d_{\rm int}(F_{\gamma_n},F_\gamma)\to0$ up to translation. An
+$(a,b)$-interleaving of $F$ and $F'$ induces morphisms $V\to T_{a+b}V'$ and
+$V'\to T_{a+b}V$ ($\mathcal Hom^*$ is contravariant in the first variable and
+covariant in the second, and $R_\theta$ commutes with $T$) whose composites
+are $\tau_{0,2(a+b)}$; a common translation of both variables does not change
+$V$. So $d_{\rm int}(V_n,V)\to0$, and the microsupport estimate for limits in the untwisted category
+(in (AI)), applied over a point, puts $\mathrm{Crit}(V)$ in the upper limit of the sets $\mathrm{Crit}(V_n)$.
+Applied to every subsequence, this gives $\dist(c,\mathrm{Crit}(V_n))\to0$.
+\end{proof}
+
+\begin{theorem}[pinned hung rectangles]\label{op:pinned}
+Let $\gamma$ be a Jordan curve of measure zero, $A=A(\gamma)$, $R=R(\gamma)$
+and $0<\theta<\pi$.
+\begin{enumerate}
+\item[(a)] Given (AI): if $\theta R^2<A$, then $\tau v\ne0$, the number
+$\delta_*=\delta_*(\theta,\gamma)$ is defined and positive, and for every
+sequence of Liouville regular Jordan curves $\gamma_n$ of measure zero
+converging uniformly to $\gamma$ there are, for large $n$, inscribed
+$\theta$-rectangles $Q_n$ of $\gamma_n$ with $d(Q_n)\to\delta_*$ ($d$
+computed with any Liouville primitives of the $\gamma_n$; for rectifiable
+$\gamma_n$, the swept area).
+\item[(b)] Given (AI) and Premise~(P), the same holds for every
+$\theta\in(0,\pi)$.
+\end{enumerate}
+In both cases either a subsequence of the $Q_n$ converges to a
+$\theta$-rectangle inscribed in $\gamma$, or the $Q_n$ shrink to points.
+Under the hypotheses of (a) or of (b), assume moreover (H) and that $\gamma$ has no inscribed
+$\theta$-rectangle, and let $\sigma_n$ be plugs (Definition~\ref{op:plug}) of
+sizes tending to $0$. Then for large $n$ the curve $\gamma^{\sigma_n}$ has an
+inscribed $\theta$-rectangle $Q_n$ with a corner on the open plug and all
+corners in $D(x,\eta_n)$, $\eta_n\to0$, and
+$d(Q_n)\to\delta_*(\theta,\gamma)$, a positive number that depends on
+$\gamma$ and $\theta$ only.
+\end{theorem}
+
+\begin{proof}
+The areas $A(\gamma_n)$ tend to $A$ (Lemma~\ref{op:area}); rescaling
+$\gamma_n$ to area $A$ by factors $s_n\to1$ multiplies $d(Q_n)$ by
+$s_n^2\to1$, and rescaling everything by $\sqrt{\pi/A}$ reduces to area
+$\pi$. Under the hypothesis of (a), Proposition~\ref{op:amono}(b) gives
+$\tau v\ne0$ and $0<a(\theta,\gamma)\le\theta R^2<\pi$; under that of (b),
+$\tau v\ne0$ is Premise~(P), and $0<a(\theta,\gamma)<\pi$ follows by
+\cite[Proposition~2.5 and Corollary~3.7]{ai-rect} as in
+Section~\ref{op:Psetup}. By
+Lemma~\ref{op:crit}(b), $a=a(\theta,\gamma)\in\mathrm{Crit}(V_\gamma)$, and
+$a\notin\pi\Z$. By Lemma~\ref{op:stab} there are
+$c_n\in\mathrm{Crit}(V_{\gamma_n})$ with $c_n\to a$; for large $n$ they are
+not in $\pi\Z$, and Proposition~\ref{op:spec} (its first part, which needs no
+premise on $\tau v$) gives $\theta$-rectangles $Q_n$ of $\gamma_n$ with
+$d(Q_n)=N(c_n)\to N(a)=\delta_*$. If the half-diagonals do not tend to $0$, a
+subsequence converges to a $\theta$-rectangle with corners on $\gamma$, as in
+the proof of Theorem~\ref{op:thmA}.
+
+For the plugs: $\gamma^{\sigma_n}$ is rectifiable, hence Liouville regular
+(Remark~\ref{op:omega0}), and converges uniformly to $\gamma$
+(Lemma~\ref{op:hung}). A rectangle of $\gamma^{\sigma_n}$ with no corner on
+the open plug is a rectangle of $\gamma$, excluded. If the half-diagonals did
+not tend to $0$, a subsequence would converge to a $\theta$-rectangle whose
+corners lie on $\gamma$ or are limits of points of the plugs, which lie in
+discs about $x$ of radii tending to $0$, so on $\gamma$; excluded. So the
+$Q_n$ shrink, and since one corner lies on the plug they shrink to $x$.
+\end{proof}
+
+What is pinned is $d(Q)$, the distance of the swept area $U$ to the multiples
+of the area, not $U$ itself: the sheaf side does not say which of $U$ and
+$A-U$ is the level, and $\delta_*$ is not known to be related to the
+invariants $\Lambda_i$ of Section~\ref{op:E}. For squares part (a) applies
+when $A>\frac\pi2R^2$. In that range Theorem~\ref{op:thmA}(a) gives a square
+of $\gamma$ only if moreover $A-\frac\pi2R^2>2\omega$ for some approximating
+sequence. So the statements below about square-free curves that need no
+Premise~(P) concern curves with $0<A-\frac\pi2R^2\le2\omega$ for every
+approximating sequence; we know no such curve.
+
+Define $\mathcal T(\theta,\gamma)=\sup\{t:\tau_{0,t}\tau v\ne0\}$; it is positive when
+$\tau v\ne0$, by \cite[Proposition~2.5]{ai-rect} as used in
+\cite[Lemma~4.8]{ai-rect}.
+
+\begin{proposition}[non-asymptotic form]\label{op:nonasym}
+Given (AI), let $\gamma$, $\gamma'$ be Jordan curves of measure zero and area
+$\pi$ with $\tau v\ne0$ for $\gamma$, and $(\alpha,\beta)$ a
+$(p,q)$-interleaving between $F_\gamma$ and a translate of $F_{\gamma'}$, with
+$s=p+q$ and $2s<\mathcal T(\theta,\gamma)$. Then for every $t\in(0,\mathcal T(\theta,\gamma)-2s)$
+the object $V_{\gamma',\theta}$ has a critical level in
+$[a(\theta,\gamma)-s,\pi-s-t]$.
+\end{proposition}
+
+\begin{proof}
+Write $F=F_\gamma$, $F'$ for the translate of $F_{\gamma'}$, and
+$\alpha:F\to T_pF'$, $\beta:F'\to T_qF$, so that $T_p(\beta)\circ\alpha$ is
+$\tau_{0,s}(F)$ and $T_q(\alpha)\circ\beta$ is $\tau_{0,s}(F')$.
+For $w:F\to T_cR_\theta F$ (of any degree) put
+\[
+\Phi(w)=T_{q+c}R_\theta(\alpha)\circ T_q(w)\circ\beta:\quad
+F'\to T_qF\to T_{q+c}R_\theta F\to T_{c+s}R_\theta F',
+\]
+where $R_\theta(\alpha):R_\theta F\to T_pR_\theta F'$ because $R_\theta$
+commutes with the translations. So $\Phi$ maps the level $-c$ of $\gamma$ to
+the level $-c-s$ of $\gamma'$, and it
+commutes with the maps $\tau$ in $c$. By naturality of the continuation map,
+$\Phi(\tau v)=\tau'\circ u$ with
+\[
+u=T_q(\alpha)\circ T_q(v)\circ\beta\in H^1\mathrm{Hom}(F',T_sF'),
+\]
+a space of dimension one for $0\le s<\pi$
+(\cite[Proposition~3.11]{ai-rect} at angle $0$, transported by the kernel of
+the homeomorphism). Here $u\ne0$, since $T_{p+s}(\beta)\circ T_p(u)\circ\alpha$
+is $\tau_{0,2s}v$, which is
+non-zero for $2s<\pi$. Over the field with two elements the non-zero element
+is unique: $u=\tau_{0,s}v'$, so $\Phi(\tau v)=\tau_{0,s}\tau'v'$. Hence
+$k=\tau_{0,s+t}\tau'v'$ lifts to the level $a(\theta,\gamma)-s$, and $k\ne0$
+because the map
+\[
+w'\mapsto T_{p+c'}R_\theta(\beta)\circ T_p(w')\circ\alpha\qquad
+(w':F'\to T_{c'}R_\theta F'),
+\]
+defined in the same way with the roles of $\alpha$ and $\beta$ exchanged,
+sends it to $\tau_{0,2s+t}\tau v\ne0$. Let $E$ be
+the supremum of the levels to which $k$ lifts. Then $E\ge a(\theta,\gamma)-s$;
+$E\le\pi-s-t$, because a lift above that level would reach $k$ through a
+shift longer than $\pi$, which is zero \cite[Corollary~3.7]{ai-rect}; and $E$
+is critical by the argument of Lemma~\ref{op:crit}(b).
+\end{proof}
+
+Continuity of $a(\theta,\cdot)$ for the interleaving distance is not obtained
+this way (after the shift by $s$, short bars born in $[-s,0)$ may carry part
+of $\tau'v'$); what is stable is the critical set, and that suffices for
+Theorem~\ref{op:pinned}.
+
+\begin{proposition}[where $a(\theta,\gamma)$ lies]\label{op:amono}
+Given (AI), let $\gamma$ be a Jordan curve of measure zero and area $\pi$,
+$R=R(\gamma)$.
+\begin{enumerate}
+\item[(a)] $\theta\mapsto a(\theta,\gamma)$ is non-decreasing.
+\item[(b)] If $\theta R^2<\pi$, then $\tau v\ne0$, $0<a(\theta,\gamma)\le\theta
+R^2$ and $\mathcal T(\theta,\gamma)\ge\pi-\theta R^2$. For area $A$:
+$a(\theta,\gamma)\le\theta R^2$ when $\theta R^2<A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\tau^{0,\theta'}=\tau^{\theta,\theta'}\circ\tau^{0,\theta}$, and
+$\tau^{\theta,\theta'}$ maps a lift at level $a$ to a lift at level $a$.
+(b) $H\le R^2$ on $\gamma\times\gamma$, and $\{H\le R^2\}$ is invariant under
+the flow and contains $\gamma\times\gamma$. For $e>0$ replace $H$ by
+$\chi(H)$, with $\chi(u)=u$ for $u\le R^2+e/2$ and $\chi\le R^2+e$: the two
+flows differ by a Hamiltonian isotopy whose Hamiltonian vanishes near the set
+$\{H\le R^2+e/2\}$, which contains the microsupport, so they act on $F$ in the
+same way (the cut-off of \cite[Remark~3.9]{ai-rect}). Since $\chi(H)\le
+R^2+e$ there is a continuation map $R_\theta F\to T_mF$, $m=\theta(R^2+e)$,
+whose composite with $\tau^{0,\theta}$ is $\tau_{0,m}(F)$. Take $m<\pi$. Then
+$\tau v$ maps to $\tau_{0,m}v$, which is non-zero for $m<\pi$
+\cite[Proposition~3.11]{ai-rect} transported to $\gamma$; so $\tau v\ne0$,
+and $a>0$ by \cite[Lemma~4.3]{ai-rect} and the fibre sequence of
+\cite[Lemma~2.7]{ai-rect}. If $w$ lifts $\tau v$ to level $a$, its image lifts
+$\tau_{0,m}v$ to the level $a-m$ of $\mathrm{Hom}(F,T_\cdot F)[1]$, and
+$\mathrm{Hom}(F,T_{-l}F)[1]=H^{-1}\mathrm{End}=0$ for $0<l\le\pi$; so $a\le m$.
+Similarly $\tau_{0,t}\tau v$ maps to $\tau_{0,t+m}v\ne0$ while $t+m<\pi$. Let
+$e\to0$. The last sentence is the scaling.
+\end{proof}
+
+In (b) Lemmas~4.4 to~4.6 of \cite{ai-rect}, hence Premise~(P), are not used,
+nor is \cite[Proposition~2.5]{ai-rect}. No lower bound for $a(\theta,\gamma)$
+in terms of the geometry of $\gamma$ is known to us; the analogue of the lower
+Lipschitz bound of Greene and Lobb, $a(\theta,\gamma)\ge A-(\pi-\theta)R^2$,
+would make Theorem~\ref{op:osc} contain Theorem~\ref{op:thmA}.
+
+\begin{proposition}[a class cannot be lifted only on a small set]\label{op:LS}
+Given (AI), let $\gamma=\varphi(C_0)$ have measure zero, $G=R^\varphi_\theta
+F_{C_0}$ (so that $\mathrm{Hom}(F_{C_0},T_cG)=\mathrm{Hom}(F_\gamma,T_cR_\theta
+F_\gamma)$), $\Lambda\subset T^*N\times\R/\pi\Z$ the torus over
+$C_0\times C_0$, and $\Sigma_c\subset\Lambda$ the support of $\mu
+hom(F_{C_0},T_cG)$. If $v\times1+1\times v$ restricts to zero in $H^1$ of a
+neighbourhood of $\Sigma_c$ in $\Lambda$, then for every
+$w\in H^j\mathrm{Hom}(F_{C_0},T_cG)$ the product $wv$ lifts strictly beyond
+the level $c$. This holds when $\Sigma_c$ lies in a disc, and when it lies in
+the diagonal circle, so at every level if $\gamma$ has no $\theta$-rectangle.
+\end{proposition}
+
+\begin{proof}
+$\mu hom(F,T_cG)$ is a module over the sheaf of rings $\mu hom(F,F)=k_\Lambda$,
+and the map from $\mathrm{Hom}$ to the sections of $\mu hom$ is compatible
+with composition (\cite[Remark~2.6]{ai-rect}). So $\mu(wv)=\mu(w)\mu(v)$ with
+$\mu(v)=v\times1+1\times v$ \cite[(3.2)]{ai-rect}. The product may be
+computed on any open set containing the support; if $\mu(v)$ vanishes there,
+$\mu(wv)=0$, and the fibre sequence of \cite[Lemma~2.7]{ai-rect} at level $c$
+lifts $wv$. The support projects into $(\varphi\times\varphi)^{-1}$ of
+$(\gamma\times\gamma)\cap R_\theta(\gamma\times\gamma)$ (the estimate in the
+proof of \cite[Lemma~4.3]{ai-rect}), into the diagonal if there is no
+$\theta$-rectangle; a neighbourhood of the diagonal circle in the torus is an
+annulus, on which $v\times1+1\times v$ restricts to $2v=0$.
+\end{proof}
+
+So if $w$ and $wv$ have the same top level, the intersection at that level
+lies neither in the diagonal nor in a disc. This does not give rectangles: for
+the unit circle $w$ has top level $\theta$ and $wv$ has top level $\pi$
+(\cite[Proposition~3.11]{ai-rect}), and the conclusion is the same for one
+point of the diagonal and for the whole diagonal.
+
+\subsection{Hung squares of a square-free curve}\label{op:Phung}
+
+\begin{definition}\label{op:plug}
+Assume (H). A \emph{cut} is a pair $p=\gamma(t_p)$, $q=\gamma(t_q)$ with
+$0<t_q<\frac12<t_p<1$; $J$ is the closed sub-arc of $\gamma$ from $p$
+through $x$ to $q$. A \emph{plug} is a rectifiable Jordan arc $\sigma$ from
+$p$ to $q$ that meets $\gamma\setminus J^\circ$ only in $p$ and $q$; the
+\emph{plugged curve} $\gamma^\sigma=(\gamma\setminus J^\circ)\cup\sigma$ is a
+rectifiable Jordan curve, parametrised as $\gamma$ off the parameter interval
+of $J$ and proportionally to arc length along $\sigma$ on it. Its \emph{size}
+is the radius of the smallest disc about $x$ containing $J\cup\sigma$. A
+rectangle inscribed in $\gamma^\sigma$ is \emph{hung} on $\sigma$ if it has a
+corner on $\sigma\setminus\{p,q\}$; $p$, $q$ are the \emph{feet}. The ladder
+curves $\gamma^r$ of Lemma~\ref{op:ladder} are plugged curves, with the chord
+as plug, $p=\gamma(b_r)$, $q=\gamma(a_r)$.
+\end{definition}
+
+\begin{lemma}[hung squares]\label{op:hung}
+Assume (H). If plugs $\sigma_j$ have sizes $\varsigma_j\to0$, then
+$\gamma^{\sigma_j}\to\gamma$ uniformly. If moreover $\gamma$ has no inscribed
+square, there is a function $\eta(\varsigma)\to0$ ($\varsigma\to0$), depending on $\gamma$
+only, such that every inscribed square of a plugged curve of size $\varsigma$ is hung
+and has its four corners on a sub-arc $W$ of $\gamma^\sigma$ contained in
+$D(x,\eta(\varsigma))$. Every plugged curve has an inscribed square, given
+\cite[Corollary~1.4]{ai-rect}.
+\end{lemma}
+
+\begin{proof}
+The end points of $J_j$ tend to $x$, so their parameters tend to $1$ and $0$,
+and $\gamma^{\sigma_j}$ differs from $\gamma$ only on a parameter interval
+shrinking to the parameter of $x$, on which both lie within $\varsigma_j$ or within
+$\max_{|t|\le\epsilon_j}|\gamma(t)-x|$ of $x$, for some $\epsilon_j\to0$. A square with no corner on the
+open plug is a square of $\gamma$. For the function $\eta$ it suffices that
+for plugs of sizes $\varsigma_j\to0$ and squares $Q_j$ of $\gamma^{\sigma_j}$ there
+are sub-arcs $W_j\supset Q_j$ of diameter tending to $0$ and containing a
+point of $D(x,\varsigma_j)$. If the sides of the $Q_j$ were bounded below along a
+subsequence, a further subsequence would converge to a square whose corners
+lie on $\gamma$ (the plugs lie in $D(x,\varsigma_j)$ and $x\in\gamma$); so the sides
+tend to $0$, and since one corner lies on the plug the corners tend to $x$; by Lemma~\ref{op:shrink} their parameters lie in intervals
+$N_j$ of length tending to $0$ about the parameter of $x$; take
+$W_j=\gamma^{\sigma_j}(N_j)$, whose diameter tends to $0$ by uniform
+convergence and equicontinuity.
+\end{proof}
+
+\begin{lemma}[swept area forces winding]\label{op:winding}
+Let $\lambda$ be a rectifiable arc from $u$ to $u'$ inside the closed disc
+$\cl D(y,h)$. The closed curve made of $\lambda$ and the segment from $u'$ to
+$u$ winds at least $(|S(y;\lambda)|-h^2/2)/(\pi h^2)$ times around some point
+of the disc.
+\end{lemma}
+
+\begin{proof}
+For a closed rectifiable curve $K$, $S(y;K)=\int w_K\,d\mathrm{Area}$, $w_K$
+the winding number (Green's formula). The segment contributes the signed area
+of a triangle with vertex $y$ and two sides of length at most $h$, at most
+$h^2/2$, and $w_K$ vanishes off the disc. So $\pi h^2\sup|w_K|\ge|S(y;\lambda)|-
+h^2/2$.
+\end{proof}
+
+\begin{lemma}[the two sides are paired]\label{op:paired}
+Assume (H), let $\epsilon=\pm1$ be the orientation of $\gamma$, $p_r=\gamma(b_r)$,
+$q_r=\gamma(a_r)$ and $\varsigma(r)$ the size of $\gamma^r$. Then
+$|F(b_r)-F(a_r)-\epsilon A|\le\pi\varsigma(r)^2+r^2/2$; so $F(b_r)-F(a_r)\to\epsilon
+A$ as $r\to0$.
+\end{lemma}
+
+\begin{proof}
+Green's formula for the rectifiable Jordan curve $\gamma^r$ with base point
+$x$: $\epsilon A(\gamma^r)=F(b_r)-F(a_r)+S(x;\text{chord})$, and
+$|S(x;\text{chord})|\le r^2/2$. The inner domains of $\gamma$ and $\gamma^r$
+differ only inside $D(x,\varsigma(r))$ (their winding number functions differ by that
+of the closed curve made of $J(r)$ and the chord, which lies in this disc), and
+$\gamma$ has measure zero.
+\end{proof}
+
+So the swept area cannot oscillate along the ladder of one side only. The
+joint statement ``$F(t)-F(s)\to\epsilon A$ as $t\to1$, $s\to0$'' is false in
+general: it would make every curve with (H) Liouville regular.
+
+\begin{theorem}[a hung square with large swept area]\label{op:bigsquare}
+Given (AI), and Premise~(P) unless $A>\frac\pi2R^2$, assume (H) and that $\gamma$ has no inscribed
+square, and let $0<c_0<\delta_*(\frac\pi2,\gamma)$. There is $\varsigma_0>0$ such that
+every plugged curve of size $\varsigma\le\varsigma_0$ has an inscribed square $Q$, hung on
+the plug and with corners in $D(x,\eta(\varsigma))$, with $d(Q)\ge c_0$.
+\end{theorem}
+
+\begin{proof}
+Otherwise there are plugs $\sigma_j$ of sizes tending to $0$ all of whose
+squares have $d(Q)<c_0$. By Theorem~\ref{op:pinned} for $\theta=\frac\pi2$
+and the sequence $\gamma^{\sigma_j}$ (part (a) if $A>\frac\pi2R^2$, since
+then $\theta R^2<A$; part (b) otherwise) there are squares $Q_j$ of
+$\gamma^{\sigma_j}$ with $d(Q_j)\to\delta_*(\frac\pi2,\gamma)>c_0$, a
+contradiction. The rest is Lemma~\ref{op:hung}.
+\end{proof}
+
+If $A>\frac\pi2R^2$, Premise~(P) is not needed here, because
+Theorem~\ref{op:pinned}(a) applies with $\theta=\frac\pi2$; the same holds
+for the statements below that use Theorem~\ref{op:bigsquare}. The plugged
+curves have areas that tend to $A$ and differ from it; $d(Q)$ is always
+computed with the area of the curve that carries $Q$.
+
+\begin{proposition}[anatomy of a hung square]\label{op:anatomy}
+In the situation of Theorem~\ref{op:bigsquare}, let the plug lie in
+$\cl D(x,\varrho)$ and have length $\ell$, and let $Q$ be the square given
+there, $\eta=\eta(\varsigma)$. There is a sub-arc $\lambda$ of $\gamma$, contained in
+$D(x,\eta)$, on one side of $x$, whose end points are two corners of $Q$ or a
+corner and the foot on that side, with
+\[
+|F(\text{end of }\lambda)-F(\text{start of }\lambda)|\ge\frac{c_0-\varrho\ell}4 ;
+\]
+and the closed curve made of $\lambda$ and its chord winds at least
+$\big((c_0-\varrho\ell)/4-\eta^2/2\big)/(\pi\eta^2)$ times around some point of
+$D(x,\eta)$.
+\end{proposition}
+
+\begin{proof}
+Take $\alpha$ and $\beta$ inside the arc $W$ of Lemma~\ref{op:hung}. By
+Lemma~\ref{op:base} with base point $x$, $U=S(x;\alpha)+S(x;\beta)$, and
+$|U|\ge d(Q)\ge c_0$. $\alpha$ minus the open plug has at most two
+components, each a sub-arc of $\gamma\setminus J^\circ$ inside $W$, hence on
+one side of $x$, with a corner at one end and a corner or a foot at the other;
+the same for $\beta$. On these at most four arcs $S(x;\cdot)$ is an increment
+of $F$; $\alpha\cap\sigma$ and $\beta\cap\sigma$ are sub-arcs of the plug, and
+$|S(x;\cdot)|\le\frac12\varrho\ell$ on each. So one of the increments is at
+least $(c_0-\varrho\ell)/4$. Lemma~\ref{op:winding} with $h=\eta$.
+\end{proof}
+
+For ladder plugs $\varrho=r$ and $\ell\le2r$, so $\varrho\ell\le2r^2$.
+
+\begin{proposition}[lateral bad points]\label{op:lateral}
+In the situation of Theorem~\ref{op:bigsquare}, assume that $F(b_r)$
+converges as $r\to0$, to $F_{\rm in}$ say; by Lemma~\ref{op:paired} then
+$F(a_r)\to F_{\rm out}=F_{\rm in}-\epsilon A$. For $\epsilon'>0$ let
+$\mathrm{Dev}(\epsilon')$ be the set of points $\gamma(t)$ with $t>\frac12$ and
+$|F(t)-F_{\rm in}|\ge\epsilon'$ or with $t<\frac12$ and
+$|F(t)-F_{\rm out}|\ge\epsilon'$. Then for all small $r$ the curve $\gamma^r$
+has an inscribed square with a corner on the open chord, all corners in
+$D(x,\eta(\varsigma(r)))$, and a corner in $\mathrm{Dev}(c_0/9)$. The set
+$\mathrm{Dev}(\epsilon')$ contains no point $\gamma(b_r)$, $\gamma(a_r)$ with
+$r$ small.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{op:anatomy} with $\varrho\ell\le2r^2$ gives
+$|\Delta F(\lambda)|\ge c_0/4.1$ for small $r$. If an end of $\lambda$ is the
+foot $\gamma(b_r)$, the other end $u$ is a corner with $|F(u)-F_{\rm
+in}|\ge c_0/4.1-|F(b_r)-F_{\rm in}|\ge c_0/5$ for small $r$; the same with
+$\gamma(a_r)$ and $F_{\rm out}$. If both ends are corners on the in-side, one
+of them is at least $c_0/8.2$ from $F_{\rm in}$; the same on the out-side.
+The last sentence is the convergence of $F(b_r)$ and $F(a_r)$.
+\end{proof}
+
+\begin{corollary}\label{op:lateralcor}
+Given (AI), and Premise~(P) unless $A>\frac\pi2R^2$, assume (H), that $F(b_r)$ converges as $r\to0$,
+and that for every $\epsilon'>0$ there are arbitrarily small $r$ for which no
+square inscribed in $\gamma^r$ has both a corner on the chord and a corner in
+$\mathrm{Dev}(\epsilon')$. Then $\gamma$ inscribes a square.
+\end{corollary}
+
+\begin{proof}
+Otherwise Proposition~\ref{op:lateral} with $\epsilon'=c_0/9$ applies.
+\end{proof}
+
+\begin{remark}[the bad point of a square-free curve]\label{op:portrait}
+Let $\gamma$ satisfy (H) and have no inscribed square. Given (AI), and (P)
+unless $A>\frac\pi2R^2$:
+every plug of small size carries a hung square with $d(Q)\ge c_0$, for every
+$c_0<\delta_*(\frac\pi2,\gamma)$; along plugs of sizes tending to $0$ there
+are hung squares with $d(Q)\to\delta_*(\frac\pi2,\gamma)$, the same number for
+all plug sequences; an arc of $\gamma$ between two corners of such a square,
+or between a corner and a foot, lies in $D(x,\eta)$, sweeps about $x$ at
+least $(c_0-\varrho\ell)/4$ and winds correspondingly often
+(Proposition~\ref{op:anatomy}). What is pinned is $d(Q)$; the signed value
+$U$ is not. Without premises: $F(b_r)-F(a_r)\to\pm A$ along the ladder
+(Lemma~\ref{op:paired}); either $F$ converges along the ladder (a
+\emph{lateral} bad point), and then, given the same, every small ladder
+cut carries a hung square with a corner in $\mathrm{Dev}(c_0/9)$, deep in an
+excursion of $\gamma$ where the swept area is far from its ladder value
+(Proposition~\ref{op:lateral}); or $F$ has no limit along the ladder (a
+\emph{central} bad point).
+\end{remark}
+
+\begin{corollary}[weak plug criterion]\label{op:weakplug}
+Given (AI), assume (H) and (P) or $\theta R^2<A$. For a sequence of plugs of
+sizes tending to $0$ let $\mathrm{Acc}$ be the set of limit points of $d(Q)$
+over the $\theta$-rectangles $Q$ hung on them. If $\gamma$ has no
+$\theta$-rectangle, then $\delta_*(\theta,\gamma)\in\mathrm{Acc}$ for every
+such sequence. So $\gamma$ inscribes a $\theta$-rectangle as soon as (a) one
+sequence has $\mathrm{Acc}\subset\{0\}$, or (b) two sequences have sets
+$\mathrm{Acc}$ with no common positive point. If $\gamma$ has no
+$\theta$-rectangle, the common point $\delta_*(\theta,\gamma)$ is at most
+$2\Omega$, by Theorem~\ref{op:osc}(c).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{op:pinned}, for the plug sequence.
+\end{proof}
+
+At a point where $F$ is continuous (a point with $\Omega=0$), for plugs whose
+own partial swept areas tend to $0$ (chords, arcs of bounded length in a
+shrinking disc), $d(Q)\to0$ for all hung rectangles that shrink to $x$; this
+is consistent with the corollary, which says nothing there, since such a
+curve inscribes a $\theta$-rectangle by Theorem~\ref{op:osc}(c).
+A rectifiable plug that is itself a coil can carry hung rectangles with $d(Q)$
+not tending to $0$. The plug problem thus no longer asks for plugs without
+hung squares, only for plugs whose hung squares miss one value of $d(Q)$.
+
+%======================================================================
+\section{Families of rectangles and the plug problem}\label{op:Q}
+
+This section studies the rectangles hung on plugs that lie in a small disc.
+It is structural: its examples carry no new case of existence. Its main
+statement, Theorem~\ref{op:slow}, is given Theorem~\ref{op:pinned}, so it
+carries what that theorem carries: (AI), and Premise~(P) unless $\theta
+R^2<A$; the same holds for Corollaries~\ref{op:slowcrit} and~\ref{op:wall}.
+The other statements of this section use neither (AI) nor (P). Throughout,
+$0<\theta<\pi$ is fixed and
+\[
+\kappa_\theta=\min\big(\sin\tfrac\theta2,\cos\tfrac\theta2\big),\qquad
+C_\theta=1+2/\kappa_\theta .
+\]
+
+\subsection{Discs, feet and labels}
+
+Assume (H). For a point $o$ let $F_o(t)=\frac12\int_{1/2}^t(\gamma-o)\times
+d\gamma$ for $0<t<1$ (oriented, as $F=F_x$ in
+Definition~\ref{op:def-Omega}); we write $F_o(z)$ for $F_o(t)$ when
+$z=\gamma(t)$. A closed disc $D=\cl D(o,\rho)$ is \emph{admissible} if it does
+not contain $\gamma(\frac12)$ and meets both $\gamma((0,\frac12))$ and
+$\gamma((\frac12,1))$. Its \emph{feet} are $p=\gamma(t_p)$ and $q=\gamma(t_q)$,
+$t_p=\min\{t\ge\frac12:\gamma(t)\in D\}$, $t_q=\max\{t\le\frac12:\gamma(t)\in
+D\}$; the \emph{retained arc} is $G=G(D)=\gamma([t_q,t_p])$. By the choice of
+$t_p$ and $t_q$, $G$ meets $D$ only in $p$ and $q$, which lie on the circle
+$\partial D$. For $o=x$ this is the ladder cut of Lemma~\ref{op:ladder}. A
+\emph{plug in $D$} is a rectifiable Jordan arc $\sigma\subset D$ from $p$ to
+$q$; it meets $G$ only in $p,q$, so it is a plug for the cut $(p,q)$ in the
+sense of Definition~\ref{op:plug}, and $\gamma^\sigma=G\cup\sigma$. Let
+$A_\sigma=A(\gamma^\sigma)$ and $e_\sigma=\pm1$ the orientation of
+$\gamma^\sigma$ for the parametrisation that runs along $G$ with increasing
+$t$. For $y\in\sigma$ let $S_\sigma(y)=S(o;\sigma\text{ from }p\text{ to }y)$
+and
+\[
+\operatorname{tame}(\sigma)=\sup_{y\in\sigma}|S_\sigma(y)| .
+\]
+A chord has $\operatorname{tame}\le\rho^2/2$, an arc of $\partial D$ at most
+$\pi\rho^2$, the broken line $p,o,q$ has $\operatorname{tame}=0$. Write
+$d_\sigma(u)=\dist(u,A_\sigma\Z)$.
+
+\emph{Sizes.} If $D\subset\cl D(x,\epsilon)$, then $t_p\ge b_\epsilon$ and
+$t_q\le a_\epsilon$ in the notation of Lemma~\ref{op:ladder} (the first entry
+into $D$ is not earlier than the first entry into $\cl D(x,\epsilon)$), so the
+removed arc and the plug lie in $\cl D(x,\varsigma)$ with
+$\varsigma=\max(\epsilon,\max\{|\gamma(t)-x|:t\in[b_\epsilon,1]\cup[0,a_\epsilon]\})$,
+which tends to $0$ with $\epsilon$ by that lemma. So plugs in admissible discs
+$D_n\subset\cl D(x,\epsilon_n)$, $\epsilon_n\to0$, have sizes tending to $0$.
+
+\emph{Primitive of the plugged curve.} Put $P_\sigma(z)=F_o(z)-F_o(p)$ for
+$z\in G$ and $P_\sigma(y)=S_\sigma(y)$ for $y\in\sigma$. Along $\gamma^\sigma$,
+run as $G$ from $q$ to $p$ and then $\sigma$ from $p$ to $q$, this is a
+primitive of $\frac12(X-o)\times dX$, single valued except at $q$, where it
+jumps by $S_\sigma(q)-(F_o(q)-F_o(p))=e_\sigma A_\sigma$ (Green's formula).
+
+\emph{Triples.} Let $\mathsf T(G)$ be the set of triples $\tau=(a,b,c)$ of
+distinct points of $G$ such that, with $y(\tau)=a-b+c$, the quadruple
+$(y,a,b,c)$ is a rectangle labelled in its order around, with
+$a-m=\varrho(y-m)$ for its centre $m$ and a rotation $\varrho$ by one of
+$\pm\theta$, $\pm(\pi-\theta)$; so it is a $\theta$-rectangle in one of its
+labellings (Section~\ref{op:setting}). Let $\mathsf L(G)=y(\mathsf T(G))$, the
+\emph{fourth-corner locus}, and
+\[
+\mathsf V(\tau)=F_o(a)-F_o(b)+F_o(c)-F_o(p),
+\]
+the \emph{label read from the foot $p$}. Along a continuous path in
+$\mathsf T(G)$ the rotation $\varrho$ is constant (it depends continuously on
+the four distinct corners and takes finitely many values). A \emph{branch} is
+the image under $y$ of a rectifiable path in $\mathsf T(G)$, that is, a path
+whose three coordinate paths are rectifiable.
+
+\subsection{The identity}
+
+\begin{lemma}[the action of a family]\label{op:identity}
+Let $q_0(s),\dots,q_3(s)$, $0\le s\le1$, be rectifiable paths such that for
+every $s$ they are the corners, in order, of a rectangle with
+$q_1-m=\varrho(q_0-m)$ for its centre $m$ and a fixed rotation $\varrho$. Then
+for every point $o$
+\[
+S(o;q_0)-S(o;q_1)+S(o;q_2)-S(o;q_3)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The alternating sum does not depend on $o$: changing $o$ changes it by
+$-\frac12\,o\times$ the alternating sum of the displacements, which vanishes
+because $q_0-q_1+q_2-q_3=0$ for every $s$. Take $o=0$. With $e=q_0-m$ and
+$e'=\varrho e$ we have $q_0,q_2=m\pm e$ and $q_1,q_3=m\pm e'$, and $m$, $e$
+are rectifiable. Expanding the Riemann--Stieltjes integrals bilinearly,
+$\frac12\int q_0\times dq_0+\frac12\int q_2\times dq_2=\int m\times
+dm+\int e\times de$, and the same for $q_1,q_3$ with $e'$. The
+Riemann--Stieltjes sums of $\int e'\times de'$ equal those of $\int e\times de$
+term by term, since $(\varrho u)\times(\varrho v)=u\times v$.
+\end{proof}
+
+\begin{lemma}[formula (F)]\label{op:formulaF}
+Let $D$ be admissible, $\sigma$ a plug in $D$ and $Q=(q_0,q_1,q_2,q_3)$ an
+inscribed rectangle of $\gamma^\sigma$, labelled in its order around. Then
+\[
+U(Q)\equiv-P_\sigma(q_0)+P_\sigma(q_1)-P_\sigma(q_2)+P_\sigma(q_3)\pmod{A_\sigma}.
+\]
+In particular, if $q_0=y$ lies on the open plug and $(q_1,q_2,q_3)=\tau$ is in
+$\mathsf T(G)$, then $U(Q)\equiv\mathsf V(\tau)-S_\sigma(y)$ modulo $A_\sigma$,
+and $d(Q)=d_\sigma(\mathsf V(\tau)-S_\sigma(y))$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{op:base}, $U=S(o;\alpha)+S(o;\beta)$ for arcs $\alpha$ from
+$q_0$ to $q_1$ and $\beta$ from $q_2$ to $q_3$ of $\gamma^\sigma$; along the
+curve $S(o;\cdot)$ is the increment of $P_\sigma$ up to a multiple of the jump
+$e_\sigma A_\sigma$. For the second statement,
+$P_\sigma(a)-P_\sigma(b)+P_\sigma(c)=\mathsf V(\tau)$. The last statement is
+Lemma~\ref{op:d-welldef}.
+\end{proof}
+
+We call $l=\mathsf V(\tau)-S_\sigma(y)$ the \emph{label} of the hung
+rectangle. It does not depend on $o$: changing $o$ changes $\mathsf V(\tau)$ and
+$S_\sigma(y)$ by the same amount $-\frac12(o-o')\times(y-p)$.
+
+\begin{proposition}[the label follows the fourth corner]\label{op:follow}
+Let $\tau(s)$, $0\le s\le1$, be a rectifiable path in $\mathsf T(G)$. Then
+\[
+\mathsf V(\tau(1))-\mathsf V(\tau(0))=S\big(o;y(\tau(\cdot))\big),
+\]
+the area swept about $o$ by the fourth corner.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{op:identity} with $(q_0,q_1,q_2,q_3)=(y,a,b,c)$ gives
+$S(o;y)=S(o;a)-S(o;b)+S(o;c)$. It remains to see that a rectifiable path
+$a(s)$ in $G$ has $S(o;a(\cdot))=F_o(a(1))-F_o(a(0))$. Let $l(s)$ be the
+arc-length position of $a(s)$ on $G$, a continuous function. The length of
+$a(\cdot)$ is the integral over the plane of its multiplicity with respect
+to one-dimensional Hausdorff measure, the variation of $l$ is the integral
+of its Banach indicatrix, the two multiplicities agree at corresponding
+points, and arc length on $G$ is Hausdorff measure; so $l$ has bounded
+variation, equal to the length of $a(\cdot)$. For a partition $(s_i)$ the
+Riemann--Stieltjes sum of $S(o;a(\cdot))$ differs from $\sum
+F_o(a(s_{i+1}))-F_o(a(s_i))$ by at most $\frac12$ times the largest
+oscillation of $\gamma$ over the arcs between $l(s_i)$ and $l(s_{i+1})$
+times $\sum|l(s_{i+1})-l(s_i)|$, which tends to $0$.
+\end{proof}
+
+By the same argument, along a path in $\mathsf T(G)$ whose fourth corner runs
+in a simple arc $B$, $\mathsf V$ depends only on the point of $B$: a closed
+sub-path of the fourth corner lies in $B$, which has measure zero, and sweeps
+area $0$.
+
+\begin{corollary}[families]\label{op:famcor}
+(a) Along a family of rectangles inscribed in one rectifiable Jordan curve,
+with corners moving along rectifiable paths and a fixed rotation $\varrho$,
+$U$ is constant modulo the area.
+(b) If two rectangles hung on one plug $\sigma$, with three corners on $G$,
+have their plug corners $y_1,y_2$ on one branch $B$, then $U_2-U_1$ is $S(o;\cdot)$
+of the closed curve that runs along $B$ from $y_1$ to $y_2$ and back along
+$\sigma$, modulo $A_\sigma$.
+(c) If $\sigma$ is replaced by another plug $\sigma'$ in $D$ through the same
+point $y$, with the same triple, the label changes by
+$S_\sigma(y)-S_{\sigma'}(y)$.
+(d) (Zero-area law.) For a closed rectifiable path in $\mathsf T(G)$, the closed
+curve described by the fourth corner has $\int w\,d\mathrm{Area}=0$, $w$ its
+winding number. In particular it is not a simple closed curve traversed once.
+\end{corollary}
+
+\begin{proof}
+(a) Lift a primitive of $\frac12(X-o)\times dX$ along the curve to the
+universal cover; by the argument in the proof of
+Proposition~\ref{op:follow} its increments along the four corner paths are
+the four numbers $S(o;q_i)$, so by Lemma~\ref{op:identity} the lifted
+alternating sum is constant, and $U$ is constant modulo the area. (b) and (c)
+follow from Lemma~\ref{op:formulaF} and Proposition~\ref{op:follow}. (d)
+$\mathsf V$ returns to its value; $S(o;K)=\int w_K\,d\mathrm{Area}$ for a
+closed rectifiable curve $K$, and a rectifiable Jordan curve encloses
+positive area.
+\end{proof}
+
+\subsection{What a plug can and cannot do}
+
+\begin{proposition}[no one-corner rectangles near the removed arc]\label{op:nearJ}
+Let $\gamma$ be $C^1$ off $x$ and have no inscribed $\theta$-rectangle, and
+let $D$ be admissible. Then $\mathsf T(G)$ and $\mathsf L(G)$ are compact and
+$\epsilon_0=\dist(\mathsf L(G),\gamma)>0$. So a plug in $D$ all of whose
+points are at distance less than $\epsilon_0$ from $\gamma$ carries no
+rectangle with exactly one corner on the open plug and three on $G$: every
+rectangle hung on it has at least two corners on the plug.
+\end{proposition}
+
+\begin{proof}
+$G$ is a compact sub-arc of $\gamma$ avoiding $x$, so it is $C^1$ with
+non-vanishing derivative up to its end points. By compactness and
+injectivity there is $\epsilon_G>0$ such that points of $G$ at distance less
+than $\epsilon_G$ have parameters within $\epsilon_G'$ of each other, where
+$\epsilon_G'$ is so small that the unit tangents over any parameter interval of
+length $\epsilon_G'$ lie within the angle $\frac\pi8$ of each other; then every
+chord between two such points has its direction within $\frac\pi8$ of these
+tangents. If $(a,b,c)\in\mathsf T(G)$ had diameter less than $\epsilon_G$, the
+chords $a-b$ and $c-b$ would have directions within $\frac\pi4$ of each other
+modulo $\pi$, while they are perpendicular. So every triple has diameter at
+least $\epsilon_G$, and since the sides at $b$ are the diagonal times
+$\sin\frac\theta2$ and $\cos\frac\theta2$, with $\theta$ fixed, any two of
+$y,a,b,c$ are at distance at least $\kappa_\theta\epsilon_G$. A limit of triples
+in $\mathsf T(G)$ is therefore a triple of distinct points, with the same
+rotation for a subsequence: $\mathsf T(G)$ is compact, and so is $\mathsf
+L(G)$. A point $y$ of $\mathsf L(G)$ on $\gamma$, distinct from $a,b,c$,
+would make $(y,a,b,c)$ a $\theta$-rectangle of $\gamma$ in one of its
+labellings. Two disjoint compact sets have positive distance. A rectangle
+with one corner $y$ on the plug and three on $G$ has $y\in\mathsf L(G)$.
+\end{proof}
+
+\begin{proposition}[first crossing]\label{op:firstcross}
+Let $D=\cl D(o,\rho)$ be admissible and let $B$ be a branch that is a simple
+arc with end points on $\partial D$, interior in the open disc, separating
+$p$ from $q$ in $D$. Let $\mathrm{osc}=\sup_B\mathsf V-\inf_B\mathsf V$. Then
+every plug $\sigma$ in $D$ with interior in the open disc carries a hung
+rectangle with one corner $y$ on $B\cap\sigma$, three on $G$, and label $l$
+with $|l-\mathsf V(\tau)|\le2\pi\rho^2+\mathrm{osc}$ for every triple $\tau$
+of the path on $B$.
+\end{proposition}
+
+\begin{proof}
+Let $y$ be the first point of $\sigma$ on $B$, from $p$, $\tau_y$ its
+triple, $u$ an end point of $B$, and $K$ the curve made of $\sigma$ from $p$
+to $y$, $B$ from $y$ to $u$, and the arc of $\partial D$ from $u$ to $p$ that
+avoids the other end of $B$. Since $B$ separates $p$ from $q$, that arc does
+not contain $q$; $\sigma$ before $y$ misses $B$ and meets $\partial D$ only
+in $p$; so $K$ is a Jordan curve in $D$ and $|S(o;K)|\le\pi\rho^2$. By
+Proposition~\ref{op:follow} and the remark after it, $S(o;B\text{ from }y\text{ to }u)=\mathsf V(\tau_u)-\mathsf V(\tau_y)$. Hence
+\[
+l=\mathsf V(\tau_y)-S_\sigma(y)=\mathsf V(\tau_u)+S(o;\text{arc})-S(o;K),
+\]
+and $|S(o;\text{arc})|\le\pi\rho^2$.
+\end{proof}
+
+So a separating branch pins the label for every plug, knotted or not. At
+later crossings of a knotted plug the partial swept area $S_\sigma(y)$ can
+take every value up to the area swept by the knot, and the labels there
+move; but the first crossing keeps its label.
+
+\begin{proposition}[the enclosed area of a plug]\label{op:areanorm}
+Let $\sigma,\sigma'$ be plugs in $D=\cl D(o,\rho)$ that coincide from $p$ up
+to a point $y_1$. Every rectangle hung on $\sigma$ with one corner on
+$\sigma$ before $y_1$ and three on $G$ is hung on $\sigma'$ with the same
+label $l$. Its two values of $d$ are $d_\sigma(l)$ and $d_{\sigma'}(l)$;
+$e_\sigma=e_{\sigma'}$, $A_{\sigma'}-A_\sigma=e_\sigma(S_{\sigma'}(q)-S_\sigma(q))$
+and $|A_{\sigma'}-A_\sigma|\le\pi\rho^2$. If $l=kA_\sigma\pm d_\sigma(l)$ with
+an integer $k$, then $d_{\sigma'}(l)\le d_\sigma(l)+|k|\,|A_{\sigma'}-A_\sigma|$;
+if $k=0$ and $d_\sigma(l)\le A_{\sigma'}/2$, then $d_{\sigma'}(l)=d_\sigma(l)$.
+\end{proposition}
+
+\begin{proof}
+The label of Lemma~\ref{op:formulaF} does not involve the plug after $y$. The
+winding numbers of $\gamma^\sigma$ and $\gamma^{\sigma'}$ differ by that of a
+closed curve in $D$, so they agree off $D$; the inner domains contain common
+points near $G$ outside $D$, so $e_\sigma=e_{\sigma'}$, and the inner domains
+differ only inside $D$. The formula for $A_{\sigma'}-A_\sigma$ is the jump of
+$P_\sigma$ at $q$ for both plugs. The bound on $d_{\sigma'}(l)$ is
+$|l-kA_{\sigma'}|\le|l-kA_\sigma|+|k|\,|A_{\sigma'}-A_\sigma|$, and for $k=0$,
+$d_{\sigma'}(l)=|l|$ when $|l|\le A_{\sigma'}/2$.
+\end{proof}
+
+\subsection{Slow discs}
+
+\begin{definition}\label{op:defslow}
+For an admissible disc $D=\cl D(o,\rho)$ and $C\ge1$ let $\varpi(D,C)$ be the
+larger of
+\begin{gather*}
+\sup\{|F_o(z)-F_o(p)|:z\in\gamma([\tfrac12,t_p]),\ |z-o|\le C\rho\},\\
+\sup\{|F_o(z)-F_o(q)|:z\in\gamma([t_q,\tfrac12]),\ |z-o|\le C\rho\}
+\end{gather*}
+(a supremum over the empty set is $0$). A sequence of admissible discs
+$D_n=\cl D(o_n,\rho_n)\subset\cl D(x,h_n)$, $h_n\to0$, is
+\emph{$C$-slow} if $\varpi(D_n,C)\to0$.
+\end{definition}
+
+For $o_n=x$ this says that the area swept about $x$ by each side, from any of
+its points in $\cl D(x,C\rho_n)$ that come before its first entry into $\cl
+D(x,\rho_n)$ up to that entry, tends to $0$ uniformly.
+
+\begin{lemma}\label{op:slowlemma}
+Let $D=\cl D(o,\rho)$ be admissible and $\sigma$ a plug in $D$.
+(a) A $\theta$-rectangle with two corners in $D$ has all corners in
+$\cl D(o,C_\theta\rho)$.
+(b) A rectangle $Q$ inscribed in $\gamma^\sigma$ with all corners in
+$\cl D(o,C\rho)$ has $d(Q)\le4(\varpi(D,C)+\operatorname{tame}(\sigma))$.
+(c) A rectangle $Q$ inscribed in $\gamma^\sigma$ with exactly one corner on
+$\sigma$ has a corner $z$ on $G$ with $d_\sigma(P_\sigma(z))\ge
+(d(Q)-\operatorname{tame}(\sigma))/3$.
+\end{lemma}
+
+\begin{proof}
+(a) Any two corners are at distance at least $\kappa_\theta$ times the
+diagonal, so the diagonal is at most $2\rho/\kappa_\theta$ and every corner
+lies within $\rho+2\rho/\kappa_\theta$ of $o$. (b) By
+Lemma~\ref{op:formulaF} and subadditivity of the distance to a lattice,
+$d(Q)\le\sum_i d_\sigma(P_\sigma(q_i))$. On the plug $|P_\sigma|\le
+\operatorname{tame}(\sigma)$. On $\gamma([\frac12,t_p])$ within $C\rho$ of
+$o$, $|P_\sigma|\le\varpi(D,C)$. On $\gamma([t_q,\frac12])$,
+$P_\sigma(z)=(F_o(z)-F_o(q))+(F_o(q)-F_o(p))$ and
+$F_o(q)-F_o(p)=S_\sigma(q)-e_\sigma A_\sigma$, so
+$d_\sigma(P_\sigma(z))\le\varpi(D,C)+\operatorname{tame}(\sigma)$. (c) The
+same sum, with one corner on $\sigma$ and three on $G$.
+\end{proof}
+
+\begin{theorem}[slow discs]\label{op:slow}
+Given (AI), and Premise~(P) unless $\theta R^2<A$, assume (H) and that
+$\gamma$ has no inscribed $\theta$-rectangle. Let $(D_n)=(\cl
+D(o_n,\rho_n))$ be $C$-slow with $C\ge C_\theta$, and let $\nu_n\to0$. There are
+$n_0$ and $\epsilon_n\to0$, $\eta_n\to0$ such that for all $n\ge n_0$ and
+every plug $\sigma$ in $D_n$ with $\operatorname{tame}(\sigma)\le \nu_n$ there is
+$\tau=(a,b,c)\in\mathsf T(G(D_n))$ with
+\begin{enumerate}
+\item[(i)] $y=y(\tau)$ on the open plug, and $a,b,c$ at distance greater
+than $\rho_n$ from $o_n$; so the rectangle $(y,a,b,c)$ is hung on $\sigma$
+with exactly one corner on it;
+\item[(ii)] $|d_\sigma(\mathsf V(\tau)-S_\sigma(y))-\delta_*|\le\epsilon_n$,
+hence $|d_\sigma(\mathsf V(\tau))-\delta_*|\le\epsilon_n+\nu_n$, where
+$\delta_*=\delta_*(\theta,\gamma)$;
+\item[(iii)] one of $a,b,c$ outside $D(o_n,C\rho_n)$, so the rectangle has
+diameter at least $(C-1)\rho_n$;
+\item[(iv)] one of $a,b,c$, say $z$, with $d_\sigma(F_{o_n}(z)-F_{o_n}(p))\ge\delta_*/3-\epsilon_n$;
+\item[(v)] $y,a,b,c\in D(x,\eta_n)$.
+\end{enumerate}
+Moreover, for every $n$, with no use of (AI) or (P) and whether or not
+$\gamma$ has a $\theta$-rectangle, every rectangle $Q$ hung on a plug $\sigma$
+in $D_n$ that has two or more corners on $\sigma$, or all corners in
+$\cl D(o_n,C\rho_n)$, has
+$d(Q)\le4(\varpi(D_n,C)+\operatorname{tame}(\sigma))$.
+\end{theorem}
+
+\begin{proof}
+The last sentence is Lemma~\ref{op:slowlemma}(a),(b): two corners on the plug
+are two corners in $D_n$. For $e>0$ say that $n$ is \emph{$e$-good} if every
+plug in $D_n$ with $\operatorname{tame}\le \nu_n$ has a triple with (i) to (v)
+for $\epsilon_n=\eta_n=e$; being $e$-good is monotone in $e$. Let $e_n$ be
+the infimum of the $e$ for which $n$ is $e$-good ($+\infty$ if there is
+none). It suffices to show $e_n\to0$: then take $n_0$ with $e_n<\infty$ for
+$n\ge n_0$ and $\epsilon_n=\eta_n=e_n+\frac1n$. Otherwise there are $e>0$,
+infinitely many $n$ and plugs $\sigma_n$ in $D_n$ with
+$\operatorname{tame}(\sigma_n)\le \nu_n$ that have no triple with (i) to (v) for
+$e$. Their sizes tend to $0$ (sizes, above). By Theorem~\ref{op:pinned} (part
+(a) if $\theta R^2<A$, part (b) otherwise), applied to this subsequence, the
+curves $\gamma^{\sigma_n}$ have, for large $n$, rectangles $Q_n$ with a corner
+on the open plug, all corners in $D(x,\eta'_n)$, $\eta'_n\to0$, and
+$d(Q_n)\to\delta_*>0$. For large $n$,
+$4(\varpi(D_n,C)+\nu_n)<\delta_*/2<d(Q_n)$, so by
+Lemma~\ref{op:slowlemma}(b) $Q_n$ has a corner outside $\cl D(o_n,C\rho_n)$,
+and by Lemma~\ref{op:slowlemma}(a) and $C\ge C_\theta$ it does not have two
+corners in $D_n$. The plug and the feet lie in $D_n$, and $G$ meets $D_n$
+only in the feet. So exactly one corner $y$ is on the open plug and the
+other three are on $G$ outside $D_n$, one of them outside
+$\cl D(o_n,C\rho_n)$; this gives (i) and (iii) (the diameter bound because
+$y\in D_n$). Label $Q_n$ with $q_0=y$; by Lemma~\ref{op:formulaF},
+$d(Q_n)=d_\sigma(\mathsf V(\tau)-S_\sigma(y))$, which is within $e$ of
+$\delta_*$ for large $n$, and $d_\sigma$ is $1$-Lipschitz: (ii). By
+Lemma~\ref{op:slowlemma}(c) some $z$ has $d_\sigma(P_\sigma(z))\ge
+(d(Q_n)-\nu_n)/3\ge\delta_*/3-e$ for large $n$: (iv). (v) holds once
+$\eta'_n<e$. So $n$ is $e$-good for large $n$ in the subsequence, a
+contradiction.
+\end{proof}
+
+At slow discs the plug problem is therefore about rectangles with exactly
+one corner on the plug, the other three on $\gamma$ and outside the disc, one
+of them far from the disc; rectangles with two or more corners on a tame plug
+are harmless. The theorem is uniform over the plugs in each disc.
+
+\begin{corollary}[a criterion]\label{op:slowcrit}
+Given (AI), and Premise~(P) unless $\theta R^2<A$, assume (H) and let
+$(D_n)$ be $C$-slow, $C\ge C_\theta$. For a plug $\sigma$ in $D_n$ let
+$\mathrm{Lab}(\sigma)$ be the set of the numbers $d_\sigma(\mathsf V(\tau))$ over
+$\tau\in\mathsf T(G(D_n))$ with $y(\tau)$ on the open plug and one of $a,b,c$
+outside $D(o_n,C\rho_n)$; it depends on the position of $\sigma$ and on
+$A_\sigma$. A limit point of $(\mathrm{Lab}(\sigma_n))$ is a limit of numbers
+$l_n\in\mathrm{Lab}(\sigma_n)$ along a subsequence. Then $\gamma$ inscribes a
+$\theta$-rectangle as soon as
+\begin{enumerate}
+\item[(a)] for one sequence of plugs $\sigma_n$ in $D_n$ with
+$\operatorname{tame}(\sigma_n)\to0$ every limit point is $0$ (for instance,
+$\mathsf L(G(D_n))$ misses $\sigma_n$); or
+\item[(b)] for two such sequences, in the same discs or in another $C$-slow
+sequence, there is no common limit point in $(0,A/2]$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Otherwise Theorem~\ref{op:slow}(ii),(iii) with $\nu_n=\operatorname{tame}(\sigma_n)+\frac1n$
+gives, for all $n\ge n_0$ and for both sequences, numbers
+$l_n\in\mathrm{Lab}(\sigma_n)$ with $l_n\to\delta_*$, and $0<\delta_*\le A/2$.
+\end{proof}
+
+This refines Corollary~\ref{op:weakplug}: the rectangles are replaced by a
+set that depends on $\gamma$ and on the position and enclosed area of the
+plug only. For tame plugs two families have disjoint sets of limit points
+only if they cross differently labelled parts of one fixed locus.
+
+\begin{corollary}[the wall]\label{op:wall}
+Given (AI), and Premise~(P) unless $\theta R^2<A$, assume (H) and that
+$\gamma$ has no inscribed $\theta$-rectangle, and let $(D_n)$ be $C$-slow,
+$C\ge C_\theta$. Let $\epsilon>0$ and
+$\mathsf W_n^\sigma(\epsilon)$ be the set of the points $y(\tau)\in D_n$,
+$\tau\in\mathsf T(G(D_n))$, with $|d_\sigma(\mathsf V(\tau))-\delta_*|\le\epsilon$.
+If $\sigma_n$ are any plugs in $D_n$ whose open arcs miss
+$\mathsf W_n^{\sigma_n}(\epsilon)$, then $\liminf_n\operatorname{tame}(\sigma_n)\ge
+\min(\epsilon,\delta_*/4)$.
+\end{corollary}
+
+\begin{proof}
+The sizes of the plugs tend to $0$. Pass to a subsequence along which
+$\operatorname{tame}(\sigma_n)$ tends to its lower limit, and take the
+rectangles $Q_n$ of Theorem~\ref{op:pinned} for it. If
+$Q_n$ has all corners in $\cl D(o_n,C\rho_n)$, which by
+Lemma~\ref{op:slowlemma}(a) is the case when it has two corners in $D_n$,
+then $\delta_*-o(1)\le4(\varpi(D_n,C)+\operatorname{tame}(\sigma_n))$.
+Otherwise it has one corner $y$ on the open plug and three on $G$, label
+$\mathsf V(\tau)-S_{\sigma_n}(y)$ with $d$ within $o(1)$ of $\delta_*$, while
+$|d_{\sigma_n}(\mathsf V(\tau))-\delta_*|>\epsilon$ because $y\notin
+\mathsf W_n^{\sigma_n}(\epsilon)$; since $d_{\sigma_n}$ is $1$-Lipschitz,
+$\operatorname{tame}(\sigma_n)\ge|S_{\sigma_n}(y)|\ge\epsilon-o(1)$.
+\end{proof}
+
+In words: to cross a slow disc without meeting a fourth corner labelled
+$\delta_*$, an arc must sweep at least $\min(\epsilon,\delta_*/4)$ about the
+centre inside the disc. The removed arc is not a plug in the disc, and it is
+not an arc of small swept area: under the same premises, for a curve without
+$\theta$-rectangle the oscillations of the swept area about $x$ on the two
+sides, inside any disc about $x$, add up to at least $\delta_*/2$
+(Theorem~\ref{op:osc}(c) and Definition~\ref{op:def-Omega}). Also,
+``meets every arc of small swept area'' does not imply ``separates $p$ from
+$q$''. So the argument ``the $\delta_*$-labelled locus meets every plug, hence
+separates the feet, hence meets the removed arc, which gives a rectangle'' is
+void: only plugs of small swept area are known to be met, the removed arc is
+not one of them, and the set to be met depends on the plug through
+$S_\sigma(y)$ and $A_\sigma$.
+
+\subsection{Radially monotone points}
+
+We call $x$ \emph{radially monotone} if there are
+$0<t_-<\frac12<t_+<1$ and $r_0>0$ such that $|\gamma(t)-x|$ is strictly
+increasing on $(0,t_-]$, strictly decreasing on $[t_+,1)$, and at least $r_0$
+on $[t_-,t_+]$. For $r<r_0$ write $p_r=\gamma(b_r)$, $q_r=\gamma(a_r)$ (the
+feet of $\cl D(x,r)$, Lemma~\ref{op:ladder}), $G_r$ for the retained arc and
+$J(r)=\gamma([b_r,1]\cup[0,a_r])$. Then $J(r)$ lies in $\cl D(x,r)$ and
+meets $\partial D(x,r)$ only in $p_r,q_r$, so it is a crosscut of the closed
+disc. The two arcs of $\partial D(x,r)$ between the feet (the \emph{mouths})
+are plugs, and $D(x,r)\setminus J(r)$ has two components, the
+\emph{channels}, Jordan domains each bounded by $J(r)$ and one mouth.
+
+\begin{proposition}[no branch joins the channels]\label{op:nojoin}
+Let $\gamma$ be $C^1$ off $x$, $x$ radially monotone and $\gamma$ without
+inscribed $\theta$-rectangle, $r<r_0$. Then $\mathsf L(G_r)\cap\cl D(x,r)$ is
+a compact set at positive distance from $J(r)$, every connected subset of it
+lies in one channel together with the interior of its mouth, and no branch
+is a crosscut of $\cl D(x,r)$ separating $p_r$ from $q_r$. In particular
+Proposition~\ref{op:firstcross} never applies to $\cl D(x,r)$.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{op:nearJ} gives compactness and the positive distance from
+$\gamma\supset J(r)$. $\cl D(x,r)\setminus J(r)$ is the union of the two
+disjoint relatively open sets formed by a channel and the interior of its
+mouth. A crosscut separating the feet has its ends in different mouths, and
+it is connected and misses $J(r)$.
+\end{proof}
+
+\begin{proposition}[the label along a channel]\label{op:channel}
+Let $x$ be radially monotone, $\gamma$ without inscribed $\theta$-rectangle,
+$r'<r<r_0$, and $B$ a branch of $\mathsf L(G_r)$ that is a simple arc from a
+point $y_1$ of a mouth $s$ of $\cl D(x,r)$ to a point $y_2$ of a mouth $s'$
+of $\cl D(x,r')$, with all other points in the open annulus
+$r'<|y-x|<r$, and let $\tau_1,\tau_2\in\mathsf T(G_r)$ be the triples of its
+path at $y_1$ and $y_2$. Let
+\[
+l_1=\mathsf V_r(\tau_1)-S(x;s\text{ from }p_r\text{ to }y_1),\qquad
+l_2=\mathsf V_{r'}(\tau_2)-S(x;s'\text{ from }p_{r'}\text{ to }y_2)
+\]
+be the labels of the two hung rectangles, each read from its own foot, with
+$\mathsf V_r$, $\mathsf V_{r'}$ the labels of $G_r$, $G_{r'}$ for $o=x$. Then
+$|l_2-l_1|\le\pi r^2$.
+\end{proposition}
+
+\begin{proof}
+$G_r\subset G_{r'}$, and $\mathsf V_{r'}=\mathsf V_r-(F(p_{r'})-F(p_r))$ on
+$\mathsf T(G_r)$. With Proposition~\ref{op:follow}, $l_2-l_1=S(x;K)$ for the
+closed curve $K$ made of $s$ from $p_r$ to $y_1$, $B$ from $y_1$ to $y_2$,
+$s'$ from $y_2$ to $p_{r'}$, and $\gamma$ from $p_{r'}$ back to $p_r$. $B$
+misses $\gamma$ (no $\theta$-rectangle) and meets the two circles only in
+$y_1,y_2$; $\gamma$ meets each circle only in the two feet, and the arcs of
+the mouths used do not contain $q_r$, $q_{r'}$; the piece of $\gamma$ from
+$p_{r'}$ to $p_r$ meets the circles only in these feet. So $K$ is a Jordan
+curve in $\cl D(x,r)$, and $|S(x;K)|\le\pi r^2$.
+\end{proof}
+
+The proposition does not assume that $B$ stays in one channel, and its proof
+does not use it. It holds in any case: $B$ is connected and misses $J(r)$, so
+it lies in one channel of $\cl D(x,r)$ together with the interior of its
+mouth. Read from the current foot, the label is thus constant along a branch
+that runs down a channel, up to the area of the disc; read from a fixed foot
+it changes by the area swept by the fourth corner
+(Proposition~\ref{op:follow}), which need not stay bounded as the branch
+winds down a coil. So the pinned value does not prevent a branch from
+accompanying a coil with $d=\delta_*$ at every depth.
+
+\begin{lemma}[slow discs off the centre]\label{op:hairpin}
+Let $x$ be radially monotone and $D=\cl D(o,\rho)$ admissible, $h=|o-x|$,
+$C\rho<h$ and $h+C\rho<r_0$. Let $M$ be the largest number of full turns
+about $x$ (modulus of the net change of the polar angle about $x$, divided by
+$2\pi$) made by a sub-arc of either side of $\gamma$ whose distance from $x$
+stays in $[h-C\rho,h+C\rho]$ (the \emph{band}). Then
+$\varpi(D,C)\le(M+3)\pi(h+C\rho)^2$.
+\end{lemma}
+
+\begin{proof}
+Let $z$ be on $\gamma([\frac12,t_p])$ with $|z-o|\le C\rho$, and $k$ the
+sub-arc of $\gamma$ from $z$ to $p$. Both ends are at distance at most
+$C\rho$ from $o$, so their distances from $x$ lie in the band and are below
+$r_0$; so they lie on $\gamma([t_+,1))$, where the distance from $x$ is
+monotone, and $k$ stays in the band. $F_o(p)-F_o(z)=S(o;k)=S(o;K)-S(o;[p,z])$
+for the closed curve $K$ made of $k$ and the segment from $p$ to $z$, which
+lies in $\cl D(x,h+C\rho)$. For $w$ not on $K$, the winding number of $K$
+about $w$ is the signed number of crossings of $K$ with the ray from $w$
+pointing away from $x$ (after a small rotation of the ray about $w$ if
+needed). That ray lies on a ray from $x$ and meets only the points at
+distance at least $|w-x|$ from $x$, which on $k$ form a sub-arc by
+monotonicity; its signed number of crossings with a ray from $x$ is at most
+$M+1$ in modulus. The segment crosses at most once. So
+$|S(o;K)|\le(M+2)\pi(h+C\rho)^2$, and $|S(o;[p,z])|$, the area of a triangle
+with vertex $o$ and two sides at most $C\rho$, is at most
+$(C\rho)^2/2\le\pi(h+C\rho)^2$. The out-side is the same.
+\end{proof}
+
+\subsection{Two examples}
+
+In both examples the two sides of $\gamma$ near $x$ are the arcs
+$\{x+\sqrt{g(\phi)}\,e^{i\phi}\}$ and $\{x-\sqrt{g(\phi)}\,e^{i\phi}\}$,
+$\phi\ge\phi_0$, of a double spiral with $g$ continuous, positive and
+strictly decreasing to $0$, joined far from $x$ to a Jordan curve satisfying
+(H). For a ladder disc $\cl D(x,r)$ and $\phi_r$ defined by $g(\phi_r)=r^2$,
+each side sweeps about $x$ the area $\frac12\int_{\phi_{Cr}}^{\phi_r}g\,d\phi$
+between its first entries into $\cl D(x,Cr)$ and $\cl D(x,r)$, and the swept
+area is monotone along the side; so this integral is $\varpi(\cl D(x,r),C)$.
+
+\begin{example}[slow ladder discs]\label{op:exslow}
+Let $g(\phi)=1/(\phi\log\phi)$, $\phi_0=3$. Then $\int^\infty g\,d\phi=\infty$
+($\log\log\phi$ is a primitive), and every sequence of ladder discs
+$\cl D(x,r_n)$, $r_n\to0$, is $C$-slow for every $C$: $u\log u$ is increasing,
+and $(\phi_r/C^2)\log(\phi_r/C^2)\le\phi_r\log\phi_r/C^2=(Cr)^{-2}$ gives
+$\phi_{Cr}\ge\phi_r/C^2$, so
+\[
+\varpi(\cl D(x,r),C)=\tfrac12\log\frac{\log\phi_r}{\log\phi_{Cr}}\le
+\tfrac12\log\frac{\log\phi_r}{\log\phi_r-2\log C}\to0\qquad(r\to0).
+\]
+So slow ladder discs occur at points where the area integral diverges. The
+example carries no new case. Each side is a monotone spiral in the sense of
+\cite{pF}, with $g$ strictly decreasing and $\int^\infty g\,d\phi=\infty$. So
+the curve has squares near $x$ by \cite[Theorem~M]{pF}, and rectangles of
+every shape whose acute diagonal angle exceeds
+$\epsilon_0=2\arctan(2\sqrt3-\sqrt{10})$ near $x$ by the last sentence of
+\cite[the theorem ``rectangles on monotone spirals'']{pF}; that theorem does
+not give the thinner shapes from divergence of the area integral. For those
+the statement that applies is \cite[the theorem ``rectangles of every shape
+on flat spirals'']{pF}: for $\frac\pi2\le\chi<\pi$ and
+$Q=\cot^2\frac\chi4$, a strictly decreasing spiral for which the angle
+$L$ over which $g$ falls by the factor $Q$,
+$g(\phi+L)=g(\phi)/Q$, tends to infinity has rectangles of diagonal
+angle $\chi$ near its centre. Here
+$(\phi+L)\log(\phi+L)=Q\,\phi\log\phi$, and for bounded $L$
+the quotient of the two sides tends to $1/Q<1$; so $L\to\infty$ for
+every $Q>1$, and since every rectangle has a diagonal angle in
+$[\frac\pi2,\pi)$ the curve has rectangles of every shape near $x$. The
+hypothesis of Theorem~\ref{op:slow} is therefore false here at every angle.
+\end{example}
+
+\begin{example}[no slow ladder disc]\label{op:expower}
+Let $g(\phi)=\phi^{-2\alpha}$ with $0<\alpha\le\frac12$, so that
+$\phi_r=r^{-1/\alpha}$. For $C>1$,
+\[
+\varpi(\cl D(x,r),C)=\tfrac12\int_{\phi_{Cr}}^{\phi_r}\phi^{-2\alpha}d\phi=
+\begin{cases}\log C,&\alpha=\frac12,\\[2pt]
+\dfrac{r^{-(1-2\alpha)/\alpha}\big(1-C^{-(1-2\alpha)/\alpha}\big)}{2(1-2\alpha)}\to\infty,&\alpha<\frac12,\end{cases}
+\]
+so no sequence of ladder discs is $C$-slow, and Theorem~\ref{op:slow} says
+nothing at the ladder discs. Here too squares near $x$ exist by
+\cite[Theorem~M]{pF}, since $\int^\infty\phi^{-2\alpha}d\phi=\infty$.
+\end{example}
+
+At the bead arc of \cite{pH} closed along its axis, existence is likewise
+already known (Remark~\ref{op:companions}(1)): the chord on the axis creates
+no small rectangles of nearly square shape near $x$.
+
+%======================================================================
+\section{Closed sets of bad points}\label{op:K}
+
+Lemma~\ref{op:hung} and Remark~\ref{op:Bremarks}(2) do not need the
+singular part of the curve to be one point. This section replaces the plug
+at $x$ by a finite system of plugs over the sub-arcs of a fine partition
+that meet a closed nowhere dense set $K$. Except for Proposition~\ref{op:Kpinned}, which applies
+Theorem~\ref{op:pinned}, it uses no sheaf theory, and neither the list (AI)
+nor Premise~(P) of Section~\ref{op:P} directly. Statements
+that use \cite[Theorem~1.3]{ai-rect} for curves that are not smooth are
+given Asano--Ike: they use that theorem as stated there. Premise~(P) is
+needed only where this paper uses \cite[Lemma~4.6]{ai-rect} directly; in
+this section that is only Proposition~\ref{op:Kpinned}, through
+Theorem~\ref{op:pinned}(b) for $\theta R^2\ge A$. The
+section also uses the following statements of \cite{ai-liouville}, as stated
+there: Definition~1.5 (Liouville regular
+arcs), Lemma~2.2 (sub-arcs of Liouville regular arcs are Liouville
+regular), Proposition~2.6 (a concatenation of Liouville regular arcs that is
+a Jordan arc is Liouville regular), Proposition~2.7 (a Jordan curve that is
+a finite cyclic concatenation of Liouville regular arcs is Liouville
+regular) and Corollary~3.5 (rectifiable arcs are Liouville regular). Each
+statement below says which of these it uses. Criteria that show a point not
+to be in the bad set defined below include a strengthened form of the
+radial-tail criterion of Asano and Ike (tails of bounded length, from either
+side, locally) in the companion paper \cite{nVariation}; nothing in this
+section uses it.
+
+Throughout, $\gamma$ is a Jordan curve; $D^-$ and $D^+$ are its inner and
+outer domains. The \emph{bad set} of $\gamma$ is
+\[
+L(\gamma)=\{y\in\gamma:\ \text{no sub-arc of $\gamma$ containing $y$ in its
+relative interior is Liouville regular}\};
+\]
+it is closed. Under (H) every point other than $x$ lies in the relative
+interior of a rectifiable sub-arc, so $L(\gamma)\subset\{x\}$ by
+\cite[Corollary~3.5]{ai-liouville}. A closed set $K\subset\gamma$ is
+\emph{nowhere dense} in $\gamma$ if it contains no sub-arc of $\gamma$.
+
+\subsection{Plug systems}
+
+\begin{definition}\label{op:plugsys}
+Let $K$ be a closed subset of $\gamma$. A \emph{plug system} $\Sigma$ for
+$(\gamma,K)$ consists of finitely many closed parameter intervals
+$I_1,\dots,I_N$ of $\T$ with pairwise disjoint closures, each of which meets
+$\gamma^{-1}(K)$, whose interiors cover $\gamma^{-1}(K)$, and whose end
+points lie outside $\gamma^{-1}(K)$; and, for each $j$, a rectifiable Jordan
+arc $\sigma_j$ (the \emph{plug}) joining the two end points of
+$\gamma(I_j)$, such that the plugs are pairwise disjoint and meet the
+\emph{retained set} $\gamma_{\rm ret}=\gamma\setminus\bigcup_j\gamma(I_j^\circ)$
+only in their end points. The \emph{plugged curve}
+$\gamma^\Sigma=\gamma_{\rm ret}\cup\sigma_1\cup\dots\cup\sigma_N$ is a
+Jordan curve, parametrised as $\gamma$ on the retained parameters and by any
+homeomorphism $I_j\to\sigma_j$ on $I_j$. Its \emph{size} is
+\[
+\varsigma(\Sigma)=\max_j\sup\{|p-q|:\ p\in\sigma_j\cup\gamma(I_j),\ q\in\gamma(I_j)\}.
+\]
+The \emph{free part} of $\sigma_j$ is $\sigma_j\setminus\gamma$. A
+rectangle inscribed in $\gamma^\Sigma$ is \emph{hung} on $\Sigma$ if it has
+a corner on the free part of some plug.
+\end{definition}
+
+A plug may run over points of the removed arcs $\gamma(I_j)$; what matters
+is its free part. The condition that each $I_j$ meets $\gamma^{-1}(K)$ is
+used in Theorem~\ref{op:Khung}(b); without it a plug system could contain a
+small plug far from $K$. For $K=\{x\}$ under (H) a plug system of small size is one plug
+in the sense of Definition~\ref{op:plug}, and its size and the size defined
+there tend to $0$ together.
+
+Since $\varsigma(\Sigma)$ bounds the distance of every point of
+$\sigma_j\cup\gamma(I_j)$ from every point of $\gamma(I_j)$,
+$\|\gamma^\Sigma-\gamma\|\le\varsigma(\Sigma)$ for the parametrisation
+above.
+
+\begin{theorem}[plug systems exist]\label{op:Kexist}
+Let $K$ be a closed subset of $\gamma$ that is nowhere dense in $\gamma$.
+For every $\epsilon>0$ there is a plug system for $(\gamma,K)$ of size less
+than $\epsilon$, whose plugs lie in $D^-$ except for their end points (or
+all in $D^+$), each consisting of two straight segments and one
+real-analytic arc.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (accessible points).} Call $w\in\gamma$ \emph{accessible} if
+$w$ is a nearest point of $\gamma$ to some $z\in D^-$. Accessible points are
+dense in $\gamma$: for $w_0\in\gamma$ and $\delta>0$ take $z\in D^-$ with
+$|z-w_0|<\delta$; a nearest point $w$ of $\gamma$ to $z$ has
+$|w-w_0|<2\delta$. For an accessible $w$ with $z$ as above, the open disc
+$D(z,|z-w|)$ is connected, disjoint from $\gamma$ and contains $z$, so it
+lies in $D^-$. For $u$ in the open segment $(w,z)$ the closed disc
+$\cl D(u,|u-w|)$ is internally tangent to it at $w$, so it lies in
+$D(z,|z-w|)\cup\{w\}$, and $w$ is the unique nearest point of $\gamma$ to
+$u$. Replacing $z$ by the midpoint of $[w,z]$, the \emph{stub} $s_w=[w,z]$
+has $s_w\setminus\{w\}\subset D^-$, and $w$ is the unique nearest point of
+$\gamma$ to each of its other points. Stubs of different accessible points
+are therefore disjoint: a common point other than $w$, $w'$ would have two
+unique nearest points, and $w$ itself is on $\gamma$ while the rest of the
+other stub is in $D^-$.
+
+\emph{Step 2 (cut points).} $\gamma^{-1}(K)$ is closed and nowhere dense in
+$\T$ and the parameters of accessible points are dense; so the accessible
+parameters outside $\gamma^{-1}(K)$ are dense. Fix $\delta>0$. Choose
+parameters $c_1<\dots<c_M$ (cyclically) outside $\gamma^{-1}(K)$ with
+consecutive distances less than $\delta/2$, pairwise disjoint closed arcs
+$V_j$ around $c_j$ of length less than $\delta/4$ and disjoint from
+$\gamma^{-1}(K)$, and accessible parameters $c_j^-<c_j^+$ in $V_j$. The
+closed arcs $[c_j^+,c_{j+1}^-]$ have length less than $\delta$ and pairwise
+disjoint closures; those that meet $\gamma^{-1}(K)$ are the $I_j$
+(renumbered), and all other parameters are retained. Parameters of $K$ lie
+in no $V_j$, hence in the interiors of the $I_j$. The end points are
+accessible and outside $K$.
+
+\emph{Step 3 (plugs).} Let $\phi$ be a Riemann map of the open unit disc onto
+$D^-$, extended to a homeomorphism of the closures (Carath\'eodory). For each
+of the finitely many end points $w$ let $a_w=\phi^{-1}(w)$, on the unit
+circle, and $b_w=\phi^{-1}(s_w)$, an arc in the closed disc that meets the
+circle only in its initial point $a_w$; the arcs $b_w$ are pairwise
+disjoint. For $r<1$ larger than the moduli of the inner ends of all $b_w$
+let $h_w(r)$ be the first point of $b_w$ (from $a_w$) of modulus $r$; the
+initial piece $b_w^r$ of $b_w$ up to $h_w(r)$ lies in $r\le|z|\le1$ and
+meets $|z|=r$ only in $h_w(r)$. As $r\to1$, $h_w(r)\to a_w$: for every point
+$q\ne a_w$ of $b_w$ we have $|q|<1$, so for $r>|q|$ the first hit comes
+before $q$. The intervals $I_j$ correspond to pairwise disjoint closed arcs
+$T_j$ of the unit circle. For $r$ close to $1$ the points $h_w(r)$ are so
+close to the finitely many distinct points $a_w$ that the arcs $C_j$ of
+$|z|=r$ joining $h_w(r)$ to $h_{w'}(r)$ ($w$, $w'$ the two end points of
+$\gamma(I_j)$) within a small neighbourhood of $T_j$ are pairwise disjoint.
+Put
+\[
+\sigma_j=\phi\big(b_w^r\cup C_j\cup b_{w'}^r\big).
+\]
+This is a Jordan arc from $w$ to $w'$: the two stub pieces are disjoint
+(Step~1) and each meets $|z|=r$ only at its end. Different plugs are
+disjoint: their stubs are disjoint, their circular pieces are disjoint, and
+a stub piece meets $|z|=r$ in one point, which belongs to its own plug. A
+plug meets $\gamma$ only in $w$, $w'$. It is rectifiable: two segments and
+the $\phi$-image of an arc of $|z|=r$, on which $\phi$ is real-analytic.
+Every point of $\phi^{-1}(\sigma_j)$ is within $\nu(r)$ of $T_j$, with
+$\nu(r)\to0$ as $r\to1$; so by uniform continuity of $\phi$ every point of
+$\sigma_j$ is within $m(\nu(r))$ of $\gamma(I_j)$, $m$ the modulus of
+continuity of $\phi$; and $\diam\gamma(I_j)\le m_\gamma(\delta)$, $m_\gamma$
+the modulus of continuity of $\gamma$. Hence
+$\varsigma(\Sigma)\le m_\gamma(\delta)+m(\nu(r))$. Choose $\delta$ and then
+$r$. For $D^+$ use nearest points from outside and the exterior Riemann
+map.
+\end{proof}
+
+\begin{remark}\label{op:Kexistrem}
+(1) The only property of $K$ used is that the accessible points outside $K$
+are dense in $\gamma$; length, countability or a Cantor structure of $K$
+play no role. (2) If $K$ contains a sub-arc $B$ of $\gamma$ there is no
+plug system of small size: an interval $I_j$ must contain the whole of
+$\gamma^{-1}(B)$, since its end points are outside $K$, so the size is at
+least $\diam B$.
+\end{remark}
+
+\subsection{Hung squares}
+
+\begin{theorem}[hung squares for a closed set]\label{op:Khung}
+Let $\gamma$ be a Jordan curve and $K$ a closed subset of $\gamma$, nowhere
+dense in $\gamma$, that contains $L(\gamma)$.
+\begin{enumerate}
+\item[(a)] Given \cite[Lemma~2.2, Propositions~2.6 and~2.7,
+Corollary~3.5]{ai-liouville}: for every plug system $\Sigma$ for $(\gamma,K)$
+the plugged curve $\gamma^\Sigma$ is Liouville regular. Given in addition
+\cite[Theorem~1.3]{ai-rect}, it has an inscribed square.
+\end{enumerate}
+Assume in addition that $\gamma$ has no inscribed square. Then, with no
+further premise:
+\begin{enumerate}
+\item[(b)] every inscribed square of every plugged curve $\gamma^\Sigma$ is
+hung on $\Sigma$;
+\item[(c)] there is a function $\eta(\varsigma)\to0$ ($\varsigma\to0$),
+depending on $\gamma$ only, such that every inscribed square $Q$ of a
+plugged curve of size $\varsigma$ has side at most $\eta(\varsigma)$, lies
+in $D(y,\eta(\varsigma))$ for some $y\in K$, and has its four corners on a
+sub-arc of $\gamma^\Sigma$ contained in $D(y,\eta(\varsigma))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) A closed retained arc is disjoint from $K$, hence from $L(\gamma)$, so
+each of its points lies in the relative interior of a Liouville regular
+sub-arc of $\gamma$. By compactness (a Lebesgue number) the retained arc is
+cut into finitely many sub-arcs of Liouville regular arcs, which are
+Liouville regular \cite[Lemma~2.2]{ai-liouville}, and their concatenation,
+a sub-arc of $\gamma$, is Liouville regular
+\cite[Proposition~2.6]{ai-liouville}. The plugs are rectifiable, hence
+Liouville regular \cite[Corollary~3.5]{ai-liouville}. So $\gamma^\Sigma$ is
+a finite cyclic concatenation of Liouville regular arcs and is Liouville
+regular \cite[Proposition~2.7]{ai-liouville}, and it inscribes a square by
+\cite[Theorem~1.3]{ai-rect}. This part does not use that $\gamma$ has no
+square.
+
+(b) A square with no corner on a free part has its four corners on $\gamma$.
+
+(c) Let $\eta_0(\varsigma)$ be the supremum of the sides of the inscribed
+squares of plugged curves $\gamma^\Sigma$, over all closed nowhere dense
+$K\supset L(\gamma)$ and all plug systems for $(\gamma,K)$ of size at most
+$\varsigma$. Let $\Sigma_n$ have sizes $\varsigma_n\to0$ and $Q_n$ be
+squares of $\gamma^{\Sigma_n}$. Every point of $\gamma^{\Sigma_n}$ is within
+$\varsigma_n$ of $\gamma$. If the sides did not tend to $0$, a subsequence of
+the $Q_n$ would converge to a non-degenerate square with corners on
+$\gamma$. So the sides tend to $0$, and $\eta_0(\varsigma)\to0$. By (b) one
+corner of $Q_n$ is on a plug $\sigma_j$; by the definition of the size it
+is within $\varsigma_n$ of each point of $\gamma(I_j)$, which meets $K$; so
+it is within $\varsigma_n$ of a point $y_n$ of $K$, and $Q_n$ lies in
+$D(y_n,\varsigma_n+2\eta_0(\varsigma_n))$. For the sub-arc: a subsequence of
+the $y_n$ converges to a point $y=\gamma(t_y)$ of $K$, and then all corners
+of $Q_n$ converge to $y$. Since $\|\gamma^{\Sigma_n}-\gamma\|\le\varsigma_n$,
+Lemma~\ref{op:shrink} puts their parameters in intervals $N_n\ni t_y$ of
+length tending to $0$, and $\gamma^{\Sigma_n}(N_n)$ has diameter tending to
+$0$ by uniform convergence and equicontinuity. As in the proof of
+Lemma~\ref{op:hung} this gives the function $\eta$.
+\end{proof}
+
+If moreover every closed sub-arc of $\gamma$ disjoint from $K$ is
+rectifiable, then every plugged curve is rectifiable, and in (a) the
+statements of \cite{ai-liouville} and \cite[Theorem~1.3]{ai-rect} may be
+replaced by \cite[Corollary~1.4]{ai-rect}.
+
+\begin{proposition}[the positive form]\label{op:Kpos}
+Given \cite[Lemma~2.2, Propositions~2.6 and~2.7, Corollary~3.5]{ai-liouville}
+and \cite[Theorem~1.3]{ai-rect}, let $\gamma$ be a Jordan curve and $K$ a
+closed subset of $\gamma$, nowhere dense in $\gamma$, that contains
+$L(\gamma)$. Suppose there are $\eta>0$ and plug systems $\Sigma_n$ for
+$(\gamma,K)$ of sizes tending to $0$ such that no inscribed square of
+$\gamma^{\Sigma_n}$ of side less than $\eta$ is hung on $\Sigma_n$. Then
+$\gamma$ inscribes a square.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{op:Khung}(a), $\gamma^{\Sigma_n}$ has an inscribed square
+$Q_n$. If some $Q_n$ is not hung, it is a square of $\gamma$. Otherwise
+every $Q_n$ has side at least $\eta$, and a subsequence converges to a
+square of $\gamma$ of side at least $\eta$, since
+$\|\gamma^{\Sigma_n}-\gamma\|\le\varsigma(\Sigma_n)\to0$.
+\end{proof}
+
+\begin{proposition}[pinned hung rectangles for plug systems]\label{op:Kpinned}
+Let $\gamma$ be a Jordan curve of measure zero, $K$ a closed subset of
+$\gamma$, nowhere dense in $\gamma$, that contains $L(\gamma)$, and
+$0<\theta<\pi$, and suppose that $\gamma$ has no inscribed
+$\theta$-rectangle. Assume \cite[Lemma~2.2, Proposition~2.6, Proposition~2.7,
+Corollary~3.5]{ai-liouville}, the list (AI), and either $\theta R^2<A$ or
+Premise~(P), that is, the hypotheses of Theorem~\ref{op:pinned}(a)
+or~(b). Then for every sequence of plug systems $\Sigma_n$ for $(\gamma,K)$
+of sizes $\varsigma_n\to0$ there are, for large $n$, inscribed
+$\theta$-rectangles $Q_n$ of $\gamma^{\Sigma_n}$ hung on $\Sigma_n$, whose
+half-diagonals tend to $0$, which lie within a distance tending to $0$ of
+$K$, and with $d(Q_n)\to\delta_*(\theta,\gamma)>0$ ($d$ computed with any
+Liouville primitives of the $\gamma^{\Sigma_n}$).
+\end{proposition}
+
+\begin{proof}
+The plugged curves are Liouville regular (Theorem~\ref{op:Khung}(a), which
+uses only the statements of \cite{ai-liouville} for this), of measure zero
+($\gamma$ has measure zero and the plugs are rectifiable), and converge
+uniformly to $\gamma$, since $\|\gamma^{\Sigma_n}-\gamma\|\le\varsigma_n$;
+their areas converge to $A$ by Lemma~\ref{op:area}. Theorem~\ref{op:pinned}
+(its first part, (a) or (b)) gives $\theta$-rectangles $Q_n$ of
+$\gamma^{\Sigma_n}$ with $d(Q_n)\to\delta_*$. A rectangle of
+$\gamma^{\Sigma_n}$ that is not hung has its four corners on $\gamma$ and is
+excluded. If the half-diagonals did not tend to $0$, a subsequence would
+converge to a non-degenerate $\theta$-rectangle whose corners, limits of
+points within $\varsigma_n$ of $\gamma$, lie on $\gamma$; excluded. One
+corner lies on a plug $\sigma_j$ of $\Sigma_n$, within $\varsigma_n$ of
+$\gamma(I_j)$, which meets $K$.
+\end{proof}
+
+The first half of Theorem~\ref{op:pinned} is already stated for every Jordan
+curve of measure zero. The proposition extends its second half, the hung
+rectangles, from curves with (H) to curves whose bad set lies in a closed
+nowhere dense set: it needs only plug systems, which Theorem~\ref{op:Kexist} supplies for every
+closed nowhere dense $K$ containing the bad set, and not one bad point; the
+premises are those of Theorem~\ref{op:pinned} together with the statements of
+\cite{ai-liouville} named in the proposition. If every closed sub-arc of
+$\gamma$ disjoint from $K$ is rectifiable, the plugged curves are rectifiable
+and the statements of \cite{ai-liouville} are not needed (Liouville
+regularity then follows as in the proof of Theorem~\ref{op:pinned}), and
+$d(Q_n)$ is computed with the swept area.
+
+\begin{proposition}[splitting]\label{op:Ksplit}
+Let $\gamma$ be a Jordan curve without inscribed square and $K$ a closed
+subset of $\gamma$, nowhere dense in $\gamma$, that contains $L(\gamma)$. Let
+$K=K_1\cup K_2$ with $K_1$, $K_2$ closed and disjoint, and let $\Sigma$ be a
+plug system for $(\gamma,K_2)$ whose closed intervals $I_j$ do not meet
+$\gamma^{-1}(K_1)$.
+\begin{enumerate}
+\item[(a)] Given \cite[Lemma~2.2, Proposition~2.6, Corollary~3.5]{ai-liouville}:
+$L(\gamma^\Sigma)\subset K_1$, and $\gamma^\Sigma$ agrees with $\gamma$ near
+$K_1$.
+\item[(b)] With no premise: either $\gamma^\Sigma$ has no inscribed square
+(a square-free curve whose bad set lies in $K_1$ and which agrees with
+$\gamma$ near $K_1$), or every inscribed square of $\gamma^\Sigma$ is hung on
+$\Sigma$; in the second case, along plug systems of this kind of sizes
+tending to $0$, these squares have sides tending to $0$ and lie within a
+distance tending to $0$ of $K_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The closed intervals avoid $\gamma^{-1}(K_1)$, so a neighbourhood of
+$K_1$ in $\gamma$ is retained. A point of $\gamma^\Sigma$ on the free part of
+a plug is interior to a rectifiable arc, which is Liouville regular
+\cite[Corollary~3.5]{ai-liouville}. A retained point not in $K_1$ is not in
+$K_2$ either (the parameters of $K_2$ lie in the interiors of the $I_j$), so
+not in $L(\gamma)$, and is interior to a Liouville regular sub-arc of
+$\gamma$; near a cut point $\gamma^\Sigma$ is a rectifiable arc (a piece of
+the plug) followed by a Liouville regular arc (a piece of the retained arc),
+which is Liouville regular by \cite[Lemma~2.2 and
+Proposition~2.6]{ai-liouville}. (b) The dichotomy is trivial: a square of
+$\gamma^\Sigma$ that is not hung is a square of $\gamma$. The last claim
+follows as in the proof of Theorem~\ref{op:Khung}(c), with $K_2$ in place of
+$K$: one corner is on a plug whose interval meets $\gamma^{-1}(K_2)$.
+\end{proof}
+
+Plug systems of this kind and of arbitrarily small size exist: in
+Step~2 of the proof of Theorem~\ref{op:Kexist}, applied to $K_2$, the
+intervals have length less than $\delta$, so for $\delta$ less than the
+distance between $\gamma^{-1}(K_1)$ and $\gamma^{-1}(K_2)$ those that meet
+$\gamma^{-1}(K_2)$ do not meet $\gamma^{-1}(K_1)$.
+
+\begin{remark}[countably many bad points do not reduce to one]\label{op:Kcount}
+A positive answer to Problem~\ref{op:onebad} (or to Problem~\ref{op:missing})
+at isolated bad points would not settle square-free curves with countably
+many bad points. Proposition~\ref{op:Ksplit} with $K_1=\{x\}$, $x$ an
+isolated point of $L(\gamma)$, says only this: either some plugging of the
+rest of the bad set leaves a square-free curve with the one bad point $x$,
+or every such plugging has squares, all hung on the plugs over $K_2$. A
+one-bad-point theorem, applied to $\gamma^\Sigma$, gives a square of
+$\gamma^\Sigma$, and that square may be hung on those plugs; it need not be
+a square of $\gamma$. With $K_2=\{x\}$: either $\gamma$ plugged at $x$ is a
+square-free curve with one bad point fewer, or every plug at $x$ carries hung
+squares, while the rest of the bad set is untouched. We see no way to make an
+induction out of this: a limit of square-free curves need not be square-free
+in any controlled way, and a decreasing sequence of closed sets containing
+the bad set has no reason to end at a point. So this argument does not reduce
+countable bad sets to one point.
+\end{remark}
+
+\begin{remark}[what this adds]\label{op:Krem}
+For $K=\{x\}$ under (H), Theorem~\ref{op:Khung} is
+Lemma~\ref{op:hung} and Remark~\ref{op:Bremarks}(2), with plugs that are
+not required to lie in a disc about $x$. For a general closed nowhere dense
+$K$ the hypothesis is only that $K$ contains the bad set; nothing is assumed
+about the curve near $K$, nor about the number of points of $K$. By
+Theorem~\ref{op:Kexist} the theorem always has content: a square-free Jordan
+curve whose bad set is nowhere dense has, for every $\epsilon>0$, plug systems
+of size less than $\epsilon$, and all their squares are hung, small and near
+$K$. In the form of Proposition~\ref{op:Kpos}: any mechanism that excludes
+small hung squares along one sequence of plug systems of sizes tending to
+$0$ proves that $\gamma$ has a square. This is a restatement in the sense of
+Remark~\ref{op:Bremarks}(2), not a reduction, and it does not answer
+Problem~\ref{op:onebad}: it does not exclude that the squares of all plugged
+curves are hung. Theorem~\ref{op:pinned} extends
+(Proposition~\ref{op:Kpinned}); the results of Sections~\ref{op:P}
+and~\ref{op:Q} that use the one point $x$ (the primitive $F$ about $x$, the pairing of the two
+sides, the anatomy of a hung square, the discs about $x$) are not extended
+here. If the bad set contains an arc of $\gamma$ there is no plug system of
+small size (Remark~\ref{op:Kexistrem}(2)), and this section gives nothing.
+\end{remark}
+
+%======================================================================
+\section{Near-square rectangles of a square-free curve}\label{op:C}
+
+\begin{lemma}\label{op:noshrink}
+Assume (H). Let $c_j$ be rectifiable Jordan curves converging uniformly to
+$\gamma$ such that the functions $t\mapsto S(0;c_j|_{[1/2,t]})$ converge
+uniformly on every compact subset of $(0,1)$. Let $Q_j$ be rectangles, of any
+angles, inscribed in $c_j$, whose corners converge to one point $y\ne x$. Then
+$d(Q_j)\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $y=\gamma(t_y)$, $0<t_y<1$. By Lemma~\ref{op:shrink} the corner
+parameters lie in an interval $N_j\ni t_y$ of length tending to $0$, inside
+a compact $K\subset(0,1)$ for large $j$. With $\alpha$, $\beta$ over
+sub-intervals of $N_j$, $U(\alpha,\beta)$ is the sum of two increments of
+$g_j(t)=S(0;c_j|_{[1/2,t]})$ over sub-intervals of $N_j$. The $g_j$ converge
+uniformly on $K$ to a continuous function $g$, so
+$|g_j(t)-g_j(s)|\le2\|g_j-g\|_K+|g(t)-g(s)|$ tends to $0$ uniformly for
+$s,t\in N_j$.
+\end{proof}
+
+Such sequences exist: the plugged curves $\gamma^{r_j}$, $r_j\to0$, of
+Lemma~\ref{op:ladder} (on $[a_{r_j},b_{r_j}]$ their functions coincide with
+$t\mapsto\frac12\int_{1/2}^t\gamma\times d\gamma$, which is continuous on
+$(0,1)$ by (H)), and the smooth curves $\gamma_j$ in the proof of
+Theorem~\ref{op:thmB}, whose functions differ from those of $\gamma^{r_j}$ on
+$[0,1]$ by amounts that tend to $0$ (Lemma~\ref{op:approx}). The curve $\gamma$ itself is not such a sequence
+unless it is rectifiable, and $d(Q)$ is defined only for rectifiable
+curves.
+
+\begin{proposition}\label{op:propC}
+Let $\gamma$ be a Jordan curve without an inscribed square, and $c_k$ Jordan
+curves converging uniformly to $\gamma$.
+\begin{enumerate}
+\item[(a)] For every $\epsilon>0$ there are $\delta>0$ and $k_0$ such that
+for $k\ge k_0$ and $|\theta-\frac\pi2|\le\delta$ every $\theta$-rectangle
+inscribed in $c_k$ has half-diagonal $<\epsilon$.
+\item[(b)] Assume moreover (H), that the $c_k$ are rectifiable, and that
+the functions $t\mapsto S(0;c_k|_{[1/2,t]})$ converge uniformly on compact
+subsets of $(0,1)$. For every $\eta>0$ and $\kappa>0$ there are $\delta>0$ and
+$k_0$ such that for $k\ge k_0$ and $|\theta-\frac\pi2|\le\delta$ every
+$\theta$-rectangle $P$ inscribed in $c_k$ with $d(P)\ge\kappa$ has its four
+corners in the open disc $D(x,\eta)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Otherwise there is $\epsilon>0$ for which no $\delta$ and $k_0$ serve;
+taking $\delta=1/j$ and $k_0=j$ gives $k_j\to\infty$, $\theta_j\to\frac\pi2$
+and $\theta_j$-rectangles inscribed in $c_{k_j}$ with half-diagonal at least
+$\epsilon$. The curves $c_k$ lie in a bounded set, so the centres $m_j$ and
+the vectors $e_j$ of these rectangles are bounded, and along a subsequence
+$m_j\to m$, $e_j\to e$ with $|e|\ge\epsilon$. The corners
+$m_j\pm e_j$, $m_j\pm\rho_{\theta_j}e_j$ converge to $m\pm e$,
+$m\pm\rho_{\pi/2}e$, the corners of a square. Each is a limit of points
+$c_{k_j}(t_j)$, and $|c_{k_j}(t_j)-\gamma(t_j)|\le\|c_{k_j}-\gamma\|\to0$, so
+it lies on the compact set $\gamma$: an inscribed square of $\gamma$.
+
+(b) Otherwise there are, in the same way, $k_j\to\infty$,
+$\theta_j\to\frac\pi2$ and $\theta_j$-rectangles $P_j$ inscribed in $c_{k_j}$
+with $d(P_j)\ge\kappa$ and a corner at distance at least $\eta$ from $x$. By
+(a) their half-diagonals tend to $0$, so along a subsequence the four corners
+converge to one point $y$, which lies on $\gamma$ and has $|y-x|\ge\eta$.
+Lemma~\ref{op:noshrink}, applied to the sequence $(c_{k_j})$, gives
+$d(P_j)\to0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[no rectangles at a regular point]\label{op:regular}
+Let $\gamma$ be $C^1$ off $x$ and $0<t_y<1$. There is an open interval
+$I\ni t_y$ such that no rectangle has all four corners on $\gamma(I)$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be the unit tangent at $t_y$ and $I$ an interval on which
+$\gamma'(t)$ makes an angle less than $\frac\pi8$ with $u$. For $s<t$ in
+$I$, $\gamma(t)-\gamma(s)=\int_s^t\gamma'$ lies in the convex cone of these
+directions, so every chord of $\gamma(I)$ lies on a line making an angle less
+than $\frac\pi8$ with $u$, and two chords make an angle less than
+$\frac\pi4$. Two adjacent sides of a rectangle are perpendicular chords.
+\end{proof}
+
+\begin{corollary}\label{op:corD}
+Let $\gamma$ be $C^1$ off $x$ and without an inscribed square. Assume that
+there are $\eta>0$ and $\delta_0>0$ such that for no $\theta$ with
+$|\theta-\frac\pi2|\le\delta_0$ does $\gamma$ inscribe a $\theta$-rectangle
+with all four corners in $D(x,\eta)$. Then there is $\delta>0$ such that
+$\gamma$ inscribes no $\theta$-rectangle with $|\theta-\frac\pi2|\le\delta$.
+\end{corollary}
+
+\begin{proof}
+Otherwise there are $\theta_j\to\frac\pi2$ and $\theta_j$-rectangles $P_j$
+inscribed in $\gamma$. By Proposition~\ref{op:propC}(a) for the constant
+sequence, their half-diagonals tend to $0$, and along a subsequence the
+corners converge to a point $y=\gamma(t_y)$ of $\gamma$. If $y=x$, then for
+large $j$ all corners lie in $D(x,\eta)$ and $|\theta_j-\frac\pi2|\le\delta_0$,
+which is excluded. If $y\ne x$, the corner parameters tend to $t_y$
+(Lemma~\ref{op:shrink}) and eventually lie in the interval $I$ of
+Lemma~\ref{op:regular}, which is excluded.
+\end{proof}
+
+\begin{remark}[relation to the companion papers]\label{op:companions}
+(1) The arc of \cite{pH} is $C^1$ off one end point $x$, not Liouville
+regular there, and has no inscribed square near $x$. So squares need not
+exist near a singular point, and Theorems~\ref{op:thmA} and~\ref{op:thmB}
+cannot be localised at $x$. A closed curve through that arc with no square at
+all would be a curve as in Corollary~\ref{op:corD}; it would satisfy the
+hypothesis of the corollary if, near $x$, the arc also had no rectangles of
+nearly square shape for an interval of angles. \cite[the theorem on
+rectangles on the arc and the remark on closing the arc]{pH} shows that it
+has none, from some bead on, for an interval of angles about $\frac\pi2$, and
+that the arc continued through $x$ along its axis and closed far away
+satisfies the hypothesis of Corollary~\ref{op:corD}; but that curve inscribes
+a square, because the chord on the axis is a plug that creates no small
+rectangles of these shapes near $x$, so by \cite[Corollary~1.4]{ai-rect} the
+rectangles of the plugged curves cannot shrink and converge to rectangles of
+the curve.
+
+(2) Criteria for Liouville regularity, which exclude bad points, are in
+\cite{nVariation}: for instance, Jordan curves of finite $2$-variation are
+Liouville regular \cite[the theorem on curves whose coordinates have finite
+$p$- and $q$-variation]{nVariation}, and so inscribe every rectangle by
+\cite[Theorem~1.3]{ai-rect}.
+
+(3) Spirals are the model of a singular point. For monotone spirals whose
+swept area about the centre is infinite, \cite{pF} proves the existence of
+squares in every neighbourhood of the centre; under a differentiability
+hypothesis stated there, these are the monotone spirals that are not
+Liouville regular.
+\end{remark}
+
+%======================================================================
+\section{The spectral function of an arbitrary Jordan curve}\label{op:E}
+
+Greene and Lobb define two invariants $l_1(c,\theta)$, $l_2(c,\theta)$ for a
+smooth Jordan curve $c$ \cite[Theorem~1.1]{gl-graphs} ($l=l_2$ in
+Section~\ref{op:setting}). They note that it is not clear how to assign a
+spectral invariant to a Jordan curve with no regularity hypothesis
+\cite[Section~3.4]{gl-graphs}. We use three of their statements.
+\begin{itemize}
+\item \cite[Definition~3.4]{gl-graphs}: for smooth Jordan curves $c,c'$ of
+equal area, $d(c,c')$ is the infimum of
+$\int_0^1(\sup h_t-\inf h_t)\,dt$ (supremum and infimum over the plane) over
+smooth bounded functions $h_t$, $0\le t\le1$, identically $0$ for $t$ near
+$0$ and $1$, whose time-one flow carries $c$ to $c'$.
+\item \cite[Corollary~3.7]{gl-graphs}: for such $c,c'$, $i=1,2$ and
+$0<\theta<\pi$, $|l_i(c,\theta)-l_i(c',\theta)|\le4\,d(c,c')$.
+\item \cite[Proposition~3.3]{gl-graphs}: along a smooth family $c_r$,
+$0\le r\le1$, of smooth Jordan curves (of any areas), $r\mapsto
+l_i(c_r,\theta)$ is continuous.
+\end{itemize}
+We also use the scaling $l_i(sc,\theta)=s^2l_i(c,\theta)$ for $s>0$, which
+Greene and Lobb use in the proof of \cite[Proposition~3.3]{gl-graphs}.
+
+\begin{lemma}[cut-off]\label{op:cutoff}
+Let $h_s$, $0\le s\le s_1$, be a smooth family of smooth functions on the
+plane, each vanishing outside one compact set, with flow $f_s$, and let
+$C_s=f_s(C_0)$ for a compact curve $C_0$. For every $\epsilon>0$ there are smooth
+bounded functions $k_s$ whose flow also carries $C_0$ to $C_s$ for every $s$,
+with $\sup k_s-\inf k_s\le\max_{C_s}h_s-\min_{C_s}h_s+\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Choose smooth functions $m(s)<\min_{C_s}h_s$ and $M(s)>\max_{C_s}h_s$ within
+$\epsilon/4$ of them, and a smooth family of non-decreasing functions
+$\chi_s:\R\to[m(s)-\epsilon/4,M(s)+\epsilon/4]$ with $\chi_s(z)=z$ on
+$[m(s),M(s)]$. Put $k_s=\chi_s\circ h_s$. It equals $h_s$ on the open set
+$\{m(s)<h_s<M(s)\}\supset C_s$. For $p\in C_0$ the path $s\mapsto f_s(p)$
+stays in $C_s$, where the Hamiltonian vector fields of $k_s$ and $h_s$ agree,
+so it is also the integral curve of $k_s$ through $p$ (uniqueness of
+integral curves). The functions $k_s$ are bounded and constant outside the
+compact set, so their flow is defined for all times.
+\end{proof}
+
+\begin{corollary}\label{op:corE}
+Let $\gamma$ be a Jordan curve and $A=A(\gamma)$.
+\begin{enumerate}
+\item[(a)] There are smooth Jordan curves $c_n$ of area $A$ converging
+uniformly to $\gamma$. For every such sequence and $i=1,2$ the functions
+$l_i(c_n,\cdot)$ converge uniformly on $[0,\pi]$, and the limit
+$\Lambda_i(\gamma,\cdot)$ does not depend on the sequence. For smooth
+$\gamma$, $\Lambda_i(\gamma,\cdot)=l_i(\gamma,\cdot)$.
+\item[(b)] If $\gamma$ has measure zero, then for every sequence of smooth
+Jordan curves $c_n$ converging uniformly to $\gamma$, of any areas,
+$l_i(c_n,\cdot)/A(c_n)\to\Lambda_i(\gamma,\cdot)/A$ uniformly.
+\item[(c)] If Jordan curves $g_j$ of measure zero converge uniformly to a
+Jordan curve $\gamma$ of measure zero, then
+$\Lambda_i(g_j,\cdot)/A(g_j)\to\Lambda_i(\gamma,\cdot)/A(\gamma)$
+uniformly.
+\end{enumerate}
+\end{corollary}
+
+This is a corollary of the work of Asano and Ike and of Greene and Lobb:
+the Cauchy property is the argument of step~(a) of the proof of
+\cite[Proposition~5.1]{ai-rect}, a proposition
+which is stated for an arbitrary Jordan limit (see also
+\cite[Remark~5.4]{ai-rect}); the planar estimate is the inequality obtained
+in step~(d) of the proof of \cite[Lemma~5.3]{ai-rect}, whose essential part
+Asano and Ike credit to Guillermou; the transfer to $l_i$ is
+\cite[Corollary~3.7 and Proposition~3.3]{gl-graphs}. Our part is the
+observation that these fit, and Lemma~\ref{op:cutoff}. For a curve of
+positive measure $\Lambda_i$ is the \emph{inner} invariant: it is canonical
+among approximants of area $A$, the area of the open inner domain;
+approximants from outside have areas tending to $A$ plus the measure of
+$\gamma$ and are not covered.
+
+\begin{proof}
+We may assume that $0$ lies in the inner domain $D$. Let $\psi$ be the
+Riemann map of the unit disc onto $D$ with $\psi(0)=0$, extended to a
+homeomorphism of the closures (Carath\'eodory).
+
+\emph{Existence.} The curves $u\mapsto\psi(re^{2\pi iu})$ converge uniformly
+to $\psi|_{\partial}$ as $r\to1$, and their areas increase to $A$. The flow
+$(\rho,\varphi)\mapsto(\sqrt{\rho^2+2s},\varphi)$ in polar coordinates about
+$0$ adds $2\pi s$ to the enclosed area \cite[proof of Lemma~5.3,
+step~(b)]{ai-rect} and moves points by at most $\sqrt{2s}$. Applying it with
+$2\pi s$ equal to $A$ minus the area of the level curve gives smooth curves of area $A$ converging uniformly to
+$\psi|_\partial=\gamma\circ h$ for a homeomorphism $h$ of $\T$; reparametrise
+by $h^{-1}$.
+
+\emph{Estimate.} We follow step~(a) of the proof of \cite[Proposition~5.1]{ai-rect},
+written there for area $\pi$; nothing in it depends on that value. It gives a
+number $L'$ depending only on $\psi$ (their $L_\psi+2.1/2$) with the following
+property. Fix $a\in(0,1)$, let $D_a\subset D$ be the image under $\psi$ of a
+concentric disc with $\Area(D_a)=a^2A$, and let $E_a$ be $\partial D_a$
+moved by the flow above to area $A$. There is $N(a)$ such that for $n\ge N(a)$
+the curve $c_n$ encloses $\cl{D_a}$, and there is a conformal map $\phi_n$
+of an annulus $q<|z|<1$ onto the region between $\partial D_a$ and $c_n$,
+smooth up to the boundary, normalised as there, such that along every circle
+$|z|=u$ the argument of $\phi_n$ oscillates by at most $2\pi L'$. Let
+$C_u=\phi_n(\{|z|=u\})$ and $C'_u$ the curve $C_u$ moved by the flow above to
+area $A$; so $C'_q=E_a$, $C'_1=c_n$, and $u\mapsto C'_u$ is a smooth family of
+smooth Jordan curves. Step~(d) of the proof of \cite[Lemma~5.3]{ai-rect}
+gives, for $q<u_0<u_1<1$, smooth functions $h_s$ (extended to the plane by a
+cut-off there, so of compact support) whose flow carries $C'_{u_0}$ to
+$C'_{u_0+s}$, $0\le s\le u_1-u_0$, with
+\[
+\int_0^{u_1-u_0}\Big(\max_{C'_{u_0+s}}h_s-\min_{C'_{u_0+s}}h_s\Big)\,ds\le(L'+1)\big(A(C_{u_1})-A(C_{u_0})\big)\le(L'+1)\,A\,(1-a^2).
+\]
+By Lemma~\ref{op:cutoff} and a reparametrisation of time,
+$d(C'_{u_0},C'_{u_1})\le(L'+1)A(1-a^2)$, and by
+\cite[Corollary~3.7]{gl-graphs}
+$|l_i(C'_{u_0},\theta)-l_i(C'_{u_1},\theta)|\le4(L'+1)A(1-a^2)$ for
+$0<\theta<\pi$. Letting $u_0\to q$ and $u_1\to1$, by
+\cite[Proposition~3.3]{gl-graphs},
+\[
+|l_i(c_n,\theta)-l_i(E_a,\theta)|\le4(L'+1)\,A\,(1-a^2)\qquad(n\ge N(a)),
+\]
+also for $\theta=0,\pi$, where both invariants equal $0$, respectively $A$,
+by definition.
+
+\emph{Conclusion of (a).} For $n,m\ge N(a)$,
+$|l_i(c_n,\theta)-l_i(c_m,\theta)|\le8(L'+1)A(1-a^2)$, uniformly in $\theta$;
+as $a\to1$ the sequence is uniformly Cauchy. Two such sequences interlaced
+form a third, so the limit does not depend on the sequence. For smooth
+$\gamma$ take the constant sequence.
+
+(b) By Lemma~\ref{op:area}, $A(c_n)\to A$. With
+$s_n=\sqrt{A/A(c_n)}\to1$ the curves $s_nc_n$ have area $A$ and converge
+uniformly to $\gamma$, and $l_i(c_n,\cdot)/A(c_n)=l_i(s_nc_n,\cdot)/A$ by
+scaling; apply (a).
+
+(c) By (a) and (b) for $g_j$ choose a smooth Jordan curve $w_j$ with
+$\|w_j-g_j\|<1/j$ and
+$|l_i(w_j,\cdot)/A(w_j)-\Lambda_i(g_j,\cdot)/A(g_j)|<1/j$ on $[0,\pi]$. Then
+$w_j\to\gamma$ uniformly; apply (b) for $\gamma$.
+\end{proof}
+
+\begin{remark}\label{op:Eremark}
+Uniform limits keep the properties of Fact~\ref{op:GL}(i) and (ii): for a
+Jordan curve of measure zero, $\Lambda_2(\gamma,\cdot)$ is non-decreasing,
+$R(\gamma)^2$-Lipschitz and subadditive, from $0$ to $A$. Spectrality is not
+inherited. Corollary~\ref{op:corE} gives existence, uniqueness and continuity
+of the limit, and no positivity: it does not say whether
+$\Lambda_2(\gamma,\frac\pi2)<A$. Nothing in this paper uses such an
+inequality.
+\end{remark}
+
+%======================================================================
+\section{Open problems}\label{op:open}
+
+\begin{problem}\label{op:S5}
+Is $\Lambda_2(\gamma,\frac\pi2)<A(\gamma)$ for every Jordan curve $\gamma$ of
+measure zero?
+\end{problem}
+
+For $A>\frac\pi2R^2$ the answer is yes, by the Lipschitz bound from $0$. In
+general the properties of Remark~\ref{op:Eremark} do not decide it: the
+function $\theta\mapsto\min(R^2\theta,A)$ is non-decreasing,
+$R^2$-Lipschitz, subadditive, runs from $0$ to $A$, and equals $A$ at
+$\frac\pi2$ when $A\le\frac\pi2R^2$. For Jordan curves of measure zero, Asano
+and Ike state that the critical
+value $a(\theta,\gamma)$ of their limit sheaf lies strictly between $0$ and the
+area (\cite[Lemma~4.8]{ai-rect}; see Premise~(P) in Section~\ref{op:P}); a positive answer would follow if that value
+were identified with $\Lambda_1$ or $\Lambda_2$, and we found no such
+statement in the sources. A positive answer would give a positive lower
+bound for $A(\gamma_k)-l(\gamma_k,\frac\pi2)$ along approximants of equal
+area that does not involve the diameter; in the proof of
+Theorem~\ref{op:thmA}(a) the diameter enters only through such a bound.
+
+What the problem was wanted for is now available without it, on the sheaf
+side: hung squares on plugged curves with $d(Q)$ bounded below independently
+of the plug, and the pinning of that value, are
+Theorems~\ref{op:pinned} and~\ref{op:bigsquare}, with $\delta_*(\frac\pi2,\gamma)$
+in place of $A-\Lambda_2(\gamma,\frac\pi2)$; they are given (AI), and
+given Premise~(P) when $A\le\frac\pi2R^2$. What is pinned there is $d(Q)$,
+not a signed action. What remains open is the problem
+itself, that is, the relation between $a(\theta,\gamma)$ and the invariants
+of Greene and Lobb, and continuity of $a(\theta,\cdot)$
+(Proposition~\ref{op:nonasym} gives only stability of the critical set). A
+lower bound $a(\theta,\gamma)\ge A-(\pi-\theta)R^2$ would make
+Theorem~\ref{op:osc} contain Theorem~\ref{op:thmA}; we do not know it.
+
+\begin{problem}[one bad point]\label{op:onebad}
+Does every Jordan curve that is Liouville regular off one point inscribe a
+square? For a curve satisfying (H) without a square,
+Remark~\ref{op:Bremarks}(2) says what $x$ would have to do: every short
+segment closing off $x$ creates squares, all with a corner on the segment;
+and Remark~\ref{op:portrait} adds, given (AI) and, unless $A>\frac\pi2R^2$,
+Premise~(P), that for every sequence of plugs shrinking to $x$ some of these
+squares have $d(Q)$ tending to the one number $\delta_*(\frac\pi2,\gamma)$.
+The plug side does not need one point either: for a closed nowhere dense set
+containing the bad set, plug systems exist and all their squares are hung
+(Section~\ref{op:K}). The sheaf side does not use that the bad set is one point. Let $\gamma$ be a
+Jordan curve of measure zero and $B$ the closed set of points of $\gamma$
+that have no neighbourhood in $\gamma$ on which the primitives of some
+approximating sequence converge uniformly. The proofs of
+Proposition~\ref{op:diag} and Theorem~\ref{op:osc}(a) put the diagonal part
+of $S_c$, $c\notin\pi\Z$, over $\{(z,z):z\in B\}$ and, under the premises of
+Theorem~\ref{op:osc}, $a(\theta,\gamma)$, for a curve without
+$\theta$-rectangle, in the union of the sets
+$\mathsf D_z=\mathsf A(z)-\mathsf A(z)$, $z\in B$. We do not claim that the
+rectangles of Theorem~\ref{op:pinned} accumulate only at $B$ for arbitrary
+regular approximating curves: a small coil of the approximating curve at a
+point outside $B$ can carry them.
+\end{problem}
+
+The problem remains open after Section~\ref{op:Q}. That section says where
+the pinned value sits at slow discs (Theorem~\ref{op:slow}): on the fourth
+corners of rectangles with three corners on the retained arc. But the pinned
+value does not obstruct a branch of this fourth-corner locus that runs down a
+coil: read from the current foot, the label is carried along such a branch
+up to the area of the disc (Proposition~\ref{op:channel}). What is missing is
+not a statement about plugs. It is a sign statement about the coil: an
+inequality between its pitches (the drop of $|\cdot-x|^2$ per turn) at the
+four places where the corners of such a rectangle lie, which would push the
+fourth corner across a strand of the removed arc and so produce a
+$\theta$-rectangle of $\gamma$. When the pitch is a convex function of the
+level $|\cdot-x|^2$, such a statement appears provable, from a computation
+to first order; we have not written out a proof, and the second-order terms
+are not estimated. Such a proof would use neither the pinned value nor
+plugs, and would be an existence theorem of the kind of those of \cite{pF},
+which already cover Examples~\ref{op:exslow} and~\ref{op:expower}. For coils
+whose pitch has no such sign, and
+for coils that are not radially monotone, the statement is open; for
+monotone spirals it is of the same nature as the question of \cite{pF}
+whether divergence of the area integral alone gives rectangles of every
+shape.
+
+\begin{problem}[a missing value]\label{op:missing}
+Let $\gamma$ satisfy (H). Is there a sequence of plugs of sizes tending to $0$
+whose hung squares $Q$ satisfy $\liminf|d(Q)-\delta_*(\frac\pi2,\gamma)|>0$?
+By Corollary~\ref{op:weakplug} a positive answer gives a square of $\gamma$
+(given (AI) and, unless $A>\frac\pi2R^2$, Premise~(P), under which
+$\delta_*(\frac\pi2,\gamma)$ is defined). At slow discs
+Corollary~\ref{op:slowcrit} reduces the question to the fourth-corner locus
+of the retained arc and its labels along the plug, which depend on $\gamma$
+and on the position and the enclosed area of the plug only.
+\end{problem}
+
+\begin{problem}[closing the bead arc]\label{op:closing}
+The arc of \cite{pH} has no inscribed square near its end point. What must a
+Jordan curve through this arc look like away from the arc if it has no
+inscribed square? If the curve satisfies (H) at the end point $x$ of the arc,
+then by Theorem~\ref{op:thmB} it must satisfy
+$A-\frac\pi2R^2\le2\Omega$; by Remark~\ref{op:Bremarks}(2) the squares of
+its plugged curves shrink to $x$; and by Proposition~\ref{op:propC}(a) its
+inscribed rectangles of nearly square shape are small. Closed along its axis
+the arc inscribes a square (Remark~\ref{op:companions}(1)); a square-free
+closing would need, by Theorem~\ref{op:pinned} (given (AI) and, unless
+$A>\frac\pi2R^2$, Premise~(P)), hung squares with
+$d(Q)\to\delta_*(\frac\pi2,\gamma)$ on every plug sequence at $x$.
+\end{problem}
+
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057}
+(2024; version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598}
+(2026; version~3).
+\bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square
+pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179}
+(2024; version~2).
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, \emph{Square pegs between two
+graphs}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798} (2024;
+version~1); to appear in Comment.\ Math.\ Helv.
+\bibitem{gl-measure} J.~E.~Greene and A.~Lobb, \emph{Jordan curves inscribe a
+positive measure of rectangles}, preprint,
+\href{https://arxiv.org/abs/2604.17116}{arXiv:2604.17116} (2026; version~1).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{nVariation} O.~Paloviita, \emph{Inscribed rectangles in curves of
+finite $2$-variation}, this collection, \href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
+\bibitem{pF} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, this collection, \href{https://doi.org/10.5281/zenodo.24784987}{doi:10.5281/zenodo.24784987}.
+\bibitem{pH} O.~Paloviita, \emph{A non-regular arc with no inscribed square},
+this collection, \href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke-survey}).
+\end{thebibliography}}
+\end{document}

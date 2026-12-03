@@ -1,0 +1,113 @@
+refladder: referee's exact recheck of moonshot-ladders-size.md; validation first
+validation: ptseg2 (3,4) to (0,0)-(10,0) = 16: PASS
+validation: ptseg2 (-3,4) to (0,0)-(10,0) = 25 (end point): PASS
+validation: ptseg2 (1,1) to (0,0)-(4,3) = 1/25 (oblique): PASS
+validation: segseg2 (0,0)-(1,0) and (3,4)-(3,9) = 20: PASS
+validation: NEGATIVE segseg2 of crossing segments = 0: PASS
+validation: NEGATIVE segseg2 of touching segments (T) = 0: PASS
+validation: width^2 of the 3-4-5 triangle = 144/25: PASS
+validation: width^2 of the 2x2 square with an interior point = 4: PASS
+validation: NEGATIVE width^2 of collinear points = 0: PASS
+validation: dist2_hull: (3,1) to the 2x2 square = 1; (5,6) = 9 + 16; NEGATIVE an inside point = 0: PASS
+validation: dist2_hull of a degenerate set (a segment): (1,3) to (0,0),(1,0),(2,0) = 9: PASS
+validation: simple: the 2x2 square; NEGATIVE the bow-tie 0,0;1,1;1,0;0,1; NEGATIVE a spike folded back on its side: PASS
+validation: inside: (1,1) in the 2x2 square; NEGATIVE (3,1) outside; NEGATIVE (2,1) on the boundary is undecided: PASS
+validation: NEGATIVE fat: three sides of the 2x2 square from (2,0) round to (0,0): equality in all three criteria, not fat: PASS
+validation: NEGATIVE fat: one side (a segment) and two sides are not fat: PASS
+validation: fat: the 2x2 square from (3/2,0) all the way round to (1/2,0) (d = 1, w = 2, E^2 = 25/4, F^2 = 5): PASS
+validation: the trapezoid (13,13,13,3): three sides 13, closing side 3, diagonals^2 = 208 = 13^2 + 13*3: PASS
+validation: fat: the arc x4 x3 x2 x1 of that trapezoid (closing pair; jt:trap, jt:fatlem): PASS
+validation: triangle 13-14-15: 3 candidate squares, all verified from the definition, all cyclic, side^2 = 4769856/113569, 7056/169, 705600/17161: PASS
+validation: NEGATIVE verify_square: a rectangle 2 x 1 on the triangle's base line is refused; a square off the polygon is refused: PASS
+validation: verify_square: the 2x2 square itself is a cyclic square of side^2 4: PASS
+validation: obtuse triangle 0,0;10,0;1,2 (note, section 4, (I2)): exactly one inscribed square, side^2 = 25/9, two corners on the long side: PASS
+validation: common21b: n = 21, simple, positively oriented (refvscale A1): PASS
+validation: common21b: |v5 v10|^2 = 40009/250000 (refvscale A2): PASS
+validation: common21b: the door pair (v5, v10) is fat (laddercert validation; arc v5..v10): PASS
+validation: NEGATIVE common21b: the frontier pair (v4, v8) is not fat (refvscale B2): PASS
+validation: common21b: 15 squares, no family, all verified from the definition, all cyclic (refvscale A3): PASS
+validation: common21b: S^2 = 3480690298185805256297/8783945709097395380 (refvscale A4): PASS
+validation: common21b: o = (10,10) is inside and r_o^2 = 4913/50 (refvscale B0): PASS
+validation: common21b: exactly two squares have a marking in the box, one each (refvscale C): PASS
+validation: common21b: least side^2 of the other 13 = 123370290233070018112/7841267846701359845 (refvscale C): PASS
+validation: NEGATIVE common21b (M = 4): no marking in the box is certified in a top component; every chain found passes the recheck: PASS
+validation: (information) common21b, M = 4: 42 of 60 markings certified in a top component; squares with all four: 0
+validation: NEGATIVE cell test: the coarse top cell of the 2x2 square (M = 2: D = 2 = width) is refused: PASS
+validation: NEGATIVE cell test: cells on one side in the forward order, on neighbouring pieces and on the diagonal are refused: PASS
+validation: cell test: the fine top cell of the 2x2 square (M = 8) is certified: PASS
+validation: chain: the pair (3/2,0) -> (1/2,0) of the 2x2 square (fat, checked above) is joined to a top cell; the chain passes the recheck: PASS
+validation: NEGATIVE chain: the pair (2,0) -> (0,0) (three sides, not fat) is not certified: PASS
+validation: NEGATIVE recheck: a chain that does not start at the pair, and a chain that does not end at the top, are refused: PASS
+validation: rho_upper: triangle 13-14-15 (rho = 4): rho <= 401/100 proved: PASS
+validation: NEGATIVE rho_upper: rho <= 399/100 is not proved (refuted or undecided): PASS
+validation: the incentre (6,4) of 13-14-15 is inside with dist^2 = 16: PASS
+validation: gmid_lower: right triangle 3-4-5 (rho = 1, g_mid = 2/3): g_mid^2 >= (66/100)^2 proved: PASS
+validation: NEGATIVE gmid_lower: g_mid^2 >= (7/10)^2 is not proved: PASS
+validation: gmid_lower: dumbbell (rho = 2, g_mid = 1): g_mid^2 >= (99/100)^2 proved: PASS
+validation: NEGATIVE gmid_lower: dumbbell, g_mid^2 >= (101/100)^2 is not proved: PASS
+validation: reachm^2 of (1,0), (1,2) on the 2x2 square = 2; of the corridor pair (5,3/2), (5,5/2) of the dumbbell = 25 + 4 (m = (5,2), the far corners of the rooms): PASS
+validation: b3: dumbbell, tau = 9/10, no box: verified (the corridor walls are at distance 1): PASS
+validation: NEGATIVE b3: dumbbell, tau = 6/5, no box: not verified (the corridor pair, chord 1: both arcs run round a 4 x 4 room): PASS
+validation: b3: common21b, tau = 39/10, the box of jt:c21: (B3) verified (refereed: refvscale B): PASS
+validation: NEGATIVE b3: common21b, tau = 39/10, without the box: not verified (the door pair has no confined arc): PASS
+validation: b3: 4x4 square, tau = 1, no box: verified (pairs closer than 1 are on one side or on adjacent sides): PASS
+validation: weak_b2: 4x4 square, H = v1 v2 v3 v0, tau = 4: no frontier pair shorter than 4 is fat (they lie on at most two sides): PASS
+validation: NEGATIVE weak_b2: common21b, H = v5..v10, tau = 1: not verified (the frontier pair (v5, v10) is fat, chord 0.40): PASS
+validation: all PASS
+
+== H. horn_m4_G2_T5
+H1 the file equals the vertex list printed in the note (section 3.2): true
+H1 n = 42, simple (exact, own test): true, positively oriented: true
+H2 proposed interior point o = (155269/1024, -3212915/1024): inside (exact): Some(true); dist(o, J)^2 = 608118364536460777351622169/2732208683574895837184 ; dist = 471.777392562 (display)
+H2 rho >= rho_lo = 471.777392561 (rho_lo^2 <= dist(o, J)^2 exactly: true)
+H2 rho <= 471.782110335 = rho_lo (1 + 1/100000) PROVED by the quadtree (965 cells)
+H2 RESULT (independent of enclose_rho): rho in [471.777392561, 471.782110335];  the note / gapmid: [471.774930742, 471.779648491]; the two enclosures overlap: true
+H3 proposed pair: a on side 4 at t = 3683032457631233/4503599627370496, b on side 36 at t = 0 (exact dyadic parameters)
+H3   a = (43.256864, 276.491003), b = (0.000000, 237.842697) (display); |a - b|^2 = 3364.847869874, |a - b| = 58.007308763 (display)
+H3   reachm(a, b)^2 >= rho_hi^2 exactly (so the pair is midpoint-admissible): true
+H3 RESULT: g_mid <= |a - b| < 58.007310;  |a - b|^2 < 3365 = (58.0086..)^2 exactly: true;  the note / gapmid: g_mid <= 58.007308763
+H4 g_mid^2 >= 3358 PROVED by this program (1139 cells; uses only rho >= rho_lo)
+H4 arithmetic on gapmid's printed bound: 3358 < (57.949301454)^2 exactly: true
+H4 g_mid < (2/sqrt5) rho, i.e. 5 g_hi^2 < 4 rho_lo^2: true
+H4 g_mid < 0.123 rho, i.e. g_hi^2 < (123/1000)^2 rho_lo^2: true
+H5 candidate list (doorways::exact::inscribed_squares): 3209 squares, 30 sliding families (completeness is not used)
+H5 verified from the definition (corners on the polygon, a square): 3209 of 3209; cyclic: 1959  (the note: 3209 squares, 1959 cyclic)
+H5 the largest verified square: side^2 = 406716892493039473553873232413143179293825410368418807721/22582613370785747252963490373193852880401349854404, side 4243.840038 (display), cyclic true; side^2 >= (4243.84)^2 exactly: true
+H5 corners at the parameters (display) [16.981938194050656, 18.15910170049188, 19.123050033753234, 20.932141950749717]
+H5 the conjecture S >= min(sqrt2 rho, g_mid) on this polygon: side^2 > 2 rho_hi^2 >= min^2 exactly: true
+H5 S > 73 g_mid, i.e. side^2 > 73^2 g_hi^2 exactly: true
+H6 squares of the list with side^2 = 236602003367336015876614936048928463261569856/187136659364955886242461715570768015241489: indices [3206]
+H6 corner 0: (-5786946729532644566935069/41961516035110908914999, 21365803847246342010468/432592948815576380567)
+H6 corner 1: (-6899594356751172986786317/41961516035110908914999, 11117512551900924745548/432592948815576380567)
+H6 corner 2: (-5905510101102667512089077/41961516035110908914999, -353081543135450716836/432592948815576380567)
+H6 corner 3: (-4792862473884139092237829/41961516035110908914999, 9895209752209966548084/432592948815576380567)
+H6 corner parameters along the polygon (side + t, exact): 727556909114054198620/432592948815576380567 ; 786420924944047237444/432592948815576380567 ; 33738051149071524344595/865185897631152761134 ; 33908666044641920462529/865185897631152761134
+H6 display: parameters [1.6818510590754618, 1.81792358635812, 38.99514687126209, 39.19234714468024], side 35.557381597
+H6 verified from the definition: a square with its four corners on the polygon: true; cyclic: true; no corner at a vertex: true
+H6 side^2 < 3358: true;  side^2 < 3358 (g_mid^2 lower bound proved by this program): true;  100 side^2 < 62^2 g_lo^2 /100, i.e. side < 0.62 g_lo: true
+H7 cells: M = 8 pieces per side
+H7 112896 cells; certified fat 57705; TOP cells certified 336 of 336; certified cells joined to a TOP cell by edges 55500   (laddercert, other test, corner contacts allowed: 54995, 336, 52983)
+H7 marking 0: p at 1.6819, q at 39.1923 (display); chord^2 = side^2: true; fat by the exact definition: true; chain of 36 certified cells to a TOP cell, recheck (cells re-certified, edge contacts, exact fat at every cell centre, start contains the pair, end is TOP): true
+H7   sides (p, q) visited: [(1, 39), (1, 40), (1, 41), (0, 41)]
+H7 marking 1: p at 1.8179, q at 1.6819 (display); chord^2 = side^2: true; fat by the exact definition: true; chain of 1 certified cells to a TOP cell, recheck (cells re-certified, edge contacts, exact fat at every cell centre, start contains the pair, end is TOP): true
+H7   sides (p, q) visited: [(1, 1)]
+H7 marking 2: p at 38.9951, q at 1.8179 (display); chord^2 = side^2: true; fat by the exact definition: true; chain of 297 certified cells to a TOP cell, recheck (cells re-certified, edge contacts, exact fat at every cell centre, start contains the pair, end is TOP): true
+H7   sides (p, q) visited: [(38, 1), (38, 2), (38, 3), (37, 3), (37, 4), (36, 4), (36, 5), (35, 5), (35, 6), (34, 6), (34, 7), (33, 7), (33, 8), (32, 8), (32, 9), (31, 9), (31, 10), (30, 10), (30, 11), (29, 11), (29, 12), (28, 12), (28, 13), (27, 13), (27, 14), (26, 14), (26, 15), (25, 15), (25, 16), (24, 16), (24, 17), (23, 17), (23, 18), (22, 18), (22, 19), (21, 19), (20, 19), (19, 19)]
+H7 marking 3: p at 39.1923, q at 38.9951 (display); chord^2 = side^2: true; fat by the exact definition: true; chain of 2 certified cells to a TOP cell, recheck (cells re-certified, edge contacts, exact fat at every cell centre, start contains the pair, end is TOP): true
+H7   sides (p, q) visited: [(39, 38)]
+H7 RESULT: all four markings of the square lie in components of the fat set that reach the top: CERTIFIED
+H7 (information) cyclic squares with all four markings certified at the top: 1540 (laddercert: 1255); least side^2 among them equals the square above: true
+
+== W. the weakening of (B2) "no frontier pair SHORTER than tau is fat" on the hub polygon P(100)
+W1 P100: n = 13, simple: true, positively oriented: true
+W1 exact list of squares (library enumeration; its completeness is the one thing taken from the library): 1 squares, 0 sliding families; all verified: true; S^2 = 40003041854348309/40393943718129, S = 31.469394 (display)
+W2 h0 = (-300, -609/797) on side 0, h1 = (2, 305) on side 10, inserted as vertices 1 and 12 of a 15-gon P' (same curve): simple: true
+W2 o = (-470, 330): inside (exact): Some(true); r_o^2 = 73441 (73441.0000 display); tau = 40: 5 tau^2 < 4 r_o^2 (tau < (2/sqrt5) r_o): true
+W3 (B1): H = v'_1 .. v'_12 lies in the open half-plane x - y > -700, which does not contain o: true
+W4 weakened (B2): no frontier pair (h0, z), (z, h1), z in H, with chord < tau is fat: VERIFIED (22 pieces)
+W4 the original (B2) fails, as it must: the frontier pair (h0, h1), chord 429.762 (display) >= tau: fat by the exact definition: true
+W5 (B3) at tau = 40 with the one box I^L = I^R = H: VERIFIED (141 cells)
+W6 S(P100)^2 < tau^2 = 1600 (no inscribed square of side >= tau, the list being complete): true
+W  RESULT: jt:box with (B2) weakened to "no frontier pair of chord < tau is fat" is FALSE: P(100), o, tau = 40 and this box satisfy (B1), the weakened (B2) and (B3), and P(100) has no square of side >= 40
+
+refladder: done

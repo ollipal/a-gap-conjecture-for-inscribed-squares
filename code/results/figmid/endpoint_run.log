@@ -1,0 +1,35 @@
+validation: figmid: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: right triangle 3-4-5: number of inscribed squares: expected 2, got 2: PASS
+validation: right triangle 3-4-5: largest side^2 = 144/49: expected 144/49, got 144/49: PASS
+validation: right triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho 1, g_mid 2/3 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: square 2 x 2 (rho 1, g_mid = 2 = 2 rho, pairs straight across): expected rho 1, g_mid 2 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: dumbbell (rho 2, g_mid = 1, the corridor): expected rho 2, g_mid 1 inside, width < 0.004, pair within g_hi, got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: NEGATIVE reachm^2 of a = (1,0), b = (2,1) on the 2 x 2 square = 1/2 < rho^2 = 1 (not admissible): expected 1/2, got 1/2: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: figmid: 14 of 14 cases PASS
+== figure endpoint: the ENDPOINT gap g of the version-1 11-gon
+polygon (11 vertices): 0,2;7,0;9,4;13,3;18,1;21,6;17,12;12,7;9,6;6,10;1,9
+simple, no two sides parallel, no right angle (exact)
+inscribed squares: 5 (complete list, no family; exact); largest side^2 = 100861/2178 (exact), S in [6.805071, 6.805073] (rounded outwards)
+gapx (eps 1/100000): inradius rho in [4.131183720, 4.131225032]   (PROVED: witness and covering, eps = 1/100000)
+gapx: g <= 2.000000000   PROVED: a = (9.000000, 4.000000) on edge 1, b = (9.000000, 6.000000) on edge 7, reach(a, b) = 9.433981132 >= rho_hi (exact comparison)
+rho in [4.131183, 4.131226] and g in [1.999979, 2.000001] (PROVED by gapx; its 9-decimal output widened by 1e-9, here rounded outwards to 6 decimals)
+red pair (exact): a = (9, 4), b = (9, 6); |a-b|^2 = 4 (exact); reach from a: 89 >= rho_hi^2 (exact): both arcs leave the disc of radius rho about a; realises g
+grey pair (exact): a' = (207/10, 11/2), b' = (103/5, 33/5); |a'-b'|^2 = 61/50 < g_lo^2; reach from a' (short arc a' -> (21,6) -> b') ^2 = 61/50 < rho_lo^2 (exact): NOT admissible
+blue disc: centre (4599189/1000000, 2491221/500000), exact depth^2 = 106666737105681/6250000000000 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 4.131184
+MIDPOINT gap of the same polygon: g_mid in [1.998000, 2.000001] (PROVED, eps 1/1000; rounded outwards), g_mid/rho in [0.483633, 0.484123]; realised at a = (9.0000, 4.0000), b = (9.0000, 6.0000)
+drawn in floating point from the exact data above; label positions chosen in floating point
+  label    a: at (9.850, 4.652), clearance 0.352 cm (label half-size about 0.17 cm)
+  label    b: at (7.850, 5.692), clearance 0.338 cm (label half-size about 0.17 cm)
+  label   a′: at (19.665, 5.777), clearance 0.422 cm (label half-size about 0.17 cm)
+  label   b′: at (21.635, 6.877), clearance 0.426 cm (label half-size about 0.17 cm)
+  label    ρ: at (3.450, 6.913), clearance 0.335 cm (label half-size about 0.17 cm)
+  label    S: at (6.955, 3.697), clearance 0.420 cm (label half-size about 0.17 cm)
+wrote results/figmid/endpoint.svg, .tex, .txt

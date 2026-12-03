@@ -1,0 +1,30 @@
+library: 8 files listed; unparsable 0; duplicates (same vertex list) 0; more than 40 vertices (NOT evaluated) 0; evaluated 8
+eps 1/100 for g and G (second pass eps 1/100000 where a verdict R, W, T, O was undecided; cell caps 2e6 / 6e6, tie certificate 2e6, inradius 2e7; a cap reached = ERROR = undecided), rho-eps 1/100000000; every number below is a PROVED enclosure (printed as decimals) or exact
+# ROW file n squares families cyclic S rho_lo rho_hi g_lo g_hi G_lo G_hi Qbest verdicts[R W T O Q small] (0 fails 1 holds 2 undecided; small: G<=(2/sqrt5)rho 1 yes)
+ROW	results/midsearch/run2/ngon8_2.poly	8	1	0	1	1.296160654	0.916518878	0.916518887	0.907353689	0.916518888	1.812531494	1.830839893	1.618846530	[1, 1, 1, 1, 1, 0]
+ROW	results/roombreak2/r9a.poly	9	1	0	1	2.077535163	1.469037027	1.469037041	1.454346656	1.469037043	2.643900613	2.670606680	2.910390225	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/round2/seeds/best_sup3.poly	32	1	0	1	1.392337256	0.984528938	0.984528948	0.974683649	0.984528949	1.948829460	1.968514606	1.790252813	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/run1/sup3_2.poly	32	3	0	3	1.392400656	0.984573929	0.984573938	0.974728189	0.984573939	1.948858994	1.968544438	1.793894377	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/run2/ngon32_1.poly	32	1	0	1	1.407419828	0.995188171	0.995188181	0.985236289	0.995188182	1.969838945	1.989736308	1.707456155	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/round2/out/srho_best_sup3_3.poly	34	1	0	1	1.392337092	0.984528938	0.984528948	0.974683649	0.984528949	1.947081495	1.966748984	1.790252713	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/round2/out/ratio_best_sup3_1.poly	36	1	0	1	1.392336913	0.984528938	0.984528948	0.974683648	0.984528949	1.949366011	1.969056577	1.790250213	[1, 1, 1, 1, 1, 0]
+ROW	results/midsearch/round2/out/ratio_best_sup3_2.poly	37	1	0	1	1.392336993	0.984528938	0.984528948	0.974683649	0.984528949	1.949366011	1.969056577	1.790250680	[1, 1, 1, 1, 1, 0]
+library: 8 files listed; unparsable 0; duplicates (same vertex list) 0; more than 40 vertices (NOT evaluated) 0; evaluated 8
+not simple 0; enclosure errors (undecided, listed) 0; evaluated 8; with sliding families (S lower bound only, (Q) list incomplete) 0
+  (R) S >= min(sqrt2 rho, G)                    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (W) S >= G/sqrt2                              [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (T) Theorem B                                 [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (O) G >= g                                    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (Q) a lattice cyclic square m-large at rho    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  G <= (2/sqrt5) rho                            [fails PROVED, holds PROVED, undecided] [8, 0, 0]
+  ((Q) 'fails' = no isolated cyclic square is m-large; with no families that is a proved failure of (Q) for this polygon)
+ten smallest lower ends of S/min(sqrt2 rho, G) (decimal rendering of proved bounds):
+  1.000001   G/rho >= 1.799751   results/roombreak2/r9a.poly
+  1.000002   G/rho >= 1.979999   results/midsearch/round2/out/ratio_best_sup3_1.poly
+  1.000002   G/rho >= 1.979999   results/midsearch/round2/out/ratio_best_sup3_2.poly
+  1.000002   G/rho >= 1.979393   results/midsearch/run1/sup3_2.poly
+  1.000002   G/rho >= 1.977678   results/midsearch/round2/out/srho_best_sup3_3.poly
+  1.000002   G/rho >= 1.979454   results/midsearch/round2/seeds/best_sup3.poly
+  1.000006   G/rho >= 1.977626   results/midsearch/run2/ngon8_2.poly
+  1.000008   G/rho >= 1.979363   results/midsearch/run2/ngon32_1.poly
+listed (0):

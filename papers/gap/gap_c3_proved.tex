@@ -1,0 +1,751 @@
+% gap_c3_proved.tex -- paper C, Section 3: where the bound is proved.
+\section{Where the bound is proved}\label{sec:proved}
+
+The bound $S\ge M=\min(\sqrt2\,\rho,\gm)$ of Conjecture~\ref{conj:mid} is
+proved for convex curves and for centrally symmetric curves, from known
+existence theorems and short arguments (Sections~\ref{sec:convex}
+and~\ref{sec:sym}), and with a smaller constant for curves in an annulus
+(Section~\ref{sec:annulus}). For curves with
+$\gm>\frac2{\sqrt5}\rho$ it is a theorem of the companion paper \cite{pB}
+(Section~\ref{sec:noneck}); this is the only one of the classes that is
+defined by the midpoint gap itself, and it contains the curves with
+$\gE>\frac2{\sqrt5}\rho$. By a second theorem of \cite{pB} the bound holds
+more generally for the curves without a \emph{marginal pair}, a class
+defined by the pairs of points at distance at most $\frac2{\sqrt5}\rho$;
+and by a third, the earlier form $S\ge \gE$ holds for the curves with
+$\gE\ge\rho/\sqrt2$. A fourth theorem, the joint theorem of \cite{pG}, gives
+the bound for the curves in which every two points closer than $\gm$ are
+joined by an arc that is thin, or near one of its ends, or near the middle
+of its chord, at the scale $\gm$ (Section~\ref{sec:jointC}); two further
+forms of it, with boxes and with a scale that varies along the curve, give
+the bound whenever they apply at a scale at least $\gm$
+(Section~\ref{sec:boxesC}). For the two
+families of polygons that refute the
+big peg conjecture, which have narrow midpoint necks and small squares, it is
+proved by an exact computation (Section~\ref{sec:hubs}); for one member of
+each family it also follows from the joint theorem, by another exact
+computation (Proposition~\ref{hub:joint}). Throughout, $J$ is a
+Jordan curve with interior $D$, inradius $\rho$ and midpoint gap $\gm$.
+
+\subsection{Convex curves}\label{sec:convex}
+
+\begin{lemma}\label{c:hull}
+The interior $D$ of a Jordan curve $J$ lies in the convex hull of $J$, and
+$J$ is not contained in an open disc of radius $\rho(J)$.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the convex hull. The complement of the compact convex set $K$ is
+connected and unbounded, and it does not meet $J$; so it lies in the
+unbounded component of the complement of $J$. Suppose $J\subset B(z,\rho)$,
+and let $c_0$ be an incentre. Then $B(c_0,\rho)\subset D\subset K\subset
+B(z,\rho)$. If $c_0\ne z$, the points $c_0+\lambda(c_0-z)/|c_0-z|$ with
+$0\le\lambda<\rho$ lie in $B(c_0,\rho)$, hence in $B(z,\rho)$, so
+$|c_0-z|+\lambda<\rho$ for all $\lambda<\rho$, and $c_0=z$ after all. Then
+$J\subset B(c_0,\rho)\subset D$, which is impossible.
+\end{proof}
+
+\begin{theorem}\label{c:convex}
+Let $J$ be a Jordan curve and $K$ its convex hull. Every inscribed square of
+$J$ whose four corners lie on the boundary of $K$ has side at least
+$\sqrt2\,\rho(J)$. In particular, for a convex Jordan curve,
+\[
+S\ \ge\ \sqrt2\,\rho\ \ge\ \min\bigl(\sqrt2\,\rho,\gm\bigr),
+\]
+and every inscribed square has side at least $\sqrt2\,\rho$:
+Conjecture~\ref{conj:mid} holds for convex curves. For the circle
+$S=\sqrt2\,\rho$.
+\end{theorem}
+
+\begin{proof}
+Let the square have centre $o$, side $s$ and corners $v_i=o+w_i$,
+$i=1,\dots,4$, so that $|w_i|=s/\sqrt2$; in coordinates along the sides of the
+square, $w_i=(\pm s/2,\pm s/2)$. Since $v_i$ is a boundary point of the convex
+set $K$, there is a unit vector $n_i$ with
+$K\subset\{x:(x-v_i)\cdot n_i\le0\}$.
+
+First, the vector $n_i$ lies in the closed quadrant that contains $w_i$. The two
+neighbours of $v_i$ in the square are $v_i-2(w_i)_1e_1$ and $v_i-2(w_i)_2e_2$,
+where $(w_i)_1,(w_i)_2$ are the coordinates of $w_i$. They lie in $K$, so
+$(w_i)_1\,(n_i)_1\ge0$ and $(w_i)_2\,(n_i)_2\ge0$.
+
+Next let $p$ be an incentre. By Lemma~\ref{c:hull} the closed disc of radius
+$\rho$ about $p$, which lies in $\cl D$, lies in $K$, and its point
+$p+\rho\,n_i$ gives $(p-v_i)\cdot n_i\le-\rho$. With $q=p-o$,
+\[
+\rho\ \le\ (v_i-p)\cdot n_i\ =\ w_i\cdot n_i-q\cdot n_i\ \le\ \frac{s}{\sqrt2}-q\cdot n_i
+\qquad(i=1,\dots,4).
+\]
+The vector $q$ lies in one of the four closed quadrants, say the one that
+contains $w_k$. As $n_k$ lies in the same closed quadrant, $q\cdot n_k\ge0$, and
+the inequality for $i=k$ gives $\rho\le s/\sqrt2$.
+
+A convex Jordan curve is the boundary of its convex hull, and it has an
+inscribed square by Emch's theorem \cite{emch}; so $S\ge\sqrt2\,\rho$. For
+the circle see Lemma~\ref{mid:basic}(4).
+\end{proof}
+
+\begin{remark}\label{c:convexrem}
+The bound $S\ge\sqrt2\,\rho$ for convex curves has been reported by C.~Boilley
+(2026), as recorded in the research log of the software repository of
+B.~J.~Schulz \cite{schulz}, and the earlier note \cite{conj}
+quotes it in that form. We have not found a published statement of it, or of
+the stronger first statement of Theorem~\ref{c:convex}, which concerns every
+inscribed square with corners on the hull; the argument is elementary and we
+do not claim it is new. A second proof for the largest square, through the
+dichotomy at an incentre, is in \cite[Corollary~\extD{fail:convex}]{pD}. What is added here is the comparison with $\gm$. The ellipse of
+Example~\ref{mid:ellipse} shows that a convex curve may have $\gm<2\rho$,
+and a convex polygon with a sharp corner has $\gm$ small compared with
+$\rho$ (for the triangle with sides $3,4,5$, $\rho=1$ and $\gm\le\frac23$:
+the points at distance $\frac{\sqrt{10}}3$ from the vertex of the smallest
+angle on its two sides form a midpoint-admissible pair). So the convex
+curves are not contained in the class of Theorem~\ref{c:M}.
+\end{remark}
+
+\subsection{Centrally symmetric curves}\label{sec:sym}
+
+\begin{theorem}\label{c:sym}
+Let $J$ be a Jordan curve that is symmetric about a point $o$, that is,
+$2o-x\in J$ for every $x\in J$, and let $m_0=\operatorname{dist}(o,J)$. Then
+\begin{enumerate}
+\item $o$ lies in the interior of $J$, and $m_0>0$; for every $a\in J$ the
+two arcs of $J$ from $a$ to $2o-a$ are exchanged by the symmetry;
+\item $\gm(J)\le2m_0$;
+\item $J$ has an inscribed square with centre $o$ and half-diagonal at least
+$m_0$.
+\end{enumerate}
+Consequently
+\[
+S\ \ge\ \sqrt2\,m_0\ \ge\ \frac{\gm}{\sqrt2} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $o=0$ and $\varsigma(x)=-x$.
+
+(1) The restriction of $\varsigma$ to $J$ is a homeomorphism of a topological
+circle of order two. Such a map, if it is not the identity, has either no
+fixed point, and is then conjugate to the half turn, or exactly two. Its only
+possible fixed point is $0$, so it has none: $0\notin J$, $m_0>0$, and for
+$a\in J$ the two arcs of $J$ from $a$ to $-a$ are exchanged by $\varsigma$.
+Moreover $\varsigma$ maps the bounded component $D$ of the complement of $J$
+onto itself, hence maps $\cl D=D\cup J$, which is a closed topological disc by
+the Schoenflies theorem, into itself. By Brouwer's theorem $\varsigma$ has a
+fixed point in $\cl D$; it is $0$, and $0\notin J$, so $0\in D$.
+
+(2) Let $a\in J$ with $|a|=m_0$. The pair $\{a,-a\}$ has midpoint $0$ and
+distance $2m_0$; we show that it is midpoint-admissible. Let $x_0$ be a point of $J$
+at the largest distance $R$ from $0$. By Lemma~\ref{c:hull}, $D$ lies in the
+convex hull of $J$, hence in the closed disc of radius $R$ about $0$; for an
+incentre $c_0$ the disc $B(c_0,\rho)\subset D$ lies in that closed disc, so
+$|c_0|+\rho\le R$ and $R\ge\rho$. The point $x_0$ lies on one of the two
+closed arcs from $a$ to $-a$, and by (1) the point $-x_0$, which is also at
+distance $R$ from $0$, lies on the other. So each arc contains a point at
+distance $R\ge\rho$ from the midpoint $0$, that is,
+$\reachm(a,-a)\ge\rho$, and $\gm\le|a-(-a)|=2m_0$.
+
+(3) Let $R_0$ be the quarter turn about $0$, $J'=R_0(J)$ and $D'=R_0(D)$, the
+interior of $J'$; then $D$ and $D'$ have the same area and both contain $0$.
+We claim that $J\cap J'\ne\emptyset$. Suppose not. The connected set $J'$
+lies in $D$ or in the unbounded component $E$ of the complement of $J$.
+
+If $J'\subset D$, then $E\cup J$ is connected, unbounded and disjoint from
+$J'$, so it lies in the unbounded component of the complement of $J'$. Hence
+$D'\subset D$, and $D'\cup J'$ is a compact subset of the open set $D$. Then
+$D\setminus(D'\cup J')$ is open and not empty, so the area of $D'$ is less than
+that of $D$, which is false.
+
+If $J'\subset E$, then $J$, which is connected and disjoint from $J'$, lies in
+$D'$ or in the unbounded component of the complement of $J'$. In the first case
+the argument just given, with the two curves exchanged, shows that the area of
+$D$ is less than that of $D'$. In the second case $D\cup J$ is connected,
+disjoint from $J'$, and contains the point $0$ of $D'$, so $D\cup J\subset D'$,
+and $J$ is not in the unbounded component after all.
+
+So there is $x\in J\cap J'$. Then $x\in J$ and $R_0^{-1}x\in J$, and by
+symmetry $-x\in J$ and $-R_0^{-1}x=R_0x\in J$. The points $x,R_0x,-x,-R_0x$
+are the corners of a square with centre $0$ and half-diagonal $|x|\ge m_0$.
+
+Finally the side of that square is $\sqrt2\,|x|\ge\sqrt2\,m_0$, and
+$2m_0\ge\gm$ by (2).
+\end{proof}
+
+That a centrally symmetric curve has an inscribed square centred at the
+centre of symmetry is well known (see Nielsen and Wright~\cite{nw}); the
+short proof is included because we need the bound on its size. What is added
+is (2). The square of (3) need not be large: for a symmetric dumbbell whose
+centre lies in the passage between its two rooms it is a small square in the
+passage, and then (2) says that $\gm\le2m_0$, which is at most the diagonal
+of that square. The inequality $S\ge\sqrt2\,m_0$ gives $S\ge\gm/\sqrt2$ and
+not the bound of Conjecture~\ref{conj:mid}. That bound holds as well, by a
+different argument on the same square (Theorem~\ref{c:symref}).
+
+\begin{lemma}[Two discs]\label{c:twodiscs}
+A Jordan curve $J$ with inradius $\rho$ is not contained in the union of two
+open discs of radius $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $J\subset\Omega=B(z_1,\rho)\cup B(z_2,\rho)$. If $z_1=z_2$, this
+contradicts Lemma~\ref{c:hull}. If the two discs are disjoint, the connected
+set $J$ lies in one of them, again against Lemma~\ref{c:hull}. Otherwise
+$0<|z_1-z_2|<2\rho$, and the midpoint $z$ of $z_1$ and $z_2$ lies in both
+discs. Then $\Omega$ is star-shaped about $z$, and its complement is
+connected and unbounded: for $y\notin\Omega$ the ray from $y$ away from $z$
+stays outside $\Omega$, since a point of $\Omega$ on it would be joined to
+$z$ by a segment inside one of the two discs, and $y$ lies on that segment.
+The complement of $\Omega$ does not meet $J$, so it lies in the unbounded
+component of the complement of $J$; hence $D\subset\Omega$, and
+$B(c_0,\rho)\subset\Omega$ for an incentre $c_0$. Choose coordinates with
+$z_1,z_2$ on the first axis. Then $\Omega$ lies in the strip
+$\{|x_2|<\rho\}$. The points $c_0\pm(0,\lambda)$ with $0\le\lambda<\rho$ lie
+in $B(c_0,\rho)$, hence in the strip, so the second coordinate $v$ of $c_0$
+satisfies $|v|+\lambda<\rho$ for all $\lambda<\rho$, and $v=0$: the incentre
+lies on the axis, $c_0=(u,0)$. The points $q_n=(u,\rho-\frac1n)$ lie in
+$B(c_0,\rho)\subset\Omega$, so infinitely many of them lie in one of the two
+discs, say in $B(z_k,\rho)$, where $z_k=(w,0)$; then
+$(u-w)^2+(\rho-\frac1n)^2<\rho^2$ for infinitely many $n$, and $u=w$. So
+$c_0=z_k$, the disc $B(z_k,\rho)=B(c_0,\rho)$ lies in $D$ and does not meet
+$J$, and $J$ lies in the other disc, against Lemma~\ref{c:hull}.
+\end{proof}
+
+\begin{lemma}[The central square is cyclic]\label{c:symcyc}
+Let $J$ be a Jordan curve symmetric about a point $o$, with a positive
+direction along it, and let $Q$ be an inscribed square of $J$ with centre
+$o$. Then the corners of $Q$ can be named $p_1,\dots,p_4$ so that they
+follow one another in the positive direction along $J$ and in their order
+round the square, with $p_{i+2}=2o-p_i$ (indices modulo $4$). Let $T_i$ be
+the closed arc of $J$ from $p_i$ in the positive direction through
+$p_{i+1}$ and $p_{i+2}$ to $p_{i+3}=p_{i-1}$. Then the symmetry maps $T_i$
+onto $T_{i+2}$, and $T_i\cup T_{i+2}=J$.
+\end{lemma}
+
+\begin{proof}
+Let $o=0$, $\varsigma(x)=-x$, and let the corners be $x,R_0x,-x,-R_0x$ with
+the quarter turn $R_0$ about $0$. By the proof of Theorem~\ref{c:sym}(1) the
+restriction of $\varsigma$ to $J$ is conjugate to the half turn of a circle:
+it preserves the direction along $J$, and the two arcs from $x$ to $-x$ are
+exchanged by $\varsigma$. The corner $R_0x$ lies on one of them and
+$-R_0x=\varsigma(R_0x)$ on the other. So the corners are met along $J$ in
+the order $x,R_0x,-x,-R_0x$ or in the reverse order, which is the cyclic
+order of the square. Name them $p_1,\dots,p_4$ in the positive order along
+$J$; then $p_{i+2}=-p_i$. The map $\varsigma$, preserving the direction,
+maps the arc $T_i$, from $p_i$ through $p_{i+1},p_{i+2}$ to $p_{i+3}$, onto
+the arc from $p_{i+2}$ through $p_{i+3},p_i$ to $p_{i+1}$, which is
+$T_{i+2}$. The arc $T_i$ misses only the open arc from $p_{i-1}$ to $p_i$,
+which lies in $T_{i+2}$; so $T_i\cup T_{i+2}=J$.
+\end{proof}
+
+\begin{theorem}[Centrally symmetric curves]\label{c:symref}
+Let $J$ be a Jordan curve symmetric about a point $o$, and let $Q$ be the
+inscribed square with centre $o$ of Theorem~\ref{c:sym}\textup{(3)}, with
+corners $p_i$ and arcs $T_i$ as in Lemma~\ref{c:symcyc}, and
+$m_i=\frac12(p_i+p_{i-1})$ the midpoints of its sides. Then no arc $T_i$
+lies in the open disc $B(m_i,\rho)$, and the side of $Q$ is at least
+$\min(\sqrt2\,\rho,\gm)$. So
+\[
+S\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gm\bigr):
+\]
+Conjecture~\ref{conj:mid} holds for centrally symmetric Jordan curves.
+\end{theorem}
+
+\begin{proof}
+Let $o=0$. Suppose $T_i\subset B(m_i,\rho)$ for some $i$. By
+Lemma~\ref{c:symcyc}, $T_{i+2}=-T_i\subset B(-m_i,\rho)$, and
+$J=T_i\cup T_{i+2}$ lies in the union of two open discs of radius $\rho$,
+against Lemma~\ref{c:twodiscs}. (Here $-m_i=m_{i+2}$, because
+$p_{i+2}=-p_i$ and $p_{i+1}=-p_{i-1}$.) So no $T_i$ lies in $B(m_i,\rho)$:
+in the terms of \cite{pB}, $Q$ is a cyclic square that is m-large at $\rho$.
+
+Let $s$ be the side of $Q$ and suppose $s<\sqrt2\,\rho$; we show
+$s\ge\gm$. This is \cite[Lemma~\extB{mid:Q}]{pB}; the argument is short and
+we repeat it. Let $G_i$ be the closed arc of $J$ from $p_{i-1}$ in the
+positive direction to $p_i$, so that $T_i$ and $G_i$ are the two arcs of $J$
+between $p_i$ and $p_{i-1}$ and $G_1\cup\dots\cup G_4=J$. If
+$G_i\subset B(m_i,\rho)$ for all four $i$, then, as $|m_i|=\frac s2$,
+\[
+J\subset\bigcup_iB(m_i,\rho)\subset B\bigl(0,\rho+\tfrac s2\bigr),
+\]
+so by Lemma~\ref{c:hull} the disc $B(c_0,\rho)$ about an incentre $c_0$ lies
+in $B(0,\rho+\frac s2)$, which gives $|c_0|\le\frac s2$ as in the proof of
+that lemma. Then $c_0$ lies in the closed square $Q$, whose inscribed disc
+is the closed disc of radius $\frac s2$ about $0$, and every point of a
+closed square of side $s$ is within $s/\sqrt2$ of one of its corners. So a
+corner of $Q$ lies in $B(c_0,\rho)\subset D$, although it lies on $J$. Hence
+$G_i\not\subset B(m_i,\rho)$ for some $i$; as $T_i\not\subset B(m_i,\rho)$
+too, the pair $\{p_i,p_{i-1}\}$ is midpoint-admissible, and
+$s=|p_i-p_{i-1}|\ge\gm$.
+\end{proof}
+
+\begin{remark}\label{c:symall}
+The proof uses of $Q$ only that it is an inscribed square with centre $o$:
+Lemma~\ref{c:symcyc} holds for every such square, and the rest of the proof
+uses only that lemma, Lemma~\ref{c:twodiscs} and Lemma~\ref{c:hull}. So
+\emph{every} inscribed square of $J$ with centre $o$ is m-large at $\rho$
+and has side at least $\min(\sqrt2\,\rho,\gm)$, not only the square of
+Theorem~\ref{c:sym}\textup{(3)}.
+\end{remark}
+
+For the symmetric dumbbell above the theorem says that the small square in
+the passage has side at least $\gm$, where Theorem~\ref{c:sym} gave
+$\gm/\sqrt2$. The statement for the endpoint gap, $S\ge \gE$ for centrally
+symmetric curves (Theorem~\ref{cls:symsharp}), is by
+Proposition~\ref{mid:cons}(1) a consequence of this theorem.
+
+\subsection{Curves in an annulus}\label{sec:annulus}
+
+\begin{proposition}\label{c:annulus}
+Suppose that for some point $o$ and some $r>0$ the Jordan curve $J$ lies in the
+annulus $\{x:r\le|x-o|\le(1+\sqrt2)\,r\}$ and winds once around $o$. Then
+\[
+S\ \ge\ \sqrt2\,r\ \ge\ (2-\sqrt2)\,\rho\ \ge\ (\sqrt2-1)\,\min\bigl(\sqrt2\,\rho,\gm\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The first inequality is the theorem of Matschke \cite[Theorem~1.3]{matschke}.
+By Lemma~\ref{c:hull} the interior of $J$ lies in the convex hull of $J$,
+hence in the closed disc of radius $(1+\sqrt2)\,r$ about $o$; so
+$\rho\le(1+\sqrt2)\,r$, that is,
+$\sqrt2\,r\ge\sqrt2\,\rho/(1+\sqrt2)=(2-\sqrt2)\,\rho$. The last inequality is
+$(2-\sqrt2)\rho=(\sqrt2-1)\sqrt2\,\rho$.
+\end{proof}
+
+So in this class the bound of Conjecture~\ref{conj:mid} holds with the
+constant $\sqrt2-1=0.4142\ldots$ in the place of $1$, and
+Conjecture~\ref{conj:midweak} with the constant $1-1/\sqrt2=0.2928\ldots$
+(since $\gm\le2\rho$). The bound with the constant $1$ is not
+proved for this class. The width $1+\sqrt2$ of the annulus in Matschke's
+theorem cannot be increased \cite{nAnnulus}.
+
+\subsection{Curves with a large midpoint gap, and curves without a marginal pair}\label{sec:noneck}
+
+\begin{definition}[Marginal pairs; \cite{pB}]\label{c:marginal}
+A pair of points $a\ne b$ of $J$ is \emph{marginal} if
+\[
+\reachm(a,b)=\rho\qquad\text{and}\qquad|a-b|\ \le\ \frac2{\sqrt5}\,\rho ;
+\]
+that is, if the two points are at distance at most $\frac2{\sqrt5}\rho$,
+neither of the two arcs of $J$ between them lies in the open disc of radius
+$\rho$ about their midpoint, and one of them lies in the closed disc.
+\end{definition}
+
+A marginal pair is midpoint-admissible, so its points are at least $\gm$
+apart: a curve with $\gm>\frac2{\sqrt5}\rho$ has no marginal pair. The
+pairs are all pairs of points of the curve; the chord need not lie in the
+interior.
+
+\begin{theorem}[\cite{pB}]\label{c:M}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item If $\gm(J)>\frac2{\sqrt5}\,\rho=0.8944\ldots\rho$, then $J$ has an
+inscribed square, with corners in cyclic order along $J$, of side at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr).
+\]
+So Conjecture~\ref{conj:mid} holds for every Jordan curve with
+$\gm>\frac2{\sqrt5}\rho$. In particular, if $J$ has no midpoint neck, that
+is, $\gm(J)=2\rho$, then $S(J)\ge\sqrt2\,\rho$, with equality for the
+circle; and $S(J)\ge\gm(J)$ if
+$\frac2{\sqrt5}\rho<\gm(J)\le\sqrt2\,\rho$.
+\item If $\gE(J)>\frac2{\sqrt5}\,\rho$, in particular if $J$ has no neck,
+$\gE(J)=\rho$, then $\gm(J)>\frac2{\sqrt5}\rho$ and
+$S(J)\ge\min(\sqrt2\,\rho,\gm(J))\ge \gE(J)$.
+\item If $0<\sigma<\rho$ and $\gms{\sigma}(J)\ge\frac2{\sqrt5}\,\sigma$,
+then $J$ has an inscribed square, with corners in cyclic order, of side at
+least $\min(\sqrt2\,\rho,\gms{\sigma}(J))$.
+\item If $0<\sigma<\rho$ and $S(J)<\min(\sqrt2\,\rho,\gms{\sigma}(J))$, then
+$J$ has a special trapezoid of convex type $(x_1,x_2,x_3,x_4)$, in the sense
+of \cite{pB}, whose closing side $b=|x_4-x_1|$ satisfies
+$\gms{\sigma}(J)\le b<\frac2{\sqrt5}\,\sigma$ and for which the arc of $J$
+from $x_1$ through $x_2,x_3$ to $x_4$ lies in the closed disc of radius
+$\sigma$ about the midpoint of $x_1x_4$ and in no smaller one.
+\item If $J$ has no marginal pair, then $J$ has an inscribed square, with
+corners in cyclic order, of side at least $\min(\sqrt2\,\rho,\gm(J))$. So
+Conjecture~\ref{conj:mid} holds for every Jordan curve without a marginal
+pair; this contains \textup{(1)}.
+\item If $\gE(J)\ge\rho/\sqrt2=0.7071\ldots\rho$, then $J$ has a non-local
+inscribed square, with corners in cyclic order, and $S(J)\ge \gE(J)$. So the
+earlier form of the conjecture (Conjecture~\ref{conj:sharp}) holds for
+every Jordan curve with $\gE\ge\rho/\sqrt2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) and (3) are \cite[Theorem~\extB{mid:B}]{pB}; the definition of the
+midpoint gap there is Definition~\ref{def:mid}. The particular cases:
+$\min(\sqrt2\,\rho,2\rho)=\sqrt2\,\rho$, and Lemma~\ref{mid:basic}(4) for
+the circle. (2) By \eqref{mid:geq}, $\gm\ge \gE>\frac2{\sqrt5}\rho$, so (1)
+applies, and $\min(\sqrt2\,\rho,\gm)\ge \gE$ by
+Proposition~\ref{mid:cons}(1); this is
+\cite[Corollary~\extB{mid:endpoint}]{pB}. (4) By
+\cite[Theorem~\extB{mid:C}]{pB}, if $J$ has no special trapezoid of convex
+type for which the arc from the first corner through the second and third
+to the last has midpoint radius exactly $\sigma$, that is, lies in the
+closed disc of radius $\sigma$ about the midpoint of its chord and in no
+smaller one, then $J$ has a square of side at least
+$\min(\sqrt2\,\rho,\gms{\sigma})$. So under the hypothesis of (4) there is
+such a trapezoid. By \cite[Lemma~\extB{mid:A}]{pB} its closing side is
+shorter than $\frac2{\sqrt5}\sigma$. The other arc between $x_1$ and $x_4$
+does not lie in the open disc of radius $\sigma$ about the midpoint,
+because otherwise $J$ would lie in a closed disc of radius $\sigma<\rho$,
+against Lemma~\ref{c:hull}; so the pair $\{x_1,x_4\}$ is midpoint-admissible
+at radius $\sigma$, and $b\ge\gms{\sigma}$. (5) is
+\cite[Corollary~\extB{mid:nomarg}]{pB}, with the remark before the theorem
+for the last statement. (6) is \cite[Corollary~\extB{nb:Rgap}]{pB}, where
+the endpoint gap, the reach and non-local squares are those of
+Appendix~\ref{sec:earlier}.
+\end{proof}
+
+In (6) the conclusion is $S\ge \gE$ and not the bound
+$\min(\sqrt2\,\rho,\gm)$ of Conjecture~\ref{conj:mid}: for
+$\rho/\sqrt2\le \gE\le\frac2{\sqrt5}\rho$ the conjecture itself is proved
+only under the hypothesis of (1) or (5), or for the classes of
+Sections~\ref{sec:convex}, \ref{sec:sym} and~\ref{sec:hubs}. For
+$\gE>\frac2{\sqrt5}\rho$, (2) gives more than (6). We do not know whether
+the constant $1/\sqrt2$ in (6) can be lowered. The hypothesis of (5) is
+weaker than that of (1), and it reaches further than (1) and (3) together:
+a $15$-gon with $\gm<0.39\,\rho$ has no marginal pair, while
+$\gms{\sigma}<\frac2{\sqrt5}\sigma$ for every $\sigma\le\rho$
+(Proposition~\ref{lim:pos}\textup{(1)}, computer-assisted). Marginal pairs do not come from
+fingers and sharp corners only: a thin wall between two rooms gives one
+\cite[Example~\extB{mid:wall}]{pB}. If a curve has no marginal pair, this
+holds with a margin, because the set of marginal pairs is compact; for
+polygons \cite[Remark~\extB{mid:Nrem}]{pB} states a certificate that a
+computation in exact arithmetic can check. Such computations are reported in
+Section~\ref{sec:limits}.
+
+\begin{remark}[Idea of the proof]\label{c:Midea}
+The proof is in \cite{pB}, because it uses the special trapezoids of
+Matschke and the theorems on them proved there. We indicate how it goes. For
+an arc of $J$ from $p$ to $q$, call the largest distance from the midpoint
+of the chord $pq$ to a point of the arc its \emph{midpoint radius}. Let
+$0<\sigma<\rho$. The curve lies in no open disc of radius $\rho$, so of the
+two arcs between two points at most one has midpoint radius below $\sigma$.
+Let $W$ be the set of pairs $(p,q)$ for which the arc from $p$ forward to $q$
+has midpoint radius below $\sigma$. It is open, it contains the pairs that
+are close along the curve, and on its boundary the forward arc has midpoint
+radius exactly $\sigma$. A theorem of \cite{pB}, which extends Matschke's
+theorem on loops of pairs from the region below a loop to a region such as
+$W$, gives the following for a region of pairs that contains the pairs close
+along the curve, stays away from the pairs whose arc is the full curve, and
+of which no two arcs cover the curve (properties that \cite{pB} verifies for
+$W$; without them the statement is false): if no special trapezoid of convex type has its
+first and last corner forming a pair on the boundary of $W$, then $J$ has an
+inscribed square, with corners in cyclic order, none of whose four arcs
+through three corners belongs to $W$. Two elementary facts complete the
+argument. First, in a special trapezoid of convex type with closing side
+$b$ the second corner is farther than $\frac{\sqrt5}2\,b$ from the midpoint
+of the closing side; so a trapezoid on the boundary of $W$, whose arc lies in
+the closed disc of radius $\sigma$ about that midpoint, has
+$b<\frac2{\sqrt5}\sigma$, while its closing side is at least
+$\gms{\sigma}$: this is part (4), and it cannot happen if
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$. Secondly, a square none of whose four
+arcs belongs to $W$ has side at least $\min(\sqrt2\,\rho,\gms{\sigma})$: if
+it is smaller than $\sqrt2\,\rho$, two of its neighbouring corners form a
+midpoint-admissible pair at radius $\sigma$. Letting $\sigma$ tend to $\rho$
+gives part (1). The constant $\frac2{\sqrt5}$ is where the first fact stops:
+a trapezoid with $b<\frac2{\sqrt5}\sigma$ fits into the disc.
+
+Part (5) uses the first fact in another way. The closing side of a
+trapezoid on the boundary of $W$ is a pair of points that is closer than
+$\frac2{\sqrt5}\sigma$ and for which one arc lies in the closed disc of
+radius $\sigma$ about the midpoint and in no smaller one, while the other
+arc is not inside it. If pairs of this kind existed for radii $\sigma$
+arbitrarily close to $\rho$, a limit of them would be a marginal pair; so a
+curve without a marginal pair has no such trapezoid for $\sigma$ close to
+$\rho$, and the argument goes through. Part (6) applies the same theorem on
+regions to the set of pairs $(p,q)$ for which the arc from $p$ forward to $q$
+lies in the open disc of radius $\rho$ about $p$. In a special trapezoid of
+convex type with sides $a,a,a$, closing side $b$ and diagonal $e$, the
+theorem of Ptolemy gives $e^2=a^2+ab>2b^2$; a trapezoid on the boundary of
+this set has its third corner within $\rho$ of the first, so
+$b<\rho/\sqrt2$, while its closing side is an endpoint-admissible pair and
+so at least $\gE$.
+\end{remark}
+
+
+A special trapezoid of an injective curve is, in \cite{pB} and after
+Matschke \cite{matschke}, a quadruple of points $x_1,x_2,x_3,x_4$ in cyclic
+order along the curve with $|x_1-x_2|=|x_2-x_3|=|x_3-x_4|=a$, equal
+diagonals, and closing side $|x_4-x_1|=b<a$; it is of convex type if the
+four points, in this order, are the corners of a convex quadrilateral. The
+proofs use no regularity of $J$.
+
+The classes of this section overlap. The convex curves are not contained in
+the class of (1): a convex curve may have $\gm>\frac2{\sqrt5}\rho$ (the circle) or not (the triangle
+with sides $3,4,5$, Remark~\ref{c:convexrem}). By (2), every curve without a
+neck in the endpoint sense, $\gE=\rho$, is in the class of (1); for these
+curves the endpoint form of the theorems of \cite{pB} gives $S\ge\rho$, and the midpoint form of
+the same companion gives the stronger bound $\min(\sqrt2\,\rho,\gm)$. The class of (5) contains that of (1).
+
+\subsection{The joint criterion}\label{sec:jointC}
+
+The theorems quoted so far each compare an arc with one disc, about the
+midpoint of its chord or about one of its ends. A thin finger or a sharp
+corner defeats them, because a pair of points across it is a neck at every
+small radius (Section~\ref{sec:open}). The joint theorem of \cite{pG} admits
+several criteria at once, among them the width of the arc, for which fingers
+and corners are harmless. The \emph{width} of an arc is the least width of a
+closed strip that contains it.
+
+\begin{theorem}[\cite{pG}]\label{c:J}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item \textup{(Scale form.)} Let $0<\tau<\frac2{\sqrt5}\,\rho$, and suppose
+that every two points $p\ne q$ of $J$ with $|p-q|<\tau$ are joined by an arc
+of $J$ that has width less than $\tau$, or lies in the open disc of radius
+$\min(\sqrt2\,\tau,\rho)$ about $p$ or about $q$, or lies in the open disc of
+radius $\frac{\sqrt5}2\,\tau$ about $\frac12(p+q)$. Then $J$ has an inscribed
+square, with corners in cyclic order, of side at least $\tau$. We say that
+the scale $\tau$ is \emph{good for the joint criterion}.
+\item \textup{(At the scale of the gap.)} Let
+$\gm(J)\le\frac2{\sqrt5}\,\rho$, let $0<\sigma\le\frac{\sqrt5}2\,\gm(J)$ with
+$\sigma<\rho$, and $r=\min(\sqrt2\,\gm(J),\rho)$. Suppose that every two
+points $p\ne q$ of $J$ with $|p-q|<\gm(J)$ are joined by an arc of $J$ that
+has width less than $\gm(J)$, or lies in $B(p,r)$ or in $B(q,r)$, or lies in
+$B(\frac12(p+q),\sigma)$. Then $S(J)\ge\gm(J)$, and
+Conjecture~\ref{conj:mid} holds for $J$.
+\item If some scale $\tau$ with $\gm(J)\le\tau<\frac2{\sqrt5}\,\rho$ is good
+for the joint criterion, then $S(J)\ge\tau\ge\gm(J)$, and
+Conjecture~\ref{conj:mid} holds for $J$.
+\item \textup{(The width alone.)} Let $g_W(J)$ be the supremum of the
+numbers $c<\rho$ such that every two points of $J$ closer than $c$ are
+joined by an arc of width less than $c$ \textup{(}and $0$ if there is no
+such $c$\textup{)}. Then $S(J)\ge g_W(J)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is \cite[Corollary~\extG{jt:scale}]{pG}, and (3) follows from it,
+because $\gm\le\frac2{\sqrt5}\rho<\sqrt2\,\rho$ there. (2) is
+\cite[Theorem~\extG{jt:J}]{pG} with the parameters $(\sigma,r,\gm,0)$ in
+the notation of that theorem: they are admissible
+($\sigma<\rho$, $r\le\rho$, $\gm<\rho$), their threshold
+$\max(\frac2{\sqrt5}\sigma,\frac r{\sqrt2},\gm)$ is $\gm$, and the
+hypothesis says that the least distance $\Gamma$ of two points neither of
+whose arcs satisfies one of the criteria is at least $\gm$; the theorem
+gives a square of side at least $\min(\sqrt2\,\rho,\Gamma)\ge\gm$. (4) is
+\cite[Theorem~\extG{jt:U}]{pG}.
+\end{proof}
+
+By the definition of $\gm$, every two points closer than $\gm$ are joined by
+an arc inside the disc of radius $\rho$ about the midpoint of their chord.
+Part (2) asks that this arc, or the other one, be inside the smaller disc of
+radius $\frac{\sqrt5}2\gm$, or within $\sqrt2\,\gm$ of one of its ends, or
+thin. The square that the theorem produces has the further property that
+for none of its sides the arc through the other two corners satisfies one of
+the criteria. The theorem of \cite{pG} has one parameter for each criterion
+and no condition that couples them; (1) is the case in which all thresholds
+are equal. Part (4) holds for every Jordan curve, but $g_W$ can be zero. For a
+simple polygon \cite[Proposition~\extG{jt:poly}]{pG} proves
+$g_W\ge\min(\lambda_0,\rho)$, where $\lambda_0$ is the least distance
+between two sides without a common vertex; this lower bound $\min(\lambda_0,\rho)$
+is at most the length of the shortest side
+\cite[Remark~\extG{jt:polyrem}]{pG} and does not pass to limits. This is a
+statement about the lower bound, not about $g_W$ itself. A $23$-gon for which (1) holds at
+$\tau=1\ge\gm$, while no theorem with a single criterion gives a square of
+side more than $0.045$, is \cite[Proposition~\extG{jt:exA}]{pG}. How far the
+criterion reaches, and where it stops, is the subject of
+Section~\ref{sec:limits}.
+
+\subsection{Boxes, and a scale that varies}\label{sec:boxesC}
+
+The joint theorem uses one scale for all pairs. Paper \cite{pG} also proves
+two forms in which this is relaxed: the scale may vary from pair to pair
+\cite[Theorem~\extG{jt:VS}]{pG}, and the pairs across a \emph{box}, a
+sub-arc of the curve that lies in an open half-plane not containing a
+chosen interior point, need no confined arc at all, provided that no pair on
+the frontier of the box is \emph{fat}
+\cite[Definition~\extG{jt:fat}, Theorem~\extG{jt:box}]{pG}. We state what
+they give for the conjecture, in the notation of \cite{pG}: for a point $o$
+of the interior $D$ of $J$, $r_o=\operatorname{dist}(o,J)$; an arc is
+confined \emph{at the scale $\tau$} if it lies in the open disc of radius
+$\frac{\sqrt5}2\tau$ about the midpoint of its chord, or in the open disc of
+radius $\min(\sqrt2\,\tau,r_o)$ about one of its ends, or in a closed strip
+of width less than $\tau$.
+
+\begin{corollary}[Boxes and a variable scale at the size of the conjecture]\label{c:box}
+Let $J$ be a Jordan curve with inradius $\rho$, and $M=\min(\sqrt2\,\rho,\gm)$.
+\begin{enumerate}
+\item Suppose that for some $o\in D$, some $\tau$ with
+$M\le\tau<\frac2{\sqrt5}r_o$ and some finite family of boxes the hypotheses
+\textup{(B1)}, \textup{(B2)} and \textup{(B3)} of
+\cite[Theorem~\extG{jt:box}]{pG} hold. Then $S(J)\ge\tau\ge M$, and
+Conjecture~\ref{conj:mid} holds for $J$.
+\item Suppose that for some $o\in D$ a continuous scale
+$\tau\colon\mathcal A\to[M,\frac2{\sqrt5}r_o)$ \textup{(}on the cylinder $\mathcal A$ of oriented pairs of \cite{pB}\textup{)}
+satisfies the hypotheses \textup{(a)} and \textup{(C$'$)} of
+\cite[Theorem~\extG{jt:VS}]{pG}. Then $S(J)\ge M$, and
+Conjecture~\ref{conj:mid} holds for $J$.
+\item The $21$-gon $P$ of Proposition~\ref{lim:barrier} satisfies the
+hypotheses of \textup{(1)} with $o=(10,10)$, $\tau=\frac{39}{10}$ and one
+box; so $S(P)\ge\frac{39}{10}>7.8\,\gm(P)$
+\textup{(}computer-assisted, \cite[Proposition~\extG{jt:c21}]{pG}\textup{)}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) \cite[Theorem~\extG{jt:box}]{pG} gives a cyclic square of side at least
+$\tau$. (2) \cite[Theorem~\extG{jt:VS}]{pG} gives a cyclic square none of
+whose arcs $T_i$ is confined at the scale of its marking, and under
+\textup{(C$'$)} its side is at least the least of the values of $\tau$ at
+its four markings, which is at least $M$.
+(3) is \cite[Proposition~\extG{jt:c21}]{pG}.
+\end{proof}
+
+As $r_o\le\rho$, the hypotheses force $M<\frac2{\sqrt5}\rho<\sqrt2\,\rho$,
+so $M=\gm$ in (1) and (2). A constant scale in (2) is the joint criterion
+at that scale (Theorem~\ref{c:J}\textup{(1)} with $o=c_0$;
+\cite[Remark~\extG{jt:VSrem}]{pG}). The polygon of (3) is the one on which
+the constant-scale theorems fail (Proposition~\ref{lim:barrier}); its door
+of width $0.4$ is put into a box, which needs no confined arc for the pairs
+across it. How far boxes reach, and a polygon on which they too stop below
+$\gm$, is in Section~\ref{sec:limits}.
+
+\subsection{The hub families}\label{sec:hubs}
+
+The conjecture also holds for the two families of \cite{pA} that show the
+inradius is the wrong yardstick (Theorem~\ref{hub:mid}). The polygons
+$H(m)$, with $16$ vertices, and $P(m)$, with $13$ vertices, are those of
+\cite{pA}; vertex $i$ is $m\,(x_i,y_i)+(d_i,e_i)$ with the integers
+$x_i,y_i,d_i,e_i$ of the table of the two families there (data files
+\file{data/hub16.txt} and \file{data/rooms13.txt}), the vertices are numbered
+from $0$, and side $i$ joins vertex $i$ to vertex $i+1$. In them the inradius
+is at least $2m$ while the largest inscribed square stays bounded, for the
+parameters treated in \cite{pA}. The midpoint gap is at most the side of
+the square at the hub, for every real $m\ge28$ for $H(m)$ and every real
+$m\ge6$ for $P(m)$ (Theorem~\ref{hub:mid}).
+
+\begin{lemma}[Area and two far points]\label{hub:far}
+Let $J$ be a Jordan curve with inradius $\rho$ that bounds a region of area
+$A$.
+\begin{enumerate}
+\item $\rho^2\le A/\pi<A/3$.
+\item Let $a\ne b$ be points of $J$ with midpoint $m$, and suppose that each
+of the two arcs of $J$ between $a$ and $b$ contains a point $x$ with
+$3\,|x-m|^2>A$. Then $\reachm(a,b)>\sqrt{A/3}>\rho$, the pair $\{a,b\}$ is
+midpoint-admissible, and $\gm(J)\le|a-b|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An inscribed disc, of area $\pi\rho^2$, lies in the region bounded by $J$.
+(2) $\reachm(a,b)$ is the smaller of the two maxima of $|x-m|$ over the two
+arcs, and each maximum exceeds $\sqrt{A/3}$.
+\end{proof}
+
+\begin{theorem}[$H(m)$ and $P(m)$; computer-assisted]\label{hub:mid}
+\begin{enumerate}
+\item For every real $m\ge28$ the polygon $H(m)$ is simple, and the square
+with corners
+\[
+\Bigl(\tfrac{19576}{1551},\,15\Bigr),\quad
+\Bigl(\tfrac{61822}{1551},\,-\tfrac{23675}{1551}\Bigr),\quad
+\Bigl(\tfrac{108762}{1551},\,\tfrac{18571}{1551}\Bigr),\quad
+\Bigl(\tfrac{66516}{1551},\,\tfrac{65511}{1551}\Bigr),
+\]
+of side $\sqrt{3988088116}/1551=40.7165\ldots$, is inscribed in it: the corners
+lie in the open sides $0$, $6$, $11$, $11$ and are met in this order along the
+polygon. For each of the three pairs $\{a,b\}$ of neighbouring corners that
+do not both lie on side $11$,
+\[
+\reachm(a,b)>\sqrt{\operatorname{Area}(H(m))/3}>\rho(H(m)).
+\]
+Hence $S(H(m))\ge\gm(H(m))$ for every real $m\ge28$.
+\item For every real $m\ge6$ the polygon $P(m)$ is simple and has an inscribed
+square whose corners lie in the open sides $1$, $5$, $8$, $10$ and are met in
+this order along the polygon (the square depends on $m$; at $m=6$ its
+corners are $(-\frac{36576}{1177},-\frac{1328}{1177})$,
+$(\frac{7027}{1177},-\frac{42430}{1177})$,
+$(\frac{48129}{1177},\frac{1173}{1177})$ and
+$(\frac{4526}{1177},\frac{42275}{1177})$); and its neighbouring corners $a,b$ on the
+sides $10$ and $1$ satisfy
+$\reachm(a,b)>\sqrt{\operatorname{Area}(P(m))/3}>\rho(P(m))$. Hence
+$S(P(m))\ge\gm(P(m))$ for every real $m\ge6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof is a computation in exact rational arithmetic (program
+\file{hubmid}; result files \file{results/hubmid/H_from28.txt} and
+\file{results/hubmid/P_from6.txt}). Every quantity is a polynomial or a
+rational function of $m$ with rational coefficients, and every condition is
+the statement that a polynomial $f\in\mathbb Q[m]$ has no zero on a half-line
+$[m_0,\infty)$ and a given sign there. This is decided exactly: $f(m_0)\ne0$
+is evaluated, and the number of distinct real zeros of $f$ in $(m_0,\infty)$
+is the difference of the numbers of sign changes of a Sturm chain of $f$ at
+$m_0$ and at $+\infty$, which is valid also when $f$ has multiple zeros,
+because $f(m_0)\ne0$. For $m_0=28$ and $H(m)$, and for $m_0=6$ and $P(m)$, the
+program verifies that the polygon is simple; that the square with corners on
+the lines of the four named sides is nondegenerate, has each corner in its
+open side, and has its corners in the stated order along the polygon; that
+twice the area is $255m^2-412m+7648$ for $H(m)$ and $252m^2+127m+117$ for
+$P(m)$, and positive; and that for each named pair of neighbouring corners
+$a,b$, with midpoint $m_{ab}$, each of the two arcs of the polygon between
+them contains a vertex $w$ with
+$3\,|w-m_{ab}|^2-\operatorname{Area}>0$ for all $m\ge m_0$. The conditions
+are listed in Appendix~\ref{app:hubs}, with the validation of the program. By
+Lemma~\ref{hub:far} the pair is midpoint-admissible, so $\gm$ is at most the side of
+the square, which is at most $S$.
+\end{proof}
+
+Since $\gm\ge\min(\sqrt2\,\rho,\gm)$, the theorem gives
+Conjecture~\ref{conj:mid} for these polygons; for them $\gm$ is far below
+$\rho$, and the bound of the conjecture is $\gm$. It says only that the polygon
+is simple and that one named inscribed square has a midpoint-admissible pair of
+neighbouring corners. By \cite{pA}, for the integers $m\ge135$ and the real
+$m\ge12711$ the square of (1) is the largest inscribed square of $H(m)$, and
+for the real $m\ge171$ and $m\in\{20,40,80,100\}$ the square of (2) is the
+only inscribed square of $P(m)$; for other $m$ we do not claim that. The
+bounds $28$ and $6$ are where the tests of the program first succeed for an
+integer start, and nothing is claimed below them. The margin in the
+inequality $S\ge\gm$ is large: certified enclosures are
+$\gm(H(1000))\in[13.9633,\,13.9774]$ with $S=40.7165\ldots$, and
+$\gm(P(1000))\in[1.2159,\,1.2172]$ with $S=30.5760\ldots$ (program
+\file{gapmid}, run on the polygons of \file{data/hub16.txt} and
+\file{data/rooms13.txt} with $m=1000$, which give
+$\gm(H(1000))\in[13.963371430,\,13.977348778]$ and
+$\gm(P(1000))\in[1.215947100,\,1.217164264]$; the validation block of the
+result files of \file{hubmid} quotes these enclosures rounded to nearest,
+and for $H(1000)$ as $[13.9634,\,13.9773]$, which is too narrow in the last
+digit). The same statements for the endpoint gap are in
+Appendix~\ref{sec:earlier}.
+
+Theorem~\ref{hub:mid} proves the conjecture for the hub polygons by naming a
+square. None of the theorems of Section~\ref{sec:noneck} does: for $P(100)$
+and $H(100)$ it is certified that $\gms{\sigma}<\frac2{\sqrt5}\sigma$ for
+every $\sigma\in(0,\rho]$, that $\gEr{r}<r/\sqrt2$ for every $r\in(0,\rho]$, and
+that there is a marginal pair
+(\cite[Proposition~\extG{jt:hubs}]{pG}; for nine members of the families
+$P(m)$, $H(m)$ and $G(m)$ see Section~\ref{sec:census}). The joint criterion
+does apply to these two polygons.
+
+\begin{proposition}[$P(100)$ and $H(100)$ by the joint criterion; computer-assisted, \cite{pG}]\label{hub:joint}
+For the polygon $P(100)$, with $\gm\in[1.2404,\,1.2436]$, the scales
+$\tau=\frac54$ and $\tau=10$ are good for the joint criterion; for the
+polygon $H(100)$, with $\gm\in[13.7317,\,13.7662]$, the scale $\tau$ with
+$\tau^2=\frac{22174681}{117013}$ \textup{(}$\tau=13.76612\ldots\ge\gm$, the
+distance of an exact midpoint-admissible pair\textup{)} is good. So
+Theorem~\ref{c:J}\textup{(3)} gives $S\ge\gm$ for these two polygons, and
+$S(P(100))\ge10$.
+\end{proposition}
+
+\begin{proof}
+\cite[Proposition~\extG{jt:hubs}]{pG}: program \file{gapj}, exact rational
+arithmetic, result files \file{results/barriers/P100.gapj.txt} and
+\file{H100.gapj.txt}.
+\end{proof}
+
+What is certified is the hypothesis of Theorem~\ref{c:J}\textup{(1)} at the
+scales named, for $m=100$ and for no other member of the families. The
+pairs of points that make $\gm$ small in the hub polygons lie across the
+thin wedges of the exterior between two rooms; the arc round the tip of such
+a wedge is made of two segments, so its width is less than the distance of
+its ends, although it reaches the distance $\rho$ from the midpoint of its
+chord. The bound obtained in this way is far from the truth
+($S(P(100))=31.4693\ldots$, $S(H(100))=575.6273\ldots$), and larger scales
+are not good: every $\tau$ between $10.61$ and $\frac2{\sqrt5}\rho$ is bad
+for $P(100)$, and every $\tau$ between $37.49$ and $\frac2{\sqrt5}\rho$ for
+$H(100)$ (\file{results/barriers/P100.barrier.txt},
+\file{H100.barrier.txt}).

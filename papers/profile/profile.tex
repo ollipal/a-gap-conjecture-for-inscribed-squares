@@ -1,0 +1,81 @@
+% Paper J: What a counterexample to the inscribed square problem must look like.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={What a counterexample to the inscribed square problem must look like},pdfauthor={Olli Paloviita}}
+\title{What a counterexample to the inscribed square problem must look like}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785018}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\mrad}{\operatorname{mr}}
+\newcommand{\supn}[1]{|#1|_{\infty}}
+\def\thisdoc{pJ}
+\begin{document}
+\maketitle
+\begin{abstract}
+A closed curve in the plane that does not cross itself, a Jordan curve,
+inscribes a square if four of its points are the corners of a square.
+Whether every such curve does is Toeplitz's question of 1911. This paper
+does not answer it, in either direction, and we know no curve that is a
+candidate for a counterexample. It collects what a counterexample would have
+to look like.
+
+The first part is a table, with no new mathematics: each row is a property
+that every Jordan curve without an inscribed square must have, with the
+exact statement from which it follows. For example, the curve has zero area;
+at every small scale it has a narrow neck, two close points neither of whose
+arcs between them stays in a strip or a disc of comparable size; and, given
+the theorem of Asano and Ike that every Liouville regular Jordan curve
+inscribes a square, it has a bad point, a point no arc around which is
+Liouville regular. (An arc is Liouville regular if it is a uniform limit of
+smooth arcs along which the swept areas converge uniformly; every arc of
+finite length is.) One step in the proof of that theorem we have not been
+able to check independently; every statement that depends on the theorem
+says so.
+
+The second part proves five statements that have no other home. There is a
+Jordan curve of zero area no sub-arc of which is Liouville regular which
+nevertheless has inscribed squares in every sub-arc, so that
+non-regularity, even at every point, excludes nothing by itself. A family of
+inscribed squares that no small deformation removes survives every change
+of the curve that is small, with an explicit bound, on the four arcs that
+carry its corners, whatever the change does elsewhere. Without the theorem
+of Asano and Ike, a point near which the curve has no narrow necks at small
+scales lies inside a Liouville regular arc if the logarithm of the distance
+to the curve is integrable near the point, as it is on a curve of upper box
+dimension less than two. Polygons in general position that approximate a
+curve without inscribed squares have an odd number of inscribed trapezoids
+with three equal sides, of a certain kind, at every radius outside a
+countable set below twice the radius of the
+largest disc inside the curve. Given that theorem, the bad points of a
+counterexample either
+contain no arc, and then every way of closing them off by finitely many
+short arcs creates small squares with a corner on those arcs, or contain an
+arc, and then no theorem is known.
+
+Open, among other problems, are an inequality for arcs all of whose
+sub-arcs are thin or short compared with their chords, which would remove
+the hypothesis on the distance, and a stronger conjecture; exact computations on polygonal spirals are
+consistent with it.
+\end{abstract}
+\clearpage
+{\footnotesize\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{profile_intro}
+\clearpage
+\part{Necessary conditions from the literature and the companion papers}
+\input{profile_table}
+\clearpage
+\part{New results}
+\input{profile_rough}
+\input{profile_persist}
+\input{profile_necks}
+\input{profile_parity}
+\input{profile_residual}
+\input{profile_open}
+\input{../common/refs}
+\end{document}

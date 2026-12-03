@@ -1,0 +1,41 @@
+% gap_prelim.tex -- paper B, Section 2: preliminaries.
+\section{Preliminaries}\label{sec:prelim}
+
+This section collects the definitions and elementary lemmas that the rest of
+the paper uses: the reach and the endpoint gap, and their midpoint forms, which are the subject of
+\cite{pC}; uniform convergence of Jordan curves and the upper semicontinuity of
+the largest inscribed square; the approximation of a Jordan curve by polygons;
+and cyclic squares with their heights.
+
+\paragraph{Notation and terms.} The papers of this collection use the
+following names. The \emph{endpoint gap} $\gE$ and the endpoint gap $\gEr{r}$ at a
+radius $r$ (Definition~\ref{def:reach}) measure from the first point $a$ of a
+pair, with the disc $B(a,r)$; an ordered pair $(a,b)$ with
+$\reach(a,b)\ge r$ is \emph{endpoint-admissible at radius $r$}, and an
+endpoint-admissible pair closer than $\rho$ is a \emph{neck}. The
+\emph{midpoint gap} $\gm$ and $\gms{\sigma}$ (Definition~\ref{def:mid})
+measure from the midpoint $m$ of the chord, with the disc $B(m,\sigma)$; an
+unordered pair $\{a,b\}$ with $\reachm(a,b)\ge\sigma$ is
+\emph{midpoint-admissible at radius $\sigma$}, and a midpoint-admissible pair
+closer than $2\rho$ is a \emph{midpoint neck}. The companion paper \cite{pC}
+uses the same names. Its main conjecture, \emph{the gap conjecture}
+\cite[Conjecture~\extC{conj:mid}]{pC}, is
+$S\ge\min(\sqrt2\,\rho,\gm)$ for simple polygons; its
+\emph{earlier form} \cite[Conjecture~\extC{conj:sharp}]{pC}, from version~1
+\cite{v1}, is $S\ge \gE$ with the endpoint gap, and it follows from the gap
+conjecture because $\gm\ge \gE$ (Lemma~\ref{mid:ge}). When this paper refers to one of them it says
+which.
+
+\input{gap_prelim_gap}
+
+\input{gap_prelim_mid}
+
+\input{gap_prelim_conv}
+
+\input{gap_prelim_usc}
+
+\input{gap_prelim_approx}
+
+\input{gap_prelim_large}
+
+\input{gap_prelim_trivial}

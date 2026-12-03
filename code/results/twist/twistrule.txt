@@ -1,0 +1,7 @@
+ALL NUMBERS BELOW: floating point, unconfirmed (f64, Newton, no enclosures). Illustration only.
+validation (start at certified 0.0383544665): kappa 0.038354466475, residual 7.5e-16
+cut kappa0*pi*max(|a|,|b|) <= 0.5: triples obeying the selection rule: 23 converge in class, 0 do not; triples violating it: 0 of 19 converge in class; converged from the 'wrong' sign start: 0; distinct kappa found in [0.0100,0.1005]: 11; certified values reproduced: 4 of 21
+cut kappa0*pi*max(|a|,|b|) <= 1: triples obeying the selection rule: 300 converge in class, 22 do not; triples violating it: 0 of 358 converge in class; converged from the 'wrong' sign start: 1; distinct kappa found in [0.0100,0.1005]: 145; certified values reproduced: 11 of 21
+cut kappa0*pi*max(|a|,|b|) <= 2: triples obeying the selection rule: 424 converge in class, 744 do not; triples violating it: 0 of 1117 converge in class; converged from the 'wrong' sign start: 1; distinct kappa found in [0.0100,0.1005]: 205; certified values reproduced: 20 of 21
+cut kappa0*pi*max(|a|,|b|) <= 3.5: triples obeying the selection rule: 424 converge in class, 1308 do not; triples violating it: 0 of 1707 converge in class; converged from the 'wrong' sign start: 1; distinct kappa found in [0.0100,0.1005]: 205; certified values reproduced: 20 of 21
+  not reproduced at cut 3.5: 0.0102532172

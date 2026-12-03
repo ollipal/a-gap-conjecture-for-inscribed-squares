@@ -1,0 +1,690 @@
+\section{Squares near the centre}\label{sp:centre}
+
+\subsection{The spiral \texorpdfstring{$r=\theta^{-1/2}$}{r = theta\^{}(-1/2)}}
+
+\begin{theorem}\label{sp:A}
+Let $Z(u)=u^{-1/2}e^{iu}$, $u>0$. For every integer $j\ge1$ there are real
+numbers $\psi_3<u_2<u_0<\psi_1$ with
+\[
+6\pi j^2-2\pi j-0.05\le\psi_3,\qquad \psi_1\le12\pi j^2+2\pi j+\pi+0.12,\qquad
+\pi-\tfrac{0.8}j\le u_0-u_2\le\pi,
+\]
+$6\pi j^2\le\frac{u_0+u_2}2\le12\pi j^2$, such that
+$Z(u_0),Z(\psi_1),Z(u_2),Z(\psi_3)$ are, in this order, the corners of a
+square. For $j\ge2$ the constants $0.05$ and $0.12$ can be replaced by
+$0.0107$ and $0.0162$. Squares for different $j$ are different. So every
+neighbourhood of the centre of the spiral contains infinitely many inscribed
+squares, and so does every Jordan curve that contains a similar copy of a
+tail $\{Z(u):u\ge u_1\}$ together with the centre.
+\end{theorem}
+
+\begin{proof}
+Here $g(u)=1/u$. We use Lemma~\ref{sp:formI} with $j_1=j$, $j_3=-j$ on the
+rectangle
+\[
+Q_j=\{(m,\eta):6\pi j^2\le m\le12\pi j^2,\ -0.8/j\le\eta\le0\}.
+\]
+On $Q_j$ put $q=(\pi+\eta)/2\in[(\pi-0.8/j)/2,\pi/2]$, so $u_0=m+q$, $u_2=m-q\ge
+6\pi j^2-\pi/2$, and $r_2>r_0$, $\delta>0$, $\omega_1,\omega_3>0$.
+
+\emph{Bounds on the angles.}
+$\delta/\Sigma=(\sqrt{u_0}-\sqrt{u_2})/(\sqrt{u_0}+\sqrt{u_2})
+=(u_0-u_2)/(\sqrt{u_0}+\sqrt{u_2})^2\le\pi/(4u_2)$. As $s_\eta\le0$,
+$(c_\eta+s_\eta)/(c_\eta-s_\eta)\le1$ and
+$(c_\eta-s_\eta)/(c_\eta+s_\eta)\le(1+\tan(0.4/j))/(1-\tan(0.4/j))$, which is
+at most $1.51$ for $j\ge2$ and at most $2.47$ for $j=1$. Since
+$\arctan x\le x$:
+\begin{itemize}
+\item for $j\ge2$: $u_2\ge23.5\pi$, $\delta/\Sigma\le1/94$, $\omega_3\le0.0107$,
+$\omega_1\le0.0162$;
+\item for $j=1$: $u_2\ge5.5\pi$, $\delta/\Sigma\le1/22$, $\omega_3\le0.0455$,
+$\omega_1\le0.113$; and on the side $m=12\pi$: $u_2\ge11.5\pi$,
+$\omega_3\le0.0218$, $\omega_1\le0.0537$.
+\end{itemize}
+Moreover $\tau=\omega_1-\omega_3\ge0$, since $\arctan$ is increasing and
+$(c_\eta-s_\eta)/(c_\eta+s_\eta)\ge1\ge(c_\eta+s_\eta)/(c_\eta-s_\eta)$. Write
+$L_1=2\pi j+\omega_1$ and $L_3=2\pi j+\omega_3$; then $\psi_1=m+\pi+L_1$,
+$\psi_3=m-L_3>0$. All quantities are continuous on $Q_j$. Define
+\[
+\Psi_S=\frac1{u_0}+\frac1{u_2}-\frac1{\psi_1}-\frac1{\psi_3},\qquad
+\Psi_D=\frac{2\sin\eta}{\sqrt{u_0u_2}}-\frac1{\psi_1}+\frac1{\psi_3}.
+\]
+A common zero is a square, by Lemma~\ref{sp:formI}.
+
+\emph{(a) $\Psi_D>0$ on $\eta=0$:} there $\Psi_D=1/\psi_3-1/\psi_1>0$.
+
+\emph{(b) $\Psi_D<0$ on $\eta=-0.8/j$.} This says
+$2|\sin\eta|\psi_1\psi_3>(\psi_1-\psi_3)\sqrt{u_0u_2}$. As
+$\sqrt{u_0u_2}=\sqrt{m^2-q^2}\le m\le\psi_1$, it suffices that
+$2|\sin\eta|\psi_3>\psi_1-\psi_3=4\pi j+\pi+\omega_1+\omega_3$. For $j\ge2$:
+$\psi_3\ge6\pi j^2-2\pi j-0.0107\ge5\pi j^2-0.0107\ge15.7j^2$,
+$\psi_1-\psi_3\le12.567j+3.169\le14.152j$, and
+$\sin(0.8/j)\ge\frac{0.8}j\cdot\frac{\sin0.4}{0.4}\ge0.7788/j$; so
+$2|\sin\eta|\psi_3\ge24.4j>14.152j$. For $j=1$: $\psi_3\ge4\pi-0.0455\ge12.52$,
+$\psi_1-\psi_3\le5\pi+0.16\le15.87$ and $2\sin(0.8)\cdot12.52\ge17.9$.
+
+\emph{(c) Sign of $\Psi_S$.} With $u_0u_2=m^2-q^2$ and
+$\psi_1+\psi_3=2m+\pi+\tau$,
+\[
+\Psi_S=\frac{\mathcal W}{(m^2-q^2)\psi_1\psi_3},\qquad
+\mathcal W=2m\psi_1\psi_3-(2m+\pi+\tau)(m^2-q^2),
+\]
+with positive denominator. Since $\psi_1\psi_3=m^2+m(\pi+\tau)-L_3(\pi+L_1)$,
+\[
+\mathcal W=(\pi+\tau)m^2-2m\big[L_3(\pi+L_1)-q^2\big]+(\pi+\tau)q^2 .
+\]
+On the side $m=12\pi j^2$, $\mathcal W\ge m\big[(\pi+\tau)m-2L_3(\pi+L_1)+2q^2\big]$.
+For $j\ge2$, with $\tau\ge0$,
+\begin{align*}
+(\pi+\tau)m-2L_3(\pi+L_1)&\ge12\pi^2j^2-2(2\pi j+0.0107)(2\pi j+\pi+0.0162)\\
+&=4\pi j(\pi j-\pi-0.0269)-0.0214(\pi+0.0162),
+\end{align*}
+which increases with $j$ and exceeds $78.2$ at $j=2$. For $j=1$, with the
+bounds on the side $m=12\pi$ and $q^2\ge((\pi-0.8)/2)^2\ge1.3707$:
+$12\pi^2-2(2\pi+0.0218)(3\pi+0.0537)+2\cdot1.3707\ge118.435-119.524+2.741>1.6$.
+So $\mathcal W>0$ there. On the side $m=6\pi j^2$, using $L_1,L_3\ge2\pi j$
+and $q^2\le\pi^2/4$,
+\[
+2m\big[L_3(\pi+L_1)-q^2\big]-(\pi+\tau)(m^2+q^2)\ge
+12\pi j^2\big(4\pi^2j^2+2\pi^2j-\tfrac{\pi^2}4\big)-(\pi+\bar\tau)\big(36\pi^2j^4+\tfrac{\pi^2}4\big),
+\]
+where $\bar\tau$ is the bound for $\tau\le\omega_1$. For $j\ge2$
+($\bar\tau=0.0162$) the right side is
+$\pi^3j^4(12-0.5832/\pi)+24\pi^3j^3-3\pi^3j^2-(\pi+0.0162)\pi^2/4>0$. For $j=1$
+($\bar\tau=0.113$) it is $69\pi^3-36.25\pi^2(\pi+0.113)\ge2139-1165>0$. So
+$\mathcal W<0$ there.
+
+\emph{(d)} By the Poincar\'e--Miranda theorem $(\Psi_S,\Psi_D)$ has a zero
+$(m,\eta)\in Q_j$, which gives the square.
+
+\emph{(e) Order and ranges.} $u_0-u_2=\pi+\eta$;
+$\psi_1-u_0=\pi/2+2\pi j+\omega_1-\eta/2>0$; $u_2-\psi_3=2\pi j-\pi/2-\eta/2+\omega_3>0$.
+The bounds for $\psi_3=m-2\pi j-\omega_3$ and $\psi_1=m+\pi+2\pi j+\omega_1$
+follow from those on $m$ and the angles. The difference between the largest
+and the smallest parameter is $4\pi j+\pi+\omega_1+\omega_3$, which lies in
+$(4\pi j+\pi,4\pi j+\pi+0.16)$; these intervals are disjoint for different
+$j$, and $Z$ is injective, so the squares are different. Their corners tend
+to the centre as $j\to\infty$. A similarity maps squares to squares.
+\end{proof}
+
+The four boundary signs of the proof were also certified directly from the
+definitions, by interval arithmetic and subdivision of the sides, for
+$j=1,\dots,60$, and the certified square $C_1$ of Section~\ref{sp:data} is a
+zero in the interior of $Q_2$ (see also \cite[the table of squares of the type of the theorem on $r=\theta^{-1/2}$ and their local actions]{pL}). The spiral $r=\theta^{-1/2}$
+is not Liouville regular \cite[Theorem~6.3]{ai-liouville}. The proof uses no
+property of non-regularity, and Theorem~\ref{sp:E} below gives squares near the
+centre of regular spirals as well.
+
+\subsection{Reduction to one variable}\label{sp:reduction}
+
+From here to Theorem~\ref{sp:E}, $g$ is $C^1$ with $g'<0$ on an interval $I$,
+$\varpi=-g'$, and the following constants are fixed:
+\[
+b_0=\tfrac1{100},\qquad\eta^*=\arcsin b_0,\qquad W_j=(4j+3)\pi\quad(j\ge1).
+\]
+We use Lemma~\ref{sp:formI} with $j_1=j$, $j_3=-j$ and $\eta\in[-\eta^*,0]$,
+and the hypotheses, with a constant $p_0\le1/100$:
+\begin{itemize}
+\item[(H1)] $\varpi\le2p_0g$ on $I$ (pitch at most $p_0$);
+\item[(H2)] $g(\theta)\le(1+b_0)g(\theta')$ for $\theta<\theta'$ in $I$ with
+$\theta'-\theta\le W_j$.
+\end{itemize}
+A number $m$ is \emph{admissible} if $[m-2\pi j-\pi,\,m+2\pi j+2\pi]\subset I$.
+For admissible $m$ and $\eta\in[-\eta^*,0]$ the four parameters
+$\psi_3<u_2<u_0<\psi_1$ lie in this window (as $0<\omega_i<\pi/2$), and
+$\psi_1-\psi_3<W_j$. Write $G_0=g(u_0)$, $G_1=g(\psi_1)$, $G_2=g(u_2)$,
+$G_3=g(\psi_3)$, likewise $\varpi_0,\dots,\varpi_3$; $\rho=\delta/\Sigma$;
+$\vartheta=\tan(|\eta|/2)\le0.0050002$; $\mu_1=(1+\vartheta)/(1-\vartheta)\le1.0101$,
+$\mu_3=(1-\vartheta)/(1+\vartheta)\le1$. Then
+$\omega_1=\arctan(\rho\mu_1)$ and $\omega_3=\arctan(\rho\mu_3)$. Elementary
+consequences of (H1), (H2):
+\begin{itemize}
+\item[(e1)] $G_1<G_0<G_2<G_3\le(1+b_0)G_1$; $G_0\le r_0r_2$; $r_2/r_0\le\sqrt{1.01}\le1.005$;
+\item[(e2)] $\varpi_0\le2p_0G_0$, $\varpi_2\le2p_0r_2^2$, $\varpi_1\le2p_0r_0r_2$, $\varpi_3\le2.02p_0r_0r_2$;
+\item[(e3)] $\rho=(G_2-G_0)/(r_0+r_2)^2\le b_0/4$.
+\end{itemize}
+Let $\Psi_S$ and $\Psi_D$ be the differences of the two sides of (S) and (D):
+$\Psi_S=G_0+G_2-G_1-G_3$, $\Psi_D=2r_0r_2\sin\eta-G_1+G_3$.
+
+\begin{lemma}\label{sp:curve}
+For every admissible $m$, $\eta\mapsto\Psi_D(m,\eta)$ has exactly one zero
+$\eta_j(m)$ in $[-\eta^*,0]$; it lies in the open interval, and
+$\partial_\eta\Psi_D\ge1.99\,r_0r_2$ on $[-\eta^*,0]$. The function $\eta_j$ is
+$C^1$ with $|\eta_j'|\le2.06\,p_0$.
+\end{lemma}
+
+\begin{proof}
+$\Psi_D(m,0)=G_3-G_1>0$, and
+$\Psi_D(m,-\eta^*)=-2b_0r_0r_2+G_3-G_1<0$ because $G_3-G_1\le b_0G_1<b_0r_0r_2$.
+Derivatives in $\eta$ ($m$ fixed): $\partial_\eta r_0=-\varpi_0/(4r_0)$,
+$\partial_\eta r_2=\varpi_2/(4r_2)$; by (e2) each of the two terms of
+$\partial_\eta(r_0r_2)=-\varpi_0r_2/(4r_0)+\varpi_2r_0/(4r_2)$ is at most
+$p_0r_0r_2/2$, so $|\partial_\eta(r_0r_2)|\le p_0r_0r_2$. Next
+$\partial_\eta\rho=2(r_0\partial_\eta r_2-r_2\partial_\eta r_0)/(r_0+r_2)^2\in[0,p_0/2]$,
+$\partial_\eta\vartheta=-(1+\vartheta^2)/2$,
+$d\mu_1/d\vartheta=2/(1-\vartheta)^2$, $d\mu_3/d\vartheta=-2/(1+\vartheta)^2$.
+Hence $|\partial_\eta\omega_1|\le1.0101\,p_0/2+1.0102\rho\le0.0077$ and
+$|\partial_\eta\omega_3|\le p_0/2+\rho\le0.0075$. Now
+\begin{align*}
+\partial_\eta\Psi_D&=2r_0r_2\cos\eta+2\sin\eta\,\partial_\eta(r_0r_2)+\varpi_1\partial_\eta\omega_1+\varpi_3\partial_\eta\omega_3\\
+&\ge r_0r_2\big(1.9999-0.0002-4.02p_0\cdot0.0077\big)\ge1.9993\,r_0r_2,
+\end{align*}
+using $\cos\eta\ge\sqrt{1-b_0^2}$. So the zero is unique. $\Psi_D$ is $C^1$ in
+$(m,\eta)$, and $\eta_j$ is $C^1$ by the implicit function theorem.
+Derivatives in $m$ ($\eta$ fixed): $\partial_m(r_0r_2)=-(\varpi_0r_2/(2r_0)+\varpi_2r_0/(2r_2))$,
+of modulus at most $2p_0r_0r_2$;
+$\partial_m\rho=(r_2\varpi_0/r_0-r_0\varpi_2/r_2)/(r_0+r_2)^2$, of modulus at
+most $p_0/2$; $|\partial_m\omega_1|\le0.51p_0$, $|\partial_m\omega_3|\le0.5p_0$;
+\[
+\partial_m\Psi_D=2\sin\eta\,\partial_m(r_0r_2)+\varpi_1(1+\partial_m\omega_1)-\varpi_3(1-\partial_m\omega_3),
+\]
+of modulus at most $r_0r_2p_0(4b_0+4.02\cdot1.0051)\le4.09p_0r_0r_2$. Divide by
+$\partial_\eta\Psi_D\ge1.9993\,r_0r_2$.
+\end{proof}
+
+For admissible $m$ put $F_j(m)=\Psi_S(m,\eta_j(m))$. It is continuous, and by
+Lemma~\ref{sp:formI} a zero of $F_j$ is a square with parameters in
+$[m-2\pi j-\pi,\,m+2\pi j+2\pi]$. Along the curve $\eta=\eta_j(m)$ we write
+primes for derivatives in $m$, and $\tau=\omega_1-\omega_3$.
+
+\begin{lemma}\label{sp:weights}
+Let $b_\pi\le b_0$ be a number with $g(\theta)-g(\theta+\pi)\le b_\pi
+g(\theta+\pi)$ whenever $\theta,\theta+\pi\in I$. Along the curve:
+\begin{enumerate}
+\item $G_0|\eta_j'|\le\big(b_0(1.005\varpi_0+\varpi_2)+1.006(\varpi_1+\varpi_3)\big)/1.99$;
+\item $G_0|\omega_1'|\le0.2526(1.005\varpi_0+\varpi_2)+0.008\,G_0|\eta_j'|$;
+\item $|\omega_i'|\le0.53p_0$; so each of $m\mapsto u_0,u_2,\psi_1,\psi_3$ is
+$C^1$ with derivative at least $0.98$;
+\item $0\le\tau\le0.5001\,b_\pi b_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In the bound for $\partial_m\Psi_D$:
+$2|\sin\eta||\partial_m(r_0r_2)|\le b_0(\varpi_0r_2/r_0+\varpi_2r_0/r_2)\le
+b_0(1.005\varpi_0+\varpi_2)$ and
+$\varpi_1(1+0.51p_0)+\varpi_3(1+0.5p_0)\le1.006(\varpi_1+\varpi_3)$; divide
+by $\partial_\eta\Psi_D\ge1.99r_0r_2\ge1.99G_0$. (2)
+$\omega_1'=\partial_m\omega_1+\partial_\eta\omega_1\,\eta_j'$;
+$G_0|\partial_m\rho|\le(1.005\varpi_0+\varpi_2)/4$ because $(r_0+r_2)^2\ge4G_0$;
+multiply by $\mu_1\le1.0101$; and $|\partial_\eta\omega_1|\le0.0077$. (3)
+$0.51p_0+0.0077\cdot2.06p_0\le0.53p_0$; the derivatives of $u_0,u_2$ are
+$1\pm\eta_j'/2\ge1-1.03p_0$, those of $\psi_1,\psi_3$ are $1+\omega_1'$ and
+$1-\omega_3'$. (4) $\arctan$ is increasing and $1$-Lipschitz and
+$\mu_1\ge\mu_3$, so $0\le\tau\le\rho(\mu_1-\mu_3)=\rho\cdot4\vartheta/(1-\vartheta^2)$;
+here $\rho=(G_2-G_0)/(r_0+r_2)^2\le b_\pi/4$, since $u_0-u_2\le\pi$, and
+$4\vartheta/(1-\vartheta^2)\le2.0002b_0$.
+\end{proof}
+
+For admissible $M$ let
+\[
+B_j(M)=\int_{M-2\pi j}^{M-\pi/2}g-\int_{M+\pi/2}^{M+\pi+2\pi j}g
+\]
+(the integral of $g$ over a lower window minus that over an upper window,
+which is longer by $\pi$).
+
+\begin{proposition}\label{sp:identity}
+If $M<M'$ and every point of $[M,M']$ is admissible, then
+\[
+\int_M^{M'}F_j(m)\,dm=B_j(M')-B_j(M)+R',\qquad |R'|\le0.016\,g(M-2\pi j-\pi).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $g_a=g(M-2\pi j-\pi)$; every parameter that occurs is at least
+$M-2\pi j-\pi$, so every value of $g$ that occurs is at most $g_a$. Let $b_\pi$
+be as in Lemma~\ref{sp:weights}; by (H2), $b_\pi=b_0$ is allowed.
+
+\emph{Step 1.} For a $C^1$ function $\sigma$,
+\[
+\int_M^{M'}g(m+\sigma(m))\,dm=\int_{M+\sigma(M)}^{M'+\sigma(M')}g-\int_M^{M'}g(m+\sigma(m))\sigma'(m)\,dm .
+\]
+Apply this to the four terms of $F_j$, with $\sigma=q,-q,\pi+2\pi j+\omega_1,
+-2\pi j-\omega_3$, $q=(\pi+\eta_j)/2$. With $\Gamma'=g$, the boundary terms
+combine to $\Bt(M')-\Bt(M)$, where
+$\Bt=\Gamma(u_0)+\Gamma(u_2)-\Gamma(\psi_1)-\Gamma(\psi_3)=\int_{\psi_3}^{u_2}g-\int_{u_0}^{\psi_1}g$
+is the function of Proposition~\ref{sp:B} along the curve, and
+\[
+\int_M^{M'}F_j=\Bt(M')-\Bt(M)+R,\qquad
+R=\int_M^{M'}(G_2-G_0)\frac{\eta_j'}2\,dm+\int_M^{M'}(G_1\omega_1'-G_3\omega_3')\,dm.
+\]
+
+\emph{Step 2.} For each of the four maps $x(m)$ of
+Lemma~\ref{sp:weights}(3),
+\[
+\int_M^{M'}\varpi(x(m))\,dm\le\frac1{0.98}\int_M^{M'}\varpi(x(m))x'(m)\,dm
+=\frac{g(x(M))-g(x(M'))}{0.98}\le1.0205\,g_a .
+\]
+
+\emph{Step 3.} By Lemma~\ref{sp:weights}(1) and Step~2,
+$\int G_0|\eta_j'|\le(2.005b_0+2.012)\cdot1.0205\,g_a/1.99\le1.0421\,g_a$. As
+$G_2-G_0\le b_\pi G_0$, the first part of $R$ is at most $0.53\,b_\pi g_a$.
+
+\emph{Step 4.} $G_1\omega_1'-G_3\omega_3'=G_3\tau'-(G_3-G_1)\omega_1'$. By
+Lemma~\ref{sp:weights}(2) and Step~2,
+$\int G_0|\omega_1'|\le0.2526\cdot2.005\cdot1.0205\,g_a+0.008\cdot1.0421\,g_a\le0.53\,g_a$,
+and $G_3-G_1\le b_0G_0$, so the second part is at most $0.53\,b_0g_a$.
+Integrating by parts, with $\frac d{dm}g(\psi_3(m))=-\varpi_3\psi_3'$,
+$\int G_3\tau'=[G_3\tau]_M^{M'}+\int\tau\varpi_3\psi_3'\,dm$; with $0\le\tau\le\tau_{\max}$
+both terms are at most $\tau_{\max}g_a$ in modulus, so the first part is at
+most $2\tau_{\max}g_a\le1.0002\,b_\pi b_0g_a$.
+
+\emph{Step 5.} $|R|\le(0.53b_\pi+0.53b_0+1.0002b_\pi b_0)g_a\le1.07\,b_0g_a$.
+
+\emph{Step 6.} $\Bt(M)-B_j(M)=\int_{\psi_3}^{M-2\pi j}g+\Big(\int_{M-\pi/2}^{u_2}g-\int_{u_0}^{M+\pi/2}g\Big)-\int_{M+\pi+2\pi j}^{\psi_1}g$.
+The bracket is the difference of the integrals of $g$ over two intervals of
+the same length $|\eta_j|/2\le0.0050001$, the second obtained from the first
+by a translation by at most $\pi$; so it lies in $[0,0.0050001\,b_\pi g_a]$.
+The other two terms are at most $\omega_3g_a$ and $\omega_1g_a$, and
+$\omega_i\le1.0101\rho\le0.2526\,b_\pi$. So $|\Bt(M)-B_j(M)|\le0.26\,b_0g_a$,
+and the same bound holds at $M'$, because $g(M'-2\pi j-\pi)\le g_a$. In total
+$|R'|\le(1.07+0.52)b_0g_a\le0.016\,g_a$.
+\end{proof}
+
+\begin{lemma}\label{sp:lag}
+Let $g$ be continuous and decreasing, $\ell=2\pi j-\pi/2$, $\ell'=2\pi j+\pi/2$.
+Then $B_j(M)=L_j(M)-T_j(M)$ with $T_j(M)=\int_{M+2\pi j}^{M+2\pi j+\pi}g$ and
+\begin{gather*}
+L_j(M)=\int_0^\ell\big(g(M-2\pi j+t)-g(M-2\pi j+t+\ell')\big)\,dt,\\
+0\le L_j(M)\le\ell\big(g(M-2\pi j)-g(M+2\pi j)\big).
+\end{gather*}
+If $g$ is $C^1$, $L_j(M)=\int_0^{4\pi j}w(v)\varpi(M-2\pi j+v)\,dv$ with
+$w(v)=\min(v,\ell,4\pi j-v)$.
+\end{lemma}
+
+\begin{proof}
+$M-2\pi j+\ell'=M+\pi/2$ and $M-2\pi j+\ell'+\ell=M+2\pi j$, so $L_j$ is the
+integral of $g$ over the lower window minus that over $[M+\pi/2,M+2\pi j]$,
+and the upper window is $[M+\pi/2,M+2\pi j]\cup[M+2\pi j,M+2\pi j+\pi]$. Each
+integrand of $L_j$ lies in $[0,g(M-2\pi j)-g(M+2\pi j)]$. For the weight,
+$g(y)-g(y+\ell')=\int_y^{y+\ell'}\varpi$ and Fubini: the set of
+$t\in[0,\ell]$ with $t\le v\le t+\ell'$ has length $w(v)$ (as $\ell<\ell'$
+and $\ell+\ell'=4\pi j$).
+\end{proof}
+
+\subsection{Asymptotically circular spirals}
+
+\begin{theorem}\label{sp:E}
+Let $g\in C^1([\theta_0,\infty))$, $g>0$, $g'<0$, $g\to0$, and
+$p_0=2.5\cdot10^{-6}$. Assume
+\begin{enumerate}
+\item[(a)] $-g'/g\le2p_0$ on $[\theta_1,\infty)$ for some $\theta_1$;
+\item[(b)] for every $W>0$ there is $\Theta$ with $g(\theta)\le1.01\,g(\theta+W)$
+for all $\theta\ge\Theta$.
+\end{enumerate}
+For $j\ge160$ let $\Theta_j$ be the least $\Theta\ge\theta_1$ such that
+$g(\theta)\le1.01\,g(\theta+W_j)$ for all $\theta\ge\Theta$. Then
+$\Theta_j\to\infty$, and for every $j\ge160$ with $\Theta_j>\theta_1$ (so for
+all large $j$) the spiral $r^2=g$ has a square with corners
+$Z(u_0),Z(\psi_1),Z(u_2),Z(\psi_3)$ as in Lemma~\ref{sp:formI} with $j_1=j$,
+$j_3=-j$, all four parameters at least $\Theta_j$. Different $j$ give
+different squares. In particular the spiral has infinitely many squares near
+its centre.
+\end{theorem}
+
+\begin{proof}
+Fix $j\ge160$. The set of $\Theta\ge\theta_1$ with the property is non-empty
+by (b) and closed by continuity, so $\Theta_j$ exists. For fixed $\Theta$,
+$g(\Theta)/g(\Theta+W_j)\to\infty$ as $j\to\infty$ because $g\to0$; hence
+$\Theta_j\to\infty$. On $I=[\Theta_j,\infty)$, (H1) holds with $p_0$, and
+(H2) holds with $b_0=1/100$ (for $\theta<\theta'\le\theta+W_j$,
+$g(\theta)\le1.01g(\theta+W_j)\le1.01g(\theta')$). Assume $\Theta_j>\theta_1$.
+By minimality and continuity $g(\Theta_j)=1.01\,g_e$, where
+$g_e=g(\Theta_j+W_j)$. Every $m\ge M_0:=\Theta_j+2\pi j+\pi$ is admissible,
+and $|B_j(M')|\le W_jg(M'-2\pi j)\to0$ as $M'\to\infty$. By
+Proposition~\ref{sp:identity}, letting $M'\to\infty$, for admissible $M$:
+\begin{itemize}
+\item[$(+)$] if $F_j\ge0$ on $[M,\infty)$, then $B_j(M)\le0.016\,g(M-2\pi j-\pi)$;
+\item[$(-)$] if $F_j\le0$ on $[M,\infty)$, then $B_j(M)\ge-0.016\,g(M-2\pi j-\pi)$.
+\end{itemize}
+
+\emph{Step 1: $F_j<0$ somewhere on $[M_0,\infty)$.} By $(+)$ it suffices that
+$B_j(M_0)>0.016\,g(\Theta_j)$. By Lemma~\ref{sp:lag},
+$B_j(M_0)\ge L_j(M_0)-\pi g(\Theta_j)=L_j(M_0)-1.01\pi g_e$ and
+$L_j(M_0)=\int_0^{4\pi j}w(v)\varpi(\Theta_j+\pi+v)\,dv$. On
+$[\Theta_j,\Theta_j+W_j]$ we have $\varpi\le2p_0g\le H:=2.02p_0g_e$, and
+$\int\varpi=0.01g_e$ there. The interval $[\Theta_j+\pi,\Theta_j+\pi+4\pi j]$
+misses a part of length $3\pi$ of that window, so
+$D'=\int_0^{4\pi j}\varpi(\Theta_j+\pi+v)\,dv\ge0.01g_e-3\pi H>0$. Let
+$y=D'/(2H)$. The set $\{w<y\}$ is $[0,y)\cup(4\pi j-y,4\pi j]$ if $y\le\ell$,
+and $\int_{\{w<y\}}(y-w)=y^2$. For every measurable $0\le\phi\le H$ with
+$\int\phi\ge D'$,
+\[
+\int w\phi=\int(w-y)\phi+y\int\phi\ge-H\int_{\{w<y\}}(y-w)+yD'=Hy^2=\frac{D'^2}{4H}.
+\]
+Here $y\le0.01/(4.04p_0)\le990.1\le\ell=2\pi j-\pi/2$ for $j\ge160$, and
+\[
+\frac{D'^2}{4H}\ge g_e\frac{(0.01-6.06\pi p_0)^2}{8.08\,p_0}\ge4.90\,g_e .
+\]
+So $B_j(M_0)\ge(4.90-3.18)g_e>0.0162\,g_e=0.016\,g(\Theta_j)$.
+
+\emph{Step 2: for every admissible $M\ge M_0$, $F_j>0$ somewhere on
+$[M,\infty)$.} Otherwise $(-)$ holds at every $M'\ge M$, and with
+Lemma~\ref{sp:lag} and (H2) (the distance $4\pi j+2\pi$ is at most $W_j$):
+\begin{align*}
+L_j(M')&\ge T_j(M')-0.016\,g(M'-2\pi j-\pi)\\
+&\ge\pi g(M'+2\pi j+\pi)-0.016\,g(M'-2\pi j-\pi)\ge3.09\,g(M'-2\pi j),
+\end{align*}
+as $\pi/1.01-0.016\ge3.09$. With the upper bound of Lemma~\ref{sp:lag},
+$g(M'+2\pi j)\le\vartheta_jg(M'-2\pi j)$ for all $M'\ge M$, where
+$\vartheta_j=1-3.09/\ell<1$. Then $g(\theta+4\pi jk)\le\vartheta_j^kg(\theta)$
+for $\theta\ge M-2\pi j$ and $k\ge1$; with $\vartheta_j^k<1/1.01$ this
+contradicts (b) for $W=4\pi jk$.
+
+\emph{Step 3.} $F_j$ is continuous on $[M_0,\infty)$; it is negative at some
+$m_1\ge M_0$ (Step~1) and positive at some $m_2>m_1$ (Step~2 with $M=m_1$).
+By the intermediate value theorem it vanishes at some $m^*\ge M_0$, and
+$(m^*,\eta_j(m^*))$ satisfies (S) and (D). Lemma~\ref{sp:formI} gives the
+square; its parameters are at least $m^*-2\pi j-\pi/2>\Theta_j$. The
+difference between its largest and smallest parameter is
+$4\pi j+\pi+\omega_1+\omega_3\in(4\pi j+\pi,4\pi j+2\pi)$, so different $j$
+give different squares.
+\end{proof}
+
+\begin{corollary}\label{sp:E1}
+Let $g\in C^1([\theta_0,\infty))$, $g>0$, $g'<0$, $g\to0$ and $g'/g\to0$.
+Then the spiral $r^2=g(\theta)$ has squares near its centre.
+\end{corollary}
+
+\begin{proof}
+(a) holds from some $\theta_1$ on, and
+$\log\big(g(\theta)/g(\theta+W)\big)=\int_\theta^{\theta+W}|g'|/g\to0$ gives
+(b). Since $\Theta_j\to\infty$, Theorem~\ref{sp:E} gives squares with all
+parameters beyond any given bound.
+\end{proof}
+
+\begin{corollary}\label{sp:E2}
+Every spiral $r=\theta^{-\alpha}(\log\theta)^{-\beta}$ with $\alpha>0$, or
+$\alpha=0$ and $\beta>0$, has squares near its centre: for $g=r^2$,
+$g'/g=-2\alpha/\theta-2\beta/(\theta\log\theta)\to0$, and $g'<0$ for large
+$\theta$. This includes the spirals that are not Liouville regular
+($2\alpha<1$, or $2\alpha=1$ and $2\beta\le1$) and those that are. If $g$ is
+$C^2$ with $g''>0$ and $-g'/g''\to\infty$, then $g'/g\to0$, so
+Corollary~\ref{sp:E1} applies as well.
+\end{corollary}
+
+\begin{proof}
+Only the last sentence needs proof. If $\ell_1:=-g'/g''\ge\Lambda$ on
+$[\theta,\infty)$, then $(\log\varpi)'=-1/\ell_1\ge-1/\Lambda$, so
+$\varpi(\theta+s)\ge\varpi(\theta)e^{-s/\Lambda}$ and
+$g(\theta)=\int_0^\infty\varpi(\theta+s)\,ds\ge\Lambda\varpi(\theta)$.
+\end{proof}
+
+Theorem~\ref{sp:E} does not use divergence of $\int g$: hypothesis (b) alone
+gives the positive sign in Step~2. Its hypotheses exclude logarithmic spirals,
+some of which (the resonant ones, \cite{pL}) do have squares near their centre. Seven
+squares of the kind given by Theorem~\ref{sp:E}, on regular and non-regular
+spirals, are certified in Table~\ref{sp:tab-E}.
+
+\subsection{Abrupt changes of pitch}
+
+\begin{theorem}\label{sp:G}
+Let $g$ be positive, continuous and strictly decreasing, $a,b\ge1$ integers,
+$0<X_1<X_2\le1$, $\varphi_i=\frac12\arcsin X_i$, $m_a\ne m_b$, $g$ defined on
+an interval containing $[\min(m_a,m_b)-2\pi a,\ \max(m_a,m_b)+2\pi b]$, and
+$d(m)=\big(\sqrt{g(m-\varphi_2)}-\sqrt{g(m+\varphi_2)}\big)/2$. Suppose
+\begin{itemize}
+\item[(G1)] $g(m+2\pi b-\pi/2)<(1-X_1)\,g(m+\varphi_1)$ for all $m$ between $m_a$ and $m_b$;
+\item[(G2)] $g(m+2\pi b)>(1-X_2)\,g(m-\varphi_2)+2d(m)^2$ for all $m$ between $m_a$ and $m_b$;
+\item[(G3)] $g(m_a-2\pi a)<(1+X_1)\,g(m_a+\varphi_2)$;
+\item[(G4)] $g(m_b-2\pi a+\pi/4)>(1+X_2)\,g(m_b-\varphi_2)$.
+\end{itemize}
+Then the spiral has a square as in Lemma~\ref{sp:formII}, with $m$ between
+$m_a$ and $m_b$, $\varphi\in[\varphi_1,\varphi_2]$, and all parameters in
+$[\min(m_a,m_b)-2\pi a,\ \max(m_a,m_b)+2\pi b]$.
+\end{theorem}
+
+\begin{proof}
+On the rectangle $Q=[m_a,m_b]\times[\varphi_1,\varphi_2]$ (ends in either
+order) put, in the notation of Lemma~\ref{sp:formII},
+$E_{\rm out}=\Sigma^2(1+X)+\delta^2(1-X)-g(\psi_{\rm out})$ and
+$E_{\rm in}=\Sigma^2(1-X)+\delta^2(1+X)-g(\psi_{\rm in})$; both are continuous
+on $Q$. We have $g(m+\varphi_2)\le g(m+\varphi)=r_0^2\le\Sigma^2\le r_2^2\le
+g(m-\varphi_2)$, $\delta\le d(m)$, $\delta<\Sigma$,
+$\Sigma^2+\delta^2=(r_0^2+r_2^2)/2\le g(m-\varphi_2)$,
+$m+2\pi b-\pi/2\le\psi_{\rm in}\le m+2\pi b$ and
+$m-2\pi a\le\psi_{\rm out}\le m-2\pi a+\pi/4$. Hence: on $\varphi=\varphi_1$,
+$E_{\rm in}\ge(1-X_1)g(m+\varphi_1)-g(m+2\pi b-\pi/2)>0$ by (G1); on
+$\varphi=\varphi_2$, $E_{\rm in}\le(1-X_2)g(m-\varphi_2)+2d^2-g(m+2\pi b)<0$ by
+(G2); on $m=m_a$, $E_{\rm out}\ge(1+X_1)g(m_a+\varphi_2)-g(m_a-2\pi a)>0$ by
+(G3); on $m=m_b$, $E_{\rm out}\le(1+X)(\Sigma^2+\delta^2)-g(\psi_{\rm out})\le
+(1+X_2)g(m_b-\varphi_2)-g(m_b-2\pi a+\pi/4)<0$ by (G4). The
+Poincar\'e--Miranda theorem gives a common zero, and Lemma~\ref{sp:formII}
+the square.
+\end{proof}
+
+In words: a square appears where the ratio $g(m-2\pi a)/g(m)$ passes from
+above $1+X_2$ to below $1+X_1$ while $g(m+2\pi b)/g(m)$ stays between $1-X_2$
+and $1-X_1$, up to shifts by less than half a turn. On one logarithmic spiral
+(G3) and (G4) contradict each other, so the theorem never applies inside one
+logarithmic piece.
+
+\begin{proposition}\label{sp:J}
+Let $n\ge1$ be an integer, $\kappa=1/(1000n)$, and $g(\theta)=e^{-4\kappa\theta}$
+for $\theta\le0$, $g(\theta)=e^{-2\kappa\theta}$ for $\theta\ge0$ (pitch
+$2\kappa$ outside the junction $\theta=0$, pitch $\kappa$ inside). Then the arc
+$\{Z(u):-8\pi n\le u\le20\pi n\}$ contains the corners of a square. The same
+holds for every positive, continuous, strictly decreasing $\tilde g$ with
+$|\log\tilde g-\log g|\le0.002$ on $[-8\pi n,20\pi n]$, for instance for
+smoothings of the corner of $\log g$ at $0$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{sp:G} with $a=4n$, $b=6n$, $X_1=0.06$, $X_2=0.09$,
+$m_b=\pi/4$, $m_a=8\pi n$. Since $\sin0.0602\ge0.06$ and $\sin0.0904\ge0.09$,
+$\varphi_1\le0.0301$ and $\varphi_2\le0.0452$, so for $m\in[\pi/4,8\pi n]$ the
+points $m\pm\varphi_2$ are positive. We use
+$1-x\le e^{-x}\le1-x+x^2/2$ and $e^{-x}\ge1-x+x^2/2-x^3/6$ for $x\ge0$.
+\begin{itemize}
+\item (G1) reads $e^{-2\kappa(12\pi n-\pi/2-\varphi_1)}<0.94$. The exponent is
+at least $0.024\pi-0.002(\pi/2+0.0301)\ge0.0721$, and
+$e^{-0.0721}\le0.9305$.
+\item (G2), divided by $g(m)$: $e^{-24\pi\kappa n}=e^{-0.0753982\ldots}\ge0.92737$,
+while $(1-X_2)e^{2\kappa\varphi_2}+2\sinh^2(\kappa\varphi_2)\le0.91\cdot1.0001+10^{-8}\le0.9101$
+(here $d(m)^2=g(m)\sinh^2(\kappa\varphi_2)$).
+\item (G3): $g(m_a-2\pi a)=g(0)=1$ and
+$1.06\,e^{-2\kappa(8\pi n+\varphi_2)}\ge1.06(1-0.050266-0.0001)\ge1.0066$.
+\item (G4): $m_b-2\pi a+\pi/4=-(8n-\frac12)\pi<0$, where
+$g=e^{4\kappa(8n-1/2)\pi}\ge e^{0.0942}\ge1.0986$, while
+$(1+X_2)g(m_b-\varphi_2)\le1.09$.
+\end{itemize}
+The parameters lie in $[\pi/4-8\pi n,20\pi n]$. For $\tilde g$: each of
+(G1)--(G4) compares two values of $g$, each changed by a factor in
+$[e^{-0.002},e^{0.002}]$, so it suffices that the four inequalities hold with
+a factor $e^{0.004}\le1.00401$ to spare. The ratios are $0.94/0.9305\ge1.0102$,
+$0.92737/0.9101\ge1.0189$, $1.0066$ and $1.0986/1.09\ge1.0078$. In (G2) the
+term $2\tilde d^2$ is at most
+$2g(m)\sinh^2(0.001+\kappa\varphi_2)\le3\cdot10^{-6}g(m)$, which the margin
+absorbs.
+\end{proof}
+
+All four hypotheses are also certified for $n=1,\dots,200$, and for $n=1$ a
+square is certified (Table~\ref{sp:tab-J}). For $n=1$ the certified square uses
+at most $8.43$ turns of the inner spiral, and $\kappa T^2\le0.0711<1/(4\pi)$
+for $T=8.43$; so by \cite[the proposition on logarithmic spirals of few turns]{pL} the inner spiral alone carries no
+square over these turns. This remark is for $n=1$ only: for $n\ge2$ no
+square is certified, and the bound $T\le10n$ that the proposition gives for
+the turns of the inner spiral yields only $\kappa T^2\le n/10$, which is
+larger than $1/(4\pi)$.
+
+\begin{corollary}\label{sp:BT}
+Let $g$ be positive, continuous and strictly decreasing, and suppose there
+are $s_n<e_n<s_{n+1}$ $(n\ge0)$, tending to infinity, with
+\begin{itemize}
+\item[(i)] $e_n-s_n\ge6\pi$ and $g(s_n)\le1.01\,g(e_n)$ (band $n$: at least three nearly circular turns);
+\item[(ii)] $s_{n+1}-e_n\le\pi$ and $4\le g(e_n)/g(s_{n+1})\le16$ (transit $n$: within half a turn $r$ drops by a factor between $2$ and $4$).
+\end{itemize}
+Then for every $n\ge1$ there is a square with parameters in
+$[s_n-2\pi,e_{n+1}]$. In particular the spiral has squares near its centre.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{sp:G} with $a=1$, $b=\lceil(s_{n+1}-s_n)/(2\pi)\rceil+1$,
+$X_1=1/2$ ($\varphi_1=\pi/12$), $X_2=1$ ($\varphi_2=\pi/4$), $m_b=s_n+\pi/4$,
+$m_a=s_n+2\pi$. For $m\in[m_b,m_a]$, $m-\pi/4\ge s_n$ and $m+\pi/4\le e_n$.
+(G4): $m_b-2\pi+\pi/4=s_n-3\pi/2\le e_{n-1}$, so $g$ there is at least
+$g(e_{n-1})\ge4g(s_n)>2g(m_b-\pi/4)$. (G3): $g(s_n)\le1.01g(e_n)<1.5\,g(m_a+\pi/4)$.
+(G1): $m+2\pi b-\pi/2>s_{n+1}$, so $g$ there is less than
+$g(s_{n+1})\le g(e_n)/4<\frac12g(m+\pi/12)$. (G2): both $m\pm\pi/4$ lie in band
+$n$, so $2d(m)^2\le(\sqrt{1.01}-1)^2g(e_n)/2\le1.25\cdot10^{-5}g(e_n)$; and
+$m+2\pi b\le s_{n+1}+6\pi\le e_{n+1}$, so
+$g(m+2\pi b)\ge g(e_{n+1})\ge g(s_{n+1})/1.01\ge g(e_n)/16.16>2d(m)^2$, while
+the term with $1-X_2=0$ vanishes.
+\end{proof}
+
+The bands may be exact logarithmic spirals that carry no square themselves.
+For example, let band $n$ be a logarithmic spiral of pitch $\kappa_n$ over
+$T_n\ge17^n$ turns, $T_n\ge3$, with $\kappa_nT_n^2\le1/(4\pi)$ and
+$4\pi\kappa_nT_n\le\log1.01$, and let the transits be $C^1$ (possible: $\log g$
+has to decrease by an amount in $[\log4,\log16]$ within half a turn, with
+given negative slopes at the two ends). By \cite[the proposition on logarithmic spirals of few turns]{pL} no square
+has all four corners in one band. As $g(e_n)\ge g(e_0)\,16.16^{-n}$,
+$\int g\ge\sum_n(e_n-s_n)g(e_n)\ge2\pi g(e_0)\sum_n(17/16.16)^n=\infty$, so
+the spiral is not Liouville regular \cite[the proposition on monotone spirals]{nVariation}; and it
+has squares near its centre by Corollary~\ref{sp:BT}.
+
+\subsection{Coils with a limiting shape}
+
+\begin{theorem}\label{sp:F}
+Let $P:\mathbb R/2\pi\mathbb Z\to\mathbb C$ be a closed curve, continuous,
+and $t^*=(t_0^*,\dots,t_3^*)$ four distinct parameters such that $P(t_k^*)$
+are the corners $c+i^kh$ of a square ($h\ne0$). Suppose $P$ is
+differentiable at the $t_k^*$ and $C^1$ near them, and the square is
+\emph{non-degenerate}: the differential at $t^*$ of
+\[
+\Phi(t)=\big(P(t_0)+P(t_2)-P(t_1)-P(t_3),\ P(t_1)-P(t_3)-i(P(t_0)-P(t_2))\big),
+\]
+a map from $\mathbb R^4$ to $\mathbb C^2=\mathbb R^4$, is invertible. Then there
+are neighbourhoods $I_k$ of $t_k^*$ and $\epsilon>0$ such that, whenever
+$Q_k:I_k\to\mathbb C$ ($k=0,\dots,3$) are continuous with $|Q_k-P|<\epsilon$ on
+$I_k$, there are $t_k\in I_k$ such that $Q_0(t_0),\dots,Q_3(t_3)$ are the
+corners of a square. Consequently, if $\gamma$ is a Jordan arc ending at $x$,
+$\sigma_n$ are similarities of the plane and $Q_k^n:I_k\to\gamma$ are
+continuous, with images tending to $x$, such that $\sigma_n\circ Q_k^n\to P$
+uniformly on $I_k$ for each $k$, then $\gamma$ has inscribed squares in every
+neighbourhood of $x$.
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the differential and $c_D=1/(2\|D^{-1}\|)$, so $|Dv|\ge2c_D|v|$.
+Choose a closed ball $U$ about $t^*$ in $\mathbb R^4$ so small that
+$|\Phi(t)-D(t-t^*)|\le c_D|t-t^*|$ on $U$, that the four coordinate
+projections $I_k$ of $U$ are disjoint intervals on which $P$ is $C^1$, and
+that $|P(t_0)-P(t_2)|\ge\nu>0$ on $U$. Then $|\Phi(t)|\ge c_D|t-t^*|$ on $U$;
+the homotopy $D(t-t^*)+\lambda(\Phi(t)-D(t-t^*))$ has no zero on $\partial U$,
+so $\deg(\Phi,U,0)=\operatorname{sign}\det D=\pm1$. Let $\mu=c_D\cdot\mathrm{radius}(U)$
+and $\epsilon=\min(\mu/6,\nu/3)$. Define $\Phi_Q$ with $Q_k(t_k)$ in place of
+$P(t_k)$; each complex component of $\Phi_Q-\Phi$ is a sum of four
+differences of modulus less than $\epsilon$, so $|\Phi_Q-\Phi|<4\sqrt2\,\epsilon<\mu$
+on $U$. The straight homotopy from $\Phi$ to $\Phi_Q$ has no zero on
+$\partial U$, so $\Phi_Q$ has a zero $t\in U$. There the four points are
+$c'+i^kh'$ with $|h'|=|Q_0(t_0)-Q_2(t_2)|/2\ge(\nu-2\epsilon)/2>0$. For the
+consequence apply this to $Q_k=\sigma_n\circ Q_k^n$ for large $n$; the
+similarity $\sigma_n^{-1}$ maps the square found to a square with corners on
+$\gamma$, near $x$.
+\end{proof}
+
+\begin{lemma}\label{sp:F1}
+For $A,B>0$, $A\ne B$, the square inscribed in the ellipse
+$P(t)=(A\cos t,B\sin t)$ with corners $(\pm T,\pm T)$,
+$T=AB/\sqrt{A^2+B^2}$, is non-degenerate.
+\end{lemma}
+
+\begin{proof}
+A vector $(\gamma_k)$ in the kernel of $D$ gives corner velocities
+$v_k=\gamma_kP'(t_k^*)$ with $v_0+v_2=v_1+v_3$ and $v_1-v_3=i(v_0-v_2)$, that
+is $v_k=dc+i^kdh$ for some complex $dc,dh$. With $z_0=T(1+i)$,
+$z_1=T(-1+i)$, $z_2=-z_0$, $z_3=-z_1$, the tangent at $z_0$ and $z_2$ is
+parallel to $\tau_0=-A^2+iB^2$ and at $z_1,z_3$ to $\tau_1=A^2+iB^2$. So
+$dc\pm dh\in\mathbb R\tau_0$ and $dc\pm i\,dh\in\mathbb R\tau_1$; hence $dc$
+lies in $\mathbb R\tau_0\cap\mathbb R\tau_1=\{0\}$. Then $dh=\lambda\tau_0$ and
+$i\,dh=\mu\tau_1$ give $\lambda(-B^2-iA^2)=\mu(A^2+iB^2)$, so
+$\lambda(A^4-B^4)=0$ and $\lambda=0$. All $v_k=0$, and $P'\ne0$ gives
+$\gamma_k=0$.
+\end{proof}
+
+For the circle the rotation $dh=ih$ lies in the kernel: the inscribed squares
+of a circle are degenerate.
+
+\begin{corollary}\label{sp:F2}
+Let $P$ and $t^*$ be as in Theorem~\ref{sp:F}, and $a(\theta)>0$ continuous
+with $a\to0$ and $a(\theta+s)/a(\theta)\to1$ as $\theta\to\infty$, uniformly
+for $s\in[0,2\pi]$. Then for all large $n$ the curve $Z(\theta)=a(\theta)P(\theta)$
+has a square with corners $Z(t_k+2\pi n)$, $t_k\in I_k$. In particular, for
+$A\ne B$ and $a$ strictly decreasing with $a(\theta+2\pi)/a(\theta)\to1$, the
+elliptical spiral $a(\theta)(A\cos\theta,B\sin\theta)$ is a Jordan arc (with
+its centre) with squares near its centre. For $a=\theta^{-1/2}$ it is not
+Liouville regular. There is $\kappa_0(A/B)>0$ such that for
+$0<\kappa\le\kappa_0$ the elliptical logarithmic spiral
+$e^{-\kappa\theta}(A\cos\theta,B\sin\theta)$ has squares near its centre.
+\end{corollary}
+
+\begin{proof}
+Put $Q_k^n(t)=Z(t+2\pi n)$ and let $\sigma_n$ be multiplication by
+$1/a(2\pi n)$. Then $\sigma_nQ_k^n(t)=\frac{a(t+2\pi n)}{a(2\pi n)}P(t)\to P(t)$
+uniformly on the bounded intervals $I_k$ (cover them by finitely many steps of
+length at most $2\pi$), and Theorem~\ref{sp:F} applies. For the ellipse use
+Lemma~\ref{sp:F1}; for decreasing $a$ the ratio $a(\theta+s)/a(\theta)$ lies
+between $a(\theta+2\pi)/a(\theta)$ and $1$, and the curve is injective because
+points with the same $\theta$ modulo $2\pi$ have different moduli. For
+non-regularity with $a=\theta^{-1/2}$ argue as in the proof of
+\cite[the proposition on monotone spirals]{nVariation}: by \cite[Lemma~6.2]{ai-liouville}, if the arc
+were Liouville regular, $\int^\theta\xi\,dx$ would have a finite limit as
+$\theta\to\infty$; but $\xi\,dx=\frac12d(x\xi)-\frac12(x\,d\xi-\xi\,dx)$,
+$x\xi\to0$, and along the curve $x\,d\xi-\xi\,dx=AB\,a(\theta)^2d\theta$, whose
+integral diverges. For the logarithmic case apply Theorem~\ref{sp:F} to
+$Q_k(t)=e^{-\kappa(t+2\pi n)}P(t)$ rescaled by $e^{\kappa(t_0^*+2\pi n)}$,
+which is within $\epsilon$ of $P$ on the $I_k$ for all $n$ once $\kappa$ is
+small; $\kappa_0$ is not explicit.
+\end{proof}
+
+So for coils whose turns have a limiting shape, squares near the centre exist
+unless every inscribed square of the shape is degenerate, independently of
+regularity. The circle is the degenerate shape, and for it the finer
+arguments of Theorems~\ref{sp:A} and~\ref{sp:E} are needed.
+
+\subsection{The width gap of a closed-up double spiral}
+
+We use the definitions of good scale, width neck and width gap $g_W$ of
+\cite{pG}, where $\rho$ is the inradius; by \cite{pG} every Jordan curve $J$
+has an inscribed square of side at least $g_W(J)$.
+
+\begin{proposition}\label{sp:gW}
+Let $\theta_0\ge2\pi$ and let $K$ be the Jordan curve formed by the arm
+$Z_+(\theta)=\theta^{-1/2}e^{i\theta}$ ($\theta\ge\theta_0$), the centre $0$,
+the arm $Z_-(\theta)=-\theta^{-1/2}e^{i\theta}$ ($\theta\ge\theta_0+\pi$), and the
+radial segment from $Z_+(\theta_0)$ to $Z_-(\theta_0+\pi)$. Then $g_W(K)=0$.
+\end{proposition}
+
+\begin{proof}
+On the ray of direction $\theta$ the arms alternate: $Z_+$ at radius
+$\theta^{-1/2}$, $Z_-$ at $(\theta+\pi)^{-1/2}$, $Z_+$ at
+$(\theta+2\pi)^{-1/2}$, and so on. So every component of the intersection of
+a ray with the interior of $K$ has length at most
+$\omega(\theta_0)$, where $\omega(\theta)=\theta^{-1/2}-(\theta+\pi)^{-1/2}$ is
+decreasing and $\omega(\theta)\le\frac\pi2\theta^{-3/2}$. A disc of radius
+$R_1$ in the interior does not contain $0\in K$, so it contains a radial
+segment of length $2R_1$ in one such component: $\rho\le\omega(\theta_0)/2\le
+\frac\pi4\theta_0^{-3/2}$.
+
+Let $0<c<\rho$, let $\theta$ be the least number $\ge\theta_0+2\pi$ with
+$\omega(\theta)\le c/2$, and $p=Z_+(\theta)$, $q=Z_-(\theta+\pi)$; they lie on
+one ray and $|p-q|=\omega(\theta)<c$. One arc of $K$ from $p$ to $q$ runs
+inwards through the centre and contains $Z_+([\theta,\theta+2\pi])$; the
+other runs outwards through the segment and contains
+$Z_+([\theta-2\pi,\theta])$. A full turn $Z_+([s,s+2\pi])$ with $s\le\theta$
+meets every ray from $0$ at radius at least $R=(\theta+2\pi)^{-1/2}$, so its
+projection on every line through $0$ has length at least $2R$: both arcs have
+width at least $2R$. We claim $R\ge3c$. If $\theta=\theta_0+2\pi$, then
+$c<\frac\pi4\theta_0^{-3/2}$ and
+$R/c\ge\frac4\pi\theta_0^{3/2}(\theta_0+4\pi)^{-1/2}\ge4.6$ for $\theta_0\ge2\pi$.
+Otherwise $\omega(\theta)=c/2$, so $c\le\pi\theta^{-3/2}$ and
+$R/c\ge\theta^{3/2}(\theta+2\pi)^{-1/2}/\pi\ge3.2$ for $\theta\ge4\pi$. So
+$(p,q)$ is a width neck at scale $c$, no $c\in(0,\rho)$ is a good scale, and
+$g_W(K)=0$.
+\end{proof}
+
+The curve $K$ is not Liouville regular (its sub-arc $Z_+$ is not,
+\cite[Theorem~6.3, Lemma~2.2]{ai-liouville}), and it has squares near its
+centre by Theorem~\ref{sp:A}. So the lower bound $S\ge g_W$ of \cite{pG} says
+nothing here: a coil is a width neck at every scale below its inradius.

@@ -1,0 +1,112 @@
+VALIDATION
+  V0 passed: exp(1), exp(-17.25), sin/cos(1), sin/cos(100), sin/cos(pi), sinh(1), cosh range, square range, division, inverse of q, sector test (point on the arm kept, antipode and a point 0.01 off rejected), derivative enclosure
+  V1 control bead c = k = 1/2, arms -2.5 <= p <= 7: FLOAT search (1400 samples, 109195 candidates) proposes 4 squares
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 1]: p = [-1.4079993520, -1.0341646659, 5.2460830565, 1.5321592168], side >= 0.647740
+      b = corner +1 (relation 0): 30 nested boxes kept; window branch and bound: 458 UNDECIDED (one meets the square; all within 8.53e-5 of it), discarded (GEN) 10621, (DEG) 0
+      b = corner +2 (relation 2): 30 nested boxes kept; window branch and bound: 500 UNDECIDED (one meets the square; all within 6.61e-5 of it), discarded (GEN) 10976, (DEG) 0
+      b = corner +3 (relation 1): 30 nested boxes kept; window branch and bound: 642 UNDECIDED (one meets the square; all within 1.14e-4 of it), discarded (GEN) 13539, (DEG) 0
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 1]: p = [-0.2421817279, 0.0405783655, 6.3296708425, 2.7985733248], side >= 0.407151
+      b = corner +1 (relation 0): 30 nested boxes kept; window branch and bound: 753 UNDECIDED (one meets the square; all within 1.69e-4 of it), discarded (GEN) 16194, (DEG) 0
+      b = corner +2 (relation 2): 30 nested boxes kept; window branch and bound: 778 UNDECIDED (one meets the square; all within 1.16e-4 of it), discarded (GEN) 16279, (DEG) 0
+      b = corner +3 (relation 1): 30 nested boxes kept; window branch and bound: 657 UNDECIDED (one meets the square; all within 1.53e-4 of it), discarded (GEN) 13829, (DEG) 0
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 1, 1, 1]: p = [1.5321592168, -1.4079993520, -1.0341646659, 5.2460830565], side >= 0.647740
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 1, 1, 1]: p = [2.7985733248, -0.2421817279, 0.0405783655, 6.3296708425], side >= 0.407151
+  V1 passed: 4 Krawczyk-certified squares on the control bead; none lost by (GEN), (DEG) or the branch and bound
+  V2 Archimedean coil r = 1 - 0.02 p, 0 <= p <= 18.849556: FLOAT search (1500 samples, 267280 candidates) proposes 0 squares
+  V2 spiral r = p^(-1/2) (the borderline spiral of Asano-Ike), 1 <= p <= 40.000000: FLOAT search (1500 samples, 446302 candidates) proposes 23 squares
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.3689209319, 3.0691103980, 34.9374822082, 8.0045871588], side >= 0.425137
+      b = corner +1 (relation 0): 30 nested boxes kept; window branch and bound: 440 UNDECIDED (one meets the square; all within 5.71e-2 of it), discarded (GEN) 12165, (DEG) 0
+      b = corner +2 (relation 2): 30 nested boxes kept; window branch and bound: 310 UNDECIDED (one meets the square; all within 1.36e-5 of it), discarded (GEN) 7134, (DEG) 0
+      b = corner +3 (relation 1): 30 nested boxes kept; window branch and bound: 255 UNDECIDED (one meets the square; all within 2.64e-5 of it), discarded (GEN) 7624, (DEG) 0
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.4260030083, 3.0840783547, 28.5514983959, 8.1314631670], side >= 0.397444
+      b = corner +1 (relation 0): 30 nested boxes kept; window branch and bound: 436 UNDECIDED (one meets the square; all within 5.71e-2 of it), discarded (GEN) 12546, (DEG) 0
+      b = corner +2 (relation 2): 30 nested boxes kept; window branch and bound: 274 UNDECIDED (one meets the square; all within 1.57e-5 of it), discarded (GEN) 6342, (DEG) 0
+      b = corner +3 (relation 1): 30 nested boxes kept; window branch and bound: 211 UNDECIDED (one meets the square; all within 2.72e-5 of it), discarded (GEN) 6030, (DEG) 0
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.5583896932, 3.1636199296, 22.2419089509, 8.3516065366], side >= 0.358941
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.6411450183, 3.5730806611, 36.3468214141, 7.9197978778], side >= 0.519891
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.8141769626, 3.7919352073, 30.3893500823, 8.0300413981], side >= 0.526203
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [2.9556072544, 3.4769131810, 16.1718718733, 8.8838137371], side >= 0.291429
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [3.1051575149, 4.1403347880, 24.5436503065, 8.2465910271], side >= 0.528101
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [3.7539462577, 4.8754205430, 19.0650305731, 8.7929185995], side >= 0.518109
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [4.0736354414, 4.7505605793, 36.6212988394, 16.0549681906], side >= 0.318732
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [4.4025046700, 5.0162338397, 30.4682823840, 16.4984658865], side >= 0.280310
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [4.7337222054, 5.6942736249, 38.4150622037, 16.2162121895], side >= 0.407563
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [5.3409537848, 5.8642317250, 24.9053218004, 17.5872986449], side >= 0.219570
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [5.4509256834, 6.4802114620, 33.0349530841, 16.8321563416], side >= 0.405367
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [6.1543411400, 6.7708096920, 38.5378973848, 24.5443401026], side >= 0.239550
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [6.9046645705, 8.2075592753, 16.1336433855, 11.7684431302], side >= 0.443105
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [7.0269821679, 8.1501000513, 28.5158523777, 18.2885789028], side >= 0.388081
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [7.6720979584, 8.1959036904, 33.5427055948, 26.2171201839], side >= 0.184267
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [10.2089215698, 11.3323168580, 37.9440232132, 27.7277580825], side >= 0.325197
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [11.0458000848, 18.6197537006, 39.4088629222, 16.0769774221], side >= 0.325107
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [12.5437646963, 19.0849285237, 37.6604299361, 18.5609386730], side >= 0.084462
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [14.2373664700, 21.8854214057, 36.3013267960, 19.1966605287], side >= 0.304570
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [14.5438211258, 15.8498860233, 29.9974646495, 25.6397531116], side >= 0.312063
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [18.8320281754, 25.2828078790, 37.6744041582, 24.9428333735], side >= 0.047751
+  V2 hyperbolic spiral r = 1/p, 1 <= p <= 30.000000: FLOAT search (1500 samples, 177206 candidates) proposes 3 squares
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [6.4149352669, 7.0678036450, 19.9950551133, 12.1417247197], side >= 0.096328
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [7.0470895443, 8.0205323884, 21.9952960554, 12.2552046471], side >= 0.125615
+    Krawczyk CERTIFIED square, corners (cyclic) on arms [0, 0, 0, 0]: p = [11.7044103595, 12.9230551116, 20.8356959916, 16.6314160204], side >= 0.093417
+  V2 logarithmic spiral kappa = 0.1, 0 <= p <= 25.000000: FLOAT search (1500 samples, 207815 candidates) proposes 0 squares
+  V2 logarithmic spiral kappa = 0.03, 0 <= p <= 25.000000: FLOAT search (1500 samples, 424499 candidates) proposes 0 squares
+  V2 passed: 26 Krawczyk-certified squares on the control spirals; none lost
+  V3 logarithmic spiral kappa = 0.079 (4 pi kappa <= 1 certified), 0 <= p <= 6.283185307179586 (known: no square, sp:LS, T = 1):
+  b on arm 0 (+), side, Q left of a->b : discarded (GEN)     4787, (DEG)   1717, b above a   1856, UNDECIDED 0, max depth 18
+  b on arm 0 (+), side, Q right of a->b: discarded (GEN)     3817, (DEG)   1639, b above a   1856, UNDECIDED 0, max depth 18
+  b on arm 0 (+), diagonal             : discarded (GEN)     6996, (DEG)   2342, b above a   1856, UNDECIDED 0, max depth 19
+  TOTAL: (GEN) 15600, (DEG) 5698, b above a 5568, UNDECIDED 0
+  V3 passed: all boxes discarded on the no-square spiral; the FLOAT search proposes nothing there
+VALIDATION PASSED
+  (time 155.3 s)
+
+CERTIFIED FACTS for the note, sections 1, 4, 5 (model c = 1/2, k = 4)
+  r(-0.82) in [5.491473, 5.491473] > 5.4143 = sqrt2 (1 + 2 sqrt2) rounded up
+  x(1.097) in [0.00993832, 0.00993832] < 0.01 <= x(1.0956) in [0.01000276, 0.01000276]
+  REMARK: x(1.0958) in [0.00999353, 0.00999353] is BELOW 0.01: the note's constant "p_0 >= 1.0958" (section 5.2) is wrong in the last digit; correct is p_0 >= 1.0956
+  constants of 5.2/5.3 recomputed with y >= 0.5478: ln2/Lambda(p_0) <= 0.15020 (note: 0.1503); Lambda x at x = 0.01 <= 0.04616 (note: 0.0462); sinh(y + a) - sinh y >= 3.5059 (note: 3.50); cosh(1.5665) >= 2.4993 (note: > 2.49)
+  x(3) in [4.000603e-8, 4.000603e-8]
+  r(-1) in [8.101569, 8.101569]; u = (0.147181587, -0.989109489); t_J in [7.387249, 7.387249] > 0; delta in [3.326254, 3.326254]
+  largest slope of the S-bend relative to u: delta * 1.5 / 80 <= 0.062367 < 0.0624
+  margin at the lower edge of the cone: cross(e^(-1.4855 i), u - m v) >= 1.356e-4 > 0 for 0 <= m <= 0.062367
+  Lemma 4.1 inputs CERTIFIED (without arctangent): outward tangents of A(p), -1 <= p <= 0 (4000 sub-intervals), and the directions u - m v, 0 <= m <= delta * 1.5 / 80 (leg, S-bend, string), all lie in the cone of directions [-1.4855, 0]; direction 0 (the chord A(0) - B(0)) is its boundary; 1.4855 < pi/2
+
+MAIN RUN (interval arithmetic): bead c = 1/2, k = 4; arms A (+), B (-), -0.82 <= p <= 3; F = [1 <= |z|^2 <= 1 + 4.000603e-8]; a = A(pa), -0.82 <= pa <= 1.097 (covers x(a) >= 0.01); b on A or B; three relations
+  b on arm 0 (+), side, Q left of a->b : discarded (GEN)    30910, (DEG)   1005, b above a    507, UNDECIDED 0, max depth 30
+  b on arm 0 (+), side, Q right of a->b: discarded (GEN)     1861, (DEG)    993, b above a    507, UNDECIDED 0, max depth 20
+  b on arm 0 (+), diagonal             : discarded (GEN)     3735, (DEG)   1285, b above a    507, UNDECIDED 0, max depth 21
+  b on arm 1 (-), side, Q left of a->b : discarded (GEN)       57, (DEG)      0, b above a      8, UNDECIDED 0, max depth 6
+  b on arm 1 (-), side, Q right of a->b: discarded (GEN)     1200, (DEG)      0, b above a      0, UNDECIDED 0, max depth 19
+  b on arm 1 (-), diagonal             : discarded (GEN)      470, (DEG)      0, b above a     80, UNDECIDED 0, max depth 15
+  TOTAL: (GEN) 38233, (DEG) 3283, b above a 1609, UNDECIDED 0
+  (time 10.6 s)
+RESULT (CERTIFIED, independent of beads_cert): no square a, b, Q1, Q2 with a = A(pa), x(a) >= 0.01, pa >= -0.82, b on an arm with p <= 3 and |b| <= |a|, Q1 and Q2 in (arms with -0.82 <= p <= 3) or F, |Q| <= |a|. All boxes discarded, none undecided.
+
+EXTRA RUN: the same with -0.82 <= pa <= 1.58 (covers x(a) >= 0.001)
+  b on arm 0 (+), side, Q left of a->b : discarded (GEN)  1451950, (DEG)   4484, b above a   3099, UNDECIDED 0, max depth 42
+  b on arm 0 (+), side, Q right of a->b: discarded (GEN)     7196, (DEG)   4504, b above a   3099, UNDECIDED 0, max depth 25
+  b on arm 0 (+), diagonal             : discarded (GEN)    12722, (DEG)   5692, b above a   3099, UNDECIDED 0, max depth 26
+  b on arm 1 (-), side, Q left of a->b : discarded (GEN)       84, (DEG)      0, b above a     19, UNDECIDED 0, max depth 5
+  b on arm 1 (-), side, Q right of a->b: discarded (GEN)     4599, (DEG)      0, b above a      6, UNDECIDED 0, max depth 22
+  b on arm 1 (-), diagonal             : discarded (GEN)     2420, (DEG)      0, b above a    647, UNDECIDED 0, max depth 21
+  TOTAL: (GEN) 1478971, (DEG) 14680, b above a 9969, UNDECIDED 0
+  (time 313.1 s)
+EXTRA RESULT (CERTIFIED): the same statement with x(a) >= 0.001 (x(1.58) <= 9.135189e-4). All boxes discarded.
+
+TIP (note, section 5.4; interval arithmetic). Scaled limit curve U_0; every point may be off by 1e-10 in each coordinate.
+  T0 validation passed: the limit square S* = [-1,0] x [0,1] is kept in its three descriptions (12 boxes); membership test: (0.5,0.5) and (-1,1) near U_0, (0.3,0.5) and (-1,0.5) not
+  T1 CERTIFIED: for cap parameters t1 <= t2 with eta(t2) - eta(t1) <= 0.2835 the velocities d = (2 - 4t, 6t(1-t)) satisfy d(t1).d(t2) >= 1.1868 (|d| <= 2; the rays have the directions d(0)/2, d(1)/2). So squares of side < 0.1 are excluded by the cone lemma (report).
+  T2 branch and bound (a on the cap, b the next corner counter-clockwise on ray0 / ray1 / cap, side in [0.1, 2.001]): discarded 34548 (a corner not near U_0), 60 (side < 0.1, cone lemma), 0 (side > 2.001); not discarded: 9102 boxes of width < 1e-7, all within 3.46e-4 (parameters) of the limit square S*; away from S*: 0
+  TIP RESULT (CERTIFIED): every square with side in [0.1, 2.001], a corner within 1e-10 of the cap of U_0 and all corners within 1e-10 of U_0 has its corners within 0.02 of those of S* = [-1,0] x [0,1], the cap corner(s) near (0,0) or (0,1).
+
+FLOAT SEARCH (floating point, unconfirmed; proposes, concludes nothing)
+  piece 0: bead n arm A (1400 samples)
+  piece 1: bead n arm B (1400 samples)
+  piece 2: bead n leg/bend/string (far side) (669 samples)
+  piece 3: bead n leg/bend/string (towards x) (1852 samples)
+  piece 4: bead n+1 arm A (500 samples)
+  piece 5: bead n+1 arm B (500 samples)
+  piece 6: bead n+1 leg/bend (far side) (211 samples)
+  piece 7: bead n+1 leg/bend/string to x (659 samples)
+  all pairs of 7191 samples, relations side-left (both orders) and diagonal; pairs closer than 6 (h_a + h_b) are skipped (squares that small are not searched here); 25617 candidates went to Newton; time 11.7 s
+  FLOAT: no square proposed on bead n (arms to p = 3.3, legs, bends, string), bead n+1 (scale 1/1000) and the string to x.
+total time 490.9 s

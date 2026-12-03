@@ -1,0 +1,326 @@
+\section{Arms that reverse: hairpins}\label{sp:hairpin}
+
+Theorem~\ref{sp:M} concerns polar graphs: the distance from the centre
+decreases and the angle increases along the arm. This section keeps the first
+property and drops the second. The arm may reverse its sense of rotation,
+and then it is not a polar graph, and neither Theorem~\ref{sp:M} nor the
+results of Section~\ref{sp:strands} on polar graphs apply to it.
+
+\subsection{Radially monotone arms, stretches and hairpins}
+
+In this section $\rho=r^2$ denotes the squared distance from the centre $0$
+(not the radial coordinate of Section~\ref{sp:strands}), and $p$ denotes a
+bound for the slope $|d\rho/d\Theta|$; this slope is $\varpi=2\kappa\rho$
+in the notation of Section~\ref{sp:equations}, so a hypothesis $p\le c\rho$
+is a bound on the pitch $\kappa$. A \emph{radially
+monotone arm} is an arc ending at $0$ along which the distance to $0$ is
+strictly decreasing; with $\rho$ as parameter it is
+\[
+z(\rho)=\sqrt\rho\,e^{i\Theta(\rho)},\qquad0<\rho\le\rho_0,\qquad\Theta\ \text{continuous}.
+\]
+It is a polar graph if and only if $\Theta$ is monotone. Where $\Theta$ has a
+strict local extremum the arm has a \emph{hairpin}, and the maximal intervals
+on which $\Theta$ is strictly monotone are its \emph{stretches}.
+
+Throughout the section we assume that $\Theta$ has strict local extrema at
+$\rho_1>\rho_2>\dots\to0$ and is strictly monotone between them: the hairpins
+accumulate only at $0$. (If there are finitely many, the arm is eventually a
+polar graph.) Arms with radial segments, or with hairpins accumulating at a
+positive radius, are not treated. The \emph{stretch} $S_k$ is the part with
+$\rho\in[\rho_{k+1},\rho_k]$; it is a polar graph $r^2=g_k(\theta)$ over the
+lifted angular interval $I_k$ between $\Theta(\rho_k)$ and
+$\Theta(\rho_{k+1})$, of length $l_k$, and $g_k$ is strictly monotone.
+Consecutive stretches meet at the hairpin $H_k$ (where $\rho=\rho_{k+1}$),
+have opposite senses of rotation, and $I_k$, $I_{k+1}$ share the end point
+$\Theta(\rho_{k+1})$. Because $\rho$ decreases along the arm,
+\begin{equation}\label{sp:rhoorder}
+\text{every point of $S_k$ has larger $\rho$ than every point of $S_{k+1}$ (except the common hairpin).}
+\end{equation}
+The lifts of a stretch by multiples of $2\pi$, the graphs of
+$g_k(\theta-2\pi n)$, describe the same points and are also strands of the
+arm. For an arm that is $C^1$ off $0$ the area swept about $0$ is
+$\frac12\int\rho\,d\Theta=\frac12[\rho\Theta]+\frac12\int\Theta\,d\rho$
+(integration by parts, $\rho$ decreasing), which converges when $\Theta$ is
+bounded; the arms of interest wind unboundedly, possibly back and forth.
+
+For three strands $g_{\rm out}$, $g$, $g_{\rm in}$ (outer, middle, inner) over
+a common angular interval we call
+\[
+D=g_{\rm out}+g_{\rm in}-2g
+\]
+the \emph{three-strand balance}: $D>0$ where the middle strand is nearer, in
+$r^2$, to the inner strand than to the outer one. On three concentric
+circles a square with two opposite corners on the middle one exists if and
+only if $D=0$ (Proposition~\ref{sp:three}).
+
+\subsection{The flip lemma}
+
+The following is Theorem~\ref{sp:H} for three unrelated strands that are
+graphs; Theorem~\ref{sp:Hstar} is a more general form. We state it with both
+orders of the side conditions and prove it directly. All angles below are
+lifted angles, and a function $g$ of the angle stands for the points
+$\sqrt{g(\theta)}\,e^{i\theta}$.
+
+\begin{lemma}[flip lemma]\label{sp:flip}
+Let $0<\varphi_1<\pi/4$, $m_L<m_R$, and let $g$, $g_{\rm out}$, $g_{\rm in}$
+be positive continuous functions on $[m_L-\varphi_1,m_R+\varphi_1]$ with
+$g_{\rm in}<g$ on $[m_L,m_R]$. For $(m,\varphi)$ in
+$Q=[m_L,m_R]\times[0,\varphi_1]$ put $r_0=\sqrt{g(m+\varphi)}$,
+$r_2=\sqrt{g(m-\varphi)}$, $\Sigma=(r_0+r_2)/2$, $\delta=(r_2-r_0)/2$,
+$t=\tan\varphi$,
+\begin{gather*}
+\alpha_{\rm out}=\arctan\frac{\delta(1-t)}{\Sigma(1+t)},\qquad
+\alpha_{\rm in}=\arctan\frac{\delta(1+t)}{\Sigma(1-t)},\\
+E_{\rm out}=\Sigma^2(1+\sin2\varphi)+\delta^2(1-\sin2\varphi)-g_{\rm out}(m+\alpha_{\rm out}),\\
+E_{\rm in}=\Sigma^2(1-\sin2\varphi)+\delta^2(1+\sin2\varphi)-g_{\rm in}(m-\alpha_{\rm in}),
+\end{gather*}
+and suppose $|\alpha_{\rm out}|,|\alpha_{\rm in}|\le\varphi_1$ on $Q$. Assume
+\begin{enumerate}
+\item[(T)] $E_{\rm in}<0$ on $\varphi=\varphi_1$, and
+\item[(LR)] $E_{\rm in}+E_{\rm out}$ is negative on one of the sides $m=m_L$,
+$m=m_R$ of $Q$ and positive on the other.
+\end{enumerate}
+Then there is $(m,\varphi)$ in the interior of $Q$ such that the points
+\begin{gather*}
+\sqrt{g(m+\varphi)}\,e^{i(m+\varphi)},\qquad
+\sqrt{g_{\rm in}(m-\alpha_{\rm in})}\,e^{i(m-\alpha_{\rm in})},\\
+\sqrt{g(m-\varphi)}\,e^{i(m-\varphi)},\qquad
+\sqrt{g_{\rm out}(m+\alpha_{\rm out})}\,e^{i(m+\alpha_{\rm out})}
+\end{gather*}
+are, in this order, the corners of a square of positive side. Moreover
+\[
+E_{\rm in}+E_{\rm out}=g(m+\varphi)+g(m-\varphi)-g_{\rm out}(m+\alpha_{\rm out})-g_{\rm in}(m-\alpha_{\rm in}).
+\]
+\end{lemma}
+
+\begin{proof}
+This is the diagonal form of Section~\ref{sp:strands} with $M=m$ and
+$\Phi=\varphi$. In the frame rotated by $e^{-im}$ let $z_0=r_0e^{i\varphi}$,
+$z_2=r_2e^{-i\varphi}$, $c=(z_0+z_2)/2=\Sigma\cos\varphi-i\delta\sin\varphi$,
+$h=(z_0-z_2)/2=-\delta\cos\varphi+i\Sigma\sin\varphi$. Then
+$c+ih=\Sigma(\cos\varphi-\sin\varphi)-i\delta(\cos\varphi+\sin\varphi)$ and
+$c-ih=\Sigma(\cos\varphi+\sin\varphi)+i\delta(\cos\varphi-\sin\varphi)$; both
+have positive real part, their arguments are $-\alpha_{\rm in}$ and
+$\alpha_{\rm out}$, their squared moduli are the first two terms of
+$E_{\rm in}$ and $E_{\rm out}$, and the sum of the squared moduli is
+$2\Sigma^2+2\delta^2=r_0^2+r_2^2$, which gives the last formula. The points
+$z_0$, $c+ih$, $z_2$, $c-ih$ are the corners of a square, in this order, of
+side $\sqrt2|h|$. All functions are continuous on $Q$. On $\varphi=0$,
+$E_{\rm in}=g(m)-g_{\rm in}(m)>0$. The Poincar\'e--Miranda theorem for
+$(E_{\rm in}+E_{\rm out},E_{\rm in})$ on $Q$ gives a common zero; all four
+boundary signs are strict, so it is interior, $\varphi>0$, $h\ne0$, and
+$E_{\rm in}=E_{\rm out}=0$ says that the two other corners are the points of
+the inner and the outer strand at the angles $m-\alpha_{\rm in}$ and
+$m+\alpha_{\rm out}$.
+\end{proof}
+
+\begin{lemma}[estimates for the flip lemma]\label{sp:flipest}
+In Lemma~\ref{sp:flip} let $g$, $g_{\rm out}$, $g_{\rm in}$ be $p$-Lipschitz,
+$b\le g\le T$ on $[m_L-\varphi_1,m_R+\varphi_1]$, $g_{\rm in}\ge c_*>0$ there,
+$\varepsilon:=1-c_*/T\le1/3$, $p\le\frac45b$, and choose
+$\varphi_1=\frac12\arcsin(2\varepsilon)$. Then:
+\begin{enumerate}
+\item[(i)] $\varphi_1\le\pi\varepsilon/2$ and $\varphi_1<0.365$;
+\item[(ii)] $|\alpha_{\rm out}|\le|\alpha_{\rm in}|\le0.9\,\varphi$ on $Q$;
+\item[(iii)] (T) holds;
+\item[(iv)] with $D(m)=g_{\rm out}(m)+g_{\rm in}(m)-2g(m)$:
+$|E_{\rm in}+E_{\rm out}+D(m)|\le4p\varphi_1$ on $Q$. So (LR) holds as soon
+as $D>4p\varphi_1$ at one of $m_L$, $m_R$ and $D<-4p\varphi_1$ at the other.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\arcsin s\le\pi s/2$ on $[0,1]$, and $\frac12\arcsin(2/3)<0.365$.
+(ii) $|r_2-r_0|=|g(m-\varphi)-g(m+\varphi)|/(r_0+r_2)\le2p\varphi/(2\sqrt b)$,
+so $|\delta|/\Sigma\le p\varphi/(2b)$; $\tan0.365<0.383$ and
+$1.383/0.617<2.25$; so $|\alpha_{\rm in}|\le2.25\,p\varphi/(2b)\le0.9\,\varphi$,
+and $|\alpha_{\rm out}|\le|\alpha_{\rm in}|$ because $(1-t)/(1+t)\le(1+t)/(1-t)$.
+(iii) At $\varphi=\varphi_1$, $\sin2\varphi_1=2\varepsilon$, and
+$\Sigma^2(1-2\varepsilon)+\delta^2(1+2\varepsilon)\le T(1-2\varepsilon)+2\delta^2$;
+$T(1-2\varepsilon)=c_*-\varepsilon T$, and
+$2\delta^2\le p^2\varphi_1^2/(2b)\le(0.64\,b)(\pi^2\varepsilon^2/8)<\varepsilon T$.
+So $E_{\rm in}<c_*-g_{\rm in}\le0$. (iv)
+$E_{\rm in}+E_{\rm out}+D(m)=[g(m+\varphi)-g(m)]+[g(m-\varphi)-g(m)]
+-[g_{\rm out}(m+\alpha_{\rm out})-g_{\rm out}(m)]-[g_{\rm in}(m-\alpha_{\rm in})-g_{\rm in}(m)]$,
+which is at most $p(2\varphi+|\alpha_{\rm out}|+|\alpha_{\rm in}|)\le
+p(2+1.8)\varphi_1\le4p\varphi_1$ in absolute value.
+\end{proof}
+
+\subsection{Between two hairpins the balance changes sign}
+
+Consider three consecutive stretches $S_k$, $S_{k+1}$, $S_{k+2}$. Let $H_k$ be
+at the lifted angle $\beta$, at the level $h=g_k(\beta)=g_{k+1}(\beta)$, and
+$H_{k+1}$ at $\beta'=\beta-l$, $l=l_{k+1}$, at the level
+$h'=g_{k+1}(\beta')=g_{k+2}(\beta')$; the orientation with $\beta'>\beta$ is
+the mirror image. So $I_k=[\beta-l_k,\beta]$, $I_{k+1}=[\beta',\beta]$,
+$I_{k+2}=[\beta',\beta'+l_{k+2}]$, and $g_k$ is decreasing, $g_{k+1}$
+increasing and $g_{k+2}$ decreasing in the lifted angle. Consider the two
+triples of strands (outer, middle, inner)
+\begin{align*}
+T_1&=\big(g_k(\theta),\ g_{k+1}(\theta),\ g_{k+1}(\theta-2\pi)\big),&&\text{with balance }D_1,\\
+T_2&=\big(g_{k+1}(\theta+2\pi),\ g_{k+1}(\theta),\ g_{k+2}(\theta)\big),&&\text{with balance }D_2.
+\end{align*}
+
+\begin{lemma}\label{sp:balance}
+If $l\ge2\pi$, then $D_1(\beta)=-(h-g_{k+1}(\beta-2\pi))<0$ and
+$D_2(\beta')=g_{k+1}(\beta'+2\pi)-h'>0$. If $\theta^*$ is an angle with
+$\theta^*-2\pi\ge\beta'$, $\theta^*+2\pi\le\beta$, $\theta^*\in I_k$ and
+$\theta^*\in I_{k+2}$, then
+\[
+D_1(\theta^*)-D_2(\theta^*)=\big[g_k(\theta^*)-g_{k+1}(\theta^*+2\pi)\big]
++\big[g_{k+1}(\theta^*-2\pi)-g_{k+2}(\theta^*)\big]>0.
+\]
+So $D_1(\theta^*)>0$ or $D_2(\theta^*)<0$: one of the two balances changes
+sign between a hairpin and $\theta^*$. Such a $\theta^*$ exists
+($\theta^*=\beta-2\pi$) as soon as $l_{k+1}\ge4\pi$, $l_k\ge2\pi$ and
+$l_{k+2}\ge l_{k+1}-2\pi$.
+\end{lemma}
+
+\begin{proof}
+The values at the hairpins are read off. For the difference: both triples
+have the middle value $g_{k+1}(\theta^*)$; each of the two brackets is a
+difference between a point of an earlier stretch (or an earlier point of the
+same stretch) and a later one, so it is positive by \eqref{sp:rhoorder} and
+strict monotonicity; the first is strict because $g_k(\theta^*)>h\ge
+g_{k+1}(\theta^*+2\pi)$.
+\end{proof}
+
+No hypothesis on the pitch is used. A logarithmic double spiral, whose balance
+has a constant sign for every triple of strands, has no hairpin. The pitch can
+only decide where the sign changes, and whether the hypotheses (T) and (LR) of
+Lemma~\ref{sp:flip} hold there.
+
+\subsection{Thin gentle hairpin pairs carry a square}
+
+\begin{theorem}[Theorem C]\label{sp:C}
+In the situation of Lemma~\ref{sp:balance} assume $l_{k+1}\ge4\pi+1$,
+$l_k\ge2\pi+1$, $l_{k+2}\ge l_{k+1}-2\pi$, and let
+\begin{itemize}
+\item $p$ be a common Lipschitz constant of $g_k$ on $[\beta-2\pi-1,\beta]$, of
+$g_{k+1}$ on $[\beta',\beta]$ and of $g_{k+2}$ on $[\beta',\beta-2\pi]$;
+\item $c_*=g_{k+2}(\beta-2\pi)$ and $\varepsilon=1-c_*/h$;
+\item $j_0=g_k(\beta-2\pi)-h$, $j_1=h-g_{k+1}(\beta-2\pi)$,
+$j_1'=g_{k+1}(\beta'+2\pi)-h'$ (the drops of $r^2$ over the last turn before
+$H_k$, the first turn after $H_k$ and the last turn before $H_{k+1}$).
+\end{itemize}
+If
+\[
+\varepsilon\le\tfrac13,\qquad p\le\tfrac45h',\qquad\min(j_0,j_1,j_1')>4\pi\varepsilon p,
+\]
+then the arm contains the four corners of a square of positive side: two on
+$S_{k+1}$ less than $0.73$ apart in angle, and either one on $S_k$ and one on
+$S_{k+1}$, or one on $S_{k+1}$ and one on $S_{k+2}$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi_1=\frac12\arcsin(2\varepsilon)$; then $8p\varphi_1\le4\pi\varepsilon
+p<\min(j_0,j_1,j_1')$ and $\varphi_1<0.365<\frac12$ by
+Lemma~\ref{sp:flipest}(i). Put $\theta^*=\beta-2\pi-\varphi_1$; it satisfies
+the conditions of Lemma~\ref{sp:balance} because $l_k\ge2\pi+1$,
+$l_{k+1}\ge4\pi+1$ and $\varphi_1<\frac12$. All strands used below take
+values in $[c_*,g_k(\beta-2\pi-1)]$; the middle strand $g_{k+1}$ takes values
+in $[h',h]$. By Lemma~\ref{sp:balance},
+$D_1(\theta^*)-D_2(\theta^*)\ge g_k(\theta^*)-h\ge j_0>8p\varphi_1$, so one of
+two cases holds. Each balance is $4p$-Lipschitz.
+
+\emph{Case 1: $D_1(\theta^*)>4p\varphi_1$.} Apply Lemmas~\ref{sp:flip}
+and~\ref{sp:flipest} to $(g_{\rm out},g,g_{\rm in})=(g_k,g_{k+1},g_{k+1}(\cdot-2\pi))$
+with $m_L=\theta^*$, $m_R=\beta-\varphi_1$, $b=h'$, $T=h$. The window
+$[\theta^*-\varphi_1,\beta]$ lies in the domains:
+$\beta-2\pi-2\varphi_1\ge\beta-2\pi-1$, and
+$\theta^*-\varphi_1-2\pi\ge\beta'$ because $l_{k+1}\ge4\pi+1$. Further
+$g_{\rm in}\ge h'\ge c_*$, and $g_{\rm in}<g$ by strict monotonicity. Finally
+$D_1(m_R)\le D_1(\beta)+4p\varphi_1=-j_1+4p\varphi_1<-4p\varphi_1$. So (LR)
+holds.
+
+\emph{Case 2: $D_2(\theta^*)<-4p\varphi_1$.} Apply the lemmas to
+$(g_{k+1}(\cdot+2\pi),g_{k+1},g_{k+2})$ with $m_L=\beta'+\varphi_1$,
+$m_R=\theta^*$. The window is $[\beta',\beta-2\pi]$; there
+$g_{\rm in}=g_{k+2}\ge g_{k+2}(\beta-2\pi)=c_*$, and $g_{k+2}\le h'<g_{k+1}$
+on $(\beta',\beta]$, which contains $[m_L,m_R]$. Finally
+$D_2(m_L)\ge D_2(\beta')-4p\varphi_1=j_1'-4p\varphi_1>4p\varphi_1$. So (LR)
+holds.
+
+In both cases Lemma~\ref{sp:flip} gives the square, and $2\varphi_1<0.73$.
+\end{proof}
+
+\begin{remark}[an example]\label{sp:Cex}
+Let $r^2$ be affine in the angle on the three stretches, $g_k'=-p$,
+$g_{k+1}'=+p$, $g_{k+2}'=-p$, with $l_k\ge2\pi+1$,
+$l_{k+1}=l\ge4\pi+1$ and $l_{k+2}\ge l-2\pi$. The three drops are $2\pi p$, and $c_*=h-p(2l-2\pi)$,
+so $\varepsilon=p(2l-2\pi)/h$, and the third hypothesis of
+Theorem~\ref{sp:C} reads $\varepsilon<\frac12$. So the theorem applies when
+$p(2l-2\pi)\le h/3$; then also $p\le\frac45h'$, since $p\le h/62$ and
+$h'=h-pl\ge0.78\,h$. The balance $D_1$ vanishes half a turn from the
+hairpin: $D_1(\beta-\tau)=2p(\tau-\pi)$.
+\end{remark}
+
+\begin{corollary}\label{sp:Ccor}
+Let a radially monotone arm have infinitely many hairpins, and suppose that
+for infinitely many $k$ the stretches $S_k$, $S_{k+1}$, $S_{k+2}$ satisfy the
+hypotheses of Theorem~\ref{sp:C}. Then it has squares in every neighbourhood
+of $0$. This holds in particular for every arm such that, for infinitely many
+$k$: the lengths $l_k$, $l_{k+1}$, $l_{k+2}$ lie in $[4\pi+1,L]$ with
+$l_{k+2}\ge l_{k+1}-2\pi$, the slope $|d\rho/d\Theta|$ lies between $p_k$ and
+$Kp_k$ on $S_k\cup S_{k+1}\cup S_{k+2}$ (with $K\ge1$), and
+$8LK^2p_k\le\rho_{k+2}$ $(=h')$.
+\end{corollary}
+
+\begin{proof}
+The first statement: the squares of Theorem~\ref{sp:C} for the index $k$ lie
+within distance $\sqrt{\rho_k}$ of $0$. For the second: the three drops are at
+least $2\pi p_k$, the Lipschitz constant is $p=Kp_k\le\frac45h'$,
+$\varepsilon\le2LKp_k/h\le\frac13$, and
+$4\pi\varepsilon p\le8\pi LK^2p_k^2/h\le\pi p_kh'/h<2\pi p_k$. No condition on
+regularity enters.
+\end{proof}
+
+\begin{proposition}[short middle stretch]\label{sp:short}
+Let $S_{m-1}$, $S_m$, $S_{m+1}$ be consecutive stretches with
+$l_m\le\min(l_{m-1},l_{m+1})$ (a local minimum of the lengths; then $I_m$
+lies in $I_{m-1}$ and in $I_{m+1}$). Let $[\beta',\beta]=I_m$ with
+$g_m(\beta')=g_{m+1}(\beta')=b$, $g_m(\beta)=g_{m-1}(\beta)=T$, $J=T-b$, let
+$p$ be a common Lipschitz constant of the three functions on $[\beta',\beta]$,
+$c_*=\min g_{m+1}$ there, and $\varepsilon=1-c_*/T$. If $\varepsilon\le\frac13$,
+$p\le\frac45b$ and $J>2\pi\varepsilon p$, the arm contains the four corners of
+a square with two corners on $S_m$, one on $S_{m-1}$ and one on $S_{m+1}$.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{sp:flip} and~\ref{sp:flipest} with $(g_{\rm out},g,g_{\rm in})=
+(g_{m-1},g_m,g_{m+1})$, $m_L=\beta'+\varphi_1$, $m_R=\beta-\varphi_1$, where
+$\varphi_1=\frac12\arcsin(2\varepsilon)$; $4p\varphi_1\le2\pi\varepsilon p<J$ by
+Lemma~\ref{sp:flipest}(i), and $J\le p(\beta-\beta')$, so
+$\beta-\beta'>4\varphi_1$ and $m_L<m_R$. $g_{\rm in}<g$ on $(\beta',\beta]$
+by \eqref{sp:rhoorder} and strict monotonicity. We check (LR) directly,
+without Lemma~\ref{sp:flipest}(iv). At $m_L$:
+$g(m\pm\varphi)\le b+p(m\pm\varphi-\beta')$, $g_{\rm out}\ge T$ and
+$g_{\rm in}(m-\alpha_{\rm in})\ge b-2p\varphi_1$, so
+$E_{\rm in}+E_{\rm out}\le-J+4p\varphi_1<0$. At $m_R$:
+$g(m\pm\varphi)\ge T-p(\beta-m\mp\varphi)$,
+$g_{\rm out}(m+\alpha_{\rm out})\le T+2p\varphi_1$ and $g_{\rm in}\le b$, so
+$E_{\rm in}+E_{\rm out}\ge J-4p\varphi_1>0$.
+\end{proof}
+
+\begin{remark}[structure]\label{sp:hpstruct}
+If the lengths $l_k$ have no local minimum beyond some index, they are
+eventually strictly monotone. Consecutive intervals $I_k$ share an end point,
+so of two consecutive ones the shorter lies in the longer. If the lengths are
+eventually non-increasing, the intervals are eventually nested and $\Theta$
+is bounded. If they increase and stay bounded, $\Theta$ is bounded as well.
+So an arm along which $\Theta$ is unbounded either has infinitely many local
+minima of $(l_k)$, and Proposition~\ref{sp:short} applies to each of them
+under its hypotheses, or is an \emph{expanding zigzag}: $l_k$ increases to
+infinity, $I_k$ contains $I_{k-1}$, and Lemma~\ref{sp:balance} applies to
+every $k$ from some index on. This holds in the class of arms fixed at the
+beginning of the section (hairpins accumulating only at $0$).
+
+Consequently, by Theorem~\ref{sp:C} and Proposition~\ref{sp:short}, if such
+an arm has no square near $0$, then every hairpin pair, and every local
+minimum of the lengths, beyond some index violates one of the three
+hypotheses: the three stretches are not thin ($\varepsilon>\frac13$, that is,
+$r^2$ falls by more than a factor $3/2$ across them), or the pitch is not
+small ($p>\frac45h'$), or a turn next to a hairpin drops by at most
+$4\pi\varepsilon p$, that is, the pitch next to the hairpin is small compared
+with the largest pitch of the three stretches times their relative thickness.
+\end{remark}

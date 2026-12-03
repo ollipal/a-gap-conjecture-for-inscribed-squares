@@ -1,0 +1,105 @@
+% gap_c4_cutoff.tex -- paper C, Section 4: the cut-off lemma.
+\section{Chords across passages: the cut-off lemma}\label{sec:cut}
+
+The polygons $H(m)$ and $P(m)$ defeat the inradius because several parts of
+the polygon, each containing a disc of about the radius $\rho$, are joined
+through passages that are narrow compared with $\rho$. This section proves
+that a chord across such a passage, with a part of this kind on either
+side, is always a midpoint-admissible pair in the sense of
+Definition~\ref{def:mid}, whatever the shape of the parts, so that $\gm$ is at
+most its length. The statement is about one chord and the two arcs between
+its ends.
+
+For a chord with ends $a\ne b$ on $J$ and one of the two arcs $A$ of $J$ from
+$a$ to $b$, the union $A\cup[a,b]$ of the arc and the segment is a closed
+curve; it need not be simple, since the segment may meet $J$ in further
+points. We say that $A$ and the chord \emph{enclose} a disc $B(c,r)$ if the
+disc meets neither $J$ nor the segment $[a,b]$ and its centre $c$ is not in
+the unbounded component of $\mathbb R^2\setminus(A\cup[a,b])$.
+
+\begin{lemma}[Cut-off pieces]\label{cut:lemma}
+Let $a\ne b$ be points of a Jordan curve $J$, $m$ their midpoint, and $A$ one
+of the two arcs of $J$ from $a$ to $b$. If $A$ and the chord enclose a disc
+$B(c,r)$, then $A$ contains a point $x$ with
+\[
+|x-m|\ \ge\ |c-m|+r\ \ge\ 2r .
+\]
+\end{lemma}
+
+\begin{proof}
+The point $m$ lies on the segment $[a,b]$, which the open disc $B(c,r)$ does
+not meet; so $|c-m|\ge r>0$. Let $u=(c-m)/|c-m|$ and consider the ray
+$\{c+tu:t\ge0\}$, which is the part beyond $c$ of the ray from $m$ through
+$c$. It is unbounded, and $c$ is not in the unbounded component of the
+complement of $A\cup[a,b]$; so the ray meets $A\cup[a,b]$, in a point
+$x=c+tu$. Since $B(c,r)$ meets neither $A\subset J$ nor $[a,b]$, we have
+$t\ge r$, and
+\[
+|x-m|=|c-m|+t\ \ge\ |c-m|+r\ \ge\ 2r .
+\]
+It remains to see that $x\notin[a,b]$. The points of the ray are
+$m+\tau u$ with $\tau\ge|c-m|>0$. If $u$ is not parallel to $b-a$, the line
+through $a$ and $b$ meets the line $\{m+\tau u\}$ only in $m$, where
+$\tau=0$. If $u$ is parallel to $b-a$, then $c$ lies on the line through $a$
+and $b$ and not on the segment, so it lies beyond one of its ends as seen
+from $m$, and the points $m+\tau u$ with $\tau\ge|c-m|$ lie beyond that end
+too. In both cases the ray does not meet $[a,b]$, and $x\in A$.
+\end{proof}
+
+\begin{corollary}\label{cut:cor}
+Let $J$ be a Jordan curve with inradius $\rho$, and let $a\ne b$ be points of
+$J$ with arcs $A_1,A_2$ between them.
+\begin{enumerate}
+\item If each of the arcs $A_1$ and $A_2$, with the chord, encloses a disc of
+radius $\rho/2$, then the pair $\{a,b\}$ is midpoint-admissible, and
+$\gm(J)\le|a-b|$.
+\item If $|a-b|<\gm(J)$, then at least one of the two arcs, with the chord,
+encloses no disc of radius $\rho/2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) By Lemma~\ref{cut:lemma} with $r=\rho/2$, each arc contains a point at
+distance at least $\rho$ from $m$; so $\reachm(a,b)\ge\rho$. (2) is the
+contrapositive, by the definition of $\gm$.
+\end{proof}
+
+In words: a chord shorter than the midpoint gap cuts off, on one of its two
+sides, a piece of the curve that has no room for a disc of half the inradius.
+When the open segment between $a$ and $b$ lies in the interior $D$ of $J$,
+the segment divides $D$ into two parts, and the discs enclosed by $A_i$ and
+the chord are the discs in the part bounded by $A_i$ and the segment; we
+mention this for orientation and do not use it.
+
+\paragraph{Hubs.} Let a polygon consist of several rooms, each containing a
+disc of radius at least $\rho/2$, that communicate through passages, and let
+$[a,b]$ be a segment across a passage, with its ends on the polygon, such
+that there are rooms on both sides of it: each of the two arcs from $a$ to
+$b$, with the segment, encloses a disc of radius $\rho/2$. Then
+$\gm\le|a-b|$ by Corollary~\ref{cut:cor}(1). So the mechanism of \cite{pA},
+by which the inradius grows with the rooms while the squares stay at the
+size of the hub, cannot separate $\gm$ from the squares unless the squares
+are also much smaller than the passages. In $H(m)$ and $P(m)$ they are not:
+the square at the hub has a midpoint-admissible pair of neighbouring corners
+(Theorem~\ref{hub:mid}). The corollary gives no bound for the squares. It
+says only that making the rooms large does not by itself separate $\gm$ from
+the squares: a curve built from rooms and passages can violate the bound of
+Conjecture~\ref{conj:mid} or~\ref{conj:midweak} only if all its inscribed
+squares are also small compared with every chord that separates two discs of
+radius $\rho/2$.
+
+\paragraph{What is missing.} By the definition of $\gm$, a chord shorter
+than $\gm$ has one of its two arcs inside the open disc of radius $\rho$
+about its midpoint, and by Lemma~\ref{cut:lemma}, with $r=\rho/2$, that
+arc, with the chord, encloses no disc of radius $\rho/2$ (such a disc would
+give a point of the arc at distance at least $\rho$ from the midpoint). So at every chord shorter than $\gm$ the curve
+consists of a main part and an appendage that is cut off, of diameter less
+than $2\rho$ and with no room for a disc of radius $\rho/2$. A proof of the
+conjecture would need that a curve with this property has an inscribed
+square at the scale of $\gm$. Theorem~\ref{c:M} is such a statement when
+$\gm>\frac2{\sqrt5}\rho$; below that threshold it gives a square only
+when the curve has no marginal pair, or under
+a condition at a smaller scale (Section~\ref{sec:open}). The lemma
+concerns chords that cut off a part of the interior; a marginal pair can
+also be a chord across a thin wall, which cuts off a part of the exterior
+\cite[Example~\extB{mid:wall}]{pB}.

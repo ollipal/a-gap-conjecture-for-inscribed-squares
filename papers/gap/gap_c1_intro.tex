@@ -1,0 +1,409 @@
+% gap_c1_intro.tex -- paper C, Section 1: introduction.
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The problem and the reduction}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+\emph{inscribed square}, four points of the curve that are the corners of a
+square \cite{toeplitz}. The answer is yes for convex curves (Emch
+\cite{emch}), for smooth curves (Schnirelman \cite{schnirelman}), for
+polygons, and for many further classes, among the recent ones the Liouville
+regular curves of Asano and Ike \cite{ai-rect,ai-liouville}, which include
+the rectifiable curves and the curves of finite $p$-variation with $p<2$
+(see also Li and Pan \cite{li-pan}); for arbitrary Jordan curves the
+question is open. (The literature is described in the report \cite{rLit}.)
+
+A Jordan curve is a uniform limit of polygons, every polygon has an inscribed
+square, and a limit of inscribed squares is an inscribed square unless the
+squares shrink to a point. So the problem would be solved by a lower bound
+for the side of an inscribed square of a polygon in terms of a quantity that
+stays away from zero along the polygons that approximate a given Jordan
+curve. This idea is not new: it is stated for the inradius in Matschke's
+survey \cite[p.~346]{matschke-survey}, and carried out for grid curves by
+Pettersson, Tverberg and \"Osterg\aa rd \cite{pto}. This paper proposes a
+quantity, the \emph{midpoint gap} $\gm$, and the bound
+$S\ge\min(\sqrt2\,\rho,\gm)$; it proves that the bound has the properties
+the reduction needs, that it holds for several classes of curves, among them
+all curves with $\gm>\frac2{\sqrt5}\rho$, and reports the attempts to refute
+it. It does not prove the bound for all polygons.
+
+\subsection*{The midpoint gap}
+
+Throughout, $J$ is a Jordan curve, $\rho=\rho(J)$ its \emph{inradius}, the
+radius of a largest open disc in its interior, and $S(J)$ the supremum of the
+sides of the squares inscribed in $J$. For two points $a\ne b$ of $J$ let
+$m=\frac12(a+b)$ be the midpoint of the chord. The pair $\{a,b\}$ is
+\emph{midpoint-admissible} if neither of the two arcs of $J$ from $a$ to $b$ lies in
+the open disc $B(m,\rho)$ of radius $\rho$ about $m$, and
+\[
+\gm(J)=\inf\{\,|a-b| \;:\; \{a,b\}\text{ midpoint-admissible}\,\}
+\]
+is the \emph{midpoint gap} of $J$. Two points at distance $2\rho$ or more are
+always midpoint-admissible, since they are not in the open disc themselves, and such
+points exist; so $\gm\le2\rho$. Two points at a smaller distance are midpoint-admissible exactly when
+they lie in different components of $J\cap B(m,\rho)$
+(Lemma~\ref{mid:comp}): the curve leaves the disc on both ways from $a$ to
+$b$. Such a pair is a \emph{midpoint neck} of $J$, of width $|a-b|$: two points of the
+curve that are closer than $2\rho$ and are not joined by an arc of the curve
+inside the disc of radius $\rho$ about the midpoint between them
+(Figure~\ref{fig:neck}). So $\gm$ is the least width of a midpoint neck, and
+$\gm=2\rho$ if there is none. Figure~\ref{fig:noneck} shows a pair at
+distance exactly $2\rho$, which is admissible only because its two points
+are themselves on the circle. A circle has no
+midpoint neck. An ellipse with semi-axes $3$ and $2$ has one, of width
+$\gm=8\sqrt2/3<4=2\rho$ (Proposition~\ref{mid:ellipsegap},
+Example~\ref{mid:ellipse});
+so ``midpoint neck'' is a technical term in a wide sense, and what matters
+below is only how $\gm$ compares with $\rho$ and with $S$. (The
+\emph{neck} without qualification is the endpoint notion of
+Appendix~\ref{sec:earlier} and of \cite{pB}.)
+
+\begin{figure}[p]\centering
+\figorbox[0.72\textwidth]{figures/neck.pdf}
+\caption{A midpoint neck. Exact or certified values (program \file{figmid},
+result file \file{results/figmid/neck.txt}):
+$\rho\in[4.131183,\,4.131226]$; $\gm\in[1.998,\,2]$, attained by the pair
+$a,b$; eleven inscribed squares, the largest of side $S=10.0883\ldots$, in the
+other room than the largest disc.}\label{fig:neck}
+
+\bigskip
+\figorbox[0.56\textwidth]{figures/noneck.pdf}
+\caption{A pair at distance exactly $2\rho$. The arc from $a$ round the end
+to $b$ stays inside the dashed disc, but $a$ and $b$ are on the dashed
+circle, so the arc is not inside the open disc and the pair is
+midpoint-admissible. Every pair at distance $2\rho$ is admissible in this
+way, which is why $\gm\le2\rho$. Here $\rho=1$ and $|a-b|=2$ exactly; the
+other values are in \file{results/figmid/noneck.txt}.}\label{fig:noneck}
+\end{figure}
+
+\begin{conjecture}[The gap conjecture]\label{conj:mid}
+Every simple polygon $P$ has an inscribed square of side at least
+\[
+\min\bigl(\sqrt2\,\rho(P),\ \gm(P)\bigr).
+\]
+\end{conjecture}
+
+\begin{conjecture}[Weak form]\label{conj:midweak}
+There is a constant $c>0$ such that every simple polygon $P$ has an inscribed
+square of side at least $c\,\gm(P)$.
+\end{conjecture}
+
+Since $\gm\le2\rho$ (Lemma~\ref{mid:basic}(2)), this is equivalent to the
+same statement with $c\,\min\bigl(\rho(P),\gm(P)\bigr)$ in the place of
+$c\,\gm(P)$, the constant changing by at most a factor~$2$.
+
+We write $M(J)=\min(\sqrt2\,\rho(J),\gm(J))$ for the bound of
+Conjecture~\ref{conj:mid}. Since $\gm\le2\rho$,
+\[
+\frac{\gm}{\sqrt2}\ \le\ M\ \le\ \gm\qquad\text{and}\qquad
+\frac{\gm}2\ \le\ \min(\rho,\gm)\ \le\ \gm ,
+\]
+and the second pair of inequalities gives the equivalence just stated.
+Both terms of the minimum are needed, and neither constant can be raised.
+The circle has $\gm=2\rho$ and $S=\sqrt2\,\rho$, and polygons that
+approximate it have $S/\gm$ arbitrarily close to $1/\sqrt2$
+(Proposition~\ref{mid:sharp}); so $S\ge\gm$ is false. A $41$-gon has
+$\gm<0.77\,\rho$ and $S<1.00002\,\gm$ (Proposition~\ref{mid:sharp2}); so
+the term $\gm$ is needed, as the hub polygons described below show far more
+drastically, and the constant $1$ in front of it cannot be raised above
+$1.00002$. Either conjecture implies that every Jordan curve has an
+inscribed square (Theorem~\ref{mid:reduction}). Conjecture~\ref{conj:mid}
+implies $S\ge\gm/\sqrt2$ for every Jordan curve and, because the midpoint
+gap is at least the endpoint gap $\gE$ of version~1 of this paper \cite{v1}
+(a lemma of the companion paper, \cite[Lemma~\extB{mid:ge}]{pB}), it implies
+the conjecture $S\ge \gE$ of version~1 (Proposition~\ref{mid:cons}). Both
+conjectures are open. Each is a strengthening of the inscribed square
+problem, and we do not claim that either is more accessible than the problem
+itself.
+
+\subsection*{Why the gap, after two yardsticks that failed}
+
+Two quantities were proposed for the same purpose before, and both
+conjectures are false.
+
+\emph{The inradius.} The \emph{big peg conjecture} says that there is a
+universal $\varepsilon_0>0$ such that every polygon has an inscribed square
+of side at least $\varepsilon_0\rho$; it is recorded by Schwartz
+\cite[Conjecture~3.5]{schwartz}. A conjecture of the same kind for curves made
+of unit edges of the integer grid is Conjecture~C of \cite{pto}. The big peg
+conjecture is false \cite{pA}: there are $16$-gons $H(m)$ and $13$-gons
+$P(m)$ that contain discs of radius $2m$ and whose largest inscribed square
+has side less than $41$, for the parameters of \cite{pA}. In these polygons three large parts, the
+\emph{rooms}, meet at a small part, the \emph{hub}, through narrow passages;
+the large squares of a room would need a corner in a passage and are lost,
+and the squares that remain are of the size of the hub. Devigili built from
+the polygons $P(m)$ a grid curve that refutes Conjecture~C
+\cite{devigili-grid}.
+
+\emph{The bottleneck width.} Devigili then proposed the \emph{bottleneck
+conjecture} \cite{devigili}: every Jordan curve has an inscribed square of
+side at least $c\,\nu$, where the bottleneck width $\nu$ is the least
+distance between two points of the curve such that both arcs between them
+reach a quarter of the diameter of the curve away from the first. This
+conjecture is false as well, and its author has retracted it.
+The retraction \cite{devigili} states that polygons with $S/\nu<0.0066$ were
+found by the author of the present paper, and that for a family built on the
+hub polygons $S/\nu$ tends to zero; the mechanism it names is a long arm with
+nearly parallel walls, which makes the diameter, and with it the bottleneck
+width, large, and carries no square. His reduction of the inscribed square
+problem to his conjecture, his theorem for convex curves and his grid curve
+are not affected.
+
+The reader may ask why a third quantity should fare better. We have no proof
+that it does. What can be said is the following.
+
+\emph{(1) Each of the earlier quantities fails by a mechanism that is
+understood, and the midpoint gap is constrained against it.} The inradius
+fails on rooms that meet in a small hub. For the midpoint gap this mechanism
+is constrained by a lemma and not only by examples: a chord shorter than
+$\gm$ cuts off, on one of its sides, a piece of the curve that encloses no
+disc of radius $\rho/2$ (Corollary~\ref{cut:cor}), so a chord across a
+passage, with a disc of radius $\rho/2$ enclosed on either side, is a
+midpoint-admissible pair, and $\gm$ is at most its length. A curve made of
+rooms and a hub can therefore violate the conjecture only if its squares are
+also small compared with the passages; the lemma does not exclude that. For the families
+$H(m)$ and $P(m)$ themselves, $S\ge\gm$ is proved for all parameters
+(Theorem~\ref{hub:mid}). The bottleneck width fails because an arm raises the
+diameter; the midpoint gap compares with the inradius, which an arm narrower
+than the rest of the curve does not raise. On two members of the family that refutes the
+bottleneck conjecture, $S/\gm\ge6.64$ is certified
+(Section~\ref{sec:evidence}); for the endpoint gap the same is
+certified on five members (Appendix~\ref{sec:earlier}). This shows that the midpoint gap avoids the known failures, on the members
+checked. It does not show that there is no other mechanism.
+
+\emph{(2) The quantity passes to limits.} The midpoint gap is positive on
+every Jordan curve and lower semicontinuous under uniform convergence, and
+the inradius is continuous (Lemmas~\ref{mid:basic} and~\ref{mid:semi}); so
+the bound $\min(\sqrt2\,\rho,\gm)$ is positive and lower semicontinuous, and
+these are the properties the
+reduction needs. Other measures of narrow passages need not have them: the
+radius at which a disc moving in the interior is first trapped, used in the
+earlier note \cite{conj}, can, we expect, tend to zero along polygons that
+approximate a wild curve, since a narrow passage enters it however little of
+the curve lies behind it. This is a remark, recorded already in
+version~1 \cite{v1}; it is not proved here or there.
+
+\emph{(3) The conjecture has been attacked with the methods that found the
+earlier counterexamples.} The hub polygons and the polygons that refuted the
+bottleneck conjecture were found by searches whose results were then
+certified in exact arithmetic. The same was done here, by descents on
+$S/\gm$ and by constructions designed to separate $\gm$ from the squares;
+no counterexample was found (Section~\ref{sec:evidence}, summarised after
+the list of results below).
+
+\emph{(4) The bound is sharp in both terms, and the conjecture is proved
+when $\gm$ exceeds $\frac2{\sqrt5}\rho=0.8944\ldots\rho$.} For a Jordan
+curve with $\gm>\frac2{\sqrt5}\rho$ the companion paper proves the bound
+of the conjecture, $S\ge\min(\sqrt2\,\rho,\gm)$
+(\cite[Theorem~\extB{mid:B}]{pB}; Theorem~\ref{c:M} here). This contains the
+curves without a midpoint neck, $\gm=2\rho$, where it gives
+$S\ge\sqrt2\,\rho$ with equality for the circle, and every curve with
+$\gE>\frac2{\sqrt5}\rho$, in particular the curves without a neck in the
+endpoint sense, $\gE=\rho$. More generally the bound is proved for every
+Jordan curve without a \emph{marginal pair}, that is, without two points at
+distance at most $\frac2{\sqrt5}\rho$ for which neither arc between them
+lies in the open disc of radius $\rho$ about their midpoint and one of them
+lies in the closed disc (Definition~\ref{c:marginal},
+Theorem~\ref{c:M}\textup{(5)}); a curve with $\gm>\frac2{\sqrt5}\rho$ has
+no such pair. The earlier form $S\ge \gE$ is proved for every Jordan curve
+with $\gE\ge\rho/\sqrt2=0.7071\ldots\rho$ (Theorem~\ref{c:M}\textup{(6)}).
+The conjecture also holds for convex curves and
+for centrally symmetric curves, whatever their midpoint gap
+(Theorems~\ref{c:convex} and~\ref{c:symref}). In the range that is proved
+the constant $1$ in front of $\gm$ cannot be raised above $1.000549$: a
+$51$-gon with $\frac2{\sqrt5}\rho<\gm<\sqrt2\,\rho$ has
+$S/\gm\in[1.000448,\,1.000549]$ (Proposition~\ref{mid:sharp2}, computer-assisted).
+
+\emph{(5) What remains uncertain.} The conjecture is open for curves with a
+marginal pair, all of which have $\gm\le\frac2{\sqrt5}\rho$, when the joint
+criterion described next does not apply to them at the scale of the gap.
+For $\gm\le\frac2{\sqrt5}\rho$ the bound is proved for convex curves, for
+centrally symmetric curves, for the two hub families, for curves without
+a marginal pair, and for curves in which every two points closer than $\gm$
+are joined by an arc that is thin, or near one of its ends, or near the
+middle of its chord, at the scale $\gm$, when $\gm<\frac2{\sqrt5}\rho$ (the
+joint criterion, Theorem~\ref{c:J}\textup{(2)}, from \cite{pG}); and
+whenever the box theorem or the theorem with a variable scale of \cite{pG}
+applies at a scale $\tau\ge\min(\sqrt2\,\rho,\gm)$
+(Corollary~\ref{c:box}). Both of the last two hypotheses are
+verified on certified examples. A $15$-gon with $\gm<0.39\,\rho$ has no
+marginal pair, while the theorems that use one disc fail for it at every
+radius (Proposition~\ref{lim:pos}). The joint criterion holds, at a scale
+$\tau\ge\gm$, for the hub polygons $P(100)$ and $H(100)$, which have
+marginal pairs and for which the theorems with one disc fail at every
+radius (Proposition~\ref{hub:joint}). But these methods stop before the
+conjecture does. A $21$-gon with $S>39\,\gm$ has a marginal pair and no good
+scale, and the theorems with a constant scale fail for it
+(Proposition~\ref{lim:barrier}); one box covers it,
+$S\ge\frac{39}{10}>7.8\,\gm$ (Corollary~\ref{c:box}). On a $42$-gon with
+$S>73\,\gm$ the region theorem of \cite{pB} and the variable-scale and box theorems of \cite{pG} prove
+at most $S\ge35.56$, less than $0.62\,\gm$
+(Proposition~\ref{lim:horn}). How much of a library of polygons in this
+range each method covers is counted in Section~\ref{sec:census}. A thin wall between two rooms is
+enough to produce a marginal pair (Section~\ref{sec:open}). The
+searches cover polygons with at most a few dozen vertices. A counterexample
+to Conjecture~\ref{conj:mid} would have, at every scale from its largest
+square up to $\frac2{\sqrt5}\rho$, a part at least as wide as the scale
+behind a door narrower than the scale (Proposition~\ref{open:scale}); if
+moreover $S<\rho/\sqrt2$, these rooms are joined, from every scale above
+$S$ up to $\gm$, by a path of fat arcs, each inside the disc of radius
+$\rho$ about the middle of its own door (Theorem~\ref{open:ladder}; the range
+$\rho/\sqrt2\le S<\gm$ is open). It would not refute
+Conjecture~\ref{conj:midweak}.
+
+\subsection*{Results}
+
+Table~\ref{tab:new} lists the results of this paper with what was known
+before. Statements marked \emph{computer-assisted} are proved by programs in
+exact rational arithmetic or with certified enclosures; the programs and
+result files are named with each statement and in
+Appendix~\ref{sec:comp}. Values that are only floating point are marked
+``floating point, unconfirmed'' where they stand, and none is used as a
+premise.
+
+\begin{table}[ht]\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.33\textwidth}p{0.35\textwidth}@{}}
+\hline
+Result & Known before & Added here\\
+\hline
+Reduction (Lemmas~\ref{mid:basic}, \ref{mid:semi}, Theorem~\ref{mid:reduction}) &
+the compactness argument, for other quantities \cite{pto},
+\cite{matschke-survey}, \cite{devigili} &
+the midpoint gap; its positivity and lower semicontinuity; the reduction for
+$\min(\sqrt2\,\rho,\gm)$\\
+Consequences (Proposition~\ref{mid:cons}) &
+the conjecture $S\ge \gE$ of version~1 \cite{v1} &
+the conjecture implies $S\ge\gm/\sqrt2$ and $S\ge \gE$\\
+Sharpness (Propositions~\ref{mid:sharp}, \ref{mid:sharp2}) &
+the circle &
+polygons with $S<1.00002\,\gm$ and $\gm<\sqrt2\,\rho$ (computer-assisted)\\
+Convex curves (Theorem~\ref{c:convex}) &
+$S\ge\sqrt2\,\rho$, reported by Boilley (Remark~\ref{c:convexrem}); every inscribed square has side at least the bottleneck width (Devigili \cite{devigili}) &
+the comparison with $\gm$: the conjecture for convex curves\\
+Centrally symmetric curves (Theorems~\ref{c:sym}, \ref{c:symref}) &
+a square centred at the centre of symmetry \cite{nw} &
+that square has side at least $\min(\sqrt2\,\rho,\gm)$: the conjecture for
+these curves\\
+Curves in an annulus (Proposition~\ref{c:annulus}) &
+Matschke: a square of side $\sqrt2\,r$ &
+the comparison with $\gm$; constant $\sqrt2-1$ in the place of $1$\\
+Curves with $\gm>\frac2{\sqrt5}\rho$, and curves without a marginal pair (Theorem~\ref{c:M}, from \cite{pB}) &
+no lower bound of this kind that we know &
+the conjecture for these curves, proved in \cite{pB} and restated here; it
+contains the curves with $\gE>\frac2{\sqrt5}\rho$\\
+The joint criterion (Theorem~\ref{c:J}, from \cite{pG}) &
+a condition of the same form, on total curvature and without an explicit
+bound, in \cite{cdm}; no explicit lower bound of this kind that we know &
+the conjecture for the curves in which every two points closer than $\gm$
+are joined by an arc that is thin, or near an end, or near the middle of
+its chord; proved in \cite{pG} and restated here\\
+Boxes and a variable scale (Corollary~\ref{c:box}, from \cite{pG}) &
+--- &
+the conjecture whenever the box theorem or the theorem with a variable
+scale applies at a scale at least $\gm$; the $21$-gon of
+Proposition~\ref{lim:barrier} by one box\\
+Hub families (Theorem~\ref{hub:mid}, Proposition~\ref{hub:joint}) &
+$H(m)$, $P(m)$ refute the big peg conjecture \cite{pA} &
+$S\ge\gm$ for every real $m\ge28$, respectively $m\ge6$; for $m=100$ also by
+the joint criterion (computer-assisted)\\
+Cut-off lemma (Lemma~\ref{cut:lemma}, Corollary~\ref{cut:cor}) &
+none that we know; the lemma is elementary, and novelty is claimed only for its use &
+a chord shorter than $\gm$ cuts off a piece that encloses no disc of radius
+$\rho/2$\\
+A counterexample (Propositions~\ref{open:nec}, \ref{open:scale}) &
+--- &
+necessary conditions: a marginal pair, and conditions at every scale below $\rho$; a blunt room behind a narrower door at every scale above $S$; for $S<\rho/\sqrt2$ a fat ladder up to $\gm$ (Theorem~\ref{open:ladder})\\
+Limits of the methods (Propositions~\ref{lim:barrier}, \ref{lim:crit}, \ref{lim:horn}, \ref{lim:pos}, Section~\ref{sec:census}) &
+--- &
+certified polygons on which each method fails while the conjecture holds; a
+criterion that bounds what boxes and variable scales can prove, and a
+$42$-gon on which it holds below $0.62\,\gm$; polygons on which one applies and the others do not; how
+many polygons of a library each covers (computer-assisted)\\
+The earlier form (Appendix~\ref{sec:earlier}) &
+version~1 of this paper \cite{v1} &
+it follows from the conjecture; it is proved for $\gE\ge\rho/\sqrt2$
+(Theorem~\ref{c:M}(6), from \cite{pB}); what is certified for it\\
+\hline
+\end{tabular}
+\caption{The results, with what was known and what is added.}\label{tab:new}
+\end{table}
+
+\paragraph{Computations.} The searches for a counterexample are reported
+in Section~\ref{sec:evidence}: every certified polygon satisfies the
+conjecture, the lowest certified ratios of $S$ to the bound being within
+$0.0003$ per cent of $1$ for a polygon close to a circle and within
+$0.002$ per cent for the $41$-gon. The conjecture is checked exactly on
+every grid curve of at most $15$ cells (Section~\ref{sec:gridtest}), and
+Section~\ref{sec:census} counts how many polygons of a library each
+theorem covers.
+
+\subsection*{What is not proved}
+
+Conjectures~\ref{conj:mid} and~\ref{conj:midweak} are open, and with them the
+inscribed square problem. We do not claim that any result of this paper
+gives an inscribed square on a curve for which none was known. For the
+curves of Theorem~\ref{c:M}\textup{(1)}, those with $\gm>\frac2{\sqrt5}\rho$, the
+theorem gives an explicit, checkable class, with no regularity assumed, and
+a bound for the size of the square; whether every curve of this class is
+covered by an earlier existence theorem is not settled (Matschke's
+Corollaries~2.9, 2.10 and~2.12 \cite{matschke} give a square on every curve
+of a class that is open for uniform convergence and is defined by a
+condition that is not explicit, and we have not determined whether that
+class contains this one; see \cite{pB}). The classes for which the bound is
+proved do not contain, as classes, the curves that make the problem hard:
+curves with narrow midpoint necks and small squares. The same reservation
+applies to the joint criterion: the curves for which its hypothesis is
+proved in general, polygons at scales below the least distance of two sides
+without a common vertex and regular $C^1$ curves, have inscribed squares by
+classical theorems \cite[Remark~\extG{jt:exist}]{pG}.
+Section~\ref{sec:open} says what is missing.
+
+To our knowledge the midpoint gap, the condition $\gm=2\rho$, and a
+conjectured bound for the inscribed squares of a general polygon in terms of
+them do not occur in the literature cited here. Apart from Devigili's
+theorem for convex curves, by which every inscribed square of a convex
+curve has side at least its bottleneck width \cite{devigili}, we know of no
+explicit lower bound for the side of an inscribed square in terms of a neck
+or a width of the curve; our search was not exhaustive. The nearest notions are
+Devigili's bottleneck width \cite{devigili} and the three-point condition of
+Ahlfors, in which the diameter of an arc is compared with the distance of its
+ends. The other lower bounds for the side proved in the literature that we
+know are Matschke's, for curves in annuli \cite{matschke}.
+
+Cantarella, Denne and McCleary \cite{cdm} prove that every embedded closed
+curve of finite total curvature without cusps has an inscribed square, by
+excluding small squares on the approximating curves: an arc through the
+four corners of an inscribed square has total curvature at least $\pi$,
+and on such a curve arcs that shrink to a point have total curvature less
+than $\pi$. Their condition has the form of our good scales, a condition on
+the arcs whose chord is below one scale; it is stated in terms of total
+curvature, requires rectifiability, and gives no explicit bound.
+
+Chambers \cite{chambers} measures an inscribed square by the length of the
+shortest arc of the curve through its four corners, which is the arc we
+call $T_i$ \cite[Definition~\extB{def:large}]{pB}, and proves that on a $C^2$ Jordan curve of curvature at most
+$\kappa$ this length is at least $\pi/\kappa$ for every inscribed square
+\cite[Lemma~3.1]{chambers}. He states no bound for the side, and observes
+that there is none in terms of the curvature alone: a $C^2$ curve of
+arbitrarily small curvature can have an inscribed square of arbitrarily
+small side. Our bounds are for the side of one square, in terms of the
+inradius and of the arcs between nearby points, and need no smoothness.
+
+\subsection*{Organisation}
+
+Section~\ref{sec:mid} defines the midpoint gap and proves the reduction, the
+consequences of the conjecture and its sharpness.
+Section~\ref{sec:proved} proves the bound for convex curves and centrally
+symmetric curves, a weaker bound for curves in an annulus, quotes the
+theorem of \cite{pB} for curves with $\gm>\frac2{\sqrt5}\rho$ and for
+curves without a marginal pair, the joint criterion of \cite{pG} and its
+forms with boxes and a variable scale, and states the theorem on the hub families. Section~\ref{sec:cut} proves the
+cut-off lemma, Section~\ref{sec:evidence} reports the searches,
+and Section~\ref{sec:open} says where the conjecture is open, what a
+counterexample must look like, and where the methods stop, with certified
+examples and counts. The appendices contain the earlier form of
+the conjecture, for the endpoint gap (Appendix~\ref{sec:earlier}, with its
+proofs and tables in Appendix~\ref{app:earlier}), the verification for the
+hub families (Appendix~\ref{app:hubs}), and the list of computations
+(Appendix~\ref{sec:comp}).

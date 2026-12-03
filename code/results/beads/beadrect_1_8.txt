@@ -1,0 +1,52 @@
+VALIDATION (beadrect, rectangle, phi = pi/8 (and its supplement), side ratio tan(phi/2) = 0.198912)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+  V3: control bead c = k = 1/2, pa in [-3.846, 4.465], explicit arms up to 7.061: FLOAT search, then Krawczyk, then the box tests on every certified description:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 0.198912 x |ab|, Q right of a->b; a = A(-2.9835651399), b = B(-0.7321924434), Q1 = A(-2.8385200778), Q2 = A(2.4722843244); box radius <= 2.9e-12; heights x = 8.248409e0, 1.454015e0, 7.001215e0, 2.068208e-1
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 0.198912 x |ab|, Q right of a->b; a = A(-2.9165712733), b = B(-1.2935053532), Q1 = A(-2.7015976412), Q2 = A(1.5811598030); box radius <= 3.3e-12; heights x = 7.636769e0, 1.999293e0, 6.054110e0, 4.166343e-1
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 0.198912 x |ab|, Q right of a->b; a = A(1.3232811628), b = B(4.4393466341), Q1 = A(1.3586278164), Q2 = A(7.6238085364); box radius <= 1.4e-11; heights x = 4.911614e-1, 1.059006e-2, 4.805713e-1, 1.519915e-10
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 0.198912 x |ab|, Q right of a->b; a = A(3.4830082759), b = B(3.9468471806), Q1 = A(3.8719919111), Q2 = A(6.6929925883); box radius <= 4.0e-11; heights x = 6.295523e-2, 2.935936e-2, 3.359656e-2, 6.918353e-7
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 5.027339 x |ab|, Q left of a->b; a = A(-2.9835651399), b = A(-2.8385200778), Q1 = B(-0.7321924434), Q2 = A(2.4722843244); box radius <= 3.5e-11; heights x = 8.248409e0, 7.001215e0, 1.454015e0, 2.068208e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 5.027339 x |ab|, Q left of a->b; a = A(-2.9165712733), b = A(-2.7015976412), Q1 = B(-1.2935053532), Q2 = A(1.5811598030); box radius <= 1.4e-11; heights x = 7.636769e0, 6.054110e0, 1.999293e0, 4.166343e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 5.027339 x |ab|, Q left of a->b; a = A(1.3232811628), b = A(1.3586278164), Q1 = B(4.4393466341), Q2 = A(7.6238085364); box radius <= 4.1e-11; heights x = 4.911614e-1, 4.805713e-1, 1.059006e-2, 1.519915e-10
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 5.027339 x |ab|, Q left of a->b; a = A(3.4830082759), b = A(3.8719919111), Q1 = B(3.9468471806), Q2 = A(6.6929925883); box radius <= 2.2e-10; heights x = 6.295523e-2, 3.359656e-2, 2.935936e-2, 6.918353e-7
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 0.392699 of (a - centre); a = A(-2.9835651399), b = A(2.4722843244), Q1 = A(-2.8385200778), Q2 = B(-0.7321924434); box radius <= 4.6e-12; heights x = 8.248409e0, 2.068208e-1, 7.001215e0, 1.454015e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 0.392699 of (a - centre); a = A(-2.9165712733), b = A(1.5811598030), Q1 = A(-2.7015976412), Q2 = B(-1.2935053532); box radius <= 3.7e-12; heights x = 7.636769e0, 4.166343e-1, 6.054110e0, 1.999293e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 0.392699 of (a - centre); a = A(1.3232811628), b = A(7.6238085364), Q1 = A(1.3586278164), Q2 = B(4.4393466341); box radius <= 2.0e-11; heights x = 4.911614e-1, 1.519915e-10, 4.805713e-1, 1.059006e-2
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 0.392699 of (a - centre); a = A(3.4830082759), b = A(6.6929925883), Q1 = A(3.8719919111), Q2 = B(3.9468471806); box radius <= 5.2e-11; heights x = 6.295523e-2, 6.918353e-7, 3.359656e-2, 2.935936e-2
+    24 float candidates; 12 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.8460; 4 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  V3: branch and bound on the window pa in [-3.1936, -2.8136], pb in [-0.9222, -0.5022] (side, other side = 0.198912 x |ab|, Q right of a->b; b on B) ends with 638 UNDECIDED boxes, one of which meets the certified rectangle (20286 discarded by (G), 0 by (D))
+  V3: branch and bound on the window pa in [-3.1266, -2.7466], pb in [-1.4835, -1.0635] (side, other side = 0.198912 x |ab|, Q right of a->b; b on B) ends with 480 UNDECIDED boxes, one of which meets the certified rectangle (15551 discarded by (G), 0 by (D))
+VALIDATION PASSED
+
+BEAD c = 1/2, k = 4, rectangle, phi = pi/8 (and its supplement), side ratio tan(phi/2) = 0.198912
+  explicit arms -0.95 <= p <= 3.002 (law valid from p = -1); r(-0.95) in [7.256126, 7.256126]; F = [0 <= x <= 3.9260e-8]; x(1.097) <= 0.009938 < 0.01
+  largest ratio diagonal/side <= 5.125831; sqrt2 (1 + 2 x that) = 15.9123 (radius within which a rectangle with two corners in the core |z| <= sqrt2 lies)
+  THIN ZONE x <= 0.01:
+    thin zone x <= 0.01 (rectangle, phi = pi/8 (and its supplement), side ratio tan(phi/2) = 0.198912; T = pi; arms only, om = eta): p_lo = 1.095659790, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.025964, om = 0.025964, Lambda(p_lo) in [4.615398, 4.615398]
+      (Q') Lambda (phi_s - eta) >= 1.692628 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.049037 < pi/2: true
+      (L') rho <= 8.813e-13, cw >= 0.098471, u <= 0.046154, L(p_lo + T - om) - 2 L(p_lo) >= 23.152158, product >= 5.037724e9 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+    thin zone x <= 0.01 (rectangle, phi = pi/8 (and its supplement), side ratio tan(phi/2) = 0.198912; T = pi; bead version with cap, om = eta + 0.13 X): p_lo = 1.095659790, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.025964, om = 0.027264, Lambda(p_lo) in [4.615398, 4.615398]
+      (Q') Lambda (phi_s - eta) >= 1.692628 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.049037 < pi/2: true
+      (L') rho <= 9.006e-13, cw >= 0.098471, u <= 0.046154, L(p_lo + T - om) - 2 L(p_lo) >= 23.130496, product >= 4.929770e9 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  OUTER ZONE x >= 0.01: FLOAT search (grid 0.002, strands up to p = 3.862), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -0.9500; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 0.198912 x |ab|, Q left of a->b: discarded by (G) 21930, by (D) 3575, outside pb >= pa 1019, UNDECIDED 0, max depth 24
+  a on A, b on A, side, other side = 0.198912 x |ab|, Q right of a->b: discarded by (G) 15966, by (D) 3545, outside pb >= pa 1019, UNDECIDED 0, max depth 24
+  a on A, b on A, side, other side = 5.027339 x |ab|, Q left of a->b: discarded by (G) 384853, by (D) 5290, outside pb >= pa 1019, UNDECIDED 0, max depth 38
+  a on A, b on A, side, other side = 5.027339 x |ab|, Q right of a->b: discarded by (G) 2333, by (D) 1532, outside pb >= pa 1019, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 0.392699 of (a - centre): discarded by (G) 55634, by (D) 6516, outside pb >= pa 1019, UNDECIDED 0, max depth 26
+  a on A, b on A, diagonal, Q1 = centre + rotation by -0.392699 of (a - centre): discarded by (G) 57033, by (D) 6624, outside pb >= pa 1019, UNDECIDED 0, max depth 26
+  a on A, b on B, side, other side = 0.198912 x |ab|, Q left of a->b: discarded by (G) 424, by (D) 0, outside pb >= pa 38, UNDECIDED 0, max depth 9
+  a on A, b on B, side, other side = 0.198912 x |ab|, Q right of a->b: discarded by (G) 2070, by (D) 0, outside pb >= pa 30, UNDECIDED 0, max depth 17
+  a on A, b on B, side, other side = 5.027339 x |ab|, Q left of a->b: discarded by (G) 34, by (D) 0, outside pb >= pa 0, UNDECIDED 0, max depth 2
+  a on A, b on B, side, other side = 5.027339 x |ab|, Q right of a->b: discarded by (G) 61, by (D) 0, outside pb >= pa 0, UNDECIDED 0, max depth 8
+  a on A, b on B, diagonal, Q1 = centre + rotation by 0.392699 of (a - centre): discarded by (G) 2414, by (D) 0, outside pb >= pa 172, UNDECIDED 0, max depth 16
+  a on A, b on B, diagonal, Q1 = centre + rotation by -0.392699 of (a - centre): discarded by (G) 2748, by (D) 0, outside pb >= pa 137, UNDECIDED 0, max depth 16
+RESULT (CERTIFIED): no rectangle of this shape with a = A(pa), -0.95 <= pa, x(a) >= 0.01, b on the explicit arms with pa <= pb <= 3.002, and both other corners on the explicit arms or in F with x <= x(a). All boxes discarded. Thin-zone hypotheses: arms only CERTIFIED, bead version CERTIFIED.

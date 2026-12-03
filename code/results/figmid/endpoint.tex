@@ -1,0 +1,38 @@
+% figure endpoint written by figmid (code/rust/src/bin/figmid.rs); certified numbers in endpoint.txt
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{2E8B57}\definecolor{pairC}{HTML}{D1342F}\definecolor{greyC}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[scale=0.42,line cap=round,line join=round]
+% the curve, first
+\draw[line width=1.1pt] (0.0000,2.0000) -- (7.0000,0.0000) -- (9.0000,4.0000) -- (13.0000,3.0000) -- (18.0000,1.0000) -- (21.0000,6.0000) -- (17.0000,12.0000) -- (12.0000,7.0000) -- (9.0000,6.0000) -- (6.0000,10.0000) -- (1.0000,9.0000) -- cycle;
+% largest disc (outline only) and its radius
+\draw[discC,line width=0.8pt] (4.5992,4.9824) circle (4.1312);
+\draw[discC,line width=0.6pt] (4.5992,4.9824) -- (3.8818,9.0509);
+% largest inscribed square
+\draw[squareC,line width=1.1pt] (6.1515,0.2424) -- (9.5000,6.1667) -- (3.5758,9.5152) -- (0.2273,3.5909) -- cycle;
+% pair that does not count
+\draw[greyC,dashed,line width=0.6pt] (20.7000,5.5000) circle (4.1312);
+\draw[greyC,line width=1.1pt] (20.7000,5.5000) -- (20.6000,6.6000);
+% admissible pair realising g_mid
+\draw[pairC,dashed,line width=0.7pt] (9.0000,4.0000) circle (4.1312);
+\draw[pairC,line width=1.1pt] (9.0000,4.0000) -- (9.0000,6.0000);
+% dots on top (radii given in pt, converted to picture units)
+\fill[discC] (4.5992,4.9824) circle (0.1088);
+\fill[greyC] (20.7000,5.5000) circle (0.1506) (20.6000,6.6000) circle (0.1506);
+\fill[pairC] (9.0000,4.0000) circle (0.1506) (9.0000,6.0000) circle (0.1506);
+% labels, in free space
+\node[pairC,font=\small,inner sep=0pt] at (9.8500,4.6522) {$a$};
+\node[pairC,font=\small,inner sep=0pt] at (7.8501,5.6919) {$b$};
+\node[greyC,font=\small,inner sep=0pt] at (19.6651,5.7773) {$a'$};
+\node[greyC,font=\small,inner sep=0pt] at (21.6349,6.8773) {$b'$};
+\node[discC,font=\small,inner sep=0pt] at (3.4497,6.9125) {$\rho$};
+\node[squareC,font=\small,inner sep=0pt] at (6.9552,3.6966) {$S$};
+\node[anchor=north west,text width=10.23cm,font=\footnotesize,align=left] at (0.0000,-0.9645) {%
+\tikz[baseline=-0.6ex]{\draw[line width=1.1pt] (0,0)--(0.45,0);} The curve (a polygon with 11 vertices).\\
+\tikz[baseline=-0.6ex]{\draw[discC,line width=0.8pt] (0,0)--(0.45,0);} The largest disc inside the curve, radius $\rho\approx4.131$.\\
+\tikz[baseline=-0.6ex]{\draw[pairC,line width=1.1pt] (0,0)--(0.45,0);\fill[pairC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a,b$. Both arcs from $a$ to $b$ leave the dashed disc of radius $\rho$ about $a$, so the pair counts for the endpoint gap, and $g_{\mathrm{end}}=|a-b|\approx2$.\\
+\tikz[baseline=-0.6ex]{\draw[greyC,line width=1.1pt] (0,0)--(0.45,0);\fill[greyC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a',b'$ is closer, but the short arc between them stays inside the dashed disc of radius $\rho$ about $a'$, so it does not count.\\
+\tikz[baseline=-0.6ex]{\draw[squareC,line width=1.1pt] (0,0)--(0.45,0);} The largest inscribed square, side $S\approx6.805$.};
+\end{tikzpicture}
+\end{document}

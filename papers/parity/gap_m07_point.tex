@@ -1,0 +1,269 @@
+% gap_m07_point.tex -- main part, Section 7: the point law and the dichotomy at an interior point.
+\section{A dichotomy at every interior point}\label{sec:point}
+
+The winding number, about a point $c$, of the closed curve formed by an arc of
+the polygon and its chord gives a count that involves no radius and no first
+exit: a parity law at every point of the plane (Theorem~\ref{wind:point}),
+and from it a statement without any hypothesis for every Jordan curve
+(Theorem~\ref{wind:jordan}). The same winding number about an incentre is the
+tool of the report \cite{rStructure}, where the open case is reduced to finitely many
+arcs of the curve of special trapezoids.
+
+Throughout, unless a Jordan curve $J$ is named, $P$ is a simple $n$-gon,
+$n\ge5$, in general position, $\gamma$ is a
+positively oriented parametrisation, $D$ is the interior of $P$, $\rho$ the
+inradius and $c_0$ an incentre, so that $\operatorname{dist}(c_0,P)=\rho$.
+
+A \emph{pair} is an ordered pair $(x,y)$ of distinct points of $P$; its
+\emph{arc} $A(x,y)$ is the closed arc of $P$ from $x$ in the positive direction to $y$,
+its \emph{short arc} $G(x,y)$ the closed arc from $y$ in the positive direction to $x$,
+and its \emph{chord} the closed segment $[x,y]$. In the cylinder
+$S^1\times(0,1)$ the pair is the point $(t,u)$
+with $x=\gamma(t)$, $y=\gamma(t+u)$. The pair \emph{of} a special trapezoid
+$(x_1,x_2,x_3,x_4)$ is $(x_1,x_4)$: its arc is the loop arc through $x_2$ and
+$x_3$, and its chord is the short base, of length $b$. The pair of a marked
+square $(Q,i)$ (\cite[Definition~\extB{def:large}]{pB}), a cyclic square $Q$ with corners
+$p_1,\dots,p_4$ and first corner $p_i$, is $(p_i,p_{i-1})$: its arc is $T_i$,
+its short arc is $G_i$, its chord is a side of $Q$, and the largest distance
+from $p_i$ on its arc is the height $h_i(Q)$. We write $W_c(Q,i)$ for the
+winding number, defined below, of the pair of $(Q,i)$.
+
+\subsection{The winding number of a pair}
+
+For a point $c$ of the plane not on $P$ and a pair $(x,y)$ whose chord does not
+contain $c$, let $W_c(x,y)$ be the winding number about $c$ of the closed curve
+that runs along $A(x,y)$ from $x$ to $y$ and then along the chord from $y$ back
+to $x$. (This curve need not be simple.) Let $\Delta_c$ be the set of pairs
+whose chord contains $c$. Let $w_P(c)$ be the winding number of $P$ about $c$:
+it is $1$ for $c\in D$ and $0$ for $c$ outside
+\cite[Theorem~66.2]{munkres} ($P$ is positively oriented).
+
+\begin{lemma}\label{wind:basic}
+Let $c$ be a point not on $P$.
+\begin{enumerate}
+\item $W_c$ is an integer-valued, locally constant function on the set of pairs
+outside $\Delta_c$; it is constant on every connected set of pairs that does
+not meet $\Delta_c$.
+\item If $c\in D$, a pair in $\Delta_c$ has
+$|x-y|=|x-c|+|c-y|\ge2\operatorname{dist}(c,P)$. For $c=c_0$: $|x-y|\ge2\rho$.
+\item $W_c(x,y)+w=w_P(c)$, where $w$ is the winding number about $c$ of the
+closed curve that runs along $G(x,y)$ from $y$ to $x$ and then along the chord
+from $x$ back to $y$.
+\item If $A(x,y)$ lies in a closed convex set $C$, and $c\notin C$ or $c$ is an
+extreme point of $C$, then $W_c(x,y)=0$.
+\item If $G(x,y)$ lies in a closed convex set that does not contain $c$, then
+$W_c(x,y)=w_P(c)$. In particular there is $\eta>0$ such that every pair
+$(t,u)$ with $u>1-\eta$ is outside $\Delta_c$ and has $W_c=w_P(c)$.
+\item If $c\in D$ and $A(x,y)$ does not meet the open ray from $c$ in the
+direction of $c-x$, then $(x,y)\notin\Delta_c$ and $W_c(x,y)=0$.
+\end{enumerate}
+\end{lemma}
+
+The proof, an exercise on winding numbers, is in Appendix~\ref{app:deferredD},
+Section~\ref{wind:moreproofs}.
+
+\subsection{The point law and the dichotomy}
+
+\begin{proposition}[Parity for regions]\label{wind:region}
+Let $\Omega$ be an open set of pairs such that for some $\eta>0$ no pair
+$(t,u)$ with $u>1-\eta$ is in $\Omega$.
+\begin{enumerate}
+\item If no special trapezoid of convex type and no marked square has its
+pair on the boundary of $\Omega$, then every arc of special trapezoids of
+convex type that starts at a marked square with pair in $\Omega$ ends at
+another such marked square. So the marked squares with pair in $\Omega$
+are even in number.
+\item Suppose that no marked square has its pair on the boundary of
+$\Omega$, and that the special trapezoids of convex type with pair on the
+boundary of $\Omega$ are finitely many and that at each of them the pair,
+along the curve of special trapezoids, passes from $\Omega$ to the complement
+of its closure. Then the number of marked squares with pair in $\Omega$ has
+the parity of the number of these special trapezoids. For the crossed type the
+corresponding number is even.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The pairs along the arc form a connected set that does not meet the
+boundary of $\Omega$ and starts in $\Omega$; so they stay in $\Omega$, the arc
+cannot leave every compact set of pairs (that would require $u\to1$), and it ends at a marked square with
+pair in $\Omega$ (\cite[Theorem~\extB{el:structure}]{pB}). (2) As in the proof of
+\cite[Theorem~\extB{el:parity}]{pB}: on a closed component the number of passages is even;
+on an arc it is odd exactly when one end is in $\Omega$ and the other is not;
+a non-compact end, where $u\to1$, is not in $\Omega$; each marked square is the end of
+exactly one arc, of convex type; components of crossed type have no end at a
+marked square.
+\end{proof}
+
+\begin{lemma}[Counting markings by the winding number]\label{wind:count}
+Let $Q$ be a cyclic square with corners $p_1,\dots,p_4$ and $c$ a
+point not on $P$ and on no side of $Q$. Let $\operatorname{ind}_Q(c)$ be the
+winding number about $c$ of the closed polygon $p_1p_2p_3p_4$; it is $\pm1$ if
+$c$ lies in the open square and $0$ otherwise. Then
+\[
+\sum_{j=1}^4W_c(Q,j)=3\,w_P(c)+\operatorname{ind}_Q(c).
+\]
+So the number of markings of $Q$ with $W_c$ even is congruent modulo $2$ to
+$w_P(c)+\operatorname{ind}_Q(c)$: for $c\in D$ it is odd exactly when $c$ is
+not in the open square, for $c$ outside $P$ exactly when it is.
+\end{lemma}
+
+\begin{proof}
+Let $w_j$ be the winding number about $c$ of the closed curve that runs along
+$G_j$ from $p_{j-1}$ to $p_j$ and along the side back. By
+Lemma~\ref{wind:basic}(3), $W_c(Q,j)=w_P(c)-w_j$. The four arcs $G_j$ add up
+to $P$ and the four sides, each from $p_j$ to $p_{j-1}$, to the polygon
+$p_4p_3p_2p_1$; so $\sum_jw_j=w_P(c)-\operatorname{ind}_Q(c)$. The number of
+$j$ with $W_c(Q,j)$ even is $4$ minus the number with $W_c(Q,j)$ odd, and the
+latter has the parity of the sum.
+\end{proof}
+
+Say that a cyclic square $Q$ \emph{surrounds} $c$ if $c$ lies in the open
+square. Let $N_c$ be the number of cyclic squares that surround $c$.
+
+\begin{theorem}[Point law]\label{wind:point}
+Let $P$ be a simple $n$-gon, $n\ge5$, in general position, and $c\in D$. Then
+a cyclic square surrounds $c$ or has
+$c$ on a side, or a special trapezoid of convex type has $c$ on its short base.
+More exactly, if no special trapezoid of convex type has $c$ on its short base
+and no cyclic square has $c$ on a side, then $N_c$ is odd.
+\end{theorem}
+
+\begin{proof}
+Let $c\in D$ and let $\Omega$ be the set of pairs outside $\Delta_c$ with
+$W_c$ even. It is open and its boundary lies in $\Delta_c$, because
+$\Delta_c$ is closed in the cylinder and $W_c$ is locally constant outside it
+(Lemma~\ref{wind:basic}(1)); and by
+Lemma~\ref{wind:basic}(5) it contains no pair with $u>1-\eta$, where
+$W_c=1$. By Proposition~\ref{wind:region}(1) the marked squares with
+$W_c$ even are even in number. By Lemma~\ref{wind:count} a square contributes
+an odd number of them exactly when it does not surround $c$; so $N-N_c$ is
+even, and $N$ is odd (\cite[Theorem~\extK{el:odd}]{pK}).
+\end{proof}
+
+A count for almost every point of the plane, in the interior or not, in
+which the special trapezoids with $c$ on the short base enter with their
+number, is Theorem~\ref{wind:point2} in Appendix~\ref{app:deferredD}; it is not used
+in the main text.
+
+By Lemma~\ref{wind:basic}(2) and since every point of a closed square of side
+$s$ is within $s/\sqrt2$ of a corner, a square that surrounds $c$ has side at
+least $\sqrt2\operatorname{dist}(c,P)$, one with $c$ on a side has side at
+least $2\operatorname{dist}(c,P)$, and a special trapezoid with $c$ on its
+short base has $a>b\ge2\operatorname{dist}(c,P)$. What the point law gives
+without any hypothesis is the following.
+
+\begin{theorem}[Dichotomy at an interior point]\label{wind:jordan}
+Let $J$ be a Jordan curve, $c$ a point of its interior and
+$d=\operatorname{dist}(c,J)$. Then at least one of the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] $J$ has an inscribed square, with corners in cyclic order,
+whose closed region contains $c$. Its side is at least $\sqrt2\,d$, and at
+least $2d$ if $c$ is on a side.
+\item[\textup{(b)}] $J$ has an inscribed special trapezoid of convex type, with
+corners $x_1,\dots,x_4$ in cyclic order, whose short base $[x_4,x_1]$ contains
+$c$. Its sides satisfy $a>b\ge2d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a polygon $P$ in general position and any $c\in D$,
+Theorem~\ref{wind:point} gives a cyclic square whose closed region contains
+$c$, of side at least $\sqrt2\operatorname{dist}(c,P)$, or a special trapezoid
+of convex type with $c$ on its short base and
+$a>b\ge2\operatorname{dist}(c,P)$. For $J$ let $\gamma$ be a parametrisation
+and $\gamma_k\to\gamma$ parametrisations of such polygons $P_k$
+(\cite[Lemma~\extB{el:approx}]{pB}). As soon as $\sup|\gamma_k-\gamma|<d$ the winding
+number of $\gamma_k$ about $c$ is that of $\gamma$, which is not $0$ because
+$c$ is in the interior of $J$ (the winding number of a Jordan curve about a
+point of its interior is $\pm1$: \cite[Theorem~66.2]{munkres}, see also
+\cite[Remark~\extG{jt:T2proof}]{pG}); so $c$ is in the interior of $P_k$. If the
+winding number is $-1$, apply the statement for polygons to the reversed
+parametrisation: the two alternatives do not depend on the direction, because
+the four points of a square, or of a special trapezoid of convex type, taken
+in the reverse order are a square, or a special trapezoid of convex type with
+the same short base, of the reversed curve. Moreover
+$d_k=\operatorname{dist}(c,P_k)\to d$, since
+$|d_k-d|\le\sup|\gamma_k-\gamma|$.
+
+Pass to a subsequence along which
+the same alternative holds for $c$ and the four parameters converge. In a
+square all six distances between the corners are at least
+$\sqrt2\,d_k$; in a special trapezoid of convex type $b\ge2d_k$, $a>b$ and the
+diagonal is $e>a$ (\cite[Section~\extB{sec:elem}]{pB}). So in the limit the four
+parameters are distinct, the four points of $J$ are in cyclic order, the
+equalities between the distances persist, and $c$ lies in the closed square,
+or on the closed segment $[x_4,x_1]$. In the first case this is (a). In the
+second the limit has $f=(a,a,a,b,e,e)$ with $e\ge a\ge b\ge2d$; by
+\cite[Lemma~\extB{el:shape}]{pB} it is a square, with $c$ on a side, which is (a) again,
+or a special trapezoid of convex type, which is (b). A square with $c$ on a
+side has side at least $2d$, the ends of that side being points of $J$ on
+opposite sides of $c$.
+\end{proof}
+
+Nothing in the proof uses that $c$ is an incentre. The maximality of the
+inscribed disc enters only in Lemma~\ref{fail:inside}(3) below. In (b) the bound $b\ge2d$ is
+sharp (Example~\ref{fail:example} in Appendix~\ref{app:deferredD}).
+The proposition on deep points in the report \cite{rRoutes} is the form for polygons.
+
+For $c$ an incentre, $d=\rho$: there is a square of side at least
+$\sqrt2\,\rho$ around the incentre, or a special trapezoid across it with all
+sides at least $2\rho$. This is what holds, with no assumption, in place of
+the big peg conjecture. It does not give a square on every Jordan
+curve, since (b) may hold alone; in the hub polygons $P(m)$ and $H(m)$, where
+$S$ is far below $\sqrt2\,\rho$, it is (b) that holds. If (a) holds at an
+incentre, the square is non-local (\cite[Lemma~\extB{cls:trivial}]{pB}).
+
+\subsection{The curve near a trapezoid across an incentre; convex curves}
+
+The next lemma, proved in Appendix~\ref{app:deferredD},
+Section~\ref{wind:moreproofs}, says where the curve is, relative to a special trapezoid whose
+short base passes through a given interior point. Call an interior point $c$ of
+$J$ \emph{critical} if it lies in the convex hull of its nearest points on
+$J$; incentres are critical, and so are all local maxima of the distance to
+$J$.
+
+\begin{lemma}[The curve in a trapezoid across a point]\label{fail:inside}
+Let $J$ be a Jordan curve, $c$ a point of its interior,
+$d=\operatorname{dist}(c,J)$, and $Y$ an inscribed special trapezoid of convex
+type with $c$ on its short base; let $\Pi$ be the open half plane of the line of
+the base that contains $Y$.
+\begin{enumerate}
+\item The points of $\Pi$ within $d$ of $c$ lie in the open trapezoid. So every
+nearest point of $c$ in $\Pi$ is a point of $J$ in the open trapezoid.
+\item If $c$ is critical, then a nearest point of $c$ lies in $\Pi$, or $c$ is
+the midpoint of two nearest points $u,v$ on the line of the base, and
+$[u,v]\subset[x_4,x_1]$.
+\item If $c$ is an incentre, then there is a point $p\in J$ with
+$|p-c|=\rho$ in the closure of $\Pi$ such that $J$ has points in the open
+trapezoid arbitrarily near $p$; in the second case of \textup{(2)}, $p$ is $u$
+or $v$. So at an incentre $J$ always passes through the open trapezoid, next
+to a point of contact of the inscribed disc in the closure of $\Pi$.
+\end{enumerate}
+\end{lemma}
+
+
+The proof is elementary plane geometry and uses nothing from this section.
+Parts (1) and (2) use no maximality of the disc; part (3) has no analogue at
+critical points that are not incentres (Example~\ref{fail:example}).
+
+\begin{corollary}[Convex curves: a square over each incentre]\label{fail:convex}
+A convex Jordan curve has no inscribed special trapezoid of convex type with
+an incentre on its short base. Hence for each of its incentres it has an
+inscribed square, with corners in cyclic order, whose closed region contains
+that incentre; its side is at least $\sqrt2\,\rho$.
+\end{corollary}
+
+\begin{proof}
+An inscribed trapezoid of a convex curve lies in the closed convex region
+bounded by the curve, and its open region in the interior of that region,
+which contains no point of the curve; this contradicts
+Lemma~\ref{fail:inside}(3). So alternative (b) of Theorem~\ref{wind:jordan}
+fails at each incentre, and (a) holds.
+\end{proof}
+
+That every inscribed square of a convex curve has side at least
+$\sqrt2\,\rho$ is in \cite[Theorem~\extC{c:convex} and
+Remark~\extC{c:convexrem}]{pC}; what the corollary adds is a
+square over each incentre.
+

@@ -1,0 +1,797 @@
+refactlevel: referee's independent recheck (big-integer intervals, unit 2^-200; Krawczyk on boxes of radius 2^-90)
+=== VALIDATION (aborts on failure) ===
+  pi contains 3.14159265358979323846264338327950288...: ok
+  sin 1 = 0.841470984807896506652502321630...: ok
+  cos 1 = 0.540302305868139717400936607443...: ok
+  sin(pi) contains 0: ok
+  sin^2 + cos^2 at 100 contains 1, width < 1e-40: ok
+  sin 100 agrees with libm to 1e-9 (float plausibility): ok
+  sin^2 + cos^2 at 2000 contains 1, width < 1e-40: ok
+  sin 2000 agrees with libm to 1e-9 (float plausibility): ok
+  sin^2 + cos^2 at 1000000 contains 1, width < 1e-40: ok
+  sin 1000000 agrees with libm to 1e-9 (float plausibility): ok
+  sin^2 + cos^2 at 30000000 contains 1, width < 1e-40: ok
+  sin 30000000 agrees with libm to 1e-9 (float plausibility): ok
+  exp 1 = 2.718281828459045235360287471352...: ok
+  log 2 = 0.693147180559945309417232121458...: ok
+  log 10 = 2.302585092994045684017991454684...: ok
+  exp(log(37/100)) contains 37/100: ok
+  sqrt 2 = 1.414213562373095048801688724210...: ok
+  from_f64(0.1) is the exact binary value (differs from 1/10): ok
+  action, alpha = 1/2, t = (1,2,1,2): log 2: ok
+  action, alpha = 1, t = (1,2,4,8): 5/16: ok
+  action, alpha = 1/4, t = (1,4,9,25): 3: ok
+  u(1/2) = log(3/5): ok
+  ellipse: Krawczyk certifies the known square: ok
+  ellipse: side^2 contains 16/5, width < 1e-20: ok
+  ellipse: 5 cos^2 t0 contains 1: ok
+  NEGATIVE: ellipse with t0 moved by 0.01, no polishing, radius 2^-10: Krawczyk rejects: ok
+  NEGATIVE: wrong orientation rejected: ok
+  C1: Krawczyk certifies: ok
+  C1: the zero lies in the box certified by spiralcert: ok
+=== VALIDATION PASSED ===
+
+=== L. Lemma D: det(rho) + 2 (Phi(2x) - Phi(2y)) (1 - x^2 - y^2) must contain 0; rho_k = (N_k, N_k^(beta+1), x + c_k, y + s_k) ===
+(det L = det(rho) times a non-zero factor, see the report; Phi(s) = (P+s)^(beta+1) + (P-s)^(beta+1), P = 1 + x^2 + y^2)
+  beta = 1  sigma = 1/2 + 1/5 i: identity holds; det < 0 (det in [-2.385600000001, -2.385599999999])
+  beta = 1  sigma = 1/5 + 3/5 i: identity holds; det > 0 (det in [3.071999999999, 3.072000000001])
+  beta = 1  sigma = 17/20 + 1/20 i: identity holds; det < 0 (det in [-3.168000000001, -3.167999999999])
+  beta = 1  sigma = 1/20 + 81/100 i: identity holds; det > 0 (det in [3.570224639999, 3.570224640001])
+  beta = 1  sigma = 8/5 + 3/10 i: identity holds; det > 0 (det in [65.207999999999, 65.208000000001])
+  beta = 1  sigma = 3/10 + 17/10 i: identity holds; det < 0 (det in [-88.704000000001, -88.703999999999])
+  beta = 1  sigma = 1/10 + 7/20 i: identity holds; det > 0 (det in [1.561499999999, 1.561500000001])
+  beta = 1  sigma = 5/2 + 1/1 i: identity holds; det > 0 (det in [525.000000000000, 525.000000000000])
+  beta = 1  sigma = 3/10 + 3/10 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 1  sigma = 3/5 + 4/5 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 1  sigma = 0/1 + 0/1 i: identity holds; det contains 0 (det in [0.000000000000, 0.000000000000])
+  beta = 2  sigma = 1/2 + 1/5 i: identity holds; det < 0 (det in [-9.232272000001, -9.232271999999])
+  beta = 2  sigma = 1/5 + 3/5 i: identity holds; det > 0 (det in [12.902399999999, 12.902400000001])
+  beta = 2  sigma = 17/20 + 1/20 i: identity holds; det < 0 (det in [-16.394400000001, -16.394399999999])
+  beta = 2  sigma = 1/20 + 81/100 i: identity holds; det > 0 (det in [17.764723763711, 17.764723763713])
+  beta = 2  sigma = 8/5 + 3/10 i: identity holds; det > 0 (det in [714.027599999999, 714.027600000001])
+  beta = 2  sigma = 3/10 + 17/10 i: identity holds; det < 0 (det in [-1059.125760000001, -1059.125759999999])
+  beta = 2  sigma = 1/10 + 7/20 i: identity holds; det > 0 (det in [5.305196249999, 5.305196250001])
+  beta = 2  sigma = 5/2 + 1/1 i: identity holds; det > 0 (det in [12993.750000000000, 12993.750000000000])
+  beta = 2  sigma = 3/10 + 3/10 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 2  sigma = 3/5 + 4/5 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 2  sigma = 0/1 + 0/1 i: identity holds; det contains 0 (det in [0.000000000000, 0.000000000000])
+  beta = 1/2  sigma = 1/2 + 1/5 i: identity holds; det < 0 (det in [-0.830620879447, -0.830620879446])
+  beta = 1/2  sigma = 1/5 + 3/5 i: identity holds; det > 0 (det in [1.040235999018, 1.040235999019])
+  beta = 1/2  sigma = 17/20 + 1/20 i: identity holds; det < 0 (det in [-0.993080385386, -0.993080385385])
+  beta = 1/2  sigma = 1/20 + 81/100 i: identity holds; det > 0 (det in [1.137666328063, 1.137666328064])
+  beta = 1/2  sigma = 8/5 + 3/10 i: identity holds; det > 0 (det in [13.668070044236, 13.668070044237])
+  beta = 1/2  sigma = 3/10 + 17/10 i: identity holds; det < 0 (det in [-17.719634254894, -17.719634254893])
+  beta = 1/2  sigma = 1/10 + 7/20 i: identity holds; det > 0 (det in [0.566389591637, 0.566389591638])
+  beta = 1/2  sigma = 5/2 + 1/1 i: identity holds; det > 0 (det in [70.609214028363, 70.609214028364])
+  beta = 1/2  sigma = 3/10 + 3/10 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 1/2  sigma = 3/5 + 4/5 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+  beta = 1/2  sigma = 0/1 + 0/1 i: identity holds; det contains 0 (det in [-0.000000000001, 0.000000000001])
+
+=== Squares listed as CERTIFIED in results/actlevel/actlevel_2000.txt : recomputed here ===
+For each line: own Newton iteration from the printed parameters, own Krawczyk test (proves one square in the box
+of radius 2^-90 about the limit), own enclosure of the action U; 'agrees' = my enclosure lies within the
+interval printed by actlevel widened by one unit of its last printed decimal (actlevel prints rounded to nearest).
+
+--- section A of actlevel ---
+  seed (1, 3, -1): CERTIFIED here, s = -1, t in [6.904664, 16.133644], distance from the printed start 4.3e-5 (float)
+      U in [0.071313360163392502044864, 0.071313360163392502044865]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.093881863260245, -0.093881863260244] + i [0.210977209249432, 0.210977209249433]
+  seed (1, 5, -1): CERTIFIED here, s = +1, t in [30.070501, 45.819687], distance from the printed start 3.1e-5 (float)
+      U in [0.021197732342268738949357, 0.021197732342268738949358]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.020386927227255, -0.020386927227254] + i [-0.104948988593177, -0.104948988593176]
+  seed (1, 7, -1): CERTIFIED here, s = -1, t in [64.147977, 86.116531], distance from the printed start 3.2e-5 (float)
+      U in [0.010553137405194567664196, 0.010553137405194567664197]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.011237073460973, -0.011237073460972] + i [0.073503781890172, 0.073503781890173]
+  seed (1, 9, -1): CERTIFIED here, s = +1, t in [111.667782, 139.954385], distance from the printed start 3.8e-5 (float)
+      U in [0.006284752394073486708455, 0.006284752394073486708456]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.006114543394067, -0.006114543394066] + i [-0.056389316267817, -0.056389316267816]
+  seed (1, 11, -1): CERTIFIED here, s = -1, t in [171.066150, 205.614977], distance from the printed start 4.9e-5 (float)
+      U in [0.004186515373391074057610, 0.004186515373391074057611]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.004337328554916, -0.004337328554915] + i [0.045957234262081, 0.045957234262082]
+  seed (1, 13, -1): CERTIFIED here, s = +1, t in [243.576103, 284.422664], distance from the printed start 3.8e-5 (float)
+      U in [0.002984317426637492621377, 0.002984317426637492621378]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.002923443021417, -0.002923443021416] + i [-0.038738923597884, -0.038738923597883]
+  seed (1, 15, -1): CERTIFIED here, s = -1, t in [328.189196, 375.308495], distance from the printed start 1.4e-5 (float)
+      U in [0.002237618818433605424794, 0.002237618818433605424795]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.002293293605210, -0.002293293605209] + i [0.033527125800097, 0.033527125800098]
+  seed (1, 17, -1): CERTIFIED here, s = +1, t in [425.766429, 479.176929], distance from the printed start 5.0e-5 (float)
+      U in [0.001738927216756394735063, 0.001738927216756394735064]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.001710595482092, -0.001710595482091] + i [-0.029536241044934, -0.029536241044933]
+  seed (3, 5, -3): CERTIFIED here, s = -1, t in [2.955607, 16.171872], distance from the printed start 2.8e-5 (float)
+      U in [0.218300868227120264674108, 0.218300868227120264674109]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.030527312631811, -1.030527312631810] + i [1.627819044651437, 1.627819044651438]
+  seed (5, 7, -3): CERTIFIED here, s = -1, t in [5.340953, 24.905322], distance from the printed start 4.6e-5 (float)
+      U in [0.127218651003761741782083, 0.127218651003761741782084]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.178835727453279, -1.178835727453278] + i [1.525376856571868, 1.525376856571869]
+  seed (7, 9, -3): CERTIFIED here, s = -1, t in [7.672097, 33.542706], distance from the printed start 2.0e-5 (float)
+      U in [0.090181203818293537986462, 0.090181203818293537986463]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.235029411649103, -1.235029411649102] + i [1.480367108634473, 1.480367108634474]
+  seed (5, 9, -5): CERTIFIED here, s = -1, t in [4.402504, 30.468283], distance from the printed start 3.4e-5 (float)
+      U in [0.241456510909701311974921, 0.241456510909701311974922]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.882869040356858, -0.882869040356857] + i [1.236557155768372, 1.236557155768373]
+  seed (7, 11, -5): CERTIFIED here, s = -1, t in [6.154341, 38.537898], distance from the printed start 4.1e-5 (float)
+      U in [0.177848926153178672475516, 0.177848926153178672475517]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.931877456052485, -0.931877456052484] + i [1.189685118179015, 1.189685118179016]
+  seed (9, 13, -5): CERTIFIED here, s = -1, t in [7.873291, 46.557548], distance from the printed start 4.8e-5 (float)
+      U in [0.141136226803674959715815, 0.141136226803674959715816]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.959264284598809, -0.959264284598808] + i [1.162896069323083, 1.162896069323084]
+  seed (11, 15, -5): CERTIFIED here, s = -1, t in [9.576468, 54.554456], distance from the printed start 4.4e-5 (float)
+      U in [0.117108118430205727923267, 0.117108118430205727923268]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.976926588419975, -0.976926588419974] + i [1.145466687211941, 1.145466687211942]
+  seed (13, 17, -5): CERTIFIED here, s = -1, t in [11.270809, 62.539017], distance from the printed start 4.4e-5 (float)
+      U in [0.100120549909585158841650, 0.100120549909585158841651]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.989314370276164, -0.989314370276163] + i [1.133189943613902, 1.133189943613903]
+  seed (5, 11, -7): CERTIFIED here, s = -1, t in [4.073635, 36.621299], distance from the printed start 3.9e-5 (float)
+      U in [0.335442431112156729021695, 0.335442431112156729021696]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.729475848085528, -0.729475848085527] + i [1.073794885521136, 1.073794885521137]
+  seed (15, 21, -7): CERTIFIED here, s = -1, t in [18.405475, 83.577371], distance from the printed start 3.3e-5 (float)
+      U in [0.080263403827173476054766, 0.080263403827173476054767]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.359991845721942, -0.359991845721941] + i [0.416310231737662, 0.416310231737663]
+  seed (17, 23, -7): CERTIFIED here, s = -1, t in [20.533422, 91.984192], distance from the printed start 4.7e-5 (float)
+      U in [0.072172041312419339352039, 0.072172041312419339352040]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.363075046840939, -0.363075046840938] + i [0.413707348618478, 0.413707348618479]
+  seed (19, 25, -7): CERTIFIED here, s = -1, t in [22.659092, 100.389587], distance from the printed start 4.5e-5 (float)
+      U in [0.065567340779942865559862, 0.065567340779942865559863]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.365571994391616, -0.365571994391615] + i [0.411565004139748, 0.411565004139749]
+  seed (21, 27, -7): CERTIFIED here, s = -1, t in [24.783062, 108.793903], distance from the printed start 4.5e-5 (float)
+      U in [0.060073061028346494415008, 0.060073061028346494415009]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.367635640990010, -0.367635640990009] + i [0.409770621090718, 0.409770621090719]
+  seed (23, 29, -7): CERTIFIED here, s = -1, t in [26.905729, 117.197384], distance from the printed start 3.8e-5 (float)
+      U in [0.055430301802068812956210, 0.055430301802068812956211]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.369369921900398, -0.369369921900397] + i [0.408245627601486, 0.408245627601487]
+  seed (25, 31, -7): CERTIFIED here, s = -1, t in [29.027374, 125.600204], distance from the printed start 2.5e-5 (float)
+      U in [0.051454987295787558430179, 0.051454987295787558430180]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.370847955165799, -0.370847955165798] + i [0.406933494134427, 0.406933494134428]
+  seed (27, 33, -7): CERTIFIED here, s = -1, t in [31.148205, 134.002494], distance from the printed start 1.4e-5 (float)
+      U in [0.048012614733799978145462, 0.048012614733799978145463]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.372122685894500, -0.372122685894499] + i [0.405792497748052, 0.405792497748053]
+  seed (29, 35, -7): CERTIFIED here, s = -1, t in [33.268375, 142.404350], distance from the printed start 5.0e-5 (float)
+      U in [0.045002596238028493665965, 0.045002596238028493665966]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.373233400257601, -0.373233400257600] + i [0.404791165375637, 0.404791165375638]
+  seed (31, 37, -7): CERTIFIED here, s = -1, t in [35.388001, 150.805849], distance from the printed start 4.8e-5 (float)
+      U in [0.042348190127002803507366, 0.042348190127002803507367]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.374209866681537, -0.374209866681536] + i [0.403905304535228, 0.403905304535229]
+  seed (33, 39, -7): CERTIFIED here, s = -1, t in [37.507174, 159.207048], distance from the printed start 4.7e-5 (float)
+      U in [0.039989822097551014905864, 0.039989822097551014905865]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.375075055527749, -0.375075055527748] + i [0.403116010903146, 0.403116010903147]
+  seed (35, 41, -7): CERTIFIED here, s = -1, t in [39.625967, 167.607994], distance from the printed start 3.3e-5 (float)
+      U in [0.037880534244798532469071, 0.037880534244798532469072]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.375846976055244, -0.375846976055243] + i [0.402408296899052, 0.402408296899053]
+  seed (37, 43, -7): CERTIFIED here, s = -1, t in [41.744436, 176.008724], distance from the printed start 3.7e-5 (float)
+      U in [0.035982810200982739250094, 0.035982810200982739250095]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.376539947939186, -0.376539947939185] + i [0.401770126399376, 0.401770126399377]
+  seed (39, 45, -7): CERTIFIED here, s = -1, t in [43.862629, 184.409270], distance from the printed start 4.0e-5 (float)
+      U in [0.034266313836213655503971, 0.034266313836213655503972]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.377165500595475, -0.377165500595474] + i [0.401191721745135, 0.401191721745136]
+  seed (41, 47, -7): CERTIFIED here, s = -1, t in [45.980582, 192.809655], distance from the printed start 4.6e-5 (float)
+      U in [0.032706248642810476966622, 0.032706248642810476966623]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.377733021560876, -0.377733021560875] + i [0.400665057387763, 0.400665057387764]
+  seed (43, 49, -7): CERTIFIED here, s = -1, t in [48.098328, 201.209901], distance from the printed start 4.5e-5 (float)
+      U in [0.031282147604208455953767, 0.031282147604208455953768]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.378250232025444, -0.378250232025443] + i [0.400183484008761, 0.400183484008762]
+  seed (5, 11, -7): CERTIFIED here, s = -1, t in [4.073635, 36.621299], distance from the printed start 3.9e-5 (float)
+      U in [0.335442431112156729021695, 0.335442431112156729021696]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.729475848085528, -0.729475848085527] + i [1.073794885521136, 1.073794885521137]
+  seed (5, 9, -5): CERTIFIED here, s = -1, t in [4.402504, 30.468283], distance from the printed start 3.4e-5 (float)
+      U in [0.241456510909701311974921, 0.241456510909701311974922]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.882869040356858, -0.882869040356857] + i [1.236557155768372, 1.236557155768373]
+  seed (3, 5, -3): CERTIFIED here, s = -1, t in [2.955607, 16.171872], distance from the printed start 2.8e-5 (float)
+      U in [0.218300868227120264674108, 0.218300868227120264674109]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.030527312631811, -1.030527312631810] + i [1.627819044651437, 1.627819044651438]
+  seed (7, 11, -5): CERTIFIED here, s = -1, t in [6.154341, 38.537898], distance from the printed start 4.1e-5 (float)
+      U in [0.177848926153178672475516, 0.177848926153178672475517]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.931877456052485, -0.931877456052484] + i [1.189685118179015, 1.189685118179016]
+  seed (3, 13, -7): CERTIFIED here, s = -1, t in [17.733900, 55.556513], distance from the printed start 3.2e-5 (float)
+      U in [0.149245328049210800553826, 0.149245328049210800553827]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.703550476182428, -0.703550476182427] + i [3.441022369767278, 3.441022369767279]
+  seed (1, 9, -5): CERTIFIED here, s = -1, t in [12.543764, 37.660430], distance from the printed start 3.9e-5 (float)
+      U in [0.143937701205137303640793, 0.143937701205137303640794]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.103675966174422, 0.103675966174423] + i [3.726443104492848, 3.726443104492849]
+  seed (9, 13, -5): CERTIFIED here, s = -1, t in [7.873291, 46.557548], distance from the printed start 4.8e-5 (float)
+      U in [0.141136226803674959715815, 0.141136226803674959715816]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.959264284598809, -0.959264284598808] + i [1.162896069323083, 1.162896069323084]
+  seed (7, 19, -9): CERTIFIED here, s = -1, t in [26.864083, 83.665565], distance from the printed start 3.6e-5 (float)
+      U in [0.129760357393768342031819, 0.129760357393768342031820]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.266508986412973, -1.266508986412972] + i [3.033302433346777, 3.033302433346778]
+  seed (3, 11, -5): CERTIFIED here, s = +1, t in [17.591730, 52.339804], distance from the printed start 3.7e-5 (float)
+      U in [0.128082386705414007855542, 0.128082386705414007855543]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.088745916623644, -0.088745916623643] + i [-0.268282004467226, -0.268282004467225]
+  seed (5, 7, -3): CERTIFIED here, s = -1, t in [5.340953, 24.905322], distance from the printed start 4.6e-5 (float)
+      U in [0.127218651003761741782083, 0.127218651003761741782084]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-1.178835727453279, -1.178835727453278] + i [1.525376856571868, 1.525376856571869]
+
+--- section B of actlevel ---
+  j =  1: CERTIFIED here, s = +1, t in [30.070501, 45.819687], distance from the printed start 1.4e-14 (float)
+      U in [0.021197732342268738949357, 0.021197732342268738949358]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.021197732339, 0.021197732345]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.008559258780845, 0.008559258780846]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [36.370018325, 36.370018326]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.770961913740, 0.770961913741]; pi/4 - U m in [0.014436249656, 0.014436249657]
+      u0 - u2 in [2.932374866042, 2.932374866043]; eta = u0 - u2 - pi in [-0.209217787548, -0.209217787547]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.020386927227255, -0.020386927227254] + i [-0.104948988593177, -0.104948988593176]
+  j =  2: CERTIFIED here, s = +1, t in [111.667782, 139.954385], distance from the printed start 2.5e-12 (float)
+      U in [0.006284752394073486708455, 0.006284752394073486708456]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.006284752385, 0.006284752403]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.001379193085303, 0.001379193085304]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [124.239597337, 124.239597338]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.780815106803, 0.780815106804]; pi/4 - U m in [0.004583056594, 0.004583056595]
+      u0 - u2 in [3.028929139658, 3.028929139659]; eta = u0 - u2 - pi in [-0.112663513931, -0.112663513930]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.006114543394067, -0.006114543394066] + i [-0.056389316267817, -0.056389316267816]
+  j =  3: CERTIFIED here, s = +1, t in [243.576103, 284.422664], distance from the printed start 4.5e-12 (float)
+      U in [0.002984317426637492621377, 0.002984317426637492621378]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.002984317409, 0.002984317444]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.000453005144282, 0.000453005144283]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [262.428361088, 262.428361089]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.783169531239, 0.783169531240]; pi/4 - U m in [0.002228632158, 0.002228632159]
+      u0 - u2 in [3.064152868455, 3.064152868456]; eta = u0 - u2 - pi in [-0.077439785135, -0.077439785134]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.002923443021417, -0.002923443021416] + i [-0.038738923597884, -0.038738923597883]
+  j =  4: CERTIFIED here, s = +1, t in [425.766429, 479.176929], distance from the printed start 2.2e-12 (float)
+      U in [0.001738927216756394735063, 0.001738927216756394735064]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.001738927181, 0.001738927253]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.000202098394049, 0.000202098394050]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [450.900781836, 450.900781837]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.784083641592, 0.784083641593]; pi/4 - U m in [0.001314521804, 0.001314521805]
+      u0 - u2 in [3.082537168032, 3.082537168033]; eta = u0 - u2 - pi in [-0.059055485558, -0.059055485557]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.001710595482092, -0.001710595482091] + i [-0.029536241044934, -0.029536241044933]
+  j =  5: CERTIFIED here, s = +1, t in [658.230026, 724.205719], distance from the printed start 5.5e-11 (float)
+      U in [0.001137584564079631072539, 0.001137584564079631072540]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.001137584509, 0.001137584620]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.000107171088820, 0.000107171088821]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [689.647022684, 689.647022685]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.784531807669, 0.784531807670]; pi/4 - U m in [0.000866355728, 0.000866355729]
+      u0 - u2 in [3.093850161503, 3.093850161504]; eta = u0 - u2 - pi in [-0.047742492086, -0.047742492085]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.001122174681255, -0.001122174681254] + i [-0.023875751262502, -0.023875751262501]
+  j =  6: CERTIFIED here, s = +1, t in [940.963390, 1019.504793], distance from the printed start 6.3e-10 (float)
+      U in [0.000801894201484200589107, 0.000801894201484200589108]  agrees with actlevel: true
+      my zero lies in actlevel's certified box: true; U over actlevel's whole box (my log): [0.000801894122, 0.000801894281]
+      Corollary 4: tau = t1 + t3 - t0 - t2 - pi in [0.000063533006543, 0.000063533006544]; 0 <= tau <= 0.0162: true; (1/2) log(1 + (pi + tau)/(2m)) meets U: true (difference in [-0.000000000000000000000000000001, 0.000000000000000000000000000001])
+      m in [978.663263278, 978.663263279]; 6 pi j^2 <= m <= 12 pi j^2: true; U m in [0.784784396028, 0.784784396029]; pi/4 - U m in [0.000613767368, 0.000613767369]
+      u0 - u2 in [3.101519304427, 3.101519304428]; eta = u0 - u2 - pi in [-0.040073349163, -0.040073349162]
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [-0.000792603253548, -0.000792603253547] + i [-0.020039343791128, -0.020039343791127]
+
+--- section C of actlevel ---
+ target shape sigma_0 = 0.5 + 0.2 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [19.690537, 110.464864], distance from the printed start 4.9e-7 (float)
+      U in [-0.305134665396787883995001, -0.305134665396787883995000]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.415743328643862, 0.415743328643863] + i [0.139183756758183, 0.139183756758184]
+      u(sigma_0) in [-0.408758625557250, -0.408758625557249]; U - u(sigma_0) in [0.103623960160461, 0.103623960160462]; R_0 |sigma - sigma_0| <= 3.118; R_0 |U - u(sigma_0)| <= 3.109; R/R_0 in [1.328258887, 1.328258888]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [128.636761, 1029.745128], distance from the printed start 4.5e-7 (float)
+      U in [-0.411658302164035853763041, -0.411658302164035853763040]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.504286986990596, 0.504286986990597] + i [0.205485785406042, 0.205485785406043]
+      u(sigma_0) in [-0.408758625557250, -0.408758625557249]; U - u(sigma_0) in [-0.002899676606787, -0.002899676606786]; R_0 |sigma - sigma_0| <= 2.089; R_0 |U - u(sigma_0)| <= 0.870; R/R_0 in [0.988403604, 0.988403605]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [1313.903953, 10351.753429], distance from the printed start 3.3e-7 (float)
+      U in [-0.407872799068843267537034, -0.407872799068843267537033]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.499504043252648, 0.499504043252649] + i [0.199928176562211, 0.199928176562212]
+      u(sigma_0) in [-0.408758625557250, -0.408758625557249]; U - u(sigma_0) in [0.000885826488406, 0.000885826488407]; R_0 |sigma - sigma_0| <= 1.504; R_0 |U - u(sigma_0)| <= 2.658; R/R_0 in [1.002282572, 1.002282573]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [13099.779045, 103448.329060], distance from the printed start 3.8e-7 (float)
+      U in [-0.408770439501435408536140, -0.408770439501435408536139]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.500015277766550, 0.500015277766551] + i [0.200018246025334, 0.200018246025335]
+      u(sigma_0) in [-0.408758625557250, -0.408758625557249]; U - u(sigma_0) in [-0.000011813944186, -0.000011813944185]; R_0 |sigma - sigma_0| <= 0.714; R_0 |U - u(sigma_0)| <= 0.355; R/R_0 in [0.999973001, 0.999973002]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [131002.362321, 1034483.055717], distance from the printed start 3.8e-7 (float)
+      U in [-0.408762529659459949931914, -0.408762529659459949931913]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.500004551337906, 0.500004551337907] + i [0.200005037478381, 0.200005037478382]
+      u(sigma_0) in [-0.408758625557250, -0.408758625557249]; U - u(sigma_0) in [-0.000003904102211, -0.000003904102210]; R_0 |sigma - sigma_0| <= 2.037; R_0 |U - u(sigma_0)| <= 1.172; R/R_0 in [0.999991541, 0.999991542]
+ target shape sigma_0 = 0.2 + 0.6 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [9.786558, 145.335701], distance from the printed start 3.0e-7 (float)
+      U in [0.697113414794203657221995, 0.697113414794203657221996]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.150572033739603, 0.150572033739604] + i [0.608696901829214, 0.608696901829215]
+      u(sigma_0) in [0.620856566154391, 0.620856566154392]; U - u(sigma_0) in [0.076256848639812, 0.076256848639813]; R_0 |sigma - sigma_0| <= 1.506; R_0 |U - u(sigma_0)| <= 2.288; R/R_0 in [0.851619013, 0.851619014]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [112.304723, 1498.360075], distance from the printed start 4.8e-7 (float)
+      U in [0.629688809137567727962786, 0.629688809137567727962787]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.206862903691030, 0.206862903691031] + i [0.607462567077013, 0.607462567077014]
+      u(sigma_0) in [0.620856566154391, 0.620856566154392]; U - u(sigma_0) in [0.008832242983176, 0.008832242983177]; R_0 |sigma - sigma_0| <= 3.042; R_0 |U - u(sigma_0)| <= 2.650; R/R_0 in [0.983313268, 0.983313269]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [1156.392686, 15008.261360], distance from the printed start 4.7e-7 (float)
+      U in [0.620263424664498381915359, 0.620263424664498381915360]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.199643779667382, 0.199643779667383] + i [0.599558289339717, 0.599558289339718]
+      u(sigma_0) in [0.620856566154391, 0.620856566154392]; U - u(sigma_0) in [-0.000593141489894, -0.000593141489893]; R_0 |sigma - sigma_0| <= 1.703; R_0 |U - u(sigma_0)| <= 1.780; R/R_0 in [1.001607350, 1.001607351]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [11543.577159, 150003.577633], distance from the printed start 4.9e-7 (float)
+      U in [0.620734381113710529230622, 0.620734381113710529230623]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.199837642039537, 0.199837642039538] + i [0.599862555503962, 0.599862555503963]
+      u(sigma_0) in [0.620856566154391, 0.620856566154392]; U - u(sigma_0) in [-0.000122185040681, -0.000122185040680]; R_0 |sigma - sigma_0| <= 6.382; R_0 |U - u(sigma_0)| <= 3.666; R/R_0 in [1.000249144, 1.000249145]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [115384.309052, 1500001.018414], distance from the printed start 4.4e-7 (float)
+      U in [0.620859004993869086699655, 0.620859004993869086699656]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.199997548168843, 0.199997548168844] + i [0.599999772000510, 0.599999772000511]
+      u(sigma_0) in [0.620856566154391, 0.620856566154392]; U - u(sigma_0) in [0.000002438839477, 0.000002438839478]; R_0 |sigma - sigma_0| <= 0.739; R_0 |U - u(sigma_0)| <= 0.732; R/R_0 in [0.999996687, 0.999996688]
+ target shape sigma_0 = 0.85 + 0.05 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [9.289311, 1148.931078], distance from the printed start 4.9e-7 (float)
+      U in [-1.716215821115077326910516, -1.716215821115077326910515]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.870952320167404, 0.870952320167405] + i [0.108367460847304, 0.108367460847305]
+      u(sigma_0) in [-1.772432892607952, -1.772432892607951]; U - u(sigma_0) in [0.056217071492874, 0.056217071492875]; R_0 |sigma - sigma_0| <= 1.861; R_0 |U - u(sigma_0)| <= 1.687; R/R_0 in [1.087532592, 1.087532593]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [88.484186, 11972.730112], distance from the printed start 4.1e-7 (float)
+      U in [-1.765793626118273423535306, -1.765793626118273423535305]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.851429618431831, 0.851429618431832] + i [0.057307313410046, 0.057307313410047]
+      u(sigma_0) in [-1.772432892607952, -1.772432892607951]; U - u(sigma_0) in [0.006639266489678, 0.006639266489679]; R_0 |sigma - sigma_0| <= 2.234; R_0 |U - u(sigma_0)| <= 1.992; R/R_0 in [1.011986490, 1.011986491]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [876.891621, 120002.589400], distance from the printed start 4.5e-7 (float)
+      U in [-1.771841803811242016942262, -1.771841803811242016942261]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.850149551758747, 0.850149551758748] + i [0.050762748760967, 0.050762748760968]
+      u(sigma_0) in [-1.772432892607952, -1.772432892607951]; U - u(sigma_0) in [0.000591088796709, 0.000591088796710]; R_0 |sigma - sigma_0| <= 2.332; R_0 |U - u(sigma_0)| <= 1.774; R/R_0 in [1.001302145, 1.001302146]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [8758.004276, 1199996.182913], distance from the printed start 3.3e-7 (float)
+      U in [-1.772496760053447153129068, -1.772496760053447153129067]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.849998517338082, 0.849998517338083] + i [0.049963707524971, 0.049963707524972]
+      u(sigma_0) in [-1.772432892607952, -1.772432892607951]; U - u(sigma_0) in [-0.000063867445496, -0.000063867445495]; R_0 |sigma - sigma_0| <= 1.090; R_0 |U - u(sigma_0)| <= 1.917; R/R_0 in [0.999869494, 0.999869495]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [87588.522917, 11999995.436859], distance from the printed start 3.2e-7 (float)
+      U in [-1.772447133136070726069002, -1.772447133136070726069001]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.850006332095293, 0.850006332095294] + i [0.050013137699621, 0.050013137699622]
+      u(sigma_0) in [-1.772432892607952, -1.772432892607951]; U - u(sigma_0) in [-0.000014240528120, -0.000014240528119]; R_0 |sigma - sigma_0| <= 4.376; R_0 |U - u(sigma_0)| <= 4.273; R/R_0 in [0.999976193, 0.999976194]
+ target shape sigma_0 = 0.05 + 0.81 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [12.958077, 782.789912], distance from the printed start 3.0e-7 (float)
+      U in [1.373204699102610224466511, 1.373204699102610224466512]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.028572212679666, 0.028572212679667] + i [0.773575607434931, 0.773575607434932]
+      u(sigma_0) in [1.537696260445610, 1.537696260445611]; U - u(sigma_0) in [-0.164491561343001, -0.164491561343000]; R_0 |sigma - sigma_0| <= 1.268; R_0 |U - u(sigma_0)| <= 4.935; R/R_0 in [1.359037492, 1.359037493]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [92.717555, 7767.891304], distance from the printed start 4.6e-7 (float)
+      U in [1.531239331168015227277372, 1.531239331168015227277373]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.046432995980228, 0.046432995980229] + i [0.807946458237173, 0.807946458237174]
+      u(sigma_0) in [1.537696260445610, 1.537696260445611]; U - u(sigma_0) in [-0.006456929277596, -0.006456929277595]; R_0 |sigma - sigma_0| <= 1.235; R_0 |U - u(sigma_0)| <= 1.938; R/R_0 in [1.010876762, 1.010876763]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [916.230992, 77725.317862], distance from the printed start 4.7e-7 (float)
+      U in [1.537043404629303378842324, 1.537043404629303378842325]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.050569396534551, 0.050569396534552] + i [0.810019503954599, 0.810019503954600]
+      u(sigma_0) in [1.537696260445610, 1.537696260445611]; U - u(sigma_0) in [-0.000652855816308, -0.000652855816307]; R_0 |sigma - sigma_0| <= 1.710; R_0 |U - u(sigma_0)| <= 1.959; R/R_0 in [1.001357363, 1.001357364]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [9179.644277, 779539.288364], distance from the printed start 4.7e-7 (float)
+      U in [1.537598577824757465473217, 1.537598577824757465473218]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.049966136241717, 0.049966136241718] + i [0.809973372730251, 0.809973372730252]
+      u(sigma_0) in [1.537696260445610, 1.537696260445611]; U - u(sigma_0) in [-0.000097682620854, -0.000097682620853]; R_0 |sigma - sigma_0| <= 1.293; R_0 |U - u(sigma_0)| <= 2.931; R/R_0 in [1.003182194, 1.003182195]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [91501.167932, 7772020.048516], distance from the printed start 3.5e-7 (float)
+      U in [1.537702754140711399393616, 1.537702754140711399393617]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.050005851114588, 0.050005851114589] + i [0.810002660585945, 0.810002660585946]
+      u(sigma_0) in [1.537696260445610, 1.537696260445611]; U - u(sigma_0) in [0.000006493695100, 0.000006493695101]; R_0 |sigma - sigma_0| <= 1.929; R_0 |U - u(sigma_0)| <= 1.949; R/R_0 in [0.999988880, 0.999988881]
+ target shape sigma_0 = 1.6 + 0.3 i
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [43.464431, 665.883879], distance from the printed start 4.7e-7 (float)
+      U in [-0.718249985215886765475790, -0.718249985215886765475789]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [1.580178602160757, 1.580178602160758] + i [0.323693106180224, 0.323693106180225]
+      u(sigma_0) in [-0.718159808749642, -0.718159808749641]; U - u(sigma_0) in [-0.000090176466246, -0.000090176466245]; R_0 |sigma - sigma_0| <= 9.268; R_0 |U - u(sigma_0)| <= 0.028; R/R_0 in [0.979702603, 0.979702604]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [435.014510, 6662.008002], distance from the printed start 2.7e-7 (float)
+      U in [-0.720262039613203724299885, -0.720262039613203724299884]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [1.593896861096260, 1.593896861096261] + i [0.304436733226629, 0.304436733226630]
+      u(sigma_0) in [-0.718159808749642, -0.718159808749641]; U - u(sigma_0) in [-0.002102230863563, -0.002102230863562]; R_0 |sigma - sigma_0| <= 22.637; R_0 |U - u(sigma_0)| <= 6.307; R/R_0 in [0.989075475, 0.989075476]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [4379.135727, 66664.701127], distance from the printed start 3.5e-7 (float)
+      U in [-0.718138608897792062085751, -0.718138608897792062085750]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [1.599649711971506, 1.599649711971507] + i [0.300481325726497, 0.300481325726498]
+      u(sigma_0) in [-0.718159808749642, -0.718159808749641]; U - u(sigma_0) in [0.000021199851849, 0.000021199851850]; R_0 |sigma - sigma_0| <= 17.859; R_0 |U - u(sigma_0)| <= 0.636; R/R_0 in [0.999678979, 0.999678980]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [43796.955650, 666668.313519], distance from the printed start 3.3e-7 (float)
+      U in [-0.718144071077789843312104, -0.718144071077789843312103]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [1.599990716735302, 1.599990716735303] + i [0.300036702733062, 0.300036702733063]
+      u(sigma_0) in [-0.718159808749642, -0.718159808749641]; U - u(sigma_0) in [0.000015737671851, 0.000015737671852]; R_0 |sigma - sigma_0| <= 11.358; R_0 |U - u(sigma_0)| <= 4.722; R/R_0 in [1.000026655, 1.000026656]
+ target shape sigma_0 = 0.3 + 1.7 i
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [41.732418, 518.935161], distance from the printed start 4.7e-7 (float)
+      U in [0.630684460310911102857077, 0.630684460310911102857078]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.328562132519825, 0.328562132519826] + i [1.696869072822197, 1.696869072822198]
+      u(sigma_0) in [0.642764122225155, 0.642764122225156]; U - u(sigma_0) in [-0.012079661914245, -0.012079661914244]; R_0 |sigma - sigma_0| <= 8.620; R_0 |U - u(sigma_0)| <= 3.624; R/R_0 in [1.026764381, 1.026764382]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [410.241640, 5178.887349], distance from the printed start 3.7e-7 (float)
+      U in [0.639489095571142673541551, 0.639489095571142673541552]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.299943407437566, 0.299943407437567] + i [1.704743319244316, 1.704743319244317]
+      u(sigma_0) in [0.642764122225155, 0.642764122225156]; U - u(sigma_0) in [-0.003275026654014, -0.003275026654013]; R_0 |sigma - sigma_0| <= 14.231; R_0 |U - u(sigma_0)| <= 9.826; R/R_0 in [1.012695503, 1.012695504]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [4059.630240, 51717.296008], distance from the printed start 4.4e-7 (float)
+      U in [0.643245975468022964002908, 0.643245975468022964002909]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.300191973587232, 0.300191973587233] + i [1.699178248073752, 1.699178248073753]
+      u(sigma_0) in [0.642764122225155, 0.642764122225156]; U - u(sigma_0) in [0.000481853242867, 0.000481853242868]; R_0 |sigma - sigma_0| <= 25.317; R_0 |U - u(sigma_0)| <= 14.456; R/R_0 in [0.998084240, 0.998084241]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [40656.072472, 517247.950214], distance from the printed start 4.4e-7 (float)
+      U in [0.642713005668370271873697, 0.642713005668370271873698]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.299982499656489, 0.299982499656490] + i [1.700085224062572, 1.700085224062573]
+      u(sigma_0) in [0.642764122225155, 0.642764122225156]; U - u(sigma_0) in [-0.000051116556786, -0.000051116556785]; R_0 |sigma - sigma_0| <= 26.101; R_0 |U - u(sigma_0)| <= 15.335; R/R_0 in [1.000200328, 1.000200329]
+ target shape sigma_0 = 0.1 + 0.35 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [35.991093, 89.494306], distance from the printed start 4.5e-7 (float)
+      U in [0.096535245378274815185821, 0.096535245378274815185822]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.045689410817176, 0.045689410817177] + i [0.224361350344173, 0.224361350344174]
+      u(sigma_0) in [0.224831273712614, 0.224831273712615]; U - u(sigma_0) in [-0.128296028334341, -0.128296028334340]; R_0 |sigma - sigma_0| <= 4.107; R_0 |U - u(sigma_0)| <= 3.849; R/R_0 in [1.800932203, 1.800932204]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [164.213069, 695.368440], distance from the printed start 2.9e-7 (float)
+      U in [0.224699776828955878020534, 0.224699776828955878020535]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.099842967886123, 0.099842967886124] + i [0.349858791399619, 0.349858791399620]
+      u(sigma_0) in [0.224831273712614, 0.224831273712615]; U - u(sigma_0) in [-0.000131496883659, -0.000131496883658]; R_0 |sigma - sigma_0| <= 0.064; R_0 |U - u(sigma_0)| <= 0.040; R/R_0 in [1.002842306, 1.002842307]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [1641.900802, 6941.994469], distance from the printed start 4.4e-7 (float)
+      U in [0.224117544739301358397567, 0.224117544739301358397568]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.100157418667821, 0.100157418667822] + i [0.349539113122408, 0.349539113122409]
+      u(sigma_0) in [0.224831273712614, 0.224831273712615]; U - u(sigma_0) in [-0.000713728973314, -0.000713728973313]; R_0 |sigma - sigma_0| <= 1.462; R_0 |U - u(sigma_0)| <= 2.142; R/R_0 in [1.002264043, 1.002264044]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [16374.928106, 69370.681163], distance from the printed start 4.4e-7 (float)
+      U in [0.224787025742516402283041, 0.224787025742516402283042]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.099999968169866, 0.099999968169867] + i [0.349968477526941, 0.349968477526942]
+      u(sigma_0) in [0.224831273712614, 0.224831273712615]; U - u(sigma_0) in [-0.000044247970099, -0.000044247970098]; R_0 |sigma - sigma_0| <= 0.946; R_0 |U - u(sigma_0)| <= 1.328; R/R_0 in [1.000188732, 1.000188733]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [163708.905416, 693642.405594], distance from the printed start 4.5e-7 (float)
+      U in [0.224834911765739392741455, 0.224834911765739392741456]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [0.100000962430408, 0.100000962430409] + i [0.350002882422529, 0.350002882422530]
+      u(sigma_0) in [0.224831273712614, 0.224831273712615]; U - u(sigma_0) in [0.000003638053124, 0.000003638053125]; R_0 |sigma - sigma_0| <= 0.912; R_0 |U - u(sigma_0)| <= 1.092; R/R_0 in [0.999992915, 0.999992916]
+ target shape sigma_0 = 2.5 + 1 i
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [22.363047, 91.782998], distance from the printed start 3.5e-7 (float)
+      U in [-0.201679414317020352534817, -0.201679414317020352534816]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [2.504736238874645, 2.504736238874646] + i [0.981471837059581, 0.981471837059582]
+      u(sigma_0) in [-0.198603310279425, -0.198603310279424]; U - u(sigma_0) in [-0.003076104037596, -0.003076104037595]; R_0 |sigma - sigma_0| <= 5.738; R_0 |U - u(sigma_0)| <= 0.923; R/R_0 in [0.987437628, 0.987437629]
+  R_0 = 3e3: CERTIFIED here, s = +1, t in [216.325450, 914.084310], distance from the printed start 4.4e-7 (float)
+      U in [-0.207181859934976333555238, -0.207181859934976333555237]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [2.425379213713987, 2.425379213713988] + i [0.987950019361277, 0.987950019361278]
+      u(sigma_0) in [-0.198603310279425, -0.198603310279424]; U - u(sigma_0) in [-0.008578549655552, -0.008578549655551]; R_0 |sigma - sigma_0| <= 226.763; R_0 |U - u(sigma_0)| <= 25.736; R/R_0 in [0.916446042, 0.916446043]
+  R_0 = 3e4: CERTIFIED here, s = +1, t in [2275.184423, 9243.544892], distance from the printed start 3.3e-7 (float)
+      U in [-0.197823999528097752486309, -0.197823999528097752486308]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [2.508074022248231, 2.508074022248232] + i [1.000639108290910, 1.000639108290911]
+      u(sigma_0) in [-0.198603310279425, -0.198603310279424]; U - u(sigma_0) in [0.000779310751327, 0.000779310751328]; R_0 |sigma - sigma_0| <= 242.979; R_0 |U - u(sigma_0)| <= 23.380; R/R_0 in [1.009261342, 1.009261343]
+  R_0 = 3e5: CERTIFIED here, s = +1, t in [22647.077842, 92315.346122], distance from the printed start 4.9e-7 (float)
+      U in [-0.198572321457011816262081, -0.198572321457011816262080]  agrees with actlevel: true
+      Proposition 3: sum formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; shape formula minus U in [-0.000000000000000000000000000001, 0.000000000000000000000000000001]; both contain 0: true
+      sigma in [2.500448552403650, 2.500448552403651] + i [0.999969688038154, 0.999969688038155]
+      u(sigma_0) in [-0.198603310279425, -0.198603310279424]; U - u(sigma_0) in [0.000030988822413, 0.000030988822414]; R_0 |sigma - sigma_0| <= 134.873; R_0 |U - u(sigma_0)| <= 9.297; R/R_0 in [1.000478406, 1.000478407]
+
+--- section D of actlevel ---
+ target shape sigma_0 = 0.5 + 0.2 i
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [7.047089, 21.995297], distance from the printed start 4.6e-7 (float)
+      U in [-0.009455583770335496096787, -0.009455583770335496096786]  agrees with actlevel: true
+      sigma in [0.572574538381169, 0.572574538381170] + i [0.281603976636357, 0.281603976636358]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 1.093; R/R_0 in [1.267505493, 1.267505494]
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [80.652346, 202.781774], distance from the printed start 3.2e-7 (float)
+      U in [-0.000686895114320262892321, -0.000686895114320262892320]  agrees with actlevel: true
+      sigma in [0.444672980267516, 0.444672980267517] + i [0.160794549308282, 0.160794549308283]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 6.781; R/R_0 in [1.374422115, 1.374422116]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [661.230238, 1857.660358], distance from the printed start 4.6e-7 (float)
+      U in [-0.000095516289362318005148, -0.000095516289362318005147]  agrees with actlevel: true
+      sigma in [0.500268182469956, 0.500268182469957] + i [0.201456097268669, 0.201456097268670]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 1.481; R/R_0 in [1.001853613, 1.001853614]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [6595.302060, 18554.830948], distance from the printed start 3.1e-7 (float)
+      U in [-0.000009611665708489950544, -0.000009611665708489950543]  agrees with actlevel: true
+      sigma in [0.500586818644593, 0.500586818644594] + i [0.200392231292891, 0.200392231292892]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 7.059; R/R_0 in [0.996938637, 0.996938638]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [66104.734789, 185720.362276], distance from the printed start 3.8e-7 (float)
+      U in [-0.000000957486699722054075, -0.000000957486699722054074]  agrees with actlevel: true
+      sigma in [0.499890717011940, 0.499890717011941] + i [0.199919195475914, 0.199919195475915]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 13.592; R/R_0 in [1.000535054, 1.000535055]
+ target shape sigma_0 = 0.2 + 0.6 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [60.332401, 221.209508], distance from the printed start 4.0e-7 (float)
+      U in [0.001450374517647001793205, 0.001450374517647001793206]  agrees with actlevel: true
+      sigma in [0.220791984071437, 0.220791984071438] + i [0.614338510327028, 0.614338510327029]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 2.526; R/R_0 in [0.966360659, 0.966360660]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [641.247680, 2259.722035], distance from the printed start 4.1e-7 (float)
+      U in [0.000134029922368704251759, 0.000134029922368704251760]  agrees with actlevel: true
+      sigma in [0.191056501839615, 0.191056501839616] + i [0.588221053872324, 0.588221053872325]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 14.790; R/R_0 in [1.052236091, 1.052236092]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [6192.524745, 22350.325268], distance from the printed start 4.7e-7 (float)
+      U in [0.000014130591942543919279, 0.000014130591942543919280]  agrees with actlevel: true
+      sigma in [0.200387673746776, 0.200387673746777] + i [0.600528350736737, 0.600528350736738]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 6.554; R/R_0 in [0.997739407, 0.997739408]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [62026.630075, 223615.035999], distance from the printed start 4.8e-7 (float)
+      U in [0.000001409568685415316573, 0.000001409568685415316574]  agrees with actlevel: true
+      sigma in [0.199939575587388, 0.199939575587389] + i [0.599935663028177, 0.599935663028178]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 8.827; R/R_0 in [1.000210234, 1.000210235]
+ target shape sigma_0 = 0.85 + 0.05 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [53.495999, 628.043112], distance from the printed start 3.9e-7 (float)
+      U in [-0.003117155098255936070311, -0.003117155098255936070310]  agrees with actlevel: true
+      sigma in [0.851096180523414, 0.851096180523415] + i [0.052043059414852, 0.052043059414853]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 0.232; R/R_0 in [0.981394756, 0.981394757]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [543.182136, 6326.525075], distance from the printed start 2.1e-7 (float)
+      U in [-0.000306544933548036303025, -0.000306544933548036303024]  agrees with actlevel: true
+      sigma in [0.848494691879971, 0.848494691879972] + i [0.047443875708969, 0.047443875708970]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 2.967; R/R_0 in [1.008819280, 1.008819281]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [5405.843918, 63245.356128], distance from the printed start 3.5e-7 (float)
+      U in [-0.000030827203170632004796, -0.000030827203170632004795]  agrees with actlevel: true
+      sigma in [0.849995239995702, 0.849995239995703] + i [0.050210298688208, 0.050210298688209]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 2.104; R/R_0 in [1.000893847, 1.000893848]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [54029.278574, 632449.544464], distance from the printed start 4.2e-7 (float)
+      U in [-0.000003084804279349023349, -0.000003084804279349023348]  agrees with actlevel: true
+      sigma in [0.850009223413916, 0.850009223413917] + i [0.049988131751875, 0.049988131751876]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 1.504; R/R_0 in [0.999822923, 0.999822924]
+ target shape sigma_0 = 0.05 + 0.81 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [46.145688, 495.540137], distance from the printed start 4.5e-7 (float)
+      U in [0.003544001590556650421231, 0.003544001590556650421232]  agrees with actlevel: true
+      sigma in [0.022821185349736, 0.022821185349737] + i [0.831013153644410, 0.831013153644411]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 3.436; R/R_0 in [0.714023748, 0.714023749]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [546.761942, 5080.363009], distance from the printed start 4.8e-7 (float)
+      U in [0.000287263708323765172265, 0.000287263708323765172266]  agrees with actlevel: true
+      sigma in [0.049313251840587, 0.049313251840588] + i [0.811326110339997, 0.811326110339998]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 1.494; R/R_0 in [0.981548197, 0.981548198]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [5514.694573, 50889.001448], distance from the printed start 3.5e-7 (float)
+      U in [0.000028422601491416841568, 0.000028422601491416841569]  agrees with actlevel: true
+      sigma in [0.049816645619707, 0.049816645619708] + i [0.810189176939485, 0.810189176939486]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 2.635; R/R_0 in [0.997285830, 0.997285831]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [55232.266993, 508994.770191], distance from the printed start 4.7e-7 (float)
+      U in [0.000002836702673645855872, 0.000002836702673645855873]  agrees with actlevel: true
+      sigma in [0.050028726663319, 0.050028726663320] + i [0.809994052126894, 0.809994052126895]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 2.934; R/R_0 in [1.000165111, 1.000165112]
+ target shape sigma_0 = 1.6 + 0.3 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [42.700912, 155.974903], distance from the printed start 4.8e-7 (float)
+      U in [-0.002236636387907284748714, -0.002236636387907284748713]  agrees with actlevel: true
+      sigma in [1.726053053352204, 1.726053053352205] + i [0.179541295622538, 0.179541295622539]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 17.436; R/R_0 in [1.360888914, 1.360888915]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [374.998760, 1481.195799], distance from the printed start 4.1e-7 (float)
+      U in [-0.000267452654653422725245, -0.000267452654653422725244]  agrees with actlevel: true
+      sigma in [1.587422978233534, 1.587422978233535] + i [0.299668358336004, 0.299668358336005]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 12.582; R/R_0 in [0.954072275, 0.954072276]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [3820.861401, 14904.747792], distance from the printed start 5.0e-7 (float)
+      U in [-0.000025995502359486599654, -0.000025995502359486599653]  agrees with actlevel: true
+      sigma in [1.600733467595084, 1.600733467595085] + i [0.299154748369715, 0.299154748369716]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 11.192; R/R_0 in [1.000513210, 1.000513211]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [38205.202298, 149066.072615], distance from the printed start 4.8e-7 (float)
+      U in [-0.000002599824047512227011, -0.000002599824047512227010]  agrees with actlevel: true
+      sigma in [1.599978134153119, 1.599978134153120] + i [0.299969615401135, 0.299969615401136]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 3.744; R/R_0 in [0.999832418, 0.999832419]
+ target shape sigma_0 = 0.3 + 1.7 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [44.286247, 138.325289], distance from the printed start 3.9e-7 (float)
+      U in [0.001829742169781138420905, 0.001829742169781138420906]  agrees with actlevel: true
+      sigma in [0.278715310859297, 0.278715310859298] + i [1.885175650951106, 1.885175650951107]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 18.640; R/R_0 in [1.647844946, 1.647844947]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [370.408402, 1318.878243], distance from the printed start 4.2e-7 (float)
+      U in [0.000248305367219985613068, 0.000248305367219985613069]  agrees with actlevel: true
+      sigma in [0.298132957933663, 0.298132957933664] + i [1.703217333195663, 1.703217333195664]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 3.720; R/R_0 in [1.014785499, 1.014785500]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [3675.712582, 13125.330406], distance from the printed start 5.0e-7 (float)
+      U in [0.000025086122689870527967, 0.000025086122689870527968]  agrees with actlevel: true
+      sigma in [0.298246904022794, 0.298246904022795] + i [1.699747804550221, 1.699747804550222]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 17.712; R/R_0 in [0.996775998, 0.996775999]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [36826.079994, 131324.892947], distance from the printed start 3.6e-7 (float)
+      U in [0.000002500203378832760821, 0.000002500203378832760822]  agrees with actlevel: true
+      sigma in [0.299993420207042, 0.299993420207043] + i [1.700339505933314, 1.700339505933315]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 33.957; R/R_0 in [1.001094313, 1.001094314]
+ target shape sigma_0 = 0.1 + 0.35 i
+  R_0 = 1e4: CERTIFIED here, s = +1, t in [63.521773, 136.016003], distance from the printed start 4.9e-7 (float)
+      U in [0.000687940418759221398406, 0.000687940418759221398407]  agrees with actlevel: true
+      sigma in [0.103411403715146, 0.103411403715147] + i [0.367795243245032, 0.367795243245033]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 1.812; R/R_0 in [0.759211513, 0.759211514]
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [752.449590, 1534.923426], distance from the printed start 3.2e-7 (float)
+      U in [0.000052504090869140540946, 0.000052504090869140540947]  agrees with actlevel: true
+      sigma in [0.096165060416573, 0.096165060416574] + i [0.345671797695803, 0.345671797695804]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 5.783; R/R_0 in [1.030493771, 1.030493772]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [7422.032034, 15241.681463], distance from the printed start 4.9e-7 (float)
+      U in [0.000005381115286244151217, 0.000005381115286244151218]  agrees with actlevel: true
+      sigma in [0.099515787631931, 0.099515787631932] + i [0.348914100474900, 0.348914100474901]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 11.890; R/R_0 in [1.007793536, 1.007793537]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [73848.325802, 152033.368886], distance from the printed start 3.9e-7 (float)
+      U in [0.000000543606854348150636, 0.000000543606854348150637]  agrees with actlevel: true
+      sigma in [0.100049509745569, 0.100049509745570] + i [0.350075184572769, 0.350075184572770]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 9.003; R/R_0 in [0.999483770, 0.999483771]
+ target shape sigma_0 = 2.5 + 1 i
+  R_0 = 1e6: CERTIFIED here, s = +1, t in [281.239474, 557.999039], distance from the printed start 4.1e-7 (float)
+      U in [-0.000121501166973261139049, -0.000121501166973261139048]  agrees with actlevel: true
+      sigma in [2.564804720723144, 2.564804720723145] + i [1.022267806711798, 1.022267806711799]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 68.524; R/R_0 in [1.087791621, 1.087791622]
+  R_0 = 1e8: CERTIFIED here, s = +1, t in [2760.712958, 5563.322417], distance from the printed start 3.7e-7 (float)
+      U in [-0.000012813855856160411134, -0.000012813855856160411133]  agrees with actlevel: true
+      sigma in [2.506423541193233, 2.506423541193234] + i [1.003024830797069, 1.003024830797070]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 71.002; R/R_0 in [1.013745451, 1.013745452]
+  R_0 = 1e10: CERTIFIED here, s = +1, t in [27481.271467, 55479.454749], distance from the printed start 4.1e-7 (float)
+      U in [-0.000001292835039599301728, -0.000001292835039599301727]  agrees with actlevel: true
+      sigma in [2.500724113910817, 2.500724113910818] + i [1.000087606857353, 1.000087606857354]
+      |U| <= 1/t_min: true; closed form of 3.4 minus U contains 0: true; sqrt(R_0) |sigma - sigma_0| <= 72.940; R/R_0 in [1.001062951, 1.001062952]
+
+--- section E of actlevel ---
+ target shape sigma_0 = 0.5 + 0.2 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [17.143797, 1182.106903], distance from the printed start 3.3e-7 (float)
+      U in [-21.895418679082299265511853, -21.895418679082299265511852]  agrees with actlevel: true
+      sigma in [0.515701358133962, 0.515701358133963] + i [0.218827290660189, 0.218827290660190]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-2.254826830431, -2.254826830430]; R_0^2 |sigma - sigma_0| <= 2.452; R/R_0 in [0.971046573, 0.971046574]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [173.341743, 10706.593488], distance from the printed start 2.6e-7 (float)
+      U in [-65.019815132807337960285897, -65.019815132807337960285896]  agrees with actlevel: true
+      sigma in [0.498600306207795, 0.498600306207796] + i [0.198405061239867, 0.198405061239868]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-2.161106258865, -2.161106258864]; R_0^2 |sigma - sigma_0| <= 1.910; R/R_0 in [1.002878577, 1.002878578]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [1908.846601, 118910.669311], distance from the printed start 3.9e-7 (float)
+      U in [-216.945547789886465038577575, -216.945547789886465038577574]  agrees with actlevel: true
+      sigma in [0.499846449223634, 0.499846449223635] + i [0.199799664849099, 0.199799664849100]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-2.168863920363, -2.168863920362]; R_0^2 |sigma - sigma_0| <= 2.525; R/R_0 in [1.000272749, 1.000272750]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [17164.487543, 1070159.858575], distance from the printed start 4.2e-7 (float)
+      U in [-650.881102192967608754146804, -650.881102192967608754146803]  agrees with actlevel: true
+      sigma in [0.499981836881234, 0.499981836881235] + i [0.199982877515684, 0.199982877515685]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-2.169513674474, -2.169513674473]; R_0^2 |sigma - sigma_0| <= 2.247; R/R_0 in [1.000041483, 1.000041484]
+ target shape sigma_0 = 0.2 + 0.6 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [16.121574, 2495.389990], distance from the printed start 4.0e-7 (float)
+      U in [37.885769278971827140771145, 37.885769278971827140771146]  agrees with actlevel: true
+      sigma in [0.190149167288801, 0.190149167288802] + i [0.588280840042394, 0.588280840042395]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [3.687544524823, 3.687544524824]; R_0^2 |sigma - sigma_0| <= 1.531; R/R_0 in [1.027398286, 1.027398287]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [132.601821, 22498.191796], distance from the printed start 5.0e-7 (float)
+      U in [114.888649516420854622299461, 114.888649516420854622299462]  agrees with actlevel: true
+      sigma in [0.201196948427809, 0.201196948427810] + i [0.600801036127237, 0.600801036127238]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [3.832841340425, 3.832841340426]; R_0^2 |sigma - sigma_0| <= 1.297; R/R_0 in [0.999159973, 0.999159974]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [1479.527904, 250002.085857], distance from the printed start 4.0e-7 (float)
+      U in [382.902681259190422944537098, 382.902681259190422944537099]  agrees with actlevel: true
+      sigma in [0.199971080953192, 0.199971080953193] + i [0.599975216618910, 0.599975216618911]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [3.828852697202, 3.828852697203]; R_0^2 |sigma - sigma_0| <= 0.381; R/R_0 in [1.000045474, 1.000045475]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [13313.014510, 2249998.766615], distance from the printed start 5.0e-7 (float)
+      U in [1148.719948552551928291994311, 1148.719948552551928291994312]  agrees with actlevel: true
+      sigma in [0.200013667650556, 0.200013667650557] + i [0.600009043453811, 0.600009043453812]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [3.829101383092, 3.829101383093]; R_0^2 |sigma - sigma_0| <= 1.475; R/R_0 in [0.999990888, 0.999990889]
+ target shape sigma_0 = 0.85 + 0.05 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [9.589895, 153806.087353], distance from the printed start 4.6e-7 (float)
+      U in [-382.976907534249896231042837, -382.976907534249896231042836]  agrees with actlevel: true
+      sigma in [0.838613383528269, 0.838613383528270] + i [0.025548714366232, 0.025548714366233]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-36.576400829263, -36.576400829262]; R_0^2 |sigma - sigma_0| <= 2.698; R/R_0 in [1.047060123, 1.047060124]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [79.171526, 1463976.204417], distance from the printed start 3.1e-7 (float)
+      U in [-1183.413097084578421194747890, -1183.413097084578421194747889]  agrees with actlevel: true
+      sigma in [0.848328340451783, 0.848328340451784] + i [0.046202288224111, 0.046202288224112]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-38.906515464805, -38.906515464804]; R_0^2 |sigma - sigma_0| <= 3.735; R/R_0 in [1.013894530, 1.013894531]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [889.206581, 16678997.929825], distance from the printed start 2.9e-7 (float)
+      U in [-3995.002656939251660678620031, -3995.002656939251660678620030]  agrees with actlevel: true
+      sigma in [0.849914819363591, 0.849914819363592] + i [0.049798329838601, 0.049798329838602]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-39.119894897104, -39.119894897103]; R_0^2 |sigma - sigma_0| <= 2.190; R/R_0 in [1.021220191, 1.021220192]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [7673.343355, 143999999.307571], distance from the printed start 4.9e-7 (float)
+      U in [-11738.573846296421611351546831, -11738.573846296421611351546830]  agrees with actlevel: true
+      sigma in [0.849991458859208, 0.849991458859209] + i [0.049990209522197, 0.049990209522198]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-39.126101391966, -39.126101391965]; R_0^2 |sigma - sigma_0| <= 1.170; R/R_0 in [1.000063336, 1.000063337]
+ target shape sigma_0 = 0.05 + 0.81 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [9.620291, 66960.350507], distance from the printed start 4.9e-7 (float)
+      U in [249.573947394577174411772791, 249.573947394577174411772792]  agrees with actlevel: true
+      sigma in [0.044108757853683, 0.044108757853684] + i [0.807076875537569, 0.807076875537570]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [24.625962084661, 24.625962084662]; R_0^2 |sigma - sigma_0| <= 0.658; R/R_0 in [1.013458668, 1.013458669]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [86.217788, 614937.030661], distance from the printed start 4.8e-7 (float)
+      U in [756.618540114140584233197804, 756.618540114140584233197805]  agrees with actlevel: true
+      sigma in [0.050969520279390, 0.050969520279391] + i [0.809705310890273, 0.809705310890274]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [24.860991942370, 24.860991942371]; R_0^2 |sigma - sigma_0| <= 0.912; R/R_0 in [1.014465475, 1.014465476]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [936.012725, 6751920.458664], distance from the printed start 4.5e-7 (float)
+      U in [2507.646409873489033212897390, 2507.646409873489033212897391]  agrees with actlevel: true
+      sigma in [0.049955262702575, 0.049955262702576] + i [0.809983582388798, 0.809983582388799]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [25.000313376123, 25.000313376124]; R_0^2 |sigma - sigma_0| <= 0.477; R/R_0 in [1.003045990, 1.003045991]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [8676.325729, 62598429.127697], distance from the printed start 4.9e-7 (float)
+      U in [7635.469434680754978574281640, 7635.469434680754978574281641]  agrees with actlevel: true
+      sigma in [0.049981001370266, 0.049981001370267] + i [0.809998221522763, 0.809998221522764]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [25.002330333413, 25.002330333414]; R_0^2 |sigma - sigma_0| <= 1.718; R/R_0 in [1.017967703, 1.017967704]
+ target shape sigma_0 = 1.6 + 0.3 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [3.726712, 575.689824], distance from the printed start 5.0e-7 (float)
+      U in [-18.703735074497861647240766, -18.703735074497861647240765]  agrees with actlevel: true
+      sigma in [1.755803433334505, 1.755803433334506] + i [0.208030676633117, 0.208030676633118]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-1.268531217899, -1.268531217898]; R_0^2 |sigma - sigma_0| <= 18.093; R/R_0 in [1.474440266, 1.474440267]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [19.288831, 4430.403217], distance from the printed start 3.3e-7 (float)
+      U in [-54.089349199111095274979723, -54.089349199111095274979722]  agrees with actlevel: true
+      sigma in [1.615817900938697, 1.615817900938698] + i [0.278138376193356, 0.278138376193357]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-1.779759088119, -1.779759088118]; R_0^2 |sigma - sigma_0| <= 24.286; R/R_0 in [1.013046270, 1.013046271]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [212.677040, 49378.951047], distance from the printed start 4.5e-7 (float)
+      U in [-180.535249989348128015164128, -180.535249989348128015164127]  agrees with actlevel: true
+      sigma in [1.599534952446610, 1.599534952446611] + i [0.299912873106408, 0.299912873106409]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-1.807872435843, -1.807872435842]; R_0^2 |sigma - sigma_0| <= 4.732; R/R_0 in [0.998606131, 0.998606132]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [1919.129314, 444444.219077], distance from the printed start 3.6e-7 (float)
+      U in [-541.484989073666394188896661, -541.484989073666394188896660]  agrees with actlevel: true
+      sigma in [1.600195804024850, 1.600195804024851] + i [0.299924827460671, 0.299924827460672]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-1.804189032198, -1.804189032197]; R_0^2 |sigma - sigma_0| <= 18.877; R/R_0 in [1.000421758, 1.000421759]
+  R_0 = 1e3: CERTIFIED here, s = +1, t in [21310.832209, 4938268.108627], distance from the printed start 3.3e-7 (float)
+      U in [-1805.049736741278226003406885, -1805.049736741278226003406884]  agrees with actlevel: true
+      sigma in [1.599978087286455, 1.599978087286456] + i [0.300016788483050, 0.300016788483051]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-1.805115445750, -1.805115445749]; R_0^2 |sigma - sigma_0| <= 27.605; R/R_0 in [0.999963598, 0.999963599]
+ target shape sigma_0 = 0.3 + 1.7 i
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [18.263981, 2669.528665], distance from the printed start 1.9e-7 (float)
+      U in [39.897676785935407273097932, 39.897676785935407273097933]  agrees with actlevel: true
+      sigma in [0.260446461365269, 0.260446461365270] + i [1.750769756751085, 1.750769756751086]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.222828340301, 1.222828340302]; R_0^2 |sigma - sigma_0| <= 57.923; R/R_0 in [1.087579111, 1.087579112]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [184.188174, 29727.433455], distance from the printed start 1.0e-7 (float)
+      U in [134.508394054553197291767493, 134.508394054553197291767494]  agrees with actlevel: true
+      sigma in [0.298413834993004, 0.298413834993005] + i [1.701826727006323, 1.701826727006324]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.341336186493, 1.341336186494]; R_0^2 |sigma - sigma_0| <= 24.193; R/R_0 in [1.002794045, 1.002794046]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [1651.910180, 267537.168862], distance from the printed start 4.2e-7 (float)
+      U in [403.654621951090003311037679, 403.654621951090003311037680]  agrees with actlevel: true
+      sigma in [0.299714393540132, 0.299714393540133] + i [1.700065288462857, 1.700065288462858]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.345704439627, 1.345704439628]; R_0^2 |sigma - sigma_0| <= 26.368; R/R_0 in [0.999859528, 0.999859529]
+  R_0 = 1e3: CERTIFIED here, s = +1, t in [18360.192149, 2972650.797475], distance from the printed start 4.7e-7 (float)
+      U in [1345.442705060038067063223404, 1345.442705060038067063223405]  agrees with actlevel: true
+      sigma in [0.300017826139292, 0.300017826139293] + i [1.699983097207209, 1.699983097207210]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.345472969903, 1.345472969904]; R_0^2 |sigma - sigma_0| <= 24.566; R/R_0 in [0.999977506, 0.999977507]
+ target shape sigma_0 = 0.1 + 0.35 i
+  R_0 = 1e1: CERTIFIED here, s = +1, t in [27.316727, 527.075751], distance from the printed start 4.5e-7 (float)
+      U in [10.523538644739388264481282, 10.523538644739388264481283]  agrees with actlevel: true
+      sigma in [0.107835362884917, 0.107835362884918] + i [0.358689576979877, 0.358689576979878]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.083876674530, 1.083876674531]; R_0^2 |sigma - sigma_0| <= 1.171; R/R_0 in [0.970916608, 0.970916609]
+  R_0 = 3e1: CERTIFIED here, s = +1, t in [272.007103, 4818.113713], distance from the printed start 4.5e-7 (float)
+      U in [30.946308659611975708218448, 30.946308659611975708218449]  agrees with actlevel: true
+      sigma in [0.098096234524035, 0.098096234524036] + i [0.348355605456456, 0.348355605456457]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.026637712668, 1.026637712669]; R_0^2 |sigma - sigma_0| <= 2.265; R/R_0 in [1.004778617, 1.004778618]
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [2974.704286, 53457.183543], distance from the printed start 3.1e-7 (float)
+      U in [103.529517691363688382061585, 103.529517691363688382061586]  agrees with actlevel: true
+      sigma in [0.100131679961322, 0.100131679961323] + i [0.350125165284383, 0.350125165284384]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.035647533779, 1.035647533780]; R_0^2 |sigma - sigma_0| <= 1.817; R/R_0 in [0.999659771, 0.999659772]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [26801.488308, 481141.986050], distance from the printed start 4.9e-7 (float)
+      U in [310.496827516571126301640901, 310.496827516571126301640902]  agrees with actlevel: true
+      sigma in [0.099998964132076, 0.099998964132077] + i [0.349999558987869, 0.349999558987870]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [1.034985009056, 1.034985009057]; R_0^2 |sigma - sigma_0| <= 0.102; R/R_0 in [1.000004266, 1.000004267]
+ target shape sigma_0 = 2.5 + 1 i
+  R_0 = 1e2: CERTIFIED here, s = +1, t in [57.147431, 949.671571], distance from the printed start 4.1e-7 (float)
+      U in [-12.556815761703396313301549, -12.556815761703396313301548]  agrees with actlevel: true
+      sigma in [2.494796185896744, 2.494796185896745] + i [1.004617530751550, 1.004617530751551]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-0.125619155366, -0.125619155365]; R_0^2 |sigma - sigma_0| <= 69.572; R/R_0 in [0.999594028, 0.999594029]
+  R_0 = 3e2: CERTIFIED here, s = +1, t in [508.052034, 8513.142712], distance from the printed start 4.5e-7 (float)
+      U in [-37.748222376131778371016407, -37.748222376131778371016406]  agrees with actlevel: true
+      sigma in [2.488510718199064, 2.488510718199065] + i [1.001050870757790, 1.001050870757791]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-0.127144317225, -0.127144317224]; R_0^2 |sigma - sigma_0| <= 1038.352; R/R_0 in [0.989642405, 0.989642406]
+  R_0 = 1e3: CERTIFIED here, s = +1, t in [5700.890914, 94683.670658], distance from the printed start 4.6e-7 (float)
+      U in [-125.583235317891433635184910, -125.583235317891433635184909]  agrees with actlevel: true
+      sigma in [2.501108953221648, 2.501108953221649] + i [0.999882065714232, 0.999882065714233]
+      closed form R kappa(sigma) of 3.4(iv) minus U contains 0: true (difference in [-0.00000000000000000001, 0.00000000000000000001]); kappa in [-0.125457823017, -0.125457823016]; R_0^2 |sigma - sigma_0| <= 1115.207; R/R_0 in [1.000999637, 1.000999638]
+
+SUMMARY (actlevel lines): certified here and action agrees: 149; certified here, action does NOT agree: 0; undecided here: 0
+
+=== T. Certified resonant logarithmic spirals of results/spiral/spiralcert_2000.txt (22 boxes, 21 distinct pitches) ===
+Everything below is interval evaluation over the WHOLE certified box (pitch kappa, t1, t2, t3; t0 = 0).
+Labelling as in twist-maps 6: A = th0 - th2, B = th1 - th3, Delta = th0 + th2 - th1 - th3, corners 1 and 3 exchanged when s = -1.
+| kappa* | (a, b, k) | dist. of A/pi, B/pi, Delta/pi from a, b, k (upper bounds) | parity | mod 4 | kappa_0/kappa* - 1 | 2 Delta/((A^2-B^2) kappa*) - 1 | (E1),(E2),(E3) | sinh^2(kX) - sin^2 X < 0 for |
+| [0.0102532171901, 0.0102532171902] | (8, 14, -2) | 0.1432 0.0913 0.0393 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.0593, -0.0592] | [-0.0425, -0.0424] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0114167587084, 0.0114167587087] | (9, -5, 1) | 0.0587 0.1033 0.0186 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.0043, -0.0042] | [-0.0221, -0.0220] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | B |
+| [0.0130874369253, 0.0130874369254] | (0, 10, -2) | 0.1274 0.0019 0.0008 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.0272, -0.0271] | [-0.0270, -0.0269] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0160363822969, 0.0160363822972] | (7, -3, 1) | 0.0492 0.1120 0.0169 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.0076, -0.0075] | [-0.0238, -0.0237] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | B |
+| [0.0226950002082, 0.0226950002083] | (2, 8, -2) | 0.1737 0.0574 0.0297 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.0650, -0.0649] | [-0.0530, -0.0529] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0242634990226, 0.0242634990227] | (0, 16, -8) | 0.3172 0.0142 0.0119 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.1801, -0.1800] | [-0.1796, -0.1795] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0266086669620, 0.0266086669621] | (0, 22, -14) | 0.4000 0.0343 0.0326 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.3080, -0.3079] | [-0.3072, -0.3071] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0270571660361, 0.0270571660364] | (5, -1, 1) | 0.0257 0.1325 0.0104 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.0197, -0.0196] | [-0.0299, -0.0298] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | B |
+| [0.0309781177771, 0.0309781177772] | (2, 10, -4) | 0.2768 0.1061 0.0805 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.1438, -0.1437] | [-0.1312, -0.1311] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0347542138554, 0.0347542138555] | (2, 12, -6) | 0.3481 0.1635 0.1438 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.2150, -0.2149] | [-0.2030, -0.2029] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0353084709534, 0.0353084709535] | (2, -14, -8) | 0.3817 0.1468 0.1361 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.2488, -0.2487] | [-0.2573, -0.2572] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0377478894363, 0.0377478894364] | (2, 16, -10) | 0.4620 0.3781 0.3726 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.3308, -0.3307] | [-0.3178, -0.3177] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0383544664752, 0.0383544664753] | (0, 6, -2) | 0.2122 0.0104 0.0064 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.0779, -0.0778] | [-0.0765, -0.0764] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0454889246210, 0.0454889246211] | (1, 7, -3) | 0.2792 0.0510 0.0391 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.1254, -0.1253] | [-0.1355, -0.1354] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0486304029585, 0.0486304029586] | (0, 8, -4) | 0.3175 0.0284 0.0239 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.1819, -0.1818] | [-0.1796, -0.1795] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0524118473662, 0.0524118473664] | (0, 10, -6) | 0.3794 0.0533 0.0495 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.2713, -0.2712] | [-0.2684, -0.2683] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0540146893436, 0.0540146893437] | (0, 12, -8) | 0.4192 0.0880 0.0851 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.3453, -0.3452] | [-0.3418, -0.3417] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0547486881464, 0.0547486881465] | (0, 14, -10) | 0.4468 0.1379 0.1359 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.4068, -0.4067] | [-0.4025, -0.4024] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0551013610371, 0.0551013610372] | (0, 16, -12) | 0.4676 0.2143 0.2130 | a = b = k mod 2 | k+a-b = 0 mod 4: rule holds | [-0.4585, -0.4584] | [-0.4531, -0.4530] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.0552751193942, 0.0552751193943] | (1, 17, -13) | 0.4870 0.3626 0.3620 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.4802, -0.4801] | [-0.4891, -0.4890] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+| [0.1002746561179, 0.1002746561181] | (1, -3, -1) | 0.2791 0.1828 0.1371 | a = b = k mod 2 | k+a-b = 3 mod 4: rule holds | [-0.2065, -0.2064] | [-0.1306, -0.1305] | true true true, |cosh wA|^2 |cosh wB|^2 contains 1: true | A |
+
+SUMMARY (resonances): distinct certified pitches 21; every pitch < 1 (certified): true;
+  (E1), (E2), (E3) and |cosh wA|^2 |cosh wB|^2 = 1 are consistent with every certified box: true;
+  nearest-integer triple unambiguous and selection rule (a = b = k mod 2; k + a - b = 3 mod 4 for a odd, 0 mod 4 for a even) holds for all: true;
+  the leading-order value kappa_0 = 2k/(pi (a^2 - b^2)) is NOT inside any certified enclosure: kappa_0/kappa* - 1 ranges over [-0.4802, -0.0042] (certified).

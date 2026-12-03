@@ -1,0 +1,34 @@
+== validation on known exact answers ==
+U-shape: embedded true  identity true  (A1) true with equality true  arches 1   [expected: true true true true 1]
+staircase: embedded true  identity true  (A1) true  arches 2   [expected: true true true 2]
+loops k=0: embedded true  identity true  (A1) true   [expected: embedded true  identity true  (A1) true]
+loops k=1: embedded false  identity true  (A1) false   [expected: embedded false  identity true  (A1) false]
+loops k=2: embedded false  identity true  (A1) false   [expected: embedded false  identity true  (A1) false]
+loops k=3: embedded false  identity true  (A1) false   [expected: embedded false  identity true  (A1) false]
+v2(0,3,1,4) = 22 [expected 22]   v2(0,1,2,3) = 9 [expected 9]
+== embedded test polygons, every sub-arc between two vertices ==
+square spiral, 1 turns: sub-arcs 15  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 2  max arches 2
+square spiral, 1 turns, sheared (3,2): sub-arcs 15  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 2
+square spiral, 2 turns: sub-arcs 55  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 4  max arches 4
+square spiral, 2 turns, sheared (3,2): sub-arcs 55  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 4
+square spiral, 5 turns: sub-arcs 325  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 10  max arches 10
+square spiral, 5 turns, sheared (3,2): sub-arcs 325  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 10
+square spiral, 12 turns: sub-arcs 1830  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 24  max arches 24
+square spiral, 12 turns, sheared (3,2): sub-arcs 1830  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 24
+square spiral, 30 turns: sub-arcs 11325  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 60  max arches 60
+square spiral, 30 turns, sheared (3,2): sub-arcs 11325  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 60
+double spiral (in and out), 2 turns: sub-arcs 190  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 8  max arches 7
+double spiral, 2 turns, sheared (1,-2): sub-arcs 190  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 7
+double spiral (in and out), 6 turns: sub-arcs 1770  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 24  max arches 23
+double spiral, 6 turns, sheared (1,-2): sub-arcs 1770  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 23
+double spiral (in and out), 15 turns: sub-arcs 11175  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 60  max arches 59
+double spiral, 15 turns, sheared (1,-2): sub-arcs 11175  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 59
+comb, 3 teeth: sub-arcs 78  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 4  max arches 6
+comb, 3 teeth, sheared (2,1): sub-arcs 78  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 6
+comb, 10 teeth: sub-arcs 820  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 12  max arches 18
+comb, 10 teeth, sheared (2,1): sub-arcs 820  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 18
+comb, 40 teeth: sub-arcs 12880  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 52  max arches 78
+comb, 40 teeth, sheared (2,1): sub-arcs 12880  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 0  max arches 78
+random self-avoiding walks (8 step directions, lengths 5..44 edges): 3000 polygons, included in the total
+TOTAL: sub-arcs 1037728  identity failures 0  (A1) failures 0  (A2) failures 0  (A1) equalities 1248  max arches 78
+RESULT: no counterexample to Lemma A (identity, (A1), (A2)) in this exact search.

@@ -1,0 +1,39 @@
+% figure neck written by figmid (code/rust/src/bin/figmid.rs); certified numbers in neck.txt
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{2E8B57}\definecolor{pairC}{HTML}{D1342F}\definecolor{greyC}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[scale=0.42,line cap=round,line join=round]
+% the curve, first
+\draw[line width=1.1pt] (0.0000,2.0000) -- (7.0000,0.0000) -- (9.0000,4.0000) -- (12.6000,3.1000) -- (13.7000,-0.3000) -- (19.2000,1.6000) -- (24.3000,0.2000) -- (22.6000,4.3000) -- (25.0000,3.4000) -- (26.3000,5.3000) -- (24.9000,6.6000) -- (22.5000,5.6000) -- (24.0000,10.3000) -- (18.8000,8.3000) -- (13.9000,10.0000) -- (12.4000,6.9000) -- (9.0000,6.0000) -- (6.0000,10.0000) -- (1.0000,9.0000) -- cycle;
+% largest disc (outline only) and its radius
+\draw[discC,line width=0.8pt] (4.5992,4.9824) circle (4.1312);
+\draw[discC,line width=0.6pt] (4.5992,4.9824) -- (0.7171,3.5695);
+% largest inscribed square
+\draw[squareC,line width=1.1pt] (14.2073,-0.1248) -- (24.2903,0.2027) -- (23.9629,10.2857) -- (13.8798,9.9583) -- cycle;
+% pair that does not count
+\draw[greyC,dashed,line width=0.6pt] (22.5500,4.9500) circle (4.1312);
+\draw[greyC,line width=1.1pt] (22.6000,4.3000) -- (22.5000,5.6000);
+% admissible pair realising g_mid
+\draw[pairC,dashed,line width=0.7pt] (9.0000,5.0000) circle (4.1312);
+\draw[pairC,line width=1.1pt] (9.0000,4.0000) -- (9.0000,6.0000);
+% dots on top (radii given in pt, converted to picture units)
+\fill[discC] (4.5992,4.9824) circle (0.1088);
+\fill[greyC] (22.6000,4.3000) circle (0.1506) (22.5000,5.6000) circle (0.1506); \fill[greyC] (22.5500,4.9500) circle (0.1004);
+\fill[pairC] (9.0000,4.0000) circle (0.1506) (9.0000,6.0000) circle (0.1506); \fill[pairC] (9.0000,5.0000) circle (0.1088);
+% labels, in free space
+\node[pairC,font=\small,inner sep=0pt] at (9.8500,4.6522) {$a$};
+\node[pairC,font=\small,inner sep=0pt] at (9.4100,6.9899) {$b$};
+\node[pairC,font=\small,inner sep=0pt] at (7.9286,5.0000) {$m$};
+\node[greyC,font=\small,inner sep=0pt] at (21.5651,4.5773) {$a'$};
+\node[greyC,font=\small,inner sep=0pt] at (21.6500,6.2522) {$b'$};
+\node[discC,font=\small,inner sep=0pt] at (2.9634,3.5391) {$\rho$};
+\node[squareC,font=\small,inner sep=0pt] at (19.2812,-0.9605) {$S$};
+\node[anchor=north west,text width=11.01cm,font=\footnotesize,align=left] at (0.0000,-2.1986) {%
+\tikz[baseline=-0.6ex]{\draw[line width=1.1pt] (0,0)--(0.45,0);} The curve (a polygon with 19 vertices).\\
+\tikz[baseline=-0.6ex]{\draw[discC,line width=0.8pt] (0,0)--(0.45,0);} The largest disc inside the curve, radius $\rho\approx4.131$.\\
+\tikz[baseline=-0.6ex]{\draw[pairC,line width=1.1pt] (0,0)--(0.45,0);\fill[pairC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a,b$ with midpoint $m$. Both arcs from $a$ to $b$ leave the dashed disc of radius $\rho$ about $m$, so the pair counts: it is a neck, and $g=|a-b|\approx2.000$.\\
+\tikz[baseline=-0.6ex]{\draw[greyC,line width=1.1pt] (0,0)--(0.45,0);\fill[greyC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a',b'$ is closer ($|a'-b'|\approx1.30$), but the arc round the small chamber stays inside the dashed disc of radius $\rho$ about its midpoint, so it does not count.\\
+\tikz[baseline=-0.6ex]{\draw[squareC,line width=1.1pt] (0,0)--(0.45,0);} The largest inscribed square, side $S\approx10.088$. It lies in the other room: its corners only have to lie on the curve.};
+\end{tikzpicture}
+\end{document}

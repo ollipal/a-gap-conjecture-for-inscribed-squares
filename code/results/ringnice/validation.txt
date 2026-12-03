@@ -1,0 +1,115 @@
+VALIDATION 1: the paper's curve J_R, read as a spec; must reproduce ringarc's proof.txt
+  (expected: 29 pieces, 39661 cells, SIDE 537, DISTANCE 19269, LEMMA 445, 0 open)
+The curve: 29 pieces (25 segments, 2 inner arcs, 2 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 39661
+  closed by SIDE 537, by DISTANCE 19269, by the LEMMA 445
+  deepest subdivision 22
+  ok    cells left open: 0
+VALIDATION 1 PASSED (counts identical to the paper)
+VALIDATION 2: the same curve at R = 2.41 < 1 + sqrt2 without the lemma must leave cells open (Matschke)
+  cells 121113, left open 18043
+VALIDATION 2 PASSED
+VALIDATION 3: float estimator on J_R (R just above 1+sqrt2) must report < sqrt2, and on the unit circle split in 4 arcs ~ sqrt2
+  J_R: estimate 1.404138, cells 40625  [floating point]
+  unit circle: estimate 1.414430 (inscribed squares of side sqrt2 = 1.414214)  [floating point]
+VALIDATION 3 PASSED
+VALIDATION 4: the unit circle given as 6 arcs (2 flipped, all in a row) contains the square (1,0),(0,1),(-1,0),(0,-1)
+  of side sqrt2; the certifier must leave cells open and report NOT PROVED (expected)
+  exact witness: the four corners lie on the curve, consecutive distances^2 = 2: true
+The curve: 6 pieces (0 segments, 6 inner arcs, 0 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 10488
+  closed by SIDE 1458, by DISTANCE 1632, by the LEMMA 0
+  deepest subdivision 14
+  FAIL  cells left open: 2172
+
+NOT PROVED
+  float estimate of the largest side 1.414485 (sqrt2 = 1.414214)  [floating point]
+VALIDATION 4 PASSED (not certified, cells open, square found)
+VALIDATION 5: flip. (a) nice9 rotated by 180 degrees via 'flip' must have identical cover counts;
+  (b) nice9 with its first arc written flipped (t -> -1/t) must have the same points and still be PROVED
+  (a) pieces negated exactly: true; counts (20167, 376, 9567, 201, 0) / (20167, 376, 9567, 201, 0)
+The curve: 11 pieces (7 segments, 3 inner arcs, 1 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 20345
+  closed by SIDE 384, by DISTANCE 9644, by the LEMMA 205
+  deepest subdivision 21
+  ok    cells left open: 0
+  (b) same end points: true, proved: true
+VALIDATION 5 PASSED
+VALIDATION 6: splitting arcs at other points must not change the verdict
+The curve: 13 pieces (7 segments, 4 inner arcs, 2 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 20171
+  closed by SIDE 387, by DISTANCE 9587, by the LEMMA 196
+  deepest subdivision 21
+  ok    cells left open: 0
+  nice9 split differently (13 pieces): proved true, cells 20171
+The curve: 5 pieces (0 segments, 5 inner arcs, 0 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 8773
+  closed by SIDE 1218, by DISTANCE 1362, by the LEMMA 0
+  deepest subdivision 14
+  FAIL  cells left open: 1819
+
+NOT PROVED
+  circle split differently: proved false, open 1819
+VALIDATION 6 PASSED
+total time 570.84 s
+exit 0

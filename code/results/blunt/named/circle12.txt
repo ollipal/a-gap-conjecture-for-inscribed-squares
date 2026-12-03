@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon circle12: 12 corners
+rho in [0.948683298, 0.948692785] PROVED
+G = g_mid in [1.895469230, 1.897366596] (certified by gapmid / refined)   G/rho <= 2.000000
+corners with interior angle < 48.19 deg (tip pairs sharp): []
+levels: N = 68: certified graph loop; also with arc < L/2; c = 1.885714 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 68): height: d >= 0.171429 (exact lower bound), F >= 0.085714 (exact lower bound), forward arc length in [0.0292, 0.0749] L (float)
+graph loop with forward arc < L/2 on every cell (N = 68): height: d >= 0.171429 (exact lower bound), F >= 0.085714 (exact lower bound), forward arc length in [0.0292, 0.0749] L (float)
+QUESTION B: certified c = 1.885714284 (N = 68; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 0.993859
+  loop: height: d >= 1.885714 (exact lower bound), F >= 0.942857 (exact lower bound), forward arc length in [0.3978, 0.4854] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 1.341640786  (min(sqrt2 rho_lo, G_lo) = 1.341640786)
+ROW	circle12	12	0.948683298	1.895469230	1.897366596	CERTIFIED GRAPH LOOP	c>=0.99G	1.885714284	1.341640786	68	0.4s

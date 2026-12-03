@@ -1,0 +1,82 @@
+% Report: Structure of the open case.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{report}
+\input{../../common/preamble}
+\hypersetup{pdftitle={Structure of the open case},pdfauthor={Olli Paloviita}}
+\title{Structure of the open case}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785067}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report records what is known about polygons that might have no large
+inscribed square, in the terms of the gap conjecture for inscribed squares. A
+winding number of pairs of points about an incentre describes exactly when a
+polygon in general position has no square that is large at the scale of the
+inradius, in terms of finitely many arcs of special trapezoids; computations
+and a computer-assisted $15$-gon show that these arcs do not decide the matter. It
+further records the non-compact ends of the curve of special trapezoids,
+states and four parity laws, which weaker bounds would suffice, the endpoint gap as a
+function of the radius, and what the walls of a hub and the rooms of a polygon
+force. It is a record of partial results, not a paper.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\section{Introduction}
+
+This is a report, not a paper. It is a record of partial results, of the
+structure of the open case and of routes that did not lead to a proof, kept so
+that they need not be repeated. In this report ``the gap'' without qualification means the endpoint gap $\gE$
+of the preliminaries of \cite{pB}, measured from the endpoints of an admissible
+pair ($\gEr{r}$ at a radius $r$); the midpoint gap of the companion papers is
+written $\gm$, and $\gm\ge \gE$. ``The gap conjecture in its earlier form'', or
+``the gap conjecture'' without qualification, is $S\ge \gE$ (the sharp form), or its
+weak form $S\ge c\,\gE$. The conjecture of \cite{pC} is now stated for the
+midpoint gap, as $S\ge\min(\sqrt2\,\rho,\gm)$ with the weak form $S\ge c\,\gm$,
+and it implies the earlier form. The text was
+written as part of a single manuscript, and where it says ``this paper'' it
+means that manuscript, whose parts are now the papers, notes and reports of
+this collection; where a statement belongs to one companion, the companion is
+named.
+
+Section~\ref{sec:winding} introduces a winding number of a pair of points
+about an incentre and the arcs of special trapezoids that start at small
+markings; it states exactly when a polygon has no $\rho$-large square in terms
+of those arcs, records the computations, shows which arguments cannot exclude
+bad arcs, and gives a computer-assisted $15$-gon with a bad arc.
+Section~\ref{sec:states} records which non-compact ends the curve of special
+trapezoids has, and the states and four parity laws of a cyclic quadruple.
+Section~\ref{sec:structure} collects statements about the sharp form itself:
+which weaker bounds would suffice, the gap and the three-point constant, where
+the gap is attained and how $\gEr{r}$ depends on $r$, hubs, squares over a
+straight segment, rooms and necks, and a programme with its limits. The
+definitions of cyclic squares, markings, heights and $r$-large squares, of
+special trapezoids, first exits and bridges are those of \cite{pB}; general
+position, the conditions \textup{(Z1)--(Z3)}, and the theorem that the number
+of cyclic squares is odd are those of \cite{pK}.
+
+Section~\ref{sec:noneck} contains remarks on the theorem on no neck at radius $r$
+of \cite{pB}: the radius of the gap, which curves have $\gE=\rho$ (with examples,
+floating-point tables and the checks of a certificate), and the cover radius.
+Section~\ref{sec:loops} states the open case as a problem on loops above first
+exit, with the examples, the scan of bridge trapezoids and the saturated loop,
+and records the computations that test the parity law of \cite{pD}.
+
+\section{A winding number, and bad arcs}\label{sec:winding}
+\input{gap_winding}
+\input{gap_wind_data}
+\input{gap_badarc}
+\input{gap_counter}
+\section{Ends and states}\label{sec:states}
+\input{gap_topends}
+\input{gap_states}
+\section{Structure of the conjecture: heights, rooms and hubs}\label{sec:structure}
+\input{gap_structure}
+\section{Curves with no neck, and the cover radius}\label{sec:noneck}
+\input{gap_nb_remarks}
+\section{Loops above first exit, and computations for the parity law}\label{sec:loops}
+\input{gap_nb_missing}
+\input{gap_law_data}
+\input{../../common/refs}
+\end{document}

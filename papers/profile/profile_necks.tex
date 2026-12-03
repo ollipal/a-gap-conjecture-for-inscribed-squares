@@ -1,0 +1,432 @@
+%======================================================================
+\section{Necks and bad points}\label{pf:necks}
+
+\subsection{Fat arcs and the neck set}\label{pf:neckset}
+
+For a closed arc $A$ of a Jordan curve $J$ with end points $p\ne q$ let
+$d=|p-q|$ be its chord, $w(A)$ its width (the least width of a closed strip
+containing $A$), $\mrad(A)=\max_{x\in A}|x-\frac12(p+q)|$ its midpoint radius
+and $E(A)=\min(\max_{x\in A}|x-p|,\max_{x\in A}|x-q|)$ its end radius
+\cite[Definition~8]{pG}. Following \cite[Definition~29]{pG}, $A$ is
+\emph{fat} if
+\[
+w(A)>d,\qquad E(A)>\sqrt2\,d,\qquad \mrad(A)>\tfrac{\sqrt5}2\,d ;
+\]
+it is \emph{thin} if $w(A)\le d$ and \emph{blunt} if
+$\diam A\le2\sqrt2\,d$. An arc is \emph{TB} if each of its sub-arcs is thin
+or blunt, and \emph{NF} if none of its sub-arcs is fat.
+
+\begin{lemma}\label{pf:TB}
+A sub-arc that is not fat is thin or blunt. So NF arcs are TB.
+\end{lemma}
+
+\begin{proof}
+If $E(A)\le\sqrt2\,d$, then $A$ lies in a closed disc of radius $\sqrt2\,d$
+and $\diam A\le2\sqrt2\,d$. If $\mrad(A)\le\frac{\sqrt5}2d$, then
+$\diam A\le\sqrt5\,d<2\sqrt2\,d$.
+\end{proof}
+
+\begin{definition}\label{pf:neckdef}
+Let $\rho=\rho(J)$. A \emph{neck at scale $\tau$}, $0<\tau<\rho/\sqrt2$, is
+a pair of points $p\ne q$ of $J$ with $|p-q|<\tau$ such that neither of the
+two arcs $A$ of $J$ from $p$ to $q$ has $w(A)<\tau$, $\mrad(A)<\frac{\sqrt5}2\tau$
+or $E(A)<\sqrt2\,\tau$; that is, neither arc is confined at the parameters
+$(\frac{\sqrt5}2\tau,\sqrt2\,\tau,\tau,0)$ of \cite[Definition~8]{pG}. The
+\emph{neck set} $X(J)$ is the set of $x\in J$ such that for every
+$\epsilon>0$ there is a neck at a scale $\tau<\epsilon$ with both points in
+$B(x,\epsilon)$. $\Phi(J)$ is the set of points of $J$ every neighbourhood
+of which contains a fat sub-arc of $J$.
+\end{definition}
+
+We use repeatedly that for every $\epsilon>0$ there is $\delta>0$ such that
+two points of $J$ at distance less than $\delta$ are the end points of a
+sub-arc of diameter less than $\epsilon$ (uniform continuity of the inverse
+of a parametrisation).
+
+\begin{proposition}\label{pf:PhiX}
+For every Jordan curve $J$, $\Phi(J)=X(J)$.
+\end{proposition}
+
+\begin{proof}
+$X\subset\Phi$: let $x\in X$ and $\epsilon>0$, and let $\delta$ be as above
+for $\epsilon/2$. Take a neck $(p,q)$ at a scale $\tau<\min(\delta,\epsilon/2)$
+with $p,q\in B(x,\epsilon/2)$. One of its arcs, $A$, has diameter less than
+$\epsilon/2$, so $A\subset B(x,\epsilon)$. As $A$ is not confined and
+$d=|p-q|<\tau$: $w(A)\ge\tau>d$, $\mrad(A)\ge\frac{\sqrt5}2\tau>\frac{\sqrt5}2d$
+and $E(A)\ge\sqrt2\,\tau>\sqrt2\,d$. So $A$ is fat.
+
+$\Phi\subset X$: let $y\in\Phi$ and $\epsilon>0$; let $0<\epsilon'\le\epsilon/2$,
+to be fixed below, and let $B\subset B(y,\epsilon')$ be a fat sub-arc, with
+end points $p,q$ and chord $d<2\epsilon'$. As the three inequalities are
+strict, they still hold with some $\tau\in(d,2\epsilon')$ in the place of
+$d$: $w(B)\ge\tau$, $\mrad(B)\ge\frac{\sqrt5}2\tau$, $E(B)\ge\sqrt2\,\tau$.
+The other arc $B'$ contains $J\setminus B(y,\epsilon')$. A strip of width
+$w$ containing $J\setminus B(y,\epsilon')$, widened by $2\epsilon'$, contains
+$J$; so $w(B')\ge w(J)-2\epsilon'$, and $w(J)>0$. Every point of the plane
+has distance at least $\frac12\diam B'\ge\frac12(\diam J-2\epsilon')$ from
+some point of $B'$, so $\mrad(B')$ and $E(B')$ are at least
+$\frac12\diam J-\epsilon'$. If $\epsilon'$ is so small that $2\epsilon'<\rho/\sqrt2$
+and $2\epsilon'\cdot\sqrt2<\min\bigl(w(J)-2\epsilon',\ \frac12\diam
+J-\epsilon'\bigr)$, then $B'$ is not confined at the scale $\tau$ either,
+and $(p,q)$ is a neck at the scale $\tau<\epsilon$ with $p,q\in
+B(y,\epsilon)$.
+\end{proof}
+
+\begin{proposition}\label{pf:Xbasic}
+Let $J$ be a Jordan curve.
+\begin{enumerate}
+\item $X(J)$ is closed.
+\item If $J$ has a sub-arc around $x$ of bounded turning with constant at
+most $\sqrt2$ (every sub-arc has diameter at most $\sqrt2$ times its chord),
+then $x\notin X(J)$.
+\item If $J$ is square-free, then for every $\tau\in(0,\rho/\sqrt2)$ there is
+a neck at scale $\tau$; $X(J)$ is not empty; and for every open
+$U\supset X(J)$ there is $\tau_U>0$ such that every neck at a scale below
+$\tau_U$ has both points in $U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $x_k\in X$, $x_k\to x$ and $\epsilon>0$, take $k$ with
+$|x_k-x|<\epsilon/2$ and a neck at a scale below $\epsilon/2$ in
+$B(x_k,\epsilon/2)$. (2) Let $A_0$ be the sub-arc, with $x$ in its relative
+interior. For small $\epsilon$, $J\cap B(x,\epsilon)$ lies in the relative
+interior of $A_0$, so every sub-arc of $J$ inside $B(x,\epsilon)$ is a
+sub-arc of $A_0$ and has diameter at most $\sqrt2$ times its chord, while a
+fat arc has $\diam A\ge E(A)>\sqrt2\,d$. So $x\notin\Phi=X$.
+(3) For $\tau<\rho/\sqrt2<\frac2{\sqrt5}\rho$, \cite[Corollary~14]{pG} gives
+a square of side at least $\tau$ unless some pair $p\ne q$ with
+$|p-q|<\tau$ has neither arc confined at
+$(\frac{\sqrt5}2\tau,\min(\sqrt2\,\tau,\rho),\tau,0)$, and
+$\min(\sqrt2\,\tau,\rho)=\sqrt2\,\tau$: a neck. Necks $(p_n,q_n)$ at scales
+$\tau_n\to0$ have a subsequence with $p_n\to x$, and then $q_n\to x$; so
+$x\in X$. If the last statement failed for some $U$, there would be necks at
+scales $\tau_n\to0$ with $p_n\notin U$ (say), and a limit point would lie in
+$X\setminus U$.
+\end{proof}
+
+\begin{corollary}[ladder points are neck points]\label{pf:ladderX}
+Let $J$ be square-free and $x$ a ladder point given by
+\cite[Proposition~43(1)]{pG}. Then $x\in X(J)$.
+\end{corollary}
+
+\begin{proof}
+For every $\delta>0$ a fat ladder starts at a pair whose forward arc lies in
+$B(x,\delta)$; the ladder is a path in the fat set, so its first pair is
+fat, and its forward arc is a fat sub-arc in $B(x,\delta)$. So
+$x\in\Phi=X$.
+\end{proof}
+
+\begin{corollary}\label{pf:outsideX}
+If $y\notin X(J)$, there is a sub-arc $A_0$ of $J$ containing $y$ in its
+relative interior that is NF, hence TB.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{pf:PhiX} some disc $B(y,\epsilon)$ contains no fat
+sub-arc; take $A_0$ inside it.
+\end{proof}
+
+\begin{example}[the curve of Section~\ref{pf:rough}]\label{pf:roughX}
+For the Jordan curve $J$ of Proposition~\ref{pf:limit}, $X(J)=J$: every
+point, all of which are bad, is a neck point. In bead coordinates of a bead
+of stage $n$ ($T=T_n\ge2$, so the in-arm contains $\tau_3$ and the out-arm
+$\tau_4$) the path runs, in this order, through $(-3,0)$ on the left side of
+$\tau_3$, $(-3,1)$, $(1,1)$, $(1,-1)$, $(0,-1)$, $(0,0)$, $(-2,0)$,
+$(-2,-2)$, $(2,-2)$, $(2,2)$, $(-4,2)$, and $(-4,0)$ on the left side of
+$\tau_4$. Let $P,Q$ be the images of $(-3,0)$ and $(-4,0)$; they and the
+images of $(-2,-2)$, $(2,-2)$, $(2,2)$ are lattice points of $\Gamma_n$,
+hence points of $J$ at their parameters (Proposition~\ref{pf:limit}), so
+the sub-arc $S$ of $J$ from $P$ to $Q$ contains the last three. In units of
+$h_n$: $d=1$; the triangle $(-2,-2),(2,-2),(2,2)$ has least altitude
+$2\sqrt2$, so $w(S)^2\ge8>1$; $|(2,2)-(-3,0)|^2=29>2$ and
+$|(2,2)-(-4,0)|^2=40>2$; $|(2,2)-(-\frac72,0)|^2=\frac{137}4>\frac54$. So
+$S$ is fat; it lies within $h_n/8$ of the bead, and every parameter interval
+contains the parameters of a whole bead of some stage. Hence $\Phi(J)=J$.
+\end{example}
+
+\subsection{Winding of arcs without fat sub-arcs}\label{pf:windsec}
+
+We use the notation of \cite[Section~5]{nVariation}. For a Jordan arc
+$\gamma\colon[a,b]\to\R^2$, $a\le s<t\le b$ and $p$ not on $\gamma([s,t])$,
+$\theta_p(s,t)$ is the change of the argument of $\gamma-p$ along
+$\gamma|_{[s,t]}$; $w^{s,t}(p)$ is the winding number about $p$ of
+$\gamma|_{[s,t]}$ closed by the segment from $\gamma(t)$ to $\gamma(s)$, for
+$p$ off this closed curve; it vanishes off the convex hull of
+$\gamma([s,t])$, and $|2\pi w^{s,t}(p)-\theta_p(s,t)|<\pi$. If $\gamma$ has
+zero area, $I(s,t)=\int_{\R^2}|w^{s,t}(p)|\,dp$ and
+$m(\delta)=\sup\{I(s,t):t-s\le\delta\}$. By \cite[Theorem~6(B)]{nVariation},
+a Jordan arc of zero area with $m(\delta)\to0$ as $\delta\to0$ is Liouville
+regular. Put
+\[
+\lambda_0=\frac{2\sqrt2+1}{2\sqrt2-1}=\frac{9+4\sqrt2}7\in(2,3).
+\]
+
+\paragraph{Loops about a point.} Let $A$ be a TB Jordan arc (we write $A(u)$
+for its parametrisation), $p$ a point off $A$, and $\phi$ a continuous
+branch of the argument of $A(\cdot)-p$. Let $u^*<v^*$ with
+$\phi(v^*)-\phi(u^*)=2\pi n$, $n\ge1$ (the other sign follows by a
+reflection, which preserves TB). Normalise $\phi(u^*)=0$ and let $R$ be the
+open ray from $p$ through $A(u^*)$. For $i=1,\dots,n$ put
+\[
+v_i=\min\{\tau\ge u^*:\phi(\tau)=2\pi i\},\qquad u_i=\max\{\tau\le v_i:\phi(\tau)=2\pi(i-1)\}.
+\]
+Then $u^*\le u_1<v_1\le u_2<v_2\le\dots\le v_n\le v^*$ and
+$2\pi(i-1)<\phi<2\pi i$ on $(u_i,v_i)$. Put $T_i=A([u_i,v_i])$ and
+$T_i^\circ=A((u_i,v_i))$. $T_i$ meets $R$ exactly in its two end points, at
+distances $a_i\ne b_i$ from $p$; let $\mathrm{seg}_i$ be the closed segment
+between them, $C_i=T_i\cup\mathrm{seg}_i$, a Jordan curve of winding number
+$1$ about $p$, $\Omega_i$ its interior, $\delta_i=\dist(p,T_i)$,
+$M_i=\max(a_i,b_i)$.
+
+\begin{lemma}\label{pf:loops}
+\textup{(a)} The open disc $B(p,\delta_i)$ lies in $\Omega_i$, and
+$w(T_i)\ge2\delta_i$.
+\textup{(b)} $\cl\Omega_i\cap R$ is the set of points of $R$ at distance at
+most $M_i$ from $p$.
+\textup{(c)} For $i\ne j$ one of $\Omega_i,\Omega_j$ is strictly contained in
+the other.
+\end{lemma}
+
+\begin{proof}
+(a) The disc misses $T_i$ by definition and $\mathrm{seg}_i$, whose points
+are at distance at least $\min(a_i,b_i)\ge\delta_i$ from $p$; it is
+connected and contains $p\in\Omega_i$. The convex hull of $T_i$ contains
+$\mathrm{seg}_i$, hence $C_i$ and $\Omega_i$, hence the disc; so
+$w(T_i)\ge2\delta_i$.
+(b) Points of $R$ at distance less than $\min(a_i,b_i)$ are joined to $p$
+inside $R\cup\{p\}$ without meeting $C_i$; those at distance in
+$[\min(a_i,b_i),M_i]$ are on $C_i$; those beyond $M_i$ form a connected
+unbounded set that misses $C_i$.
+(c) $T_j^\circ$ is connected and misses $C_i$: it is off $R$, and it misses
+$T_i$ because the parameter intervals have disjoint interiors (a common end
+point does not belong to $T_j^\circ$) and $A$ is injective. So $T_j^\circ$
+lies in $\Omega_i$ or in the exterior of $C_i$; likewise $T_i^\circ$ with
+respect to $C_j$. If $T_j^\circ\subset\Omega_i$, the end points of $T_j$ lie
+in $\cl\Omega_i\cap R$, an initial piece of $R$ by (b), so
+$\mathrm{seg}_j$ and $C_j$ lie in $\cl\Omega_i$; the exterior of $C_i$ is
+connected, unbounded and misses $C_j$, so it lies in the exterior of $C_j$;
+hence $\Omega_j\subset\cl\Omega_i$, and, being open, $\Omega_j\subset\Omega_i$
+(no point of a Jordan curve is interior to the closure of its interior).
+The inclusion is strict because $T_j^\circ\subset\partial\Omega_j$ lies in
+$\Omega_i$. If $T_i^\circ\subset\Omega_j$, the same with the roles
+exchanged. Otherwise each of $T_i^\circ,T_j^\circ$ lies in the exterior of
+the other curve, and $G=\Omega_i\cap\Omega_j$ is open, bounded, contains
+$p$, and has its boundary in $C_i\cup C_j$; a boundary point on $T_i^\circ$
+would lie in $\cl\Omega_j$, but $T_i^\circ$ lies in the open exterior of
+$C_j$, and likewise for $T_j^\circ$. So $\partial G$ lies in the line of $R$,
+which is impossible: the complement of a segment in the plane is connected,
+and $G$ minus the segment would be open and closed in it.
+\end{proof}
+
+The order by inclusion need not be the order in time; the proofs below do
+not use any relation between them.
+
+\begin{lemma}[growth]\label{pf:growth}
+If $\Omega_i\subset\Omega_j$, $i\ne j$, then $\delta_j\ge\lambda_0\delta_i$.
+If $A$ is NF, then $\delta_j\ge(1+\sqrt2)\,\delta_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta>0$ and choose $q=A(\tau)\in T_j^\circ$ with
+$r:=|q-p|\le\delta_j+\eta$. As $q\notin R$, let $\psi\in(0,2\pi)$ be its
+direction from $p$. By the proof of Lemma~\ref{pf:loops}(c), $T_j^\circ$
+lies in the exterior of $C_i$ (the case $T_j^\circ\subset\Omega_i$ would
+give $\Omega_j\subsetneq\Omega_i$), so the segment $[p,q]$, which lies on the
+ray of direction $\psi$ and so misses $\mathrm{seg}_i$, meets $C_i$ in a
+point $q'=A(\tau')$ of $T_i^\circ$. Put $r'=|q'-p|\ge\delta_i$; then
+$|q-q'|=r-r'>0$. Let $S$ be the sub-arc of $A$ between $q'$ and $q$. If
+$i<j$, $S$ contains $K=A([\tau',v_i])\cup A([u_j,\tau])$; on $[\tau',v_i]$
+the lift $\phi$ runs from $\psi+2\pi(i-1)$ to $2\pi i$ and on $[u_j,\tau]$
+from $2\pi(j-1)$ to $\psi+2\pi(j-1)$, so $K$ meets every ray from $p$. If
+$j<i$, the same holds for $K=A([\tau,v_j])\cup A([u_i,\tau'])$. Points of
+$K$ are at distance at least $\delta_i$ from $p$: on $T_i$ by definition, on
+$T_j$ because $T_j$ lies in the closed exterior of $C_i$ and
+$B(p,\delta_i)\subset\Omega_i$. Therefore: (1) the support function of $K$
+about $p$ is at least $\delta_i$ in every direction, so $w(S)\ge2\delta_i$;
+(2) $K$ contains a point $x_1$ on the ray from $p$ opposite to $q$, so
+$|x_1-q|\ge\delta_i+r$; (3) $K$ contains a point $x_2$ on the ray opposite
+to $q'$, so $|x_2-q'|\ge\delta_i+r'\ge2\delta_i$.
+
+TB for $S$, whose chord is $r-r'$: either $r-r'\ge w(S)\ge2\delta_i$, so
+$r\ge3\delta_i$; or $2\sqrt2(r-r')\ge\diam S\ge\delta_i+r$ by (2), so
+$(2\sqrt2-1)r\ge2\sqrt2\,r'+\delta_i\ge(2\sqrt2+1)\delta_i$, that is
+$r\ge\lambda_0\delta_i$. As $\lambda_0<3$, in both cases
+$\delta_j+\eta\ge\lambda_0\delta_i$, for every $\eta>0$.
+
+NF for $S$: $S$ is thin ($r\ge3\delta_i$), or $E(S)\le\sqrt2(r-r')$, or
+$\mrad(S)\le\frac{\sqrt5}2(r-r')$. In the second case $S$ lies in the closed
+disc of radius $\sqrt2(r-r')$ about $q'$, and then by (3)
+$\sqrt2(r-r')\ge\delta_i+r'$, so $\sqrt2\,r\ge(1+\sqrt2)r'+\delta_i\ge
+(2+\sqrt2)\delta_i$ and $r\ge(1+\sqrt2)\delta_i$; or about $q$, and then by
+(2) $(\sqrt2-1)r\ge(\sqrt2+1)\delta_i$ and $r\ge(1+\sqrt2)^2\delta_i$. In the
+third case the point $x_1$ gives $\frac{\sqrt5}2(r-r')\ge\delta_i+\frac{r+r'}2$,
+so $r\ge(2+\sqrt5)\delta_i$. The least factor is $1+\sqrt2$.
+\end{proof}
+
+\begin{proposition}[logarithmic winding]\label{pf:G}
+Let $A$ be a TB Jordan arc, $s<t$, $D=\diam A([s,t])$, and $p$ a point off
+$A([s,t])$.
+\begin{enumerate}
+\item If $|\theta_p(u,v)|\ge2\pi n$ for some $s\le u<v\le t$ and an integer
+$n\ge1$, then $\dist(p,A([s,t]))\le\frac D2\lambda_0^{-(n-1)}$.
+\item If $p$ is off the chord as well and $w^{s,t}(p)\ne0$, then
+$2\dist(p,A([s,t]))\le D$ and
+\[
+|w^{s,t}(p)|\ \le\ 2+\log_{\lambda_0}\frac D{2\dist(p,A([s,t]))} .
+\]
+\end{enumerate}
+For NF arcs the same holds with $1+\sqrt2$ in the place of $\lambda_0$.
+\end{proposition}
+
+\begin{proof}
+(1) Apply the construction above to the arc $A|_{[s,t]}$, with $[u^*,v^*]$ a
+sub-interval of $[u,v]$ on which the argument changes by exactly
+$\pm2\pi n$. By Lemma~\ref{pf:loops}(c) the $n$ domains are totally ordered
+by strict inclusion; by Lemma~\ref{pf:growth} the largest one,
+$\Omega_j$, has $\delta_j\ge\lambda_0^{n-1}$ times the smallest $\delta_i$,
+and $\delta_i\ge\dist(p,A([s,t]))$; by Lemma~\ref{pf:loops}(a),
+$2\delta_j\le w(T_j)\le D$.
+(2) A closed curve that misses a ray from $p$ has winding number $0$ about
+$p$; so the closed curve formed by $A([s,t])$ and the chord meets every ray
+from $p$. The line through $p$ parallel to the chord (perpendicular to it if
+$p$ lies on the line of the chord) has two rays from $p$ that miss the
+chord; each meets $A([s,t])$, in points $x_\pm$, and
+$2\dist(p,A([s,t]))\le|x_+-p|+|x_--p|=|x_+-x_-|\le D$. If $|k|=|w^{s,t}(p)|=1$
+the inequality follows. If $|k|\ge2$, then
+$|\theta_p(s,t)|>2\pi|k|-\pi>2\pi(|k|-1)$, and (1) with $n=|k|-1$ gives
+$|k|-2\le\log_{\lambda_0}(D/(2\dist(p,A([s,t]))))$.
+\end{proof}
+
+So an arc without fat sub-arcs winds about a point at most logarithmically
+in the distance to it; the logarithmic spiral shows that this is the right
+order.
+
+\begin{theorem}\label{pf:A}
+Let $A$ be a TB Jordan arc of zero area, $s<t$, $B=A([s,t])$, $D=\diam B$
+and $H$ the convex hull of $B$. Then
+\[
+I(s,t)\ \le\ \frac\pi2D^2+\frac1{\ln\lambda_0}\int_H\ln^+\frac D{2\dist(p,B)}\,dp .
+\]
+If moreover $\Area\{p:\dist(p,B)<r\}\le Mr^\beta D^{2-\beta}$ for all
+$0<r\le D/2$, with constants $M$ and $\beta>0$, then
+$I(s,t)\le\bigl(\frac\pi2+\frac M{\beta2^\beta\ln\lambda_0}\bigr)D^2$.
+\end{theorem}
+
+\begin{proof}
+$w^{s,t}$ vanishes off $H$, and $\Area H\le\pi D^2/4$ by the isodiametric
+inequality. Almost everywhere on $H$ (off $B$ and the chord) $|w^{s,t}|\le
+2+\ln^+(D/(2\dist(p,B)))/\ln\lambda_0$ by Proposition~\ref{pf:G}(2). For the
+second statement, $\int_H\ln^+(D/(2\dist(p,B)))\,dp$ is the integral over
+$u>0$ of $\Area\{p:\dist(p,B)<\frac D2e^{-u}\}$, at most
+$M2^{-\beta}D^2\int_0^\infty e^{-\beta u}du=M2^{-\beta}D^2/\beta$.
+\end{proof}
+
+This is not Lemma~W of Section~\ref{pf:open}: the graph of a continuous
+function is TB (every sub-arc lies in a strip of width at most its chord),
+and its neighbourhoods can have area tending to $0$ arbitrarily slowly.
+Such arcs do not wind at all; the pointwise bound of
+Proposition~\ref{pf:G} is wasteful exactly where an arc is dense without
+turning.
+
+\subsection{Bad points are neck points or density points}
+
+For a Jordan curve $J$ let $N(J)$ be the set of $y\in J$ such that
+$\ln^+(1/\dist(\cdot,J))$ is integrable on no neighbourhood of $y$. It is
+closed.
+
+\begin{theorem}\label{pf:C}
+Let $J$ be a Jordan curve and $y\in J$ such that \textup{(i)} $y\notin X(J)$
+and \textup{(ii)} $\ln^+(1/\dist(\cdot,J))$ is integrable on some
+neighbourhood $U$ of $y$. Then $y\notin L(J)$: a sub-arc of $J$ containing
+$y$ in its relative interior is Liouville regular. Consequently, for every
+Jordan curve,
+\[
+L(J)\ \subset\ X(J)\cup N(J).
+\]
+$N(J)$ is empty if every point of $J$ has a neighbourhood $U$ with
+$\Area\{p\in U:\dist(p,J)<r\}=O\bigl((\log(1/r))^{-1-\eta}\bigr)$ for some
+$\eta>0$ as $r\to0$; in particular if $J$ has upper box dimension less than
+$2$ near each of its points. So on such curves every bad point is a neck
+point.
+\end{theorem}
+
+\begin{proof}
+By (i) and Proposition~\ref{pf:PhiX} no fat sub-arc lies in some disc
+$B(y,\epsilon)$. Take an open disc $\Delta$ about $y$ of diameter less than
+$2$ with $\Delta\subset U\cap B(y,\epsilon)$, and a sub-arc $A_0$ of $J$
+containing $y$ in its relative interior with $A_0\subset\Delta$. $A_0$ is NF,
+hence TB (Lemma~\ref{pf:TB}). By (ii), $J\cap U$ has area zero, since the
+integrand is infinite on $J$. For $s<t$ in the parameter interval of $A_0$
+let $B=A_0([s,t])$ and $D=\diam B<2$; the hull of $B$ lies in $\Delta$,
+$\dist(p,B)\ge\dist(p,J)$, and $D/(2\dist(p,B))\le1/\dist(p,J)$. By
+Theorem~\ref{pf:A},
+\[
+I(s,t)\ \le\ \frac\pi2D^2+\frac1{\ln\lambda_0}\int_{\hull B}\ln^+\frac1{\dist(p,J)}\,dp .
+\]
+As $t-s\to0$, $D\to0$ uniformly (uniform continuity), the hull has area at
+most $\pi D^2/4$, and the integral of a fixed integrable function over sets
+of area tending to $0$ tends to $0$. So $m(\delta)\to0$ for $A_0$, which has
+area zero; by \cite[Theorem~6(B)]{nVariation}, $A_0$ is Liouville regular.
+For the statement on $N(J)$: $\int_U\ln^+(1/\dist(p,J))\,dp$ is the integral
+over $u>0$ of $\Area\{p\in U:\dist(p,J)<e^{-u}\}$, which converges under the
+bound; upper box dimension $d<2$ near $y$ gives
+$\Area\{p\in U:\dist(p,J)<r\}\le Cr^{2-d'}$ for any $d'\in(d,2)$.
+\end{proof}
+
+\paragraph{Dependencies.} The planar part (Lemmas~\ref{pf:TB}
+to~\ref{pf:growth}, Proposition~\ref{pf:G}, Theorem~\ref{pf:A}) is
+elementary. The passage to regularity is \cite[Theorem~6(B)]{nVariation},
+whose proof uses of the theory of Asano and Ike only their definition of
+Liouville regularity and the invariance under reparametrisation
+\cite[Definition~1.5 and Lemma~2.3]{ai-liouville}. Theorem~\ref{pf:C}
+therefore does not depend on the step of the proof of
+\cite[Lemma~4.6]{ai-rect} named in Section~\ref{pf:intro}; that step enters
+only when one adds that a square-free curve has a bad point.
+
+\begin{corollary}\label{pf:Cconseq}
+Given Asano--Ike, a square-free Jordan curve $J$ has a bad point, and every
+bad point $y$ lies in $X(J)\cup N(J)$. If $J$ has upper box dimension less
+than $2$ near $y$, or the logarithmic bound of Theorem~\ref{pf:C} holds near
+$y$, then $y\in X(J)$: for every $\delta>0$ there are fat pairs, in the sense of
+\cite[Definition~29]{pG}, whose forward arc lies in $B(y,\delta)$, and necks in $B(y,\delta)$ at scales
+accumulating at $0$; and $J$ has no sub-arc around $y$ of bounded turning
+with constant at most $\sqrt2$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{pf:Lnonempty}, Theorem~\ref{pf:C}, and
+Propositions~\ref{pf:PhiX} and~\ref{pf:Xbasic}(2).
+\end{proof}
+
+Two limits of this statement. A fat sub-arc of chord $d$ near $y$ gives
+necks at the scales $\tau$ in an interval above $d$, and nothing shows that
+these intervals cover a neighbourhood of $0$: row~8 of
+Table~\ref{pf:tab}, which holds at every scale, is not localised at $y$.
+And a bad point in $X(J)$ need not be a ladder point: a fat pair near $y$
+lies in some component of the fat set, about which nothing is known, while
+\cite[Proposition~43]{pG} produces a component that reaches large scales
+for some small pair, not for a given one; the statements on regions, boxes
+and variable scales of \cite{pG} are conditions on a set of pairs of the
+whole curve and are not localised either.
+
+\begin{remark}[on $N(J)$; resting on an example that has not been checked
+independently]\label{pf:Nremark}
+The alternative $y\in N(J)$ cannot be discarded by an argument from zero
+area alone, and by itself it carries no information. For an example, let
+$I_k=[2^{-k},2^{1-k}]$, $a_k=1/k$, $N_k=2^kM_k$ with integers $M_k$ such
+that $\ln N_k\ge k2^k$, $\operatorname{tri}(x)$ twice the distance from $x$
+to the nearest integer, and $f=a_k\operatorname{tri}(N_kx)$ on $I_k$,
+$f(0)=0$, $f=0$ on $[-1,0]$ and on $[1,2]$; close the graph of $f$ over
+$[-1,2]$ by three segments through $(-1,-1)$ and $(2,-1)$. On each period
+$f$ takes every value in $[0,a_k]$, so every point of $I_k\times[0,a_k]$ is
+within $1/N_k$ of the graph and the integral of $\ln^+(1/\dist)$ over this
+rectangle is at least $2^{-k}a_k\ln N_k\ge1$; the rectangles converge to the
+origin, which therefore lies in $N(J)$. Every point of $J$ has a sub-arc
+around it with a monotone coordinate in a suitable frame; such an arc
+winds about every point by less than $2\pi$, a quantity that does not
+depend on the frame, so it is Liouville regular
+\cite[Corollary~8 and Theorem~6(A)]{nVariation}, and $L(J)$ is empty; the sub-arcs of the graph are thin,
+so the origin is not in $X(J)$. This curve has squares for other reasons
+(it is locally monotone).
+\end{remark}

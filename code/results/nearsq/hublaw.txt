@@ -1,0 +1,56 @@
+== VALIDATION
+  [ok] rectx quad output found for m = [40, 100, 200, 400]
+  [ok] m = 40: symbolic D(s, m) and |V(s, m)|^2 at m = 40 equal the rectx quad polynomials exactly
+  [ok] m = 100: symbolic D(s, m) and |V(s, m)|^2 at m = 100 equal the rectx quad polynomials exactly
+  [ok] m = 200: symbolic D(s, m) and |V(s, m)|^2 at m = 200 equal the rectx quad polynomials exactly
+  [ok] m = 400: symbolic D(s, m) and |V(s, m)|^2 at m = 400 equal the rectx quad polynomials exactly
+  [ok] NEGATIVE: evaluation at m = 101 does NOT match the m = 100 polynomials
+  [ok] NEGATIVE: moving vertex v11 by one unit changes D at m = 100 (rejected as a match)
+  [ok] m = 100: |V(1)|^2/D(1)^2 = 40003041854348309/40393943718129 = side^2 of the only square of exact::inscribed_squares
+VALIDATION PASSED
+
+(H1) PROVED (exact, symbolic in m).  For the hub quadruple (edges 5, 8, 10, 1) of P(m),
+     D(s, m) = c2(m) s^2 + c1(m) s + c0(m) with
+       c2(m) = -1512 m^4 + 7776 m^3 - 14568 m^2 + 11984 m - 3584
+       c1(m) = 108 m^3 + 288 m^2 - 676 m + 456
+       c0(m) = 1512 m^4 - 7776 m^3 + 13632 m^2 - 9600 m + 2296
+       D(1, m) = 108 m^3 - 648 m^2 + 1708 m - 832
+     (the polynomials of the note, open-case-near-squares.md section 5, are hereby confirmed
+     by project code; they agree with rectx quad at m = 40, 100, 200, 400 digit for digit.)
+     |V(s, m)|^2 = v2(m) s^2 + v1(m) s + v0(m) (V = (v_x, v_y) numerators, v = V/D):
+       v2(m) = 41150592 m^8 - 438939648 m^7 + 1887235200 m^6 - 4296986496 m^5 + 5788169280 m^4 - 4794764544 m^3 + 2442526272 m^2 - 725521152 m + 99887360
+       v1(m) = -82301184 m^8 + 874939968 m^7 - 3729867264 m^6 + 8366260608 m^5 - 10934735616 m^4 + 8607401280 m^3 - 3950129664 m^2 + 940292352 m - 84550144
+       v0(m) = 41150592 m^8 - 436000320 m^7 + 1853467920 m^6 - 4130875584 m^5 + 5360097888 m^4 - 4233741696 m^3 + 2049576336 m^2 - 568180992 m + 69369088
+     degrees in (s, m) of the numerators p_x, p_y, v_x, v_y: [(2, 4), (2, 4), (1, 4), (1, 4)]
+
+(H2) PROVED (exact).  With u = 1/m, the root s_inf(m) of D(., m) near 1 is an analytic function of u
+     at u = 0 (implicit function theorem: in t = s - 1 the equation u^4 D(1 + t, 1/u) = 0 has the
+     simple root t = 0 at u = 0, coefficient of t there = -3024), and
+       s_inf(m) = 1 + (1/28) m^-1 + (-47/1568) m^-2 + (2713/37044) m^-3 + (86357317/132765696) m^-4 + (1238789467/522764928) m^-5 + O(m^-6)
+     (series residual identically 0 up to u^6: true).  In particular
+       lim m (s_inf(m) - 1) = 1/28  (= 1/28: true),  second coefficient -47/1568 ~ -0.029974.
+     The other root of D(., m) tends to -1 (product of roots c0/c2 -> -1), so s_inf(m) is the only root > 0.
+
+(H3) PROVED (exact).  The only square of P(m) (when it is the hub one, as for m = 40, 100, 200, 400 by
+     summary.txt S1) has side^2 S(m)^2 = |V(1, m)|^2 / D(1, m)^2 with |V(1, m)|^2 = 10835856 m^6 - 61601472 m^5 + 213531552 m^4 - 421104960 m^3 + 541972944 m^2 - 353409792 m + 84706304
+     As m -> infinity: S(m)^2 = 929 + (17600/3) / m + O(1/m^2), i.e. S(infinity) = sqrt(929) ~ 30.479501.
+
+(H4) certified (rational interval arithmetic) comparison of the hub law
+       k0(R) - 1 ~ (s_inf - 1)(1 - S/R)          (the note's SKETCH)
+     with the PROVED k0(rho) brackets of results/rectangles/summary.txt (S2), R = rho in the
+     proved enclosure of the sweep files.  All numbers below are enclosures (rounded outward).
+       m   s_inf - 1 (enclosure)        S            formula (s_inf-1)(1-S/rho)   certified k0(rho)-1          residual/(k0-1)     m(s_inf-1)   m(k0-1)
+       40  [8.755463864146e-4, 8.755463864146e-4]  33.058980  [6.3611921373e-4, 6.3612160798e-4]  [6.3641878386e-4, 6.3642117527e-4]  [-4.745e-4, -4.670e-4]  0.035022  0.025457
+           e = s_inf |V(s_inf)|/|D'(s_inf)| ~ 0.0289110 (floating point, unconfirmed)
+      100  [3.542253937246e-4, 3.542253937246e-4]  31.469394  [3.1717673806e-4, 3.1717710854e-4]  [3.1724804546e-4, 3.1724841523e-4]  [-2.259e-4, -2.236e-4]  0.035423  0.031725
+           e = s_inf |V(s_inf)|/|D'(s_inf)| ~ 0.0111259 (floating point, unconfirmed)
+      200  [1.778316350224e-4, 1.778316350224e-4]  30.967545  [1.6866669455e-4, 1.6866678620e-4]  [1.6868658454e-4, 1.6868667599e-4]  [-1.185e-4, -1.174e-4]  0.035566  0.033737
+           e = s_inf |V(s_inf)|/|D'(s_inf)| ~ 0.0054951 (floating point, unconfirmed)
+      400  [8.909954369746e-5, 8.909954369746e-5]  30.721808  [8.6820123052e-5, 8.6820145846e-5]  [8.6825357669e-5, 8.6825380410e-5]  [-6.055e-5, -6.003e-5]  0.035640  0.034730
+           e = s_inf |V(s_inf)|/|D'(s_inf)| ~ 0.0027310 (floating point, unconfirmed)
+     Reading: the formula reproduces the certified threshold with the relative error printed in the
+     'residual' column (an enclosure, certified); the formula itself is a first-order law, not an identity.
+
+(H5) Erratum (no file edited).  results/rectangles/summary.txt, notation paragraph, says
+     "v1 = (-3,-3) to v2 = (-6m-3,-1)".  The data file data/rooms13.txt row 3 is "-6 0 3 -1", i.e.
+     v2 = (-6 m + 3, 0 m + -1) = (-6m+3, -1); at m = 100: (-597, -1).  The summary line should read (-6m+3, -1).

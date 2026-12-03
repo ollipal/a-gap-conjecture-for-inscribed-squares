@@ -1,0 +1,76 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+# P100: largest square 31.469394, G~1.243619 (float, unconfirmed)
+corner 0 on edge 1: outward locus direction (1.0000,-0.0026), d side / d|corner| = -1.4200 (float), other corners stay on their edges for |corner move| < 7.629 (float)
+P100_corr_c0e1_w4_L0.25: n 18 squares 5 fam 0 S 30.864492 S/G0~24.8183 top 30.8645[3, 10, 13, 15] 0.0714[0, 0, 4, 1] 0.0713[0, 0, 3, 1] 0.0003[1, 1, 3, 4] 0.0002[1, 2, 4, 2]
+P100_corr_c0e1_w4_L0.5: n 18 squares 7 fam 0 S 30.423181 S/G0~24.4634 top 30.4232[3, 10, 13, 15] 0.0720[0, 0, 5, 1] 0.0708[0, 0, 2, 1] 0.0005[1, 1, 3, 4] 0.0003[1, 2, 4, 2]
+P100_corr_c0e1_w4_L1: n 18 squares 5 fam 0 S 29.542046 S/G0~23.7549 top 29.5420[4, 10, 13, 15] 0.0720[0, 0, 5, 1] 0.0708[0, 0, 2, 1] 0.0010[1, 1, 3, 4] 0.0003[1, 2, 5, 2]
+P100_corr_c0e1_w4_L2: n 18 squares 5 fam 0 S 27.776443 S/G0~22.3352 top 27.7764[4, 10, 13, 15] 0.0720[0, 0, 5, 1] 0.0708[0, 0, 2, 1] 0.0019[1, 1, 3, 4] 0.0003[1, 2, 5, 2]
+P100_corr_c0e1_w4_L4: n 18 squares 7 fam 0 S 24.247294 S/G0~19.4974 top 24.2473[3, 10, 13, 15] 0.0720[0, 0, 5, 1] 0.0708[0, 0, 2, 1] 0.0036[1, 1, 3, 4] 0.0003[1, 2, 5, 2]
+P100_corr_c0e1_w4_L8: n 18 squares 7 fam 0 S 20.687286 S/G0~16.6348 top 20.6873[5, 9, 13, 15] 0.0720[0, 0, 5, 1] 0.0708[0, 0, 2, 1] 0.0456[0, 0, 5, 2] 0.0245[0, 0, 4, 2]
+P100_corr_c0e1_w4_L16: NOT SIMPLE
+P100_corr_c0e1_w8_L0.25: n 18 squares 3 fam 0 S 30.946952 S/G0~24.8846 top 30.9470[4, 10, 13, 15] 0.0003[1, 1, 3, 4] 0.0002[1, 2, 4, 2]
+P100_corr_c0e1_w8_L0.5: n 18 squares 7 fam 0 S 30.506384 S/G0~24.5303 top 30.5064[4, 10, 13, 15] 0.0717[0, 0, 5, 1] 0.0711[0, 0, 2, 1] 0.0005[1, 1, 3, 4] 0.0002[1, 2, 5, 2]
+P100_corr_c0e1_w8_L1: n 18 squares 5 fam 0 S 29.621991 S/G0~23.8192 top 29.6220[3, 10, 13, 15] 0.0717[0, 0, 5, 1] 0.0711[0, 0, 2, 1] 0.0009[1, 1, 3, 4] 0.0002[1, 2, 5, 2]
+P100_corr_c0e1_w8_L2: n 18 squares 5 fam 0 S 27.856809 S/G0~22.3998 top 27.8568[3, 10, 13, 15] 0.0717[0, 0, 5, 1] 0.0711[0, 0, 2, 1] 0.0018[1, 1, 3, 4] 0.0002[1, 2, 5, 2]
+P100_corr_c0e1_w8_L4: n 18 squares 7 fam 0 S 24.331144 S/G0~19.5648 top 24.3311[4, 10, 13, 15] 0.0717[0, 0, 5, 1] 0.0711[0, 0, 2, 1] 0.0036[1, 1, 3, 4] 0.0002[1, 2, 5, 2]
+P100_corr_c0e1_w8_L8: n 18 squares 7 fam 0 S 20.668501 S/G0~16.6196 top 20.6685[5, 9, 13, 15] 0.0717[0, 0, 5, 1] 0.0711[0, 0, 2, 1] 0.0072[1, 1, 3, 4] 0.0002[1, 2, 5, 2]
+P100_corr_c0e1_w8_L16: NOT SIMPLE
+corner 1 on edge 5: outward locus direction (0.0051,-1.0000), d side / d|corner| = 1.4145 (float), other corners stay on their edges for |corner move| < 576.354 (float)
+P100_corr_c1e5_w4_L0.25: n 18 squares 5 fam 0 S 32.071611 S/G0~25.7889 top 32.0716[1, 7, 13, 15] 0.0331[4, 4, 7, 9] 0.0330[4, 4, 9, 10] 0.0003[7, 8, 10, 10] 0.0002[7, 9, 10, 9]
+P100_corr_c1e5_w4_L0.5: n 18 squares 7 fam 0 S 32.511778 S/G0~26.1429 top 32.5118[1, 8, 13, 15] 0.0341[4, 4, 7, 9] 0.0330[4, 4, 9, 10] 0.0005[7, 8, 10, 10] 0.0003[7, 9, 10, 9]
+P100_corr_c1e5_w4_L1: n 18 squares 5 fam 0 S 33.391523 S/G0~26.8503 top 33.3915[1, 8, 13, 15] 0.0362[4, 4, 7, 9] 0.0330[4, 4, 9, 10] 0.0010[7, 8, 10, 10] 0.0003[6, 9, 10, 9]
+P100_corr_c1e5_w4_L2: n 18 squares 7 fam 0 S 35.151042 S/G0~28.2651 top 35.1510[1, 7, 13, 15] 0.0403[4, 4, 7, 9] 0.0330[4, 4, 9, 10] 0.0019[7, 8, 10, 10] 0.0003[6, 9, 10, 9]
+P100_corr_c1e5_w4_L4: n 18 squares 5 fam 0 S 38.671605 S/G0~31.0960 top 38.6716[1, 8, 13, 15] 0.0486[4, 4, 7, 9] 0.0330[4, 4, 9, 10] 0.0036[7, 8, 10, 10] 0.0003[6, 9, 10, 9]
+P100_corr_c1e5_w4_L8: n 18 squares 5 fam 0 S 45.713961 S/G0~36.7588 top 45.7140[1, 8, 13, 15] 0.0647[4, 4, 6, 9] 0.0330[4, 4, 9, 10] 0.0072[7, 8, 10, 10] 0.0003[6, 9, 10, 9]
+P100_corr_c1e5_w4_L16: n 18 squares 5 fam 0 S 59.808274 S/G0~48.0921 top 59.8083[1, 8, 13, 15] 0.0646[4, 4, 6, 9] 0.0330[4, 4, 9, 10] 0.0142[7, 8, 10, 10] 0.0003[6, 9, 10, 9]
+P100_corr_c1e5_w8_L0.25: n 18 squares 7 fam 0 S 31.990541 S/G0~25.7238 top 31.9905[1, 7, 13, 15] 0.0326[4, 4, 9, 10] 0.0324[4, 4, 6, 9] 0.0003[7, 8, 10, 10] 0.0002[7, 9, 10, 9]
+P100_corr_c1e5_w8_L0.5: n 18 squares 5 fam 0 S 32.430395 S/G0~26.0774 top 32.4304[1, 8, 13, 15] 0.0326[4, 4, 9, 10] 0.0324[4, 4, 6, 9] 0.0005[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+P100_corr_c1e5_w8_L1: n 18 squares 5 fam 0 S 33.309942 S/G0~26.7847 top 33.3099[1, 8, 13, 15] 0.0326[4, 4, 9, 10] 0.0323[4, 4, 6, 9] 0.0009[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+P100_corr_c1e5_w8_L2: n 18 squares 5 fam 0 S 35.069859 S/G0~28.1999 top 35.0699[1, 8, 13, 15] 0.0326[4, 4, 9, 10] 0.0324[4, 4, 6, 9] 0.0018[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+P100_corr_c1e5_w8_L4: n 18 squares 7 fam 0 S 38.589723 S/G0~31.0302 top 38.5897[1, 8, 13, 15] 0.0326[4, 4, 9, 10] 0.0324[4, 4, 6, 9] 0.0036[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+P100_corr_c1e5_w8_L8: n 18 squares 5 fam 0 S 45.632267 S/G0~36.6931 top 45.6323[1, 7, 13, 15] 0.0326[4, 4, 9, 10] 0.0323[4, 4, 6, 9] 0.0071[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+P100_corr_c1e5_w8_L16: n 18 squares 7 fam 0 S 59.724775 S/G0~48.0250 top 59.7248[1, 8, 13, 15] 0.0326[4, 4, 9, 10] 0.0323[4, 4, 6, 9] 0.0142[7, 8, 10, 10] 0.0002[6, 9, 10, 9]
+corner 2 on edge 8: outward locus direction (1.0000,0.0024), d side / d|corner| = 1.4022 (float), other corners stay on their edges for |corner move| < 582.242 (float)
+P100_corr_c2e8_w4_L0.25: n 18 squares 3 fam 0 S 32.066781 S/G0~25.7851 top 32.0668[1, 5, 10, 15] 0.0003[8, 8, 10, 11] 0.0002[8, 9, 11, 9]
+P100_corr_c2e8_w4_L0.5: n 18 squares 3 fam 0 S 32.502713 S/G0~26.1356 top 32.5027[1, 5, 10, 15] 0.0005[8, 8, 10, 11] 0.0003[8, 9, 11, 9]
+P100_corr_c2e8_w4_L1: n 18 squares 5 fam 0 S 33.374138 S/G0~26.8363 top 33.3741[1, 5, 11, 15] 0.0009[8, 8, 10, 11] 0.0003[8, 9, 12, 9] 0.0002[9, 9, 11, 12] 0.0002[8, 9, 12, 12]
+P100_corr_c2e8_w4_L2: n 18 squares 5 fam 0 S 35.119314 S/G0~28.2396 top 35.1193[1, 5, 10, 15] 0.0018[8, 8, 10, 11] 0.0003[8, 9, 12, 9] 0.0002[9, 9, 11, 12] 0.0002[8, 9, 12, 12]
+P100_corr_c2e8_w4_L4: n 18 squares 5 fam 0 S 38.609024 S/G0~31.0457 top 38.6090[1, 5, 10, 15] 0.0036[8, 8, 10, 11] 0.0003[8, 9, 12, 9] 0.0002[9, 9, 11, 12] 0.0002[8, 9, 12, 12]
+P100_corr_c2e8_w4_L8: n 18 squares 5 fam 0 S 45.591088 S/G0~36.6600 top 45.5911[1, 5, 10, 15] 0.0070[8, 8, 10, 11] 0.0003[8, 9, 12, 9] 0.0002[9, 9, 11, 12] 0.0002[8, 9, 12, 12]
+P100_corr_c2e8_w4_L16: n 18 squares 3 fam 0 S 59.561454 S/G0~47.8937 top 59.5615[1, 5, 10, 15] 0.0140[8, 8, 10, 11] 0.0003[8, 9, 12, 9]
+P100_corr_c2e8_w8_L0.25: n 18 squares 5 fam 0 S 31.985853 S/G0~25.7200 top 31.9859[1, 5, 11, 15] 0.0003[8, 8, 10, 11] 0.0002[8, 9, 11, 9] 0.0001[9, 9, 11, 12] 0.0001[8, 9, 12, 12]
+P100_corr_c2e8_w8_L0.5: n 18 squares 5 fam 0 S 32.421349 S/G0~26.0702 top 32.4213[1, 5, 11, 15] 0.0005[8, 8, 10, 11] 0.0002[8, 9, 12, 9] 0.0001[9, 9, 11, 12] 0.0001[8, 9, 12, 12]
+P100_corr_c2e8_w8_L1: n 18 squares 5 fam 0 S 33.292255 S/G0~26.7705 top 33.2923[1, 5, 11, 15] 0.0009[8, 8, 10, 11] 0.0002[8, 9, 12, 9] 0.0001[9, 9, 11, 12] 0.0001[8, 9, 12, 12]
+P100_corr_c2e8_w8_L2: n 18 squares 3 fam 0 S 35.038492 S/G0~28.1746 top 35.0385[1, 5, 10, 15] 0.0018[8, 8, 10, 11] 0.0002[8, 9, 12, 9]
+P100_corr_c2e8_w8_L4: n 18 squares 3 fam 0 S 38.528177 S/G0~30.9807 top 38.5282[1, 5, 10, 15] 0.0035[8, 8, 10, 11] 0.0002[8, 9, 12, 9]
+P100_corr_c2e8_w8_L8: n 18 squares 3 fam 0 S 45.510207 S/G0~36.5950 top 45.5102[1, 5, 10, 15] 0.0070[8, 8, 10, 11] 0.0002[8, 9, 12, 9]
+P100_corr_c2e8_w8_L16: n 18 squares 5 fam 0 S 59.480535 S/G0~47.8286 top 59.4805[1, 5, 10, 15] 0.0140[8, 8, 10, 11] 0.0002[8, 9, 12, 9] 0.0001[9, 9, 11, 12] 0.0001[8, 9, 12, 12]
+corner 3 on edge 10: outward locus direction (0.0075,1.0000), d side / d|corner| = 1.4074 (float), other corners stay on their edges for |corner move| < 578.863 (float)
+P100_corr_c3e10_w4_L0.25: n 18 squares 3 fam 0 S 32.068191 S/G0~25.7862 top 32.0682[1, 5, 8, 12] 0.0003[12, 13, 15, 15] 0.0002[12, 14, 15, 14]
+P100_corr_c3e10_w4_L0.5: n 18 squares 3 fam 0 S 32.506523 S/G0~26.1387 top 32.5065[1, 5, 8, 13] 0.0005[12, 13, 15, 15] 0.0003[11, 14, 15, 14]
+P100_corr_c3e10_w4_L1: n 18 squares 5 fam 0 S 33.380162 S/G0~26.8412 top 33.3802[1, 5, 8, 12] 0.0010[12, 13, 15, 15] 0.0003[11, 14, 15, 14] 0.0002[11, 12, 14, 14] 0.0002[11, 11, 14, 15]
+P100_corr_c3e10_w4_L2: n 18 squares 3 fam 0 S 35.132524 S/G0~28.2502 top 35.1325[1, 5, 8, 13] 0.0018[12, 13, 15, 15] 0.0003[11, 14, 15, 14]
+P100_corr_c3e10_w4_L4: n 18 squares 5 fam 0 S 38.634895 S/G0~31.0665 top 38.6349[1, 5, 8, 13] 0.0036[12, 13, 15, 15] 0.0003[11, 14, 15, 14] 0.0002[11, 12, 14, 14] 0.0002[11, 11, 14, 15]
+P100_corr_c3e10_w4_L8: n 18 squares 3 fam 0 S 45.642780 S/G0~36.7016 top 45.6428[1, 5, 8, 13] 0.0071[12, 13, 15, 15] 0.0003[11, 14, 15, 14]
+P100_corr_c3e10_w4_L16: n 18 squares 3 fam 0 S 59.666006 S/G0~47.9777 top 59.6660[1, 5, 8, 12] 0.0141[12, 13, 15, 15] 0.0003[11, 14, 15, 14]
+P100_corr_c3e10_w8_L0.25: n 18 squares 5 fam 0 S 31.987777 S/G0~25.7215 top 31.9878[1, 5, 8, 12] 0.0003[12, 13, 15, 15] 0.0002[12, 14, 15, 14] 0.0001[11, 12, 14, 14] 0.0001[11, 11, 14, 15]
+P100_corr_c3e10_w8_L0.5: n 18 squares 3 fam 0 S 32.425558 S/G0~26.0736 top 32.4256[1, 5, 8, 13] 0.0005[12, 13, 15, 15] 0.0002[11, 14, 15, 14]
+P100_corr_c3e10_w8_L1: n 18 squares 3 fam 0 S 33.299734 S/G0~26.7765 top 33.2997[1, 5, 8, 12] 0.0009[12, 13, 15, 15] 0.0002[11, 14, 15, 14]
+P100_corr_c3e10_w8_L2: n 18 squares 3 fam 0 S 35.050487 S/G0~28.1843 top 35.0505[1, 5, 8, 12] 0.0018[12, 13, 15, 15] 0.0002[11, 14, 15, 14]
+P100_corr_c3e10_w8_L4: n 18 squares 3 fam 0 S 38.552916 S/G0~31.0006 top 38.5529[1, 5, 8, 12] 0.0035[12, 13, 15, 15] 0.0002[11, 14, 15, 14]
+P100_corr_c3e10_w8_L8: n 18 squares 3 fam 0 S 45.559655 S/G0~36.6348 top 45.5597[1, 5, 8, 13] 0.0070[12, 13, 15, 15] 0.0002[11, 14, 15, 14]
+P100_corr_c3e10_w8_L16: n 18 squares 5 fam 0 S 59.583806 S/G0~47.9116 top 59.5838[1, 5, 8, 13] 0.0141[12, 13, 15, 15] 0.0002[11, 14, 15, 14] 0.0001[11, 11, 13, 14] 0.0001[11, 11, 14, 15]

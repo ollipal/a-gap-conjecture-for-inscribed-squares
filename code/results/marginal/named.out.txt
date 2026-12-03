@@ -1,0 +1,108 @@
+validation: margcert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: qi encloses 1/3 exactly (checked by rationals): expected lo <= 1/3 <= hi, lo < hi, got [3.333333333333333e-1, 3.3333333333333337e-1]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: finger_dumbbell, a = (20, 15/2), b = (21, 15/2): reachm^2 = 17/4 (the wall corners): expected 17/4, got 17/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (26, 0): reachm^2 = 1/4 (1 + 5)^2 + 361/4 = 397/4: expected 397/4, got 397/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (27, 0): reachm^2 = 49/4 + 361/4 = 205/2: expected 205/2, got 205/2: PASS
+validation: verify_cert accepts the referee's certificate on finger_dumbbell ((20,0),(26,0)) / ((20,0),(27,0)), rho = 10: expected Ok, got Some(Ok(())): PASS
+validation: NEGATIVE verify_cert, both pairs below rho ((20,0),(25,0)) / ((20,0),(26,0)): expected Err(high pair not above rho_hi), got Some(Err("high pair not above rho_hi")): PASS
+validation: NEGATIVE verify_cert, high pair (20,0),(30,0) has d = 10 > 8.94: expected Err(high pair too long), got Some(Err("high pair too long")): PASS
+validation: chord (20,15/2)-(21,15/2) of finger_dumbbell lies in the exterior (the wall): expected Outside, got Outside: PASS
+validation: chord (1,0)-(1,2) of the 2 x 2 square lies inside: expected Inside, got Inside: PASS
+validation: NEGATIVE chord (20,0)-(26,0) of finger_dumbbell: over the wall, then along the edge y = 0 (not plainly outside): expected OutsideTouching, got OutsideTouching: PASS
+validation: NEGATIVE chord (10,5)-(30,5) of finger_dumbbell crosses the wall: partly inside, partly outside: expected Mixed, got Mixed: PASS
+validation: NEGATIVE branch and bound alone on finger_dumbbell (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (7, 10): PASS
+validation: NEGATIVE branch and bound alone on the 8-gon (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (1, 4): PASS
+validation: CERT on finger_dumbbell P_2 (marginal pair by hand, referee section 2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the 8-gon ...;41,11;1,12 (even number of m-large squares, so a marginal pair by B2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the variant ...;41,37;1,40 (G/rho >= 1.383 > 2/sqrt5): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on 2 x 2 square perturbed 0,0;2,1/50;2,2;-1/50,2 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on circle-like 20-gon of radius about 100 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: census, 3-4-5 triangle, square in the right angle (side 12/7): FT^2 by hand (the triangle has sliding families, the FT of this square is still defined): expected the multiset ["369/49", "484/49", "628/49", "820/49"], got square side 1.714286 edges [0, 0, 1, 2]: mu = 2.744196, FT^2 = ["820/49", "484/49", "369/49", "628/49"]: m-large: PASS
+validation: NEGATIVE census of the unit square (sliding families: must be refused): expected INCOMPLETE, got Some("INCOMPLETE (sliding families)"): PASS
+validation: margcert: 27 of 27 cases PASS
+# ROW name n status seconds
+results/gap/nonarrow_25.poly: CERTIFIED: no marginal pair; rho in [1.201397304, 1.201409318] (eps 1/100000); 444 cells, depth 5
+ROW	results/gap/nonarrow_25.poly	25	CERTIFIED	1.0
+results/gap/descent_41.poly: MARGINAL PAIR FOUND (grid); rho in [17788.755158800, 17788.933046351] (eps 1/100000); 5 edge pairs with an exact certificate
+results/gap/descent_41.poly: CERT edges (31, 37) low pair (s, t) = (1, 7/8), high pair (s, t) = (1, 1); KIND (iii) finger/wedge; near-marginal pair a = (-3134.000000, -11741.000000) on edge 31, b = (11867.479980, -9786.677979) on edge 37, d = 15128.244319, reachm = 17788.833378075 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8504; chord Inside; short arc forward (5 corners), its piece has inradius [5276.197894, 5281.474092] (2 r_p / d = 0.6975)
+KIND	results/gap/descent_41.poly	(iii) finger/wedge
+results/gap/descent_41.poly: CERT edges (31, 38) low pair (s, t) = (1, 4878899596318037/18014398509481984), high pair (s, t) = (1, 0); KIND (iv) other: chord partly inside, partly outside; near-marginal pair a = (-3134.000000, -11741.000000) on edge 31, b = (12148.824788, -9743.875244) on edge 38, d = 15412.762270, reachm = 17788.757228766 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8664; chord Mixed; short arc forward (6 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/gap/descent_41.poly	(iv) other: chord partly inside, partly outside
+results/gap/descent_41.poly: CERT edges (32, 37) low pair (s, t) = (9/16, 0), high pair (s, t) = (6004799503160661/288230376151711744, 1); KIND (iii) finger/wedge; near-marginal pair a = (-2838.956380, -12218.460897) on edge 32, b = (11618.449219, -9301.994141) on edge 37, d = 14748.639090, reachm = 17788.853111798 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8291; chord Inside; short arc forward (5 corners), its piece has inradius [5285.452814, 5290.738267] (2 r_p / d = 0.7167)
+KIND	results/gap/descent_41.poly	(iii) finger/wedge
+results/gap/descent_41.poly: CERT edges (32, 38) low pair (s, t) = (5254199565265579/18014398509481984, 0), high pair (s, t) = (6004799503160661/288230376151711744, 0); KIND (iii) finger/wedge; near-marginal pair a = (-2796.911621, -12286.500763) on edge 32, b = (11583.000000, -9233.000000) on edge 38, d = 14700.534859, reachm = 17788.818383110 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8264; chord Inside; short arc forward (5 corners), its piece has inradius [5286.016622, 5291.302639] (2 r_p / d = 0.7192)
+KIND	results/gap/descent_41.poly	(iii) finger/wedge
+results/gap/descent_41.poly: CERT edges (32, 40) low pair (s, t) = (3/8, 0), high pair (s, t) = (5254199565265579/36028797018963968, 6380099472108203/18014398509481984); KIND (iii) finger/wedge; near-marginal pair a = (-1601.035563, -14221.753779) on edge 32, b = (11540.139140, -7137.962204) on edge 40, d = 14928.850446, reachm = 17788.845170358 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8392; chord Inside; short arc forward (8 corners), its piece has inradius [5159.201461, 5164.360662] (2 r_p / d = 0.6912)
+KIND	results/gap/descent_41.poly	(iii) finger/wedge
+ROW	results/gap/descent_41.poly	41	MARGINAL	1.1
+results/sharp/finger_dumbbell.poly: MARGINAL PAIR FOUND (grid); rho in [10.000000000, 10.000100000] (eps 1/100000); 6 edge pairs with an exact certificate
+results/sharp/finger_dumbbell.poly: CERT edges (0, 3) low pair (s, t) = (1, 1), high pair (s, t) = (6567749456581973/9007199254740992, 1); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (14.754588, 0.000000) on edge 0, b = (21.000000, 0.000000) on edge 3, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+results/sharp/finger_dumbbell.poly: CERT edges (0, 4) low pair (s, t) = (1, 0), high pair (s, t) = (1, 4878899596318037/18014398509481984); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (20.000000, 0.000000) on edge 0, b = (26.245412, 0.000000) on edge 4, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+results/sharp/finger_dumbbell.poly: CERT edges (1, 4) low pair (s, t) = (0, 0), high pair (s, t) = (0, 4878899596318037/18014398509481984); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (20.000000, 0.000000) on edge 1, b = (26.245412, 0.000000) on edge 4, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+results/sharp/finger_dumbbell.poly: CERT edges (6, 9) low pair (s, t) = (1, 1), high pair (s, t) = (6567749456581973/9007199254740992, 1); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (26.245412, 20.000000) on edge 6, b = (20.000000, 20.000000) on edge 9, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+results/sharp/finger_dumbbell.poly: CERT edges (6, 10) low pair (s, t) = (1, 0), high pair (s, t) = (1, 4878899596318037/18014398509481984); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (21.000000, 20.000000) on edge 6, b = (14.754588, 20.000000) on edge 10, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+results/sharp/finger_dumbbell.poly: CERT edges (7, 10) low pair (s, t) = (0, 0), high pair (s, t) = (0, 4878899596318037/18014398509481984); KIND (ii) exterior wall (chord partly on the boundary); near-marginal pair a = (21.000000, 20.000000) on edge 7, b = (14.754588, 20.000000) on edge 10, d = 6.245412, reachm = 10.000064668 (rho in [10.000000000, 10.000100000]), d/rho = 0.6245; chord OutsideTouching; short arc forward (3 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/sharp/finger_dumbbell.poly	(ii) exterior wall (chord partly on the boundary)
+ROW	results/sharp/finger_dumbbell.poly	16	MARGINAL	0.3
+results/gap/nonarrow_26b.poly: CERTIFIED: no marginal pair; rho in [1.241547310, 1.241559726] (eps 1/100000); 503 cells, depth 5
+ROW	results/gap/nonarrow_26b.poly	26	CERTIFIED	0.4
+results/sharp/finger_square.poly: CERTIFIED: no marginal pair; rho in [2.000000000, 2.000020000] (eps 1/100000); 90 cells, depth 5
+ROW	results/sharp/finger_square.poly	8	CERTIFIED	0.0
+results/gap/best_gap_41.poly: MARGINAL PAIR FOUND (grid); rho in [17.804470308, 17.804648352] (eps 1/100000); 5 edge pairs with an exact certificate
+results/gap/best_gap_41.poly: CERT edges (31, 37) low pair (s, t) = (1, 7/8), high pair (s, t) = (1, 1); KIND (iii) finger/wedge; near-marginal pair a = (-3.095860, -11.728560) on edge 31, b = (11.887768, -9.782265) on edge 37, d = 15.109506, reachm = 17.804543078 (rho in [17.804470308, 17.804648352]), d/rho = 0.8486; chord Inside; short arc forward (5 corners), its piece has inradius [5.268920, 5.274189] (2 r_p / d = 0.6974)
+KIND	results/gap/best_gap_41.poly	(iii) finger/wedge
+results/gap/best_gap_41.poly: CERT edges (31, 38) low pair (s, t) = (1, 4878899596318037/18014398509481984), high pair (s, t) = (1, 0); KIND (iv) other: chord partly inside, partly outside; near-marginal pair a = (-3.095860, -11.728560) on edge 31, b = (12.167194, -9.740407) on edge 38, d = 15.391997, reachm = 17.804570389 (rho in [17.804470308, 17.804648352]), d/rho = 0.8645; chord Mixed; short arc forward (6 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/gap/best_gap_41.poly	(iv) other: chord partly inside, partly outside
+results/gap/best_gap_41.poly: CERT edges (32, 37) low pair (s, t) = (9/16, 0), high pair (s, t) = (6004799503160661/288230376151711744, 1); KIND (iii) finger/wedge; near-marginal pair a = (-2.808275, -12.197478) on edge 32, b = (11.649209, -9.305969) on edge 37, d = 14.743801, reachm = 17.804483364 (rho in [17.804470308, 17.804648352]), d/rho = 0.8281; chord Inside; short arc forward (5 corners), its piece has inradius [5.277403, 5.282681] (2 r_p / d = 0.7159)
+KIND	results/gap/best_gap_41.poly	(iii) finger/wedge
+results/gap/best_gap_41.poly: CERT edges (32, 38) low pair (s, t) = (5254199565265579/18014398509481984, 0), high pair (s, t) = (6004799503160661/288230376151711744, 0); KIND (iii) finger/wedge; near-marginal pair a = (-2.770016, -12.259861) on edge 32, b = (11.617430, -9.242520) on edge 38, d = 14.700440, reachm = 17.804523138 (rho in [17.804470308, 17.804648352]), d/rho = 0.8257; chord Inside; short arc forward (5 corners), its piece has inradius [5.277877, 5.283155] (2 r_p / d = 0.7181)
+KIND	results/gap/best_gap_41.poly	(iii) finger/wedge
+results/gap/best_gap_41.poly: CERT edges (32, 40) low pair (s, t) = (3/8, 0), high pair (s, t) = (6004799503160661/36028797018963968, 7130699410003285/18014398509481984); KIND (iii) finger/wedge; near-marginal pair a = (-1.368858, -14.544501) on edge 32, b = (11.346987, -6.804402) on edge 40, d = 14.886298, reachm = 17.804547409 (rho in [17.804470308, 17.804648352]), d/rho = 0.8361; chord Inside; short arc forward (8 corners), its piece has inradius [5.110462, 5.115572] (2 r_p / d = 0.6866)
+KIND	results/gap/best_gap_41.poly	(iii) finger/wedge
+ROW	results/gap/best_gap_41.poly	41	MARGINAL	1.8
+results/sharp/sharp_48.poly: CERTIFIED: no marginal pair; rho in [1.287766861, 1.287779739] (eps 1/100000); 1280 cells, depth 6
+ROW	results/sharp/sharp_48.poly	48	CERTIFIED	0.9
+results/sharp/sharp_47.poly: CERTIFIED: no marginal pair; rho in [14.923863198, 14.924012436] (eps 1/100000); 1283 cells, depth 5
+ROW	results/sharp/sharp_47.poly	47	CERTIFIED	1.6
+results/gap/best_gap_40.poly: MARGINAL PAIR FOUND (grid); rho in [15.470196570, 15.470351272] (eps 1/100000); 6 edge pairs with an exact certificate
+results/gap/best_gap_40.poly: CERT edges (1, 5) low pair (s, t) = (1, 3/8), high pair (s, t) = (1, 6943049425529515/9007199254740992); KIND (iii) finger/wedge; near-marginal pair a = (-2.172080, -10.031260) on edge 1, b = (10.562128, -13.994956) on edge 5, d = 13.336826, reachm = 15.470287590 (rho in [15.470196570, 15.470351272]), d/rho = 0.8621; chord Inside; short arc forward (3 corners), its piece has inradius [5.278496, 5.283774] (2 r_p / d = 0.7916)
+KIND	results/gap/best_gap_40.poly	(iii) finger/wedge
+results/gap/best_gap_40.poly: CERT edges (2, 5) low pair (s, t) = (8631899285793451/18014398509481984, 0), high pair (s, t) = (1/8, 5441849549739349/9007199254740992); KIND (iii) finger/wedge; near-marginal pair a = (-2.109087, -12.090602) on edge 2, b = (10.616254, -11.983798) on edge 5, d = 12.725789, reachm = 15.470340493 (rho in [15.470196570, 15.470351272]), d/rho = 0.8226; chord Inside; short arc forward (3 corners), its piece has inradius [5.263477, 5.268740] (2 r_p / d = 0.8272)
+KIND	results/gap/best_gap_40.poly	(iii) finger/wedge
+results/gap/best_gap_40.poly: CERT edges (2, 38) low pair (s, t) = (0, 1), high pair (s, t) = (13/16, 8256599316845909/36028797018963968); KIND (ii) exterior wall; near-marginal pair a = (-1.767345, -23.262700) on edge 2, b = (-14.053439, -18.186393) on edge 38, d = 13.293494, reachm = 15.470308528 (rho in [15.470196570, 15.470351272]), d/rho = 0.8593; chord Outside; short arc backward (4 corners), its piece has inradius [4.608949, 4.613558] (2 r_p / d = 0.6934)
+KIND	results/gap/best_gap_40.poly	(ii) exterior wall
+results/gap/best_gap_40.poly: CERT edges (10, 14) low pair (s, t) = (5/16, 1), high pair (s, t) = (1/4, 1); KIND (iii) finger/wedge; near-marginal pair a = (14.383640, -2.681398) on edge 10, b = (20.211600, 9.397520) on edge 14, d = 13.411389, reachm = 15.470282571 (rho in [15.470196570, 15.470351272]), d/rho = 0.8669; chord Inside; short arc forward (4 corners), its piece has inradius [4.962559, 4.967522] (2 r_p / d = 0.7401)
+KIND	results/gap/best_gap_40.poly	(iii) finger/wedge
+results/gap/best_gap_40.poly: CERT edges (10, 15) low pair (s, t) = (5/16, 0), high pair (s, t) = (4878899596318037/18014398509481984, 6004799503160661/288230376151711744); KIND (iii) finger/wedge; near-marginal pair a = (14.411719, -2.693043) on edge 10, b = (20.203348, 9.421788) on edge 15, d = 13.428033, reachm = 15.470301860 (rho in [15.470196570, 15.470351272]), d/rho = 0.8680; chord Inside; short arc forward (5 corners), its piece has inradius [4.958656, 4.963615] (2 r_p / d = 0.7386)
+KIND	results/gap/best_gap_40.poly	(iii) finger/wedge
+results/gap/best_gap_40.poly: CERT edges (36, 37) low pair (s, t) = (8819549270267221/9007199254740992, 6004799503160661/288230376151711744), high pair (s, t) = (7/16, 1/2); KIND (iii) finger/wedge; near-marginal pair a = (-41.635060, -27.790837) on edge 36, b = (-29.490239, -32.297976) on edge 37, d = 12.954188, reachm = 15.470328327 (rho in [15.470196570, 15.470351272]), d/rho = 0.8374; chord Inside; short arc forward (1 corners), its piece has inradius [4.277749, 4.282027] (2 r_p / d = 0.6604)
+KIND	results/gap/best_gap_40.poly	(iii) finger/wedge
+ROW	results/gap/best_gap_40.poly	40	MARGINAL	3.1
+results/sharp/sharp_43.poly: CERTIFIED: no marginal pair; rho in [15.072173537, 15.072324258] (eps 1/100000); 1133 cells, depth 10
+ROW	results/sharp/sharp_43.poly	43	CERTIFIED	2.3
+results/hubproof/gon41.poly: MARGINAL PAIR FOUND (grid); rho in [17788.755158800, 17788.933046351] (eps 1/100000); 5 edge pairs with an exact certificate
+results/hubproof/gon41.poly: CERT edges (31, 37) low pair (s, t) = (1, 7/8), high pair (s, t) = (1, 1); KIND (iii) finger/wedge; near-marginal pair a = (-3134.000000, -11741.000000) on edge 31, b = (11867.479980, -9786.677979) on edge 37, d = 15128.244319, reachm = 17788.833378075 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8504; chord Inside; short arc forward (5 corners), its piece has inradius [5276.197894, 5281.474092] (2 r_p / d = 0.6975)
+KIND	results/hubproof/gon41.poly	(iii) finger/wedge
+results/hubproof/gon41.poly: CERT edges (31, 38) low pair (s, t) = (1, 4878899596318037/18014398509481984), high pair (s, t) = (1, 0); KIND (iv) other: chord partly inside, partly outside; near-marginal pair a = (-3134.000000, -11741.000000) on edge 31, b = (12148.824788, -9743.875244) on edge 38, d = 15412.762270, reachm = 17788.757228766 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8664; chord Mixed; short arc forward (6 corners), its piece has inradius n/a (2 r_p / d = n/a)
+KIND	results/hubproof/gon41.poly	(iv) other: chord partly inside, partly outside
+results/hubproof/gon41.poly: CERT edges (32, 37) low pair (s, t) = (9/16, 0), high pair (s, t) = (6004799503160661/288230376151711744, 1); KIND (iii) finger/wedge; near-marginal pair a = (-2838.956380, -12218.460897) on edge 32, b = (11618.449219, -9301.994141) on edge 37, d = 14748.639090, reachm = 17788.853111798 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8291; chord Inside; short arc forward (5 corners), its piece has inradius [5285.452814, 5290.738267] (2 r_p / d = 0.7167)
+KIND	results/hubproof/gon41.poly	(iii) finger/wedge
+results/hubproof/gon41.poly: CERT edges (32, 38) low pair (s, t) = (5254199565265579/18014398509481984, 0), high pair (s, t) = (6004799503160661/288230376151711744, 0); KIND (iii) finger/wedge; near-marginal pair a = (-2796.911621, -12286.500763) on edge 32, b = (11583.000000, -9233.000000) on edge 38, d = 14700.534859, reachm = 17788.818383110 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8264; chord Inside; short arc forward (5 corners), its piece has inradius [5286.016622, 5291.302639] (2 r_p / d = 0.7192)
+KIND	results/hubproof/gon41.poly	(iii) finger/wedge
+results/hubproof/gon41.poly: CERT edges (32, 40) low pair (s, t) = (3/8, 0), high pair (s, t) = (5254199565265579/36028797018963968, 6380099472108203/18014398509481984); KIND (iii) finger/wedge; near-marginal pair a = (-1601.035563, -14221.753779) on edge 32, b = (11540.139140, -7137.962204) on edge 40, d = 14928.850446, reachm = 17788.845170358 (rho in [17788.755158800, 17788.933046351]), d/rho = 0.8392; chord Inside; short arc forward (8 corners), its piece has inradius [5159.201461, 5164.360662] (2 r_p / d = 0.6912)
+KIND	results/hubproof/gon41.poly	(iii) finger/wedge
+ROW	results/hubproof/gon41.poly	41	MARGINAL	0.9
+results/sharp/sharp_51.poly: CERTIFIED: no marginal pair; rho in [1.242915186, 1.242927615] (eps 1/100000); 1467 cells, depth 5
+ROW	results/sharp/sharp_51.poly	51	CERTIFIED	1.2

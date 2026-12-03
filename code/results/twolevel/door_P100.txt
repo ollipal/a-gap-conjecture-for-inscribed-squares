@@ -1,0 +1,271 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+# base P100: G~1.243619 (float, unconfirmed; certified enclosures in summary)
+P100: n 13  squares 1 (exact count)  S 31.469394 (exact, printed to 6 places)  rho~300.8789 (proved to 1e-4 rel.)  G~1.243619 (float, unconfirmed)  S/G~25.3047 (float, unconfirmed)
+    side 31.469394  edges [1, 5, 8, 10]  corners (-20.641,-2.941) (3.045,-23.661) (23.765,0.025) (0.079,20.745)
+P100_c0e1_tri_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tri_w4_M0.5: NOT SIMPLE
+P100_c0e1_tri_w4_M1: NOT SIMPLE
+P100_c0e1_tri_w4_M2: NOT SIMPLE
+P100_c0e1_tri_w4_M5: NOT SIMPLE
+P100_c0e1_tri_w4_M10: NOT SIMPLE
+P100_c0e1_tri_w4_M20: NOT SIMPLE
+P100_c0e1_tri_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tri_w8_M0.5: NOT SIMPLE
+P100_c0e1_tri_w8_M1: NOT SIMPLE
+P100_c0e1_tri_w8_M2: NOT SIMPLE
+P100_c0e1_tri_w8_M5: NOT SIMPLE
+P100_c0e1_tri_w8_M10: NOT SIMPLE
+P100_c0e1_tri_w8_M20: NOT SIMPLE
+P100_c0e1_tri_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tri_w20_M0.5: NOT SIMPLE
+P100_c0e1_tri_w20_M1: NOT SIMPLE
+P100_c0e1_tri_w20_M2: NOT SIMPLE
+P100_c0e1_tri_w20_M5: NOT SIMPLE
+P100_c0e1_tri_w20_M10: NOT SIMPLE
+P100_c0e1_tri_w20_M20: NOT SIMPLE
+P100_c0e1_quad_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_quad_w4_M0.5: NOT SIMPLE
+P100_c0e1_quad_w4_M1: NOT SIMPLE
+P100_c0e1_quad_w4_M2: NOT SIMPLE
+P100_c0e1_quad_w4_M5: NOT SIMPLE
+P100_c0e1_quad_w4_M10: NOT SIMPLE
+P100_c0e1_quad_w4_M20: NOT SIMPLE
+P100_c0e1_quad_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_quad_w8_M0.5: NOT SIMPLE
+P100_c0e1_quad_w8_M1: NOT SIMPLE
+P100_c0e1_quad_w8_M2: NOT SIMPLE
+P100_c0e1_quad_w8_M5: NOT SIMPLE
+P100_c0e1_quad_w8_M10: NOT SIMPLE
+P100_c0e1_quad_w8_M20: NOT SIMPLE
+P100_c0e1_quad_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_quad_w20_M0.5: NOT SIMPLE
+P100_c0e1_quad_w20_M1: NOT SIMPLE
+P100_c0e1_quad_w20_M2: NOT SIMPLE
+P100_c0e1_quad_w20_M5: NOT SIMPLE
+P100_c0e1_quad_w20_M10: NOT SIMPLE
+P100_c0e1_quad_w20_M20: NOT SIMPLE
+P100_c0e1_tilt_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tilt_w4_M0.5: NOT SIMPLE
+P100_c0e1_tilt_w4_M1: NOT SIMPLE
+P100_c0e1_tilt_w4_M2: NOT SIMPLE
+P100_c0e1_tilt_w4_M5: NOT SIMPLE
+P100_c0e1_tilt_w4_M10: NOT SIMPLE
+P100_c0e1_tilt_w4_M20: NOT SIMPLE
+P100_c0e1_tilt_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tilt_w8_M0.5: NOT SIMPLE
+P100_c0e1_tilt_w8_M1: NOT SIMPLE
+P100_c0e1_tilt_w8_M2: NOT SIMPLE
+P100_c0e1_tilt_w8_M5: NOT SIMPLE
+P100_c0e1_tilt_w8_M10: NOT SIMPLE
+P100_c0e1_tilt_w8_M20: NOT SIMPLE
+P100_c0e1_tilt_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c0e1_tilt_w20_M0.5: NOT SIMPLE
+P100_c0e1_tilt_w20_M1: NOT SIMPLE
+P100_c0e1_tilt_w20_M2: NOT SIMPLE
+P100_c0e1_tilt_w20_M5: NOT SIMPLE
+P100_c0e1_tilt_w20_M10: NOT SIMPLE
+P100_c0e1_tilt_w20_M20: NOT SIMPLE
+P100_c1e5_tri_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tri_w4_M0.5: NOT SIMPLE
+P100_c1e5_tri_w4_M1: NOT SIMPLE
+P100_c1e5_tri_w4_M2: NOT SIMPLE
+P100_c1e5_tri_w4_M5: NOT SIMPLE
+P100_c1e5_tri_w4_M10: NOT SIMPLE
+P100_c1e5_tri_w4_M20: NOT SIMPLE
+P100_c1e5_tri_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tri_w8_M0.5: NOT SIMPLE
+P100_c1e5_tri_w8_M1: NOT SIMPLE
+P100_c1e5_tri_w8_M2: NOT SIMPLE
+P100_c1e5_tri_w8_M5: NOT SIMPLE
+P100_c1e5_tri_w8_M10: NOT SIMPLE
+P100_c1e5_tri_w8_M20: NOT SIMPLE
+P100_c1e5_tri_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tri_w20_M0.5: NOT SIMPLE
+P100_c1e5_tri_w20_M1: NOT SIMPLE
+P100_c1e5_tri_w20_M2: NOT SIMPLE
+P100_c1e5_tri_w20_M5: NOT SIMPLE
+P100_c1e5_tri_w20_M10: NOT SIMPLE
+P100_c1e5_tri_w20_M20: NOT SIMPLE
+P100_c1e5_quad_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_quad_w4_M0.5: NOT SIMPLE
+P100_c1e5_quad_w4_M1: NOT SIMPLE
+P100_c1e5_quad_w4_M2: NOT SIMPLE
+P100_c1e5_quad_w4_M5: NOT SIMPLE
+P100_c1e5_quad_w4_M10: NOT SIMPLE
+P100_c1e5_quad_w4_M20: NOT SIMPLE
+P100_c1e5_quad_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_quad_w8_M0.5: NOT SIMPLE
+P100_c1e5_quad_w8_M1: NOT SIMPLE
+P100_c1e5_quad_w8_M2: NOT SIMPLE
+P100_c1e5_quad_w8_M5: NOT SIMPLE
+P100_c1e5_quad_w8_M10: NOT SIMPLE
+P100_c1e5_quad_w8_M20: NOT SIMPLE
+P100_c1e5_quad_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_quad_w20_M0.5: NOT SIMPLE
+P100_c1e5_quad_w20_M1: NOT SIMPLE
+P100_c1e5_quad_w20_M2: NOT SIMPLE
+P100_c1e5_quad_w20_M5: NOT SIMPLE
+P100_c1e5_quad_w20_M10: NOT SIMPLE
+P100_c1e5_quad_w20_M20: NOT SIMPLE
+P100_c1e5_tilt_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tilt_w4_M0.5: NOT SIMPLE
+P100_c1e5_tilt_w4_M1: NOT SIMPLE
+P100_c1e5_tilt_w4_M2: NOT SIMPLE
+P100_c1e5_tilt_w4_M5: NOT SIMPLE
+P100_c1e5_tilt_w4_M10: NOT SIMPLE
+P100_c1e5_tilt_w4_M20: NOT SIMPLE
+P100_c1e5_tilt_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tilt_w8_M0.5: NOT SIMPLE
+P100_c1e5_tilt_w8_M1: NOT SIMPLE
+P100_c1e5_tilt_w8_M2: NOT SIMPLE
+P100_c1e5_tilt_w8_M5: NOT SIMPLE
+P100_c1e5_tilt_w8_M10: NOT SIMPLE
+P100_c1e5_tilt_w8_M20: NOT SIMPLE
+P100_c1e5_tilt_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c1e5_tilt_w20_M0.5: NOT SIMPLE
+P100_c1e5_tilt_w20_M1: NOT SIMPLE
+P100_c1e5_tilt_w20_M2: NOT SIMPLE
+P100_c1e5_tilt_w20_M5: NOT SIMPLE
+P100_c1e5_tilt_w20_M10: NOT SIMPLE
+P100_c1e5_tilt_w20_M20: NOT SIMPLE
+P100_c2e8_tri_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tri_w4_M0.5: n 20 squares 7 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w4_M1: n 20 squares 9 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w4_M2: n 20 squares 9 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w4_M5: n 20 squares 13 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w4_M10: n 20 squares 13 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w4_M20: n 20 squares 13 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 17] 31.6914[0, 5, 9, 17] 31.6874[1, 5, 9, 17] 31.2732[0, 4, 14, 17]
+P100_c2e8_tri_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tri_w8_M0.5: n 20 squares 9 fam 0 S 31.723762 S/G0~25.5092  top 31.7238[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w8_M1: n 20 squares 9 fam 0 S 31.751163 S/G0~25.5313  top 31.7512[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w8_M2: n 20 squares 13 fam 0 S 31.763032 S/G0~25.5408  top 31.7630[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w8_M5: n 20 squares 13 fam 0 S 31.771390 S/G0~25.5475  top 31.7714[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w8_M10: n 20 squares 13 fam 0 S 31.774217 S/G0~25.5498  top 31.7742[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w8_M20: n 20 squares 13 fam 0 S 31.775633 S/G0~25.5509  top 31.7756[0, 5, 10, 17] 31.6015[0, 4, 9, 17] 31.5784[1, 5, 9, 17] 31.3825[0, 4, 14, 17]
+P100_c2e8_tri_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tri_w20_M0.5: n 20 squares 9 fam 0 S 31.896346 S/G0~25.6480  top 31.8963[0, 5, 11, 17] 31.7128[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.2188[0, 4, 13, 17]
+P100_c2e8_tri_w20_M1: n 20 squares 13 fam 0 S 32.011606 S/G0~25.7407  top 32.0116[0, 5, 10, 17] 31.7209[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.2053[0, 4, 13, 17]
+P100_c2e8_tri_w20_M2: n 20 squares 13 fam 0 S 32.025563 S/G0~25.7519  top 32.0256[0, 5, 10, 17] 31.7260[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.1990[0, 4, 13, 17]
+P100_c2e8_tri_w20_M5: n 20 squares 13 fam 0 S 32.033775 S/G0~25.7585  top 32.0338[0, 5, 10, 17] 31.7289[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.1959[0, 4, 13, 17]
+P100_c2e8_tri_w20_M10: n 20 squares 13 fam 0 S 32.036572 S/G0~25.7608  top 32.0366[0, 5, 10, 17] 31.7300[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.1946[0, 4, 13, 17]
+P100_c2e8_tri_w20_M20: n 20 squares 13 fam 0 S 32.037660 S/G0~25.7616  top 32.0377[0, 5, 10, 17] 31.7304[0, 4, 10, 17] 31.5130[1, 5, 9, 17] 31.1938[0, 4, 13, 17]
+P100_c2e8_quad_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_quad_w4_M0.5: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w4_M1: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w4_M2: n 21 squares 13 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w4_M5: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w4_M10: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w4_M20: n 21 squares 15 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_quad_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_quad_w8_M0.5: n 21 squares 11 fam 0 S 31.737343 S/G0~25.5202  top 31.7373[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w8_M1: n 21 squares 13 fam 0 S 31.769865 S/G0~25.5463  top 31.7699[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w8_M2: n 21 squares 11 fam 0 S 31.784988 S/G0~25.5585  top 31.7850[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w8_M5: n 21 squares 11 fam 0 S 31.795285 S/G0~25.5668  top 31.7953[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w8_M10: n 21 squares 13 fam 0 S 31.798007 S/G0~25.5689  top 31.7980[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w8_M20: n 21 squares 15 fam 0 S 31.799707 S/G0~25.5703  top 31.7997[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_quad_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_quad_w20_M0.5: n 21 squares 11 fam 0 S 31.885407 S/G0~25.6392  top 31.8854[0, 5, 11, 18] 31.7321[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0955[0, 4, 13, 18]
+P100_c2e8_quad_w20_M1: n 21 squares 11 fam 0 S 32.076597 S/G0~25.7930  top 32.0766[0, 5, 10, 18] 31.7444[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 30.8787[0, 4, 14, 18]
+P100_c2e8_quad_w20_M2: n 21 squares 11 fam 0 S 32.089110 S/G0~25.8030  top 32.0891[0, 5, 10, 18] 31.7490[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 30.8634[0, 4, 14, 18]
+P100_c2e8_quad_w20_M5: n 21 squares 13 fam 0 S 32.098171 S/G0~25.8103  top 32.0982[0, 5, 10, 18] 31.7522[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 30.8491[0, 4, 14, 18]
+P100_c2e8_quad_w20_M10: n 21 squares 13 fam 0 S 32.101358 S/G0~25.8129  top 32.1014[0, 5, 10, 18] 31.7534[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 30.8459[0, 4, 14, 18]
+P100_c2e8_quad_w20_M20: n 21 squares 15 fam 0 S 32.103055 S/G0~25.8142  top 32.1031[0, 5, 10, 18] 31.7540[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 30.8454[0, 4, 14, 18]
+P100_c2e8_tilt_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tilt_w4_M0.5: n 21 squares 7 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w4_M1: n 21 squares 9 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w4_M2: n 21 squares 9 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w4_M5: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w4_M10: n 21 squares 11 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w4_M20: n 21 squares 13 fam 0 S 31.710664 S/G0~25.4987  top 31.7107[0, 4, 9, 18] 31.6914[0, 5, 9, 18] 31.6874[1, 5, 9, 18] 31.2732[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tilt_w8_M0.5: n 21 squares 9 fam 0 S 31.850935 S/G0~25.6115  top 31.8509[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M1: n 21 squares 9 fam 0 S 31.898436 S/G0~25.6497  top 31.8984[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M2: n 21 squares 9 fam 0 S 31.921882 S/G0~25.6685  top 31.9219[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M5: n 21 squares 11 fam 0 S 31.937796 S/G0~25.6813  top 31.9378[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M10: n 21 squares 13 fam 0 S 31.942673 S/G0~25.6853  top 31.9427[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w8_M20: n 21 squares 13 fam 0 S 31.945474 S/G0~25.6875  top 31.9455[0, 5, 10, 18] 31.6015[0, 4, 9, 18] 31.5784[1, 5, 9, 18] 31.3825[0, 4, 15, 18]
+P100_c2e8_tilt_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c2e8_tilt_w20_M0.5: n 21 squares 9 fam 0 S 31.919497 S/G0~25.6666  top 31.9195[0, 5, 11, 18] 31.8553[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.1145[0, 4, 13, 18]
+P100_c2e8_tilt_w20_M1: n 21 squares 11 fam 0 S 32.376055 S/G0~26.0338  top 32.3761[0, 5, 11, 18] 31.8737[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0794[0, 4, 14, 18]
+P100_c2e8_tilt_w20_M2: n 21 squares 11 fam 0 S 32.476830 S/G0~26.1148  top 32.4768[0, 5, 10, 18] 31.8858[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0686[0, 4, 14, 18]
+P100_c2e8_tilt_w20_M5: n 21 squares 13 fam 0 S 32.490513 S/G0~26.1258  top 32.4905[0, 5, 10, 18] 31.8906[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0643[0, 4, 14, 18]
+P100_c2e8_tilt_w20_M10: n 21 squares 13 fam 0 S 32.493772 S/G0~26.1284  top 32.4938[0, 5, 10, 18] 31.8917[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0631[0, 4, 14, 18]
+P100_c2e8_tilt_w20_M20: n 21 squares 13 fam 0 S 32.495317 S/G0~26.1296  top 32.4953[0, 5, 10, 18] 31.8922[0, 4, 10, 18] 31.5130[1, 5, 9, 18] 31.0621[0, 4, 14, 18]
+P100_c3e10_tri_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tri_w4_M0.5: n 20 squares 7 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w4_M1: n 20 squares 9 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w4_M2: n 20 squares 9 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w4_M5: n 20 squares 13 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w4_M10: n 20 squares 13 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w4_M20: n 20 squares 15 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 16] 31.6306[0, 4, 8, 16] 31.6290[0, 5, 8, 16] 31.1933[0, 4, 8, 11]
+P100_c3e10_tri_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tri_w8_M0.5: n 20 squares 9 fam 0 S 31.707003 S/G0~25.4958  top 31.7070[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w8_M1: n 20 squares 9 fam 0 S 31.734203 S/G0~25.5176  top 31.7342[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w8_M2: n 20 squares 13 fam 0 S 31.750628 S/G0~25.5308  top 31.7506[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w8_M5: n 20 squares 13 fam 0 S 31.760707 S/G0~25.5389  top 31.7607[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w8_M10: n 20 squares 13 fam 0 S 31.763606 S/G0~25.5413  top 31.7636[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w8_M20: n 20 squares 15 fam 0 S 31.765076 S/G0~25.5425  top 31.7651[0, 5, 8, 15] 31.5788[1, 5, 8, 16] 31.5214[0, 4, 8, 16] 31.3025[0, 4, 8, 11]
+P100_c3e10_tri_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tri_w20_M0.5: n 20 squares 9 fam 0 S 31.812057 S/G0~25.5802  top 31.8121[0, 5, 8, 14] 31.6877[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1937[0, 4, 8, 12]
+P100_c3e10_tri_w20_M1: n 20 squares 13 fam 0 S 32.120298 S/G0~25.8281  top 32.1203[0, 5, 8, 15] 31.7015[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1858[0, 4, 8, 12]
+P100_c3e10_tri_w20_M2: n 20 squares 13 fam 0 S 32.138450 S/G0~25.8427  top 32.1384[0, 5, 8, 15] 31.7079[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1809[0, 4, 8, 12]
+P100_c3e10_tri_w20_M5: n 20 squares 13 fam 0 S 32.147528 S/G0~25.8500  top 32.1475[0, 5, 8, 15] 31.7111[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1780[0, 4, 8, 12]
+P100_c3e10_tri_w20_M10: n 20 squares 13 fam 0 S 32.151156 S/G0~25.8529  top 32.1512[0, 5, 8, 15] 31.7124[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1770[0, 4, 8, 12]
+P100_c3e10_tri_w20_M20: n 20 squares 15 fam 0 S 32.153620 S/G0~25.8549  top 32.1536[0, 5, 8, 15] 31.7133[0, 4, 8, 15] 31.5131[1, 5, 8, 16] 31.1766[0, 4, 8, 12]
+P100_c3e10_quad_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_quad_w4_M0.5: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w4_M1: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w4_M2: n 21 squares 13 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w4_M5: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w4_M10: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w4_M20: n 21 squares 15 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_quad_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_quad_w8_M0.5: n 21 squares 11 fam 0 S 31.808102 S/G0~25.5771  top 31.8081[0, 5, 8, 15] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w8_M1: n 21 squares 13 fam 0 S 32.078386 S/G0~25.7944  top 32.0784[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w8_M2: n 21 squares 11 fam 0 S 32.112837 S/G0~25.8221  top 32.1128[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w8_M5: n 21 squares 11 fam 0 S 32.133532 S/G0~25.8387  top 32.1335[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w8_M10: n 21 squares 13 fam 0 S 32.143106 S/G0~25.8464  top 32.1431[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w8_M20: n 21 squares 15 fam 0 S 32.146554 S/G0~25.8492  top 32.1466[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_quad_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_quad_w20_M0.5: n 21 squares 11 fam 0 S 31.812703 S/G0~25.5808  top 31.8127[0, 5, 8, 15] 31.8084[0, 4, 8, 15] 31.5131[1, 5, 8, 17] 31.1748[0, 4, 8, 12]
+P100_c3e10_quad_w20_M1: n 21 squares 11 fam 0 S 32.204318 S/G0~25.8957  top 32.2043[0, 5, 8, 15] 32.0423[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.1629[0, 4, 8, 12]
+P100_c3e10_quad_w20_M2: n 21 squares 11 fam 0 S 32.986448 S/G0~26.5246  top 32.9864[0, 5, 8, 15] 32.0585[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.1585[0, 4, 8, 12]
+P100_c3e10_quad_w20_M5: n 21 squares 13 fam 0 S 33.230959 S/G0~26.7212  top 33.2310[0, 5, 8, 16] 32.0738[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.1553[0, 4, 8, 12]
+P100_c3e10_quad_w20_M10: n 21 squares 13 fam 0 S 33.241732 S/G0~26.7298  top 33.2417[0, 5, 8, 16] 32.0772[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.1542[0, 4, 8, 12]
+P100_c3e10_quad_w20_M20: n 21 squares 15 fam 0 S 33.243267 S/G0~26.7311  top 33.2433[0, 5, 8, 16] 32.0777[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.1536[0, 4, 8, 12]
+P100_c3e10_tilt_w4_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tilt_w4_M0.5: n 21 squares 7 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_tilt_w4_M1: n 21 squares 9 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_tilt_w4_M2: n 21 squares 9 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_tilt_w4_M5: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_tilt_w4_M10: n 21 squares 11 fam 0 S 31.688175 S/G0~25.4806  top 31.6882[1, 5, 8, 17] 31.6306[0, 4, 8, 17] 31.6290[0, 5, 8, 17] 31.1933[0, 4, 8, 11]
+P100_c3e10_tilt_w4_M20: NOT SIMPLE
+P100_c3e10_tilt_w8_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tilt_w8_M0.5: n 21 squares 9 fam 0 S 31.789038 S/G0~25.5617  top 31.7890[0, 5, 8, 15] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_tilt_w8_M1: n 21 squares 9 fam 0 S 31.850220 S/G0~25.6109  top 31.8502[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_tilt_w8_M2: n 21 squares 9 fam 0 S 31.879375 S/G0~25.6344  top 31.8794[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_tilt_w8_M5: n 21 squares 11 fam 0 S 31.894693 S/G0~25.6467  top 31.8947[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_tilt_w8_M10: n 21 squares 13 fam 0 S 31.900561 S/G0~25.6514  top 31.9006[0, 5, 8, 16] 31.5788[1, 5, 8, 17] 31.5214[0, 4, 8, 17] 31.3025[0, 4, 8, 11]
+P100_c3e10_tilt_w8_M20: NOT SIMPLE
+P100_c3e10_tilt_w20_M0: n 13 squares 1 fam 0 S 31.469394 S/G0~25.3047  top 31.4694[1, 5, 8, 10]
+P100_c3e10_tilt_w20_M0.5: n 21 squares 9 fam 0 S 31.795470 S/G0~25.5669  top 31.7955[0, 5, 8, 15] 31.7894[0, 4, 8, 15] 31.5131[1, 5, 8, 17] 31.0556[0, 4, 8, 12]
+P100_c3e10_tilt_w20_M1: n 21 squares 11 fam 0 S 32.168360 S/G0~25.8667  top 32.1684[0, 5, 8, 15] 31.8314[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.0380[0, 4, 8, 12]
+P100_c3e10_tilt_w20_M2: n 21 squares 11 fam 0 S 32.526184 S/G0~26.1545  top 32.5262[0, 5, 8, 16] 31.8427[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.0263[0, 4, 8, 12]
+P100_c3e10_tilt_w20_M5: n 21 squares 13 fam 0 S 32.539337 S/G0~26.1650  top 32.5393[0, 5, 8, 16] 31.8472[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.0218[0, 4, 8, 12]
+P100_c3e10_tilt_w20_M10: n 21 squares 13 fam 0 S 32.542798 S/G0~26.1678  top 32.5428[0, 5, 8, 16] 31.8483[0, 4, 8, 16] 31.5131[1, 5, 8, 17] 31.0207[0, 4, 8, 12]
+P100_c3e10_tilt_w20_M20: NOT SIMPLE
+# smallest S over the one-door families: 31.688175 (P100_c3e10_tri_w4_M0.5), S/G0~25.4806 (G0 float; S exact)

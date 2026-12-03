@@ -1,0 +1,540 @@
+\section{Logarithmic spirals}\label{sp:log}
+
+In this section $\kappa>0$, $w=i-\kappa$, and $\mathcal S_\kappa=\{e^{w\theta}:\theta\in\mathbb R\}$ is the
+complete logarithmic spiral of pitch $\kappa$ (here $g=e^{-2\kappa\theta}$).
+The map $\theta\mapsto e^{w\theta}$ is a group isomorphism from $\mathbb R$
+onto $\mathcal S_\kappa\subset\mathbb C^*$. For a square $z_k=c+i^kh$ with all
+corners on $\mathcal S_\kappa$, let $\theta_k$ be the parameters of its
+corners, and put
+\[
+A=\theta_0-\theta_2,\qquad B=\theta_1-\theta_3,\qquad
+\Delta=\theta_0+\theta_2-\theta_1-\theta_3,\qquad \sigma=c/h .
+\]
+
+\subsection{Exact identities}
+
+\begin{lemma}\label{sp:logid}
+$A\ne0$, $B\ne0$, $\sigma=\coth(wA/2)=i\coth(wB/2)$, and
+\[
+\cosh(wA)=e^{-w\Delta},\qquad \cosh(wB)=e^{w\Delta}.
+\]
+For real $X$, $|\cosh(wX)|^2=\cos^2X+\sinh^2(\kappa X)=1+\sinh^2(\kappa X)-\sin^2X$.
+The relabelling $z'_k=z_{k+1}$ (indices modulo $4$) replaces $(A,B,\Delta)$ by
+$(B,-A,-\Delta)$.
+\end{lemma}
+
+\begin{proof}
+The corners are distinct and the parametrisation is injective, so $A,B\ne0$.
+$z_0/z_2=(\sigma+1)/(\sigma-1)=e^{wA}$ gives $\sigma=\coth(wA/2)$, and
+$z_1/z_3=(\sigma+i)/(\sigma-i)=e^{wB}$ gives $\sigma=i\coth(wB/2)$. The number
+$\varrho=z_0z_2/(z_1z_3)=(\sigma^2-1)/(\sigma^2+1)$ lies in $\mathcal S_\kappa$
+with parameter $\Delta$, so $\varrho=e^{w\Delta}$. For $\sigma=\coth p$,
+$(\sigma^2-1)/(\sigma^2+1)=1/(\cosh^2p+\sinh^2p)=1/\cosh2p$; for
+$\sigma=i\coth q$ it is $(\coth^2q+1)/(\coth^2q-1)=\cosh2q$. With
+$\cosh(x+iy)=\cosh x\cos y+i\sinh x\sin y$,
+$|\cosh(-\kappa X+iX)|^2=\cosh^2(\kappa X)\cos^2X+\sinh^2(\kappa X)\sin^2X
+=\cos^2X+\sinh^2(\kappa X)$. The relabelling: $z'_k=c+i^k(ih)$, and
+$\theta'_0-\theta'_2=\theta_1-\theta_3$, $\theta'_1-\theta'_3=\theta_2-\theta_0$,
+$\theta'_0+\theta'_2-\theta'_1-\theta'_3=-\Delta$.
+\end{proof}
+
+\subsection{No squares for steep pitch}
+
+\begin{proposition}\label{sp:N}
+If $\kappa\ge1$, no four points of $\mathcal S_\kappa$ are the corners of a
+square.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{sp:logid}, $\cosh(wA)\cosh(wB)=1$ with $A,B\ne0$. For
+$X\ne0$ and $\kappa\ge1$, $\sinh^2(\kappa X)\ge\sinh^2X>X^2\ge\sin^2X$, so
+$|\cosh(wX)|>1$. Both factors have modulus larger than $1$, a contradiction.
+\end{proof}
+
+The bound $\kappa\ge1$ is where this argument stops: $\sinh^2(\kappa X)>\sin^2X$
+for all $X\ne0$ exactly when $\kappa\ge1$. It is not sharp: Corollary~\ref{sp:steeplog}
+below lowers it to $1/4$.
+Since $X\mapsto e^{wX}$ has ratio $e^{-2\pi\kappa}\le e^{-2\pi}$ between
+consecutive turns, these spirals are not thin; but they show that winding
+infinitely often around a point does not by itself force a square.
+
+\subsection{Steep symmetric double coils with varying pitch}\label{sp:steepsec}
+
+Proposition~\ref{sp:N} extends, with a smaller bound, to coils whose pitch
+varies and to the union of a coil with its point reflection. For $\lambda>0$
+let $\mathcal G_\lambda$ be the family of sets
+\[
+G=\{\pm e^{u+i\Theta(u)}:u\in U\},
+\]
+where $U\subset\mathbb R$ is an interval, $\Theta$ is monotone on $U$ and
+$|\Theta(u)-\Theta(u')|\le\lambda|u-u'|$ for $u,u'\in U$. Here $u=\log r$;
+$\Theta$ need not be differentiable, and where it is, the pitch
+$|du/d\Theta|$ is at least $1/\lambda$. Constant $\Theta$ (two opposite rays)
+is allowed. Each $G$ is a symmetric double coil (or a piece of one) about $0$,
+and when $U$ is unbounded below, $G\cup\{0\}$ is a Jordan arc: two points of
+$G$ with the same modulus differ at most by the sign. We say that $G$ has \emph{chirality} $+1$ if
+$\Theta$ is non-increasing (the arms turn counter-clockwise inwards) and $-1$
+if it is non-decreasing. The complete logarithmic spiral satisfies
+$\mathcal S_\kappa\cup(-\mathcal S_\kappa)\in\mathcal G_{1/\kappa}$ with
+chirality $+1$ ($u=-\kappa\theta$, $\Theta=-u/\kappa$), and so does every
+symmetric double coil made of logarithmic pieces with pitches at least
+$\kappa$ and one sense of rotation. For points $P,P'$ write
+$\langle P,P'\rangle=\Real(\bar PP')$.
+
+\begin{lemma}[the pair condition]\label{sp:pair}
+Let $G\in\mathcal G_\lambda$ have chirality $+1$, let $P,P'\in G$ with
+$|P|\ge|P'|$, and put $L=\log(|P|/|P'|)$, $X=[P,P']$, $D=\langle P,P'\rangle$.
+\begin{enumerate}
+\item[(i)] There is $a\in[0,\lambda L]$ with $P'/|P'|=\pm e^{ia}P/|P|$.
+\item[(ii)] The numbers $a$ of (i) are the zeros of
+$f(a)=X\cos a-D\sin a$. If $\lambda L<\pi$, then (i) fails if and only if
+$X\ne0$ and $f(\lambda L)$ has the sign of $X$.
+\item[(iii)] If $t\ge\lambda|\log(|P|/|P'|)|$, $t<\pi/2$ and
+$|X|\cos t>|D|\sin t$, then (i) fails for the pair in either order of the
+radii and for both chiralities.
+\item[(iv)] If $|P|=|P'|$, then $P'=\pm P$.
+\end{enumerate}
+For chirality $-1$ the same holds with $X$ replaced by $-X$.
+\end{lemma}
+
+\begin{proof}
+(i) Write $P=\varepsilon e^{u+i\Theta(u)}$, $P'=\varepsilon'e^{u'+i\Theta(u')}$
+with $\varepsilon,\varepsilon'=\pm1$ and $u\ge u'$; then
+$0\le\Theta(u')-\Theta(u)\le\lambda(u-u')=\lambda L$. (ii) With
+$\Delta=\arg P'-\arg P$,
+$X\cos a-D\sin a=\Imag\big(e^{-ia}\bar PP'\big)=|P||P'|\sin(\Delta-a)$, which
+vanishes exactly when $e^{ia}P$ and $P'$ are real multiples of each other.
+Its zeros are $\Delta+k\pi$. If $X>0$, then $f>0$ on $[0,a_0)$ and $f<0$ on
+$(a_0,a_0+\pi)$, where $a_0\in(0,\pi)$ is the least positive zero; so for
+$t<\pi$, $f(t)>0$ if and only if $t<a_0$, that is, if and only if $f$ has no
+zero in $[0,t]$. If $X<0$ the same holds with the signs exchanged, and if
+$X=0$, then $a=0$ is a zero. (iii) On $[0,t]$,
+$|X|\cos a\ge|X|\cos t>|D|\sin t\ge|D|\sin a\ge0$, so neither
+$X\cos a-D\sin a$ nor $-X\cos a-D\sin a$ vanishes there; exchanging the two
+points changes $X$ into $-X$ and keeps $D$, and so does changing the
+chirality. (iv) $u=u'$ gives equal values of $\Theta$. For chirality $-1$,
+$a=\Theta(u)-\Theta(u')$ and the equation becomes $(-X)\cos a-D\sin a=0$.
+\end{proof}
+
+\begin{lemma}[sufficiency]\label{sp:pairsuff}
+Let $P_1,\dots,P_n$ be points with $|P_1|>\dots>|P_n|>0$ such that every
+consecutive pair $(P_k,P_{k+1})$ satisfies (i) of Lemma~\ref{sp:pair} for
+chirality $+1$ (if $\lambda\log(|P_k|/|P_{k+1}|)\ge\pi$ this is no
+condition). Then some $G\in\mathcal G_\lambda$ of chirality $+1$, a union of
+pieces of logarithmic double spirals, contains all $P_k$. The same holds for
+chirality $-1$, with (i) in the form for chirality $-1$.
+\end{lemma}
+
+\begin{proof}
+Choose $a_k\in[0,\lambda\log(|P_k|/|P_{k+1}|)]$ as in (i), put
+$u_k=\log|P_k|$, $\Theta(u_1)=\arg P_1$, $\Theta(u_{k+1})=\Theta(u_k)+a_k$,
+let $\Theta$ be affine between consecutive $u_k$ and constant outside
+$[u_n,u_1]$. The slopes $-a_k/(u_k-u_{k+1})$ lie in $[-\lambda,0]$, and
+$e^{u_k+i\Theta(u_k)}=\pm P_k$ by induction on $k$. If
+$\lambda\log(|P_k|/|P_{k+1}|)\ge\pi$, the interval of admissible $a_k$
+contains a full set of residues modulo $\pi$. Chirality $-1$ is the mirror
+image.
+\end{proof}
+
+So for four points with distinct moduli the three consecutive pair
+conditions are necessary and sufficient for the points to lie on some
+$G\in\mathcal G_\lambda$.
+
+\begin{theorem}\label{sp:steep}
+Let $G\in\mathcal G_\lambda$.
+\begin{enumerate}
+\item[(a)] If $\lambda\le6/5$ (pitch at least $5/6$ everywhere), no four points
+of $G\cup\{0\}$ are the corners of a square.
+\item[(b)] If $\lambda\le4$ (pitch at least $1/4$ everywhere, with any
+oscillation of the pitch above this bound), no four points of $G\cup\{0\}$
+are the corners of a square. This part is computer-assisted: it rests on the
+interval computation described below together with Lemmas~\ref{sp:pair}
+and~\ref{sp:far}.
+\item[(c)] There is $G\in\mathcal G_{9/2}$ (pitch at least $2/9$ everywhere;
+three logarithmic pieces between the corners) that contains the four corners
+of a square. This part is computer-assisted as well (interval computation and
+Lemma~\ref{sp:pairsuff}).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{sp:steeplog}
+If $\kappa\ge1/4$, no four points of
+$\mathcal S_\kappa\cup(-\mathcal S_\kappa)\cup\{0\}$, and in particular no four
+points of $\mathcal S_\kappa$, are the corners of a square. The same holds
+for every symmetric double coil whose pieces are logarithmic with pitches at
+least $1/4$ and turn in one sense. This is computer-assisted: it is
+Theorem~\ref{sp:steep}(b) with $\lambda=1/\kappa\le4$.
+\end{corollary}
+
+This contains Proposition~\ref{sp:N} ($\kappa\ge1$), whose proof is shorter
+and independent of any computation. Where between $2/9$ and $1/4$ the least
+pitch bound of the family lies is not known; a floating-point computation,
+unconfirmed, puts it strictly inside this interval. For a particular pitch
+law, for instance a single logarithmic spiral, the true threshold may be
+lower: a single logarithmic spiral has squares at the largest certified
+resonance of Section~\ref{sp:resonant}, which exceeds $0.1002$ (it lies in
+$[0.10027465611,0.10027465612]$), so its threshold is above $0.1002$.
+
+\emph{Normalisation.} Suppose a square has its corners on $G\cup\{0\}$. An
+orientation-preserving similarity maps $G$ to a translate of a set of
+$\mathcal G_\lambda$ of the same chirality (a rotation adds a constant to
+$\Theta$, a dilation a constant to $u$), and the conditions of
+Lemma~\ref{sp:pair} are read from the image of the centre; so we may take
+the corners to be
+$c_0=1+i$, $c_1=-1+i$, $c_2=-1-i$, $c_3=1-i$, and the centre of the coil to
+be a point $O=x+iy$; write $v_j=c_j-O$ and $d_j=|v_j|$. The rotations of the
+square keep the chirality and its reflections exchange the two chiralities,
+so for (a) it suffices to refute both chiralities for $x\ge y\ge0$. In this
+sector
+\[
+d_2^2-d_1^2=4y\ge0,\qquad d_1^2-d_3^2=4(x-y)\ge0,\qquad d_3^2-d_0^2=4y\ge0,
+\]
+and
+\[
+[v_2,v_1]=-2(1+x),\qquad [v_1,v_3]=2(x+y),\qquad\langle v_1,v_3\rangle=x^2+y^2-2 .
+\]
+A corner at the centre of the coil is a corner $c_j$ equal to $O$; in the
+sector only $O=c_0$ is possible, and $c_0$ is in none of the pairs used
+below. We use the pairs $(c_2,c_1)$ and $(c_1,c_3)$, outer point first; put
+$L_1=\log(d_2/d_1)$, $L_2=\log(d_1/d_3)$, and let $\beta_1\in(0,\pi)$ be the
+angle under which the side $c_1c_2$ is seen from $O$.
+
+\begin{proof}[Proof of (a)]
+\emph{Bounds on the logarithms.} For fixed $y$ the ratio
+$d_2^2/d_1^2=1+4y/((1+x)^2+(1-y)^2)$ decreases in $x\ge0$; at $x=0$ it is
+$(y^2+2y+2)/(y^2-2y+2)$, whose maximum over $y$ is $3+2\sqrt2$, at
+$y=\sqrt2$. With $s=x^2+y^2+2$,
+$d_1^2/d_3^2=(s+2(x-y))/(s-2(x-y))$ and $2(x-y)/s\le2x/(x^2+2)\le1/\sqrt2$,
+so $d_1^2/d_3^2\le(\sqrt2+1)/(\sqrt2-1)=3+2\sqrt2$. Hence
+$L_1,L_2\le\log(1+\sqrt2)<0.8814$ and $\lambda L_i<1.058<\pi/2$.
+
+\emph{Chirality $+1$}, pair $(c_2,c_1)$. As $[v_2,v_1]<0$, $v_1$ is obtained
+from $v_2$ by a clockwise rotation through $\beta_1$. The circle with
+diameter $c_1c_2$ has centre $-1$ and radius $1$, and $O$ with $x\ge0$ is not
+inside it, so $\beta_1\le\pi/2$. The counter-clockwise rotations taking the
+direction of $v_2$ to that of $\pm v_1$ are $\pi-\beta_1$ modulo $\pi$, and
+$\pi-\beta_1\ge\pi/2>\lambda L_1$; so (i) of Lemma~\ref{sp:pair} fails (if
+$d_2=d_1$, then (iv) fails, since $v_1\ne\pm v_2$).
+
+\emph{Chirality $-1$.} Put $x_0=1/(\sqrt2\lambda-1)$ if $\sqrt2\lambda>1$ and
+$x_0=\infty$ otherwise; $x_0$ decreases in $\lambda$, and for $\lambda=6/5$,
+$x_0>\sqrt2$ (equivalently $\sqrt2+1>2\lambda$, that is $2.414\ldots>2.4$).
+If $x<x_0$, take the pair $(c_2,c_1)$ again; now (i) asks for a clockwise
+rotation, and the clockwise rotations are $\beta_1$ modulo $\pi$, so (i)
+requires $\beta_1\le\lambda L_1$ (and $y>0$, by (iv)). But
+$\beta_1\ge\sin\beta_1=2(1+x)/(d_1d_2)$ and
+$L_1=\frac12\log(1+4y/d_1^2)\le2y/d_1^2$, so (i) implies
+$(1+x)d_1\le\lambda yd_2$, that is
+\[
+(1+x)^2\big[(1+x)^2+(1-y)^2\big]\le\lambda^2y^2\big[(1+x)^2+(1+y)^2\big].
+\]
+The left side is at least $(1+x)^4$ and, as $y\le x$, the right side is at
+most $2\lambda^2x^2(1+x)^2$; so $1+x\le\sqrt2\lambda x$, that is $x\ge x_0$,
+a contradiction. If $x\ge x_0$, then $x^2+y^2>2$: $O$ lies outside the
+circumscribed circle of the square. Take the pair $(c_1,c_3)$. As
+$[v_1,v_3]>0$ and $\langle v_1,v_3\rangle>0$, $v_3$ is obtained from $v_1$ by
+a counter-clockwise rotation through some $\beta_d\in(0,\pi/2)$; the
+clockwise rotations taking the direction of $v_1$ to that of $\pm v_3$ are
+$\pi-\beta_d$ modulo $\pi$, and $\pi-\beta_d>\pi/2>\lambda L_2$. So (i) fails
+(if $d_1=d_3$, (iv) fails).
+\end{proof}
+
+The margin $x_0>\sqrt2$ in the last step is thin (about one per cent in $x$)
+but strict; nothing else in the proof is close.
+
+\begin{lemma}[far centres]\label{sp:far}
+Let $\lambda\le4$ and $x\ge y\ge0$, $x\ge9$. Both chiralities fail as in the
+proof of (a): chirality $+1$ by the pair $(c_2,c_1)$ and chirality $-1$ by the
+pair $(c_1,c_3)$.
+\end{lemma}
+
+\begin{proof}
+Chirality $+1$: $\pi-\beta_1\ge\pi/2$ as before, and, using $d_1^2\ge(1+x)^2$
+and $y\le x$,
+$\lambda L_1\le(\lambda/2)\log(1+4y/d_1^2)\le8y/d_1^2\le8x/(x+1)^2\le0.72<\pi/2$.
+Chirality $-1$: $x^2+y^2>2$, so $\pi-\beta_d>\pi/2$ as before, and, using
+$d_3^2=(x-1)^2+(1+y)^2\ge(x-1)^2$,
+$\lambda L_2\le2\log(1+4(x-y)/d_3^2)\le8x/(x-1)^2\le1.125<\pi/2$.
+\end{proof}
+
+\emph{The certified part of (b).} The sector
+$\{x\ge y\ge0,\ x\ge9\}$ and its images under the eight symmetries of the
+square cover $\{\max(|x|,|y|)\ge9\}$, so by Lemma~\ref{sp:far} it remains to
+treat $O\in[-9,9]^2$. The program \file{steepcert} (Section~\ref{sp:steepdata})
+does this for $\lambda=4$ and both chiralities, without using the symmetry,
+by branch and bound with interval arithmetic (outward rounding after every
+operation; $\exp$, $\sin$, $\cos$ by Taylor polynomials with explicit
+remainders; $\log$ verified through $\exp$). A box of positions of $O$ is
+discarded only if for one pair of corners either the order of the two radii
+is decided on the box and the criterion of Lemma~\ref{sp:pair}(ii) holds for
+the interval enclosures, or the two-sided criterion of
+Lemma~\ref{sp:pair}(iii) holds on the box; pairs with a radius whose
+enclosure contains $0$ (a corner at the centre) are skipped. A box that
+cannot be decided at the least box size is reported as undecided. For each
+chirality $3964$ boxes are discarded and none is undecided. So for
+$\lambda=4$ every centre fails some pair condition, and a pair condition that
+fails for $\lambda=4$ fails for every smaller $\lambda$, since
+$[0,\lambda L]$ shrinks. This proves (b); the parts proved by hand are
+Lemmas~\ref{sp:pair} and~\ref{sp:far} and the reduction above.
+
+\emph{The certified part of (c).} For the centre $O_1$ whose coordinates are
+the binary64 numbers nearest to $0.58$ and $-1.26$, chirality $-1$ and
+$\lambda=9/2$, the program certifies that the four corners have pairwise
+distinct radii (squared radii about $7.604>5.284>2.564>0.244$, for the corners
+$c_1,c_0,c_2,c_3$) and that the three consecutive pair conditions hold (the
+third because $\lambda L>\pi$). Lemma~\ref{sp:pairsuff} gives the set $G$
+of (c).
+
+\begin{remark}\label{sp:steeprem}
+(1) Every set of $\mathcal G_\lambda$ is Liouville regular at $0$: an arm has
+length at most $\sqrt{1+\lambda^2}$ times its outer radius
+($ds\le\sqrt{1+\lambda^2}\,dr$), so it is rectifiable up to $0$, and
+rectifiable arcs are Liouville regular \cite[Corollary~3.5]{ai-liouville}. So these
+coils say nothing about non-regular points; they show that a pitch bounded
+below, with any oscillation above the bound, excludes squares altogether.
+(2) Monotonicity of $\Theta$ is used: for arms that reverse their sense of
+rotation the pair condition becomes two-sided and the proof of (a) does not
+go through as written. (3) The second arm must be the point reflection of the
+first. Two steep arms in general position can run side by side nearly
+radially and carry squares with two corners on each.
+\end{remark}
+
+\subsection{No squares within few turns}
+
+\begin{lemma}\label{sp:R0}
+Let $0<\kappa\le1/10$ and $T>0$ with $\kappa T\le1/10$. If four points of
+$\mathcal S_\kappa$ whose parameters lie in an interval of length $2\pi T$ are
+the corners $c+i^kh$ of a square, then $|\Delta|\ge\pi/2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $|\Delta|<\pi/2$. If $\Delta=0$, then $\cosh(wA)=1$, so
+$\sin A\sinh(\kappa A)=0$; as $A\ne0$, $\sin A=0$, then
+$\cos A\cosh(\kappa A)=1$ forces $\cosh(\kappa A)=1$ and $A=0$, which is
+impossible. By the relabelling of Lemma~\ref{sp:logid} we may assume
+$0<\Delta<\pi/2$. Put $E=e^{\kappa\Delta}>1$.
+
+\emph{Step 1 (real equations).} $\cosh(wA)=e^{\kappa\Delta}e^{-i\Delta}$ and
+$\cosh(wB)=e^{-\kappa\Delta}e^{i\Delta}$ give
+\begin{align*}
+\cos A\cosh(\kappa A)&=E\cos\Delta>0, & \sin A\sinh(\kappa A)&=E\sin\Delta>0,\\
+\cos B\cosh(\kappa B)&=\cos\Delta/E>0, & -\sin B\sinh(\kappa B)&=\sin\Delta/E>0.
+\end{align*}
+
+\emph{Step 2 (integers).} As $\cos A>0$, $A=2\pi n+\alpha$ with $n\in\mathbb Z$
+and $|\alpha|<\pi/2$; by the second equation $\alpha\ne0$ and $\alpha$ has the
+sign of $A$. If $n=0$, then $A=\alpha$ and the modulus identity gives
+$\sinh^2(\kappa\alpha)-\sin^2\alpha=E^2-1>0$; but for $0<t\le\pi/2$,
+$\sinh(\kappa t)\le\kappa t\cosh(\kappa\pi/2)<\frac2\pi t\le\sin t$, because
+$\kappa\cosh(\kappa\pi/2)\le0.4\cosh(0.2\pi)<0.49<2/\pi$. So $N=|n|\ge1$ and,
+with $a=|\alpha|\in(0,\pi/2)$, $|A|=2\pi N+a$. Likewise $B=2\pi n'+\beta$
+with $|\beta|<\pi/2$, $\beta\ne0$ of sign opposite to $B$, $n'\ne0$, and with
+$N'=|n'|$, $b=|\beta|$: $|B|=2\pi N'-b$. Put $x=\kappa|A|$, $y=\kappa|B|$;
+both are at most $2\pi\kappa T\le\pi/5$. With $S=\sinh x$ and $s=\sin a$ the
+equations of Step~1 and their moduli read
+\begin{align*}
+&(1)\ \ Ss=E\sin\Delta, &&(3)\ \ S^2-s^2=E^2-1,\\
+&(2)\ \ \sinh y\,\sin b=\sin\Delta/E, &&(4)\ \ \sin^2b-\sinh^2y=1-E^{-2},
+\end{align*}
+and $2\pi\kappa(N'-N)=y-x+\kappa(a+b)$.
+
+\emph{Step 3 (closed form).} $(S^2,s^2)$ is the only pair of non-negative
+numbers $(U_1,V_1)$ with $U_1-V_1=E^2-1$ and $U_1V_1=E^2\sin^2\Delta$. By (2)
+and (4) the pair $(E^2\sin^2b,E^2\sinh^2y)$ has the same two properties. Hence
+$\sin b=S/E$ and $\sinh y=s/E$. By (3), $s<S$, so $\sinh y<\sinh x$ and $y<x$.
+Then $N'-N<(a+b)/(2\pi)<1/2$, so $N'\le N$, that is
+\[
+(*)\qquad x-y\ge\kappa(a+b).
+\]
+
+\emph{Step 4.} Since $\sinh'\ge1$,
+\[
+x-y\le\sinh x-\sinh y=S-\frac sE=\frac{E^2-1}{S+s}+s\Big(1-\frac1E\Big).
+\]
+With $d=\kappa\Delta$: $E^2-1\le2dE^2$ and $1-1/E\le d$. Let
+$c_\Delta=\Delta/\sin\Delta$. By (1), $d=\kappa c_\Delta Ss/E$, so
+\[
+x-y\le\frac{\kappa c_\Delta}{E}\Big(\frac{2E^2Ss}{S+s}+Ss^2\Big)
+\le\frac{\kappa c_\Delta}{E}(S+s)\,\frac{E^2+S^2}2,
+\]
+using $2Ss/(S+s)\le(S+s)/2$ and $Ss^2\le S^2s\le S^2(S+s)/2$. Since
+$(S+s)/E\le S/E+s=\sin b+\sin a<a+b$, we get
+$x-y<\kappa(a+b)\,c_\Delta(E^2+S^2)/2$, which contradicts $(*)$ as soon as
+$c_\Delta(E^2+S^2)\le2$.
+
+\emph{Step 5 (numbers).} $S\le\sinh(\pi/5)$, so $S^2\le0.4496\le1/2$. By (1),
+$\sin\Delta=Ss/E<S^2\le1/2$; with $0<\Delta<\pi/2$ this gives $\Delta<\pi/6$,
+and as $t/\sin t$ increases, $c_\Delta\le(\pi/6)/(1/2)=\pi/3$. Also
+$E^2=e^{2\kappa\Delta}\le e^{\pi/30}$. So
+$c_\Delta(E^2+S^2)\le\frac\pi3(e^{\pi/30}+\frac12)\le1.687<2$.
+\end{proof}
+
+\begin{proposition}\label{sp:LS}
+Let $\kappa>0$, $T\ge1$ and $\kappa T^2\le1/(4\pi)$. No four points of
+$\mathcal S_\kappa$ whose parameters lie in an interval of length $2\pi T$ are
+the corners of a square.
+\end{proposition}
+
+\begin{proof}
+$T\ge1$ gives $\kappa\le\kappa T\le\kappa T^2\le1/(4\pi)<1/10$. Label a
+square counter-clockwise. With $\epsilon=2\pi\kappa T>0$, $|A|,|B|\le2\pi T$
+and Lemma~\ref{sp:logid}:
+$e^{2\kappa\Delta}=|\cosh(wA)|^2\le\cosh^2(\kappa A)\le\cosh^2\epsilon$ and
+$e^{-2\kappa\Delta}=|\cosh(wB)|^2\le\cosh^2\epsilon$. As $\log\cosh t<t^2/2$
+for $t\ne0$,
+\[
+|\Delta|\le\frac{\log\cosh\epsilon}\kappa<\frac{\epsilon^2}{2\kappa}=2\pi^2\kappa T^2\le\frac\pi2 .
+\]
+This contradicts Lemma~\ref{sp:R0}.
+\end{proof}
+
+The constants used in the proofs ($0.4\cosh(0.2\pi)<2/\pi$,
+$\sinh^2(\pi/5)\le1/2$, $\frac\pi3(e^{\pi/30}+\frac12)<2$) are also certified
+in \file{code/results/spiral/refnonreg.txt}, section~E. The constant
+$1/(4\pi)=0.0795\ldots$ cannot be replaced by a number larger than $0.1709$:
+the certified resonant squares of Section~\ref{sp:resonant} include one with
+$\kappa T_{\min}^2<0.1709$, where $T_{\min}$ is the least admissible $T$
+(Table~\ref{sp:tab-res}).
+
+\begin{corollary}\label{sp:thin}
+For every integer $k_0\ge1$ and every $\epsilon>0$ there is a real analytic
+arc that winds $k_0$ times around the origin inside the annulus
+$1\le|z|\le1+\epsilon$, with strictly decreasing modulus, and has no four
+points that are the corners of a square.
+\end{corollary}
+
+\begin{proof}
+Take $\kappa\le\min\big(1/(4\pi k_0^2),\log(1+\epsilon)/(2\pi k_0)\big)$ and
+the arc $e^{2\pi\kappa k_0}e^{w\theta}$, $0\le\theta\le2\pi k_0$, and apply
+Proposition~\ref{sp:LS} with $T=k_0$.
+\end{proof}
+
+So an arc can wind any number of times inside an annulus as thin as one
+likes without containing a square. In particular the statement ``consecutive
+turns are relatively close, hence there is a square'' is false, although a
+monotone spiral that is not Liouville regular has, for every $q<1$, turns
+whose ratio of radii exceeds $q$ arbitrarily close to its centre (otherwise
+$\int g<\infty$).
+
+\subsection{Resonant pitches}\label{sp:resonant}
+
+The similarities $z\mapsto e^{wc}z$ map $\mathcal S_\kappa$ onto itself. So a
+square on $\mathcal S_\kappa$ comes with a one-parameter family of squares
+(its images), and for fixed $\kappa$ the square equations, with $\theta_0=0$
+fixed, are four real equations in the three unknowns
+$\theta_1,\theta_2,\theta_3$. One expects squares only for isolated values of
+$\kappa$. Proposition~\ref{sp:LS} says that such squares, for small
+$\kappa$, spread over more than $(4\pi\kappa)^{-1/2}$ turns.
+
+The certified data (Section~\ref{ns:data}, Table~\ref{sp:tab-res}) contain 21
+distinct pitches $\kappa^*\in(0.0102,0.1003)$, each with a square on
+$\mathcal S_{\kappa^*}$ whose Jacobian with respect to
+$(\theta_1,\theta_2,\theta_3,\kappa)$ is invertible; we call them
+\emph{certified resonances}. The list is not exhaustive, and non-existence of
+squares at other pitches is not proved. For each certified resonance label
+the square counter-clockwise and let $(a,b,k)$ be the integers nearest to
+$A/\pi$, $B/\pi$, $\Delta/\pi$. We record an observation about these data,
+not a theorem:
+\begin{itemize}
+\item for all 21 the nearest integers are unambiguous, $a\equiv b\equiv k
+\pmod 2$, and $k+a-b\equiv3\pmod4$ if $a$ is odd, $k+a-b\equiv0\pmod4$ if $a$
+is even;
+\item the relabelling of Lemma~\ref{sp:logid} maps $(a,b,k)$ to $(b,-a,-k)$,
+and this rule is invariant under it ($-k+b+a=-(k+a-b)+2a$);
+\item a formal first-order expansion in $\kappa|A|$, $\kappa|B|$ suggests
+$\kappa^*\approx\kappa_0=2k/(\pi(a^2-b^2))$; but $\kappa_0$ lies in none of
+the 21 certified enclosures, and $\kappa_0/\kappa^*-1$ ranges from about
+$-0.004$ to about $-0.48$.
+\end{itemize}
+In ten of the 21 cases the three distances to the nearest integers are below
+$0.28$; in the other eleven one of them is between $0.31$ and $0.49$, so there
+the label is close to a choice and the rule is a weak test. We do not know
+whether every triple satisfying the rule carries a resonance, nor whether the
+set of resonant pitches is countable.
+
+\subsection{Crossing a resonance}
+
+A \emph{non-degenerate resonance} is a pitch $\kappa^*>0$ with
+$t^*=(t_1^*,t_2^*,t_3^*)$ such that, with $P_0=1$ and $P_k=e^{(i-\kappa^*)t_k^*}$,
+the system
+\[
+F_0(t,\kappa)=\big(P_0+P_2-P_1-P_3,\ P_3-P_1-\varsigma i(P_2-P_0)\big)=0
+\qquad(\varsigma\in\{1,-1\}\text{ fixed})
+\]
+holds at $(t^*,\kappa^*)$ and its derivative with respect to
+$(t_1,t_2,t_3,\kappa)$, a real $4\times4$ matrix, is invertible. A successful
+Krawczyk test on a box proves both, so the 21 certified resonances are
+non-degenerate.
+
+\begin{theorem}\label{sp:R}
+Let $(\kappa^*,t^*)$ be a non-degenerate resonance and $J$ a compact interval
+containing $0,t_1^*,t_2^*,t_3^*$ in its interior. There are $\epsilon>0$ and
+$\epsilon'>0$ with the following property. Let $g$ be a positive continuous
+function on an interval containing $[u_a,u_b]+J$, $Z=\sqrt g\,e^{iu}$, and
+$\bar\kappa:[u_a,u_b]\to[\kappa^*-\epsilon,\kappa^*+\epsilon]$ continuous,
+with $\bar\kappa(u_a)=\kappa^*-\epsilon$ and $\bar\kappa(u_b)=\kappa^*+\epsilon$
+(or the reverse), such that
+\[
+\Big|\tfrac12\log\frac{g(u+t)}{g(u)}+\bar\kappa(u)\,t\Big|\le\epsilon'
+\qquad\text{for all }u\in[u_a,u_b],\ t\in J.
+\]
+Then there are $u\in(u_a,u_b)$ and $t_1,t_2,t_3\in J$ such that
+$Z(u),Z(u+t_1),Z(u+t_2),Z(u+t_3)$ are the corners of a square. The function
+$g$ need not be monotone or differentiable.
+\end{theorem}
+
+\begin{proof}
+Since the derivative is invertible, $(t^*,\kappa^*)$ is an isolated zero of
+$F_0$ with local degree $\pm1$. Choose a closed ball $\mathcal B$ about $t^*$
+inside the interior of $J^3$ and $\epsilon>0$ such that $(t^*,\kappa^*)$ is
+the only zero of $F_0$ in $K=\mathcal B\times[\kappa^*-\epsilon,\kappa^*+\epsilon]$,
+$|F_0|\ge\mu>0$ on $\partial K$, $|e^{(i-\kappa)t_2}-1|\ge\nu>0$ on $K$, and
+$\deg(F_0,K,0)=\pm1$. Put $H(t,u)=F_0(t,\bar\kappa(u))$ on
+$D=\mathcal B\times[u_a,u_b]$. The map $(t,u)\mapsto(t,\bar\kappa(u))$ sends
+$\partial D$ into $\partial K$, and so does every map of the straight homotopy
+from $\bar\kappa$ to the affine bijection of $[u_a,u_b]$ onto
+$[\kappa^*-\epsilon,\kappa^*+\epsilon]$ with the same end values. Hence
+$|H|\ge\mu$ on $\partial D$ and $\deg(H,D,0)=\pm1$.
+
+Let $\mathcal H(t,u)$ be the same system for the points
+$Z(u+t_k)/Z(u)$, $k=0,\dots,3$, $t_0=0$. Since
+$Z(u+t)/Z(u)=e^{it}\exp\big(\frac12\log\frac{g(u+t)}{g(u)}\big)$,
+\[
+\Big|\frac{Z(u+t)}{Z(u)}-e^{(i-\bar\kappa(u))t}\Big|\le
+e^{(\kappa^*+\epsilon)\max_J|t|}\,(e^{\epsilon'}-1)=:e_0 .
+\]
+Each complex component of $\mathcal H-H$ is a sum of at most three such
+errors, so $|\mathcal H-H|\le3\sqrt2\,e_0$. Choose $\epsilon'$ so small that
+$3\sqrt2\,e_0<\mu$ and $e_0<\nu/2$. The straight homotopy from $H$ to
+$\mathcal H$ has no zero on $\partial D$, so $\mathcal H$ has a zero
+$(t,u)$ in the interior of $D$. There the four points $Z(u+t_k)$ satisfy
+$P_0+P_2=P_1+P_3$ and $P_3-P_1=\varsigma i(P_2-P_0)$, and
+$|Z(u+t_2)-Z(u)|\ge(\nu-e_0)|Z(u)|>0$: they are the corners of a square.
+\end{proof}
+
+The constants $\epsilon,\epsilon'$ are not explicit: they depend on the ball
+$\mathcal B$ and on lower bounds $\mu,\nu$ that have not been computed for any
+of the 21 certified resonances. So the theorem has, at present, no numerical
+instance.
+
+\begin{corollary}\label{sp:Rcor}
+Let $\log g$ be $C^1$ and $\kappa=-g'/(2g)$ the pitch. With $\epsilon,\epsilon'$
+as in Theorem~\ref{sp:R}, suppose $\kappa(u_a)=\kappa^*-\epsilon$,
+$\kappa(u_b)=\kappa^*+\epsilon$ (or the reverse), $\kappa$ takes values in
+$[\kappa^*-\epsilon,\kappa^*+\epsilon]$ on $[u_a,u_b]$, and the oscillation of
+$\kappa$ on each set $u+J$, $u\in[u_a,u_b]$, is at most
+$\epsilon'/\max_J|t|$. Then the curve $r^2=g$ has a square with one corner at
+a parameter in $(u_a,u_b)$.
+\end{corollary}
+
+\begin{proof}
+$\frac12\log\frac{g(u+t)}{g(u)}+\kappa(u)t=-\int_u^{u+t}(\kappa(v)-\kappa(u))\,dv$,
+of modulus at most $\epsilon'$. Apply Theorem~\ref{sp:R} with
+$\bar\kappa=\kappa$.
+\end{proof}
+
+For instance, if $\log g_\lambda(\theta)=\lambda\,\ell(\theta/\lambda)$ with
+$\ell$ of class $C^1$, the pitch of $g_\lambda$ is $\kappa_1(\theta/\lambda)$,
+$\kappa_1=-\ell'/2$; every certified resonance that $\kappa_1$ crosses gives a
+square on $r^2=g_\lambda$ for all large $\lambda$. The radius need not be
+monotone.

@@ -1,0 +1,351 @@
+% gap_nb_remarks.tex -- moved from paper B (appendix): two remarks on the theorem on no neck,
+% which curves have no neck, and the cover radius.
+\subsection{Two remarks}\label{nb:further}
+
+This subsection contains two remarks on the results of
+the section on squares at the scale of the inradius of \cite{pB}.
+
+
+\begin{remark}[The radius of the endpoint gap]\label{nb:scaleg}
+The reduction theorem for the endpoint gap of \cite{pC} (from polygons to Jordan curves) works with a radius that depends
+on the curve. Let $r(J)$ be lower semicontinuous under uniform convergence
+with $0<r(J)\le\rho(J)$, for instance $r(J)=\gE(J)$. If every simple polygon $P$
+in general position has a cyclic square that is $r(P)$-large, then
+every Jordan curve $J$ has an inscribed square of side at least
+$\gEr{r(J)}(J)>0$: an $r$-large square has side at least $\gEr{r}$
+(the lemma that an $r$-large square has side at least $\gEr{r}$ of \cite{pB}); if $J_n\to J$, pass to a subsequence along which
+$\gEr{r(J_n)}(J_n)$ tends to its lower limit and $r(J_n)\to r'$; then
+$r'\ge r(J)>0$, and $\liminf \gEr{r(J_n)}(J_n)\ge \gEr{r'}(J)\ge \gEr{r(J)}(J)$, the
+endpoint gap being nondecreasing in the radius (the preliminaries of \cite{pB});
+and the lemma on limits of inscribed squares of \cite{pB} applies. The first inequality is a limit argument.
+Let $\gamma_n\to\gamma$ be parametrisations, and take pairs
+$a_n=\gamma_n(s_n)$, $b_n=\gamma_n(t_n)$ with
+$\reach_{J_n}(a_n,b_n)\ge r(J_n)$ and $|a_n-b_n|\le \gEr{r(J_n)}(J_n)+1/n$;
+pass to a subsequence with $s_n\to s$, $t_n\to t$ and $|a_n-b_n|$
+convergent. If $s=t$, one of the two parameter arcs between $s_n$ and $t_n$
+has length tending to $0$, and its image under $\gamma_n$ has diameter
+tending to $0$, because $\gamma_n\to\gamma$ uniformly and $\gamma$ is
+uniformly continuous; so $\reach_{J_n}(a_n,b_n)\to0$, against
+$r(J_n)\to r'>0$. So $s\ne t$, the two parameter arcs between $s_n$ and
+$t_n$ converge to those between $s$ and $t$, and
+$\reach_{J_n}(a_n,b_n)\to\reach_J(\gamma(s),\gamma(t))$ (as in the proof of
+part~(2) of the basic lemma on the gap of \cite{pB}, ``attained''); hence
+$\reach_J(\gamma(s),\gamma(t))\ge r'$, and
+$\lim|a_n-b_n|=|\gamma(s)-\gamma(t)|\ge \gEr{r'}(J)$. So the
+statement ``every polygon has a cyclic square that is large at the
+radius $\gE$'' would suffice for the inscribed square problem. It is weaker
+than the corresponding statement at the radius $\rho$, and it follows from
+$S_{\mathrm{cyc}}\ge \gE/\sqrt2$ by the lemma that squares of side at least $r/\sqrt2$ are $r$-large of \cite{pB}; the bound it gives,
+$\gEr{\gE}$, can be far below $\gE$ ($0.011\,\gE$ for $P(40)$, floating point, unconfirmed). In
+$48$ polygons of the collection it holds, and in all of them already because
+the largest cyclic square has side at least $\gE$; so the computations do not
+separate it from the earlier form $S\ge \gE$ of the gap conjecture \cite{pC}.
+
+At this radius the bridges are almost always empty in the collection: at
+$r=0.999\,\gE$, in $57$ polygons and both directions, an exact count (the
+program of Table~\ref{tab:bridgex}, which counts special trapezoids of both
+types together) finds no special trapezoid on a bridge in $113$ of $114$ rows,
+so that the theorem on no special trapezoid on a bridge of \cite{pB} applies there directly, among others to $H(135)$,
+$P(40)$, $D_{15}$ and the $15$-gon with a bad arc of Proposition~\ref{ctr:fifteen}. This
+is not a law. A notch whose two walls converge towards its opening at an angle
+below $60^\circ$ carries a family of special trapezoids with two corners on
+each wall, and when its depth is about $\gE$ one of them lies on a bridge in each
+direction. Two $16$-gons of this kind, each a dumbbell whose neck gives the
+gap, with one such notch elsewhere, have exactly one special trapezoid on a
+bridge in each direction at radii that bracket $\gE$: for the first,
+$\gE\in[1.8995,\,1.9015]$ is enclosed and the count is $1$ and $1$ at
+$r=1.8064$, $1.8996$ and $1.9775$; for the second, $\gE\in[10.9799,\,10.9909]$
+and the count is $1$ and $1$ at $r=10.97$, $10.9909$ and $11.05$ (exact
+counts; files in \file{results/bridges_g} and \file{results/bgbreak}).
+Both have many cyclic squares that are large at the radius $\gE$ ($S/\gE=21.8$
+and $10.6$), so they decide nothing about the statement above; but they show
+that at the radius $\gE$, as at the radius $\rho$, neither ``no special
+trapezoid on a bridge'' nor ``an even number'' holds in general, the notches
+taking the part that the hubs take at the radius $\rho$.
+\end{remark}
+
+\begin{remark}[Relation to the local form of \cite{nPolygons}]\label{nb:super}
+The corollary on the condition $(X_r)$ of \cite{pB} supersedes the theorem on curves that leave their discs in \cite{nPolygons}, and
+the corollary on $C^2$ curves of \cite{pB} supersedes the corollary on $C^2$ curves there: the radius may go up
+to $\rho$ in place of $0.39\,\rho$, and the bound is $\gEr{r}$ in place of
+$\min(r/(2\sqrt2),\,\gEr{r/2})\le \gEr{r}$. Both rest on the theorem on general loops of \cite{pB}, as
+the earlier statements do. That note keeps its theorem on curves that leave their discs because its proof is
+the model for those of its theorems on polygons, which are not
+superseded: there first exit jumps, at the vertices of the polygon. As a
+statement about a single curve, the theorem on no special trapezoid on a bridge of \cite{pB} tells nothing that a
+computation would not: for a given polygon the inscribed squares can be
+enumerated. Its content is that it holds for whole classes of curves.
+\end{remark}
+
+\subsection{Which curves have no neck}\label{nbr:scopesec}
+
+This subsection describes the curves with $\gE=\rho$, to which
+the theorem on no neck at radius $r$ of \cite{pB} applies at the radius $\rho$: examples, the checks of
+the certificate of the proposition that the constant is not $\sqrt2$ of \cite{pB}, and two remarks on these
+curves (the condition is not inherited by smaller radii, and it does not imply
+local monotonicity; that it excludes spirals is the proposition on no spiral of \cite{pB}).
+
+
+\begin{remark}[Which curves have $\gE=\rho$]\label{nb:scope}
+By part~(3) of the lemma on discs that meet the curve in one arc of \cite{pB}, $\gE=\rho$ means that every open disc of radius $\rho$
+centred on $J$ meets $J$ in a single arc. Two things prevent this. One is a
+neck between two different parts of the curve: two points closer than $\rho$
+with a part of the curve reaching
+distance $\rho$ on either side. The other is a sharp vertex with long sides: a
+polygon with a vertex of angle $\alpha<90^\circ$ whose two sides are longer
+than $\rho$ has $\gE<\rho$. Indeed, let $v$ be the vertex and choose $d$ with
+$\rho<d<2\rho$, $d\sin\alpha<\rho$ and $d$ less than both sides. Let $a$ be
+the point of one side at distance $d$ from $v$ and $b$ the foot of the
+perpendicular from $a$ to the other side, at distance $d\cos\alpha<d$ from
+$v$. Then $|a-b|=d\sin\alpha<\rho$. The arc from $a$ through $v$ to $b$
+contains $v$, at distance $d>\rho$ from $a$, and all its points are at distance
+at most $d<2\rho$ from $a$; so the point $x$ of part~(1) of the lemma on discs that meet the curve in one arc of \cite{pB} lies on
+the other arc. Hence $\reach(a,b)\ge\rho$ and $\gE\le d\sin\alpha<\rho$. The
+same argument with a radius $r\le\rho$ shorter than both sides gives
+$\gEr{r}<r$; so a polygon with a vertex of angle less than $90^\circ$ has $\gEr{r}<r$ for
+every small $r$, and one whose sharp vertex has sides longer than $\rho$, an
+equilateral triangle for example, has $r_c=0$.
+
+So the theorem on no neck at radius $r$ of \cite{pB} with $r=\rho$ covers the curves that have neither
+kind of neck. For convex curves it gives nothing new:
+there $S\ge\sqrt2\,\rho$ by the theorem on convex curves of \cite{pC} and
+the remark after it, whatever $\gE$ is. The new content is the
+non-convex case: polygons in the shape of an L, T, Z or plus, stars with fat
+points, horseshoes and bent corridors of constant width, all of which have
+$\gE=\rho$ numerically (Table~\ref{nb:tab}). In \cite{conj} the bound
+$S\ge\sqrt2\,\rho$ was left open for polygons that are not convex but have no
+neck, in an informal sense. For the curves with $\gE=\rho$, which is the
+precise sense used here, the theorem on no neck at radius $r$ of \cite{pB} settles this with the constant $1$ in place of
+$\sqrt2$.
+
+The constant $1$ cannot be replaced by $\sqrt2$, the value for convex
+curves, nor by any constant above $1.0863$: there is a polygon with $\gE=\rho$
+and $S<1.0863\,\rho$ (the proposition that the constant is not $\sqrt2$ of \cite{pB}). So for curves with
+$\gE=\rho$ the best constant lies between $1$ and $1.0863$; whether it is $1$ we
+do not know. The proof stops at $1$ because the lemma that an $r$-large square has side at least $\gEr{r}$ of \cite{pB}
+uses $s<r$ only to place the short arcs $G_i$ inside the discs $B(p_i,r)$.
+\end{remark}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lll}
+\toprule
+Polygons & $\gE/\rho$ & $S/\rho$\\
+\midrule
+\multicolumn{3}{l}{\emph{floating point}}\\
+L shapes & $1.000$ & $2.40$ to $2.45$\\
+Z shape & $1.000$ & $2.40$\\
+T shape & $1.000$ & $2.28$\\
+plus shape & $1.000$ & $3.14$\\
+horseshoes & $1.000$ & $4.25$ to $4.45$\\
+$40$ random staircase polygons & $1.000$ & at least $1.66$\\
+star with $5$ fat points & $1.000$ & $1.515$\\
+star with $6$ fat points & $1.000$ & $1.464$\\
+star with $12$ fat points, radii $1.05:1$ & $1.000$ & $1.436$\\
+star with $8$ fat points, radii $1.1:1$, perturbed & $1.000$ & $1.431$\\
+$16$ bent, tapered, Z and U corridors; $259$ random non-convex polygons & above $0.995$ & at least $1.46$\\
+\midrule
+\multicolumn{3}{l}{\emph{enclosed by the program \file{gapx}}}\\
+square with a short spike (Remark~\ref{nb:spike}) & $[0.99899,\,1.00002]$ & $S/\gE\ge1.99997$\\
+bent tapered L & $[0.99899,\,1.00001]$ & $S/\gE\ge2.0788$\\
+U corridor & & $S/\gE\ge5.755$\\
+rounded $8$-pointed star ($16$-gon) & $[0.9980,\,1.0000]$ & $1.5556$\\
+$30$-gon from a search with $\gE\ge0.98\,\rho$ imposed & $[0.9966,\,1.0000]$ & $1.41424$\\
+\bottomrule
+\end{tabular}
+\caption{Polygons with $\gE$ equal or close to $\rho$. The upper part is
+floating point: there $\gE/\rho=1.000$ is a computed value, not a proof that
+$\gE=\rho$. In the lower part $\gE/\rho$ is a certified enclosure and $S$ is exact.
+The random polygons are the $259$ of $400$ generated that had $\gE/\rho>0.995$.
+The search in the last row minimised $S/\rho$ by annealing under the constraint
+$\gE\ge0.98\,\rho$: fifteen runs from five kinds of start (two polygons close
+to a circle, a regular pentagon, a regular $24$-gon, random polygons) all ended
+with $S/\rho$ between $1.41422$ and $1.41432$, that is, at $\sqrt2$ from above
+(floating point, unconfirmed; the starts had $S/\rho$ up to $1.76$). These runs did not
+explore polygons without a square around an incentre, and $\sqrt2$ is not a
+bound for curves with $\gE=\rho$: see the proposition that the constant is not $\sqrt2$ of \cite{pB}, where
+$S/\rho<1.0863$. In the polygons with certified enclosures of
+the searches of version~1 \cite{v1} of \cite{pC}, eleven have $\gE/\rho>0.99$, and the smallest
+$S/\rho$ among them is $1.414$. Polygons with sharp dents or sharp vertices with long sides
+(a triangle with a dent, $\gE/\rho=0.45$; a dart, $0.63$; a $5$-pointed star,
+$0.79$; a square with a notch, $0.38$) have $\gE<\rho$ and do not test the
+theorem.}\label{nb:tab}
+\end{table}
+
+None of these numbers tests the theorem on no neck at radius $r$ of \cite{pB} beyond consistency: the
+theorem is not a computation, and no polygon with $\gE$ close to $\rho$ and
+$S<\rho$ was seen.
+
+
+\paragraph{Checks of the certificate of the proposition that the constant is not $\sqrt2$ of \cite{pB}.} The
+certificate that the $26$-gon of the proposition that the constant is not $\sqrt2$ of \cite{pB} has $\gE=\rho$ is
+produced by one program (\texttt{sqrt2n certify}). It was tested against a
+separate counter in rational arithmetic: at $512$ points on each side and three radii
+across the interval every circle meets the polygon in exactly two points, for
+this polygon and for the two earlier ones; with one vertex moved so as to
+narrow the arm the program refuses and the counter finds four points; and on
+random perturbations the program never returned a certificate where the
+counter found a count other than two. The counter is a test at sample points,
+not a second proof. An enclosure by the independent program \file{gapx},
+which knows nothing of the criterion, agrees with it as far as an enclosure
+can: $\gE/\rho\in[0.99899,\,1.00002]$ and $S/\gE\in[1.08626,\,1.08737]$, with
+$412\,802$ cells (file \file{nonarrow_26b_gapx.txt} in
+\file{results/gap}). So $S<1.0874\,\gE$ is certified by two programs, and
+$\gE=\rho$ exactly by the first alone.
+
+ The same search gave two earlier
+polygons, certified in the same way and each with an enclosure by
+\file{gapx} that agrees: a $25$-gon with $S/\rho\in[1.159480,\,1.159482]$
+(\file{nonarrow_25.poly} and its two reports in \file{results/gap}) and
+a $26$-gon with $S/\rho\in[1.090030,\,1.090032]$
+(\file{certified_26gon.poly} and reports in \file{results/sqrt2n}).
+
+All three have the same shape: a chamber that carries the inscribed disc, and
+one arm of width between $1.07\,\rho$ and $1.09\,\rho$ whose walls are not
+parallel; the three inscribed squares lie in the arm and across its opening, and
+none contains an incentre. The descent that produced them had slowed but not
+stopped, so $1.0863$ says nothing reliable about the best constant:
+we do not know whether the constant $1$ of the theorem on no neck at radius $r$ of \cite{pB} is
+best possible.
+
+In each of the three polygons every inscribed square has two
+neighbouring corners of reach more than $1.557\,\rho$, and the largest reach of
+two neighbouring corners is more than $3.68\,\rho$; so they do not bear on the
+question on reach at the end of Section~\ref{str:thresholds}. These values are
+certified: the squares come from the exact enumeration, the reach of each pair
+is an exact rational squared distance (its maximum over an arc of a polygon is
+attained at a vertex of the polygon or at the end of the arc), and each bound
+is an exact comparison with a certified enclosure of $\rho^2$. For the $26$-gon of
+the proposition the largest neighbouring reaches of its three squares lie in
+$[3.681232,\,3.681237]\,\rho$, $[1.557288,\,1.557291]\,\rho$ and
+$[2.996493,\,2.996497]\,\rho$; for the other $26$-gon the smallest and the
+largest of the three lie in $[1.691213,\,1.691216]\,\rho$ and
+$[4.267461,\,4.267466]\,\rho$, and for the $25$-gon in
+$[1.842814,\,1.842816]\,\rho$ and $[3.766887,\,3.766892]\,\rho$ (program
+\file{reachcert}; as a validation it
+was run on the $69$-gon and the $60$-gon of that section and
+reproduced their certificates, which come from another program; reports
+\file{results/gap/nonarrow_*_reach_cert.txt}).
+
+\begin{remark}[Why the searches stopped at $\sqrt2$]\label{nb:incentre}
+An inscribed square whose closed region contains an incentre $c_0$ has
+side at least $\sqrt2\,\rho$: every point of a closed square of side $s$ is
+within $s/\sqrt2$ of one of its corners, and the corners are on $J$, at
+distance at least $\rho$ from $c_0$. So a curve with $S<\sqrt2\,\rho$ has no
+inscribed square around an incentre. The annealing runs of
+Table~\ref{nb:tab}, which minimised $S/\rho$ under the constraint
+$\gE\ge0.98\,\rho$ computed by sampling, started from round shapes and stars and
+ended at $\sqrt2$ from above: they never left the region of polygons that
+have a square around an incentre, and the value at which they stop says nothing about curves
+with $\gE=\rho$ in general. The polygon of the proposition that the constant is not $\sqrt2$ of \cite{pB} was found
+by a search that first drives the squares off the incentre, and in which the
+constraint is decided exactly. With the
+constraint decided by sampling instead, the same search produces polygons with $\gE/\rho=1.000000$ as
+sampled and $S/\rho$ near $1.1$ that do \emph{not} have $\gE=\rho$: they have a
+vertex of angle $89^\circ$ with long sides, or a zigzag of depth $0.002\,\rho$ at
+distance $\rho$ from another part of the curve, which $400$ samples on a side
+do not see. Under the exact constraint the search reached $1.19$, then
+$1.1595$, $1.0900$ and $1.0863$, each of the last three certified.
+\end{remark}
+
+\begin{remark}[One scale does not control the smaller ones]\label{nb:spike}
+The hypothesis $\gE=\rho$ does not imply $\gEr{s}=s$ for $s<\rho$. Let $Q$ be the
+square of side $4$ with a spike of height $0.1$ and width $0.02$ on one side,
+with vertices
+\[
+(0,0),\ (4,0),\ (4,4),\ (2.01,4),\ (2,4.1),\ (1.99,4),\ (0,4).
+\]
+The program \file{gapx} gives $\rho\in[2.000000,\,2.000020]$ and
+$\gE\in[1.999000,\,2.000021]$, so $\gE/\rho\ge0.99949$ (cells of size $1/2000$; result file
+\path{results/gap/spike_square_eps2000.txt}), and the floating-point value
+is $\gE/\rho=1.0000$. But for $s\le0.09$ a point $a$ of one side of the
+spike at distance $s$ from its tip, and the foot $b$ of the perpendicular
+from $a$ to the other side, have $\reach(a,b)=s$ and
+$|a-b|=s\sin2\alpha=\tfrac{20}{101}\,s$, where $\tan\alpha=0.1$ is the half
+angle of the spike; so $\gEr{s}\le0.19802\,s$. The floating-point
+value is $\gEr{s}=0.198\,s$ (unconfirmed as an equality; the two points at equal
+distance from the tip are farther apart, $0.1990\,s$), while
+$\gEr{s}=s$ again for $s\ge1$ (floating point, unconfirmed). A taller spike on the same square, of height $0.5$
+and width $0.2$, already has $\gE/\rho=0.9985<1$ (floating point, unconfirmed). So the smallest value of
+$\gEr{s}/s$ over all scales $s$, which is a quantity of the kind of the three-point
+constant, is not controlled by $\gE=\rho$, and a proof of
+the theorem on no neck at radius $r$ of \cite{pB} through small scales and the lemma ``a square outside the loop is not small'' of \cite{nPolygons} would give a
+bound in terms of it. The theorem on no neck at radius $r$ of \cite{pB} works at the one scale at which the
+hypothesis is given. The example also shows, in floating point and unconfirmed, that the set of $r$ with $\gEr{r}=r$ need not
+be an interval.
+\end{remark}
+
+\begin{remark}[The hypothesis and local monotonicity]\label{nb:zigzag}
+A Jordan curve is \emph{locally monotone}, in the sense of Stromquist
+\cite{stromquist} as quoted in \cite[footnote~4]{cdm}, if
+every point $p$ has a neighbourhood $U$ and a direction $n$ such that no
+chord of the curve inside $U$ is parallel to $n$;
+\cite[Section~1]{matschke} and
+\cite[Definition~5.10]{ai-rect} recall the definition as: near each parameter
+some linear function is strictly monotone along the curve, which is
+equivalent for a Jordan curve. The proposition on no spiral of \cite{pB} says that under $\gEr{r}=r$ the
+ordered chords before a point, and those after it, lie in half-planes in the
+limit. It does \emph{not} follow that the curve is locally monotone. We
+describe an example; the verification that it has $\gEr{r}=r$ is a case analysis
+that is only indicated here and is not written out, so the conclusion is
+stated as a claim.
+
+Take a
+rectangle $[-a,a]\times[-b,0]$ with $a,b\ge10r$ and, with $\delta_0=r/100$,
+replace the part $-2\delta_0\le x\le r$ of its top side by the following path
+above it, where $p$ is the origin: the segment from $(-2\delta_0,0)$ to
+$(-\delta_0,\delta_0/2)$; the segment from there to $B_1=(-\delta_0/2,\,\delta_0/4)$ on the line
+$y=-x/2$; then infinitely many teeth $k=1,2,\dots$ with feet $B_k$ on that
+line: with $\xi_k=|x(B_k)|$, the tooth rises from $B_k$ by the length
+$\xi_k/20$ in the direction $(-\sin\alpha_k,\cos\alpha_k)$,
+$\alpha_k=0.3\,\xi_k/r$ (leaning back), and falls in the direction
+$(\sin\varepsilon_k,-\cos\varepsilon_k)$, $\varepsilon_k=\xi_k/r$ (leaning
+forward), until it meets the line again, at $B_{k+1}$; the feet converge to
+$p$; from $p$ the segment to $(r-\delta_0,\delta_0)$, and the segment from there to
+$(r,0)$.
+
+The zigzag has infinite length, the ordered chords of two consecutive teeth
+take every direction between the two edge directions, which tend to
+$\mp90^\circ$, so every neighbourhood of $p$ has chords parallel to every
+line and the curve is not locally monotone at $p$. The claim is that
+$\gEr{r}=r$ with
+$r\le\rho$; the verification consists in checking, for each position of the centre, that the
+distance from the centre is monotone along the path where it crosses $r$. In
+the wall-like picture of this example the walls on the two sides of $p$ are
+not collinear, and that is what makes it possible. So, granting the claim, the curves with $\gEr{r}=r$
+are not all locally monotone and need not be rectifiable; whether they are
+all in the class of Matschke's Corollary~2.10 we have not examined. The example
+keeps the inscribed squares of the rectangle away from the zigzag, so it is
+not a new curve with a square.
+\end{remark}
+
+\subsection{The cover radius}\label{nbr:coversec}
+
+\begin{remark}[The constant $2$ is sharp; the cover radius]\label{nb:cover}
+Let $J$ be the unit circle with two thin spikes of length $1.5$ pointing
+outwards at the angles $90^\circ$ and $270^\circ$, so that $\rho=1$, and let
+$p$ and $q$ be the points of the circle at $80^\circ$ and $265^\circ$. The arc
+from $p$ counterclockwise to $q$ consists of the first spike, whose points are
+within $1.53$ of $p$, and of points of the circle, within $2$ of $p$; the arc
+from $q$ to $p$ consists of the second spike, within $1.51$ of $q$, and of
+points of the circle, within $2$ of $q$. So for every $r>2\rho$ these two arcs
+lie in $\cl B(p,r)$ and $\cl B(q,r)$, start at $p$ and $q$, and cover $J$:
+part~(1) of the corollary on arcs within $2\rho$ of their starting points of \cite{pB} fails for every $r>2\rho$, and for $2\rho<r<2.5\rho$,
+where the first exit exists at every point of this curve, the two arcs lie in
+the first-exit arcs $I^E(p)$ and $I^E(q)$, so that by the pair criterion of \cite{pB} no
+parametrisation makes all first-exit arcs shorter than $1/2$.
+
+For a given curve the right bound is its \emph{cover radius}
+\[
+r_{\rm adm}(J)=\inf_{p\ne q}\ \max\bigl(f(p,q),\,f(q,p)\bigr)\ \ge\ 2\rho ,
+\]
+where $f(p,q)$ is the largest distance from $p$ of a point of the arc from $p$
+counterclockwise to $q$: closed arcs that start at their points and stay
+within a distance $r<r_{\rm adm}$ of them never pair-cover (two that did would
+contain the arcs from $p$ to $q$ and from $q$ to $p$), and for
+$r>r_{\rm adm}$ two first-exit arcs do. The inequality
+$r_{\rm adm}\ge2\rho$ is part~(1) of the corollary on arcs within $2\rho$ of their starting points of \cite{pB}. We use the cover radius only
+to describe examples; in floating point it is $2.0003\,\rho$ for a $72$-gon
+with two spikes as above, and at least $2.001\,\rho$ for each of the $187$
+polygons of the collection used in Section~\ref{nb:missing} (program
+\file{kstat}).
+\end{remark}

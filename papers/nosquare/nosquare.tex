@@ -1,0 +1,78 @@
+% Paper L: Spirals without inscribed squares.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={Spirals without inscribed squares},pdfauthor={Olli Paloviita}}
+\title{Spirals without inscribed squares}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785035}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Real}{\operatorname{Re}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A spiral is a curve that winds infinitely often around a point, its centre.
+By a theorem of Asano and Ike, a closed curve without self-intersections
+that has no inscribed square (no four of its points forming a square) has a
+point near which it is not Liouville regular, and the centre of a spiral is
+the model of such a point. A companion paper proves that a spiral that does
+not meet itself and whose distance from the centre decreases to zero has
+inscribed squares near its centre whenever the area swept by the segment
+from the centre to the moving point is infinite. Here we show that winding
+alone does not force a square. A logarithmic spiral whose distance from the
+centre falls by at least the factor $e^{\pi/2}$ in every turn has no
+inscribed square, and neither has the union of a spiral with its point
+reflection when the rate at which the logarithm of the distance falls per
+unit angle varies but stays at least $1/4$; some such union with the rate
+at least $2/9$ has a square. These three statements are computer-assisted
+theorems; for rates of at least $5/6$ the proof needs no computer. A real
+analytic arc can wind any number of times inside an annulus as thin as one
+likes without four of its points forming a square. In the other direction,
+a curve whose rate varies slowly across a rate at which the logarithmic
+spiral carries a non-degenerate square has a square. On the spiral whose
+distance from the centre is the inverse square root of the angle, a local
+form of the action of Greene and Lobb, the sum of the areas swept by two
+opposite arcs between corners, accumulates at every real number along
+squares shrinking to the centre; on the spirals whose distance is a
+negative power of the angle, the actions of squares shrinking to the centre
+all tend to zero, modulo the enclosed area, exactly when the spiral is
+Liouville regular. Open are which logarithmic spirals with a rate below
+$1/4$ have squares, the least rate that excludes squares on the symmetric
+unions, and the actions on spirals other than powers. Examples of rates at
+which logarithmic spirals carry a non-degenerate square are certified by
+interval arithmetic.
+\end{abstract}
+\clearpage
+{\footnotesize\enlargethispage{3\baselineskip}\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{ns_intro}
+\input{sp_log}
+\input{sp_action}
+\input{ns_data}
+\input{ns_open}
+
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057}
+(2024; version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598}
+(2026; version~3).
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square
+pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179}
+(2024; version~2).
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, \emph{Square pegs between two
+graphs}, preprint, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798}
+(2024; version~1).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{pF} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, this collection, \href{https://doi.org/10.5281/zenodo.24784987}{doi:10.5281/zenodo.24784987}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke-survey}).
+\end{thebibliography}}
+\end{document}

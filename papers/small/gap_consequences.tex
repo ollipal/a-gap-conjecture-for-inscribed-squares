@@ -1,0 +1,652 @@
+% gap_consequences.tex -- Section: consequences for annuli, smooth curves and grid curves.
+% Attribution: B. Matschke agreed (2 December 2026) to the citation of his note and of the verification; he states that both were produced by an AI system that he ran.
+% Program: code/rust/src/bin/annuli.rs; output: code/results/annuli/annuli.txt.
+
+\section{Consequences for annuli and for grid curves}\label{sm:cons}
+
+The observations of this section are from a note that B.~Matschke
+communicated to the author (personal communication, 27~November~2026) and
+which, as he informs us, was produced by an AI system that he ran; they are
+used here with his agreement. The note makes them for an earlier version of
+the $13$-gon family $P(m)$ (a family with the same limit shape, see below,
+containing the disc of radius $2m$ about $(-3m,-3m)$ and with its only square of
+side less than $32$ for $m\ge130$), and verifies that family independently, by
+a polynomial sign check of its own. Here they are redone for the families of
+Table~\ref{sm:tabhub}; the computations are new, the ideas are those of the note. The
+statements below on square annuli and equilateral-triangle annuli, the
+transfer to smooth curves and the transfer to grid curves follow that note;
+the optimality statement for discs (Proposition~\ref{sm:circ}, part~(c)) is
+added here.
+
+Matschke's theorems in \cite{matschke}, as stated there (version~2):
+\begin{itemize}
+\item \cite[Theorem~1.3]{matschke}: every continuous closed curve in
+$\{x:1\le\|x\|\le1+\sqrt2\}$ that represents the generator of its fundamental
+group inscribes a square of side at least $\sqrt2$; whether $1+\sqrt2$ can be
+replaced by a larger radius is left open \cite[Remark~2.6]{matschke}.
+\item \cite[Theorem~2.3]{matschke}: the same for $A=[-3,3]^2\setminus(-1,1)^2$,
+with side at least $\sqrt2$.
+\item \cite[Theorem~2.4]{matschke}: for an equilateral triangle $\Delta$
+centred at the origin and $A$ the closure of $((1+\sqrt3)\Delta)\setminus\Delta$,
+the same, with side at least $2\sqrt3-3$ (the size of $\Delta$ is not fixed in
+the statement; what matters below is only that a positive lower bound holds at
+the ratio $1+\sqrt3$).
+\end{itemize}
+In each case the guaranteed square is large compared with the inner body. The
+families of this paper show how far the ratio of the outer to the inner body
+must be bounded for any such statement.
+
+\subsection{The limit shape}
+
+Throughout this section the \emph{winding number} $w(\gamma,z)$ of a closed
+curve $\gamma$ about a point $z$ not on it is used with its standard
+properties: it is constant on each component of the complement of $\gamma$
+and zero on the unbounded one; it does not change under a homotopy of closed
+curves that avoids $z$, nor under a monotone reparametrisation; and for a
+Jordan curve it is $+1$ or $-1$ on the bounded component. A closed curve
+\emph{winds once} around a connected set that it misses if its winding number
+about the points of the set is~$1$. An \emph{inscribed square} of a set
+$X\subset\mathbb R^2$ is a set of four points of $X$ that are the corners of a
+square of positive side.
+
+Write the vertices of $P(m)$ as $mp_i+d_i$ (Table~\ref{sm:tabrooms}). The
+\emph{limit shape} $\Gamma$ of $P(m)$ is the closed polygonal path
+$p_0p_1\cdots p_{12}p_0$,
+\begin{multline*}
+(-8,0),\ (0,0),\ (-6,0),\ (-6,-6),\ (0,-6),\ (0,0),\ (0,-7),\ (6,-8),\\
+(6,0),\ (0,0),\ (0,0),\ (0,6),\ (-7,6),
+\end{multline*}
+a closed curve with the parametrisation by its sides (the side from $p_9$ to
+$p_{10}$ is a point). It is not a simple polygon: it passes through the
+origin four times, $p_1=p_5=p_9=p_{10}$, and it runs twice along the segments
+from $(-6,0)$ to $(0,0)$ and from $(0,-6)$ to $(0,0)$. The \emph{rooms} are
+three convex polygons with a common vertex at the origin: the square
+$A=[-6,0]^2$ (lower left), the quadrilateral $B$ with vertices
+$(0,0),(0,-7),(6,-8),(6,0)$ (right) and the quadrilateral
+$Q=\{x\le0,\ 0\le y\le6,\ 6x-y+48\ge0\}$ with vertices
+$(0,0),(0,6),(-7,6),(-8,0)$ (upper left). The limit shape $\Gamma_H$ of $H(m)$,
+defined in the same way, is the closed path
+\begin{multline*}
+(-8,0),\ (0,0),\ (0,0),\ (-6,0),\ (-6,-6),\ (0,-6),\ (0,0),\ (0,0),\ (0,-7),\
+(6,-8),\\ (6,0),\ (0,0),\ (0,0),\ (0,6),\ (-7,6),\ (-8,3);
+\end{multline*}
+its rooms are $A$, $B$ and the convex pentagon $Q_H\supset Q$ whose vertices
+are $(0,0)$, $(0,6)$, $(-7,6)$, $(-8,3)$ and $(-8,0)$. The limit polygon of
+the earlier family used by Matschke has the same three rooms as $\Gamma$.
+
+\begin{lemma}\label{sm:roomslemma}
+As a subset of the plane, $\Gamma$ is the union of the boundaries of $A$, $B$
+and $Q$. Its complement has exactly four components: the interiors of $A$,
+$B$ and $Q$, and the complement of $A\cup B\cup Q$, which is the unbounded
+one. The same holds for $\Gamma_H$ with $Q_H$ in place of $Q$.
+\end{lemma}
+
+\begin{proof}
+Number the sides of $\Gamma$ by their first vertex. Sides $1,2,3,4$ are the
+four sides of $A$; sides $5,6,7,8$ are the four sides of $B$; sides
+$10,11,12,0$ are the four sides of $Q$; side $9$ is the origin. So
+$\Gamma=\partial A\cup\partial B\cup\partial Q$. (Side $1$ is part of side $0$
+and side $4$ is part of side $5$.) For $\Gamma_H$: sides $2,3,4,5$ are the
+sides of $A$, sides $7,8,9,10$ those of $B$, sides $12,13,14,15,0$ those of
+$Q_H$, and sides $1$, $6$, $11$ are the origin.
+
+The interiors of the rooms are pairwise disjoint, because $A\subset\{x\le0,\
+y\le0\}$, $B\subset\{x\ge0,\ y\le0\}$ and $Q\subset Q_H\subset\{x\le0,\ y\ge0\}$,
+and the interior of each room lies in the corresponding open quadrant. Put
+$U=A\cup B\cup Q$ (for $\Gamma_H$ read $Q_H$ for $Q$ from here on). A point that is not on $\Gamma$ lies on the boundary of no
+room, so it lies in the interior of exactly one room or in
+$\mathbb R^2\setminus U$. Hence the complement of $\Gamma$ is the disjoint
+union of the four open sets $\operatorname{int}A$, $\operatorname{int}B$,
+$\operatorname{int}Q$ and $\mathbb R^2\setminus U$. The first three are convex,
+so connected. The fourth is connected: each room is convex and contains the
+origin, so $U$ is star-shaped about the origin, that is, with each of its
+points it contains the segment from the origin to that point. So if $x\notin
+U$ then no point $tx$ with $t\ge1$ is in $U$, and the ray $\{tx:t\ge1\}$ joins
+$x$ inside $\mathbb R^2\setminus U$ to the complement of a disc that contains
+the compact set $U$; that complement is connected. Four disjoint non-empty
+connected open sets that cover the complement of $\Gamma$ are its components,
+and only $\mathbb R^2\setminus U$ is unbounded.
+\end{proof}
+
+\begin{lemma}\label{sm:limitlemma}
+Let $F(m)$ be a closed polygon with vertices $mp_i+d_i$, $|d_i|\le K$, and
+$\Gamma$ the closed polygon $p_i$. Let $Q$ be a compact convex set whose
+interior does not meet $\Gamma$ and about whose interior points $\Gamma$ has
+winding number~$1$. Let $T\subset Q$ be a compact convex set with $c\in\operatorname{int} T$,
+let $\lambda T$ denote $c+\lambda(T-c)$, and suppose $\Gamma\subset\lambda T$.
+Then for every $\lambda'>\lambda$ there are a convex body $T'$ (a homothet of $T$
+about $c$) and $m_1$ such that for every $m\ge m_1$ the polygon $F(m)/m$ lies
+in $\lambda'T'\setminus T'$ and winds once around $T'$.
+\end{lemma}
+
+\begin{proof}
+Let $B(c,\rho)\subset T$. For $0<\varepsilon<1$ put $T'=(1-\varepsilon)T$. As
+$c\in\operatorname{int} Q$ and $Q$ is convex, $T'\subset\operatorname{int} Q$, so $T'$ has a
+positive distance $\eta$ from $\Gamma$. Every point of $F(m)/m$ is a convex
+combination of two consecutive vertices $p_i+d_i/m$, $p_{i+1}+d_{i+1}/m$, so it
+lies within $K/m$ of the corresponding point of $\Gamma$; the same holds along
+the straight-line homotopy from $\Gamma$ to $F(m)/m$. For $K/m<\eta$ this
+homotopy avoids $T'$, so $F(m)/m$ misses $T'$ and has the winding number of
+$\Gamma$ about $c$, which is $1$ because $\operatorname{int} Q$ is connected and misses
+$\Gamma$. Finally $\lambda T+B(0,K/m)\subset(\lambda+K/(m\rho))T$, so
+$F(m)/m\subset\frac{\lambda+K/(m\rho)}{1-\varepsilon}\,T'$. Choose
+$\varepsilon$ and then $m_1$ so that this factor is below $\lambda'$.
+\end{proof}
+
+The program \file{annuli} checks the hypotheses of the lemma for
+$\Gamma$ exactly: no side of $\Gamma$ meets the interior of the room (both ends
+weakly outside one side-line of the room), the winding number about a rational
+point of the room (exact ray casting), $T\subset Q$, and the least $\lambda$
+with $\Gamma\subset\lambda T$; and $K^2=\max(|d_i|^2)=265$ for $P$ and $16825$
+for $H$ (result file \file{results/annuli/annuli.txt}).
+
+\subsection{Square annuli}
+
+\begin{proposition}[computer-assisted]\label{sm:sqann}
+Let $c(m)=(-3m,-3m)$, $r(m)=3m-4$ and $R(m)=9m+8$. For every real $m\ge171$ and
+for $m\in\{20,40,80,100\}$ the polygon $P(m)$ misses the closed square of
+centre $c(m)$ and half-side $r(m)$, winds once around it, and lies in the
+closed square of centre $c(m)$ and half-side $R(m)$; $R(m)$ is the least
+possible half-side for this centre. So $P(m)$ lies in a concentric square
+annulus of ratio
+\[
+\frac{R}{r}=3+\frac{20}{3m-4},
+\]
+and its only inscribed square has side less than $37$, that is, less than
+$37/(3m-4)$ times the inner half-side. Consequently, for every $\sigma>3$ and every $\varepsilon>0$ there is
+a simple polygon in $[-\sigma,\sigma]^2\setminus(-1,1)^2$, winding once
+around the origin, all of whose inscribed squares have side less than
+$\varepsilon$. The same holds for $H(m)$ with $r(m)=3m-39$, $R(m)=9m+49$, for
+every real $m\ge135$ (the side bound of Theorem~\ref{sm:hub} applies for
+integers $m\ge135$ and real $m\ge12711$).
+\end{proposition}
+
+\begin{proof}
+Each statement is a sign condition on a polynomial in $m$ of degree at most
+$2$: a side misses the inner square if both its ends lie strictly beyond one
+side-line of the square, or all four corners of the square lie strictly on one
+side of its line; the winding number is computed by exact ray casting from
+$c(m)$; the outer square is four affine inequalities per vertex, with equality
+at a vertex. The signs are decided on $[m_0,\infty)$ by Sturm sequences and at
+the single values of $m$ exactly, by the program \file{annuli}; output in
+\file{results/annuli/annuli.txt}. The inner half-side $3m-4$ ($3m-39$ for
+$H$) is the least integer offset for which the program proves the first item.
+For the consequence, given $\sigma>3$ choose $m\ge171$ with
+$3+20/(3m-4)<\sigma$ and $37/(3m-4)<\varepsilon$, translate $c(m)$ to the
+origin and divide by $r(m)$.
+\end{proof}
+
+With Matschke's Theorem~2.3 this makes $3$ the exact threshold: at ratio $3$
+every such curve has a square of side at least $\sqrt2$ times the inner
+half-side, while above $3$ no positive lower bound holds. These examples do
+not decide whether the side $\sqrt2$ guaranteed at ratio~$3$ is optimal; that
+is open. (The limit shape gives the same threshold through
+Lemma~\ref{sm:limitlemma}, with $Q=T=[-6,0]^2$ and $\lambda=3$; by
+Theorem~2.3 no centre and no orientation of the squares can do better than~$3$
+for any family whose largest square shrinks relative to the inner square.)
+
+\subsection{Circular annuli}
+
+\begin{proposition}[computer-assisted]\label{sm:circ}
+\begin{enumerate}
+\item[(a)] Let $c(m)=(-3m,-3m)$ and $r(m)=3m-3$. For every real $m\ge171$ and
+for $m\in\{20,40,80,100\}$ the polygon $P(m)$ misses the closed disc of centre
+$c(m)$ and radius $r(m)$, winds once around it, and lies in the closed disc of
+centre $c(m)$ and radius $R(m)$, $R(m)^2=106m^2+124m+68$, the largest squared
+distance from $c(m)$ to a vertex. For $H(m)$ and real $m\ge135$ the same holds
+with $r(m)=3m-23$ and $R(m)^2=106m^2+912m+2410$.
+\item[(b)] Consequently, with $L_{\rm circ}=\sqrt{106}/3=3.43187\ldots$: for
+every $\sigma>L_{\rm circ}$ and every $\varepsilon>0$ there is a simple polygon
+in the annulus $\{1\le|x|\le\sigma\}$, winding once around the origin, all of
+whose inscribed squares have side less than $\varepsilon$.
+\item[(c)] $L_{\rm circ}$ is the best ratio the limit shape gives, and it is
+not attained: if a closed disc of centre $c$ and radius $r>0$ misses $\Gamma$
+and the winding number of $\Gamma$ about $c$ is not zero, then
+$\max_i|p_i-c|>(\sqrt{106}/3)\,r$; and the discs of centre $(-3,-3)$ and radius
+$r<3$ satisfy these hypotheses with $\max_i|p_i-c|=\sqrt{106}$. The same holds
+for the limit shape $\Gamma_H$ of $H(m)$.
+\end{enumerate}
+Here $\max_i|p_i-c|$ is the radius of the smallest closed disc about $c$ that
+contains $\Gamma$. Part~(c) is a statement about the limit shapes only: it
+does not exclude that a curve of another kind gives a ratio below
+$L_{\rm circ}$.
+\end{proposition}
+
+\begin{proof}
+(a) As in Proposition~\ref{sm:sqann}; a side $ab$ misses the closed disc if
+both ends are outside it and either the foot of the perpendicular from $c$ falls
+outside the side or the squared distance from $c$ to the line exceeds $r^2$.
+Program \file{annuli}, output \file{results/annuli/annuli.txt}. (b) The ratio
+$R/r$ tends to $\sqrt{106}/3$ and the side of the only square divided by $r$
+is less than $37/(3m-3)$; scale as before.
+
+(c) The disc is connected and misses $\Gamma$, so it lies in one component of
+the complement of $\Gamma$, and this component is bounded because the winding
+number about $c$ is not zero. By Lemma~\ref{sm:roomslemma} the disc lies in
+the interior of one room. Write $c=(a,b)$; the points $(6,-8)$ and $(-7,6)$
+are vertices of $\Gamma$ and of $\Gamma_H$.
+
+\emph{The disc lies in the open square $(-6,0)^2$.} With
+$t=\max(|a+3|,|b+3|)$ one has $r<3-t$, and
+\[
+|c-(6,-8)|\ \ge\ |(6,-8)-(-3,-3)|-|c-(-3,-3)|\ \ge\ \sqrt{106}-\sqrt2\,t .
+\]
+The quotient $(\sqrt{106}-\sqrt2\,t)/(3-t)$ is non-decreasing in $t\in[0,3)$,
+because its derivative has the sign of $\sqrt{106}-3\sqrt2>0$; so
+$|c-(6,-8)|/r>(\sqrt{106}-\sqrt2\,t)/(3-t)\ge\sqrt{106}/3$.
+
+\emph{The disc lies in the interior of $B$.} As $B\subset\{0\le x\le6,\
+y\le0\}$, we have $r<a$, $r<6-a$ and $r<-b$, so $r<3$ and
+$|c-(-7,6)|^2=(a+7)^2+(6-b)^2>(r+7)^2+(r+6)^2$. The quotient
+$\sqrt{(r+7)^2+(r+6)^2}/r$ decreases in $r$, so it is more than its value
+$\sqrt{181}/3>\sqrt{106}/3$ at $r=3$.
+
+\emph{The disc lies in the interior of $Q$ or of $Q_H$.} As
+$Q\subset Q_H\subset\{x\le0,\ 0\le y\le6\}$, we have $r<-a$, $r<b$ and $r<6-b$,
+so $r<3$ and $|c-(6,-8)|^2=(6-a)^2+(b+8)^2>(r+6)^2+(r+8)^2$; the quotient is
+more than $\sqrt{202}/3>\sqrt{106}/3$.
+
+Finally, a closed disc of centre $(-3,-3)$ and radius $r<3$ lies in the open
+square, so it misses $\Gamma$ and $\Gamma_H$; these wind once around
+$(-3,-3)$ (program \file{annuli}, exact ray casting); and the largest squared
+distance from $(-3,-3)$ to a vertex is $106$, at $(6,-8)$ (the same program;
+by hand, the other vertices give at most $97$).
+\end{proof}
+
+Together with what is known this gives the following picture for curves in
+$A_\sigma=\{1\le|x|\le\sigma\}$ winding once around the origin. At
+$\sigma=1+\sqrt2$ there is always a square of side at least $\sqrt2$
+(Matschke's Theorem~1.3). For every $\sigma>1+\sqrt2$ the side bound $\sqrt2$
+fails \cite{nAnnulus}. For $\sigma>\sqrt{106}/3$ there is no positive lower
+bound at all (Proposition~\ref{sm:circ}). For $1+\sqrt2<\sigma\le\sqrt{106}/3$
+it is open whether some positive lower bound for the side holds.
+
+\subsection{Equilateral-triangle annuli}
+
+\begin{proposition}[computer-assisted]\label{sm:tri}
+Let $a=\sqrt3$ and
+\[\lambda^*=(6165-296\sqrt3)/1221=4.62924894427\ldots\]
+For every
+$\lambda>\lambda^*$ and every $\varepsilon>0$ there is a simple polygon in the
+closed region between an equilateral triangle $\Delta$ and $\lambda\Delta$
+(homothetic about the centre of $\Delta$), winding once around $\Delta$, all of
+whose inscribed squares have side less than $\varepsilon$ times the inradius
+of $\Delta$.
+\end{proposition}
+
+\begin{proof}
+Matschke's certificate, checked exactly in $\mathbb Q(\sqrt3)$ by the program
+\file{annuli} for the limit shape of $P(m)$ (and of $H(m)$). Take the normals
+$n_0=((1+6a)/2,(6-a)/2)$, $n_1=((1-6a)/2,(6+a)/2)$, $n_2=(-1,-6)$ (squared norm
+$37$, at $120^\circ$), $h=111/(9+a/2)$,
+$c=((11278-9246a)/1177,\;(210+24a)/107)$ and
+$T=\{x:\ n_i\cdot(x-c)\le h,\ i=0,1,2\}$. The vertices $c-2hn_i/37$ of $T$ lie in
+the room $Q$, no side of $\Gamma$ meets the interior of $Q$, $\Gamma$ winds once
+around $(-4,2)\in Q$, and the least $\lambda$ with
+$\max_{i,j}n_i\cdot(p_j-c)\le\lambda h$ is exactly $\lambda^*$; since $T$ is
+convex and $\lambda T=\{x:\ n_i\cdot(x-c)\le\lambda h\}$, this says that
+$\Gamma\subset\lambda^*T$ and that $c$ is an interior point of $T$ ($h>0$).
+Given $\lambda>\lambda^*$, Lemma~\ref{sm:limitlemma} with $F=P$ and
+$\lambda'=\lambda$ gives a triangle $T'$, homothetic to $T$, and $m_1$ such that
+for $m\ge\max(m_1,171)$ the simple polygon $P(m)/m$ lies in
+$\lambda T'\setminus T'$ and winds once around $T'$. Its only inscribed square
+has side less than $37/m$ (Theorem~\ref{sm:rooms}), which is less than
+$\varepsilon$ times the inradius of $T'$ for $m$ large; put $\Delta=T'$.
+\end{proof}
+
+Matschke's Theorem~2.4 gives a positive lower bound at the ratio $1+\sqrt3$;
+between $1+\sqrt3$ and $\lambda^*$ the question is open. His note shows that
+$\lambda^*$ is the infimum for this orientation of the triangle and this room
+in the limit; we have not proved that other orientations or rooms do not give
+less. A search over orientations and over the three rooms of the limit shapes
+of $P(m)$ and $H(m)$ found nothing below $\lambda^*$ (floating point,
+unconfirmed).
+
+\subsection{Two lemmas on approximation}
+
+\begin{lemma}[limits of squares]\label{sm:limsq}
+Let $X\subset\mathbb R^2$ be compact, $s>0$, and let $X_1,X_2,\dots$ be subsets
+of the plane with $\sup_{x\in X_n}\operatorname{dist}(x,X)\to0$. If every $X_n$
+has an inscribed square of side at least $s$, then $X$ has an inscribed square
+of side at least $s$.
+\end{lemma}
+
+\begin{proof}
+Let $R$ be the quarter turn. Label the corners of the square in $X_n$
+counterclockwise, $q_n^0$, $q_n^1=q_n^0+v_n$, $q_n^2=q_n^1+Rv_n$,
+$q_n^3=q_n^0+Rv_n$, with $|v_n|\ge s$. The corners lie in a bounded set,
+because their distances from the compact set $X$ tend to zero. So along a
+subsequence $q_n^j\to q^j$ for $j=0,\dots,3$, and $q^j\in X$ because $X$ is
+closed. The three equations pass to the limit with $v=q^1-q^0$, and
+$|v|=\lim|v_n|\ge s>0$. So $q^0,\dots,q^3$ are the corners of a square of side
+at least $s$.
+\end{proof}
+
+No hypothesis on the sets $X_n$ is needed; in particular it does not matter
+whether the squares of $X_n$ are isolated or come in families.
+
+\begin{lemma}[rounding the corners]\label{sm:round}
+Let $P$ be a simple closed polygon, $c$ a point of the bounded component of
+its complement, $0\le\varrho<\operatorname{dist}(c,P)$ and $\eta>0$. Then there
+are a number $T>0$, a parametrisation $\pi\colon\mathbb R/T\mathbb Z\to P$ of
+the polygon, and an injective $C^\infty$ map
+$J\colon\mathbb R/T\mathbb Z\to\mathbb R^2$ with nowhere vanishing derivative
+(a $C^\infty$ Jordan curve), such that
+\begin{enumerate}
+\item $|J(\tau)-\pi(\tau)|\le\eta$ for every $\tau$, and $J(\tau)=\pi(\tau)$
+unless $\pi(\tau)$ is within $\eta$ of a vertex of $P$;
+\item the closed disc of radius $\varrho$ about $c$ lies in the bounded
+component of the complement of $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{A function.} Let $f(x)=e^{-1/x}$ for $x>0$ and $f(x)=0$ for $x\le0$, and
+\[
+\chi(u)=\frac{f(\tfrac12+u)}{f(\tfrac12+u)+f(\tfrac12-u)},\qquad
+\psi(u)=\int_{-1/2}^{u}\chi\quad(u\ge-\tfrac12),\qquad\psi(u)=0\quad(u\le-\tfrac12).
+\]
+The denominator is positive, so $\chi$ is $C^\infty$; $\chi=0$ on
+$(-\infty,-\frac12]$, $\chi>0$ on $(-\frac12,\infty)$, $\chi=1$ on
+$[\frac12,\infty)$, and $\chi(u)+\chi(-u)=1$. Hence $\psi$ is $C^\infty$,
+$\psi'=\chi$, $\psi$ is strictly increasing on $[-\frac12,\infty)$,
+$\psi(\frac12)=\int_{-1/2}^{1/2}\chi=\frac12$ by the symmetry of $\chi$, and so
+$\psi(u)=u$ for $u\ge\frac12$. In particular $0\le\psi\le\frac12$ on
+$(-\infty,\frac12]$.
+
+\emph{The polygon.} Let $v_0,\dots,v_{n-1}$ be the vertices of $P$ in order,
+indices modulo $n$; vertices at which the two sides are collinear are left
+out, which does not change the set $P$. Let $\ell_i=|v_{i+1}-v_i|$ and
+$e_i=(v_{i+1}-v_i)/\ell_i$, the direction of side $i$. For every $i$ the
+vectors $e_{i-1}$ and $e_i$ are linearly independent: they are not opposite
+because $P$ is simple, and not equal by the choice of the vertices. Fix
+$\delta>0$ so small that
+\begin{enumerate}
+\item[(i)] $2\delta<|v_i-v_j|$ for all $i\ne j$;
+\item[(ii)] the closed disc $D_i$ of radius $\delta$ about $v_i$ meets no side
+of $P$ other than the sides $i-1$ and $i$, for every $i$;
+\item[(iii)] $\tfrac32\delta\le\eta$ and
+$\tfrac32\delta<\operatorname{dist}(c,P)-\varrho$.
+\end{enumerate}
+Condition (ii) can be met because $P$ is simple, so every other side has a
+positive distance from $v_i$. By (i) the discs $D_i$ are pairwise disjoint and
+$\ell_i>2\delta$. Let $t_0=0$, $t_{i+1}=t_i+\ell_i/\delta$ and $T=t_n$, and let
+$\pi$ be the parametrisation of $P$ with speed $\delta$:
+$\pi(\tau)=v_i+\delta(\tau-t_i)e_i$ for $t_i\le\tau\le t_{i+1}$, continued with
+period $T$. It is injective on $\mathbb R/T\mathbb Z$. As
+$t_{i+1}-t_i>2$, the \emph{windows} $I_i=[t_i-\frac12,\,t_i+\frac12]$ are
+pairwise disjoint modulo $T$.
+
+\emph{The curve.} For $u\in[-1,1]$ put
+\[
+c_i(u)=v_i-\delta\,\psi(-u)\,e_{i-1}+\delta\,\psi(u)\,e_i .
+\]
+For $-1\le u\le-\frac12$ this is $v_i+\delta u\,e_{i-1}=\pi(t_i+u)$, and for
+$\frac12\le u\le1$ it is $v_i+\delta u\,e_i=\pi(t_i+u)$. So the map
+\[
+J(\tau)=c_i(\tau-t_i)\ \text{ for }|\tau-t_i|\le1,\qquad
+J(\tau)=\pi(\tau)\ \text{ for $\tau$ in no open window }(t_i-\tfrac12,t_i+\tfrac12)
+\]
+is well defined on $\mathbb R/T\mathbb Z$. Every $\tau$ has a neighbourhood on
+which $J$ is one of the maps $c_i(\cdot-t_i)$ or an affine map with derivative
+$\delta e_i$, so $J$ is $C^\infty$. Its derivative does not vanish: 
+$c_i'(u)=\delta\chi(-u)e_{i-1}+\delta\chi(u)e_i$, the vectors $e_{i-1}$, $e_i$
+are independent, and $\chi(-u)+\chi(u)=1$.
+
+\emph{Item 1.} Outside the windows $J=\pi$. For $\tau=t_i+u$ in the window
+$I_i$ we have $|J(\tau)-v_i|\le\delta(\psi(-u)+\psi(u))\le\delta$ and
+$|\pi(\tau)-v_i|=\delta|u|\le\delta/2$. So $J(I_i)\subset D_i$,
+$|J-\pi|\le\frac32\delta\le\eta$, and $J(\tau)\ne\pi(\tau)$ only where
+$|\pi(\tau)-v_i|\le\delta/2<\eta$.
+
+\emph{$J$ is injective.} Let $J(\tau)=J(\tau')$. If $\tau$ and $\tau'$ lie in
+the same window $I_i$, they are equal, because the coefficient
+$\delta\psi(u)$ of $e_i$ is strictly increasing on $[-\frac12,\frac12]$. If they
+lie in different windows, the two points lie in disjoint discs, which is
+impossible. If neither lies in an open window, they are equal because $\pi$ is
+injective. Let finally $\tau=t_i+u\in I_i$ and $\tau'$ in no open window. Then
+$\pi(\tau')=J(\tau)$ is a point of $P$ in $D_i$, so by (ii) it lies on side
+$i-1$ or on side $i$. If it lies on side $i$, then
+$\pi(\tau')=v_i+\sigma e_i$ with $\sigma=\delta(\tau'-t_i)$, and
+$\sigma\ge\delta/2$ because $\tau'$ is in no open window. Comparing the
+coefficients of $e_{i-1}$ and $e_i$ in $J(\tau)=\pi(\tau')$ gives $\psi(-u)=0$,
+so $u=\frac12$, and $\sigma=\delta\psi(\frac12)=\delta/2$, so
+$\tau'=t_i+\frac12=\tau$. If it lies on side $i-1$, then
+$\pi(\tau')=v_i-\sigma e_{i-1}$ with $\sigma=\delta(t_i-\tau')\ge\delta/2$, and
+in the same way $\psi(u)=0$, $u=-\frac12$, $\sigma=\delta/2$ and $\tau'=\tau$.
+
+\emph{Item 2.} Let $D$ be the closed disc of radius $\varrho$ about $c$. Every
+point $(1-\lambda)\pi(\tau)+\lambda J(\tau)$, $0\le\lambda\le1$, is within
+$\frac32\delta$ of the point $\pi(\tau)$ of $P$, so by (iii) its distance from
+$c$ is more than $\varrho$. So the straight-line homotopy from $\pi$ to $J$
+avoids $D$, and $w(J,z)=w(\pi,z)=\pm1$ for every $z\in D$, since $D$ is
+connected, misses $P$ and contains the point $c$ of the bounded component of
+the complement of $P$. As the winding number of $J$ is zero on the unbounded
+component of its complement, $D$ lies in the bounded one.
+\end{proof}
+
+\subsection{Smooth curves}
+
+\begin{corollary}\label{sm:smooth}
+For every $\varepsilon>0$ there is a $C^\infty$ Jordan curve (the image of an
+injective $C^\infty$ map of the circle with nowhere vanishing derivative)
+whose interior contains a closed disc of radius $1$ and all of whose inscribed
+squares have side less than $\varepsilon$.
+\end{corollary}
+
+\begin{proof}
+Fix a real $m\ge171$ with $37/(2m-1)<\varepsilon$ and write $P=P(m)$,
+$c=(3m,-4m)$. By Theorem~\ref{sm:rooms}, $P$ is simple, $c$ is in its interior
+and $\operatorname{dist}(c,P)\ge2m$. For $k=1,2,\dots$ let $J_k$ be the curve
+of Lemma~\ref{sm:round} for $P$, $c$, $\varrho=2m-1$ and $\eta=1/k$. Every
+point of $J_k$ is within $1/k$ of $P$, and the closed disc of radius $2m-1$
+about $c$ lies in the interior of $J_k$.
+
+Suppose that for infinitely many $k$ the curve $J_k$ has an inscribed square
+of side at least $37$. By Lemma~\ref{sm:limsq}, applied to these curves and
+$X=P$, the polygon $P(m)$ has an inscribed square of side at least $37$. This
+contradicts Theorem~\ref{sm:rooms}, which says that the only inscribed square
+of $P(m)$ has side \emph{strictly} less than $37$. (The strict bound is needed:
+the limit only keeps a non-strict inequality.) So for some $k$ every inscribed
+square of $J_k$ has side less than $37$, and $J_k$ scaled by $1/(2m-1)$ is the
+curve.
+\end{proof}
+
+\subsection{Grid curves}
+
+Conjecture~C of Pettersson, Tverberg and \"Osterg\aa rd \cite{pto} asks, for a
+Jordan curve $J$ made of unit edges of the integer grid, for an inscribed
+square with lattice corners of side at least $i(J)/\sqrt2$, where $i(J)$ is the
+side of the largest axis-parallel square in the interior of $J$. Devigili's
+grid curve (Section~\ref{sec:earlier} and Appendix~\ref{sm:data}) refutes it
+as stated \cite{devigili-grid}. The compactness argument of Matschke's note
+shows that no positive constant can replace $1/\sqrt2$, even for squares with
+arbitrary real corners.
+
+\begin{corollary}\label{sm:grid}
+For every $c>0$ there is a Jordan grid curve $J$ (a simple closed polygon made
+of unit edges of the integer grid) all of whose inscribed squares have side
+less than $c\,i(J)$.
+\end{corollary}
+
+\begin{proof}
+Fix a real $m\ge171$ with $c\sqrt2\,m\ge37$, write $P=P(m)$ and $z=(3m,-4m)$,
+and let $D'$ be the closed disc of radius $m$ about $z$. By
+Theorem~\ref{sm:rooms}, $z$ is inside $P$ and
+$\operatorname{dist}(z,P)\ge2m$, so $\operatorname{dist}(D',P)\ge m$. Let
+$0<h<m$.
+
+\emph{The grid.} Take the square grid of mesh $h$ with lines $x=\alpha+kh$ and
+$y=\beta+kh$, $k\in\mathbb Z$, where $\alpha$ and $\beta$ are chosen so that no
+vertex of $P$ lies on a grid line and no grid vertex lies on $P$. This is
+possible: first choose $\alpha$ different modulo $h$ from the $x$-coordinates
+of the vertices of $P$; then no side of $P$ lies on a vertical grid line, the
+vertical grid lines meet $P$ in finitely many points, and $\beta$ is chosen
+different modulo $h$ from the $y$-coordinates of these points and of the
+vertices. Then no side of $P$ lies on a grid line, so $P$ meets the grid
+lines in finitely many points $x_1,\dots,x_N$, in this cyclic order along
+$P$; and $N\ge1$, since $P$ has diameter more than $2h$. Each $x_j$ is an
+interior point of a side of $P$ and of exactly one grid edge, and the side
+crosses the grid line there. Let $\alpha_j$ be the arc of $P$ from $x_j$ to
+$x_{j+1}$ (indices modulo $N$). Without its ends it meets no grid line, so it
+lies in one open cell $C_j$, and $C_j$ and $C_{j+1}$ are the two cells on the
+two sides of the grid edge through $x_{j+1}$. Let $z_j$ be the centre of
+$C_j$. Then $z_0,z_1,\dots,z_{N-1},z_0$ is a closed walk $W$ in the lattice of
+cell centres: consecutive points are at distance $h$ in a coordinate
+direction.
+
+\emph{The walk winds once around $D'$.} Parametrise $P$ and $W$ on the same
+circle, in $2N$ intervals: on the interval $2j$ the first curve runs along
+$\alpha_j$ and the second rests at $z_j$; on the interval $2j+1$ the first
+rests at $x_{j+1}$ and the second runs along the segment from $z_j$ to
+$z_{j+1}$. On the interval $2j$ both points are in the closed cell of $C_j$,
+one of them its centre; on the interval $2j+1$ one point is on the common edge
+of two cells and the other on the segment joining their centres, which meets
+that edge at its midpoint at a right angle. In both cases the two points are
+at distance at most $h/\sqrt2$. So the straight-line homotopy between the two
+parametrised curves stays within $h/\sqrt2<m$ of $P$ and avoids $D'$. The
+first is a monotone reparametrisation of $P$, so $w(W,z)=w(P,z)=\pm1$, and
+every point of $W$ is within $h$ of $P$.
+
+\emph{A simple cycle.} A closed walk $w_0,w_1,\dots,w_{M-1},w_0$ in the lattice
+with a repeated vertex, $w_i=w_j$ with $0\le i<j<M$, splits into the closed
+walks $w_i,\dots,w_{j-1},w_i$ and $w_0,\dots,w_i,w_{j+1},\dots,w_{M-1},w_0$,
+which are shorter, and whose winding numbers about a point off the walk add up
+to that of the walk. Repeating this, $W$ is cut into closed walks without
+repeated vertices, whose winding numbers about $z$ add up to $\pm1$. A closed
+walk without repeated vertices has at least two steps. With two steps it runs
+along one edge and back, and its winding number is $0$. With more it uses no
+edge twice, and since two different lattice edges meet at most in a common end,
+it is a simple closed polygon. So one of the pieces is a simple closed lattice
+polygon $J_h$ with $w(J_h,z)\ne0$. As a set $J_h$ is part of $W$, so it lies
+within $h$ of $P$ and misses $D'$; hence $D'$ lies in the interior of $J_h$,
+and so does the closed axis-parallel square of side $\sqrt2\,m$ inscribed in
+$D'$. Therefore $i(J_h)\ge\sqrt2\,m$. Scaled by $1/h$ and translated, $J_h$ is a
+Jordan grid curve; scaling multiplies $i$ and the sides of the inscribed
+squares by the same factor.
+
+\emph{The limit.} Suppose that for every $h=1/n$, $n>1/m$, the curve $J_h$ had
+an inscribed square of side at least $c\,i(J_h)\ge c\sqrt2\,m\ge37$. Since
+$\sup_{x\in J_h}\operatorname{dist}(x,P)\le h$, Lemma~\ref{sm:limsq} would give
+an inscribed square of $P$ of side at least $37$, contradicting
+Theorem~\ref{sm:rooms}. So for some $h$ every inscribed square of $J_h$ has
+side less than $c\,i(J_h)$.
+\end{proof}
+
+The grid curves $J_h$ have many parallel edges and so one-parameter families
+of inscribed squares; this does not affect the argument, which uses only
+Lemma~\ref{sm:limsq}. The proof gives no bound for the size of $J_h$.
+
+Matschke's note also gives two explicit grid curves obtained this way from the
+earlier $13$-gon, with $70450$ and $80530$ boundary edges. The smallest grid
+curve violating Conjecture~C is not known. The smallest known are of the size
+of Devigili's curve \cite{devigili-grid}, which has $114$ boundary edges,
+encloses $319$ cells and lies in a $22\times23$ box, with $i(J)=10$ and largest
+inscribed lattice square of side $\sqrt{41}$. A search starting from that
+curve (program \file{tverberg}; result files in \file{results/tverberg/},
+every curve verified in integer arithmetic) found a curve that violates the
+conjecture and encloses $289$ cells ($120$ boundary edges, the same box, again
+$i(J)=10$ and side $\sqrt{41}$); it found none with fewer boundary edges or
+in a smaller box, and none with $i(J)\le9$ (Figure~\ref{sm:gridfig}). This is the end of a search and
+not a minimum.
+
+\begin{figure}[H]\centering\input{fig_gridcurves}
+\caption{Two grid curves that violate Conjecture~C of \cite{pto}, drawn to the
+same scale on the unit grid. Left: Devigili's curve \cite{devigili-grid},
+$319$ cells, $114$ boundary edges. Right: the curve found by the search,
+$289$ cells, $120$ boundary edges. Both lie in a $22\times23$ box, have
+$i(J)=10$, and their largest inscribed lattice square has side $\sqrt{41}$.
+Vertices from \file{results/gridall/devigili_curve.txt} and
+\file{results/tverberg/best_cells289.txt}.}\label{sm:gridfig}
+\end{figure} In the other direction, no grid curve enclosing at most $16$
+cells violates the conjecture (the exhaustive enumeration of \cite{pC}), and
+none in a box of side at most $13$ \cite{pto}. On grid curves the conjecture
+in the form of \cite{pto}, Tverberg's form with its separate bound for odd
+$i(J)$, and the statement for all inscribed squares in place of lattice
+squares have the same counterexamples: the first two because the squared side
+is an integer, the third because an inscribed square of a grid curve that is
+not a lattice square lies in a sliding family whose largest members are
+lattice squares \cite[Theorem~2]{pto}.
+
+\subsection{Rectangles: the smallness is specific to squares}\label{sm:rect}
+
+The polygons $P(m)$ have large inscribed rectangles that are almost squares.
+Call the ratio of the long side of a rectangle to its short side its
+\emph{aspect}.
+
+\begin{proposition}[computer-assisted]\label{sm:rectP}
+For $m\in\{40,100,200,400\}$ let $k_0(m)$ be the least aspect of an inscribed
+rectangle of $P(m)$ whose long side is at least the inradius $\rho$ of
+$P(m)$. Then
+\[
+k_0(40)<1.000637,\qquad k_0(100)<1.000318,\qquad k_0(200)<1.000169,\qquad
+k_0(400)<1.000087,
+\]
+and $k_0(m)>1$. For $m=100$: for every aspect $k$ with $k_0\le k\le10$ the
+polygon $P(100)$ has an inscribed rectangle of aspect $k$ with long side at
+least $\rho$; it has one of aspect less than $1.000342$ with long side at
+least $2.8\,\rho$, about $27$ times the side of its only inscribed square; and
+it has exactly $4$, $4$, $8$, $16$ inscribed rectangles of aspect $1.001$,
+$1.002$, $1.005$, $1.01$, the largest with long sides about $848.67$, $850.80$,
+$851.44$, $855.66$, against the side $31.469\ldots$
+of the square.
+\end{proposition}
+
+\begin{proof}
+A computation in exact rational arithmetic (program \file{rectx}; result
+files in \file{results/rectangles/}, with the statements and their status in
+\file{summary.txt}). For a fixed aspect the corners of an inscribed
+rectangle on four given sides solve a linear system, as for squares
+(Section~\ref{sm:method}); for a quadruple of sides the solution is a
+rational function of the aspect, and the aspects at which it is a rectangle
+with long side at least a given length are found by isolating the roots of
+polynomials of degree at most four. The program prints its validation first:
+at aspect $1$ it reproduces the list of squares of $P(100)$.
+\end{proof}
+
+So the large inscribed figures of $P(m)$ do not disappear; they stop being
+squares. On the four walls of the hub there is one family of inscribed
+rectangles that starts at the only inscribed square and, as the aspect grows
+from $1$ to about $1.00035$ (for $m=100$), grows from the size of the hub to
+several times the inradius: the walls are almost, but not exactly,
+perpendicular, and the deviation is of order $1/m$.
+
+\begin{proposition}[The hub law; computer-assisted]\label{sm:hublaw}
+For the four walls of the hub of $P(m)$ (sides $5$, $8$, $10$, $1$) the
+inscribed rectangle of aspect $s$ with one corner on each wall, where it
+exists, has long side $s\,|V(s,m)|/|D(s,m)|$ with polynomials $V$ and $D$ in
+$s$ and $m$, and $D(1,m)=108m^3-648m^2+1708m-832$. The denominator $D(\cdot,m)$
+has exactly one positive root $s_\infty(m)$, and
+\[
+s_\infty(m)=1+\frac1{28\,m}-\frac{47}{1568\,m^2}+O(m^{-3}).
+\]
+The side of the square on the four walls satisfies
+$S(m)^2=929+\frac{17600}{3m}+O(m^{-2})$.
+\end{proposition}
+
+\begin{proof}
+A symbolic computation in exact rational arithmetic, by the program
+\file{hublaw} (result file \file{results/nearsq/hublaw.txt}); the polynomials
+agree with those of \file{rectx} at $m=40,100,200,400$.
+\end{proof}
+
+So the rectangles on the hub walls grow without bound as the aspect
+approaches $s_\infty(m)=1+\frac1{28m}+\dots$, and the family contains a
+square, of side close to $\sqrt{929}=30.47\ldots$, only because $s_\infty\ne1$.
+For the four values of $m$ of Proposition~\ref{sm:rectP} the product
+$m\,(k_0(m)-1)$ lies between $0.025$ and $0.035$, and the first-order formula
+$k_0-1\approx(s_\infty-1)(1-S/\rho)$ reproduces the certified thresholds with a
+relative error below $5\cdot10^{-4}$ (certified enclosures, same file); it
+tends to $\frac1{28}=0.0357\ldots$ if the hub square remains the only square
+and the threshold remains on the hub walls, which we have verified only for
+these four values. For the polygons $H(m)$ the same computation
+at $m=1000$ gives $k_0<1.000149$.
+
+\subsection{Cross-check}
+
+For the $31$-gon of \cite{nAnnulus} and the centre
+$(-25534433/10,\,8917955)$, the program \file{annuli} also recomputes the
+numbers in Matschke's note: winding number~$1$, exactly three inscribed squares, and the
+same rational values of $r^2$, $R^2$ and the largest squared side as his
+independent computation, so $R/r<2.414225337337$ and the largest side is
+$1.399556713673\ldots\,r<\sqrt2\,r$.

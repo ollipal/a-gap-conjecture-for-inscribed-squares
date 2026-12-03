@@ -1,0 +1,114 @@
+% Paper A: Inscribed squares can be small.  SKELETON: inputs the sections of version 1 unchanged.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={Inscribed squares can be small},pdfauthor={Olli Paloviita}}
+\title{Inscribed squares can be small}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784937}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The big peg conjecture says that there is a universal constant $c>0$ such
+that every polygon containing a disc of radius $\rho$ has an inscribed
+square, four of its points forming a square, of side at least $c\rho$. We
+prove that it is false: there are polygons containing arbitrarily large
+discs whose inscribed squares all stay below one fixed size. In a first
+family every polygon has exactly seven inscribed squares, and the largest is
+one and the same square for all of them, of side exactly
+$\sqrt{3988088116}/1551$, however large the disc; in a second family every
+polygon has exactly one inscribed square, of side less than $37$. Both
+theorems are computer-assisted, by computations in exact rational
+arithmetic. Every polygon still has an inscribed square, and the inscribed
+square problem is untouched; what fails is the hope of proving it by a lower
+bound for the side length of the square in terms of the inradius alone.
+
+Following observations of B.~Matschke, we draw consequences. In an annulus
+between two concentric squares, circles or equilateral triangles, a simple
+closed polygon winding once around the inner body can have all its inscribed
+squares smaller than any given fraction of the inner size, as soon as the
+ratio of outer to inner size exceeds $3$ for squares, $\sqrt{106}/3$ for
+circles, or $(6165-296\sqrt3)/1221$ for triangles. For squares this
+threshold is exact, since at ratio $3$ Matschke proved an inscribed square of
+size proportional to the inner square. For every $\varepsilon>0$ there is a
+smooth Jordan curve containing a disc of radius $1$ all of whose inscribed
+squares have side less than $\varepsilon$. For grid curves, Pettersson,
+Tverberg and \"Osterg\aa rd conjectured an inscribed square of side at least
+$1/\sqrt2$ times that of the largest axis-parallel square inside the curve. A
+grid curve of Devigili, built from our second family, refutes this; we show
+that no positive constant in place of $1/\sqrt2$ works.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\section{Introduction}\label{smA:intro}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+inscribed square, four points of the curve that are the corners of a square
+\cite{toeplitz}. The question is open for general curves. A Jordan curve is a
+uniform limit of polygons, every polygon has an inscribed square, and a limit
+of inscribed squares is an inscribed square unless the squares shrink to a
+point. So the problem would be solved by a lower bound for the side of an
+inscribed square of a polygon in terms of a quantity that stays away from
+zero along the approximating polygons.
+
+The first candidate for such a quantity is the inradius $\rho$, the radius of
+a largest disc in the interior. The \emph{big peg conjecture} says that there
+is a universal $\varepsilon_0>0$ such that every polygon has an inscribed
+square of side at least $\varepsilon_0\rho$. It is recorded by Schwartz
+\cite[Conjecture~3.5]{schwartz}, and Matschke's survey states that a bound of
+this kind for piecewise linear curves would solve the inscribed square
+problem \cite[p.~346]{matschke-survey}. A conjecture of the same kind for
+curves made of unit edges of the integer grid is Conjecture~C of Pettersson,
+Tverberg and \"Osterg\aa rd \cite{pto}.
+
+This paper shows that the big peg conjecture is false
+(Corollary~\ref{sm:bigpeg}), by two families of polygons
+(Theorems~\ref{sm:hub} and~\ref{sm:rooms}). In these polygons three large
+parts, the \emph{rooms}, meet at a small part, the \emph{hub}, through narrow
+passages. The large squares of a room would need a corner in a passage and
+are lost; the squares that remain are of the size of the hub. The inscribed
+square problem itself is untouched, since each of these polygons has a
+square.
+
+\emph{Known before.} That the side of the largest square can be below
+$\sqrt2\,\rho$, the value for a circle, was shown by Szab\'o and Schwartz
+\cite{ss} and independently by Pochuev \cite{pochuev}; whether the ratio can
+tend to zero was left open (Section~\ref{sec:earlier}, ``Earlier work'').
+\emph{Added here.} Families along which the ratio tends to zero, with every
+inscribed square listed: the $16$-gons $H(m)$ have exactly seven inscribed
+squares, the largest of which does not depend on $m$
+(Theorem~\ref{sm:hub}); the $13$-gons $P(m)$ have exactly one, of side less
+than $37$ (Theorem~\ref{sm:rooms}). Both theorems are computer-assisted, by
+computations in exact rational arithmetic.
+
+\emph{Consequences.} Section~\ref{sm:cons} draws consequences from these
+families, following a note communicated by B.~Matschke (personal
+communication, 27~November~2026; produced, as he informs us, by an AI system
+that he ran) for an earlier version of the family $P(m)$: above the ratios
+$3$, $\sqrt{106}/3$ and $(6165-296\sqrt3)/1221$ of outer to inner size,
+square, circular and equilateral-triangle annuli contain curves winding once
+around them with arbitrarily small inscribed squares, and for square annuli
+the ratio $3$ is exact by Matschke's theorem
+(Propositions~\ref{sm:sqann}, \ref{sm:circ} and~\ref{sm:tri}); there are
+smooth Jordan curves containing a unit disc with arbitrarily small inscribed
+squares (Corollary~\ref{sm:smooth}); and no positive constant works in
+Conjecture~C of \cite{pto} (Corollary~\ref{sm:grid}), which Devigili had
+refuted as stated by a grid curve built from the polygons $P(m)$
+\cite{devigili-grid}. That the ratio $\sqrt{106}/3$ is the best the limit
+shape gives is added here. The large inscribed rectangles of $P(m)$, which are
+almost squares, are described in Section~\ref{sm:rect}.
+
+\emph{What stays open.} The inscribed square problem itself, and whether the
+annulus thresholds for circles and triangles are exact. Quantities that see
+the narrow passages, and a conjecture in terms of one of them, are the subject
+of \cite{pC}; the families $H(m)$ and $P(m)$ satisfy that conjecture.
+
+\input{gap_m02_earlier}
+\input{gap_consequences}
+\clearpage
+\appendix
+\input{gap_x_earlier}
+\def\thisdoc{pA}
+\input{../common/refs}
+\end{document}

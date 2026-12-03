@@ -1,0 +1,41 @@
+% figure ellipse written by figmid (code/rust/src/bin/figmid.rs); certified numbers in ellipse.txt
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{2E8B57}\definecolor{pairC}{HTML}{D1342F}\definecolor{greyC}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[scale=2.3,line cap=round,line join=round]
+% the curve, first
+\draw[line width=1.1pt] (2.4000,0.0000) -- (2.3599,0.1820) -- (2.2933,0.2948) -- (2.1618,0.4343) -- (1.9124,0.6042) -- (1.6686,0.7188) -- (1.4584,0.7942) -- (1.1115,0.8863) -- (0.6786,0.9592) -- (0.3681,0.9882) -- (0.0681,0.9996) -- (-0.3853,0.9870) -- (-0.8033,0.9423) -- (-1.0657,0.8960) -- (-1.3629,0.8231) -- (-1.7265,0.6946) -- (-1.9692,0.5716) -- (-2.1134,0.4739) -- (-2.2720,0.3222) -- (-2.3795,0.1304) -- (-2.4000,0.0000) -- (-2.3801,-0.1285) -- (-2.2824,-0.3092) -- (-2.1069,-0.4789) -- (-1.9516,-0.5820) -- (-1.7408,-0.6884) -- (-1.3837,-0.8171) -- (-1.0408,-0.9011) -- (-0.7868,-0.9447) -- (-0.4170,-0.9848) -- (0.0583,-0.9997) -- (0.4018,-0.9859) -- (0.6794,-0.9591) -- (1.0804,-0.8929) -- (1.4653,-0.7920) -- (1.6919,-0.7093) -- (1.9020,-0.6099) -- (2.1493,-0.4450) -- (2.3002,-0.2854) -- (2.3639,-0.1727) -- cycle;
+% largest disc (outline only) and its radius
+\draw[discC,line width=0.8pt] (0.0609,0.0001) circle (0.9989);
+\draw[discC,line width=0.6pt] (0.0609,0.0001) -- (-0.7043,-0.6420);
+% largest inscribed square
+\draw[squareC,line width=1.1pt] (0.9123,0.9198) -- (-0.9283,0.9203) -- (-0.9287,-0.9203) -- (0.9119,-0.9207) -- cycle;
+% pair that does not count
+\draw[greyC,dashed,line width=0.6pt] (-1.9604,-0.0052) circle (0.9989);
+\draw[greyC,line width=1.1pt] (-1.9692,0.5716) -- (-1.9516,-0.5820);
+% admissible pair realising g_mid
+\draw[pairC,dashed,line width=0.7pt] (1.4010,-0.0009) circle (0.9989);
+\draw[pairC,line width=1.1pt] (1.4054,0.8083) -- (1.3967,-0.8100);
+% dots on top (radii given in pt, converted to picture units)
+\fill[discC] (0.0609,0.0001) circle (0.0199);
+\fill[greyC] (-1.9692,0.5716) circle (0.0275) (-1.9516,-0.5820) circle (0.0275); \fill[greyC] (-1.9604,-0.0052) circle (0.0183);
+\fill[pairC] (1.4054,0.8083) circle (0.0275) (1.3967,-0.8100) circle (0.0275); \fill[pairC] (1.4010,-0.0009) circle (0.0199);
+\fill[pairC] (2.4000,0.0000) circle (0.0275);
+% labels, in free space
+\node[pairC,font=\small,inner sep=0pt] at (1.2502,0.6891) {$a$};
+\node[pairC,font=\small,inner sep=0pt] at (1.2414,-0.6909) {$b$};
+\node[pairC,font=\small,inner sep=0pt] at (1.5532,-0.0009) {$m$};
+\node[pairC,font=\small,inner sep=0pt] at (2.5609,0.0000) {$x$};
+\node[greyC,font=\small,inner sep=0pt] at (-1.9948,0.7656) {$a'$};
+\node[greyC,font=\small,inner sep=0pt] at (-2.1068,-0.7011) {$b'$};
+\node[discC,font=\small,inner sep=0pt] at (-0.4104,-0.2054) {$\rho$};
+\node[squareC,font=\small,inner sep=0pt] at (-0.0081,0.7374) {$S$};
+\node[anchor=north west,text width=12.67cm,font=\footnotesize,align=left] at (-2.9594,-1.1563) {%
+\tikz[baseline=-0.6ex]{\draw[line width=1.1pt] (0,0)--(0.45,0);} The curve (a polygon with 40 vertices).\\
+\tikz[baseline=-0.6ex]{\draw[discC,line width=0.8pt] (0,0)--(0.45,0);} The largest disc inside the curve, radius $\rho\approx0.999$.\\
+\tikz[baseline=-0.6ex]{\draw[pairC,line width=1.1pt] (0,0)--(0.45,0);\fill[pairC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a,b$ with midpoint $m$. The short arc from $a$ round the tip to $b$ leaves the dashed disc of radius $\rho$ about $m$ only near the tip $x$. So the pair just counts, and $g=|a-b|\approx1.618$.\\
+\tikz[baseline=-0.6ex]{\draw[greyC,line width=1.1pt] (0,0)--(0.45,0);\fill[greyC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} For the closer pair $a',b'$ ($|a'-b'|\approx1.15$) the other tip lies inside the dashed disc about its midpoint, so the short arc never leaves it and the pair does not count.\\
+\tikz[baseline=-0.6ex]{\draw[squareC,line width=1.1pt] (0,0)--(0.45,0);} The largest inscribed square, side $S\approx1.841$.};
+\end{tikzpicture}
+\end{document}

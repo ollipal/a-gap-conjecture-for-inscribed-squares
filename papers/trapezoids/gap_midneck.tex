@@ -1,0 +1,1354 @@
+% gap_midneck.tex -- paper B, Section 5: curves with a large midpoint gap
+% (level sets of the midpoint radius; Theorems mid:C and mid:B).
+\section{Curves with a large midpoint gap}\label{sec:midgap}
+
+In Theorem~\ref{nb:main} the hypothesis is on the discs centred at the points
+of the curve: if every open disc of radius $\rho$ centred on $J$ meets $J$ in
+a single arc, then $S\ge\rho$. This section treats the discs centred at the
+midpoints of chords, with the midpoint gap $\gm$ of
+Definition~\ref{def:mid}. The main result is Theorem~\ref{mid:B}: if
+\[
+\gm(J)\ >\ \frac2{\sqrt5}\,\rho=0.8944\ldots\rho ,
+\]
+then $J$ has a cyclic square of side at least
+$\min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr)$. In particular a curve without a
+midpoint neck, $\gm=2\rho$, has a cyclic square of side at least
+$\sqrt2\,\rho$, which is the side of the square inscribed in a circle of
+radius $\rho$; and $S\ge\gm$ whenever $\frac2{\sqrt5}\rho<\gm\le\sqrt2\,\rho$.
+The same holds at every radius $\sigma<\rho$ in the place of $\rho$, with the
+midpoint gap $\gms{\sigma}$ at that radius. The midpoint gap is never smaller
+than the endpoint gap (Lemma~\ref{mid:ge}), so the theorem has consequences
+for the endpoint gap: if $\gEr{r}>\frac2{\sqrt5}r$ for some $r\le\rho$, there
+is a square of side at least $\min(\sqrt2\,\rho,\gms{r})\ge \gEr{r}$, which
+contains Theorem~\ref{nb:main} and improves its bound
+(Corollary~\ref{mid:endpoint}). (For the bound $S\ge \gEr{r}$ alone the range is
+larger, $\gEr{r}\ge r/\sqrt2$: Corollary~\ref{nb:Rgap}.)
+
+The hypothesis on the midpoint gap can be replaced by a hypothesis on fewer
+pairs. Call a pair of points of $J$ \emph{marginal} if it is at distance at
+most $\frac2{\sqrt5}\rho$, neither of its two arcs lies in the open disc of
+radius $\rho$ about the midpoint of its chord, and one of them lies in the
+closed disc. A curve with $\gm>\frac2{\sqrt5}\rho$ has no marginal pair, and
+every Jordan curve without a marginal pair has a cyclic square of side at
+least $\min(\sqrt2\,\rho,\gm)$ (Theorem~\ref{mid:N},
+Corollary~\ref{mid:nomarg}). For a polygon in general position without a
+marginal pair the number of cyclic squares that are large in the sense of
+this section is odd (Corollary~\ref{mid:oddm}); an $8$-gon with a marginal
+pair has four (Proposition~\ref{mid:oct}).
+
+The proof does not use first exits or bridges. Theorem~\ref{el:E} is applied
+to the region of those pairs whose arc lies in the open disc of radius
+$\sigma$ about the midpoint of its chord. The boundary of this region is a
+level set of a continuous function, the \emph{midpoint radius} of the arc. A
+special trapezoid of convex type on it would have its second corner at
+distance at least $\frac{\sqrt5}2\,b$ from the midpoint of its closing side
+$b$, by the theorems of Ptolemy and Apollonius (Lemma~\ref{mid:A}); so its
+closing side would be shorter than $\frac2{\sqrt5}\sigma$, hence shorter than
+$\gms{\sigma}$, although its ends are a midpoint-admissible pair at radius
+$\sigma$. A square that is not in the region is ``large'' in a sense that
+refers to midpoints, and such a square has side at least
+$\min(\sqrt2\,\rho,\gms{\sigma})$ (Lemma~\ref{mid:Q}).
+
+Throughout this section $J=\gamma(S^1)$ is a Jordan curve with interior $D$
+and inradius $\rho$, parametrisations are positively oriented, and $c_0$ is
+an incentre, so that $B(c_0,\rho)\subset D$. The cylinder of pairs
+$\mathcal A=S^1\times(0,1)$, closing pairs and $\partial W$ are those of
+Section~\ref{el:regions}.
+
+\subsection{The midpoint radius of an arc}
+
+\begin{lemma}\label{mid:disc}
+The interior $D$ lies in the convex hull of $J$. The curve $J$ is not
+contained in any open disc of radius at most $\rho$, and not in any closed
+disc of radius less than $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the convex hull of $J$. The complement of the compact convex set
+$K$ is connected and unbounded, and it does not meet $J$; so it lies in the
+unbounded component of the complement of $J$, and $D\subset K$. Now suppose
+that $J\subset B(z,\sigma)$ for a point $z$ and some $\sigma\le\rho$. A disc is
+convex, so $K\subset B(z,\sigma)$, and therefore, as $\sigma\le\rho$,
+$B(c_0,\rho)\subset D\subset K\subset B(z,\rho)$. If $c_0\ne z$, the points
+$c_0+\lambda\,(c_0-z)/|c_0-z|$ with $0\le\lambda<\rho$ lie in $B(c_0,\rho)$,
+hence in $B(z,\rho)$; so $|c_0-z|+\lambda<\rho$ for all $\lambda<\rho$, which
+gives $|c_0-z|\le0$. So $c_0=z$, and then $J\subset B(c_0,\rho)\subset D$,
+which is impossible because $J$ and $D$ are disjoint. A closed disc of radius
+less than $\rho$ lies in the open disc of radius $\rho$ with the same centre.
+\end{proof}
+
+\begin{definition}[Midpoint radius]\label{mid:mr}
+Let $A$ be a closed arc of $J$ with distinct end points $a$ and $b$, and
+$m=\frac12(a+b)$. The \emph{midpoint radius} of $A$ is
+\[
+\mrad(A)=\max_{x\in A}|x-m| ,
+\]
+the radius of the smallest closed disc about the midpoint of its chord that
+contains $A$. For a parametrisation $\gamma$ of $J$ and
+$(t,\lambda)\in\mathcal A$ put
+\[
+d(t,\lambda)=|\gamma(t)-\gamma(t+\lambda)|,\qquad
+F^+(t,\lambda)=\mrad\bigl(\gamma([t,t+\lambda])\bigr),\qquad
+F^-(t,\lambda)=\mrad\bigl(\gamma([t+\lambda,t+1])\bigr).
+\]
+\end{definition}
+
+So $F^+$ and $F^-$ are the midpoint radii of the two arcs between the points
+$\gamma(t)$ and $\gamma(t+\lambda)$, the \emph{forward arc} and the
+\emph{backward arc} of the pair $(t,\lambda)$, and
+\[
+\reachm\bigl(\gamma(t),\gamma(t+\lambda)\bigr)=\min\bigl(F^+(t,\lambda),F^-(t,\lambda)\bigr).
+\]
+An arc lies in the open disc $B(m,\sigma)$ about the midpoint of its chord
+exactly when its midpoint radius is less than $\sigma$. The midpoint radius
+is a property of the arc; a positively oriented change of parametrisation
+carries the forward arc of a pair to the forward arc of the corresponding
+pair.
+
+\begin{lemma}[Properties of the midpoint radius and of $\gms{\sigma}$]\label{mid:radius}
+Let $\gamma$ be a parametrisation of $J$ and $0<\sigma\le\rho$.
+\begin{enumerate}
+\item The functions $d$, $F^+$ and $F^-$ are continuous on $\mathcal A$, and
+\begin{align*}
+\tfrac12\,d(t,\lambda)\ &\le\ F^+(t,\lambda)\ \le\ \diam\gamma([t,t+\lambda]),\\
+\tfrac12\,d(t,\lambda)\ &\le\ F^-(t,\lambda)\ \le\ \diam\gamma([t+\lambda,t+1]).
+\end{align*}
+\item $\max\bigl(F^+(t,\lambda),F^-(t,\lambda)\bigr)\ge\rho$ for every
+$(t,\lambda)\in\mathcal A$. Consequently, if $a\ne b$ are points of $J$ with
+$\reachm(a,b)<\sigma$, then exactly one of the two arcs from $a$ to $b$ lies
+in $B(\frac12(a+b),\sigma)$.
+\item $\gms{\sigma}(J)$ is nondecreasing in $\sigma$,
+$0<\gms{\sigma}(J)\le2\sigma$, and the infimum in the definition of
+$\gms{\sigma}(J)$ is attained.
+\item $\gms{\sigma}(J)\to\gm(J)$ as $\sigma$ increases to $\rho$.
+\end{enumerate}
+\end{lemma}
+
+The arc of (2) is the \emph{chosen arc} of the pair $\{a,b\}$ at radius
+$\sigma$. By the definition of $\gms{\sigma}$ as an infimum, every pair
+$a\ne b$ with $|a-b|<\gms{\sigma}(J)$ has $\reachm(a,b)<\sigma$, and so has a
+chosen arc at radius $\sigma$.
+
+\begin{proof}
+(1) The function $d$ is continuous because $\gamma$ is. With
+$m(t,\lambda)=\frac12\bigl(\gamma(t)+\gamma(t+\lambda)\bigr)$,
+\[
+F^+(t,\lambda)=\max_{0\le\theta\le1}\bigl|\gamma(t+\theta\lambda)-m(t,\lambda)\bigr| ,
+\]
+the maximum over the compact interval $[0,1]$ of a function that is
+continuous in $(t,\lambda,\theta)\in S^1\times(0,1)\times[0,1]$; so $F^+$ is
+continuous. The map $(t,\lambda)\mapsto(t+\lambda,1-\lambda)$ is a
+homeomorphism of $\mathcal A$, and $F^-(t,\lambda)=F^+(t+\lambda,1-\lambda)$;
+so $F^-$ is continuous. The point $\gamma(t)$ lies on both arcs, at distance
+$\frac12d$ from $m$. And every point $x$ of an arc $A$ with end points $a,b$
+satisfies $|x-m|\le\frac12\bigl(|x-a|+|x-b|\bigr)\le\diam A$.
+
+(2) Both arcs lie in the closed disc of radius $\max(F^+,F^-)$ about $m$, and
+their union is $J$; by Lemma~\ref{mid:disc} this radius is not less than
+$\rho$. If $\reachm(a,b)<\sigma$, one of the two midpoint radii is less than
+$\sigma$; the other is at least $\rho\ge\sigma$.
+
+(3) If $\sigma\le\sigma'$, a pair with $\reachm\ge\sigma'$ has
+$\reachm\ge\sigma$, so $\gms{\sigma}\le\gms{\sigma'}$. The bound
+$\gms{\sigma}\le2\sigma$ is Lemma~\ref{mid:basic}(2). \emph{Positivity.}
+Suppose that $(t_n,\lambda_n)\in\mathcal A$ with
+$\min(F^+,F^-)(t_n,\lambda_n)\ge\sigma$ and $d(t_n,\lambda_n)\to0$. Since
+$\gamma$ is a homeomorphism onto $J$, its inverse is uniformly continuous, so
+the distance between $t_n$ and $t_n+\lambda_n$ on $S^1$ tends to $0$. The
+image of the shorter parameter arc between them is one of the two arcs of
+the pair, and by the uniform continuity of $\gamma$ its diameter tends to
+$0$; by (1) so does its midpoint radius, which is at least $\sigma$: a
+contradiction. \emph{Attained.} Take $(t_n,\lambda_n)\in\mathcal A$ with
+$\min(F^+,F^-)(t_n,\lambda_n)\ge\sigma$ and
+$d(t_n,\lambda_n)\to\gms{\sigma}>0$, and pass to a subsequence with
+$t_n\to t$ and $\lambda_n\to\lambda\in[0,1]$. If $\lambda$ were $0$ or $1$,
+then $d(t_n,\lambda_n)\to0$ by the continuity of $\gamma$. So
+$(t,\lambda)\in\mathcal A$, and by (1) $d(t,\lambda)=\gms{\sigma}$ and
+$\min(F^+,F^-)(t,\lambda)\ge\sigma$.
+
+(4) Let $\sigma_n$ increase to $\rho$. By (3) the numbers
+$\gms{\sigma_n}$ increase and are at most $\gms{\rho}=\gm$; let $L$ be their
+limit, so that $0<\gms{\sigma_1}\le L\le\gm$. By (3) there are
+$(t_n,\lambda_n)\in\mathcal A$ with $d(t_n,\lambda_n)=\gms{\sigma_n}$ and
+$\min(F^+,F^-)(t_n,\lambda_n)\ge\sigma_n$. Pass to a subsequence with
+$t_n\to t$, $\lambda_n\to\lambda\in[0,1]$. As
+$d(t_n,\lambda_n)\ge\gms{\sigma_1}>0$, the limit $\lambda$ is neither $0$
+nor $1$. By (1), $d(t,\lambda)=L$ and
+$\min(F^+,F^-)(t,\lambda)\ge\lim\sigma_n=\rho$. So the pair
+$\gamma(t),\gamma(t+\lambda)$ is midpoint-admissible at radius $\rho$, and
+$L\ge\gm$.
+\end{proof}
+
+\subsection{Trapezoids and squares against midpoint discs}
+
+\begin{lemma}[The second corner is far from the midpoint of the closing side]\label{mid:A}
+Let $(x_1,x_2,x_3,x_4)$ be a special trapezoid of convex type or a cyclic
+square of an injective continuous curve $\gamma$, with distances
+$(a,a,a,b,e,e)$, $a\ge b$, and let $m=\frac12(\gamma(x_1)+\gamma(x_4))$ be
+the midpoint of its closing side. Then
+\[
+e^2=a^2+ab\qquad\text{and}\qquad
+|\gamma(x_2)-m|^2=|\gamma(x_3)-m|^2=a^2+\frac{ab}2-\frac{b^2}4\ \ge\ \frac54\,b^2 ,
+\]
+with equality in the last inequality only for a square. Hence the arc
+$\gamma([x_1,x_4])$, which contains $\gamma(x_2)$, has midpoint radius
+\[
+F^+(x_1,x_4-x_1)\ \ge\ \frac{\sqrt5}2\,b ,
+\]
+with strict inequality for a special trapezoid.
+\end{lemma}
+
+\begin{proof}
+The identity $e^2=a^2+ab$ is Lemma~\ref{el:ptolemy} (Ptolemy's theorem for
+the convex quadrilateral $x_1x_2x_3x_4$ inscribed in a circle). The segment from
+$\gamma(x_2)$ to $m$ is a median of the triangle with corners
+$\gamma(x_1),\gamma(x_4),\gamma(x_2)$, whose sides from $\gamma(x_2)$ have
+the lengths $d_{12}=a$ and $d_{24}=e$ and whose third side has length $b$.
+By the theorem of Apollonius on the length of a median,
+\[
+|\gamma(x_2)-m|^2=\frac{a^2+e^2}2-\frac{b^2}4=a^2+\frac{ab}2-\frac{b^2}4 .
+\]
+The same holds for $\gamma(x_3)$, with $d_{34}=a$ and $d_{13}=e$. For fixed
+$b>0$ the right-hand side increases with $a\ge b$ and equals $\frac54b^2$ at
+$a=b$. Finally $x_2$ lies in the parameter arc $[x_1,x_4]$, because the
+quadruple is cyclic.
+\end{proof}
+
+For a special trapezoid of crossed type the relation is $e^2=a^2-ab$
+(Lemma~\ref{el:ptolemy}), and the bound fails: this is where the convex
+type is needed. Theorem~\ref{el:E} excludes the convex type only, so the
+lemma is enough.
+
+\medskip
+In the rest of this subsection $p_1,\dots,p_4$ are the corners of a cyclic
+square $Q$, in the positive order along $J$, with the arcs $T_i$ and $G_i$ of
+Definition~\ref{def:large}: $T_i$ runs from $p_i$ in the positive direction
+through the other three corners to $p_{i-1}$, and $G_i$ from $p_{i-1}$ to
+$p_i$; these are the two arcs of $J$ between the neighbouring corners $p_i$
+and $p_{i-1}$. Let $m_i=\frac12(p_i+p_{i-1})$ be the midpoint of the side.
+
+\begin{definition}[m-large squares]\label{mid:mlarge}
+For $\sigma>0$ a cyclic square $Q$ is \emph{m-large at $\sigma$} if no arc
+$T_i$ lies in the open disc $B(m_i,\sigma)$, that is, if
+$\mrad(T_i)\ge\sigma$ for $i=1,\dots,4$.
+\end{definition}
+
+In a positively oriented parametrisation with $p_i=\gamma(y_i)$ and with
+$a_i$ as in Section~\ref{el:regions}, $T_i=\gamma([y_i,y_i+a_i])$ is the
+forward arc of the closing pair $(y_i,a_i)$ of the marking at $y_i$, so $Q$
+is m-large at $\sigma$ exactly when $F^+(y_i,a_i)\ge\sigma$ for all $i$. This
+is the definition of an $r$-large square (Definition~\ref{def:large}) with
+the disc centred at the midpoint of the side $p_ip_{i-1}$ and not at the
+corner $p_i$. It does not depend on the direction along $J$: the four arcs
+$T_i$ are the arcs between two neighbouring corners that contain the other
+two corners, whichever way they are traversed.
+
+\begin{lemma}[An m-large square is not small]\label{mid:Q}
+Let $0<\sigma\le\rho$, and let $p_1,\dots,p_4$ be the corners of a cyclic
+square $Q$ of side $s$.
+\begin{enumerate}
+\item If $s<\sqrt2\,\rho$, then for at least one $i$ the arc $G_i$ is not
+contained in $B(m_i,\sigma)$.
+\item If $Q$ is m-large at $\sigma$, then
+$s\ge\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)$.
+\item If $s<\min\bigl(\sqrt2\,\rho,\gms{\sigma}(J)\bigr)$, then for at least
+one $i$ the arc $T_i$ lies in $B(m_i,\sigma)$: it is the chosen arc of
+$\{p_i,p_{i-1}\}$ at radius $\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose that $G_i\subset B(m_i,\sigma)$ for all four $i$. Let $o$ be the
+centre of the square. The arcs $G_i$ cover $J$, and $|m_i-o|=\frac s2$, so
+\[
+J\ \subset\ \bigcup_{i=1}^4 B(m_i,\sigma)\ \subset\ B\bigl(o,\sigma+\tfrac s2\bigr).
+\]
+By Lemma~\ref{mid:disc} the interior $D$, and with it the disc
+$B(c_0,\rho)$, lies in the convex hull of $J$, hence in the disc
+$B(o,\sigma+\frac s2)$. As in the proof of Lemma~\ref{mid:disc} this gives
+$|c_0-o|+\rho\le\sigma+\frac s2$, so $|c_0-o|\le\frac s2$ because
+$\sigma\le\rho$. The closed disc of radius $\frac s2$ about $o$ is the
+inscribed disc of the square, so $c_0$ lies in the closed square. Every point
+of a closed square of side $s$ is at distance at most $s/\sqrt2$ from one of
+its corners: the two lines through the centre parallel to the sides divide it
+into four squares of side $\frac s2$, each with a corner of the large square
+as a corner and with diameter $s/\sqrt2$. So some corner $p_j$ has
+$|p_j-c_0|\le s/\sqrt2<\rho$. Then $p_j\in B(c_0,\rho)\subset D$, which
+contradicts $p_j\in J$.
+
+(2) Suppose $s<\sqrt2\,\rho$, and take $i$ as in (1). The two arcs of $J$
+between $p_i$ and $p_{i-1}$ are $T_i$ and $G_i$. The first is not contained
+in $B(m_i,\sigma)$ because $Q$ is m-large at $\sigma$, the second by (1). So
+$\reachm(p_i,p_{i-1})\ge\sigma$, and $s=|p_i-p_{i-1}|\ge\gms{\sigma}(J)$ by
+the definition of $\gms{\sigma}$.
+
+(3) By (2) the square is not m-large at $\sigma$. The arc $T_i$ that lies in
+$B(m_i,\sigma)$ is the chosen arc by Lemma~\ref{mid:radius}(2).
+\end{proof}
+
+Part (2) is the form of Lemma~\ref{nb:S} for midpoint discs. It has no
+restriction on the side of the square beyond what is stated, and it holds at
+every radius $\sigma\le\rho$.
+
+\subsection{Level sets of the midpoint radius}
+
+\begin{theorem}[No special trapezoid of midpoint radius $\sigma$]\label{mid:C}
+Let $J$ be a Jordan curve with inradius $\rho$, with its positive
+orientation, and let $0<\sigma<\rho$. Suppose that $J$ has no special
+trapezoid $(x_1,x_2,x_3,x_4)$ of convex type for which the arc of $J$ from
+$x_1$ in the positive direction through $x_2$ and $x_3$ to $x_4$ has
+midpoint radius exactly $\sigma$. Then $J$ has a cyclic square that is
+m-large at $\sigma$. Its side is at least
+$\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)$.
+\end{theorem}
+
+Whether four points of $J$ form a special trapezoid of convex type, and the
+arc from its first to its last corner, do not depend on the positively
+oriented parametrisation; so the hypothesis is a condition on $J$. In a
+parametrisation it says: no special trapezoid of convex type has
+$F^+(x_1,x_4-x_1)=\sigma$.
+
+\begin{proof}
+\emph{The region.} For a positively oriented parametrisation $\gamma$ of $J$
+put
+\[
+W_\gamma=\{(t,\lambda)\in\mathcal A:\ F^+(t,\lambda)<\sigma\},
+\]
+the set of pairs whose forward arc lies in the open disc of radius $\sigma$
+about the midpoint of its chord. By Lemma~\ref{mid:radius}(1) it is open, and
+its closure in $\mathcal A$ lies in $\{F^+\le\sigma\}$; so
+\begin{equation}\label{mid:level}
+\partial W_\gamma\ \subset\ \{(t,\lambda)\in\mathcal A:\ F^+(t,\lambda)=\sigma\}.
+\end{equation}
+The sets $W_\gamma$ and $\{F^+\le\sigma\}$ are defined by a property of the
+forward arc. If $\gamma'=\gamma\circ h$ is another positively oriented
+parametrisation, with $h$ an increasing homeomorphism of $S^1$, then the map
+$(t,\lambda)\mapsto(h(t),\,h(t+\lambda)-h(t))$ is a homeomorphism of
+$\mathcal A$ that carries each pair of $\gamma'$ to the pair of $\gamma$
+with the same forward arc, and so carries $W_{\gamma'}$ onto $W_\gamma$.
+Hypotheses \textup{(a)} and \textup{(c)} of Theorem~\ref{el:E} will hold for
+$W_\gamma$ in every positively oriented parametrisation; only \textup{(b)}
+requires a particular one.
+
+\emph{Hypothesis \textup{(c)}.} By \eqref{mid:level}, a special trapezoid of
+convex type with its closing pair on $\partial W_\gamma$ has
+$F^+(x_1,x_4-x_1)=\sigma$: the arc $\gamma([x_1,x_4])$ from its first corner
+through the second and third to the last has midpoint radius exactly
+$\sigma$. There is none, by the hypothesis of the theorem.
+
+\emph{Hypothesis \textup{(a)}.} By the uniform continuity of $\gamma$ there
+is $\varepsilon>0$ such that the image of every parameter arc of length at
+most $\varepsilon$ has diameter less than $\sigma$. By
+Lemma~\ref{mid:radius}(1), $F^+(t,\lambda)<\sigma$ for
+$\lambda\le\varepsilon$, that is, $S^1\times(0,\varepsilon]\subset W_\gamma$.
+
+\emph{Away from $\lambda=1$.} By the uniform continuity of $\gamma$ there is
+$\eta_0>0$ such that the image of every parameter arc of length at most
+$\eta_0$ has diameter less than $\rho$. Let $(t,\lambda)\in\mathcal A$ with
+$1-\lambda\le\eta_0$. The backward arc $\gamma([t+\lambda,t+1])$ has
+diameter $\eta<\rho$ and contains both $\gamma(t)$ and $\gamma(t+\lambda)$,
+so $d(t,\lambda)\le\eta$. By Lemma~\ref{nb:arc}(1) there is a point $x$ of
+$J$ with $|x-\gamma(t)|\ge2\rho$; it is not on the backward arc, all of whose
+points are within $\eta<\rho$ of $\gamma(t)$, so it is on the forward arc,
+and
+\[
+F^+(t,\lambda)\ \ge\ |x-m(t,\lambda)|\ \ge\ |x-\gamma(t)|-\tfrac12\,d(t,\lambda)\ \ge\ 2\rho-\tfrac\eta2\ >\ \rho\ >\ \sigma .
+\]
+So the set $\{F^+\le\sigma\}$, which is closed in $\mathcal A$, lies in
+$S^1\times(0,1-\eta_0)$.
+
+\emph{The longest arc of midpoint radius at most $\sigma$.} For $t\in S^1$
+the set $\{\lambda\in(0,1):F^+(t,\lambda)\le\sigma\}$ contains
+$(0,\varepsilon]$, is closed in $(0,1)$, and lies in $(0,1-\eta_0)$. So it
+has a largest element
+\[
+L(t)=\max\{\lambda\in(0,1):\ F^+(t,\lambda)\le\sigma\}\ \in\ [\varepsilon,\,1-\eta_0) .
+\]
+The function $L$ is upper semicontinuous: if $t_n\to t$ and
+$L(t_n)\to\lambda^*$, then $\lambda^*\in[\varepsilon,1-\eta_0]$, so
+$(t,\lambda^*)\in\mathcal A$, and $F^+(t,\lambda^*)=\lim F^+(t_n,L(t_n))
+\le\sigma$ by the continuity of $F^+$; hence $\lambda^*\le L(t)$. The arc
+$A(t)=\gamma([t,t+L(t)])$ lies in the closed disc of radius $\sigma$ about
+the midpoint $m$ of its chord, and
+$|m-\gamma(t)|=\frac12d(t,L(t))\le F^+(t,L(t))\le\sigma$. So
+\[
+A(t)\ \subset\ \cl B\bigl(\gamma(t),\,2\sigma\bigr),\qquad 2\sigma<2\rho .
+\]
+This is the first place where $\sigma<\rho$ is used. (For $\sigma=\rho$ the
+arc $A(t)$ may reach a point at distance $2\rho$ from $\gamma(t)$ on the ray
+from an incentre opposite to $\gamma(t)$, a half of the incircle for example,
+and Corollary~\ref{nb:W1} does not apply.)
+
+\emph{Hypothesis \textup{(b)}.} By Corollary~\ref{nb:W1}(4), applied with the
+radius $r=2\sigma<2\rho$ and the function $L$, the curve $J$ has a positively
+oriented parametrisation $\gamma'$ in which every arc $A(t)$, $t\in S^1$, has
+length at most $c$, for a constant $c<1/2$. Let
+$(t',\lambda')\in W_{\gamma'}$. Its forward arc starts at a point
+$\gamma(t)$ of $J$, has midpoint radius less than $\sigma$, and is not all of
+$J$; so it is $\gamma([t,t+\lambda])$ with $F^+(t,\lambda)<\sigma$, hence
+with $\lambda\le L(t)$, and it is contained in $A(t)$. Its length $\lambda'$
+in the parametrisation $\gamma'$ is therefore at most that of $A(t)$, which
+is at most $c$. So
+\[
+W_{\gamma'}\ \subset\ S^1\times(0,c],\qquad c<\tfrac12 .
+\]
+
+\emph{The square.} Theorem~\ref{el:E} applies to $\gamma'$ and
+$W=W_{\gamma'}$: \textup{(a)} and \textup{(c)} hold in every positively
+oriented parametrisation, and \textup{(b)} holds in $\gamma'$. It gives a
+cyclic square with corners $p_i=\gamma'(y_i)$ such that
+$(y_i,a_i)\notin W_{\gamma'}$ for $i=1,\dots,4$, that is, such that the
+forward arc $T_i$ of the pair $(y_i,a_i)$ has midpoint radius at least
+$\sigma$. This square is m-large at $\sigma$, and Lemma~\ref{mid:Q}(2) gives
+the bound for its side.
+\end{proof}
+
+\subsection{The theorem}
+
+\begin{theorem}[Large midpoint gap]\label{mid:B}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item Let $0<\sigma<\rho$ and suppose that
+$\gms{\sigma}(J)\ge\frac2{\sqrt5}\,\sigma$. Then $J$ has a cyclic square
+that is m-large at $\sigma$; its side is at least
+$\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)$.
+\item Suppose that
+\[
+\gm(J)\ >\ \frac2{\sqrt5}\,\rho .
+\]
+Then $J$ has a cyclic square that is m-large at $\rho$; its side is at least
+$\min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr)$. In particular
+\[
+S(J)\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr).
+\]
+\end{enumerate}
+In particular:
+\begin{enumerate}
+\item[\textup{(i)}] if $\gm(J)=2\rho$, that is, if for every two points
+$a\ne b$ of $J$ with $|a-b|<2\rho$ one of the two arcs of $J$ from $a$ to $b$
+lies in the open disc of radius $\rho$ about $\frac12(a+b)$, then $J$ has a
+cyclic square of side at least $\sqrt2\,\rho$; for a circle there is
+equality;
+\item[\textup{(ii)}] if $\frac2{\sqrt5}\,\rho<\gm(J)\le\sqrt2\,\rho$, then
+$S(J)\ge\gm(J)$;
+\item[\textup{(iii)}] if $\gm(J)>\frac2{\sqrt5}\,\rho$, then
+$S(J)\ge\gm(J)/\sqrt2$.
+\end{enumerate}
+\end{theorem}
+
+Here $S(J)$ is the supremum of the sides of all inscribed squares
+(Section~\ref{sec:prelim}); the squares produced by the theorem are cyclic
+squares, and the bound is attained by one of them. In (1) the first term of
+the minimum has the inradius $\rho$ and the second the radius $\sigma$. As
+$\gms{\sigma}\le2\sigma$ (Lemma~\ref{mid:basic}(2)), the hypothesis of (1)
+concerns the range $\frac2{\sqrt5}\,\sigma\le\gms{\sigma}\le2\sigma$.
+
+\begin{proof}
+(1) We verify the hypothesis of Theorem~\ref{mid:C}. Suppose that, in a
+positively oriented parametrisation, a special trapezoid
+$(x_1,x_2,x_3,x_4)$ of convex type with closing side $b$ has
+$F^+(x_1,x_4-x_1)=\sigma$. By Lemma~\ref{mid:A}, with its strict inequality
+for a trapezoid,
+\[
+b\ <\ \frac2{\sqrt5}\,F^+(x_1,x_4-x_1)=\frac2{\sqrt5}\,\sigma\ \le\ \gms{\sigma}(J).
+\]
+On the other hand $F^+(x_1,x_4-x_1)=\sigma<\rho$, so
+$F^-(x_1,x_4-x_1)\ge\rho>\sigma$ by Lemma~\ref{mid:radius}(2). So
+$\reachm(\gamma(x_1),\gamma(x_4))=\sigma$: the pair is midpoint-admissible at
+radius $\sigma$, and $b=|\gamma(x_1)-\gamma(x_4)|\ge\gms{\sigma}(J)$, a
+contradiction. This is the second place where $\sigma<\rho$ is used: for
+$\sigma=\rho$ the backward arc of such a pair could lie in the open disc.
+Theorem~\ref{mid:C} now gives the square.
+
+(2) By Lemma~\ref{mid:radius}(4), $\gms{\sigma}(J)\to\gm(J)$ as $\sigma$
+increases to $\rho$. So there is a sequence $\sigma_n<\rho$ increasing to
+$\rho$ with
+$\gms{\sigma_n}(J)>\frac2{\sqrt5}\,\rho>\frac2{\sqrt5}\,\sigma_n$ for all
+$n$. By (1) there are cyclic squares $Q_n$, m-large at $\sigma_n$, with
+sides
+\[
+s_n\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gms{\sigma_n}(J)\bigr)\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gms{\sigma_1}(J)\bigr)>0 .
+\]
+Fix a positively oriented parametrisation $\gamma$, and let $Q_n$ have the
+corners $\gamma(y_1^n),\dots,\gamma(y_4^n)$ in the positive order. The sides
+are bounded above by $\diam J$. Pass to a subsequence along which
+$y_i^n\to y_i$ and $s_n\to s$. The points $\gamma(y_i)$ are the corners of a
+square of side
+\[
+s\ \ge\ \lim_n\min\bigl(\sqrt2\,\rho,\ \gms{\sigma_n}(J)\bigr)=\min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr)>0 ;
+\]
+they are distinct, so the $y_i$ are distinct, and being limits of quadruples
+in positive order they are in positive order. So the limit is a cyclic
+square $Q$. Its closing pairs $(y_i,a_i)$ are the limits in $\mathcal A$ of
+the closing pairs $(y_i^n,a_i^n)$ of $Q_n$, and $F^+$ is continuous on
+$\mathcal A$ (Lemma~\ref{mid:radius}(1)); as $Q_n$ is m-large at $\sigma_n$,
+\[
+F^+(y_i,a_i)=\lim_n F^+(y_i^n,a_i^n)\ \ge\ \lim_n\sigma_n=\rho\qquad(i=1,\dots,4).
+\]
+So $Q$ is m-large at $\rho$. (Whether a square is m-large is a property of
+the square and the curve, so it does not matter that the squares $Q_n$ were
+found in other parametrisations.)
+
+\emph{The particular cases.} (i) For $\gm=2\rho$ the minimum is
+$\sqrt2\,\rho$; the description of the hypothesis is the definition of $\gm$
+together with $\gm\le2\rho$. For a circle of radius $\rho$, $\gm=2\rho$ by
+Lemma~\ref{mid:basic}(3), and every inscribed square has side
+$\sqrt2\,\rho$, its diagonal being a diameter. (ii) Then the minimum is
+$\gm$. (iii) $\sqrt2\,\rho\ge\gm/\sqrt2$ because $\gm\le2\rho$
+(Lemma~\ref{mid:basic}(2)).
+\end{proof}
+
+\begin{corollary}[The scale version]\label{mid:scale}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item If $0<\sigma\le\rho$ and $\gms{\sigma}(J)>\frac2{\sqrt5}\,\sigma$, then
+$S(J)\ge\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)$. So
+\[
+S(J)\ \ge\ \sup\Bigl\{\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)\ :\ 0<\sigma\le\rho,\ \gms{\sigma}(J)>\tfrac2{\sqrt5}\,\sigma\Bigr\}.
+\]
+\item Suppose that for some $\sigma\le\rho$ with
+$\sigma<\frac{\sqrt5}2\,\gm(J)$ every two points $a\ne b$ of $J$ with
+$|a-b|<\gm(J)$ have one of their two arcs inside the open disc of radius
+$\sigma$ about $\frac12(a+b)$. Then $S(J)\ge\min(\sqrt2\,\rho,\gm(J))$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) For $\sigma<\rho$ this is Theorem~\ref{mid:B}(1), for $\sigma=\rho$
+Theorem~\ref{mid:B}(2). (2) The hypothesis says that no pair at distance
+less than $\gm(J)$ is midpoint-admissible at radius $\sigma$, so
+$\gms{\sigma}(J)\ge\gm(J)$; and $\gms{\sigma}\le\gms{\rho}=\gm$ by
+Lemma~\ref{mid:radius}(3). So
+$\gms{\sigma}(J)=\gm(J)>\frac2{\sqrt5}\,\sigma$, and (1) applies.
+\end{proof}
+
+The minimum with $\sqrt2\,\rho$ in (1) cannot be omitted: for a circle
+$\gms{\sigma}=2\sigma$ for all $\sigma\le\rho$, and $S=\sqrt2\,\rho<2\rho$.
+Part (2) applies to curves with a narrow midpoint neck: a midpoint neck of
+width $\gm$ gives a square of side at least $\gm$ if at some radius $\sigma$
+below $\frac{\sqrt5}2\gm=1.118\ldots\gm$ and at most $\rho$ no chord shorter
+than $\gm$ is a midpoint neck at radius $\sigma$; roughly, if no chord
+shorter than $\gm$ cuts off, on both of its sides, a piece of the curve that
+reaches farther than $1.118\,\gm$ from the midpoint of the chord. This is a
+sufficient condition, and we do not claim that it is necessary. It fails
+when the curve has a thin finger or a sharp corner near the neck
+(Proposition~\ref{mid:finger}); \cite[Corollary~\extG{jt:scale}]{pG} is a form of it
+that such features do not defeat.
+
+\begin{remark}[What the theorem rests on, and its limits]\label{mid:rem}
+(1) The proofs of Theorems~\ref{mid:C} and~\ref{mid:B} use
+Theorem~\ref{el:E} through its statement; Corollary~\ref{nb:W1}(4), which
+rests on Theorem~\ref{nb:pair}, Lemma~\ref{nb:W} and Lemma~\ref{nb:arc}(1);
+and Lemmas~\ref{mid:disc}, \ref{mid:radius}, \ref{mid:A} and~\ref{mid:Q}.
+They do not use the first exit, bridges, Theorem~\ref{nb:U} or
+Theorem~\ref{nb:main}, and no hypothesis on special trapezoids remains in
+Theorem~\ref{mid:B}: the condition on $\gms{\sigma}$ excludes every special
+trapezoid of convex type on the level set. No approximation by polygons is
+used beyond the one inside Theorem~\ref{el:E}.
+
+(2) \emph{The term $\sqrt2\,\rho$ is sharp}, by the circle. \emph{The term
+$\gm$} cannot be replaced by $C\,\gm$ with a constant $C>1.000549$ in the
+range covered by the theorem: a $51$-gon with
+$\frac2{\sqrt5}\rho<\gm<\sqrt2\,\rho$ and $S/\gm\in[1.000448,\,1.000549]$
+is certified in \cite[Proposition~\extC{mid:sharp2}]{pC} (polygon and
+certificate \file{results/sharp/sharp_51.poly} and
+\file{sharp_51.gapmid.txt}); the three other polygons certified there have
+$S/\gm$ up to $1.002011$. We do not know whether $S=\gm$
+occurs.
+
+(3) \emph{The constant $2/\sqrt5$ is the limit of this proof.} The proof of
+Theorem~\ref{mid:B} excludes a special trapezoid of convex type on the level
+set $\{F^+=\sigma\}$ by Lemma~\ref{mid:A}, which looks at the second corner
+only. Nothing is lost there. Let $b>0$ and $a\ge b$, and let
+$x_1,x_2,x_3,x_4$ be the corners, in this order, of a convex isosceles
+trapezoid with $|x_1-x_2|=|x_2-x_3|=|x_3-x_4|=a$ and $|x_4-x_1|=b$ (a square
+if $a=b$), and $m$ the midpoint of $x_1x_4$. The distance from $m$ is a
+convex function, so on each of the three segments $x_1x_2$, $x_2x_3$,
+$x_3x_4$ it is largest at an end; and $|x_1-m|=|x_4-m|=\frac b2$,
+$|x_2-m|=|x_3-m|=(a^2+\frac{ab}2-\frac{b^2}4)^{1/2}$ by the computation in
+the proof of Lemma~\ref{mid:A}. So the polygonal path $x_1x_2x_3x_4$ lies in
+the open disc $B(m,\sigma)$ exactly when
+\[
+a^2+\frac{ab}2-\frac{b^2}4<\sigma^2 ,
+\]
+and there is such an $a>b$ exactly when $b<\frac2{\sqrt5}\,\sigma$. Thus for
+every $b<\frac2{\sqrt5}\sigma$ there are isosceles trapezoids with three
+sides $a>b$ and fourth side $b$ whose three long sides, taken as an arc from
+the first corner to the last, have midpoint radius less than $\sigma$, and
+exactly one for which it is equal to $\sigma$ (the left-hand side increases
+with $a$). A curve that runs
+along the three long sides of such a trapezoid has a special trapezoid of
+convex type on the level set, and the argument of Theorem~\ref{mid:B} stops;
+this configuration is a room with three walls of length $a$ behind a door of
+width $b<a$. We have not proved that such a curve can be completed with
+$\gms{\sigma}>b$, and we do not know whether Theorem~\ref{mid:B} holds with
+a constant smaller than $2/\sqrt5$. This remark is a statement about the
+method and not about the theorem.
+
+(4) For the curves of Theorem~\ref{mid:B}(2) the conclusion
+$S\ge\min(\sqrt2\,\rho,\gm)$ is the gap conjecture
+\cite[Conjecture~\extC{conj:mid}]{pC}. That conjecture is not used in this
+paper.
+
+(5) Theorem~\ref{mid:B}\textup{(1)} is the case of one criterion of the
+joint theorem of \cite[Section~\extG{sec:joint}]{pG} (\cite[Theorem~\extG{jt:J},
+Remark~\extG{jt:rel}]{pG}), which admits, next to the disc about the midpoint,
+discs about the two ends of the chord and strips. With a strip among the
+criteria the fingers and sharp corners of Proposition~\ref{mid:finger} no
+longer matter: a pair across a thin finger has an arc of small width.
+\end{remark}
+
+\subsection{Sharp pairs and marginal pairs}\label{mid:Nsec}
+
+Theorem~\ref{mid:B} excludes a special trapezoid of convex type on the level
+set $\{F^+=\sigma\}$ by the size of $\gms{\sigma}$. Its proof uses less: the
+closing side of such a trapezoid is a pair of points whose midpoint reach is
+exactly $\sigma$ and which are closer than $\frac2{\sqrt5}\sigma$. If the
+curve has no pair of this kind at the radius $\sigma$, the level set carries
+no trapezoid, whatever $\gms{\sigma}$ is. This gives a theorem whose
+hypothesis is on pairs of points only and which contains
+Theorem~\ref{mid:B} and Corollary~\ref{mid:scale}.
+
+\begin{definition}[Sharp pairs, the sharp spectrum, marginal pairs]\label{mid:pairs}
+Let $a\ne b$ be points of $J$.
+\begin{enumerate}
+\item The pair $\{a,b\}$ is \emph{sharp} if
+\[
+|a-b|\ <\ \frac2{\sqrt5}\,\reachm(a,b) .
+\]
+The \emph{sharp spectrum} of $J$ is the set
+\[
+\Sigma(J)=\bigl\{\reachm(a,b)\ :\ \{a,b\}\text{ a sharp pair of }J,\ \reachm(a,b)<\rho\bigr\}\ \subset\ (0,\rho) .
+\]
+\item The pair $\{a,b\}$ is \emph{marginal} if
+\[
+\reachm(a,b)=\rho\qquad\text{and}\qquad|a-b|\ \le\ \frac2{\sqrt5}\,\rho .
+\]
+\end{enumerate}
+\end{definition}
+
+By the definition of the midpoint reach, $\reachm(a,b)=\rho$ says that
+neither of the two arcs from $a$ to $b$ lies in the open disc
+$B(m,\rho)$ about the midpoint $m$ of the chord, and that one of them lies in
+the closed disc $\cl B(m,\rho)$: that arc reaches the circle of radius $\rho$
+about $m$ and does not cross it. So $J$ has no marginal pair exactly when
+for every two points $a\ne b$ of $J$ with $|a-b|\le\frac2{\sqrt5}\rho$ one
+of the two arcs lies in the open disc $B(m,\rho)$, or both arcs have a point
+outside the closed disc $\cl B(m,\rho)$. The pairs are all pairs of points of
+$J$; the chord need not lie in the interior of $J$
+(Example~\ref{mid:wall}). The inequality in (1) is strict because the
+inequality of Lemma~\ref{mid:A} is strict for a trapezoid. The inequality in
+(2) is not strict because marginal pairs enter as limits of sharp pairs,
+whose distances may tend to $\frac2{\sqrt5}\rho$ (proof of
+Theorem~\ref{mid:N}(3)). A marginal pair is midpoint-admissible, so its
+points are at least $\gm(J)$ apart.
+
+\begin{theorem}[Radii outside the sharp spectrum]\label{mid:N}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item Let $0<\sigma<\rho$ and $\sigma\notin\Sigma(J)$; that is, no two points
+$a\ne b$ of $J$ have $\reachm(a,b)=\sigma$ and
+$|a-b|<\frac2{\sqrt5}\sigma$. Then $J$ has a cyclic square that is m-large
+at $\sigma$; its side is at least
+$\min\bigl(\sqrt2\,\rho,\ \gms{\sigma}(J)\bigr)$.
+\item Suppose that $\rho$ is a limit of points of $(0,\rho)\setminus\Sigma(J)$.
+Then $J$ has a cyclic square that is m-large at $\rho$; its side is at least
+$\min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr)$. In particular
+$S(J)\ge\min\bigl(\sqrt2\,\rho,\gm(J)\bigr)$.
+\item If $J$ has no marginal pair, then there is $\varepsilon>0$ such that
+$(\rho-\varepsilon,\rho)$ does not meet $\Sigma(J)$. In particular the
+hypothesis of \textup{(2)} holds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) We verify the hypothesis of Theorem~\ref{mid:C}. Suppose that, in a
+positively oriented parametrisation $\gamma$, a special trapezoid
+$(x_1,x_2,x_3,x_4)$ of convex type with closing side $b$ has
+$F^+(x_1,x_4-x_1)=\sigma$. The arc with this midpoint radius is the forward
+arc $\gamma([x_1,x_4])$ of the closing pair, the arc through the second and
+third corners. By Lemma~\ref{mid:A}, with its strict inequality for a
+trapezoid,
+\[
+b\ <\ \frac2{\sqrt5}\,F^+(x_1,x_4-x_1)=\frac2{\sqrt5}\,\sigma .
+\]
+As $F^+(x_1,x_4-x_1)=\sigma<\rho$, the backward arc has
+$F^-(x_1,x_4-x_1)\ge\rho>\sigma$ by Lemma~\ref{mid:radius}(2). So
+\[
+\reachm\bigl(\gamma(x_1),\gamma(x_4)\bigr)=\min(F^+,F^-)(x_1,x_4-x_1)=\sigma ,
+\]
+and the pair $\{\gamma(x_1),\gamma(x_4)\}$, at distance
+$b<\frac2{\sqrt5}\sigma$, is a sharp pair with midpoint reach
+$\sigma<\rho$. Then $\sigma\in\Sigma(J)$, against the hypothesis. So there
+is no such trapezoid, and Theorem~\ref{mid:C} gives the square and the bound
+for its side. (This is the proof of Theorem~\ref{mid:B}(1) without its last
+step.)
+
+(2) Let $\sigma_n\in(0,\rho)\setminus\Sigma(J)$ with $\sigma_n\to\rho$;
+passing to a subsequence, $\sigma_n$ increases. By (1) there are cyclic
+squares $Q_n$, m-large at $\sigma_n$, with sides
+\[
+s_n\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gms{\sigma_n}(J)\bigr)\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gms{\sigma_1}(J)\bigr)>0
+\]
+(Lemma~\ref{mid:radius}(3)). Fix a positively oriented parametrisation
+$\gamma$, and let $Q_n$ have the corners
+$\gamma(y_1^n),\dots,\gamma(y_4^n)$ in the positive order. Pass to a
+subsequence along which $y_i^n\to y_i$ and $s_n\to s$; the sides are
+bounded above by $\diam J$, and $s>0$. The points
+$\gamma(y_i)$ are the corners of a square of side $s$; they are distinct, so
+the $y_i$ are distinct, and being limits of quadruples in positive order
+they are in positive order. So the limit is a cyclic square $Q$. Its closing
+pairs $(y_i,a_i)$ are the limits in $\mathcal A$ of the closing pairs
+$(y_i^n,a_i^n)$ of $Q_n$, and $F^+$ is continuous on $\mathcal A$
+(Lemma~\ref{mid:radius}(1)); as $Q_n$ is m-large at $\sigma_n$,
+\[
+F^+(y_i,a_i)=\lim_nF^+(y_i^n,a_i^n)\ \ge\ \lim_n\sigma_n=\rho\qquad(i=1,\dots,4).
+\]
+So $Q$ is m-large at $\rho$, and its side is at least
+$\min(\sqrt2\,\rho,\gm(J))$ by Lemma~\ref{mid:Q}(2) with $\sigma=\rho$.
+
+(3) Suppose that there is no such $\varepsilon$. Then there are
+$\sigma_n\in\Sigma(J)$ with $\sigma_n\to\rho$, and, passing to a subsequence,
+$\sigma_n\ge\sigma_1$ for all $n$. Fix a parametrisation $\gamma$. By the
+definition of $\Sigma(J)$ there are $(t_n,\lambda_n)\in\mathcal A$ with
+\[
+\min(F^+,F^-)(t_n,\lambda_n)=\sigma_n\qquad\text{and}\qquad
+d(t_n,\lambda_n)<\frac2{\sqrt5}\,\sigma_n .
+\]
+These pairs are midpoint-admissible at radius $\sigma_1$, so
+$d(t_n,\lambda_n)\ge\gms{\sigma_1}(J)>0$ (Lemma~\ref{mid:radius}(3)). Pass
+to a subsequence with $t_n\to t$ and $\lambda_n\to\lambda\in[0,1]$. If
+$\lambda$ were $0$ or $1$, then $d(t_n,\lambda_n)\to0$ by the continuity of
+$\gamma$. So $(t,\lambda)\in\mathcal A$, and by the continuity of $d$, $F^+$
+and $F^-$ on $\mathcal A$ (Lemma~\ref{mid:radius}(1))
+\[
+\min(F^+,F^-)(t,\lambda)=\lim\sigma_n=\rho,\qquad
+d(t,\lambda)\ \le\ \lim\frac2{\sqrt5}\,\sigma_n=\frac2{\sqrt5}\,\rho .
+\]
+So $\{\gamma(t),\gamma(t+\lambda)\}$ is a marginal pair, against the
+hypothesis.
+\end{proof}
+
+\begin{corollary}[No marginal pair]\label{mid:nomarg}
+Let $J$ be a Jordan curve with inradius $\rho$ that has no marginal pair:
+for every two points $a\ne b$ of $J$ with $|a-b|\le\frac2{\sqrt5}\rho$, and
+$m=\frac12(a+b)$, one of the two arcs of $J$ from $a$ to $b$ lies in the open
+disc $B(m,\rho)$, or both arcs have a point outside the closed disc
+$\cl B(m,\rho)$. Then $J$ has a cyclic square that is m-large at $\rho$, and
+\[
+S(J)\ \ge\ \min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr).
+\]
+Moreover there is $\varepsilon>0$ such that for every
+$\sigma\in(\rho-\varepsilon,\rho)$ the curve $J$ has a cyclic square that is
+m-large at $\sigma$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{mid:N}(3), then (2), and (1) for the last statement.
+\end{proof}
+
+So the conclusion of Theorem~\ref{mid:B}(2), which for polygons is the gap
+conjecture \cite[Conjecture~\extC{conj:mid}]{pC} together with the position
+of the square, holds for every Jordan curve without a marginal pair. No
+general position and no approximation by polygons enter, beyond the one
+inside Theorem~\ref{el:E}.
+
+\begin{remark}[What Theorem~\ref{mid:N} contains, and how its hypothesis can be checked]\label{mid:Nrem}
+(1) \emph{It contains Theorem~\ref{mid:B} and Corollary~\ref{mid:scale}.}
+Let $0<\sigma<\rho$ and $\gms{\sigma}\ge\frac2{\sqrt5}\sigma$. A sharp pair
+with midpoint reach $\sigma$ would be midpoint-admissible at radius $\sigma$
+and closer than $\frac2{\sqrt5}\sigma\le\gms{\sigma}$, which is impossible; so
+$\sigma\notin\Sigma(J)$, and Theorem~\ref{mid:N}(1) gives
+Theorem~\ref{mid:B}(1). Let $\gm>\frac2{\sqrt5}\rho$. A marginal pair would
+be midpoint-admissible and at distance at most $\frac2{\sqrt5}\rho<\gm$; so
+there is none, and Corollary~\ref{mid:nomarg} gives
+Theorem~\ref{mid:B}(2). Corollary~\ref{mid:scale} follows from
+Theorem~\ref{mid:B}. In the case $\gm=\frac2{\sqrt5}\rho$, which
+Theorem~\ref{mid:B}(2) leaves out, a marginal pair is a pair at distance
+exactly $\gm$ with midpoint reach exactly $\rho$; if no pair that realises
+$\gm$ has midpoint reach $\rho$, Corollary~\ref{mid:nomarg} applies.
+
+(2) \emph{The hypothesis of \textup{(1)} is sufficient, not necessary.}
+Theorem~\ref{mid:C} needs only that no sharp pair with midpoint reach
+$\sigma$ is the closing pair of a special trapezoid of convex type whose arc
+has midpoint radius $\sigma$.
+
+(3) \emph{The set of marginal pairs is compact.} In a parametrisation the
+marginal pairs form the set
+\[
+M=\bigl\{(t,\lambda)\in\mathcal A:\ \min(F^+,F^-)(t,\lambda)=\rho,\ d(t,\lambda)\le\tfrac2{\sqrt5}\rho\bigr\},
+\]
+which is closed in $\mathcal A$; and $d\ge\gm>0$ on it, so, as in the proof
+of Theorem~\ref{mid:N}(3), it stays away from $\lambda=0$ and $\lambda=1$.
+The same argument shows: if $J$ has no marginal pair, there is $\eta>0$ such
+that no two points $a\ne b$ of $J$ have
+\[
+|a-b|\ \le\ \frac2{\sqrt5}\,\rho+\eta\qquad\text{and}\qquad
+\bigl|\reachm(a,b)-\rho\bigr|\ \le\ \eta .
+\]
+(Otherwise there are pairs with these properties for $\eta=\frac1n$,
+$n>2/\rho$; they are midpoint-admissible at radius $\rho/2$, so their
+distances are at least $\gms{\rho/2}>0$, a subsequence converges in
+$\mathcal A$, and the limit is a marginal pair.) So ``no marginal pair'',
+when it is true, is true with a margin.
+
+(4) \emph{A certificate.} Let $P$ be a simple polygon and
+$\rho_-\le\rho(P)\le\rho_+$ a proved enclosure of its inradius. Consider the
+statement
+\begin{quote}
+\textup{(CERT)}\quad for every two points $a\ne b$ of $P$ with
+$|a-b|^2\le\frac45\rho_+^2$: $\reachm(a,b)<\rho_-$ or
+$\reachm(a,b)>\rho_+$.
+\end{quote}
+It implies that $P$ has no marginal pair, since a marginal pair has
+$|a-b|\le\frac2{\sqrt5}\rho\le\frac2{\sqrt5}\rho_+$ and
+$\reachm(a,b)=\rho\in[\rho_-,\rho_+]$; then Corollary~\ref{mid:nomarg}
+applies to $P$. Conversely, by (3), if $P$ has no marginal pair, then
+\textup{(CERT)} holds for every enclosure with $\rho_+-\rho_-\le\eta$. For a
+polygon with rational vertices \textup{(CERT)} can be proved by a finite
+computation in exact arithmetic: a covering of the pairs of points
+of $P$ by finitely many cells, on each of which the least distance exceeds
+$\frac2{\sqrt5}\rho_+$, or one of the two arcs has midpoint radius below
+$\rho_-$ throughout the cell, or each of the two arcs contains, throughout
+the cell, a vertex of $P$ that is
+farther than $\rho_+$ from every midpoint of the cell. By (3) the
+alternatives of \textup{(CERT)} hold with a margin when there is no marginal
+pair; we have not proved that a covering with these three tests then always
+exists. No result of such a
+computation is used in this paper; computations of this kind, with interval
+arithmetic and outward rounding, are reported in
+\cite[Section~\extC{sec:limits}]{pC}.
+
+(5) \emph{The remaining case.} By Theorem~\ref{mid:N}, a Jordan curve
+without a cyclic square that is m-large at $\rho$, in particular a curve
+with $S<\min(\sqrt2\,\rho,\gm)$, has a marginal pair, and its sharp
+spectrum contains an interval $(\rho-\varepsilon,\rho)$; if
+$S<\min(\sqrt2\,\rho,\gm)$, the sharp spectrum contains every $\sigma<\rho$
+with $\min(\sqrt2\,\rho,\gms{\sigma})>S$.
+\end{remark}
+
+Theorem~\ref{mid:N} does not reach every curve, and a marginal pair
+need not come from a finger or a sharp corner: a thin wall between two parts
+of the interior produces one.
+
+\begin{example}[A thin wall gives a marginal pair]\label{mid:wall}
+Let $P_2$ be the $16$-gon of Proposition~\ref{mid:finger} below, two squares
+of side $20$ joined by a corridor of width $1$ and length $1$, with a
+finger; $\rho(P_2)\in[10,\,10.0001]$ is certified there. Below the corridor
+the two rooms are separated by a wall of thickness $1$, bounded by the three
+sides of $P_2$ from $(20,0)$ to $(20,\frac{19}2)$, to $(21,\frac{19}2)$ and
+to $(21,0)$. On a segment the distance from a fixed point is a convex
+function, so the midpoint radius of an arc of a polygon is attained at an
+end of the arc or at a vertex on it.
+
+\emph{A marginal pair.} For $0\le w\le6$ let $a=(20,0)$ and $b_w=(21+w,0)$,
+points of $P_2$ at distance $1+w$, with midpoint $m_w=(\frac{41+w}2,0)$. One
+of the two arcs between them runs over the wall, through the vertices
+$(20,\frac{19}2)$, $(21,\frac{19}2)$ and $(21,0)$; its midpoint radius is
+attained at $(20,\frac{19}2)$, and its square is
+$\frac{(1+w)^2}4+\frac{361}4\le\frac{205}2$. The other arc contains the
+vertex $(0,20)$, at distance more than $20$ from $m_w$. So
+\[
+\reachm(a,b_w)^2=\frac{(1+w)^2}4+\frac{361}4 ,
+\]
+which is $\frac{397}4<100\le\rho^2$ for $w=5$ and
+$\frac{205}2>100.0021>\rho^2$ for $w=6$. The midpoint reach is continuous
+in $w$, so $\reachm(a,b_w)=\rho$ for some $w\in(5,6)$, and for this $w$
+$|a-b_w|=1+w<7<\frac2{\sqrt5}\cdot10\le\frac2{\sqrt5}\rho$. This is a
+marginal pair. Its chord runs along the foot of the wall and along the
+bottom side of the right-hand room and does not enter the interior, and the
+arc that reaches the circle of radius $\rho$ goes round the wall, not round
+a part of the interior.
+
+\emph{The sharp spectrum.} For $1<u\le\frac{19}2$ the points
+$(20,\frac{19}2-u)$ and $(21,\frac{19}2-u)$, on the two sides of the wall at
+distance $1$, have midpoint reach $(\frac14+u^2)^{1/2}$, attained at the two
+corners of the wall (the other arc contains the vertex $(0,20)$), and they form a sharp pair because
+$1<\frac45(\frac14+u^2)$ for $u>1$; these midpoint reaches fill the interval
+$(\frac{\sqrt5}2,\,(\frac{181}2)^{1/2}]$. The pairs $\{a,b_w\}$ above are
+sharp for $w<\frac{17}2$, and their midpoint reaches fill the interval from
+$(\frac{181}2)^{1/2}$ to $\rho$. Across the finger, for
+$\frac1{50}<t\le3$, the points $(-3+t,\frac{1001}{100})$ and
+$(-3+t,\frac{999}{100})$, at distance $\frac1{50}$, have midpoint reach
+$(t^2+10^{-4})^{1/2}$, attained at the two corners of the tip (the other
+arc contains the vertex $(41,0)$), and
+$\frac1{2500}<\frac45(t^2+10^{-4})$ for $t>\frac1{50}$; these midpoint
+reaches fill $(\frac{\sqrt5}{100},\,(9+10^{-4})^{1/2}]$, which contains
+$\frac{\sqrt5}2$. Hence
+\[
+\Sigma(P_2)\ \supset\ \bigl(\tfrac{\sqrt5}{100},\ \rho\bigr).
+\]
+So Theorem~\ref{mid:N}(1) applies to $P_2$ only at radii
+$\sigma\le\frac{\sqrt5}{100}$, where it gives a square of side at least
+$\gms{\sigma}\le2\sigma<0.045$, and parts (2) and (3) do not apply, although
+$P_2$ has an inscribed square of side $20$, and $S\ge\gm$ holds for it with
+a wide margin ($\gm\le1$, Proposition~\ref{mid:finger}).
+\end{example}
+
+In general a marginal pair is a pair of points at distance at most
+$0.8944\ldots\rho$ such that one arc between them reaches the circle of
+radius $\rho$ about the midpoint of the chord without crossing it and the
+other arc is not inside the open disc. The part of the plane between the
+chord and the first arc may belong to the interior of the curve (a finger,
+a sharp corner with long sides, a room behind a door) or to its exterior (a
+wall between two rooms that is thinner than $0.8944\ldots\rho$ and longer
+than about $\rho$, as in the example); this description is not a
+classification, and we have not proved one. Theorem~\ref{mid:N} contains
+the earlier statements, and its hypothesis concerns fewer pairs. That it
+reaches further is shown by a $15$-gon, certified in
+\cite[Proposition~\extC{lim:pos}]{pC}: it has no marginal pair, so
+Corollary~\ref{mid:nomarg} applies to it, while
+$\gms{\sigma}<\frac2{\sqrt5}\sigma$ for every $\sigma\in(0,\rho]$, so
+neither Theorem~\ref{mid:B} nor Corollary~\ref{mid:scale} applies at any
+radius.
+
+\medskip
+For polygons in general position the squares that are m-large at $\rho$ can
+be counted.
+
+\begin{corollary}[An odd number of m-large squares]\label{mid:oddm}
+Let $P$ be a simple $n$-gon, $n\ge5$, in general position, with inradius
+$\rho$, and suppose that $\rho$ is a limit of points of
+$(0,\rho)\setminus\Sigma(P)$. By Theorem~\ref{mid:N}\textup{(3)} this holds
+if $P$ has no marginal pair, in particular if $\gm(P)>\frac2{\sqrt5}\rho$.
+Then the number of cyclic squares of $P$ that are m-large at $\rho$ is odd,
+and the number of cyclic squares that are not is even.
+\end{corollary}
+
+\begin{proof}
+A polygon in general position has finitely many inscribed squares
+(\cite[Section~\extK{el:genpos}]{pK}). So the midpoint radii $\mrad(T_i)$ of the arcs
+$T_1,\dots,T_4$ of all cyclic squares of $P$ form a finite set of numbers.
+Choose $\sigma\in(0,\rho)\setminus\Sigma(P)$ larger than every one of these
+numbers that is less than $\rho$. Then for every cyclic square and every
+$i$,
+\begin{equation}\label{mid:oddchoice}
+\mrad(T_i)\ne\sigma,\qquad\text{and}\qquad
+\mrad(T_i)<\sigma\iff\mrad(T_i)<\rho .
+\end{equation}
+The proof of Theorem~\ref{mid:C} (its paragraphs from ``Away from
+$\lambda=1$'' to ``Hypothesis \textup{(b)}'', which use only
+$0<\sigma<\rho$) gives a positively oriented parametrisation $\gamma'$ of $P$
+in which the open set $W=\{(t,\lambda)\in\mathcal A:F^+(t,\lambda)<\sigma\}$
+lies in $S^1\times(0,c]$ with $c<\frac12$; and
+$\partial W\subset\{F^+=\sigma\}$ by \eqref{mid:level}. A special trapezoid
+of convex type with its closing pair on $\partial W$ has
+$F^+(x_1,x_4-x_1)=\sigma$, and by the proof of Theorem~\ref{mid:N}(1) its
+closing side is a sharp pair with midpoint reach $\sigma$; there is none,
+because $\sigma\notin\Sigma(P)$. A marked square with its closing pair
+$(y_i,a_i)$ on $\partial W$ has $\mrad(T_i)=F^+(y_i,a_i)=\sigma$; there is
+none, by \eqref{mid:oddchoice}. So Corollary~\ref{el:PWodd} applies to $P$,
+$\gamma'$ and $W$: the number of cyclic squares none of whose markings has
+its closing pair in $W$ is odd. These are the cyclic squares with
+$\mrad(T_i)\ge\sigma$ for all $i$, and by \eqref{mid:oddchoice} they are the
+cyclic squares with $\mrad(T_i)\ge\rho$ for all $i$, those that are m-large
+at $\rho$. The number of all cyclic squares is odd (\cite[Theorem~\extK{el:odd}]{pK}).
+\end{proof}
+
+Without the hypothesis on the sharp spectrum the number need not be odd.
+
+\begin{proposition}[An $8$-gon with four m-large squares; computer-assisted]\label{mid:oct}
+Let $P$ be the $8$-gon with the vertices
+\[
+(0,0),\ (18,0),\ (\tfrac{177}{10},-7),\ (\tfrac{213}{10},-\tfrac{36}5),\ (21,0),\ (40,0),\ (41,11),\ (1,12),
+\]
+a quadrilateral with a small room, which widens downwards, below its
+bottom side. It is a simple polygon with
+$\rho(P)\in[5.930983,\,5.931044]$. It has exactly five inscribed squares and
+no one-parameter family of inscribed squares; all five are cyclic squares;
+four of them are m-large at $\rho(P)$ and one is not.
+\end{proposition}
+
+\begin{proof}
+A computation in exact rational arithmetic; the files are in
+\file{results/marginal/}. The counts are the output of the program
+\file{margcert} with the option \texttt{--census}
+(\file{octagon_census.txt}): it lists the inscribed squares over all
+choices of four sides, finds that no choice of four sides carries a
+one-parameter family of inscribed squares, and compares the squares of the
+midpoint radii $\mrad(T_i)$, which are rational numbers, with its own
+certified enclosure $[5.930999774,\,5.931005705]$ of $\rho$; every
+comparison is decided, with the result $5$ squares, $5$ cyclic, $4$ m-large,
+$1$ not. It prints its validation first. The enclosure of $\rho$ in the
+statement is that of the program \file{gapmid}
+(\file{octagon.gapmid_referee.txt}), which contains the former. A second
+program that shares no code with these (source
+\file{results/marginal/indep_referee.rs}, output
+\file{octagon.exact_referee.txt}) confirms the list of five squares and the
+absence of a one-parameter family; it does not count m-large squares, so the
+count $4$ rests on \file{margcert} alone. The marginal pair below is
+checked by hand.
+\end{proof}
+
+So the conclusion of Corollary~\ref{mid:oddm} does not hold for every simple
+polygon. This is consistent with the corollary, because $P$ has a marginal
+pair. For $-2\le y\le-1$ let $a_y=(18+\frac3{70}y,\,y)$ and
+$b_y=(21-\frac1{24}y,\,y)$, points of the two walls of the room, the sides
+from $(18,0)$ to $(\frac{177}{10},-7)$ and from $(\frac{213}{10},-\frac{36}5)$
+to $(21,0)$; their distance $3-\frac{71}{840}\,y$ is at most
+$\frac{1331}{420}<3.17$, and $\frac2{\sqrt5}\rho>5.3$. One arc between them runs round the bottom of
+the room, through the vertices $(\frac{177}{10},-7)$ and
+$(\frac{213}{10},-\frac{36}5)$, and the other contains the vertex $(41,11)$,
+at distance more than $20$ from the midpoint. For $y=-1$ the first arc has
+its vertex $(\frac{213}{10},-\frac{36}5)$ at squared distance
+$\frac{117643681}{2822400}>41$ from the midpoint
+$(\frac{32759}{1680},-1)$; for $y=-2$ its midpoint radius is attained at the
+same vertex, and its square is $\frac{21368593}{705600}<31$. As
+$31<\rho^2<41$, the midpoint reach of $\{a_y,b_y\}$ is less than $\rho$ for
+$y=-2$ and more than $\rho$ for $y=-1$; it is continuous in $y$, so it
+equals $\rho$ for some $y$ in between, and that pair is marginal. The pair
+with $y=-1$ is midpoint-admissible, at distance $\frac{2591}{840}$; so
+$\gm(P)<3.09<\frac2{\sqrt5}\rho$, and $P$ is not in the
+class of Theorem~\ref{mid:B}. The count in the proposition is direct and
+uses no general position. We have not tested whether $P$ is in general
+position; so the proposition shows that the number of m-large squares is
+not odd for every simple polygon, and it shows that the hypothesis on
+marginal pairs cannot be dropped from Corollary~\ref{mid:oddm} only if $P$,
+or a polygon near it with the same counts, is in general position, which we
+have not proved. An even number of m-large squares does not decide whether
+there is one: for a polygon in general position without an m-large square
+the number is $0$, also even.
+
+\subsection{Level sets of the distance}
+
+The same method with the level sets of the distance $d$ in the place of
+those of the midpoint radius gives a square that is large in the sense of
+Definition~\ref{def:large}, with discs centred at the corners. It needs
+$\sigma\le\rho$ only, and applies at $\sigma=\rho$ directly.
+
+\begin{proposition}\label{mid:D}
+Let $J$ be a Jordan curve with inradius $\rho$, let $0<\sigma\le\rho$, and
+let $r$ be a radius with
+\[
+\frac2{\sqrt5}\,\sigma\ \le\ r\ <\ \gms{\sigma}(J).
+\]
+Then $J$ has a cyclic square, with corners $p_1,\dots,p_4$ and side $s$,
+such that
+\begin{enumerate}
+\item every arc $T_i$ contains a point at distance exactly $r$ from $p_i$;
+in particular the square is $r$-large;
+\item $s\ge r$, or the square is m-large at $\sigma$; in either case
+$s\ge\min(\sqrt2\,\rho,\,r)$.
+\end{enumerate}
+In particular, if $\gm(J)>\rho$, then $J$ has a $\rho$-large cyclic square of
+side at least $\rho$; it is non-local.
+\end{proposition}
+
+\begin{proof}
+Fix a positively oriented parametrisation $\gamma$, and let $G$ be the
+number $\gms{\sigma}(J)$; by Lemma~\ref{mid:radius}(3), $G\le2\sigma$. Put
+\begin{gather*}
+U=\{(t,\lambda)\in\mathcal A:\ d(t,\lambda)<G\},\\
+U^+=\{(t,\lambda)\in U:\ F^+(t,\lambda)<\sigma\},\qquad
+U^-=\{(t,\lambda)\in U:\ F^-(t,\lambda)<\sigma\}.
+\end{gather*}
+These are open subsets of $\mathcal A$ (Lemma~\ref{mid:radius}(1)). A pair in
+$U$ is at distance less than $G$, so it is not midpoint-admissible at radius
+$\sigma$, and by Lemma~\ref{mid:radius}(2) exactly one of its two arcs has
+midpoint radius less than $\sigma$. So $U$ is the disjoint union of $U^+$
+and $U^-$, and $U^+$ is open and closed in $U$. Let
+\[
+W=\{(t,\lambda)\in U^+:\ d(t,\lambda)<r\},
+\]
+an open subset of $\mathcal A$. A point of its closure $\cl W$ in
+$\mathcal A$ has $d\le r<G$, so it lies in $U$, and then in $U^+$, which is
+closed in $U$. Hence
+\begin{equation}\label{mid:Kr}
+\cl W\subset\{(t,\lambda)\in U^+:\ d\le r\},\qquad
+\partial W\subset K_r:=\{(t,\lambda)\in U^+:\ d(t,\lambda)=r\}.
+\end{equation}
+As in the proof of Theorem~\ref{mid:C}, the sets $U^+$, $W$ and $K_r$ are
+defined by properties of the forward arc and of its chord, and a positively
+oriented change of parametrisation carries them to the corresponding sets.
+
+\emph{\textup{(c)}.} A special trapezoid of convex type with closing pair in
+$K_r$ has closing side $b=r$ and $F^+(x_1,x_4-x_1)<\sigma\le\frac{\sqrt5}2\,r
+=\frac{\sqrt5}2\,b$, against Lemma~\ref{mid:A}.
+
+\emph{\textup{(a)}.} Let $\varepsilon>0$ be such that the image of every
+parameter arc of length at most $\varepsilon$ has diameter less than
+$\min(r,\sigma)$. For $\lambda\le\varepsilon$ then $d(t,\lambda)<r<G$ and
+$F^+(t,\lambda)<\sigma$, so $(t,\lambda)\in W$.
+
+\emph{\textup{(b)}.} Let $\eta_0>0$ be such that the image of every
+parameter arc of length at most $\eta_0$ has diameter less than $\sigma$. If
+$1-\lambda\le\eta_0$, then $F^-(t,\lambda)<\sigma$, so $(t,\lambda)$ is in
+$U^-$ or not in $U$, and not in $U^+$. So $\cl W$, which is closed in
+$\mathcal A$ and lies in $U^+$, lies in $S^1\times(0,1-\eta_0)$. As in the
+proof of Theorem~\ref{mid:C},
+\[
+L(t)=\max\{\lambda\in(0,1):\ (t,\lambda)\in\cl W\}\ \in\ [\varepsilon,1-\eta_0)
+\]
+exists and is upper semicontinuous: the set of these $\lambda$ contains
+$(0,\varepsilon]$, is closed in $(0,1)$ and lies in $(0,1-\eta_0)$; and a
+limit $(t,\lambda^*)$ of points $(t_n,L(t_n))$ of $\cl W$ has
+$\lambda^*\in[\varepsilon,1-\eta_0]$, so it lies in $\mathcal A$ and in
+$\cl W$. By \eqref{mid:Kr}, $(t,L(t))\in U^+$ and $d(t,L(t))\le r$; so the
+arc $A(t)=\gamma([t,t+L(t)])$ lies in the open disc of radius $\sigma$ about
+the midpoint of its chord, which is within $\frac r2$ of $\gamma(t)$:
+\[
+A(t)\subset\cl B\bigl(\gamma(t),\,\sigma+\tfrac r2\bigr),\qquad
+\sigma+\tfrac r2<\sigma+\tfrac G2\le2\sigma\le2\rho .
+\]
+By Corollary~\ref{nb:W1}(4) there is a positively oriented parametrisation
+$\gamma'$ in which every arc $A(t)$ has length at most some $c<1/2$. Let
+$W'$ be the set $W$ formed in $\gamma'$. The forward arc of a pair of $W'$
+starts at a point $\gamma(t)$ and is the forward arc $\gamma([t,t+\lambda])$
+of a pair $(t,\lambda)\in W$; then $\lambda\le L(t)$, the arc lies in
+$A(t)$, and its length in $\gamma'$ is at most $c$. So
+$W'\subset S^1\times(0,c]$.
+
+\emph{The square.} Theorem~\ref{el:E}, applied to $\gamma'$ and $W'$, gives
+a cyclic square with corners $p_i=\gamma'(y_i)$ and $(y_i,a_i)\notin W'$ for
+all $i$. Fix $i$. The segment $\{y_i\}\times(0,a_i]$ in $\mathcal A$ is
+connected; its points with small $\lambda$ lie in $W'$, by
+\textup{(a)}, which holds in $\gamma'$ with a constant of its own, and its end $(y_i,a_i)$ does not. So it contains
+a point $(y_i,\lambda_i)$ of $\partial W'$, which lies in the set $K_r$
+formed in $\gamma'$. The point $\gamma'(y_i+\lambda_i)$ lies on
+$T_i=\gamma'([y_i,y_i+a_i])$, because $\lambda_i\le a_i$, and it is at
+distance exactly $r$ from $p_i$. This is (1); and $T_i\not\subset B(p_i,r)$
+for all $i$ says that the square is $r$-large.
+
+For (2), suppose $s<r$. For each $i$ the pair $(y_i,a_i)$ has
+$d(y_i,a_i)=|p_i-p_{i-1}|=s<r<G$, so it lies in $U$ (formed in $\gamma'$);
+as it is not in $W'$, it is not in $U^+$, that is, $F^+(y_i,a_i)\ge\sigma$.
+So the square is m-large at $\sigma$, and by Lemma~\ref{mid:Q}(2)
+$s\ge\min(\sqrt2\,\rho,G)$; as $s<r<G$, this gives $s\ge\sqrt2\,\rho$.
+
+\emph{The last statement.} Take $\sigma=\rho$ and $r=\rho$:
+$\frac2{\sqrt5}\rho\le\rho<\gm(J)$. The square is $\rho$-large, and by (2)
+its side is at least $\min(\sqrt2\,\rho,\rho)=\rho$. It is non-local by
+Lemma~\ref{nb:S}, or by Lemma~\ref{cls:trivial}.
+\end{proof}
+
+\subsection{The midpoint gap and the endpoint gap}
+
+\begin{lemma}[The midpoint gap is at least the endpoint gap]\label{mid:ge}
+Let $J$ be a Jordan curve with inradius $\rho$ and $0<\sigma\le\rho$. Then
+\[
+\gms{\sigma}(J)\ \ge\ \gEr{\sigma}(J).
+\]
+In particular $\gm(J)\ge \gE(J)$.
+\end{lemma}
+
+\begin{proof}
+Let $a\ne b$ be points of $J$ with $|a-b|<\gEr{\sigma}(J)$, and let $m$ be their
+midpoint. We show that $\reachm(a,b)<\sigma$; by the definition of
+$\gms{\sigma}$ this proves the lemma. Recall that $\gEr{\sigma}\le\sigma$
+(Lemma~\ref{nb:arc}(2)), so $|a-b|<\sigma\le\rho$.
+
+By the definition of $\gEr{\sigma}$ as an infimum over ordered pairs, neither
+$(a,b)$ nor $(b,a)$ is endpoint-admissible at radius $\sigma$:
+$\reach(a,b)<\sigma$ and $\reach(b,a)<\sigma$. So one of the two arcs from
+$a$ to $b$, say $A$, lies in $B(a,\sigma)$, and one of them, say $A'$, lies
+in $B(b,\sigma)$.
+
+Suppose $A\ne A'$. Then $A$ and $A'$ are the two arcs, and
+$J=A\cup A'\subset B(a,\rho)\cup B(b,\rho)$. Let $c_0$ be an incentre; every
+point of $J$ is at distance at least $\rho$ from $c_0$. By
+Lemma~\ref{nb:angle}(1), seen from $c_0$ every point of $J$ makes an angle
+of less than $60^\circ$ with $a$ or with $b$, and $b$ makes an angle of less
+than $60^\circ$ with $a$, because $|a-b|<\rho$. So every point of $J$ is
+seen from $c_0$ within less than $120^\circ$ of the direction of $a$. But
+the ray from $c_0$ in the direction opposite to $a$ meets $J$, since
+$c_0\in D$ and $D$ is bounded. This is a contradiction.
+
+So $A=A'$: one arc $A$ lies in $B(a,\sigma)\cap B(b,\sigma)$. For a point
+$x$ of $A$ the theorem of Apollonius, for the median from $x$ in the
+triangle $a,b,x$, gives
+\[
+|x-m|^2=\frac{|x-a|^2+|x-b|^2}2-\frac{|a-b|^2}4\ <\ \sigma^2 .
+\]
+So $A\subset B(m,\sigma)$, and $\reachm(a,b)<\sigma$.
+\end{proof}
+
+The proof uses the reach in both orders of the pair. The inequality can be
+strict by a factor of two: for a circle $\gEr{\sigma}=\sigma$ and
+$\gms{\sigma}=2\sigma$ (Lemma~\ref{mid:basic}(3)).
+
+\begin{corollary}[Consequences for the endpoint gap]\label{mid:endpoint}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item If $0<r<\rho$ and $\gEr{r}(J)\ge\frac2{\sqrt5}\,r$, or if $r=\rho$ and
+$\gE(J)>\frac2{\sqrt5}\,\rho$, then $J$ has a cyclic square of side at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \gms{r}(J)\bigr)\ \ge\ \gEr{r}(J).
+\]
+\item In particular, if $\gE(J)>\frac2{\sqrt5}\,\rho$, then
+$S(J)\ge\min(\sqrt2\,\rho,\gm(J))\ge \gE(J)$.
+\item If $\gEr{r}(J)=r$ for some $0<r\le\rho$, then $J$ has a cyclic square
+whose side is at least $\min(\sqrt2\,\rho,\gms{r}(J))$, which is at least
+$r$. If $\gE(J)=\rho(J)$, then $\gm(J)\ge\rho$ and
+$S(J)\ge\min(\sqrt2\,\rho,\gm(J))\ge\rho$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) By Lemma~\ref{mid:ge}, $\gms{r}\ge \gEr{r}$; so the hypothesis of
+Theorem~\ref{mid:B}(1), respectively~(2), holds, and the theorem gives a
+cyclic square of side at least $\min(\sqrt2\,\rho,\gms{r})$. This is at
+least $\gEr{r}$, because $\gms{r}\ge \gEr{r}$ and
+$\gEr{r}\le r\le\rho<\sqrt2\,\rho$ (Lemma~\ref{nb:arc}(2)). (2) is the case
+$r=\rho$. (3) is (1) with $\gEr{r}=r>\frac2{\sqrt5}r$.
+\end{proof}
+
+Part (2) says that for every Jordan curve with
+$\gE>\frac2{\sqrt5}\rho=0.8944\ldots\rho$ the gap conjecture
+\cite[Conjecture~\extC{conj:mid}]{pC} holds, and with it its earlier form
+$S\ge \gE$ \cite[Conjecture~\extC{conj:sharp}]{pC}. For the earlier form alone
+the range is larger: $S\ge \gE$ holds for every Jordan curve with
+$\gE\ge\rho/\sqrt2=0.7071\ldots\rho$, and $S\ge \gEr{r}$ whenever
+$\gEr{r}\ge r/\sqrt2$ for some $r\le\rho$ (Corollary~\ref{nb:Rgap}, by first
+exits and the endpoint radius); in the range of the present corollary the
+bound $\min(\sqrt2\,\rho,\gms{r})$ is the better one
+(Remark~\ref{nb:Rrem}(3)). Part (3) contains
+Theorem~\ref{nb:main}, with another proof: the square of
+Theorem~\ref{nb:main} has side at least $r$, and for $r=\rho$ a square of
+side at least $\rho$ is non-local (Lemma~\ref{cls:trivial}). It also
+improves the bound of that theorem from $\rho$ to
+$\min(\sqrt2\,\rho,\gm)$. By Proposition~\ref{nb:25} the improvement can be
+small: the $26$-gon there has $\gE=\rho$ and $S<1.0863\,\rho<\sqrt2\,\rho$, so
+by (3)
+\[
+\rho\ \le\ \gm\ \le\ S\ <\ 1.0863\,\rho
+\]
+for it (computer-assisted, through Proposition~\ref{nb:25}). A direct
+computation is consistent with this: for this polygon
+$\gm/\rho\in[1.032837,\,1.033882]$, a certified enclosure (program
+\file{gapmid}, result file \file{results/verify/gapmid_nonarrow_26b.txt};
+the ratio is computed from the certified enclosures
+$\rho\in[1.241547310,\,1.241559726]$ and
+$\gm\in[1.282329124,\,1.283612737]$ printed there, with outward
+rounding\footnote{The ratio line printed by \file{gapmid} is rounded to
+nearest and gives the upper end $1.033881$, which is too small in the last
+digit; the enclosure here is recomputed from the certified enclosures of
+$\rho$ and $\gm$, by the program \file{refratio}
+(\cite[Appendix~\extC{sec:comp}]{pC}).};
+the method of the enclosure is described in
+\cite[Appendix~\extC{sec:comp}]{pC}); it corroborates the statement above and
+is not used in its proof. Theorem~\ref{nb:U} and its corollaries for curves
+with necks are not contained in Theorem~\ref{mid:B}: their hypotheses allow
+$\gE/\rho$ and $\gm/\rho$ to be as small as one likes.
+
+\medskip
+The two conditions ``no neck at radius $r$'', $\gEr{r}=r$, and ``no midpoint
+neck at radius $\sigma$'', $\gms{\sigma}=2\sigma$
+(Definition~\ref{def:mid}), compare as follows.
+
+\begin{corollary}\label{mid:compare}
+Let $J$ be a Jordan curve with inradius $\rho$ and let $0<\sigma\le\rho$.
+\begin{enumerate}
+\item If $\gEr{\sigma}(J)=\sigma$, then $\gms{\sigma}(J)\ge\sigma$. In
+particular $\gE=\rho$ implies $\gm\ge\rho$.
+\item If $\gms{\sigma}(J)=2\sigma$, then every pair $a\ne b$ of points of
+$J$ with $|a-b|<2\sigma$ has $\reach(a,b)<2\sigma$; and if moreover
+$\sigma\le\rho/2$, then $\gEr{2\sigma}(J)=2\sigma$.
+\item If $\gms{\sigma}(J)=2\sigma$, then $J$ has a cyclic square of side at
+least $\min(\sqrt2\,\rho,2\sigma)$; for $\sigma=\rho$, of side at least
+$\sqrt2\,\rho$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) is Lemma~\ref{mid:ge}. (2) Let $d=|a-b|<2\sigma=\gms{\sigma}$ and let
+$m$ be the midpoint. The chosen arc of $\{a,b\}$ at radius $\sigma$ lies in
+$B(m,\sigma)$, and
+$B(m,\sigma)\subset B(a,\sigma+\frac d2)\subset B(a,2\sigma)$. So one of the
+two arcs from $a$ to $b$ lies in $B(a,2\sigma)$, which says
+$\reach(a,b)<2\sigma$. Hence no pair at distance less than $2\sigma$ is
+endpoint-admissible at radius $2\sigma$, so $\gEr{2\sigma}\ge2\sigma$; and
+$\gEr{2\sigma}\le2\sigma$ by Lemma~\ref{nb:arc}(2), which applies when
+$2\sigma\le\rho$. (3) is Theorem~\ref{mid:B} with
+$\gms{\sigma}=2\sigma>\frac2{\sqrt5}\sigma$.
+\end{proof}
+
+So ``no midpoint neck at radius $\sigma$'' implies ``no neck at radius
+$2\sigma$'' when $2\sigma\le\rho$, and for these $\sigma$ the square of (3),
+of side at least $2\sigma$, is also given by Theorem~\ref{nb:main} at the
+radius $2\sigma$. For $\rho/2<\sigma\le\rho$ the radius $2\sigma$ exceeds
+$\rho$ and Theorem~\ref{nb:main} does not apply. At $\sigma=\rho$ the
+condition $\gE=\rho$ does not imply $\gm=2\rho$: the $26$-gon of Proposition~\ref{nb:25} has $\gE=\rho$
+and $\gm<1.0863\,\rho$, as shown above. Whether $\gm=2\rho$ implies $\gE=\rho$
+is open; by (2) it implies that every pair closer than $2\rho$ has reach
+less than $2\rho$, which is a condition at the radius $2\rho$ and not at
+$\rho$.
+
+\subsection{Fingers: the midpoint gap does not control the gaps at smaller radii}
+
+Theorem~\ref{mid:B}(1) and Corollary~\ref{mid:scale} need a radius $\sigma$
+at which $\gms{\sigma}>\frac2{\sqrt5}\sigma$. One might hope that a curve
+with midpoint gap $\gm$ has no neck at the scale of $\gm$, that is, that
+$\gEr{c\,\gm}=c\,\gm$, or $\gms{c\,\gm}=2c\,\gm$, for some absolute constant
+$c$. This is false: a thin finger is a neck at every radius below about its
+length, and it need not lower $\gm$ to its width.
+
+\begin{proposition}[Two polygons with a finger; computer-assisted]\label{mid:finger}
+Let $P_1$ be the simple $8$-gon with the vertices
+\[
+(0,0),\ (4,0),\ (4,4),\ (\tfrac{201}{100},4),\ (\tfrac{201}{100},5),\ (\tfrac{199}{100},5),\ (\tfrac{199}{100},4),\ (0,4),
+\]
+a square of side $4$ with a finger of width $\frac1{50}$ and length $1$, and
+$P_2$ the simple $16$-gon with the vertices
+\begin{gather*}
+(0,0),\ (20,0),\ (20,\tfrac{19}2),\ (21,\tfrac{19}2),\ (21,0),\ (41,0),\ (41,20),\ (21,20),\ (21,\tfrac{21}2),\ (20,\tfrac{21}2),\\
+(20,20),\ (0,20),\ (0,\tfrac{1001}{100}),\ (-3,\tfrac{1001}{100}),\ (-3,\tfrac{999}{100}),\ (0,\tfrac{999}{100}),
+\end{gather*}
+two squares of side $20$ joined by a corridor of width $1$, with a finger of
+width $\frac1{50}$ and length $3$ on one of them. Then
+\begin{enumerate}
+\item $\rho(P_1)\in[2,\,2.00002]$, $\gm(P_1)\in[2.480841,\,2.483325]$,
+$\gE(P_1)\in[1.730341,\,1.732074]$, and $P_1$ has an inscribed square of side
+$4$; but $\gEr{r}(P_1)\le\frac1{50}$ and $\gms{r}(P_1)\le\frac1{50}$ for every
+$0<r\le\frac12$;
+\item $\rho(P_2)\in[10,\,10.0001]$, $\gm(P_2)\in[0.999,\,1]$,
+$\gE(P_2)\in[0.999,\,1]$, and $P_2$ has an inscribed square of side $20$; but
+$\gEr{r}(P_2)\le\frac1{50}$ and $\gms{r}(P_2)\le\frac1{50}$ for every
+$0<r\le\frac32$.
+\end{enumerate}
+Consequently, for every $c\in[0.0091,\,0.2]$ the polygon $P_1$, and for
+every $c\in[0.0224,\,1.5]$ the polygon $P_2$, has at the radius
+$r=c\,\gm$
+\[
+\gEr{r}\ \le\ \tfrac1{50}\ <\ \tfrac2{\sqrt5}\,r\qquad\text{and}\qquad
+\gms{r}\ \le\ \tfrac1{50}\ <\ \tfrac2{\sqrt5}\,r ,
+\]
+so that neither $\gEr{r}=r$ nor the hypothesis of Theorem~\ref{mid:B}\textup{(1)}
+or of Corollary~\ref{mid:endpoint}\textup{(1)} holds at this radius.
+\end{proposition}
+
+\begin{proof}
+The enclosures of $\rho$, $\gm$ and $\gE$ are certified by the programs
+\file{gapmid} (for $\rho$ and $\gm$) and \file{gapx} (for $\gE$), in exact
+rational arithmetic with the covering method described in
+\cite[Appendix~\extC{sec:comp}]{pC}; both programs print their validation
+first. (Polygons \file{results/sharp/finger_square.poly} and
+\file{finger_dumbbell.poly}; result files
+\file{results/sharp/finger_*.gapmid.txt} and \file{finger_*.gapx.txt}, with
+the default accuracy. The pairs named below are also checked in exact
+arithmetic by the program \file{fingercheck}, result file
+\file{results/sharp/fingercheck.txt}.) The squares: $(0,0),(4,0),(4,4),(0,4)$ has its four
+corners on $P_1$, and $(0,0),(20,0),(20,20),(0,20)$ on $P_2$.
+
+The pairs across the fingers are checked by hand. In $P_1$ let
+$p=(\frac{199}{100},\frac92)$ and $q=(\frac{201}{100},\frac92)$, points of
+the two long sides of the finger at distance $|p-q|=\frac1{50}$, with
+midpoint $(2,\frac92)$. One of the two arcs of $P_1$ between them contains
+the vertex $(\frac{199}{100},5)$ and the other the vertex
+$(\frac{199}{100},4)$; both vertices are at distance $\frac12$ from $p$, at
+distance more than $\frac12$ from $q$, and at distance
+$(\frac14+\frac1{10^4})^{1/2}>\frac12$ from the midpoint. So
+$\reach(p,q)\ge\frac12$ and $\reachm(p,q)>\frac12$, and for every
+$r\le\frac12$ the pair is endpoint-admissible and midpoint-admissible at
+radius $r$. In $P_2$ let $p=(-\frac32,\frac{1001}{100})$ and
+$q=(-\frac32,\frac{999}{100})$, at distance $\frac1{50}$, with midpoint
+$(-\frac32,10)$. One arc between them contains the vertex
+$(-3,\frac{1001}{100})$ and the other the vertex $(0,\frac{1001}{100})$,
+both at distance $\frac32$ from $p$ and at distance more than $\frac32$ from
+the midpoint. So $\reach(p,q)\ge\frac32$ and $\reachm(p,q)>\frac32$.
+
+The last statement: for $P_1$ and $c\in[0.0091,0.2]$ the radius $r=c\,\gm$
+satisfies $r\le0.2\cdot2.483325<\frac12$ and
+$\frac2{\sqrt5}\,r\ge0.8944\cdot0.0091\cdot2.480841>0.0201>\frac1{50}$. For
+$P_2$ and $c\in[0.0224,1.5]$, $r=c\,\gm\le1.5$ and
+$\frac2{\sqrt5}\,r\ge0.8944\cdot0.0224\cdot0.999>0.02001>\frac1{50}$.
+\end{proof}

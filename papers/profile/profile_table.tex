@@ -1,0 +1,130 @@
+%======================================================================
+\section{The profile of a square-free curve}\label{pf:table}
+
+Table~\ref{pf:tab} lists necessary conditions on a square-free Jordan curve
+$J$. Each row is a condition that every square-free $J$ satisfies, followed
+by the statement it comes from. In the column ``needs'', a dash means that
+the row depends only on the cited statement; AI means \emph{given
+Asano--Ike} (Section~\ref{pf:intro}); P means that Premise~(P) of
+\cite{pI} is needed in addition, for the angles named there; ``(H)'' means
+that the row is about curves with one bad point $x$ and rectifiable sub-arcs
+off $x$, hypothesis~(H) of \cite{pI}. A row of the form ``$J$ has no \dots''
+is the contrapositive of the cited existence theorem. Where a cited
+statement is about curves $J$ with $S(J)<M(J)$, it applies because $S=0<M$
+(\cite[Lemma~11]{pC}). The rows marked ``here'' are proved in Part~II. The last three rows are of
+another kind: they are not conditions on $J$ but record what known
+constructions and methods do and do not exclude; in particular row~39 is
+not a necessary condition.
+
+Notation of the rows: $\gEr{r}$ is the endpoint gap at radius $r$ and $\gE=\gEr{\rho}$
+\cite[Definition~1]{pB}; $\gms\sigma$ the midpoint gap at radius $\sigma$;
+the width $w$, the midpoint radius $\mrad$ and the end radius $E$ of an arc
+are as in \cite[Definition~8]{pG}; a pair is \emph{fat} as in
+\cite[Definition~29]{pG}; $\mathcal A$ is the cylinder of pairs of
+\cite{pB,pG}. Cyclic squares, their arcs $T_i$, heights and least height
+$\mu$, and $r$-large squares are as in \cite[Definition~7]{pB}. $A$ is the
+area enclosed by $J$ (it is the area of its inner domain), $R$ half its
+diameter.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.5cm}>{\raggedright}p{8.1cm}>{\raggedright}p{0.85cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\caption{Necessary conditions on a square-free Jordan curve $J$.}\label{pf:tab}\\
+\toprule
+\# & Condition on $J$ & needs & Source\\\midrule
+\endfirsthead
+\toprule
+\# & Condition on $J$ & needs & Source\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Shape, symmetry, smoothness}}\\[2pt]
+1 & $J$ has plane measure zero. & -- & here, Lemma~\ref{pf:area} (classical in substance)\\
+2 & $J$ is not convex and not centrally symmetric; it is not invariant under a rotation by a quarter turn. & -- & \cite[Theorems~17 and~22]{pC}; here, Corollary~\ref{pf:P3}(a)\\
+3 & $J$ does not lie in an annulus $\{r\le|x-o|\le(1+\sqrt2)\,r\}$ and wind once around $o$ (in Matschke's theorem, which gives such a curve a square of side at least $\sqrt2\,r$, the ratio $1+\sqrt2$ cannot be increased). $J$ does not lie in the closed disc of radius $\sqrt5\,\rho$ about one of its incentres. & -- & \cite[Proposition~24]{pC} (Matschke, as quoted there); \cite[Theorem~1]{nAnnulus}; \cite[Proposition~2]{rRoutes}\\
+4 & $J$ is not a polygon, not a $C^2$ curve, and has no $C^1$ parametrisation with nowhere vanishing derivative; its width gap is $g_W(J)=0$; it is not locally monotone. & -- & \cite[Theorem~21, Propositions~22 and~24]{pG}; \cite[Corollary~39]{pB}; Stromquist \cite{stromquist}\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Necks at every scale}}\\[2pt]
+5 & For every $r\in(0,\rho]$: $\gEr{r}(J)<r/\sqrt2$; $J$ has a special trapezoid of convex type whose arc from $x_1$ through $x_2,x_3$ to $x_4$ has endpoint radius exactly $r$; and one whose first corner is a jump point of the first exit at radius $r$ and whose last corner lies in the dip of that point strictly between its ends. & -- & \cite[Corollary~36, Theorems~34 and~31]{pB}\\
+6 & For every $r\in[\rho,2\rho)$: $J$ has a special trapezoid whose first corner is a jump point of the first exit at radius $r$ and whose last corner lies in the dip strictly between its ends. For every continuous $R\colon J\to[\rho,2\rho)$ there is $p\in J$ such that $J$ does not leave the closed disc $\cl B(p,R(p))$ immediately after the first point $E_R(p)$ at distance $R(p)$ after $p$. No function $L$ above the first exit at radius $\rho$ satisfies the hypotheses of the theorem on loops above first exit. & -- & \cite[Theorems~85, 86 and~87]{pB}\\
+7 & $\gms\sigma(J)<\frac2{\sqrt5}\sigma$ for every $\sigma\in(0,\rho)$, and $\gm(J)\le\frac2{\sqrt5}\rho$; $J$ has a marginal pair; the sharp spectrum is $\Sigma(J)=(0,\rho)$. For every $\sigma\in(0,\rho)$, $J$ has a special trapezoid of convex type whose arc has midpoint radius exactly $\sigma$, and one whose closing side $b$ satisfies $\gms\sigma(J)\le b<\frac2{\sqrt5}\sigma$. & -- & \cite[Theorems~55, 59, 54, Corollary~60, Definition~58, Lemma~50]{pB}; \cite[Theorem~26, Proposition~37(1), (3)]{pC}\\
+8 & For every $\tau\in(0,\frac2{\sqrt5}\rho)$ there are $p\ne q$ in $J$ with $|p-q|<\tau$ neither of whose arcs is confined at the scale $\tau$: each arc has width at least $\tau$, midpoint radius at least $\frac{\sqrt5}2\tau$ and end radius at least $\min(\sqrt2\,\tau,\rho)$. & -- & \cite[Corollary~14]{pG}; \cite[Theorem~28(1)]{pC}\\
+9 & The neck set $X(J)$ is closed and not empty; it is the set of points every neighbourhood of which contains a fat sub-arc of $J$; it contains every ladder point; at no point of $X(J)$ has $J$ a sub-arc of bounded turning with constant at most $\sqrt2$. & -- & here, Section~\ref{pf:neckset}\\
+10 & For every $\tau\in(0,\gm)$ and $\delta\in(0,\gm-\tau]$ there is a path in the fat set from a pair with chord less than $\tau$, forward arc of width at least $\tau$, midpoint radius at least $\frac{\sqrt5}2\tau$, end radius at least $\min(\sqrt2\,\tau,\rho)$ and backward arc not an h-set, to a pair with chord $\gm-\delta$, all of whose forward arcs are fat h-sets inside the disc of radius $\rho$ about the midpoint of the chord that enclose no disc of radius $\rho/2$. & -- & \cite[Theorem~40(1)]{pC}\\
+11 & For every $\delta>0$ and $r'<\frac12\diam J$ there is a fat ladder from a pair whose forward arc has diameter less than $\delta$ to one whose forward arc has diameter more than $r'$; and there is a ladder point $x$, from every neighbourhood of which such ladders start for every $r'$. & -- & \cite[Corollary~42, Proposition~43(1)]{pG}\\
+12 & For no interior point $o$ and no data do the hypotheses of the region criterion \textup{(R1)--(R3)}, of the theorem on a scale that varies along the curve, or of the box theorem \textup{(B1)--(B3)} hold. No open set $W$ of pairs satisfies \textup{(a), (S1), (S2), (c)} of the theorem on general regions. & -- & \cite[Proposition~31, Theorems~32 and~34]{pG}; \cite[Theorem~19]{pB}\\
+13 & For every continuous $\ell\colon S^1\to(0,\frac12)$, $J$ has a special trapezoid of convex type and of type~I with $x_4=x_1+\ell(x_1)$. & -- & \cite[Theorems~16, 70]{pB} (Matschke); \cite[General loops by type]{pD}\\
+14 & Every point $c$ of the inner domain lies on the short base of a special trapezoid of convex type with sides $a>b\ge2\dist(c,J)$; over every incentre, $J$ passes through the open region of that trapezoid, next to a point of contact of the inscribed disc. & -- & \cite[Dichotomy at an interior point; The curve in a trapezoid across a point (3)]{pD}\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Near tame curves; approximating curves}}\\[2pt]
+15 & $J$ is not obtained from a convex polygon by replacing a short piece of one side by an arbitrary Jordan arc in a small disc (explicit inequalities); $J$ has no parametrisation within $R'/41$ of one of the boundary of a rectangle of sides $2R'$ and $L\ge2R'$; nor within the explicit distance of the remark there of a $C^2$ curve with bounded curvature. & -- & \cite[Theorem~38]{pG}; \cite[Corollary~3, Remark~5(2)]{nStability}\\
+16 & For every sequence of Jordan curves $J_n\to J$ uniformly, $S(J_n)\to0$ while $\liminf M(J_n)\ge M(J)>0$; so all but finitely many polygons of an approximating sequence violate the gap conjecture of \cite{pC}. & -- & \cite[Lemmas~10 and~11]{pC}\\
+17 & $J$ has no family of inscribed squares of non-zero degree, and the margins of the families of non-zero degree of every curve near $J$ are at most four times the distance to $J$ on their four corner arcs; no four sub-arcs of $J$ cross four thin tubes at the corners of a square as in Theorem~\ref{pf:Pprime}. & -- & here, Theorems~\ref{pf:P}, \ref{pf:Pprime}, Proposition~\ref{pf:E}; related: \cite[the theorem of the subsection ``Coils with a limiting shape'']{pF}, \cite[Remark~11]{pH}, \cite[Theorem~10, Corollary~11, Proposition~34]{rRoutes}\\
+18 & The square-free Jordan curves are nowhere dense for uniform convergence of parametrisations; the Jordan curves without a non-local square form an open set. & -- & here, Corollary~\ref{pf:P4} (classical in substance); \cite[Proposition~57]{pC}\\
+19 & Every approximating simple polygon with $n\ge5$ vertices that satisfies \textup{(Z3)} has an odd number of cyclic squares, an odd number $N_{\rm I}$ of type~I and an even number $N_{\rm III}$ of type~III. Along every approximating sequence the sides of all squares tend to $0$, their least heights too, and their parameter quadruples tend to the diagonal. & -- & \cite[Theorem~8]{pK}; \cite[Parity law by type (1)]{pD}; \cite[Lemma~10]{pC}; \cite[Proposition~6]{rLit}; here, Proposition~\ref{pf:E}(2)\\
+20 & Approximating polygons in general position have an odd number of bridge trapezoids at every radius $r<2\rho$ outside a countable set, in each direction, an odd number of type~I and an even number of type~III. & -- & here, Theorem~\ref{pf:bridge}\\
+21 & For approximating polygons $P_n$ in general position and almost every point $c$ of the inner domain, for all large $n$ the number of special trapezoids of convex type of $P_n$ with $c$ on the short base is odd. & -- & \cite[Point law for almost every point]{pD}, with $N_c=0$\\
+22 & For every continuous $\ell\colon S^1\to(0,\frac12)$ such that every special trapezoid with $x_4=x_1+\ell(x_1)$ is regular, the number of these trapezoids is finite and odd. & -- & \cite[Count for a loop, general curves]{pD} (its hypotheses on squares are void)\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Swept area and spectral invariants}}\\[2pt]
+23 & For every sequence of Jordan curves $c_k\to J$ uniformly and every $\epsilon>0$ there is $\delta>0$ such that for large $k$ every $\theta$-rectangle of $c_k$ with $|\theta-\frac\pi2|\le\delta$ has half-diagonal less than $\epsilon$. & -- & \cite[the first proposition of the section on near-square rectangles of a square-free curve, (a)]{pI}\\
+24 & $A-\frac\pi2R^2\le2\omega$ for the oscillation $\omega$ of every sequence of smooth Jordan curves converging to $J$; under (H), $A-\frac\pi2R^2\le2\Omega$ with the two-sided oscillation $\Omega$ at $x$. & -- & \cite[the main theorems of the sections on the area criterion and on one singular point]{pI}\\
+25 & $\delta_*(\frac\pi2,J)\le2\omega$ for every such sequence. & AI, P & \cite[the theorem ``oscillation'', (b)]{pI}\\
+26 & Liouville regular Jordan curves of measure zero converging to $J$ carry squares $Q_n$ with $d(Q_n)\to\delta_*(\frac\pi2,J)>0$ and sides tending to $0$. Under (H), for every $0<c_0<\delta_*$, every plugged curve of small size has a hung square with $d(Q)\ge c_0$, and a sub-arc on one side of $x$, between two corners or a corner and a foot, whose closed-up curve winds at least $((c_0-\varrho\ell)/4-\eta^2/2)/(\pi\eta^2)$ times about a point. & AI, P & \cite[pinned hung rectangles; a hung square with large swept area; anatomy of a hung square]{pI}\\[4pt]
+\multicolumn{4}{@{}l}{\emph{The bad set}}\\[2pt]
+27 & The bad set $L(J)$ is closed and not empty. & AI & \cite[introduction]{pI}; here, Lemma~\ref{pf:Lnonempty}\\
+28 & Every sub-arc that contains a bad point in its relative interior has infinite $2$-variation; more precisely its coordinates do not have finite $q$- and $p$-variation with $1/p+1/q=1$; it has no H\"older-$\frac12$ parametrisation. & AI & \cite[Theorem~4, Corollary~5]{nVariation}\\
+29 & Arbitrarily near every bad point there is a point $x'$ and sub-arcs of diameters $d_k\to0$ near $x'$ that wind at least $c/(\pi d_k^2)-\frac12$ times about a point of their convex hull, $c>0$; the windings of short sub-arcs near some point of every sub-arc around a bad point are unbounded. & AI & \cite[Corollary~7]{nVariation}, with row~1\\
+30 & At a bad point, for every interval of directions around it, the radial tails of a conformal map of either complementary domain do not have bounded lengths. & AI & \cite[Proposition~12]{nVariation}\\
+31 & No compact sub-arc around a bad point, at positive distance from a point $o$, has $|z-o|$ monotone along it. A bad point that is a two-sided limit of bad points has no one-sided arm along which the distance to some point (the bad point included) or a linear function is monotone; if $L(J)$ is uncountable, all but countably many of its points are of this kind. & AI & \cite[Lemma~13, Proposition~14]{nVariation}\\
+32 & No sub-arc of $J$ is a monotone spiral $r^2=g(\theta)$ (here $g$ is a function of the angle, not the midpoint gap) with $\int^\infty g^c\,d\theta=\infty$ for some $c\ge\frac1{20}$, nor an arm satisfying the hypotheses of another existence theorem of \cite{pF} (Theorem~M$^*$, the window criteria, Theorem~H$^*$, the window principle, and, for arms that reverse, Theorem~C and the proposition ``short middle stretch''), nor a coil converging to a circle as in the corollaries on decay of the derivative; no bad point has two arms that are monotone spirals. & -- & \cite[Theorem~M and the theorems named]{pF}; \cite[Corollaries~24, 25]{pH}; \cite[the theorem on points with two spiral arms, and the remark ``what this excludes'' after it]{pF}\\
+33 & $J$ is not the bead arc of \cite{pH} continued through its end point along its axis and closed by a $C^1$ arc far away. & AI & \cite[Remark~22]{pH}\\
+34 & No sub-arc around a bad point is a self-similar arc of dimension at most $2$, an arc with a monotone coordinate (for instance a graph), or an arc of beads on a string whose anomalies tend to $0$ (the condition $\omega_n\to0$ there); almost surely not the curve formed by a chordal SLE$_\kappa$, $\kappa\le4$, in a disc and an arc of its boundary. & AI & \cite[Proposition~15, Corollary~8, Proposition~17, Remark~18]{nVariation}\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Nowhere dense bad set and one bad point}}\\[2pt]
+35 & If $L(J)$ is nowhere dense: for every closed nowhere dense $K\supset L(J)$ there are plug systems of every small size; every plugged curve is Liouville regular; every square of every plugged curve is hung, small and near $K$; and no sequence of plug systems of sizes tending to $0$ is free of hung squares of side less than a fixed $\eta>0$. & AI & \cite[plug systems exist; hung squares for a closed set; the positive form]{pI}\\
+36 & If $L(J)$ is nowhere dense and $J$ has measure zero (row~1): for $K$ as in row~35, along every sequence of plug systems of sizes tending to $0$ there are hung squares $Q_n$, within $o(1)$ of $K$, with $d(Q_n)\to\delta_*(\frac\pi2,J)$; the same for $\theta$-rectangles for every $\theta$ such that $J$ has no $\theta$-rectangle. & AI, P & \cite[pinned hung rectangles for plug systems]{pI}\\
+37 & If $J$ is polygonal off a finite set $K$ and a plug system with polygonal plugs makes $J$ a simple polygon with \textup{(Z3)}: this polygon has an odd number of cyclic squares, of type~I an odd number, of type~III an even number, and all its squares are hung. & -- & \cite[Theorem~8]{pK}; \cite[Parity law by type (1)]{pD}; \cite[hung squares for a closed set (b)]{pI}\\
+38 & Under (H): at slow discs every tame plug carries a hung rectangle with exactly one corner on the plug, the other three outside the disc, and $d(Q)$ close to $\delta_*$; plugs that avoid these one-corner rectangles have tame part bounded below; hung rectangles with two or more corners on a plug in a slow disc have $d(Q)\le4(\varpi+\mathrm{tame})$ (no premise); a plug close enough to $J$ in an admissible disc carries only rectangles with at least two corners on it ($J$ of class $C^1$ off $x$). & AI, P (none for the last two) & \cite[slow discs; the wall; no one-corner rectangles near the removed arc]{pI}\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Constructions and methods (these rows are not conditions on $J$)}}\\[2pt]
+39 & Non-regularity at every point excludes nothing: there is a Jordan curve of measure zero with every point bad that inscribes squares in every sub-arc; rows~27 to~31 hold on it at every point. & -- & here, Theorems~\ref{pf:nowhere} and~\ref{pf:roughsq}\\
+40 & The hub polygons $H(m)$, $P(m)$ have $S/\rho\to0$ but $S\ge\gm$; all $4511$ polygons of the library and all $4\,104\,984$ grid curves enclosing at most $15$ cells satisfy the gap conjecture. Coiled corridors make $S$ large: for the two coils of each of five families selected by a floating-point scan, the ratio $S/M$ is certified to be at least $5.79$; for the other coils built it is floating point, unconfirmed. & -- & \cite[Theorems~1, 2]{pA}; \cite[Theorem~31, Section~5]{pC}; \cite[Section~4.9]{rRoutes}\\
+41 & The proved size theorems cannot see a counterexample: there are polygons satisfying the gap conjecture on which every one of the methods stops below $\gm$, and at a coil no scale is good. Induction on scale is not available. & -- & \cite[Propositions~43, 45, 46, Remark~41]{pC}; \cite[Sections~4.7, 4.8]{rRoutes}\\
+\end{longtable}}
+
+\paragraph{Remarks on the table.}
+(1) The rows marked AI (rows~25 to~31, 33 to~36 and~38, the last two
+statements of row~38 excepted) rest on the theorem of Asano and Ike; the
+other rows need no premise outside this collection and the literature cited
+there. Without it nothing says that a Liouville
+regular curve has a square, and the bad set has no role.
+
+(2) Rows~5 and~7 hold at every radius because $S=0$: the interval of radii
+on which the cited theorems give conditions for a curve with $S<M$ is all
+of $(0,\rho)$ (\cite[Proposition~37(3)]{pC} with $S=0$; $\gms\sigma>0$ by
+\cite[Lemma~50(3)]{pB}). At $\sigma=\rho$ only $\gm\le\frac2{\sqrt5}\rho$
+holds, not the strict inequality. Row~10 needs $\tau<\gm$; for $\tau=\gm$
+the cited theorem gives one fat pair only.
+
+(3) Row~19: the cited parity statements are for cyclic squares; the
+collection has no parity statement for the other squares of polygons.
+
+(4) Row~26: the winding count of the second sentence is for the hung square
+of the theorem ``a hung square with large swept area'' under (H); for the
+squares $Q_n$ of the first sentence no winding count is proved.
+
+(5) Row~32: the first part is about sub-arcs of $J$ and needs no premise.
+A bad point can have one arm that is a monotone spiral, with convergent
+integral; it cannot have two.
+
+(6) Row~33 is about one curve; for a curve with other bad points the cited
+argument does not apply.
+
+(7) Row~36: for angles $\theta\ne\frac\pi2$ a square-free curve may have
+$\theta$-rectangles, and then the rectangles need not hang.
+
+(8) Not in the table: the statements of the collection that give squares
+under hypotheses whose negation is already a row, and statements about
+methods rather than curves. The transfer law of \cite[Transfer law; No
+square on the fixed part; Necessary conditions at a chord]{pD} is not a row
+either. For a square-free curve one of whose sub-arcs is polygonal it gives,
+under the general position hypotheses stated there, congruences modulo~$2$
+at every chord that cuts off such a sub-arc; it says nothing about a curve
+without polygonal sub-arcs, and by the discussion there (``The parities
+exclude no class of bad points'') these congruences exclude no kind of bad
+point.

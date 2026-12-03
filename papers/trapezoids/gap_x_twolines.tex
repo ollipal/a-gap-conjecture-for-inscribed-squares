@@ -1,0 +1,29 @@
+% gap_x_twolines.tex -- Appendix A: the proof of Lemma loc:twolines (Section 4). The other
+% proofs that stood here (general position, the odd count) are in paper K (papers/oddcount).
+\subsection{The lemma on two lines: proof}\label{el:twolines-proof}
+
+\begin{proof}[Proof of Lemma~\ref{loc:twolines}]
+Suppose $f=(a,a,a,b,e,e)$ with $a\ge b$. Here $b=|x_1-x_4|>0$ unless all
+sides vanish, so $a>0$ and consecutive points are distinct. Let $v$ be the
+common vertex.
+
+\emph{All four on one line} (in particular if the two sides are collinear):
+they are met in order along the line, so $b=3a>a$.
+
+\emph{Three on one side.} Say $x_1,x_2,x_3$ on the first side. Then
+$|x_1-x_3|=2a$, and the equal diagonals give $|x_2-x_4|=2a=|x_2-x_3|+|x_3-x_4|$.
+So $x_3$ lies on the segment $x_2x_4$, and $x_4$ lies on the line of the first
+side: the previous case. The case of three points on the second side is the
+same with the order reversed, which does not change the form of $f$.
+
+\emph{Two and two.} Let $x_2,x_1$ be at distances $p$ and $p+a$ from $v$ on the
+first side, $x_3,x_4$ at distances $q$ and $q+a$ on the second, and let
+$\theta\in(0,\pi)$ be the angle between the two sides at $v$ (the case
+$\theta=\pi$ is the first one). Then
+\[
+|x_1-x_3|^2-|x_2-x_4|^2=2a\,(p-q)(1+\cos\theta),
+\]
+so equal diagonals force $p=q$. Then $a=|x_2-x_3|=2p\sin(\theta/2)$ and
+$b=|x_1-x_4|=2(p+a)\sin(\theta/2)=a\bigl(1+2\sin(\theta/2)\bigr)>a$.
+\end{proof}
+

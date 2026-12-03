@@ -1,5 +1,5 @@
 //! Certified counts of special trapezoids on the bridges of first exit, for the hypothesis of
-//! Theorem nb:U of the gap draft (paper/gap_nobottle.tex), replacing the floating-point scan of
+//! Theorem nb:U of the gap draft (papers/trapezoids/gap_nobottle.tex), replacing the floating-point scan of
 //! bin/bottleneck.rs (results/bottleneck/scan_all.txt).  The exact machinery (rational
 //! arithmetic, elimination to one polynomial of degree <= 6, Sturm sequences) is copied
 //! unchanged from bin/lawcheck.rs; see the header there, reproduced below, for what is exact

@@ -1,0 +1,12 @@
+% gap_prelim_trivial.tex -- Lemma cls:trivial (moved from gap_m03_reduction.tex)
+\begin{lemma}\label{cls:trivial}
+For all $a\ne b$ in $J$, $\reach(a,b)\ge|a-b|$. Hence every inscribed square of
+side at least $\rho$ is non-local, and if $S\ge\rho$ then $S\ge \gE$.
+\end{lemma}
+
+\begin{proof}
+The point $b$ belongs to both arcs from $a$ to $b$, so the largest distance from
+$a$ on either arc is at least $|a-b|$. If a square has side $s\ge\rho$, two
+neighbouring corners $a,b$ satisfy $\reach(a,b)\ge s\ge\rho$. The last statement
+holds because $\gE\le\rho$ (Lemma~\ref{lem:basic}(2)).
+\end{proof}

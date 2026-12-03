@@ -1,0 +1,75 @@
+Hand derivations of the three validation values of gapmid that paper C (gap_c8_comp.tex,
+paragraph "Validation") calls "hand computations ... not proved in this paper".
+
+Definition.  J a simple closed polygon, rho its inradius.  For a != b on J let m = (a+b)/2 and,
+for each of the two arcs T of J from a to b, reach(T) = max_{x in T} |x - m|.  A pair qualifies
+if both arcs leave the OPEN disc B(m, rho), i.e. reach(T) >= rho for both arcs.
+G = g_mid = inf |a - b| over qualifying pairs.
+
+Two facts used throughout.
+ (F1) reach over a polygonal arc is the maximum of |x - m| over its end points a, b and its
+      corners (|x - m| is convex along each segment).  |a - m| = |b - m| = |a-b|/2.
+ (F2) G <= 2 rho for every J: J surrounds a disc of radius rho, so its diameter is >= 2 rho;
+      |a - b| is continuous on the connected set of pairs and is 0 at a = b, so some pair has
+      |a - b| = 2 rho exactly, and it qualifies since a lies on both arcs and |a - m| = rho.
+ (F3) Lemma (two sides at a common corner V with interior angle theta < pi as a segment angle,
+      i.e. the angle between the rays V->a and V->b is theta in (0, pi)).  Put V = 0,
+      a = x u, b = y w, |u| = |w| = 1, u.w = c = cos theta, x, y > 0.  Then
+          |a - b|^2 / |a + b|^2 = (x^2 + y^2 - 2xyc) / (x^2 + y^2 + 2xyc)
+                                = (1 - 2kc) / (1 + 2kc),   k = xy/(x^2 + y^2) in (0, 1/2],
+      with k = 1/2 iff x = y.  For c >= 0 this is decreasing in k, so it is >= (1-c)/(1+c)
+      = tan^2(theta/2), with equality iff x = y.  The arc a, V, b has, by (F1),
+      reach = max(|a-b|/2, |V - m|) = max(|a-b|, |a+b|)/2.  Hence if that arc leaves B(m, rho)
+      then |a - b| >= 2 rho or |a + b| >= 2 rho, and in both cases
+          |a - b| >= 2 rho * min(1, tan(theta/2)).
+      For theta = pi/2 (c = 0): |a - b| = |a + b| for ALL x, y (V is on the circle with diameter
+      ab), so the arc has reach exactly |a-b|/2 and qualifies only if |a - b| >= 2 rho.
+ (F4) Two points on ONE side: one arc is the segment ab, reach |a-b|/2; qualifies only if
+      |a - b| >= 2 rho.
+
+1. Right triangle 3-4-5, vertices O = (0,0), A = (4,0), B = (0,3).  G = 2/3.
+   rho = area / semiperimeter = 6/6 = 1.  Angles: at O pi/2; at A alpha with tan alpha = 3/4,
+   cos alpha = 4/5, tan(alpha/2) = (1 - 4/5)/(3/5) = 1/3; at B beta with cos beta = 3/5,
+   tan(beta/2) = (1 - 3/5)/(4/5) = 1/2.
+   Lower bound.  Any two points lie on one side (F4: |a-b| >= 2) or on two sides, which meet at
+   a vertex V; one arc is a, V, b, so by (F3) a qualifying pair has
+   |a - b| >= 2 min(1, tan(theta_V/2)) >= 2 * 1/3 = 2/3  (theta_V = alpha is the worst vertex;
+   at O the bound is 2, at B it is 1).  So G >= 2/3.
+   Upper bound.  Equality in (F3) at V = A needs x = y and |a + b| = 2 (|m - A| = 1), i.e.
+   x = y = 1/cos(alpha/2) = sqrt(10)/3 = 1.054..., which is less than both side lengths 4 and 5,
+   so a = A + x(-1, 0), b = A + x(-4, 3)/5 lie on the sides.  Then |a - b| = 2 tan(alpha/2) = 2/3,
+   m = A + (-3, 1)/sqrt(10), |A - m| = 1 = rho (the arc a, A, b reaches the circle: it leaves the
+   OPEN disc), and the other arc a, O, B, b contains O with |O - m|^2 = (4 - 3/sqrt10)^2 + 1/10
+   > 9 > 1.  So the pair qualifies and G <= 2/3.   G = 2/3 exactly.
+   (refcheck does not apply: its sides are axis-parallel only.)
+
+2. Square of side 2, [0,2]^2.  G = 2.
+   rho = 1.  Two points on one side: (F4) |a-b| >= 2 needed.  On two adjacent sides (theta =
+   pi/2): (F3) the arc through the common corner has reach exactly |a-b|/2, so |a-b| >= 2
+   needed.  On opposite sides: |a - b| >= 2 always.  So G >= 2, and G <= 2 rho = 2 by (F2)
+   (explicit: a = (1,0), b = (1,2), m = (1,1), both arcs contain a corner at distance sqrt2 >= 1).
+   G = 2 exactly.  Confirmed by refcheck (2 x 2 block, G^2 = 4 exactly, validation case).
+
+3. Dumbbell 0,0;4,0;4,3/2;6,3/2;6,0;10,0;10,4;6,4;6,5/2;4,5/2;4,4;0,4  (two 4 x 4 rooms joined
+   by the corridor [4,6] x [3/2,5/2] of width 1).  rho = 2, G = 1.
+   rho: the disc of radius 2 centred (2,2) lies in the left room; no disc of radius > 2 fits
+   since the polygon lies in the strip 0 <= y <= 4.  So rho = 2.
+   Edges e0 (0,0)-(4,0), e1 (4,0)-(4,3/2), e2 (4,3/2)-(6,3/2), e3 (6,3/2)-(6,0), e4 (6,0)-(10,0),
+   e5 (10,0)-(10,4), e6 (10,4)-(6,4), e7 (6,4)-(6,5/2), e8 (6,5/2)-(4,5/2), e9 (4,5/2)-(4,4),
+   e10 (4,4)-(0,4), e11 (0,4)-(0,0).  Every two NON-adjacent edges are at distance >= 1: the
+   nearest such pairs are e2-e8 (the corridor walls, distance 1), e1-e9, e3-e7 (collinear,
+   endpoints (4,3/2),(4,5/2) resp. (6,3/2),(6,5/2): distance 1), e2-e7, e2-e9, e8-e1, e8-e3
+   (distance 1 at those endpoints), e0-e2, e4-e2 and e6-e8, e10-e8 (distance 3/2), e1-e3, e7-e9
+   (distance 2); all remaining pairs are farther apart (>= 2).  So a pair with |a - b| < 1 lies
+   on one edge or on two adjacent edges; all corners are right angles (convex or reflex, the two
+   edges at a corner are perpendicular segments), so by (F3)/(F4) the arc through the corner
+   (or the segment) has reach |a-b|/2 < 1/2 < rho: no such pair qualifies.  G >= 1.
+   Upper bound: a = (5, 3/2), b = (5, 5/2), m = (5, 2), |a - b| = 1.  One arc runs round the right
+   room and contains (10,0), |(10,0) - m|^2 = 29 >= 4; the other runs round the left room and
+   contains (0,0), |(0,0) - m|^2 = 29 >= 4.  It qualifies: G <= 1.   G = 1 exactly.
+   Confirmed by refcheck on the copy scaled by 2 (integer corners; rho^2 = 16 (upper end within
+   1e-15), G^2 = 4 exactly, validation case "dumbbell x2").
+
+Remark (general form of the argument, rectilinear polygons).  For a polygon all of whose
+corners are right angles, (F3)/(F4) give G >= min(2 rho, delta), delta = least distance between
+two non-adjacent edges; refcheck uses exactly this to skip pairs of adjacent edges.

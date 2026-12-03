@@ -1,0 +1,7 @@
+validation: midsearch float evaluator (FLOAT, proposals only) against exact answers
+validation: 3-4-5 triangle: expected rho 1 g_mid 0.666667 S NaN (tol 1e-4 on g_mid), got rho 1.000000 g_mid 0.666708 S 1.714286: PASS
+validation: 2x2 square: expected rho 1 g_mid 2.000000 S 2 (tol 1e-4 on g_mid), got rho 1.000000 g_mid 2.000000 S 2.000000: PASS
+validation: dumbbell: expected rho 2 g_mid 1.000000 S NaN (tol 1e-4 on g_mid), got rho 2.000000 g_mid 1.000000 S 4.000000: PASS
+validation: paper g (disc at a) of 3-4-5 triangle: expected 0.6 (gapx), got 0.600000: PASS
+validation: NEGATIVE bow-tie refused by exact qualification: PASS
+EVAL	results/midsearch/run2/sup3_2.poly	n 32	S 1.392337	rho 0.984529	g_mid 1.968584	S/g_mid 0.707279	(float, unconfirmed)

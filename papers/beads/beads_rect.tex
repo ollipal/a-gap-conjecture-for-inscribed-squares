@@ -1,0 +1,519 @@
+\section{Rectangles on the arc}\label{sp:Brect}
+
+A rectangle has corners $m+\varrho e^{i(\chi+\alpha_j)}$, $j=0,\dots,3$, with
+$\alpha=(0,\phi,\pi,\pi+\phi)$, where $\phi\in(0,\pi)$ is the angle between
+its diagonals. The angles $\phi$ and $\pi-\phi$ give the same rectangles. Put
+\[
+\phi_s=\min(\phi,\pi-\phi)\in(0,\tfrac\pi2],\qquad
+\kappa=\sin(\phi_s/2),\qquad \mu=\cot(\phi_s/2)\ge1 .
+\]
+The ratio of the long side to the short side is $\mu$, and the ratio of the
+diagonal to the short side is $1/\kappa$; so any two distances between
+corners have ratio at most $1/\kappa$. A square has $\phi_s=\frac\pi2$. The
+cone lemma (Lemma~\ref{sp:Bcone}) and its proof hold for rectangles, since
+three corners of a rectangle contain two perpendicular chords; hence so do
+Lemma~\ref{sp:Bout} and its proof. The British flag identity
+(\ref{sp:Bflag}) holds for every rectangle. A rectangle always has four
+distinct corners. The decimal constants of this section and of
+Section~\ref{sp:Bcoil} that are not read from the result files of
+Section~\ref{sp:data-beads} are checked in interval arithmetic in
+\file{beads/refbeadconst2.txt}.
+
+\begin{thmR}\label{sp:BR}
+There is $n_0$ such that $\gamma_{n_0}$ contains no four points that are the
+corners of a rectangle whose diagonals meet at an angle $\phi$ with
+$|\phi-\frac\pi2|\le0.55$.
+\end{thmR}
+
+The proof gives no value of $n_0$. It is organised as the proof of
+Theorem~\ref{sp:Bd}: reduction to one bead, the outer zone (a certified
+computation), the thin zone (exact identities), and the hairpin. Only the
+hairpin depends on the number of turns. In this section $\phi_s\ge\pi/8$
+throughout, and \emph{the interval} means $|\phi-\frac\pi2|\le0.55$, that is
+$\phi_s\in[\frac\pi2-0.55,\frac\pi2]$.
+
+\subsection{Reduction to one bead}
+
+\begin{lemma}\label{sp:Brdisc}
+Let four points of $\gamma$ be the corners of a rectangle with
+$\phi_s\ge\pi/8$. Then all corners that lie in cores lie in one core $K_n$,
+there are at least two of them, and all four corners lie in the disc
+$B\big(c_n,\sqrt2(1+2/\kappa)R_n\big)$. If $\phi$ is in the interval, this
+disc has radius less than $7.21R_n$, and the part of $\gamma$ in it is
+contained in the images of the arms of bead $n$ with $p>-0.95$ and of its
+cap.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{sp:Bout} for rectangles, at least two corners are in cores.
+Suppose two of them, $P_i\in K_i$ and $P_j\in K_j$, lie in cores $i<j$. As in
+the proof of Lemma~\ref{sp:Bdisc}, $D_0:=|P_i-P_j|\in[196.9R_i,203R_i]$.
+All distances between corners lie in $[\kappa D_0,D_0/\kappa]$, and
+$\kappa\ge\sin(\pi/16)>0.19509$, so they lie in $[38.4R_i,1041R_i]$. A third
+core corner in $K_i$ or $K_j$ would be within $2\sqrt2R_i$ of $P_i$ or
+$P_j$; one in $K_m$, $m>i$, $m\ne j$, within $0.41R_i$ of $P_j$; one in $K_m$,
+$m<i$, at distance at least $196900R_i$ from $P_i$. All three are impossible.
+So the other two corners are in $\mathrm{Out}$, within $1041R_i$ of $P_i$,
+hence within $1043R_i$ of $c_i$. In that disc every point of $\gamma$ is
+within $8.11R_i$ of the line $x+\mathbb Ru$ (bead $i-1$, if any, begins
+$110\,000R_i$ from $x$). Write $P_j-P_i=-D'u+ev$ with $D'\ge196.8R_i$ and
+$|e|\le2.83R_i$; also $|y(P_i)|\le1.42R_i$. If $P_iP_j$ is a side, the
+adjacent side has length $\tau|P_j-P_i|$ with
+$\tau\ge\tan(\phi_s/2)\ge\tan(\pi/16)>0.1989$, and the other two corners
+have $|y|\ge\tau D'-4.25R_i>34.8R_i$. If $P_iP_j$ is a diagonal, the other
+two corners are the images of $P_i,P_j$ under the rotation by $\phi$ or by
+$-\phi$ about the midpoint $M$, that is $M\pm\frac12e^{\pm i\phi}(D'u-ev)$, and
+$|y(M)|\le2.84R_i$; so they have $|y|\ge
+\frac{D'}2\sin\phi_s-\frac{|e|}2-|y(M)|\ge\frac{D'}2\sin\phi_s-1.42R_i-2.84R_i
+>33.3R_i$, as $\sin\phi=\sin\phi_s\ge\sin(\pi/8)>
+0.3826$. Both contradict $|y|\le8.11R_i$.
+
+Hence all core corners lie in one core $K_n$, and there are at least two.
+They are at most $2\sqrt2R_n$ apart, so every distance between corners is
+at most $2\sqrt2R_n/\kappa$, and every corner lies within
+$\sqrt2(1+2/\kappa)R_n$ of $c_n$. For $\phi$ in the interval, $\sqrt2(1+2/\kappa)\le7.2040$ and
+$r(-0.95)\ge7.2561$ (certified in \file{beads/refbeadrect.txt} and again in
+\file{beads/refbeadconst2.txt}). In the disc $B(c_n,7.21R_n)$ the arc has no point of the
+legs, S-bends or segments ($|z-c_n|\ge8.1R_n$ there) and no point of another
+bead, and an arm point $c_n\pm R_nr(p)e^{ip}$ in it has $p>-0.95$, since $r$ is
+decreasing.
+\end{proof}
+
+The reduction needs $\sqrt2(1+2/\kappa)<r(-0.95)$. For the interval used
+here the comparison is certified. With these explicit arms the comparison
+holds for $|\phi-\frac\pi2|$ up to about $0.56$ and fails beyond (floating
+point, unconfirmed: it needs $\kappa>0.48416$, that is $\phi_s>1.01080$).
+
+So it remains to consider one model bead $M_T$ and rectangles with all
+corners on the arms with $p\ge-0.95$ or on the cap, that is, on the part of
+$M_T$ in the disc $|z|\le r(-0.95)$. Let $z_0$ be a corner of largest height
+$h_0$. Let $h_F'$ be the certified upper bound of $h(3.002)$ used in
+\file{beads/refbeadrect.txt} (it is below $3.927\cdot10^{-8}$; all that is
+used is $2h_F'<0.01$), and
+\[
+E_0'=\{A(p),B(p):-0.95\le p\le3.002\},\qquad F'=\{z:0\le h(z)\le h_F'\}.
+\]
+All corners lie in $E_0'\cup F'$ (the arm points with $p>3.002$ and the cap
+lie in $F'$, by (C2), (C3)).
+
+\subsection{The outer zone}
+
+\begin{lemma}\label{sp:Brouter}
+Let $\phi_s\ge\pi/8$. There is no rectangle of shape $\phi$ with corners on
+the arms with $p\ge-0.95$ and on the cap of $M_T$ whose largest height is at
+least $0.01$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{sp:Bouter}: the cap has height below $0.01$,
+so $z_0$ is on an arm, and by symmetry $z_0=A(p_a)$ with $p_a\ge-0.95$ and
+$h(p_a)\ge0.01$. If the three other corners were in $F'$, (\ref{sp:Bflag})
+would give $h_0\le2h_F'<0.01$. So another corner $b$ is $A(p_b)$ or
+$B(p_b)$ with $p_a\le p_b\le3.002$; it is adjacent or opposite to $z_0$, and
+the two remaining corners lie in $E_0'\cup F'$ with height at most $h_0$. The
+computation of Section~\ref{sp:data-beads} certifies that no such rectangle
+exists, for every $\phi_s\in[\frac\pi2-1.1782,\frac\pi2]$, an interval that
+contains $[\pi/8,\pi/2]$.
+\end{proof}
+
+What the computation proves is exactly this (for the interval in
+\file{beads/refbeadrect.txt}, for $\phi_s\in[\frac\pi2-1.1782,\frac\pi2]$
+in \file{beads/refbeadrect_wide.txt}): \emph{for every $\phi_s$ in the interval of the run there
+is no rectangle of shape $\phi_s$ with corners $a,b,Q_1,Q_2$ such that
+$a=A(p_a)$, $p_a\ge-0.95$, $h(a)\ge0.01$; $b=A(p_b)$ or $B(p_b)$ with
+$p_a\le p_b\le3.002$; $ab$ is a side (short or long, with the other two
+corners on either side of it) or a diagonal (with the other diagonal turned
+by $+\phi$ or by $-\phi$); and $Q_1,Q_2\in E_0'\cup F'$ with $h(Q_k)\le
+h(a)$.} The angle $\phi$ is a third variable of the branch and bound. All
+boxes are discarded and none is undecided.
+
+\subsection{The thin zone}
+
+We first state the argument for a general coil. Let $h$ be $C^1$ on
+$[p_s,\infty)$ with $h>0$ and $h'<0$, $L=-\ln h$ and $\ell=-h'/h=L'$. The
+arm is $A(p)=r(p)e^{ip}$, $r=\sqrt{1+h}$. A \emph{single coil} is the arm
+$A$, and then we put $\Delta=2\pi$; a \emph{double coil} is $A$ and $B=-A$,
+and then $\Delta=\pi$. So $\Delta$ is the step of the parameter from one
+strand to the next along a ray from the centre: the point of polar angle
+$\theta$ on the strand $i$ steps further in is the coil point of parameter
+$\theta+i\Delta$ (on $B$ if $\Delta=\pi$ and $i$ is odd). The \emph{outermost
+corner} of a rectangle with corners on a coil is a corner of largest
+height. The bead of Section~\ref{sp:beads} is a double coil with
+$h=\exp(-8\sinh(p/2))$.
+
+\begin{lemma}\label{sp:Brdich}
+Let the corners of a rectangle have heights $h_j=|z_j|^2-1$ in $[0,h_0]$,
+$h_0$ the largest, and let $\nu:=h_0/(4\kappa)<\frac12$ and
+$\vartheta:=2\arcsin\big(\nu/(1-\nu)\big)$. Write the corners as
+$m+\varrho e^{i(\chi+\alpha_j)}$. Then $\varrho|m|\le\nu$ and
+$|m|^2+\varrho^2\ge1$, and:
+\begin{itemize}
+\item Case N ($|m|\le\varrho$): the polar angle of each corner differs from
+$\chi+\alpha_j$ by at most $\vartheta/2$; so the polar angles of adjacent
+corners differ by $\phi_s$ or $\pi-\phi_s$ up to $\vartheta$.
+\item Case S ($|m|>\varrho$): the polar angles of any two corners differ by
+at most $\vartheta$, and the diameter is at most $h_0/(2\kappa\sqrt{1-\nu})$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+With $\gamma'$ the angle of $m$ relative to $\chi$,
+$|z_j|^2=|m|^2+\varrho^2+2\varrho|m|\cos(\gamma'-\alpha_j)$. The range of
+the four heights is $4\varrho|m|\max(|\cos\gamma'|,|\cos(\gamma'-\phi)|)$,
+and the minimum over $\gamma'$ of this maximum is
+$\min(\sin\frac\phi2,\cos\frac\phi2)=\kappa$: the two functions cross only
+where both equal $\cos\frac\phi2$ or $\sin\frac\phi2$, and where one of them
+has a local minimum it vanishes and the other is larger. The range is at
+most $h_0$, so $\varrho|m|\le\nu$; the mean of the $|z_j|^2$ is
+$|m|^2+\varrho^2\ge1$. In Case N, $|m|^2\le\nu$, so $\varrho^2\ge1-\nu$ and
+$|m|/\varrho=\varrho|m|/\varrho^2\le\nu/(1-\nu)$; the polar angle of
+$m+\varrho e^{i\alpha}$ differs from $\alpha$ by at most
+$\arcsin(|m|/\varrho)$. Case S is the same with the roles exchanged, and the
+diameter is $2\varrho\le2\nu/\sqrt{1-\nu}$.
+\end{proof}
+
+For squares and $h_0\le0.01$ this gives $\vartheta\le0.0071$, as in
+Section~\ref{sp:B-one}.
+
+\begin{thmT}\label{sp:BT}
+Let $h$ be as above, fix a shape $\phi_s$, and let $X_*>0$ with
+$\nu_*:=X_*/(4\kappa)<\frac12$, $\vartheta:=2\arcsin(\nu_*/(1-\nu_*))$ and
+$\vartheta<\phi_s$. Let $h(p_*)=X_*$. Suppose that for all $p\ge p_*$, with
+$h=h(p)$:
+\begin{itemize}
+\item[(Q)] $h(p+\phi_s-\vartheta)<h/2$;
+\item[(S)] $\vartheta+\arctan\big(\sup_{q\ge p_*}\ell(q)h(q)/2\big)<\pi/2$;
+\item[(L*)] $w_*(p)>0$ and $h(p)-h(p+w_*(p))\ge h_{\rm next}(p)$, where
+$h_{\rm next}(p):=h(p+\Delta-\vartheta)$ and
+\[
+w_*(p):=\frac{(h-h_{\rm next}(p))/\mu-\sqrt{1+h}\,h_{\rm next}(p)}{2(1+h)} .
+\]
+\end{itemize}
+Then no rectangle of shape $\phi_s$ whose corners lie on the arms or on the
+unit circle, not all four on the circle, has its largest height
+$h_0\le X_*$.
+\end{thmT}
+
+\begin{proof}
+All corners have $0\le h\le h_0$, and $h_0>0$. Lemma~\ref{sp:Brdich} applies
+with $\vartheta(h_0)\le\vartheta$. The corner $z_0$ is on an arm at a
+parameter $p_0\ge p_*$, and a corner of height in $(0,h_0]$ is on an arm at a
+parameter at least $p_0$. By (\ref{sp:Bflag}) and $h_2\ge0$ a corner $c$
+adjacent to $z_0$ has $h(c)\ge h_0/2>0$. The points $A(p)$ and $B(p)$ have
+polar angles $p$ and $p+\pi$.
+
+\emph{Case N.} The polar angles of $z_0$ and $c$ differ by $\phi_s$ or
+$\pi-\phi_s$ up to $\vartheta$, so their parameters differ by a number
+within $\vartheta$ of $\pm\phi_s+n\pi$. The difference is non-negative, and
+since $\vartheta<\phi_s\le\frac\pi2$ the smallest such numbers are
+$\phi_s-\vartheta$ and $\pi-\phi_s-\vartheta\ge\phi_s-\vartheta$. So
+$h(c)\le h(p_0+\phi_s-\vartheta)<h_0/2$ by (Q). Contradiction.
+
+\emph{Case S.} (i) $c=:z_1$ has parameter $p_0+w$ with $0\le w<\phi_s-
+\vartheta\le\frac\pi2-\vartheta$ by (Q), and $w$ is within $\vartheta$ of a
+multiple of $\pi$ (of $2\pi$ for a single coil). So $0<w\le\vartheta$, on
+the arm of $z_0$. (ii) Let $Q_0$ be the other corner adjacent to $z_0$, and
+$Q_1$ the other one adjacent to $z_1$. If $Q_0$ is on an arm, its parameter
+$q\ge p_0$ is within $\vartheta$ of $p_0$ modulo $\Delta$ (Case~S of
+Lemma~\ref{sp:Brdich}); so either
+$q\in[p_0,p_0+\vartheta]$ on the arm of $z_0$, or $q\ge p_0+\Delta-\vartheta$. The
+first is impossible: the tangent direction of an arm at the parameter $p$ is
+$p+\frac\pi2+\arctan\big(\ell h/(2(1+h))\big)$ up to orientation, so over
+$[p_0,p_0+\vartheta]$ it varies by less than $\pi/2$ by (S), and the cone
+lemma excludes the three corners $z_0,z_1,Q_0$ on that piece. So
+$h(Q_0)\le h_{\rm next}(p_0)$, also if $Q_0$ is on the circle.
+(iii) By (\ref{sp:Bflag}) in the order $Q_0,z_0,z_1,Q_1$:
+$\mathrm{Drop}:=h_0-h_1=h(Q_0)-h(Q_1)\le h_{\rm next}(p_0)$.
+(iv) With $r_k=\sqrt{1+h_k}$, the side $z_0Q_0$ has length
+$s'\ge r_0-|Q_0|\ge(h_0-h_{\rm next}(p_0))/(2r_0)$; the side $z_0z_1$ has
+length $s=s'/\tau$ with $\tau\in\{\tan\frac{\phi_s}2,\cot\frac{\phi_s}2\}$,
+so $s\ge s'/\mu$; and $s<r_0w+(r_0-r_1)\le r_0w+\mathrm{Drop}/2$. Hence
+$w>w_*(p_0)$. (v) $\mathrm{Drop}=h(p_0)-h(p_0+w)>h(p_0)-h(p_0+w_*(p_0))\ge
+h_{\rm next}(p_0)\ge\mathrm{Drop}$ by (L*). Contradiction.
+\end{proof}
+
+The shape enters only through $\vartheta$ (which grows like $1/\kappa$),
+through $\phi_s$ in (Q), and through $\mu$ in (L*). The hypotheses are
+conditions for all $p\ge p_*$; the following form needs one evaluation.
+
+\begin{proposition}\label{sp:Bone}
+In the setting of Theorem~\ref{sp:BT}, let $L$ be convex on $[p_{\rm lo},\infty)$, $p_{\rm lo}\ge p_s$,
+$X:=h(p_{\rm lo})\ge X_*$, $\ell h$ non-increasing there, and, for some
+$\omega\ge\vartheta$ with $\omega<\Delta$, let
+$M(p):=L(p+\Delta-\omega)-2L(p)+\ln\ell(p)$ be
+non-decreasing on $[p_{\rm lo},\infty)$. Suppose
+\begin{itemize}
+\item[(Q$'$)] $\ell(p_{\rm lo})(\phi_s-\vartheta)>\ln2$;
+\item[(S$'$)] $\vartheta+\arctan\big(\ell(p_{\rm lo})X/2\big)<\pi/2$;
+\item[(L$'$)] with $\rho:=\exp\big(-(L(p_{\rm lo}+\Delta-\omega)-L(p_{\rm lo}))\big)$,
+\[
+c_w:=\frac{(1-\rho)/\mu-\sqrt{1+X}\,\rho}{2(1+X)}>0
+\]
+and $u:=\ell(p_{\rm lo})X<2$:
+\[
+\ell(p_{\rm lo})\,c_w\,(1-u/2)\exp\big(L(p_{\rm lo}+\Delta-\omega)-2L(p_{\rm lo})\big)>1 .
+\]
+\end{itemize}
+Then (Q), (S) and (L*) hold for all $p\ge p_{\rm lo}$, and (L*) holds even
+with $h_{\rm next}(p):=h(p+\Delta-\omega)$, which is a stronger statement.
+It is enough to verify (Q$'$), (S$'$), (L$'$) with an upper bound of
+$h(p_{\rm lo})$ in place of $X$ and with an upper bound of $\vartheta$, at
+most $\omega$, in place of $\vartheta$.
+\end{proposition}
+
+\begin{proof}
+$\ell$ is non-decreasing. (Q): $L(p+d)-L(p)\ge\ell(p)d\ge\ell(p_{\rm lo})d$.
+(S): $\ell h\le\ell(p_{\rm lo})X$, and $p_*\ge p_{\rm lo}$. (L*): put
+$a=\Delta-\omega$ and $h_{\rm next}=h(p+a)$. By convexity
+$L(p+a)-L(p)$ is non-decreasing, so $h_{\rm next}/h\le\rho$, and
+\[
+\frac{w_*(p)}h\ge\frac{(1-\rho)/\mu-\sqrt{1+h}\,\rho}{2(1+h)}\ge c_w ,
+\]
+because $0<h\le X$: the numerator decreases in $h$ and is positive at
+$h=X$, and $1/(1+h)$ decreases. In particular $w_*>0$. So
+$h(p)-h(p+w_*)\ge h\big(1-e^{-\ell(p)w_*}\big)\ge
+h\big(1-e^{-\ell(p)c_wh}\big)\ge h\,\ell(p)c_wh(1-u/2)$,
+using $\ell(p)c_wh\le u$ (as $c_w\le\frac12$) and $1-e^{-t}\ge t(1-t/2)$.
+This is at least
+$h_{\rm next}=he^{-(L(p+a)-L(p))}$ if $c_w(1-u/2)e^{M(p)}\ge1$, and $M$ is
+non-decreasing. A function $h_{\rm next}$ that is larger makes $w_*$ smaller
+and the required drop larger, so (L*) with $\omega$ implies (L*) with
+$\vartheta$. For the last sentence: $c_w$ and $1-u/2$ decrease as $X$ grows,
+(Q$'$) and (S$'$) become stronger as $\vartheta$ or $X$ grows, and (L$'$)
+does not contain $\vartheta$.
+\end{proof}
+
+\emph{The bead.} Here $\Delta=\pi$, $L=8\sinh(p/2)$ is convex on $[0,\infty)$,
+$\ell h$ is decreasing there, and $M'(p)=\ell(p+a)-2\ell(p)+\frac12
+\tanh\frac p2\ge4\cosh\frac p2\big(\cosh\frac a2-2\big)\ge0$ for
+$a=\pi-\omega$ and $\omega\le0.03$. The files
+\file{beads/refbeadrect.txt} and \file{beads/refbeadrect_wide.txt} certify,
+at $p_{\rm lo}=1.095659790$ with $h(p_{\rm lo})\ge0.01$, the hypotheses
+(Q$'$), (S$'$), (L$'$) with $X_*=0.01$ for all $\phi_s$ in the interval,
+resp.\ for all $\phi_s\in[\frac\pi2-1.1782,\frac\pi2]$, both with
+$\omega=\bar\vartheta$ and with $\omega=\bar\vartheta+0.13X$
+(Table~\ref{sp:tab-rthin}). Here $X$ is the certified upper bound of
+$h(p_{\rm lo})$ used by the program, and $\bar\vartheta$ is its upper bound
+for $\vartheta$ over the whole interval of shapes, computed with $X$ in
+place of $X_*$: $\bar\vartheta\le0.010788$ for the interval and
+$\bar\vartheta\le0.028686$ for the wider one. The program takes $\phi_s$,
+$\kappa$ and $\mu$ as intervals, so the evaluation holds for every shape in
+the interval of the run; $\bar\vartheta$ stands for $\vartheta$ in (Q$'$) and
+(S$'$), which is allowed by the last sentence of
+Proposition~\ref{sp:Bone}.
+
+\begin{lemma}\label{sp:Brthin}
+Let $\phi_s\ge\pi/8$ and $T\ge1$. No rectangle of shape $\phi_s$ with
+corners on the arms and the cap of $M_T$ and largest height $h_0\le0.01$
+exists, except possibly one of Case~S with $h_0\le2h_+$ and a corner on the
+cap.
+\end{lemma}
+
+\begin{proof}
+All corners have $0<h\le h_0$. Let $\vartheta_0$ be the number
+$\vartheta$ of Lemma~\ref{sp:Brdich} for this rectangle, and let
+$\bar\vartheta\le0.028686$, $X\ge0.01$ and $\omega:=\bar\vartheta+0.13X\le
+0.029986$ be the numbers of the wider run above; so
+$\vartheta_0\le\bar\vartheta$, since $\vartheta_0$ increases with $h_0\le X$
+and decreases as $\kappa$ grows. By Proposition~\ref{sp:Bone}, for the shape $\phi_s$ and $X_*=0.01$ the
+conditions (Q), (S) and (L*) hold for all $p\ge p_{\rm lo}$, and (L*) holds
+also with $h_{\rm next}(p)=h(p+\pi-\omega)$. Every point of an arm
+with $h\le h_0$ has parameter at least $p_0\ge p_{\rm lo}$, where
+$h(p_0)=h_0$. Let $c$ be a corner
+adjacent to $z_0$ with $h(c)\ge h_0/2$.
+
+\emph{Case N.} If $z_0$ and $c$ are on arms, the argument of Case~N in
+Theorem~\ref{sp:BT} applies. Otherwise $z_0$ or $c$ is on the cap, and then
+every corner has $h\le2h_+$. By the proof of Lemma~\ref{sp:BN}(b) all points
+of the bead with $h\le2h_+$ have polar angles in $[-0.16,\pi+0.001]$ modulo
+$2\pi$, an arc of length $\pi+0.161$. The four corners lie within
+$\vartheta_0/2$ of four directions with consecutive gaps $\phi$, $\pi-\phi$,
+$\phi$, $\pi-\phi$, so every gap between consecutive corners is at most
+$\pi-\phi_s+\vartheta_0$, and one of them is at least $\pi-0.161$. This
+needs $\phi_s\le0.161+\vartheta_0\le0.19$, which is false, as $\pi/8>0.39$.
+
+\emph{Case S with $h_0>2h_+$ or no corner on the cap.} Then $z_0$ and $z_1:=c$
+are on arms (a corner on the cap forces $h_0>2h_+$, and the cap has
+$h\le h_+<h_0/2$), and step (i) of the proof of Theorem~\ref{sp:BT} puts
+$z_1$ at $p_0+w$, $0<w\le\vartheta_0$, on the arm of $z_0$. Put
+$\omega_0:=\vartheta_0+0.13h_0\le\omega$. We claim
+$h(Q_0)\le h(p_0+\pi-\omega)$. If $Q_0$ is on an arm,
+this is step (ii) of that proof. If $Q_0$ is on the cap (then $h_0>2h_+$):
+the cap lies in the sector of angles $[\pi,\pi+0.26h_+]$ (proof of
+Lemma~\ref{sp:BD}(ii)) and $0.26h_+<0.13h_0$, so $z_0$ is at the angle
+$\pi$ up to $\omega_0$, $p_0$ is congruent to $\pi$ (on $A$) or to $0$ (on
+$B$) modulo $2\pi$ up to $\omega_0$, and $p_0<p_e$. Suppose
+$p_0\ge p_e-\omega_0$. As $(\ln\ell)'\le\frac12$ and $\omega_0\le0.03$,
+$\ell(p_e)\le e^{\omega_0/2}\ell(p_0)\le1.016\,\ell(p_0)$. The ratio
+$\vartheta(h)/h$ is increasing in $h$ (as $\nu\mapsto\arcsin(\nu/(1-\nu))$
+is convex and vanishes at $0$), so $\vartheta_0/h_0\le\bar\vartheta/0.01$;
+and $\ell(p_0)h_0\le0.04616$. As $\ell$ is increasing, $L(p_e)-L(p_0)\le
+\ell(p_e)(p_e-p_0)\le\ell(p_e)\omega_0$. So
+\[
+h_0\le h_+e^{\ell(p_e)\omega_0}\le
+h_+\exp\big(1.016\cdot0.04616\cdot(\bar\vartheta/0.01+0.13)\big)\le
+h_+e^{0.141}<2h_+ ,
+\]
+a contradiction. Hence $p_0\le p_e-\pi+\omega_0$, and
+$h(Q_0)\le h_+\le h(p_0+\pi-\omega_0)\le h(p_0+\pi-\omega)$. This proves the
+claim. Steps (iii) to (v) of the proof of Theorem~\ref{sp:BT} with
+$h_{\rm next}(p)=h(p+\pi-\omega)$, for which (L*) holds, give a
+contradiction.
+\end{proof}
+
+\subsection{The hairpin}
+
+\begin{lemma}\label{sp:Brhair}
+There is $T_0$ such that for $T\ge T_0$ no rectangle with
+$\phi_s\in[\pi/8,\pi/2]$, of Case~S, with $h_0\le2h_+$ and corners on $M_T$
+has a corner on the cap.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{sp:Brdich} the diameter is at most $1.0001h_+/\kappa$. As in
+the paragraph before Lemma~\ref{sp:Bhair}, all corners lie on the tip curve
+$U_T$, and in the scaled coordinates $(\xi,\eta)$ the diameter is at most
+$2.1/\kappa\le2.1/\sin(\pi/16)$: the corners stay in a bounded set.
+
+\emph{Rectangles of $U_0$ with a corner on the closed cap.} Four points of
+the graph of a strictly concave function are in convex position in their
+order along the graph, and the slopes of consecutive chords decrease
+strictly; so no two opposite sides of the quadrilateral are parallel, and
+four corners on the closed cap are impossible. Otherwise a corner
+$P=(a,0)$, $a<0$, lies on an open ray, say the lower one. Its neighbours are
+$P+w$ and $P+\tau Jw$ with $\tau\in\{\tan\frac{\phi_s}2,\cot\frac{\phi_s}2\}$,
+$Jw=(-w_2,w_1)$. All points of $U_0$ have $0\le\eta\le1$, so $w_1,w_2\ge0$
+and $w_2+\tau w_1\le1$. The corner $P+\tau Jw$ has $\xi<0$, so it lies on a
+ray: $\tau w_1\in\{0,1\}$. If $\tau w_1=1$ then $w_2=0$ and the rectangle is
+$[a,a+1/\tau]\times[0,1]$; if $w_1=0$ then $P+w=(a,w_2)$ lies on a ray,
+$w_2=1$, and the rectangle is $[a-\tau,a]\times[0,1]$. So the rectangles are
+$[b,b+l]\times[0,1]$, $l\in\{\tan\frac{\phi_s}2,\cot\frac{\phi_s}2\}$,
+$b+l\le0$, and those meeting the closed cap are $S^*_l=[-l,0]\times[0,1]$.
+
+\emph{Compactness.} Suppose there are such rectangles, with shapes
+$\phi_{s,j}\in[\pi/8,\pi/2]$, for a sequence $T_j\to\infty$. Pass to a
+subsequence along which the shapes and the scaled corners converge. If the
+diameters tend to $0$, the cone lemma excludes the rectangles for large $j$,
+as in the proof of Lemma~\ref{sp:Bhair}. Otherwise the limit is a rectangle
+of the limit shape inscribed in $U_0$ with a corner on the closed cap, that
+is some $S^*_l$ with $\tan(\pi/16)\le l\le\cot(\pi/16)$. For large $j$ the
+corners are, in cyclic order, $\zeta_0$ within $0.05l$ of $(-l,1)$, on
+$\beta$; $\zeta_1$ within $0.05l$ of $(0,1)$, on $\beta$ or on the cap;
+$\zeta_2$ within $0.05l$ of $(0,0)$; $\zeta_3$ within $0.05l$ of $(-l,0)$, on
+$\alpha$. This step is not explicit in $T$.
+
+\emph{The identity.} Write $\zeta_0=B(p_e-s_0)$, $\zeta_3=A(p_e+\pi-s_3)$
+and, if $\zeta_1$ is on $\beta$, $\zeta_1=B(p_e-s_1)$; if $\zeta_1$ is on
+the cap put $s_1=0$, since there $h(\zeta_1)\le h_+$. As in the proof of
+Lemma~\ref{sp:Bhair}, $s_0\ge0.94l\epsilon$, $s_1\le0.06l\epsilon$, and
+$s_0,s_3\le1.06l\epsilon\le6\epsilon$. By (\ref{sp:Bflag}),
+\[
+h(\zeta_0)-h(\zeta_1)=h(\zeta_3)-h(\zeta_2)<h(\zeta_3)\le2h_- ,
+\]
+because $\ell(p_e+\pi)s_3\le3\ell(p_e+\pi)h_+\le3\ell(3\pi)h(2\pi)<10^{-36}$.
+On the other side, $h(\zeta_1)\ge h_+$ if $\zeta_1$ is on $\beta$ (a lower
+bound for the factor $h(\zeta_1)$ in
+$h(\zeta_0)-h(\zeta_1)=h(\zeta_1)\,(h(\zeta_0)/h(\zeta_1)-1)$), and
+$s_0-s_1\ge0.88\,l\epsilon$; so, with $\ell(p_e-6\epsilon)\ge0.99\ell(p_e)$ and
+$\epsilon\ge0.49h_+$,
+\[
+h(\zeta_0)-h(\zeta_1)\ge h_+\big(e^{0.99\cdot0.88\,l\,\ell(p_e)\epsilon}-1\big)
+\ge0.4\,l\,\ell(p_e)h_+^2 .
+\]
+So $h(p_e+\pi)>0.2\,l\,\ell(p_e)h(p_e)^2$. With $y=p_e/2=\pi T\ge\pi$ the
+reverse strict inequality reads
+$8[\sinh(y+\frac\pi2)-2\sinh y]+\ln(0.8\,l\cosh y)>0$, which holds since
+$\cosh\frac\pi2>2$ and $0.8\tan(\pi/16)\cosh\pi>1$. So the sequence cannot
+exist, and one $T_0$ serves for the whole range of shapes.
+\end{proof}
+
+\begin{proposition}\label{sp:Bronebead}
+Let $T_0$ be as in Lemma~\ref{sp:Brhair} and $T\ge T_0$. No rectangle with
+$\phi_s\in[\pi/8,\pi/2]$ has all four corners on the arms with $p\ge-0.95$
+and on the cap of $M_T$, that is, on the part of $M_T$ in the disc
+$|z|\le r(-0.95)$.
+\end{proposition}
+
+\begin{proof}
+If the largest height is at least $0.01$, Lemma~\ref{sp:Brouter} applies;
+otherwise Lemmas~\ref{sp:Brthin} and~\ref{sp:Brhair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sp:BR}]
+Let four points of $\gamma_n$ be the corners of a rectangle with $\phi$ in
+the interval. By Lemma~\ref{sp:Brdisc} they lie on one bead $m\ge n$, on the
+images of its arms with $p>-0.95$ and of its cap. Choose $n_0$ with
+$T_{n_0}\ge T_0$; for $n\ge n_0$, Proposition~\ref{sp:Bronebead} excludes the
+rectangle.
+\end{proof}
+
+\subsection{Other shapes}
+
+\begin{remark}[what is proved for other shapes]\label{sp:Brother}
+For $\phi=\pi/3$ and $\phi=3\pi/8$ (and their supplements), which lie in the
+interval, Theorem~\ref{sp:BR} gives $n_0(\phi)$ such that $\gamma_{n_0(\phi)}$
+contains no four points that are the corners of a rectangle of shape $\phi$.
+For $\phi=\pi/4$, $\pi/6$, $\pi/8$ only the one-bead statement is proved:
+for $T\ge T_0(\phi)$, no four points of the arms with $p\ge-0.95$ and of the
+cap of one model bead $M_T$ (that is: of $M_T$ inside the disc
+$|z|\le r(-0.95)$, where $r(-0.95)>7.256$) are the corners of a rectangle of shape $\phi$; the same holds
+for every $\phi_s\in[\pi/8,\pi/2]$ (Proposition~\ref{sp:Bronebead}).
+Rectangles of these three shapes with two corners in the core and a corner
+on the arm with $-1\le p<-0.95$, on a leg or (for $\pi/6$, $\pi/8$) on an
+S-bend are not excluded, so nothing is claimed about $\gamma$ for them: the
+radius $\sqrt2(1+2/\kappa)$ of Lemma~\ref{sp:Brdisc} lies in $[8.80,8.81]$,
+$[12.34,12.35]$ and $[15.91,15.92]$ for $\phi=\pi/4$, $\pi/6$, $\pi/8$, while
+the legs begin at $|z|=r(-1)<8.11$ and the S-bends at $t=10$. The first half of Lemma~\ref{sp:Brdisc} (all core
+corners in one core) holds for these shapes. For $\phi_s<\pi/8$ nothing is
+proved. The numbers $n_0$ and $T_0$ are not explicit.
+\end{remark}
+
+\subsection{Closing the arc}
+
+\begin{remark}[closing the arc]\label{sp:Bclose}
+The companion paper \cite[the corollary in the section on near-square
+rectangles of a square-free curve]{pI} proves: \emph{let $\Gamma$ be a Jordan
+curve that is $C^1$ with non-vanishing derivative off a point $x$ and has no
+inscribed square; if there are $\eta_0>0$ and $\delta_0>0$ such that for no
+$\theta$ with $|\theta-\frac\pi2|\le\delta_0$ does $\Gamma$ inscribe a
+rectangle with diagonal angle $\theta$ and all four corners in $D(x,\eta_0)$,
+then there is $\delta>0$ such that $\Gamma$ inscribes no rectangle with
+diagonal angle $\theta$, $|\theta-\frac\pi2|\le\delta$.} The $\delta$ depends
+on the curve, not only on $\delta_0$.
+
+Let $\Gamma$ be the arc $\gamma$ continued through $x$ by a segment
+$\{x-tu:0\le t\le\eta_1\}$ of the axis $x+\mathbb Ru$ and closed by a $C^1$
+arc far away, outside the open disc of radius $\eta_1$ about $x$, so that $\Gamma$ is a Jordan
+curve, $C^1$ with non-vanishing velocity off $x$. Then the second hypothesis
+of that corollary, the one on rectangles near $x$, holds with
+$\delta_0=0.55$ and $\eta_0=\min(\eta_1,290R_{n_0})$, $n_0$ as in
+Theorem~\ref{sp:BR}. Indeed, a rectangle with all corners in $D(x,\eta_0)$
+has its corners on $\gamma_{n_0}$ and on the segment, and
+the proofs of Lemma~\ref{sp:Bout} and Lemma~\ref{sp:Brdisc} extend: the
+segment has direction $u$, which lies in the cone $D$ of
+Lemma~\ref{sp:Bout}, so $\mathrm{Out}$ together with the segment contains no
+three corners of a rectangle; in the reduction the segment lies on the axis,
+so the contradiction ``the other two corners are far from the axis'' is
+unchanged; and the disc of radius $7.21R_n$ about $c_n$ does not meet the
+segment.
+
+But the first hypothesis fails, and the corollary does not apply to
+$\Gamma$: given the theorem of
+Asano and Ike that every rectifiable Jordan curve inscribes a rectangle of
+every shape \cite[Corollary~1.4]{ai-rect}, $\Gamma$ has an inscribed
+rectangle of every shape with $|\phi-\frac\pi2|\le0.55$, in particular an
+inscribed square. To see this, replace the part of $\Gamma$ between a point
+of the string between two beads and a point of the segment by the chord,
+which lies on the axis. The new curve is rectifiable, so for each shape
+$\phi$ it has an inscribed rectangle. As the cut shrinks to $x$, these
+rectangles either keep a diameter bounded below, and then a subsequence
+converges to a rectangle of shape $\phi$ inscribed in $\Gamma$; or they
+shrink to a point $y$. The case $y\ne x$ is impossible, since near $y$ the
+curves are a fixed regular $C^1$ arc (cone lemma). The case $y=x$ is
+impossible for $|\phi-\frac\pi2|\le0.55$, because near $x$ the cut curve
+consists of beads $n\ge n_0$ and pieces of the axis, and
+Theorem~\ref{sp:BR}, extended to the axis as above, excludes all rectangles
+there. For the square alone, Theorem~\ref{sp:Bd} extended to the axis in the
+same way is enough. The square obtained is not near $x$: no rectangle of
+these shapes has all four corners in $D(x,\eta_0)$.
+\end{remark}

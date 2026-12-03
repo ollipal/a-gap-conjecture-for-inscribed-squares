@@ -1,0 +1,166 @@
+Certified barrier examples and positive examples for the methods of papers B and C
+Date 2026-12-02.  New programs: rust/src/bin/barrier.rs, rust/src/bin/gapj.rs (validation blocks
+at the head of every output: barrier 19/19, gapj 13/13 cases PASS, NEGATIVE cases included).
+Existing programs used unchanged: gapmid (G enclosure), gapx (g enclosure), margcert (CERT /
+marginal pairs, --census), bluntloop (blunt loops).  Run everything from code/.
+
+WHAT IS PROVED, AND HOW (all exact rational arithmetic; floating point only proposes pairs)
+ barrier  M1 fails: exact pair with reachm >= rho_hi and 5 d^2 <= 4 rho_lo^2 (so G <= d <= 0.894 rho).
+          Conjecture holds: same pair gives G <= d, and S^2 >= d^2 (S from the complete square list).
+          M2 fails at EVERY sigma in (0, rho]: exact covering of (0, rho_hi^2] (in sigma^2) by
+            corner families (a one-parameter family at a corner, reachm = t sqrt(C) exactly,
+            5 d^2 < 4 reachm^2 along the whole family, the other arc checked by exact quadratic
+            inequalities on 64 pieces) and witness pairs (each covers sigma^2 in (5d^2/4, reachm^2]).
+          M4 fails at EVERY r in (0, rho]: same with reach (endpoint radius), 2 d^2 < reach^2.
+          M5 bad scales: exact pairs with d < tau both of whose arcs have 4F^2 >= 5 tau^2,
+            (E >= rho_hi or E^2 >= 2 tau^2), width^2 >= tau^2 (exact hull width); a chain covers
+            (tau0, (2/sqrt5) rho_hi].
+          general position: no two sides parallel, no right angle (exact); square list from
+            exact::inscribed_squares (COMPLETE = no sliding family).
+ gapj     Corollary J1 (joint theorem, scale form) at a given tau: GOOD = exact branch and bound
+          closed every cell (every pair closer than tau has an arc confined by the midpoint disc
+          (sqrt5/2)tau, an endpoint disc min(sqrt2 tau, rho), or width < tau) -> S >= tau PROVED;
+          BAD = exact pair, neither arc confined; UNDECIDED otherwise.
+ margcert CERTIFIED (no marginal pair, Corollary mid:nomarg applies) / MARGINAL (exact certificate).
+ bluntloop CERTIFIED GRAPH LOOP is exact; NO LOOP ON THE GRID is a DISCRETE statement only (it does
+          not exclude a continuous loop): M7 failure is therefore NOT certified anywhere below.
+          Theorem G' (M7) itself is unrefereed: "M7 applies" means its hypothesis is certified.
+
+Methods: M1 = Theorem mid:B(2) (G > (2/sqrt5) rho); M2 = Corollary mid:scale / mid:B(1) at some
+sigma <= rho; M3 = Theorem mid:N / Corollary mid:nomarg (no marginal pair); M4 = Theorem nb:R /
+Corollary nb:Rgap (g_r >= r/sqrt2 at some r <= rho); M5 = Theorem J, scale form Corollary J1 (some
+good tau >= G); M7 = Theorem G' (blunt graph loop).  F = hypothesis fails (PROVED unless marked),
+A = applies and gives S >= min(sqrt2 rho, G), - = not run.
+
+Decimals below are rounded outward from the enclosures printed in the output files (lower ends down,
+upper ends up); S is the exact value truncated.
+
+EXAMPLES (files <name>.poly, outputs <name>.barrier.txt, .gapmid.txt, .margcert.txt, .gapj.txt;
+blunt/ and blunt2/ hold the bluntloop runs)
+ name              n   gen.pos  rho (PROVED)                 G (PROVED, gapmid)          S (exact, list complete)
+ dart4             4   yes      [1.787058, 1.787077]         [0.528001, 0.528531]        4.151164 (3 squares)
+ spike_dumbbell   15   yes      [10.011092, 10.011193]       [3.897380, 3.901282]        19.906091 (9)
+ common21         21   yes      [10.021703, 10.021804]       [3.897380, 3.901282]        19.906177 (15)
+ common21b        21   yes      [10.011084, 10.011185]       [0.498814, 0.499315]        19.906177 (15)
+ P100 = P(100)    13   yes      [300.881591, 300.884601]     <= 2.348537 (pair); [1.242274, 1.243518] (results/blunt)   31.469394 (1)
+ H100 = H(100)    16   yes      [297.673440, 297.676417]     [13.752356, 13.766123] (results/blunt)                     575.627354 (9)
+ doorway_rec_push_fwd_s3_round6  39  yes  [402.329556, 402.333580]  <= 70.030115 (pair)                        878.828708 (29)
+ exampleA         23   NO (parallel sides, right angles)  [9.999999, 10.000100]  <= 1 (pair)        >= 20 (787 sliding families: lower bound)
+ m4pos12          12   yes      [10.040775, 10.040876]       [7.892732, 7.900633]; g in [7.892732, 7.900633] (gapx)  20.016794 (11)
+ octagon           8   NO (sides 0 and 4 collinear)  [5.930983, 5.931044]  <= 3 (pair)                    11.868222 (5)
+
+MATRIX  (F = fails, A = applies; every "conjecture holds" is PROVED: S^2 >= d^2 >= G^2 exactly)
+ example          M1   M2(all sigma)  M3                M4(all r)  M5 (Cor. J1)                        M7 (bluntloop)          conj.
+ dart4            F    F              F (marginal, iii) F          A: GOOD at tau = 1 > G               no loop on grid (uncert.) holds
+ spike_dumbbell   F    F              A: CERTIFIED      F          A: GOOD at tau = 3.900689 >= G       A (certified loop)      holds
+ common21         F    F              F (marginal, iii) F          F: all tau in (2.000225, 0.894rho) BAD, G > 3.897   A (certified loop)  holds
+ common21b        F    F              F (marginal, iii) F          F: all tau in (0.400045, 0.894rho) BAD, G > 0.4988  no loop on grid (uncert.)  holds
+ P100             F    F              F (marginal, ii)  F          A: GOOD at tau = 5/4 and tau = 10    A (certified loop)      holds
+ H100             F    F              F (marginal, ii)  F          A: GOOD at tau = G_hi = 13.766123    A (certified loop)      holds
+ doorway_rec..    F    F              F (marginal, i)   F          -                                    -                       holds
+ exampleA         F    by hand (note 4.2): bound <= 0.045   -       by hand: <= 0.029  A: GOOD at tau = 1 >= G (gapj, = validation case)  -  holds
+ m4pos12          F    not decided    -                 A: g/rho in [0.78606, 0.78686] >= 1/sqrt2   -   -           holds
+ arm_family_G100  F    F              F (marginal; results/marginal/hubs.out.txt)  F  -           no loop on grid (results/blunt)  holds
+ best_gap_40      F    F              F (marginal; results/marginal/named.out.txt) not decided  -  no loop on grid (results/blunt)  holds
+
+ROWS, quotable sentences
+ M1 (dart4).  The 4-gon 20,0; 1/10,3; 6,1/7; 0,-29/10 (no parallel sides, no right angle) has
+   G in [0.5280, 0.5286] and rho in [1.78705, 1.78708], so G < (2/sqrt5) rho and Theorem mid:B(2)
+   does not apply; its complete list of inscribed squares has 3 squares, the largest of side
+   4.1511 >= G.  [PROVED exact / certified enclosures]
+ M2 (dart4; convex version: thin triangle 0,0;10,-1;10,1 in the validation block).  For the dart,
+   G_sigma < (2/sqrt5) sigma for EVERY sigma in (0, rho]: the corner families at its three sharp
+   corners (apex 17 deg) cover (0, rho] (apex family alone: sigma <= 9.95 > rho), so neither
+   Theorem mid:B(1) nor Corollary mid:scale applies at any radius; the conjecture holds
+   (S >= 4.15 > G).  [PROVED exact]  The same holds for every non-convex example in the matrix
+   marked F under M2 (exact coverings in the .barrier.txt files).
+ M3 barriers (marginal pairs, exact certificates of margcert, in polygons where M2 fails at every
+   radius): (i) doorway: results/pockets2/rec_push_fwd_s3_round6.poly (39-gon, copied as
+   doorway_rec_push_fwd_s3_round6.poly; certificate in results/marginal/library.out.txt);
+   (ii) thin exterior wall: P(100) (results/marginal/hubs.out.txt); (iii) finger: common21b
+   (common21b.margcert.txt), also the dart (wedge).  [PROVED exact]
+ M3 POSITIVE (spike_dumbbell, the example the paper says is missing).  The 15-gon
+   0,0;20,1/7;201/10,8;32,81/10;319/10,1/9;52,-1/5;523/10,20;32,199/10;321/10,12;199/10,121/10;
+   20,20;-1/10,203/10;0,21/2;-7,10;1/10,19/2  (two rooms of inradius about 10 joined by a
+   corridor of width about 3.9 and length 12 > 0.894 rho, and a spike of length 7 and tip angle
+   8.1 deg on the left wall; no parallel sides, no right angle) has G in [3.8973, 3.9013] <
+   (2/sqrt5) rho, G_sigma < (2/sqrt5) sigma for every sigma in (0, rho] (spike family up to
+   sigma = 7.0, corridor pair from sigma = (sqrt5/2) 3.9013 = 4.36), g_r < r/sqrt2 for every
+   r in (0, rho], and NO marginal pair (margcert: CERTIFIED, 249 cells).  So Corollary mid:nomarg
+   proves S >= min(sqrt2 rho, G) for it, and Theorems mid:B, Corollary mid:scale and nb:R/nb:Rgap
+   do not apply at any radius.  (The joint theorem also applies: gapj GOOD at tau = 3.900689 >= G;
+   and the blunt-loop hypothesis is certified.)  S = 19.906 (9 squares, complete).  [PROVED exact]
+ M4 barrier: all non-convex examples marked F (corner families with 2 d^2 < reach^2).  [PROVED]
+ M4 POSITIVE (m4pos12).  The 12-gon 0,0;20,1/7;201/10,6;24,61/10;239/10,1/9;44,-1/5;443/10,201/10;
+   24,199/10;241/10,14;199/10,141/10;20,20;-1/10,2031/100 (dumbbell with a short corridor of width
+   7.9; general position) has g in [7.8927, 7.9007] and rho in [10.0407, 10.0409], so
+   g/rho in [0.78606, 0.78686], inside [1/sqrt2, 2/sqrt5); Corollary nb:Rgap gives S >= g, and
+   indeed S = 20.017 (11 squares, complete).  M1 fails for it (G = g here: gapmid gives the same
+   enclosure).  The 41-gon results/hubproof/gon41.poly (g/rho ~ 0.7638) is the other one.
+   [PROVED exact / certified enclosures]
+ M5 POSITIVE (exampleA = note 4.2).  gapj certifies Claim A1 at the joint-theorem scale tau = 1:
+   GOOD (exact branch and bound), so S >= 1 >= G; tau = 11/10 is BAD (corridor pair).  The
+   statement that B, R, W, MW give at most 0.045 is the note's hand proof, not re-certified
+   (exampleA has parallel sides; barrier's corner families do not cover the right-angled finger).
+ M5 BARRIER (common21).  common21 = spike_dumbbell with a spike of length 9.5 and a room of about
+   6 x 6 behind a door of width 2 in the bottom wall of the right room.  Every tau in
+   (2.00023, (2/sqrt5) rho) is BAD (door pair (41,-3/100),(43,-6/100) bad for tau^2 in
+   (4.0009, 32.08], corridor pair for tau^2 in (15.2154, 408.35]); G >= 3.8973 > 2.00023; for
+   tau <= 2.00023 the door pair is unconfined, so Gamma(pi_tau) <= 2.00023 < G.  So Corollary J1
+   gives no bound >= G at any scale, while S = 19.906 >= G.  [PROVED exact]
+ COMMON BARRIER (common21b).  The 21-gon
+   0,0;20,1/7;201/10,8;32,81/10;319/10,1/9;41,-3/100;389/10,-1;39,-7;451/10,-71/10;449/10,-11/10;
+   207/5,-9/250;52,-1/5;523/10,20;32,199/10;321/10,12;199/10,121/10;20,20;-1/10,203/10;0,21/2;
+   -20,10;1/10,19/2
+   (two rooms, corridor of width 3.9, a spike of length 20 = 2 rho, and a 6 x 6 room behind a
+   door of width 0.4; general position) has rho in [10.0111, 10.0112], G in [0.49881, 0.49932]:
+   M1 fails; G_sigma < (2/sqrt5) sigma for every sigma <= rho (M2 fails); a marginal pair exists
+   (finger, exact certificate: M3 fails); g_r < r/sqrt2 for every r <= rho (M4 fails); every
+   tau in (0.400045, (2/sqrt5) rho) is BAD and for smaller tau Gamma(pi_tau) <= 0.400045 < G
+   (M5 gives nothing >= G).  The conjecture holds: S = 19.906 (15 squares, complete).
+   [PROVED exact for M1-M5.]  M7: bluntloop finds NO LOOP ON THE GRID (N = 1032): failure of M7
+   is NOT certified (discrete statement only).  common21 (door 2, spike 9.5) has a CERTIFIED blunt
+   loop, so the long spike is what blocks the loop.
+ P(100) and H(100) are NOT common barriers.  M1, M2 (all sigma), M3 (marginal, thin exterior
+   walls), M4 (all r) fail, but the joint theorem APPLIES: P(100): gapj GOOD at tau = 5/4 > G_hi
+   = 1.2436 and even at tau = 10 (S >= 10 by Corollary J1; S = 31.47); tau = 21/2 undecided
+   (cell open at depth 40).  H(100): GOOD at tau^2 = 22174681/117013 (tau = 13.766123 = the
+   distance of the G witness pair, >= G), so S >= G by Corollary J1.  The small-gap pairs of the
+   hubs lie across thin exterior wedges, whose two-segment arcs are confined by the strip
+   criterion.  bad-scale chains from barrier: P(100) bad for tau in (10.6066, 0.894 rho),
+   H(100) bad for tau in (37.4833, 0.894 rho).  Their blunt loops are certified too
+   (results/blunt/summary.txt).  [PROVED exact]
+ M6 (a) octagon 0,0;18,0;177/10,-7;213/10,-36/5;21,0;40,0;41,11;1,12: re-certified by
+   margcert --census (octagon_census.txt): 5 squares (complete, no sliding family), 5 cyclic,
+   4 m-large at rho, 1 confined, 0 undecided.  General position: NOT in the paper's sense:
+   sides 0 and 4 are collinear (both on y = 0) (exact); no right angle.  The perturbed copies
+   results/marginal/octagon_perturbed_a.poly and _b.poly ARE in general position (no parallel
+   sides, no right angle; exact) and have the same census: 5 / 5 / 4 m-large / 1 confined.
+   Not checked: other general-position conditions of the paper beyond parallel sides, right
+   angles and the absence of sliding families (e.g. transversality of the square equations).
+   (b) bad arcs: Proposition ctr:fifteen, papers/reports/structure/ and its files (not redone).
+ M7 (results/blunt/summary.txt): NO-LOOP polygons, both kinds, are M2 barriers (exact):
+   sharp corner: best_gap_40 (corner 45.2 deg; M2 fails at every sigma: best_gap_40.barrier.txt);
+   long thin arm: arm_family_G100 (M2 and M4 fail at every radius: arm_family_G100.barrier.txt).
+   Also dart4 (no loop on grid).  "No loop" is on the grid only (bluntloop's QUESTION A), not
+   a proof that no continuous loop exists.
+
+NOT DONE / NOT CERTIFIED
+ - M7 failure: nowhere certified (grid only).  The common barrier is certified for M1-M5 only.
+ - M5 uses the scale form (Corollary J1) only; Theorem J with other parameter choices is not tested.
+ - T-room 12-gon of open-case-iota.md: not run (no time).
+ - G of P(100), H(100), the doorway 39-gon: upper bounds by an exact pair; enclosures of P(100),
+   H(100) quoted from results/blunt (gapmid).
+ - exampleA: M2/M4 bounds (<= 0.045, <= 0.029) by the note's hand proof only.
+ - m4pos12: M2 not decided by barrier (no sharp corner; the scale version may well apply).
+
+REPRODUCE (from code/)
+  cargo build --release --manifest-path rust/Cargo.toml --bin barrier --bin gapj
+  ./rust/target/release/barrier --file results/barriers/NAME.poly --name NAME --grid 16 > results/barriers/NAME.barrier.txt
+  ./rust/target/release/gapmid --file results/barriers/NAME.poly --name NAME > results/barriers/NAME.gapmid.txt
+  ./rust/target/release/gapx --file results/barriers/m4pos12.poly --name m4pos12 > results/barriers/m4pos12.gapx.txt
+  margcert --list (a file with the .poly path) > NAME.margcert.txt ;  margcert --census results/barriers/octagon.poly results/marginal/octagon_perturbed_?.poly
+  gapj: P100 --tau 5/4,10 ; H100 --tau2 22174681/117013,1896129/10000 ; exampleA --tau 1,11/10 ;
+        spike_dumbbell --tau2 22648081/1488500 ; dart4 --tau 53/100,1 ; common21b --tau 1/2,2,5,8
+  bluntloop --list results/barriers/blunt/input_list.txt --out results/barriers/blunt --budget 400
+  bluntloop --list results/barriers/blunt2/input_list.txt --out results/barriers/blunt2 --budget 400

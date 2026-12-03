@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak3__run2__r13a__r13a_sq0_c2_w50_fan75.poly: 17 corners
+rho in [1.604713636, 1.604729684] PROVED
+G = g_mid in [0.030969654, 0.030989829] (certified by gapmid / refined)   G/rho <= 0.019312
+corners with interior angle < 48.19 deg (tip pairs sharp): [8:26.3]
+levels: N = 73: cells: no loop, nodes: loop (refine);  |  N = 138: cells: no loop, nodes: loop (refine);  |  N = 267: NO LOOP on node grid (exact);  |  N = 523: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 523: 8-connected path of 261 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 7, q on edge 8, F at v8) (p on edge 6, q on edge 8, F at v8) (p on edge 6, q on edge 9, F at v8) (p on edge 5, q on edge 9, F at v8) (p on edge 4, q on edge 9, F at v8) (p on edge 4, q on edge 10, F at v8) (p on edge 4, q on edge 11, F at v8) (p on edge 3, q on edge 11, F at v8) (p on edge 2, q on edge 11, F at v8) (p on edge 2, q on edge 12, F at v8) (p on edge 1, q on edge 12, F at v8) (p on edge 1, q on edge 13, F at v8) (p on edge 0, q on edge 13, F at v8) (p on edge 0, q on edge 14, F at v8) (p on edge 0, q on edge 15, F at v8) (p on edge 0, q on edge 16, F at v8) (p on edge 0, q on edge 0, F at v8)
+corners attaining F on the path: v8 (angle 26.3)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	roombreak3__run2__r13a__r13a_sq0_c2_w50_fan75.poly	17	1.604713636	0.030969654	0.030989829	NO LOOP ON THE GRID	noBloop	-	-	523	0.4s

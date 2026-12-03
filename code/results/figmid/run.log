@@ -1,0 +1,142 @@
+validation: figmid: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: right triangle 3-4-5: number of inscribed squares: expected 2, got 2: PASS
+validation: right triangle 3-4-5: largest side^2 = 144/49: expected 144/49, got 144/49: PASS
+validation: right triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho 1, g_mid 2/3 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: square 2 x 2 (rho 1, g_mid = 2 = 2 rho, pairs straight across): expected rho 1, g_mid 2 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: dumbbell (rho 2, g_mid = 1, the corridor): expected rho 2, g_mid 1 inside, width < 0.004, pair within g_hi, got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: NEGATIVE reachm^2 of a = (1,0), b = (2,1) on the 2 x 2 square = 1/2 < rho^2 = 1 (not admissible): expected 1/2, got 1/2: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: figmid: 14 of 14 cases PASS
+== figure neck: a neck; the largest square in the other room
+polygon (19 vertices): 0,2;7,0;9,4;63/5,31/10;137/10,-3/10;96/5,8/5;243/10,1/5;113/5,43/10;25,17/5;263/10,53/10;249/10,33/5;45/2,28/5;24,103/10;94/5,83/10;139/10,10;62/5,69/10;9,6;6,10;1,9
+simple (exact); parallel side pairs: none; right angles at vertices: [] (general position required and checked)
+inscribed squares: 11 (complete list; no genuine family; exact)
+largest square: side^2 = 3423496679849/33637680040 , S in [10.088391740, 10.088391740]; corners on edges [4, 5, 12, 14]
+  corners (exact): (8239921/579980, -72363/579980), (3521976/144995, 29384/144995), (2779601/115996, 5965519/579980), (4025011/289990, 288781/28999)
+rho in [4.131183719, 4.131225031] (PROVED, enclose_rho)
+g_mid in [1.998000000, 2.000000000] (PROVED, branch and bound: 530 cells, 1 rounds, eps 1/1000)
+g_mid / rho in [0.483634, 0.484123] (PROVED)
+red pair (exact): a = (9, 4) on edge 1, b = (9, 6) on edge 15
+  m = (9, 5); |a-b|^2 = 4; reachm(a,b)^2 = 90 >= rho_hi^2 (exact): ADMISSIBLE; |a-b|^2 in [g_lo^2, g_hi^2]: realises g_mid within the enclosure
+  approx: a = (9.000000, 4.000000), b = (9.000000, 6.000000), |a-b| ~ 2.000000
+  distance from m to the curve >= 1.000000000 (exact depth, rounded down); so the disc of radius rho about m reaches at most 3.131225 = 75.7949% of rho_lo beyond the curve
+S^2 >= g_hi^2 / 2 (exact): S >= g_mid / sqrt 2 holds; S / g_mid >= 5.044196
+grey pair (exact): a' = (113/5, 43/10) on edge 7, b' = (45/2, 28/5) on edge 11
+  |a'-b'|^2 = 17/10 < g_lo^2 (exact; |a'-b'| ~ 1.303840); reachm(a',b')^2 = 2837/200 < rho_lo^2 (exact): one arc stays in the open disc about m', NOT admissible
+blue disc: centre (4599189/1000000, 2491221/500000), exact depth^2 = 106666737105681/6250000000000 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 4.131183600
+CAPTION rho ~ 4.1312, g_mid ~ 2.0000, S ~ 10.0884, |a'-b'| ~ 1.3038
+drawn in floating point from the exact data above (coordinates rounded to 1e-4); label positions chosen in floating point
+  label    a: at (9.850, 4.652), clearance 0.352 cm (label half-size about 0.17 cm)
+  label    b: at (9.410, 6.990), clearance 0.358 cm (label half-size about 0.17 cm)
+  label    m: at (7.929, 5.000), clearance 0.337 cm (label half-size about 0.17 cm)
+  label   a′: at (21.565, 4.577), clearance 0.424 cm (label half-size about 0.17 cm)
+  label   b′: at (21.650, 6.252), clearance 0.423 cm (label half-size about 0.17 cm)
+  label    ρ: at (2.963, 3.539), clearance 0.335 cm (label half-size about 0.17 cm)
+  label    S: at (19.281, -0.961), clearance 0.420 cm (label half-size about 0.17 cm)
+wrote results/figmid/neck.svg, .tex, .txt
+validation: figmid: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: right triangle 3-4-5: number of inscribed squares: expected 2, got 2: PASS
+validation: right triangle 3-4-5: largest side^2 = 144/49: expected 144/49, got 144/49: PASS
+validation: right triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho 1, g_mid 2/3 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: square 2 x 2 (rho 1, g_mid = 2 = 2 rho, pairs straight across): expected rho 1, g_mid 2 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: dumbbell (rho 2, g_mid = 1, the corridor): expected rho 2, g_mid 1 inside, width < 0.004, pair within g_hi, got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: NEGATIVE reachm^2 of a = (1,0), b = (2,1) on the 2 x 2 square = 1/2 < rho^2 = 1 (not admissible): expected 1/2, got 1/2: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: figmid: 14 of 14 cases PASS
+== figure ellipse: no neck: the limit is set by a sharp turn
+polygon: 40 rational points ON the ellipse x^2/(12/5)^2 + y^2 = 1 (semi-axes 2.4 and 1), angles jittered so that no two sides are parallel; all numbers below are for the POLYGON. For the true ellipse (by formula, not certified here): rho = 1, the symmetric pair at x = 1.4 gives |a-b| = 2 sqrt(1 - 1.4^2/2.4^2) = 1.6245, largest square side 2/sqrt(1 + 1/2.4^2) = 1.8462.
+polygon (40 vertices): 12/5,0;190383732/80673445,2936000/16134689;187636692/81818045,4824000/16363609;45493812/21044245,1828000/4208849;6811668/3561805,430400/712361;76896/46085,6625/9217;2267892/1555045,247000/311009;121548852/109354645,19384000/21870929;84647028/124730405,23928000/24946081;51068052/138721645,27416000/27744329;41412/607745,121500/121549;-13279188/34467005,6804000/6893401;-1504692/1873045,353000/374609;-29519028/27700405,4964000/5540081;-13908/10205,1680/2041;-627588/363505,50500/72701;-2704212/1373245,157000/274649;-702372/332345,31500/66469;-46685268/20547805,1324000/4109561;-47794068/20085805,524000/4017161;-12/5,0;-47800308/20083205,-516000/4016641;-46794132/20502445,-1268000/4100489;-448788/213005,-20400/42601;-10763508/5515205,-642000/1103041;-10089588/5796005,-798000/1159201;-140432052/101486645,-16584000/20297329;-29039412/27900245,-5028000/5580049;-23700852/30124645,-5692000/6024929;-3552948/8519605,-1678000/1703921;8892/152545,-30500/30509;13767348/34263605,-6756000/6852721;847188/1247005,-239200/249401;119203572/110331845,-19704000/22066369;145570932/99345445,-15736000/19869089;155052/91645,-13000/18329;169772148/89261605,-10888000/17852321;181419348/84408605,-7512000/16881721;187921332/81699445,-4664000/16339889;11909172/5037845,-174000/1007569
+simple (exact); parallel side pairs: none; right angles at vertices: [] (general position required and checked)
+inscribed squares: 1 (complete list; no genuine family; exact)
+largest square: side^2 = 79992765766190782438076745897969050204570657172938304/23612161768837729891036061035856264096908116000553225 , S in [1.840591794, 1.840591794]; corners on edges [7, 12, 27, 32]
+  corners (exact): (140181445040208658932762924/153662493045107562093898115, 141345562142435546208285248/153662493045107562093898115), (-142648471647799970085518124/153662493045107562093898115, 141408747938944411155011648/153662493045107562093898115), (-142711657444308835032244524/153662493045107562093898115, -28284233749812843572653880/30732498609021512418779623), (140118259243699793986036524/153662493045107562093898115, -28296870909114616561999160/30732498609021512418779623)
+rho in [0.998944338, 0.998954327] (PROVED, enclose_rho)
+g_mid in [1.616648880, 1.618267147] (PROVED, branch and bound: 3128 cells, 1 rounds, eps 1/1000)
+g_mid / rho in [1.618341, 1.619977] (PROVED)
+red pair (exact): a = (410591403556058640510081/292146070234340062658560, 755610988696310937981625/934867424749888200507392) on edge 6, b = (221412147656421073479/158529739796292567040, -6574453441587459720375/8116722677570179432448) on edge 33
+  m = (12376369210081614907094156050032807573/8833664035179012906657399324519956480, -24507773485661482210189096738833875/28267724912572841301303677838463860736); |a-b|^2 = 523145093425181238759215444189766501472380135263549073105693844757203515625/199766067933222812097824272844903416723671235586140049441774576079600615424; reachm(a,b)^2 = 19934854645462929097374030593483348686837101012343829749179584688573825827521/19976606793322281209782427284490341672367123558614004944177457607960061542400 >= rho_hi^2 (exact): ADMISSIBLE; |a-b|^2 in [g_lo^2, g_hi^2]: realises g_mid within the enclosure
+  approx: a = (1.405432, 0.808255), b = (1.396660, -0.809989), |a-b| ~ 1.618267
+  distance from m to the curve >= 0.764723922 (exact depth, rounded down); so the disc of radius rho about m reaches at most 0.234230 = 23.4478% of rho_lo beyond the curve
+S^2 >= g_hi^2 / 2 (exact): S >= g_mid / sqrt 2 holds; S / g_mid >= 1.137384
+short arc: 13 corners; farthest from m is vertex 0 = (12/5, 0) at |x-m|^2 = 19934854645462929097374030593483348686837101012343829749179584688573825827521/19976606793322281209782427284490341672367123558614004944177457607960061542400; every other corner and a, b at distance^2 < rho_lo^2 (exact): true
+  so the short arc leaves the open disc of radius rho about m only near the tip x (the distance from m along an edge is convex: it exceeds rho_lo only on the two edges at x)
+grey pair (exact): a' = (-2704212/1373245, 157000/274649) on edge 16, b' = (-10763508/5515205, -642000/1103041) on edge 24
+  |a'-b'|^2 = 122180165965389025000000/91778161801089461696881 < g_lo^2 (exact; |a'-b'| ~ 1.153800); reachm(a',b')^2 = 30545041491347256250000/91778161801089461696881 < rho_lo^2 (exact): one arc stays in the open disc about m', NOT admissible
+blue disc: centre (60887/1000000, 11/100000), exact depth^2 = 133280700282331324451089/133573785328840000000000 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 0.998902307
+CAPTION rho ~ 0.9989, g_mid ~ 1.6183, S ~ 1.8406, |a'-b'| ~ 1.1538
+drawn in floating point from the exact data above (coordinates rounded to 1e-4); label positions chosen in floating point
+  label    a: at (1.250, 0.689), clearance 0.356 cm (label half-size about 0.17 cm)
+  label    b: at (1.241, -0.691), clearance 0.356 cm (label half-size about 0.17 cm)
+  label    m: at (1.553, -0.001), clearance 0.350 cm (label half-size about 0.17 cm)
+  label    x: at (2.561, 0.000), clearance 0.370 cm (label half-size about 0.17 cm)
+  label   a′: at (-1.995, 0.766), clearance 0.425 cm (label half-size about 0.17 cm)
+  label   b′: at (-2.107, -0.701), clearance 0.426 cm (label half-size about 0.17 cm)
+  label    ρ: at (-0.410, -0.205), clearance 0.335 cm (label half-size about 0.17 cm)
+  label    S: at (-0.008, 0.737), clearance 0.420 cm (label half-size about 0.17 cm)
+wrote results/figmid/ellipse.svg, .tex, .txt
+validation: figmid: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: right triangle 3-4-5: number of inscribed squares: expected 2, got 2: PASS
+validation: right triangle 3-4-5: largest side^2 = 144/49: expected 144/49, got 144/49: PASS
+validation: right triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho 1, g_mid 2/3 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: square 2 x 2 (rho 1, g_mid = 2 = 2 rho, pairs straight across): expected rho 1, g_mid 2 inside, width < 0.004, pair within g_hi, got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: dumbbell (rho 2, g_mid = 1, the corridor): expected rho 2, g_mid 1 inside, width < 0.004, pair within g_hi, got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: NEGATIVE reachm^2 of a = (1,0), b = (2,1) on the 2 x 2 square = 1/2 < rho^2 = 1 (not admissible): expected 1/2, got 1/2: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: figmid: 14 of 14 cases PASS
+== figure noneck: a pair at distance exactly 2 rho counts although its arc stays inside the closed disc
+polygon: inside the strip |y| <= 1; top and bottom edges on y = 1 and y = -1 for x in [-8/5, 0] (length 8/5 < 2, so no square of side 2 slides along them); the right end is a polygonal half circle: 11 rational points (angles jittered) on the circle of radius 24/25 about m = (0,0), strictly inside the unit disc; the left end is a short point at (-12/5, 0).
+polygon (16 vertices): 0,-1;168/625,-576/625;15898536/33439025,-1115520/1337561;19624104/29558225,-819840/1182329;5588136/6679025,-125760/267161;5910696/6343025,-58560/253721;187488/195325,-120/7813;1512/1625,384/1625;5536296/6733025,133440/269321;19786536/29389025,804480/1175561;16392744/32924225,1080960/1316969;398184/1585225,58752/63409;0,1;-8/5,1;-12/5,0;-8/5,-1
+simple (exact); parallel side pairs: [(12, 15)]; right angles at vertices: []
+family on edges [12, 12, 15, 15] (lines only): the edges [12, 15] are parallel and one is shorter than the distance between their lines, so no square of the family has its corners on the closed edges (exact)
+family on edges [12, 15, 15, 12] (lines only): the edges [12, 15] are parallel and one is shorter than the distance between their lines, so no square of the family has its corners on the closed edges (exact)
+inscribed squares: 1 (complete list; no genuine family; exact)
+largest square: side^2 = 1385316239642640/395532583776001 , S in [1.871471982, 1.871471982]; corners on edges [0, 11, 13, 14]
+  corners (exact): (4373112/19888001, -2658930/2841143), (4380024/19888001, 18607326/19888001), (-32839812/19888001, 18614238/19888001), (-32846724/19888001, -18605598/19888001)
+rho in [1.000000000, 1.000010000] (PROVED, enclose_rho)
+rho = 1 EXACTLY: every vertex has |y| <= 1 (exact), so the polygon lies in the strip |y| <= 1 and no disc of radius > 1 fits (rho <= 1);
+  the point (-11/10, 0) is inside and its exact distance^2 to the boundary is 1 = rho^2 (rho >= 1); consistent with the enclosure above
+g_mid / rho in [1.879993, 1.881875] (PROVED, with rho exact)
+g_mid in [1.879992701, 1.881874576] (PROVED, branch and bound: 6172 cells, 1 rounds, eps 1/1000)
+g_mid / rho in [1.879993, 1.881875] (PROVED)
+drawn red pair: CHOSEN (not the pair found by the branch and bound, which is a = (-0.866476, 1.000000), b = (-1.995600, -0.505500))
+  |a-b|^2 = 4 rho^2 EXACTLY; reachm(a,b)^2 = rho^2 EXACTLY (attained at a and b only: every corner of the short arc has distance^2 to m at most 576/625 < rho^2, exact;
+  along an edge the distance from m is convex, so every other point of the short arc is strictly inside the open disc). The arc is inside the CLOSED disc but meets the circle at a, b: ADMISSIBLE (reachm = rho)
+red pair (exact): a = (0, 1) on edge 11, b = (0, -1) on edge 0
+  m = (0, 0); |a-b|^2 = 4; reachm(a,b)^2 = 1 >= rho_hi^2 (exact): ADMISSIBLE
+  approx: a = (0.000000, 1.000000), b = (0.000000, -1.000000), |a-b| ~ 2.000000
+  distance from m to the curve >= 0.949600886 (exact depth, rounded down); so the disc of radius rho about m reaches at most 0.050399 = 5.0399% of rho_lo beyond the curve
+S^2 >= g_hi^2 / 2 (exact): S >= g_mid / sqrt 2 holds; S / g_mid >= 0.994472
+grey pair (exact): a' = (19786536/29389025, 804480/1175561) on edge 9, b' = (19624104/29558225, -819840/1182329) on edge 3
+  |a'-b'|^2 = 2638415462400/1389899861569 < g_lo^2 (exact; |a'-b'| ~ 1.377780); reachm(a',b')^2 = 659603865600/1389899861569 < rho_lo^2 (exact): one arc stays in the open disc about m', NOT admissible
+blue disc: centre (-11/10, 0), exact depth^2 = 1 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 1.000000000
+CAPTION rho ~ 1.0000, g_mid ~ 1.8819, S ~ 1.8715, |a'-b'| ~ 1.3778
+drawn in floating point from the exact data above (coordinates rounded to 1e-4); label positions chosen in floating point
+  label    a: at (0.021, 1.158), clearance 0.347 cm (label half-size about 0.17 cm)
+  label    b: at (-0.021, -1.158), clearance 0.347 cm (label half-size about 0.17 cm)
+  label    m: at (0.110, 0.029), clearance 0.241 cm (label half-size about 0.17 cm)
+  label   a′: at (0.463, 0.597), clearance 0.435 cm (label half-size about 0.17 cm)
+  label   b′: at (0.467, -0.580), clearance 0.435 cm (label half-size about 0.17 cm)
+  label    ρ: at (-1.482, -0.357), clearance 0.335 cm (label half-size about 0.17 cm)
+  label    S: at (0.411, -0.000), clearance 0.420 cm (label half-size about 0.17 cm)
+wrote results/figmid/noneck.svg, .tex, .txt

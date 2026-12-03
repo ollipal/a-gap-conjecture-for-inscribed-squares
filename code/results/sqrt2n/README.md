@@ -12,4 +12,4 @@ and S < sqrt2 rho.
 Logs: flip_*, quick_*, push_*, strict_*, strict2_* used sampling for the constraint g = rho and
 are NOT valid examples (shallow touchings at radius rho, corners of 89 degrees). strict3_*,
 strict4_* use the exact touching test (`events_band`); their REC lines are candidates.
-scan_*, ncscan_*: designed families (floating point). Note: drafts/sqrt2-no-narrow.md in the solution repository.
+scan_*, ncscan_*: designed families (floating point). Note: drafts/sqrt2-no-narrow.md (the author's working notes, not part of this repository).

@@ -1,0 +1,100 @@
+%======================================================================
+\section{The residual class}\label{pf:residual}
+
+\begin{lemma}[positive area]\label{pf:area}
+A Jordan curve of positive plane measure inscribes a square, and a
+rectangle of every shape.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a density point of $J$, $\epsilon<\frac1{16}$, and $r>0$ so small
+that $J$ covers at least the fraction $1-\epsilon$ of $B(x,2r)$. Fix $h$ with
+$0<|h|\le r/2$. Each of the sets $J$, $J-h$, $J-ih$, $J-(1+i)h$ covers all of
+$B(x,r)$ except a set of measure at most $\epsilon|B(x,2r)|=4\epsilon|B(x,r)|$.
+As $16\epsilon<1$, some $z$ lies in all four, and $z,z+h,z+(1+i)h,z+ih$ are
+on $J$. For a rectangle of side ratio $c>0$ replace $ih$ by $ich$ and take
+$0<|h|\le r/(1+c)$.
+\end{proof}
+
+This is classical in substance; we include the proof for completeness.
+
+\begin{lemma}\label{pf:Lnonempty}
+The bad set $L(J)$ of a Jordan curve is closed. Given Asano--Ike, a
+square-free Jordan curve has a bad point.
+\end{lemma}
+
+\begin{proof}
+The complement of $L(J)$ is open by definition. If $L(J)$ is empty, every
+point lies in the relative interior of a Liouville regular sub-arc; by
+compactness and a Lebesgue number $J$ is a finite cyclic concatenation of
+sub-arcs of such arcs, which are Liouville regular
+\cite[Lemma~2.2]{ai-liouville}; so $J$ is Liouville regular
+\cite[Proposition~2.7]{ai-liouville} and inscribes a square
+\cite[Theorem~1.3]{ai-rect}.
+\end{proof}
+
+\begin{theorem}[the dichotomy]\label{pf:dichotomy}
+Given Asano--Ike, let $J$ be a square-free Jordan curve. Exactly one of the
+following holds.
+\begin{enumerate}
+\item[(S1)] $L(J)$ is nowhere dense in $J$ (contains no sub-arc). Then for
+every closed $K\supset L(J)$ that is nowhere dense in $J$: there are plug
+systems for $(J,K)$ of every small size; every plugged curve is Liouville
+regular and has squares; every square of every plugged curve has a corner
+on a plug off $J$, has side at most $\eta(\varsigma)\to0$ and lies near $K$;
+and along every sequence of plug systems there are hung squares $Q_n$ with
+$d(Q_n)\to\delta_*(\frac\pi2,J)>0$, given in addition the list (AI) of
+\cite{pI} and, unless $A>\frac\pi2R^2$, Premise~(P).
+\item[(S2)] $L(J)$ contains a sub-arc of $J$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$L(J)$ is a closed subset of the circle $J$, not empty by
+Lemma~\ref{pf:Lnonempty}; such a set either contains an arc or contains
+none. In case (S1) the statements are \cite[plug systems exist; hung
+squares for a closed set; pinned hung rectangles for plug systems]{pI},
+applied to $K$; $J$ has measure zero by Lemma~\ref{pf:area}.
+\end{proof}
+
+\paragraph{Case (S1).} By \cite[the positive form]{pI}, a mechanism that
+excludes squares of side less than a fixed $\eta>0$ with a corner on the
+free part of a plug, for one sequence of plug systems of sizes tending to
+$0$, proves that $J$ has a square: on a square-free curve, small hung
+squares appear along every sequence of plug systems whose sizes tend
+to~$0$. The case does not reduce to
+one bad point: a theorem for curves with one bad point, applied to $J$
+plugged at the other bad points, gives a square of the plugged curve, and
+that square may hang on those plugs \cite[countably many bad points do not
+reduce to one]{pI}. For finitely many bad points one would need the
+missing value of \cite[a missing value]{pI} at all of them along one
+sequence of plug systems; for infinitely many, no reduction is known. At a
+single bad point under (H), the smallest open statement is that problem;
+by row~32 of Table~\ref{pf:tab} the two arms of such a point are then not
+both monotone spirals.
+
+\paragraph{Case (S2).} The class of Jordan curves whose bad set contains an
+arc is not empty: the curve of Section~\ref{pf:rough} has $L(J)=J$. That
+curve has squares, so it says nothing about square-free curves in the class.
+There is no plug theorem: an interval of a plug system must contain the
+whole preimage of an arc of $K$, so its size is at least the diameter of
+that arc \cite[remark after plug systems exist]{pI}. We know no theorem
+that gives a square on a curve of this class beyond what holds for all
+Jordan curves. A sufficient statement would be that every Jordan curve
+whose bad set contains an arc has a robust region (Section~\ref{pf:persist}),
+or equivalently, by Proposition~\ref{pf:E}(3), that some polygon in general
+position has a robustness radius larger than its distance to $J$ on four
+corner arcs; this is formally stronger than the existence of a square. For
+constructions by insertion it reads: at some stage some family of squares
+of non-zero degree keeps a margin larger than four times all later
+displacement on its corner arcs (Corollary~\ref{pf:P2}).
+
+\paragraph{Without Asano--Ike.} The dichotomy is not available: without
+\cite[Theorem~1.3]{ai-rect} nothing says that a Liouville regular curve has
+a square. The residual class is then described by the rows of
+Table~\ref{pf:tab} that need no premise. The weak form of the gap
+conjecture, that every simple polygon has an inscribed square of side at
+least $c\,\gm$ for some constant $c>0$ \cite[Conjecture~2]{pC},
+would suffice: by \cite[Theorem~12]{pC} it gives every Jordan curve a square.
+By row~7 of Table~\ref{pf:tab} it need only be proved for polygons with a
+marginal pair.

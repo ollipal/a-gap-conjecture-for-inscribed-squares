@@ -1,0 +1,125 @@
+Coiled corridors against  S >= min(sqrt2 rho, g_mid)   (refined ratio F = S / min(sqrt2 rho, g_mid))
+=====================================================================================================
+Program: rust/src/bin/coilattack.rs (new). Run from code/:
+  coilattack validate | gen FAMILY 10 | scan FILE 4 | eval FILE 4 | descend FILE 4 720
+Certified parts reused: exact::inscribed_squares (S, exact list), exact::enclose_rho (rho),
+exact::is_simple; g_mid = the branch and bound of midattack.rs, copied verbatim (a binary's
+functions cannot be imported) and validated below. F enclosure rounded outward:
+  F_lo = S_lo / min(sqrt2_up rho_hi, gm_hi),  F_hi = S_hi / min(sqrt2_dn rho_lo, gm_lo)
+(F_hi = inf if the square list has sliding families). Threads: at most 4 (taskset 0-3).
+
+VALIDATION (validation.txt; also printed first in eval_*.txt): 15 of 15 PASS
+  coilattack: cases with answers known independently, run before anything else
+  exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+  exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+  exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+  exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+  NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+  NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+  triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+  dumbbell (rho 2, g_mid 1, the corridor): expected rho and g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+  square 2x2 (rho 1, g_mid 2 = 2 rho): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+  NEGATIVE 2x2 square: S = 2 found, sliding families => F upper end must be undecided: expected S^2 = 4, families > 0, F_hi none, F_lo <= sqrt2 <= ..., got S^2 4, families 9, F_hi None: PASS
+  triangle 3-4-5: S = 12/7 (legs ab/(a+b)), F = (12/7)/(2/3) = 18/7 (the library reports a family at the right angle, so only F_lo is claimed): expected S^2 = 144/49; 18/7 in F enclosure, or F_lo within 0.01 below 18/7 when families are reported, got S^2 144/49 families 1 F [2.571403,None]: PASS
+  hub P(100) (stored: S 31.469394, rho ~300.88, g_mid [1.2423,1.2435]): expected within 1e-4, got 1 sq S 31.469394 rho 300.8816 g_mid [1.242274,1.243518]: PASS
+  barriers/dart4 (stored: 3 squares, S 4.151164613, rho 1.787058, g_mid [0.528002,0.528530]): expected within 1e-4, got 3 sq S 4.151164613 rho 1.787058 g_mid [0.528002,0.528530]: PASS
+  NEGATIVE bow-tie must be refused: expected NOT SIMPLE, got NOT SIMPLE: PASS
+  generator: straight strip 600 x 200 (one collinear vertex per wall) (rho 100, g_mid 200, S 200 with families): expected rho 100 and g_mid 200 inside (g_mid width < 0.4 = 2 eps g_mid), got rho [100.0000,100.0010] g_mid [199.8000,200.0000] S 200.0000 fam 39: PASS
+  coilattack: 15 of 15 cases PASS
+  coilattack: cases with answers known independently, run before anything else
+  exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+  exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+  exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+  exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+  NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+  NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+  triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+  dumbbell (rho 2, g_mid 1, the corridor): expected rho and g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+  square 2x2 (rho 1, g_mid 2 = 2 rho): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+  NEGATIVE 2x2 square: S = 2 found, sliding families => F upper end must be undecided: expected S^2 = 4, families > 0, F_hi none, F_lo <= sqrt2 <= ..., got S^2 4, families 9, F_hi None: PASS
+  triangle 3-4-5: S = 12/7 (legs ab/(a+b)), F = (12/7)/(2/3) = 18/7 (the library reports a family at the right angle, so only F_lo is claimed): expected S^2 = 144/49; 18/7 in F enclosure, or F_lo within 0.01 below 18/7 when families are reported, got S^2 144/49 families 1 F [2.571403,None]: PASS
+  hub P(100) (stored: S 31.469394, rho ~300.88, g_mid [1.2423,1.2435]): expected within 1e-4, got 1 sq S 31.469394 rho 300.8816 g_mid [1.242274,1.243518]: PASS
+  barriers/dart4 (stored: 3 squares, S 4.151164613, rho 1.787058, g_mid [0.528002,0.528530]): expected within 1e-4, got 3 sq S 4.151164613 rho 1.787058 g_mid [0.528002,0.528530]: PASS
+  NEGATIVE bow-tie must be refused: expected NOT SIMPLE, got NOT SIMPLE: PASS
+  generator: straight strip 600 x 200 (one collinear vertex per wall) (rho 100, g_mid 200, S 200 with families): expected rho 100 and g_mid 200 inside (g_mid width < 0.4 = 2 eps g_mid), got rho [100.0000,100.0010] g_mid [199.8000,200.0000] S 200.0000 fam 39: PASS
+  coilattack: 15 of 15 cases PASS
+
+POLYGONS. Corridor width w = 200 integer units; centreline sampled 10 points per turn, walls by
+normal offset, rounded to integers, then every vertex jittered by (k/97, l/89) so that no two
+walls are parallel by construction (parallel opposite walls carry sliding families; with the
+first integer jitter {-1,0,1} many polygons still had families, so the rational jitter is
+used). Simplicity decided exactly at generation. 191 polygons, 9 to 90 vertices (all.txt).
+  log     r = r0 e^(0.08 theta), T in {1,1.5,2,2.5}, inner spacing {1.3,1.8,3} w, inner room 0/1.5w/3w
+  arch    r = r0 + b theta, same grid;   isqrt  r = C theta^(-1/2), same grid
+  double  two log arms rotated by pi, joined through the centre (S shape), T in {.75,1,1.5,2}
+  room    round room R in {2,3,4.5} w at the centre, radial door of width w, log coil of
+          T in {.5,..,2} turns around it; "chain" = second room (1.5w or 2.5w) at the outer end
+  straight/star/comb  controls with straight teeth of the same width w
+Feasible size: exact square enumeration 0.3 s at n = 40, 3.5 s at n = 80, 17 s at n = 120
+(4 threads); a full certification (S, rho, g_mid) took up to a few minutes at n ~ 50.
+
+SCAN (scan.txt, FLOATING POINT, UNCONFIRMED for g_mid; S exact list, rho proved enclosure):
+188 of 191 accepted (3 straight ones rejected: sliding families remained).
+
+CERTIFIED (eval_best.txt; two best of each family from the scan; all enclosures PROVED)
+family    polygon                    n   S          rho      g_mid    F (PROVED)           binding
+log       log_T1_p1.8_R0            22  1107.08     99.54   152.03-152.18  [7.8647, 7.8648]   sqrt2 rho
+log       log_T1.5_p1.8_R0          32  1392.10     99.56   154.86-155.02  [9.8870, 9.8871]   sqrt2 rho
+arch      arch_T1_p1.8_R0           22   810.91     98.88   146.73-146.87  [5.7990, 5.7991]   sqrt2 rho
+arch      arch_T1_p3_R0             22   996.08     99.15   188.43-188.62  [7.1034, 7.1035]   sqrt2 rho
+isqrt     isqrt_T1_p1.8_R0          22  2521.37     99.65   157.84-157.99  [17.890, 17.891]   sqrt2 rho
+isqrt     isqrt_T1.5_p1.8_R0        32  3315.63     99.77   150.31-150.46  [23.499, 23.500]   sqrt2 rho
+double    double_T0.75_p5           42  2861.64    100.37   117.17-117.29  [24.398, 24.423]   g_mid
+double    double_T1_p3.5            50  2242.97     99.98    88.17- 88.26  [25.414, 25.440]   g_mid
+room      room_T0.5_R2_chain0       37   838.53    395.58    88.39- 88.48  [9.4771, 9.4867]   g_mid
+room      room_T0.5_R2_chain1.5     50   868.86    395.54    88.94- 89.03  [9.7595, 9.7694]   g_mid
+straight  straight_L3_R0_chain0     14   199.89    100.21   198.88-199.08  [1.41048, 1.41050] sqrt2 rho
+straight  straight_L12_R0_chain0    50   200.50    100.42   199.24-199.44  [1.41181, 1.41183] sqrt2 rho
+star      star_k3_L1.5               9   231.36    115.70   199.00-199.20  [1.41399, 1.41402] sqrt2 rho
+star      star_k3_L3                 9   231.21    115.55   199.52-199.72  [1.41482, 1.41484] sqrt2 rho
+comb      comb_k5_L1.5              22   501.58    125.40   198.98-199.18  [2.82828, 2.82831] sqrt2 rho
+comb      comb_k3_L1.5              14   501.35    125.03   198.98-199.18  [2.83540, 2.83544] sqrt2 rho
+Where the largest square sits (edge tags L/R = wall, @x = turn number along the corridor):
+  log_T1:   corners on L@0.50, R@0.80, L@1.00, R@0.30  -> spans the whole coil, two turns
+  arch_T1:  L@1.00, R@0.30, R@0.60, R@0.80;  isqrt_T1: L@0.20, L@0.90, L@0.70, R@0.50
+  double:   L@-0.56, R@-0.66, R@0.56, L@0.66  -> corners on BOTH arms (point-symmetric square)
+  room:     three corners on the corridor walls, one on the room
+  straight/star: the w x w square across one tooth / at the hub.
+  In every coil the largest square has its corners on different turns and is 4 to 25 times
+  the width; coiling makes S large, never small.
+Where g_mid is attained: straight across the corridor (arch_T1_p3, double_T0.75, room) or between
+the inner wall at turn ~0.1 and the outer wall at turn ~0.9 (the pinch where the first turn
+returns past the inner end: log, arch_T1_p1.8, isqrt); in the room family and double_T1 g_mid
+(~88) is BELOW the nominal width 200 because of pinches at the polygonal door/joint, so g_mid
+binds there. In all coils with sqrt2 rho binding, g_mid > sqrt2 rho.
+
+DESCENT (descend.txt: 720 s, 4 threads, seeds log_T1_p1.8 (2 threads), arch_T1_p1.8,
+double_T0.75_p5; objective floating point, constraints exact: simple, no sliding families),
+results certified in eval_descended.txt:
+  arch_T1_p1.8_R0_d1   F in [2.16570, 2.16788] PROVED   (from 5.799)  S 603.76 rho 232.51 g_mid 278.5-278.8
+  log_T1_p1.8_R0_d0    F in [3.70369, 3.70741] PROVED   (from 7.865)
+  log_T1_p1.8_R0_d3    F in [3.77890, 3.78269] PROVED   (from 7.865)
+  double_T0.75_p5_d2   12 steps only (n 42 is slow), F~ 24.39 (floating point, unconfirmed), not certified
+The descent lowers F by UNCOILING: rho grows from 99 to 200-230, i.e. the corridor is
+widened into a blob; the result is no longer a coil.
+
+ANSWERS
+  Lowest certified F per family: log 3.7037 (after descent; 7.8647 as built), arch 2.1657
+  (after descent; 5.7990 as built), isqrt 17.890, double 24.398, room 9.4771, straight 1.41048,
+  star 1.41399, comb 2.82828.
+  Below 1.468: only the straight controls (straight corridor 1.41048, 3-armed star 1.41399),
+  certified. This is no surprise and not new: any long corridor of width w has S ~ w and
+  rho ~ w/2 with g_mid ~ w > sqrt2 rho, so F -> sqrt2 (the rectangle exactly, with sliding
+  families). The "1.468" record therefore does not hold for corridors; sqrt2 is the trivial
+  corridor value. (F slightly below sqrt2 here because the rounding/jitter makes rho a little
+  over w/2.)
+  Below 1.1: nothing.  Below 1: nothing.  No coil, spiral, double coil or room-behind-coil comes
+  anywhere near: coiled walls create large squares with corners on different turns.
+NOT DONE: room family with a smooth door (the polygonal lead-in pinches g_mid to ~88); chain of two
+coil-rooms at different scales beyond one room at each end; per_turn > 10 or T > 2.5 in
+certification (n <= 50 certified); descent from isqrt, room and the straight/star controls;
+descent within a coil-preserving parameter space (the free vertex descent just uncoils).
+
+Files: all.txt (generated polygons, name|poly|tags), scan.txt, best.txt, eval_best.txt,
+descended.txt, eval_descended.txt, descend.txt, validation.txt, gen_*.txt; exact polygons of the
+best candidates: *.poly (rational vertices, x,y;x,y;...).

@@ -1,0 +1,19 @@
+== figure neck: a neck; the largest square in the other room
+polygon (19 vertices): 0,2;7,0;9,4;63/5,31/10;137/10,-3/10;96/5,8/5;243/10,1/5;113/5,43/10;25,17/5;263/10,53/10;249/10,33/5;45/2,28/5;24,103/10;94/5,83/10;139/10,10;62/5,69/10;9,6;6,10;1,9
+simple (exact); parallel side pairs: none; right angles at vertices: [] (general position required and checked)
+inscribed squares: 11 (complete list; no genuine family; exact)
+largest square: side^2 = 3423496679849/33637680040 , S in [10.088391740, 10.088391740]; corners on edges [4, 5, 12, 14]
+  corners (exact): (8239921/579980, -72363/579980), (3521976/144995, 29384/144995), (2779601/115996, 5965519/579980), (4025011/289990, 288781/28999)
+rho in [4.131183719, 4.131225031] (PROVED, enclose_rho)
+g_mid in [1.998000000, 2.000000000] (PROVED, branch and bound: 530 cells, 1 rounds, eps 1/1000)
+g_mid / rho in [0.483634, 0.484123] (PROVED)
+red pair (exact): a = (9, 4) on edge 1, b = (9, 6) on edge 15
+  m = (9, 5); |a-b|^2 = 4; reachm(a,b)^2 = 90 >= rho_hi^2 (exact): ADMISSIBLE; |a-b|^2 in [g_lo^2, g_hi^2]: realises g_mid within the enclosure
+  approx: a = (9.000000, 4.000000), b = (9.000000, 6.000000), |a-b| ~ 2.000000
+  distance from m to the curve >= 1.000000000 (exact depth, rounded down); so the disc of radius rho about m reaches at most 3.131225 = 75.7949% of rho_lo beyond the curve
+S^2 >= g_hi^2 / 2 (exact): S >= g_mid / sqrt 2 holds; S / g_mid >= 5.044196
+grey pair (exact): a' = (113/5, 43/10) on edge 7, b' = (45/2, 28/5) on edge 11
+  |a'-b'|^2 = 17/10 < g_lo^2 (exact; |a'-b'| ~ 1.303840); reachm(a',b')^2 = 2837/200 < rho_lo^2 (exact): one arc stays in the open disc about m', NOT admissible
+blue disc: centre (4599189/1000000, 2491221/500000), exact depth^2 = 106666737105681/6250000000000 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 4.131183600
+CAPTION rho ~ 4.1312, g_mid ~ 2.0000, S ~ 10.0884, |a'-b'| ~ 1.3038
+drawn in floating point from the exact data above (coordinates rounded to 1e-4); label positions chosen in floating point

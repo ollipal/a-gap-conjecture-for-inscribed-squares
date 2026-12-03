@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon repel__push_c1__end_fwd_s1.poly: 15 corners
+rho in [399.686675780, 399.690672646] PROVED
+G = g_mid in [100.304817503, 101.317999504] (certified by gapmid / refined)   G/rho <= 0.253494
+corners with interior angle < 48.19 deg (tip pairs sharp): [1:45.8, 6:21.0, 8:33.0, 13:48.2]
+levels: N = 72: NO LOOP on node grid (exact);  |  N = 135: NO LOOP on node grid (exact);  |  N = 263: NO LOOP on node grid (exact);  |  N = 521: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 521: 8-connected path of 277 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 5, q on edge 6, F at v6) (p on edge 5, q on edge 7, F at v6) (p on edge 4, q on edge 7, F at v6) (p on edge 5, q on edge 8, F at v6) (p on edge 4, q on edge 8, F at v6) (p on edge 4, q on edge 8, F at v8) (p on edge 3, q on edge 8, F at v8) (p on edge 3, q on edge 9, F at v8) (p on edge 2, q on edge 9, F at v8) (p on edge 2, q on edge 10, F at v8) (p on edge 2, q on edge 11, F at v8) (p on edge 1, q on edge 11, F at v8) (p on edge 0, q on edge 11, F at v8) (p on edge 0, q on edge 11, F at v7) (p on edge 0, q on edge 11, F at v6) (p on edge 0, q on edge 12, F at v6) (p on edge 14, q on edge 12, F at v6) (p on edge 14, q on edge 13, F at v6) (p on edge 13, q on edge 13, F at v6)
+corners attaining F on the path: v6 (angle 21.0), v7 (angle 167.5), v8 (angle 33.0)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	repel__push_c1__end_fwd_s1.poly	15	399.686675780	100.304817503	101.317999504	NO LOOP ON THE GRID	noBloop	-	-	521	0.2s

@@ -1,0 +1,1485 @@
+validation: gapscale: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: square 2 x 2, sigma 1/4 (G_sigma = 2 sigma = 1/2: right-angle corners, Thales): expected G_sigma 1/2 inside, width < 0.004, got [0.499500, 0.500000]: PASS
+validation: square 2 x 2, sigma 1 = rho (G_sigma = 2): expected G_sigma 2 inside, width < 0.004, got [1.998000, 2.000000]: PASS
+validation: 3-4-5, sigma 1/10 (G_sigma = 2 sigma tan(A/2) = 1/15): expected G_sigma 1/15 inside, width < 0.004, got [0.066600, 0.066667]: PASS
+validation: 3-4-5, sigma 1/2 (G_sigma = 1/3): expected G_sigma 1/3 inside, width < 0.004, got [0.333000, 0.333333]: PASS
+validation: 3-4-5, sigma 1 = rho (G_sigma = 2/3 = g_mid, as gapmid): expected G_sigma 2/3 inside, width < 0.004, got [0.666000, 0.666667]: PASS
+validation: dumbbell, sigma 1/4 (G_sigma = 2 sigma = 1/2): expected G_sigma 1/2 inside, width < 0.004, got [0.499500, 0.500000]: PASS
+validation: dumbbell, sigma 3/4 (G_sigma = 1, the corridor): expected G_sigma 1 inside, width < 0.004, got [0.999000, 1.000000]: PASS
+validation: dumbbell, sigma 2 = rho (G_sigma = 1): expected G_sigma 1 inside, width < 0.004, got [0.999000, 1.000000]: PASS
+validation: NEGATIVE dumbbell sigma 1, claim G_sigma >= 11/10 (false: corridor width 1) must not be proved: expected a witness pair or stuck, got witness |a-b|^2 = 22856253776893983479321/18889465931478580854784: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (corners at distance sqrt 2 from m): expected 2, got 2: PASS
+validation: scale test, dumbbell (G_sigma = G = 1 at sigma = 1.118 < rho = 2): expected PROVED, got PROVED: PASS
+validation: NEGATIVE scale test, 3-4-5 triangle (wedge of 36.87 deg: G_sigma = (2/3) sigma for all sigma): expected NOTCOVERED or NOTCOVERED* (G* < G certified), got NOTCOVERED*: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected NOTSIMPLE, got NOTSIMPLE: PASS
+validation: gapscale: 19 of 19 cases PASS
+gapscale: 48 polygons, eps 1/100, profile 30, threads 3
+H1000: n 16  rho in [2997.572398569, 2997.602374293]  G in [13.942405407, 13.977348778] PROVED  G/rho in [0.004651, 0.004663]  G <= (2/sqrt5) rho PROVED (open case)  S 40.716512751 (exact square list, 7 squares, 0 families)
+  NOT COVERED at sigma = 15.510142714 (= 1.118 T, T = (1 - eps/2) G_lo = 13.872693380): exact pair a = (41.054687500, -39.281250000) on edge 7, b = (33.750000000, -32.750000000) on edge 6,
+    |a-b| in [9.798759413, 9.798759413] < T, reachm in [24.283602999, 24.283602999] >= sigma (exact), |a-b|/G_hi <= 0.701046
+    feature: wedge at corner 7 (reflex, interior angle 340.626 deg [float]), midpoint exterior
+    reachm >= (sqrt5/2) G_hi (exact): G* <= |a-b| < G CERTIFIED (the scale theorem cannot give G for this polygon)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.138488, 0.139887]  
+    sigma/rho_lo 0.0667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.069244, 0.069943]  
+    sigma/rho_lo 0.1000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.046163, 0.046629]  
+    sigma/rho_lo 0.1333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.034622, 0.034972]  
+    sigma/rho_lo 0.1667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.027698, 0.027977]  
+    sigma/rho_lo 0.2000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.023081, 0.023314]  
+    sigma/rho_lo 0.2333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.019784, 0.019984]  
+    sigma/rho_lo 0.2667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.017311, 0.017486]  
+    sigma/rho_lo 0.3000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.015388, 0.015543]  
+    sigma/rho_lo 0.3333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.013849, 0.013989]  
+    sigma/rho_lo 0.3667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.012590, 0.012717]  
+    sigma/rho_lo 0.4000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.011541, 0.011657]  
+    sigma/rho_lo 0.4333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.010653, 0.010761]  
+    sigma/rho_lo 0.4667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.009892, 0.009992]  
+    sigma/rho_lo 0.5000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.009233, 0.009326]  
+    sigma/rho_lo 0.5333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.008655, 0.008743]  
+    sigma/rho_lo 0.5667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.008146, 0.008229]  
+    sigma/rho_lo 0.6000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.007694, 0.007771]  
+    sigma/rho_lo 0.6333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.007289, 0.007362]  
+    sigma/rho_lo 0.6667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006924, 0.006994]  
+    sigma/rho_lo 0.7000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006595, 0.006661]  
+    sigma/rho_lo 0.7333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006295, 0.006358]  
+    sigma/rho_lo 0.7667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006021, 0.006082]  
+    sigma/rho_lo 0.8000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005770, 0.005829]  
+    sigma/rho_lo 0.8333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005540, 0.005595]  
+    sigma/rho_lo 0.8667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005326, 0.005380]  
+    sigma/rho_lo 0.9000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005129, 0.005181]  
+    sigma/rho_lo 0.9333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004946, 0.004996]  
+    sigma/rho_lo 0.9667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004775, 0.004824]  
+    sigma/rho_lo 1.0000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004616, 0.004663]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	H1000	16	NOTCOVERED*	2997.572398569	2997.602374293	13.942405407	13.977348778	0.004651	0.992513	below
+  (58.4 s)
+H100: n 16  rho in [297.673440114, 297.676416849]  G in [13.731707307, 13.766122613] PROVED  G/rho in [0.046130, 0.046246]  G <= (2/sqrt5) rho PROVED (open case)  S 575.627354213 (exact square list, 9 squares, 0 families)
+  NOT COVERED at sigma = 15.275752915 (= 1.118 T, T = (1 - eps/2) G_lo = 13.663048770): exact pair a = (-0.387898825, 15.000000000) on edge 0, b = (0.068518763, 11.241025703) on edge 1,
+    |a-b| in [3.786582203, 3.786582203] < T, reachm in [15.275754442, 15.275754442] >= sigma (exact), |a-b|/G_hi <= 0.275065
+    feature: wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 3.815156331, reachm >= 15.390994514 >= (sqrt5/2) G_hi (exact): G* <= 3.815156331 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [2.434991520, 2.459587394]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.0667  G_sigma in [4.869984061, 4.919175820]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1000  G_sigma in [7.304975116, 7.378762743]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1333  G_sigma in [9.739966080, 9.838349576]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1667  G_sigma in [12.174971850, 12.297951363]  G_sigma/sigma in [0.245403, 0.247881]  
+    sigma/rho_lo 0.2000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.228916, 0.231229]  
+    sigma/rho_lo 0.2333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.196214, 0.198196]  
+    sigma/rho_lo 0.2667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.171687, 0.173421]  
+    sigma/rho_lo 0.3000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.152611, 0.154152]  
+    sigma/rho_lo 0.3333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.137350, 0.138737]  
+    sigma/rho_lo 0.3667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.124863, 0.126125]  
+    sigma/rho_lo 0.4000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.114458, 0.115614]  
+    sigma/rho_lo 0.4333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.105654, 0.106721]  
+    sigma/rho_lo 0.4667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.098107, 0.099098]  
+    sigma/rho_lo 0.5000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.091567, 0.092491]  
+    sigma/rho_lo 0.5333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.085844, 0.086711]  
+    sigma/rho_lo 0.5667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.080794, 0.081610]  
+    sigma/rho_lo 0.6000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.076305, 0.077076]  
+    sigma/rho_lo 0.6333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.072289, 0.073020]  
+    sigma/rho_lo 0.6667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.068675, 0.069369]  
+    sigma/rho_lo 0.7000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.065405, 0.066065]  
+    sigma/rho_lo 0.7333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.062432, 0.063062]  
+    sigma/rho_lo 0.7667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.059717, 0.060321]  
+    sigma/rho_lo 0.8000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.057229, 0.057807]  
+    sigma/rho_lo 0.8333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.054940, 0.055495]  
+    sigma/rho_lo 0.8667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.052827, 0.053360]  
+    sigma/rho_lo 0.9000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.050870, 0.051384]  
+    sigma/rho_lo 0.9333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.049053, 0.049549]  
+    sigma/rho_lo 0.9667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.047362, 0.047840]  
+    sigma/rho_lo 1.0000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.045783, 0.046246]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	H100	16	NOTCOVERED*	297.673440114	297.676416849	13.731707307	13.766122613	0.046130	0.992513	below
+  (11.6 s)
+H30: n 16  rho in [87.966480353, 87.967360018]  G in [13.118488351, 13.151366768] PROVED  G/rho in [0.149129, 0.149504]  G <= (2/sqrt5) rho PROVED (open case)  S 242.685902440 (exact square list, 15 squares, 0 families)
+  NOT COVERED at sigma = 14.593581279 (= 1.118 T, T = (1 - eps/2) G_lo = 13.052895910): exact pair a = (0.295167960, 15.000000000) on edge 0, b = (0.739304705, 11.409894891) on edge 1,
+    |a-b| in [3.617473171, 3.617473171] < T, reachm in [14.593582738, 14.593582738] >= sigma (exact), |a-b|/G_hi <= 0.275064
+    feature: wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 3.644763337, reachm >= 14.703676516 >= (sqrt5/2) G_hi (exact): G* <= 3.644763337 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.719572559, 0.726840969]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.0667  G_sigma in [1.439145118, 1.453681938]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1000  G_sigma in [2.158717676, 2.180522905]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1333  G_sigma in [2.878290236, 2.907363875]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1667  G_sigma in [3.597862706, 3.634204754]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.2000  G_sigma in [4.317435355, 4.361045813]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.2333  G_sigma in [5.037007913, 5.087886781]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.2667  G_sigma in [5.756580473, 5.814727750]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.3000  G_sigma in [6.476153032, 6.541568719]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.3333  G_sigma in [7.195725554, 7.268409650]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.3667  G_sigma in [7.915305733, 7.995258316]  G_sigma/sigma in [0.245403, 0.247881]  
+    sigma/rho_lo 0.4000  G_sigma in [8.634870706, 8.722091622]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.4333  G_sigma in [9.354443268, 9.448932594]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.4667  G_sigma in [10.074015826, 10.175773562]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.5000  G_sigma in [10.793588386, 10.902614532]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.5333  G_sigma in [11.513160946, 11.629455501]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.5667  G_sigma in [12.232733652, 12.356296618]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.6000  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.246682, 0.249174]  
+    sigma/rho_lo 0.6333  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.233699, 0.236059]  
+    sigma/rho_lo 0.6667  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.222014, 0.224256]  
+    sigma/rho_lo 0.7000  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.211442, 0.213578]  
+    sigma/rho_lo 0.7333  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.201831, 0.203869]  
+    sigma/rho_lo 0.7667  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.193056, 0.195006]  
+    sigma/rho_lo 0.8000  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.185012, 0.186880]  
+    sigma/rho_lo 0.8333  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.177611, 0.179405]  
+    sigma/rho_lo 0.8667  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.170780, 0.172505]  
+    sigma/rho_lo 0.9000  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.164455, 0.166116]  
+    sigma/rho_lo 0.9333  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.158581, 0.160183]  
+    sigma/rho_lo 0.9667  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.153113, 0.154660]  
+    sigma/rho_lo 1.0000  G_sigma in [13.019853101, 13.151366768]  G_sigma/sigma in [0.148009, 0.149504]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	H30	16	NOTCOVERED*	87.966480353	87.967360018	13.118488351	13.151366768	0.149129	0.992513	below
+  (11.1 s)
+G1000: n 16  rho in [2997.571616028, 2997.601591744]  G in [10.376760821, 10.402767740] PROVED  G/rho in [0.003462, 0.003470]  G <= (2/sqrt5) rho PROVED (open case)  S 68.968308180 (exact square list, 5 squares, 0 families)
+  NOT COVERED at sigma = 11.543563434 (= 1.118 T, T = (1 - eps/2) G_lo = 10.324877017): exact pair a = (-251751.864694583, 5202.918597308) on edge 15, b = (-251754.150364024, 5212.987300919) on edge 14,
+    |a-b| in [10.324876619, 10.324876619] < T, reachm in [247.025624585, 247.025624585] >= sigma (exact), |a-b|/G_hi <= 0.992512
+    feature: wedge at corner 15 (convex, interior angle 2.326 deg [float]), midpoint interior
+    reachm >= (sqrt5/2) G_hi (exact): G* <= |a-b| < G CERTIFIED (the scale theorem cannot give G for this polygon)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [4.052321594, 4.093254135]  G_sigma/sigma in [0.040556, 0.040966]  
+    sigma/rho_lo 0.0667  G_sigma in [8.104615301, 8.186480102]  G_sigma/sigma in [0.040556, 0.040966]  
+    sigma/rho_lo 0.1000  G_sigma in [10.337265233, 10.441682054]  G_sigma/sigma in [0.034485, 0.034834]  
+    sigma/rho_lo 0.1333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.025869, 0.026130]  
+    sigma/rho_lo 0.1667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.020695, 0.020904]  
+    sigma/rho_lo 0.2000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.017246, 0.017420]  
+    sigma/rho_lo 0.2333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.014782, 0.014931]  
+    sigma/rho_lo 0.2667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.012934, 0.013065]  
+    sigma/rho_lo 0.3000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.011497, 0.011613]  
+    sigma/rho_lo 0.3333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.010347, 0.010452]  
+    sigma/rho_lo 0.3667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.009407, 0.009502]  
+    sigma/rho_lo 0.4000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.008623, 0.008710]  
+    sigma/rho_lo 0.4333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.007960, 0.008040]  
+    sigma/rho_lo 0.4667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.007391, 0.007466]  
+    sigma/rho_lo 0.5000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006898, 0.006968]  
+    sigma/rho_lo 0.5333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006467, 0.006532]  
+    sigma/rho_lo 0.5667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006087, 0.006148]  
+    sigma/rho_lo 0.6000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005749, 0.005807]  
+    sigma/rho_lo 0.6333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005446, 0.005501]  
+    sigma/rho_lo 0.6667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005174, 0.005226]  
+    sigma/rho_lo 0.7000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004927, 0.004977]  
+    sigma/rho_lo 0.7333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004703, 0.004751]  
+    sigma/rho_lo 0.7667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004499, 0.004544]  
+    sigma/rho_lo 0.8000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004311, 0.004355]  
+    sigma/rho_lo 0.8333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004139, 0.004181]  
+    sigma/rho_lo 0.8667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003980, 0.004020]  
+    sigma/rho_lo 0.9000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003832, 0.003871]  
+    sigma/rho_lo 0.9333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003696, 0.003733]  
+    sigma/rho_lo 0.9667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003568, 0.003604]  
+    sigma/rho_lo 1.0000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003449, 0.003484]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	G1000	16	NOTCOVERED*	2997.571616028	2997.601591744	10.376760821	10.402767740	0.003462	0.992513	below
+  (129.3 s)
+P1000: n 13  rho in [3000.873917156, 3000.903925895]  G in [1.214121353, 1.217164264] PROVED  G/rho in [0.000405, 0.000406]  G <= (2/sqrt5) rho PROVED (open case)  S 30.576013702 (exact square list, 1 squares, 0 families)
+  NOT COVERED at sigma = 1.350641795 (= 1.118 T, T = (1 - eps/2) G_lo = 1.208050746): exact pair a = (-4.350641579, -2.998986639) on edge 0, b = (-4.350641884, -2.999549335) on edge 1,
+    |a-b| in [0.000562697, 0.000562697] < T, reachm in [1.350641930, 1.350641930] >= sigma (exact), |a-b|/G_hi <= 0.000462
+    feature: wedge at corner 1 (reflex, interior angle 359.976 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 0.000566942, reachm >= 1.360831153 >= (sqrt5/2) G_hi (exact): G* <= 0.000566942 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 359.976 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.040435835, 0.040844278]  G_sigma/sigma in [0.000404, 0.000408]  
+    sigma/rho_lo 0.0667  G_sigma in [0.080871641, 0.081688527]  G_sigma/sigma in [0.000404, 0.000408]  
+    sigma/rho_lo 0.1000  G_sigma in [0.121307473, 0.122532801]  G_sigma/sigma in [0.000404, 0.000408]  
+    sigma/rho_lo 0.1333  G_sigma in [0.160664076, 0.162286946]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.1667  G_sigma in [0.200830095, 0.202858682]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.2000  G_sigma in [0.240996114, 0.243430418]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.2333  G_sigma in [0.283050748, 0.285909846]  G_sigma/sigma in [0.000404, 0.000408]  
+    sigma/rho_lo 0.2667  G_sigma in [0.321328152, 0.324573891]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.3000  G_sigma in [0.361494171, 0.365145628]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.3333  G_sigma in [0.401660190, 0.405717364]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.3667  G_sigma in [0.441826210, 0.446289101]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.4000  G_sigma in [0.481992229, 0.486860837]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.4333  G_sigma in [0.522158248, 0.527432573]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.4667  G_sigma in [0.562324267, 0.568004310]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.5000  G_sigma in [0.602490286, 0.608576046]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.5333  G_sigma in [0.642656305, 0.649147783]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.5667  G_sigma in [0.682822324, 0.689719519]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.6000  G_sigma in [0.722988343, 0.730291255]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.6333  G_sigma in [0.763154362, 0.770862992]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.6667  G_sigma in [0.803320381, 0.811434728]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.7000  G_sigma in [0.843486400, 0.852006465]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.7333  G_sigma in [0.883652419, 0.892578201]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.7667  G_sigma in [0.923818438, 0.933149937]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.8000  G_sigma in [0.963984457, 0.973721674]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.8333  G_sigma in [1.004150476, 1.014293410]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.8667  G_sigma in [1.044316495, 1.054865147]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.9000  G_sigma in [1.084482514, 1.095436883]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.9333  G_sigma in [1.124648533, 1.136008620]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 0.9667  G_sigma in [1.164814552, 1.176580356]  G_sigma/sigma in [0.000402, 0.000406]  
+    sigma/rho_lo 1.0000  G_sigma in [1.204980571, 1.217152092]  G_sigma/sigma in [0.000402, 0.000406]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	P1000	13	NOTCOVERED*	3000.873917156	3000.903925895	1.214121353	1.217164264	0.000405	0.992513	below
+  (84.0 s)
+P30: n 13  rho in [90.896266424, 90.897175387]  G in [1.252833937, 1.255973871] PROVED  G/rho in [0.013783, 0.013818]  G <= (2/sqrt5) rho PROVED (open case)  S 33.996842899 (exact square list, 1 squares, 0 families)
+  NOT COVERED at sigma = 1.393707369 (= 1.118 T, T = (1 - eps/2) G_lo = 1.246569767): exact pair a = (-4.393294295, -2.964726727) on edge 0, b = (-4.393648758, -2.983981049) on edge 1,
+    |a-b| in [0.019257585, 0.019257585] < T, reachm in [1.393707508, 1.393707508] >= sigma (exact), |a-b|/G_hi <= 0.015333
+    feature: wedge at corner 1 (reflex, interior angle 359.208 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 0.019402863, reachm >= 1.404221617 >= (sqrt5/2) G_hi (exact): G* <= 0.019402863 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 359.208 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.041446723, 0.041865377]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.0667  G_sigma in [0.082893447, 0.083730754]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.1000  G_sigma in [0.124340170, 0.125596131]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.1333  G_sigma in [0.166295386, 0.167975137]  G_sigma/sigma in [0.013721, 0.013860]  
+    sigma/rho_lo 0.1667  G_sigma in [0.207358923, 0.209453457]  G_sigma/sigma in [0.013688, 0.013826]  
+    sigma/rho_lo 0.2000  G_sigma in [0.250059578, 0.252585433]  G_sigma/sigma in [0.013755, 0.013894]  
+    sigma/rho_lo 0.2333  G_sigma in [0.290127063, 0.293057640]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.2667  G_sigma in [0.331573786, 0.334923016]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.3000  G_sigma in [0.373020509, 0.376788393]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.3333  G_sigma in [0.414717846, 0.418906915]  G_sigma/sigma in [0.013688, 0.013826]  
+    sigma/rho_lo 0.3667  G_sigma in [0.459712257, 0.464355815]  G_sigma/sigma in [0.013793, 0.013933]  
+    sigma/rho_lo 0.4000  G_sigma in [0.497360680, 0.502384525]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.4333  G_sigma in [0.538807402, 0.544249901]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.4667  G_sigma in [0.580254127, 0.586115280]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.5000  G_sigma in [0.621700849, 0.627980656]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.5333  G_sigma in [0.663147574, 0.669846034]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.5667  G_sigma in [0.704594295, 0.711711409]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.6000  G_sigma in [0.751323564, 0.758912691]  G_sigma/sigma in [0.013776, 0.013915]  
+    sigma/rho_lo 0.6333  G_sigma in [0.787487742, 0.795442164]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.6667  G_sigma in [0.828934468, 0.837307544]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.7000  G_sigma in [0.874061373, 0.882890276]  G_sigma/sigma in [0.013737, 0.013876]  
+    sigma/rho_lo 0.7333  G_sigma in [0.919424513, 0.928711629]  G_sigma/sigma in [0.013793, 0.013933]  
+    sigma/rho_lo 0.7667  G_sigma in [0.958448792, 0.968130093]  G_sigma/sigma in [0.013754, 0.013893]  
+    sigma/rho_lo 0.8000  G_sigma in [0.994721358, 1.004769049]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.8333  G_sigma in [1.036168085, 1.046634430]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.8667  G_sigma in [1.077614807, 1.088499805]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 0.9000  G_sigma in [1.126985342, 1.138369032]  G_sigma/sigma in [0.013776, 0.013915]  
+    sigma/rho_lo 0.9333  G_sigma in [1.168725539, 1.180530848]  G_sigma/sigma in [0.013776, 0.013915]  
+    sigma/rho_lo 0.9667  G_sigma in [1.201954974, 1.214095934]  G_sigma/sigma in [0.013679, 0.013818]  
+    sigma/rho_lo 1.0000  G_sigma in [1.243401702, 1.255961316]  G_sigma/sigma in [0.013679, 0.013818]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	P30	13	NOTCOVERED*	90.896266424	90.897175387	1.252833937	1.255973871	0.013783	0.992513	below
+  (6.7 s)
+P100: n 13  rho in [300.881591797, 300.884600613]  G in [1.240409047, 1.243517841] PROVED  G/rho in [0.004123, 0.004133]  G <= (2/sqrt5) rho PROVED (open case)  S 31.469394030 (exact square list, 1 squares, 0 families)
+  NOT COVERED at sigma = 1.379885377 (= 1.118 T, T = (1 - eps/2) G_lo = 1.234207002): exact pair a = (-4.379849383, -2.989612175) on edge 0, b = (-4.379880698, -2.995353937) on edge 1,
+    |a-b| in [0.005741847, 0.005741847] < T, reachm in [1.379885515, 1.379885515] >= sigma (exact), |a-b|/G_hi <= 0.004617
+    feature: wedge at corner 1 (reflex, interior angle 359.762 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 0.005785164, reachm >= 1.390295351 >= (sqrt5/2) G_hi (exact): G* <= 0.005785164 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 359.762 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.041315991, 0.041733324]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.0667  G_sigma in [0.082631982, 0.083466648]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.1000  G_sigma in [0.123947973, 0.125199972]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.1333  G_sigma in [0.164142714, 0.165800721]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.1667  G_sigma in [0.205178392, 0.207250901]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.2000  G_sigma in [0.246214070, 0.248701081]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.2333  G_sigma in [0.289211936, 0.292133269]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.2667  G_sigma in [0.328285427, 0.331601442]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3000  G_sigma in [0.369321106, 0.373051622]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3333  G_sigma in [0.410356784, 0.414501802]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3667  G_sigma in [0.451392463, 0.455951982]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4000  G_sigma in [0.492428141, 0.497402163]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4333  G_sigma in [0.533463819, 0.538852343]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4667  G_sigma in [0.574499498, 0.580302523]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5000  G_sigma in [0.615535176, 0.621752703]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5333  G_sigma in [0.656570855, 0.663202883]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5667  G_sigma in [0.697606533, 0.704653064]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6000  G_sigma in [0.738642211, 0.746103244]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6333  G_sigma in [0.779677890, 0.787553424]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6667  G_sigma in [0.820713568, 0.829003604]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7000  G_sigma in [0.861749247, 0.870453784]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7333  G_sigma in [0.902784925, 0.911903965]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7667  G_sigma in [0.943820603, 0.953354145]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8000  G_sigma in [0.984856282, 0.994804325]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8333  G_sigma in [1.025891960, 1.036254505]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8667  G_sigma in [1.066927639, 1.077704686]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9000  G_sigma in [1.107963317, 1.119154866]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9333  G_sigma in [1.148998996, 1.160605046]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9667  G_sigma in [1.190034674, 1.202055226]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 1.0000  G_sigma in [1.231070352, 1.243505406]  G_sigma/sigma in [0.004092, 0.004133]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	P100	13	NOTCOVERED*	300.881591797	300.884600613	1.240409047	1.243517841	0.004123	0.992513	below
+  (48.5 s)
+results/gap/best_gap_40.poly: n 40  rho in [15.470196570, 15.470351272]  G in [12.354409737, 12.385373170] PROVED  G/rho in [0.798586, 0.800596]  G <= (2/sqrt5) rho PROVED (open case)  S 12.402601698 (exact square list, 3 squares, 0 families)
+  NOT COVERED at sigma = 13.743586747 (= 1.118 T, T = (1 - eps/2) G_lo = 12.292637689): exact pair a = (-41.710193385, -28.856686919) on edge 36, b = (-31.509454993, -34.039002592) on edge 37,
+    |a-b| in [11.441654578, 11.441654578] < T, reachm in [13.743588122, 13.743588122] >= sigma (exact), |a-b|/G_hi <= 0.923804
+    feature: wedge at corner 37 (convex, interior angle 45.199 deg [float]), midpoint interior
+    second pair on edges 36, 37: |a-b| <= 11.527901362, reachm >= 13.847269553 >= (sqrt5/2) G_hi (exact): G* <= 11.527901362 < G CERTIFIED (wedge at corner 37 (convex, interior angle 45.199 deg [float]), midpoint interior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.147459994, 0.148949489]  G_sigma/sigma in [0.285956, 0.288845]  
+    sigma/rho_lo 0.0667  G_sigma in [0.294919988, 0.297898978]  G_sigma/sigma in [0.285956, 0.288845]  
+    sigma/rho_lo 0.1000  G_sigma in [0.442379982, 0.446848467]  G_sigma/sigma in [0.285956, 0.288845]  
+    sigma/rho_lo 0.1333  G_sigma in [0.589839976, 0.595797956]  G_sigma/sigma in [0.285956, 0.288845]  
+    sigma/rho_lo 0.1667  G_sigma in [0.739174150, 0.746640555]  G_sigma/sigma in [0.286683, 0.289579]  
+    sigma/rho_lo 0.2000  G_sigma in [0.969501983, 0.979294933]  G_sigma/sigma in [0.313345, 0.316510]  
+    sigma/rho_lo 0.2333  G_sigma in [1.131085669, 1.142510777]  G_sigma/sigma in [0.313345, 0.316510]  
+    sigma/rho_lo 0.2667  G_sigma in [1.292669336, 1.305726602]  G_sigma/sigma in [0.313345, 0.316510]  
+    sigma/rho_lo 0.3000  G_sigma in [1.742145279, 1.759742706]  G_sigma/sigma in [0.375377, 0.379168]  
+    sigma/rho_lo 0.3333  G_sigma in [2.567673512, 2.593609608]  G_sigma/sigma in [0.497926, 0.502956]  
+    sigma/rho_lo 0.3667  G_sigma in [3.439332408, 3.474073140]  G_sigma/sigma in [0.606327, 0.612451]  
+    sigma/rho_lo 0.4000  G_sigma in [4.198301901, 4.240708990]  G_sigma/sigma in [0.678450, 0.685303]  
+    sigma/rho_lo 0.4333  G_sigma in [4.814035110, 4.862661727]  G_sigma/sigma in [0.718111, 0.725364]  
+    sigma/rho_lo 0.4667  G_sigma in [5.426844554, 5.481661165]  G_sigma/sigma in [0.751700, 0.759293]  
+    sigma/rho_lo 0.5000  G_sigma in [6.038320400, 6.099313536]  G_sigma/sigma in [0.780639, 0.788524]  
+    sigma/rho_lo 0.5333  G_sigma in [6.648328286, 6.715483117]  G_sigma/sigma in [0.805783, 0.813922]  
+    sigma/rho_lo 0.5667  G_sigma in [7.257227702, 7.330533032]  G_sigma/sigma in [0.827842, 0.836204]  
+    sigma/rho_lo 0.6000  G_sigma in [7.650067270, 7.727340677]  G_sigma/sigma in [0.824173, 0.832498]  
+    sigma/rho_lo 0.6333  G_sigma in [8.075073802, 8.156640204]  G_sigma/sigma in [0.824173, 0.832498]  
+    sigma/rho_lo 0.6667  G_sigma in [8.500108391, 8.585968071]  G_sigma/sigma in [0.824176, 0.832501]  
+    sigma/rho_lo 0.7000  G_sigma in [8.925086653, 9.015239044]  G_sigma/sigma in [0.824173, 0.832498]  
+    sigma/rho_lo 0.7333  G_sigma in [9.350097657, 9.444543087]  G_sigma/sigma in [0.824174, 0.832499]  
+    sigma/rho_lo 0.7667  G_sigma in [9.775121382, 9.873859982]  G_sigma/sigma in [0.824176, 0.832501]  
+    sigma/rho_lo 0.8000  G_sigma in [10.200112969, 10.303144413]  G_sigma/sigma in [0.824174, 0.832499]  
+    sigma/rho_lo 0.8333  G_sigma in [10.625097683, 10.732421902]  G_sigma/sigma in [0.824173, 0.832498]  
+    sigma/rho_lo 0.8667  G_sigma in [11.050209027, 11.161827300]  G_sigma/sigma in [0.824181, 0.832506]  
+    sigma/rho_lo 0.9000  G_sigma in [11.475135665, 11.591046126]  G_sigma/sigma in [0.824175, 0.832500]  
+    sigma/rho_lo 0.9333  G_sigma in [11.900133561, 12.020336930]  G_sigma/sigma in [0.824175, 0.832500]  
+    sigma/rho_lo 0.9667  G_sigma in [12.261519439, 12.385373170]  G_sigma/sigma in [0.819920, 0.828202]  
+    sigma/rho_lo 1.0000  G_sigma in [12.261519439, 12.385373170]  G_sigma/sigma in [0.792590, 0.800596]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/gap/best_gap_40.poly	40	NOTCOVERED*	15.470196570	15.470351272	12.354409737	12.385373170	0.798586	0.992513	below
+  (24.6 s)
+results/gap/best_gap_41.poly: n 41  rho in [17.804470308, 17.804648352]  G in [13.578127512, 13.612157906] PROVED  G/rho in [0.762617, 0.764536]  G <= (2/sqrt5) rho PROVED (open case)  S 13.638360506 (exact square list, 7 squares, 0 families)
+  PROVED BY THE SCALE THEOREM: sigma = 15104904021365744577109178712743739588453807/1000000000000000000000000000000000000000000 (= 15.104904021 = 1.112444 G_lo < rho), G_sigma >= T = 13.510236874 PROVED (2044 cells), 4 sigma^2 < 5 T^2 exact,
+    so S >= min(sqrt2 rho, T) >= 13.510236874, and T/G >= T/G_hi = 0.992513 >= 1 - eps = 0.9900: true
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.105909361, 0.106979153]  G_sigma/sigma in [0.178454, 0.180257]  
+    sigma/rho_lo 0.0667  G_sigma in [0.191846038, 0.193783877]  G_sigma/sigma in [0.161627, 0.163260]  
+    sigma/rho_lo 0.1000  G_sigma in [0.428162045, 0.432486914]  G_sigma/sigma in [0.240480, 0.242909]  
+    sigma/rho_lo 0.1333  G_sigma in [0.570881727, 0.576648209]  G_sigma/sigma in [0.240480, 0.242909]  
+    sigma/rho_lo 0.1667  G_sigma in [0.848544356, 0.857115511]  G_sigma/sigma in [0.285954, 0.288843]  
+    sigma/rho_lo 0.2000  G_sigma in [1.593633648, 1.609730957]  G_sigma/sigma in [0.447538, 0.452058]  
+    sigma/rho_lo 0.2333  G_sigma in [1.829567502, 1.848047981]  G_sigma/sigma in [0.440395, 0.444844]  
+    sigma/rho_lo 0.2667  G_sigma in [1.829567502, 1.848047981]  G_sigma/sigma in [0.385346, 0.389238]  
+    sigma/rho_lo 0.3000  G_sigma in [1.829567502, 1.848047981]  G_sigma/sigma in [0.342530, 0.345990]  
+    sigma/rho_lo 0.3333  G_sigma in [1.829567502, 1.848047981]  G_sigma/sigma in [0.308277, 0.311391]  
+    sigma/rho_lo 0.3667  G_sigma in [1.829567502, 1.848047981]  G_sigma/sigma in [0.280252, 0.283082]  
+    sigma/rho_lo 0.4000  G_sigma in [1.944437517, 1.964078300]  G_sigma/sigma in [0.273027, 0.275784]  
+    sigma/rho_lo 0.4333  G_sigma in [2.911168094, 2.940573832]  G_sigma/sigma in [0.377325, 0.381137]  
+    sigma/rho_lo 0.4667  G_sigma in [4.715477346, 4.763108430]  G_sigma/sigma in [0.567531, 0.573264]  
+    sigma/rho_lo 0.5000  G_sigma in [6.456777378, 6.521997352]  G_sigma/sigma in [0.725298, 0.732625]  
+    sigma/rho_lo 0.5333  G_sigma in [8.068236777, 8.149734118]  G_sigma/sigma in [0.849671, 0.858254]  
+    sigma/rho_lo 0.5667  G_sigma in [9.235588593, 9.328877367]  G_sigma/sigma in [0.915394, 0.924640]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [9.930583223, 10.030892144]  G_sigma/sigma in [0.929596, 0.938986]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [10.724967696, 10.833300703]  G_sigma/sigma in [0.951118, 0.960726]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [11.581957606, 11.698947077]  G_sigma/sigma in [0.975763, 0.985619]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [12.441598625, 12.567271338]  G_sigma/sigma in [0.998272, 1.008356]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [13.289938745, 13.424180551]  G_sigma/sigma in [1.017870, 1.028152]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.987249, 0.997221]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.946113, 0.955670]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.908269, 0.917443]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.873335, 0.882157]  
+    sigma/rho_lo 0.9000  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.840990, 0.849484]  
+    sigma/rho_lo 0.9333  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.810954, 0.819146]  
+    sigma/rho_lo 0.9667  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.782990, 0.790899]  
+    sigma/rho_lo 1.0000  G_sigma in [13.476036327, 13.612157906]  G_sigma/sigma in [0.756891, 0.764536]  
+  G* >= 13.510236874 PROVED (at sigma 15.104904021); G*/G_hi >= 0.992513; theorem: S >= min(sqrt2 rho, G*) >= 13.510236874
+ROW	results/gap/best_gap_41.poly	41	PROVED	17.804470308	17.804648352	13.578127512	13.612157906	0.762617	0.992513	below
+  (26.8 s)
+results/gap/descent_41.poly: n 41  rho in [17788.755158800, 17788.933046351]  G in [13553.147945799, 13587.115735137] PROVED  G/rho in [0.761887, 0.763804]  G <= (2/sqrt5) rho PROVED (open case)  S 13587.115735137 (exact square list, 7 squares, 0 families)
+  PROVED BY THE SCALE THEOREM: sigma = 12061692526135287467230132087156677183/800000000000000000000000000000000 (= 15077.115657669 = 1.112444 G_lo < rho), G_sigma >= T = 13485.382206070 PROVED (2032 cells), 4 sigma^2 < 5 T^2 exact,
+    so S >= min(sqrt2 rho, T) >= 13485.382206070, and T/G >= T/G_hi = 0.992513 >= 1 - eps = 0.9900: true
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [78.254705422, 79.045156992]  G_sigma/sigma in [0.131973, 0.133306]  
+    sigma/rho_lo 0.0667  G_sigma in [190.913981752, 192.842405810]  G_sigma/sigma in [0.160984, 0.162610]  
+    sigma/rho_lo 0.1000  G_sigma in [429.478874795, 433.817045248]  G_sigma/sigma in [0.241433, 0.243872]  
+    sigma/rho_lo 0.1333  G_sigma in [572.638487934, 578.422715085]  G_sigma/sigma in [0.241433, 0.243871]  
+    sigma/rho_lo 0.1667  G_sigma in [893.804673174, 902.833003206]  G_sigma/sigma in [0.301473, 0.304518]  
+    sigma/rho_lo 0.2000  G_sigma in [1688.950405916, 1706.010511026]  G_sigma/sigma in [0.474724, 0.479519]  
+    sigma/rho_lo 0.2333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.445839, 0.450343]  
+    sigma/rho_lo 0.2667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.390110, 0.394050]  
+    sigma/rho_lo 0.3000  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.346764, 0.350267]  
+    sigma/rho_lo 0.3333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.312088, 0.315240]  
+    sigma/rho_lo 0.3667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.283716, 0.286582]  
+    sigma/rho_lo 0.4000  G_sigma in [1975.649685984, 1995.605743418]  G_sigma/sigma in [0.277654, 0.280459]  
+    sigma/rho_lo 0.4333  G_sigma in [2911.368022391, 2940.775780193]  G_sigma/sigma in [0.377685, 0.381500]  
+    sigma/rho_lo 0.4667  G_sigma in [4692.949182364, 4740.352709459]  G_sigma/sigma in [0.565319, 0.571029]  
+    sigma/rho_lo 0.5000  G_sigma in [6426.384768289, 6491.297745746]  G_sigma/sigma in [0.722522, 0.729820]  
+    sigma/rho_lo 0.5333  G_sigma in [7956.271452156, 8036.637830461]  G_sigma/sigma in [0.838620, 0.847091]  
+    sigma/rho_lo 0.5667  G_sigma in [9270.521655201, 9364.163288082]  G_sigma/sigma in [0.919668, 0.928957]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [9983.593247731, 10084.437623971]  G_sigma/sigma in [0.935384, 0.944833]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [10758.290329853, 10866.959929144]  G_sigma/sigma in [0.954916, 0.964562]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [11622.609876570, 11740.009976333]  G_sigma/sigma in [0.980053, 0.989952]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [12495.070109094, 12621.282938479]  G_sigma/sigma in [1.003449, 1.013584]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [13235.432617126, 13369.123855683]  G_sigma/sigma in [1.014591, 1.024840]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.986303, 0.996266]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.945207, 0.954755]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.907399, 0.916564]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.872499, 0.881312]  
+    sigma/rho_lo 0.9000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.840184, 0.848671]  
+    sigma/rho_lo 0.9333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.810177, 0.818361]  
+    sigma/rho_lo 0.9667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.782240, 0.790142]  
+    sigma/rho_lo 1.0000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.756166, 0.763804]  
+  G* >= 13485.382206070 PROVED (at sigma 15077.115657669); G*/G_hi >= 0.992513; theorem: S >= min(sqrt2 rho, G*) >= 13485.382206070
+ROW	results/gap/descent_41.poly	41	PROVED	17788.755158800	17788.933046351	13553.147945799	13587.115735137	0.761887	0.992513	below
+  (18.2 s)
+results/gap/nonarrow_25.poly: n 25  rho in [1.201397304, 1.201409318]  G in [1.225250690, 1.228321493] PROVED  G/rho in [1.019845, 1.022411]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.393000182 (exact square list, 3 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.225250690
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.050227687, 0.050735037]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.100455374, 0.101470074]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.150683061, 0.152205112]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.200910747, 0.202940149]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.251141503, 0.253678286]  G_sigma/sigma in [1.254247, 1.266916]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.301366121, 0.304410223]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.351598079, 0.355149574]  G_sigma/sigma in [1.254247, 1.266916]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.401821495, 0.405880298]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.452045452, 0.456611567]  G_sigma/sigma in [1.254221, 1.266890]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.502277023, 0.507350528]  G_sigma/sigma in [1.254232, 1.266901]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.544241890, 0.549739283]  G_sigma/sigma in [1.235475, 1.247954]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.584589400, 0.590494344]  G_sigma/sigma in [1.216478, 1.228766]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.624878189, 0.631190089]  G_sigma/sigma in [1.200291, 1.212415]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.665242636, 0.671962258]  G_sigma/sigma in [1.186552, 1.198537]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.705411520, 0.712536889]  G_sigma/sigma in [1.174318, 1.186180]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.745688227, 0.753220431]  G_sigma/sigma in [1.163783, 1.175538]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.794782330, 0.802810434]  G_sigma/sigma in [1.167438, 1.179230]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.859985901, 0.868672628]  G_sigma/sigma in [1.193036, 1.205087]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.928601636, 0.937981450]  G_sigma/sigma in [1.220423, 1.232751]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.999706452, 1.009804497]  G_sigma/sigma in [1.248180, 1.260788]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.089198040, 1.100200041]  G_sigma/sigma in [1.295156, 1.308239]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.214777208, 1.227047685]  G_sigma/sigma in [1.378823, 1.392751]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.320243, 1.333579]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.265233, 1.278013]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.214624, 1.226893]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.167908, 1.179705]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.124652, 1.136012]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.084486, 1.095440]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.047090, 1.057666]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.216038279, 1.228321493]  G_sigma/sigma in [1.012187, 1.022411]  > 2/sqrt5 (theorem applies)
+  G* >= 1.216038279 PROVED (at sigma 0.921071266); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.216038279
+ROW	results/gap/nonarrow_25.poly	25	ABOVE	1.201397304	1.201409318	1.225250690	1.228321493	1.019845	0.992513	above
+  (33.2 s)
+G30: n 16  rho in [88.675714047, 88.676600804]  G in [3.294507830, 3.302764742] PROVED  G/rho in [0.037152, 0.037245]  G <= (2/sqrt5) rho PROVED (open case)  S 248.267200042 (exact square list, 13 squares, 0 families)
+  NOT COVERED at sigma = 3.664954872 (= 1.118 T, T = (1 - eps/2) G_lo = 3.278035291): exact pair a = (39.764738847, -15.535402610) on edge 6, b = (41.269216327, -15.730569108) on edge 7,
+    |a-b| in [1.517083534, 1.517083534] < T, reachm in [3.664955238, 3.664955238] >= sigma (exact), |a-b|/G_hi <= 0.459337
+    feature: wedge at corner 7 (reflex, interior angle 336.613 deg [float]), midpoint exterior
+    second pair on edges 6, 7: |a-b| <= 1.528523586, reachm >= 3.692603608 >= (sqrt5/2) G_hi (exact): G* <= 1.528523586 < G CERTIFIED (wedge at corner 7 (reflex, interior angle 336.613 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.109418174, 0.110523408]  G_sigma/sigma in [0.037017, 0.037391]  
+    sigma/rho_lo 0.0667  G_sigma in [0.218836347, 0.221046815]  G_sigma/sigma in [0.037017, 0.037391]  
+    sigma/rho_lo 0.1000  G_sigma in [0.328260669, 0.331576434]  G_sigma/sigma in [0.037018, 0.037392]  
+    sigma/rho_lo 0.1333  G_sigma in [0.437672694, 0.442093630]  G_sigma/sigma in [0.037017, 0.037391]  
+    sigma/rho_lo 0.1667  G_sigma in [0.546845960, 0.552369657]  G_sigma/sigma in [0.037001, 0.037375]  
+    sigma/rho_lo 0.2000  G_sigma in [0.656521336, 0.663152865]  G_sigma/sigma in [0.037018, 0.037392]  
+    sigma/rho_lo 0.2333  G_sigma in [0.761825454, 0.769520661]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.2667  G_sigma in [0.870657580, 0.879452101]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.3000  G_sigma in [0.979490079, 0.989383918]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.3333  G_sigma in [1.088321699, 1.099314848]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.3667  G_sigma in [1.197154005, 1.209246470]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.4000  G_sigma in [1.305986036, 1.319177814]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.4333  G_sigma in [1.414818204, 1.429109297]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.4667  G_sigma in [1.523650390, 1.539040798]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.5000  G_sigma in [1.632482626, 1.648972349]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.5333  G_sigma in [1.741314724, 1.758903762]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.5667  G_sigma in [1.850146881, 1.868835233]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.6000  G_sigma in [1.958980220, 1.978767899]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.6333  G_sigma in [2.067811730, 2.088698717]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.6667  G_sigma in [2.176643436, 2.198629734]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.7000  G_sigma in [2.285475559, 2.308561171]  G_sigma/sigma in [0.036819, 0.037191]  
+    sigma/rho_lo 0.7333  G_sigma in [2.412994482, 2.437368164]  G_sigma/sigma in [0.037107, 0.037481]  
+    sigma/rho_lo 0.7667  G_sigma in [2.524858187, 2.550361805]  G_sigma/sigma in [0.037139, 0.037514]  
+    sigma/rho_lo 0.8000  G_sigma in [2.626085317, 2.652611431]  G_sigma/sigma in [0.037018, 0.037392]  
+    sigma/rho_lo 0.8333  G_sigma in [2.744782025, 2.772507096]  G_sigma/sigma in [0.037144, 0.037519]  
+    sigma/rho_lo 0.8667  G_sigma in [2.830855093, 2.859449589]  G_sigma/sigma in [0.036835, 0.037207]  
+    sigma/rho_lo 0.9000  G_sigma in [2.957008942, 2.986877720]  G_sigma/sigma in [0.037051, 0.037426]  
+    sigma/rho_lo 0.9333  G_sigma in [3.067863774, 3.098852297]  G_sigma/sigma in [0.037068, 0.037442]  
+    sigma/rho_lo 0.9667  G_sigma in [3.160035956, 3.191955511]  G_sigma/sigma in [0.036865, 0.037237]  
+    sigma/rho_lo 1.0000  G_sigma in [3.279683300, 3.312811414]  G_sigma/sigma in [0.036985, 0.037359]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	G30	16	NOTCOVERED*	88.675714047	88.676600804	3.294507830	3.302764742	0.037152	0.992513	below
+  (110.5 s)
+results/hubproof/gon41.poly: n 41  rho in [17788.755158800, 17788.933046351]  G in [13553.147945799, 13587.115735137] PROVED  G/rho in [0.761887, 0.763804]  G <= (2/sqrt5) rho PROVED (open case)  S 13587.115735137 (exact square list, 7 squares, 0 families)
+  PROVED BY THE SCALE THEOREM: sigma = 12061692526135287467230132087156677183/800000000000000000000000000000000 (= 15077.115657669 = 1.112444 G_lo < rho), G_sigma >= T = 13485.382206070 PROVED (2032 cells), 4 sigma^2 < 5 T^2 exact,
+    so S >= min(sqrt2 rho, T) >= 13485.382206070, and T/G >= T/G_hi = 0.992513 >= 1 - eps = 0.9900: true
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [78.254705422, 79.045156992]  G_sigma/sigma in [0.131973, 0.133306]  
+    sigma/rho_lo 0.0667  G_sigma in [190.913981752, 192.842405810]  G_sigma/sigma in [0.160984, 0.162610]  
+    sigma/rho_lo 0.1000  G_sigma in [429.478874795, 433.817045248]  G_sigma/sigma in [0.241433, 0.243872]  
+    sigma/rho_lo 0.1333  G_sigma in [572.638487934, 578.422715085]  G_sigma/sigma in [0.241433, 0.243871]  
+    sigma/rho_lo 0.1667  G_sigma in [893.804673174, 902.833003206]  G_sigma/sigma in [0.301473, 0.304518]  
+    sigma/rho_lo 0.2000  G_sigma in [1688.950405916, 1706.010511026]  G_sigma/sigma in [0.474724, 0.479519]  
+    sigma/rho_lo 0.2333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.445839, 0.450343]  
+    sigma/rho_lo 0.2667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.390110, 0.394050]  
+    sigma/rho_lo 0.3000  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.346764, 0.350267]  
+    sigma/rho_lo 0.3333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.312088, 0.315240]  
+    sigma/rho_lo 0.3667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.283716, 0.286582]  
+    sigma/rho_lo 0.4000  G_sigma in [1975.649685984, 1995.605743418]  G_sigma/sigma in [0.277654, 0.280459]  
+    sigma/rho_lo 0.4333  G_sigma in [2911.368022391, 2940.775780193]  G_sigma/sigma in [0.377685, 0.381500]  
+    sigma/rho_lo 0.4667  G_sigma in [4692.949182364, 4740.352709459]  G_sigma/sigma in [0.565319, 0.571029]  
+    sigma/rho_lo 0.5000  G_sigma in [6426.384768289, 6491.297745746]  G_sigma/sigma in [0.722522, 0.729820]  
+    sigma/rho_lo 0.5333  G_sigma in [7956.271452156, 8036.637830461]  G_sigma/sigma in [0.838620, 0.847091]  
+    sigma/rho_lo 0.5667  G_sigma in [9270.521655201, 9364.163288082]  G_sigma/sigma in [0.919668, 0.928957]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [9983.593247731, 10084.437623971]  G_sigma/sigma in [0.935384, 0.944833]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [10758.290329853, 10866.959929144]  G_sigma/sigma in [0.954916, 0.964562]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [11622.609876570, 11740.009976333]  G_sigma/sigma in [0.980053, 0.989952]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [12495.070109094, 12621.282938479]  G_sigma/sigma in [1.003449, 1.013584]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [13235.432617126, 13369.123855683]  G_sigma/sigma in [1.014591, 1.024840]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.986303, 0.996266]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.945207, 0.954755]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.907399, 0.916564]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.872499, 0.881312]  
+    sigma/rho_lo 0.9000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.840184, 0.848671]  
+    sigma/rho_lo 0.9333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.810177, 0.818361]  
+    sigma/rho_lo 0.9667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.782240, 0.790142]  
+    sigma/rho_lo 1.0000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.756166, 0.763804]  
+  G* >= 13485.382206070 PROVED (at sigma 15077.115657669); G*/G_hi >= 0.992513; theorem: S >= min(sqrt2 rho, G*) >= 13485.382206070
+ROW	results/hubproof/gon41.poly	41	PROVED	17788.755158800	17788.933046351	13553.147945799	13587.115735137	0.761887	0.992513	below
+  (13.2 s)
+results/gap/nonarrow_26b.poly: n 26  rho in [1.241547310, 1.241559726]  G in [1.280403705, 1.283612737] PROVED  G/rho in [1.031286, 1.033881]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.348666847 (exact square list, 3 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.280403705
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.051683031, 0.052205082]  G_sigma/sigma in [1.248838, 1.261452]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.103366062, 0.104410163]  G_sigma/sigma in [1.248838, 1.261452]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.155056363, 0.156622589]  G_sigma/sigma in [1.248896, 1.261511]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.206732123, 0.208820327]  G_sigma/sigma in [1.248838, 1.261452]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.258416648, 0.261026917]  G_sigma/sigma in [1.248845, 1.261459]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.310098185, 0.313230490]  G_sigma/sigma in [1.248838, 1.261452]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.349403201, 0.352932526]  G_sigma/sigma in [1.206110, 1.218293]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.389063617, 0.392993552]  G_sigma/sigma in [1.175137, 1.187007]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.428651561, 0.432981375]  G_sigma/sigma in [1.150853, 1.162478]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.468177864, 0.472906933]  G_sigma/sigma in [1.131277, 1.142704]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.507694438, 0.512822665]  G_sigma/sigma in [1.115238, 1.126503]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.547143277, 0.552669977]  G_sigma/sigma in [1.101737, 1.112865]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.586577293, 0.592502316]  G_sigma/sigma in [1.090285, 1.101298]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.625999596, 0.632322824]  G_sigma/sigma in [1.080448, 1.091362]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.665410105, 0.672131419]  G_sigma/sigma in [1.071905, 1.082732]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.704803003, 0.711922226]  G_sigma/sigma in [1.064402, 1.075154]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.748775170, 0.756338555]  G_sigma/sigma in [1.064291, 1.075042]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.808738310, 0.816907384]  G_sigma/sigma in [1.085659, 1.096625]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.873793854, 0.882620055]  G_sigma/sigma in [1.111254, 1.122479]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.948556375, 0.958137752]  G_sigma/sigma in [1.146017, 1.157593]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.031772312, 1.042194254]  G_sigma/sigma in [1.187196, 1.199188]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.138779357, 1.150282179]  G_sigma/sigma in [1.250763, 1.263397]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.197512259, 1.209608342]  G_sigma/sigma in [1.258085, 1.270793]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.243115369, 1.255672090]  G_sigma/sigma in [1.251579, 1.264221]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.243115369, 1.255672090]  G_sigma/sigma in [1.201516, 1.213652]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.243115369, 1.255672090]  G_sigma/sigma in [1.155303, 1.166973]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.245165694, 1.257743125]  G_sigma/sigma in [1.114349, 1.125605]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.253297914, 1.265957489]  G_sigma/sigma in [1.081569, 1.092494]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.267413245, 1.280215399]  G_sigma/sigma in [1.056035, 1.066702]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.270776610, 1.283612737]  G_sigma/sigma in [1.023543, 1.033881]  > 2/sqrt5 (theorem applies)
+  G* >= 1.270776610 PROVED (at sigma 1.241547310); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.270776610
+ROW	results/gap/nonarrow_26b.poly	26	ABOVE	1.241547310	1.241559726	1.280403705	1.283612737	1.031286	0.992513	above
+  (30.0 s)
+G100: n 16  rho in [297.673408838, 297.676385572]  G in [6.489608948, 6.505873632] PROVED  G/rho in [0.021801, 0.021856]  G <= (2/sqrt5) rho PROVED (open case)  S 68.995611715 (exact square list, 5 squares, 0 families)
+  NOT COVERED at sigma = 7.219325360 (= 1.118 T, T = (1 - eps/2) G_lo = 6.457160903): exact pair a = (38.581320346, -18.922427976) on edge 6, b = (41.150170546, -19.336903802) on edge 7,
+    |a-b| in [2.602072551, 2.602072551] < T, reachm in [7.219326082, 7.219326082] >= sigma (exact), |a-b|/G_hi <= 0.399957
+    feature: wedge at corner 7 (reflex, interior angle 339.568 deg [float]), midpoint exterior
+    second pair on edges 6, 7: |a-b| <= 2.621696726, reachm >= 7.273788574 >= (sqrt5/2) G_hi (exact): G* <= 2.621696726 < G CERTIFIED (wedge at corner 7 (reflex, interior angle 339.568 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.215554922, 0.217732245]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.0667  G_sigma in [0.431109831, 0.435464476]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.1000  G_sigma in [0.644210463, 0.650717640]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.1333  G_sigma in [0.862219648, 0.870928937]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.1667  G_sigma in [1.083396580, 1.094339979]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.2000  G_sigma in [1.288420927, 1.301435280]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.2333  G_sigma in [1.501868343, 1.517038730]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.2667  G_sigma in [1.724439282, 1.741857860]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.3000  G_sigma in [1.949545698, 1.969238079]  G_sigma/sigma in [0.021831, 0.022051]  
+    sigma/rho_lo 0.3333  G_sigma in [2.166792893, 2.188679690]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.3667  G_sigma in [2.361038818, 2.384887695]  G_sigma/sigma in [0.021632, 0.021850]  
+    sigma/rho_lo 0.4000  G_sigma in [2.576841854, 2.602870560]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.4333  G_sigma in [2.796563885, 2.824812005]  G_sigma/sigma in [0.021680, 0.021899]  
+    sigma/rho_lo 0.4667  G_sigma in [3.003736686, 3.034077461]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.5000  G_sigma in [3.228356518, 3.260966180]  G_sigma/sigma in [0.021691, 0.021910]  
+    sigma/rho_lo 0.5333  G_sigma in [3.448878558, 3.483715715]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.5667  G_sigma in [3.654517215, 3.691431530]  G_sigma/sigma in [0.021665, 0.021884]  
+    sigma/rho_lo 0.6000  G_sigma in [3.862470169, 3.901485019]  G_sigma/sigma in [0.021626, 0.021844]  
+    sigma/rho_lo 0.6333  G_sigma in [4.081321984, 4.122547458]  G_sigma/sigma in [0.021649, 0.021867]  
+    sigma/rho_lo 0.6667  G_sigma in [4.333585476, 4.377359066]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.7000  G_sigma in [4.537214134, 4.583044580]  G_sigma/sigma in [0.021775, 0.021995]  
+    sigma/rho_lo 0.7333  G_sigma in [4.722077637, 4.769775391]  G_sigma/sigma in [0.021632, 0.021850]  
+    sigma/rho_lo 0.7667  G_sigma in [4.937795982, 4.987672709]  G_sigma/sigma in [0.021636, 0.021855]  
+    sigma/rho_lo 0.8000  G_sigma in [5.153683708, 5.205741119]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.8333  G_sigma in [5.384448561, 5.438836930]  G_sigma/sigma in [0.021706, 0.021925]  
+    sigma/rho_lo 0.8667  G_sigma in [5.605320452, 5.661939850]  G_sigma/sigma in [0.021727, 0.021947]  
+    sigma/rho_lo 0.9000  G_sigma in [5.835252559, 5.894194504]  G_sigma/sigma in [0.021781, 0.022001]  
+    sigma/rho_lo 0.9333  G_sigma in [6.007473336, 6.068154884]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.9667  G_sigma in [6.260561320, 6.323799313]  G_sigma/sigma in [0.021757, 0.021977]  
+    sigma/rho_lo 1.0000  G_sigma in [6.456713010, 6.521932333]  G_sigma/sigma in [0.021691, 0.021910]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	G100	16	NOTCOVERED*	297.673408838	297.676385572	6.489608948	6.505873632	0.021801	0.992513	below
+  (322.1 s)
+results/onesq/broken1.poly: n 27  rho in [1.242149148, 1.242161569]  G in [1.273378272, 1.276569697] PROVED  G/rho in [1.025131, 1.027710]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.350763532 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.273378272
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.051892056, 0.052416219]  G_sigma/sigma in [1.253281, 1.265940]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.103784843, 0.104833175]  G_sigma/sigma in [1.253290, 1.265949]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.155675874, 0.157248357]  G_sigma/sigma in [1.253278, 1.265938]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.207568226, 0.209664874]  G_sigma/sigma in [1.253281, 1.265940]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.259467016, 0.262087895]  G_sigma/sigma in [1.253313, 1.265973]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.309597766, 0.312725017]  G_sigma/sigma in [1.246218, 1.258806]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.349689967, 0.353222189]  G_sigma/sigma in [1.206515, 1.218702]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.389672822, 0.393608911]  G_sigma/sigma in [1.176407, 1.188290]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.429579019, 0.433918201]  G_sigma/sigma in [1.152784, 1.164429]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.469435247, 0.474177017]  G_sigma/sigma in [1.133765, 1.145218]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.509266736, 0.514410845]  G_sigma/sigma in [1.118150, 1.129445]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.549070001, 0.554616163]  G_sigma/sigma in [1.105081, 1.116243]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.588820661, 0.594768344]  G_sigma/sigma in [1.093924, 1.104974]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.628586640, 0.634936000]  G_sigma/sigma in [1.084388, 1.095341]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.668316731, 0.675067405]  G_sigma/sigma in [1.076065, 1.086935]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.708064927, 0.715217098]  G_sigma/sigma in [1.068810, 1.079606]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.753094643, 0.760701660]  G_sigma/sigma in [1.069912, 1.080719]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.814211805, 0.822436166]  G_sigma/sigma in [1.092477, 1.103512]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.880236250, 0.889127525]  G_sigma/sigma in [1.118905, 1.130207]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.956255559, 0.965914706]  G_sigma/sigma in [1.154759, 1.166424]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.039484846, 1.049984693]  G_sigma/sigma in [1.195491, 1.207567]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.145525418, 1.157096382]  G_sigma/sigma in [1.257562, 1.270265]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.203200586, 1.215354127]  G_sigma/sigma in [1.263449, 1.276211]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.244415880, 1.256985737]  G_sigma/sigma in [1.252281, 1.264930]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.244415880, 1.256985737]  G_sigma/sigma in [1.202190, 1.214333]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.244415880, 1.256985737]  G_sigma/sigma in [1.155952, 1.167628]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.245967229, 1.258552756]  G_sigma/sigma in [1.114526, 1.125784]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.253359923, 1.266020124]  G_sigma/sigma in [1.081099, 1.092019]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.263773874, 1.276539267]  G_sigma/sigma in [1.052492, 1.063123]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.263803991, 1.276569688]  G_sigma/sigma in [1.017433, 1.027710]  > 2/sqrt5 (theorem applies)
+  G* >= 1.263803991 PROVED (at sigma 1.242149148); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.263803991
+ROW	results/onesq/broken1.poly	27	ABOVE	1.242149148	1.242161569	1.273378272	1.276569697	1.025131	0.992513	above
+  (27.6 s)
+results/onesq/broken2.poly: n 27  rho in [1.212784313, 1.212796441]  G in [1.384422491, 1.387892221] PROVED  G/rho in [1.141513, 1.144385]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.611340857 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.384422491
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.052623192, 0.053154740]  G_sigma/sigma in [1.301712, 1.314861]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.105246153, 0.106309245]  G_sigma/sigma in [1.301709, 1.314858]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.157869807, 0.159464452]  G_sigma/sigma in [1.301714, 1.314862]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.210492769, 0.212618958]  G_sigma/sigma in [1.301712, 1.314861]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.263116442, 0.265774184]  G_sigma/sigma in [1.301714, 1.314863]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.316065157, 0.319257734]  G_sigma/sigma in [1.303056, 1.316218]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.365287149, 0.368976918]  G_sigma/sigma in [1.290845, 1.303884]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.415369317, 0.419564967]  G_sigma/sigma in [1.284346, 1.297319]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.465537586, 0.470239986]  G_sigma/sigma in [1.279528, 1.292453]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.511895289, 0.517065948]  G_sigma/sigma in [1.266248, 1.279039]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.551936866, 0.557511986]  G_sigma/sigma in [1.241179, 1.253716]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.591938676, 0.597917854]  G_sigma/sigma in [1.220206, 1.232531]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.631908027, 0.638290937]  G_sigma/sigma in [1.202398, 1.214543]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.671846343, 0.678632670]  G_sigma/sigma in [1.187079, 1.199070]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.711776640, 0.718966303]  G_sigma/sigma in [1.173789, 1.185646]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.751675343, 0.759268023]  G_sigma/sigma in [1.162112, 1.173851]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.810571818, 0.818759412]  G_sigma/sigma in [1.179452, 1.191366]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.879239796, 0.888121007]  G_sigma/sigma in [1.208294, 1.220499]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.950827202, 0.960431517]  G_sigma/sigma in [1.237900, 1.250404]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [1.024516138, 1.034864786]  G_sigma/sigma in [1.267146, 1.279945]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.133011473, 1.144456034]  G_sigma/sigma in [1.334605, 1.348086]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.190110317, 1.202131633]  G_sigma/sigma in [1.338142, 1.351659]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.247482431, 1.260083263]  G_sigma/sigma in [1.341666, 1.355218]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.330635864, 1.344076630]  G_sigma/sigma in [1.371468, 1.385321]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.338718669, 1.352241080]  G_sigma/sigma in [1.324607, 1.337987]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.354289994, 1.367969691]  G_sigma/sigma in [1.288475, 1.301490]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.372275499, 1.386136868]  G_sigma/sigma in [1.257231, 1.269931]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.372857061, 1.386724304]  G_sigma/sigma in [1.212844, 1.225095]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.373436192, 1.387309285]  G_sigma/sigma in [1.171516, 1.183349]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.374013201, 1.387892122]  G_sigma/sigma in [1.132941, 1.144385]  > 2/sqrt5 (theorem applies)
+  G* >= 1.374013201 PROVED (at sigma 1.212784313); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.374013201
+ROW	results/onesq/broken2.poly	27	ABOVE	1.212784313	1.212796441	1.384422491	1.387892221	1.141513	0.992513	above
+  (21.5 s)
+results/onesq/broken3.poly: n 25  rho in [1.249279207, 1.249291700]  G in [1.351753671, 1.355141525] PROVED  G/rho in [1.082016, 1.084739]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.508724915 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.351753671
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.052094268, 0.052620472]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.104188535, 0.105240945]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.156282803, 0.157861417]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.208377070, 0.210481889]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.260471338, 0.263102362]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.312565605, 0.315722834]  G_sigma/sigma in [1.250984, 1.263620]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.353279080, 0.356847556]  G_sigma/sigma in [1.211941, 1.224183]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.393080792, 0.397051305]  G_sigma/sigma in [1.179923, 1.191841]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.432805054, 0.437176823]  G_sigma/sigma in [1.154813, 1.166477]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.472473544, 0.477246004]  G_sigma/sigma in [1.134591, 1.146051]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.512105298, 0.517278079]  G_sigma/sigma in [1.117965, 1.129258]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.551698706, 0.557271420]  G_sigma/sigma in [1.104034, 1.115186]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.591269071, 0.597241486]  G_sigma/sigma in [1.092203, 1.103236]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.630822626, 0.637194572]  G_sigma/sigma in [1.082034, 1.092964]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.670360424, 0.677131741]  G_sigma/sigma in [1.073196, 1.084036]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.709887021, 0.717057597]  G_sigma/sigma in [1.065445, 1.076207]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.766747217, 0.774492138]  G_sigma/sigma in [1.083091, 1.094032]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.832495692, 0.840904739]  G_sigma/sigma in [1.110635, 1.121853]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.902136703, 0.911249195]  G_sigma/sigma in [1.140199, 1.151716]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.984649513, 0.994595468]  G_sigma/sigma in [1.182261, 1.194203]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.105023255, 1.116185106]  G_sigma/sigma in [1.263612, 1.276376]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.165117522, 1.176886385]  G_sigma/sigma in [1.271771, 1.284617]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.225527108, 1.237906170]  G_sigma/sigma in [1.279549, 1.292473]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.287284413, 1.300287286]  G_sigma/sigma in [1.288027, 1.301038]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.327294965, 1.340701985]  G_sigma/sigma in [1.274938, 1.287817]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.331735386, 1.345187258]  G_sigma/sigma in [1.230003, 1.242428]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.336088344, 1.349584186]  G_sigma/sigma in [1.188319, 1.200323]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.340366521, 1.353905577]  G_sigma/sigma in [1.149548, 1.161160]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.341455826, 1.355005885]  G_sigma/sigma in [1.110811, 1.122031]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.341590070, 1.355141484]  G_sigma/sigma in [1.073891, 1.084739]  > 2/sqrt5 (theorem applies)
+  G* >= 1.341590070 PROVED (at sigma 1.249279207); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.341590070
+ROW	results/onesq/broken3.poly	25	ABOVE	1.249279207	1.249291700	1.351753671	1.355141525	1.082016	0.992513	above
+  (19.9 s)
+results/sharp/finger_dumbbell.poly: n 16  rho in [10.000000000, 10.000100000]  G in [0.997500000, 1.000000000] PROVED  G/rho in [0.099749, 0.100000]  G <= (2/sqrt5) rho PROVED (open case)  S 20.000000000 (exact square list, 15 squares, 386 families)
+  NOT COVERED at sigma = 1.109662709 (= 1.118 T, T = (1 - eps/2) G_lo = 0.992512500): exact pair a = (0.000000000, 10.010000000) on edge 11, b = (0.000000000, 9.990000000) on edge 14,
+    |a-b| in [0.020000000, 0.020000000] < T, reachm in [3.000016667, 3.000016667] >= sigma (exact), |a-b|/G_hi <= 0.020000
+    feature: finger/neck: chord across the interior, 3 corners on the shorter arc
+    reachm >= (sqrt5/2) G_hi (exact): G* <= |a-b| < G CERTIFIED (the scale theorem cannot give G for this polygon)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.059400, 0.060000]  
+    sigma/rho_lo 0.0667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.029700, 0.030000]  
+    sigma/rho_lo 0.1000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.019800, 0.020000]  
+    sigma/rho_lo 0.1333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.014850, 0.015000]  
+    sigma/rho_lo 0.1667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.011880, 0.012000]  
+    sigma/rho_lo 0.2000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.009900, 0.010000]  
+    sigma/rho_lo 0.2333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.008486, 0.008571]  
+    sigma/rho_lo 0.2667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.007425, 0.007500]  
+    sigma/rho_lo 0.3000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.006600, 0.006667]  
+    sigma/rho_lo 0.3333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.297000, 0.300000]  
+    sigma/rho_lo 0.3667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.270000, 0.272727]  
+    sigma/rho_lo 0.4000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.247500, 0.250000]  
+    sigma/rho_lo 0.4333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.228462, 0.230769]  
+    sigma/rho_lo 0.4667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.212143, 0.214286]  
+    sigma/rho_lo 0.5000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.198000, 0.200000]  
+    sigma/rho_lo 0.5333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.185625, 0.187500]  
+    sigma/rho_lo 0.5667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.174706, 0.176471]  
+    sigma/rho_lo 0.6000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.165000, 0.166667]  
+    sigma/rho_lo 0.6333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.156316, 0.157895]  
+    sigma/rho_lo 0.6667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.148500, 0.150000]  
+    sigma/rho_lo 0.7000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.141429, 0.142857]  
+    sigma/rho_lo 0.7333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.135000, 0.136364]  
+    sigma/rho_lo 0.7667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.129130, 0.130435]  
+    sigma/rho_lo 0.8000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.123750, 0.125000]  
+    sigma/rho_lo 0.8333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.118800, 0.120000]  
+    sigma/rho_lo 0.8667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.114231, 0.115385]  
+    sigma/rho_lo 0.9000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.110000, 0.111111]  
+    sigma/rho_lo 0.9333  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.106071, 0.107143]  
+    sigma/rho_lo 0.9667  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.102414, 0.103448]  
+    sigma/rho_lo 1.0000  G_sigma in [0.990000000, 1.000000000]  G_sigma/sigma in [0.099000, 0.100000]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/sharp/finger_dumbbell.poly	16	NOTCOVERED*	10.000000000	10.000100000	0.997500000	1.000000000	0.099749	0.992512	below
+  (1.7 s)
+results/sharp/finger_square.poly: n 8  rho in [2.000000000, 2.000020000]  G in [2.477116264, 2.483324576] PROVED  G/rho in [1.238546, 1.241662]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 4.000000000 (exact square list, 5 squares, 53 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 2.477116264
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.297000, 0.300000]  
+    sigma/rho_lo 0.0667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.148500, 0.150000]  
+    sigma/rho_lo 0.1000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.099000, 0.100000]  
+    sigma/rho_lo 0.1333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.074250, 0.075000]  
+    sigma/rho_lo 0.1667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.059400, 0.060000]  
+    sigma/rho_lo 0.2000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.049500, 0.050000]  
+    sigma/rho_lo 0.2333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.042429, 0.042857]  
+    sigma/rho_lo 0.2667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.037125, 0.037500]  
+    sigma/rho_lo 0.3000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.033000, 0.033333]  
+    sigma/rho_lo 0.3333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.029700, 0.030000]  
+    sigma/rho_lo 0.3667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.027000, 0.027273]  
+    sigma/rho_lo 0.4000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.024750, 0.025000]  
+    sigma/rho_lo 0.4333  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.022846, 0.023077]  
+    sigma/rho_lo 0.4667  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.021214, 0.021429]  
+    sigma/rho_lo 0.5000  G_sigma in [0.019800000, 0.020000000]  G_sigma/sigma in [0.019800, 0.020000]  
+    sigma/rho_lo 0.5333  G_sigma in [0.734945503, 0.742369195]  G_sigma/sigma in [0.689011, 0.695971]  
+    sigma/rho_lo 0.5667  G_sigma in [1.056000477, 1.066667148]  G_sigma/sigma in [0.931765, 0.941177]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [1.313383847, 1.326650350]  G_sigma/sigma in [1.094487, 1.105542]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [1.539371709, 1.554920918]  G_sigma/sigma in [1.215293, 1.227569]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [1.746196264, 1.763834611]  G_sigma/sigma in [1.309647, 1.322876]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.939996272, 1.959592194]  G_sigma/sigma in [1.385712, 1.399709]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.994478771, 2.014625021]  G_sigma/sigma in [1.359872, 1.373608]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [2.014357579, 2.034704625]  G_sigma/sigma in [1.313711, 1.326981]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [2.048166459, 2.068855009]  G_sigma/sigma in [1.280104, 1.293034]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [2.094163012, 2.115316174]  G_sigma/sigma in [1.256498, 1.269190]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [2.150799824, 2.172525075]  G_sigma/sigma in [1.240846, 1.253380]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [2.216698254, 2.239089146]  G_sigma/sigma in [1.231499, 1.243938]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [2.290635978, 2.313773715]  G_sigma/sigma in [1.227126, 1.239522]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [2.371537596, 2.395492521]  G_sigma/sigma in [1.226657, 1.239048]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [2.458464432, 2.483297406]  G_sigma/sigma in [1.229232, 1.241649]  > 2/sqrt5 (theorem applies)
+  G* >= 2.458464432 PROVED (at sigma 2.000000000); G*/G_hi >= 0.989989; theorem: S >= min(sqrt2 rho, G*) >= 2.458464432
+ROW	results/sharp/finger_square.poly	8	ABOVE	2.000000000	2.000020000	2.477116264	2.483324576	1.238546	0.992513	above
+  (1.3 s)
+results/sharp/sharp_43.poly: n 43  rho in [15.072173537, 15.072324258]  G in [13.582835679, 13.616877874] PROVED  G/rho in [0.901177, 0.903445]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 13.630614246 (exact square list, 9 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 13.582835679
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.013658422, 0.013796386]  G_sigma/sigma in [0.027186, 0.027461]  
+    sigma/rho_lo 0.0667  G_sigma in [0.027316844, 0.027592772]  G_sigma/sigma in [0.027186, 0.027461]  
+    sigma/rho_lo 0.1000  G_sigma in [0.040975266, 0.041389158]  G_sigma/sigma in [0.027186, 0.027461]  
+    sigma/rho_lo 0.1333  G_sigma in [0.054647952, 0.055199952]  G_sigma/sigma in [0.027193, 0.027468]  
+    sigma/rho_lo 0.1667  G_sigma in [0.784630961, 0.792556527]  G_sigma/sigma in [0.312349, 0.315505]  
+    sigma/rho_lo 0.2000  G_sigma in [1.497029957, 1.512151472]  G_sigma/sigma in [0.496620, 0.501637]  
+    sigma/rho_lo 0.2333  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.514565, 0.519763]  
+    sigma/rho_lo 0.2667  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.450244, 0.454792]  
+    sigma/rho_lo 0.3000  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.400217, 0.404260]  
+    sigma/rho_lo 0.3333  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.360195, 0.363834]  
+    sigma/rho_lo 0.3667  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.327450, 0.330758]  
+    sigma/rho_lo 0.4000  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.300163, 0.303195]  
+    sigma/rho_lo 0.4333  G_sigma in [1.809642956, 1.827922177]  G_sigma/sigma in [0.277073, 0.279872]  
+    sigma/rho_lo 0.4667  G_sigma in [1.873454402, 1.892378184]  G_sigma/sigma in [0.266355, 0.269045]  
+    sigma/rho_lo 0.5000  G_sigma in [2.401186767, 2.425441179]  G_sigma/sigma in [0.318625, 0.321844]  
+    sigma/rho_lo 0.5333  G_sigma in [3.874855363, 3.913995316]  G_sigma/sigma in [0.482038, 0.486907]  
+    sigma/rho_lo 0.5667  G_sigma in [5.392135416, 5.446601430]  G_sigma/sigma in [0.631331, 0.637708]  
+    sigma/rho_lo 0.6000  G_sigma in [6.838695508, 6.907773240]  G_sigma/sigma in [0.756216, 0.763855]  
+    sigma/rho_lo 0.6333  G_sigma in [7.991396570, 8.072117747]  G_sigma/sigma in [0.837172, 0.845628]  
+    sigma/rho_lo 0.6667  G_sigma in [9.406621545, 9.501637924]  G_sigma/sigma in [0.936158, 0.945614]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [10.083958913, 10.185817084]  G_sigma/sigma in [0.955778, 0.965433]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [10.878789002, 10.988675760]  G_sigma/sigma in [0.984245, 0.994187]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [11.411669788, 11.526939180]  G_sigma/sigma in [0.987567, 0.997543]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [11.933245449, 12.053783282]  G_sigma/sigma in [0.989675, 0.999672]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [12.454876810, 12.580683646]  G_sigma/sigma in [0.991619, 1.001635]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [12.818956781, 12.948441193]  G_sigma/sigma in [0.981352, 0.991264]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [12.872558861, 13.002584708]  G_sigma/sigma in [0.948957, 0.958542]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [12.997662267, 13.128951785]  G_sigma/sigma in [0.923959, 0.933292]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [13.219542938, 13.353073675]  G_sigma/sigma in [0.907327, 0.916492]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [13.480709095, 13.616877874]  G_sigma/sigma in [0.894410, 0.903445]  
+  G* >= 13.219542938 PROVED (at sigma 14.569767752); G*/G_hi >= 0.970820; theorem: S >= min(sqrt2 rho, G*) >= 13.219542938
+ROW	results/sharp/sharp_43.poly	43	ABOVE	15.072173537	15.072324258	13.582835679	13.616877874	0.901177	0.992513	above
+  (34.9 s)
+results/sharp/sharp_47.poly: n 47  rho in [14.923863198, 14.924012436]  G in [13.582390985, 13.616432066] PROVED  G/rho in [0.910103, 0.912393]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 13.625207508 (exact square list, 11 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 13.582390985
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.011153621, 0.011266284]  G_sigma/sigma in [0.022421, 0.022648]  
+    sigma/rho_lo 0.0667  G_sigma in [0.022307243, 0.022532568]  G_sigma/sigma in [0.022421, 0.022648]  
+    sigma/rho_lo 0.1000  G_sigma in [0.033686293, 0.034026558]  G_sigma/sigma in [0.022572, 0.022800]  
+    sigma/rho_lo 0.1333  G_sigma in [0.912711849, 0.921931160]  G_sigma/sigma in [0.458684, 0.463317]  
+    sigma/rho_lo 0.1667  G_sigma in [1.293824604, 1.306893539]  G_sigma/sigma in [0.520170, 0.525424]  
+    sigma/rho_lo 0.2000  G_sigma in [1.616484009, 1.632812130]  G_sigma/sigma in [0.541577, 0.547047]  
+    sigma/rho_lo 0.2333  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.523236, 0.528521]  
+    sigma/rho_lo 0.2667  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.457832, 0.462456]  
+    sigma/rho_lo 0.3000  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.406961, 0.411072]  
+    sigma/rho_lo 0.3333  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.366265, 0.369965]  
+    sigma/rho_lo 0.3667  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.332968, 0.336332]  
+    sigma/rho_lo 0.4000  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.305221, 0.308304]  
+    sigma/rho_lo 0.4333  G_sigma in [1.822030689, 1.840435040]  G_sigma/sigma in [0.281742, 0.284588]  
+    sigma/rho_lo 0.4667  G_sigma in [1.833711792, 1.852234133]  G_sigma/sigma in [0.263295, 0.265955]  
+    sigma/rho_lo 0.5000  G_sigma in [2.194961965, 2.217133298]  G_sigma/sigma in [0.294155, 0.297126]  
+    sigma/rho_lo 0.5333  G_sigma in [3.502383575, 3.537761186]  G_sigma/sigma in [0.440031, 0.444476]  
+    sigma/rho_lo 0.5667  G_sigma in [5.016209122, 5.066877901]  G_sigma/sigma in [0.593153, 0.599144]  
+    sigma/rho_lo 0.6000  G_sigma in [6.465200449, 6.530505504]  G_sigma/sigma in [0.722020, 0.729314]  
+    sigma/rho_lo 0.6333  G_sigma in [7.915192061, 7.995143495]  G_sigma/sigma in [0.837429, 0.845888]  
+    sigma/rho_lo 0.6667  G_sigma in [9.168965554, 9.261581367]  G_sigma/sigma in [0.921574, 0.930883]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [10.195214917, 10.298196886]  G_sigma/sigma in [0.975926, 0.985784]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [10.797862087, 10.906931401]  G_sigma/sigma in [0.986632, 0.996598]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [11.401135913, 11.516298902]  G_sigma/sigma in [0.996461, 1.006526]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [12.003441827, 12.124688714]  G_sigma/sigma in [1.005390, 1.015545]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [12.606374074, 12.733711186]  G_sigma/sigma in [1.013655, 1.023894]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [13.212283165, 13.345740571]  G_sigma/sigma in [1.021514, 1.031833]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [13.429729666, 13.565383501]  G_sigma/sigma in [0.999870, 1.009970]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [13.435936692, 13.571653224]  G_sigma/sigma in [0.964606, 0.974349]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [13.480267745, 13.616432066]  G_sigma/sigma in [0.934417, 0.943855]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [13.480267745, 13.616432066]  G_sigma/sigma in [0.903269, 0.912393]  > 2/sqrt5 (theorem applies)
+  G* >= 13.480267745 PROVED (at sigma 14.426401091); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 13.480267745
+ROW	results/sharp/sharp_47.poly	47	ABOVE	14.923863198	14.924012436	13.582390985	13.616432066	0.910103	0.992513	above
+  (41.1 s)
+results/roombreak/pent2.poly: n 5  rho in [1.043255673, 1.043266105]  G in [1.610189993, 1.614225556] PROVED  G/rho in [1.543413, 1.547296]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.799394319 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.475386321
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.068854874, 0.069550385]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.137709749, 0.139100770]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.206564623, 0.208651155]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.275419498, 0.278201541]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.344274372, 0.347751926]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.413129246, 0.417302311]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.481984121, 0.486852696]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.550838995, 0.556403081]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.619693870, 0.625953466]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.688548744, 0.695503851]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.757403618, 0.765054236]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.826258493, 0.834604622]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.895113367, 0.904155007]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.963968241, 0.973705392]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [1.032823116, 1.043255777]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [1.101677990, 1.112806162]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [1.170532865, 1.182356547]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [1.239387739, 1.251906932]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [1.308242613, 1.321457317]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [1.377097488, 1.391007703]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.431051927, 1.445506997]  G_sigma/sigma in [1.959596, 1.979390]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.459565272, 1.474308356]  G_sigma/sigma in [1.907793, 1.927064]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.482340370, 1.497313505]  G_sigma/sigma in [1.853321, 1.872041]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.502275487, 1.517449987]  G_sigma/sigma in [1.799985, 1.818166]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.520442104, 1.535800105]  G_sigma/sigma in [1.748881, 1.766547]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.537398565, 1.552927844]  G_sigma/sigma in [1.700371, 1.717546]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.553463260, 1.569154809]  G_sigma/sigma in [1.654504, 1.671216]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.568867379, 1.584714524]  G_sigma/sigma in [1.611234, 1.627509]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.583693435, 1.599690338]  G_sigma/sigma in [1.570376, 1.586238]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.598081454, 1.614223690]  G_sigma/sigma in [1.531821, 1.547294]  > 2/sqrt5 (theorem applies)
+  G* >= 1.598081454 PROVED (at sigma 1.043255673); G*/G_hi >= 0.989999; theorem: S >= min(sqrt2 rho, G*) >= 1.475386321
+ROW	results/roombreak/pent2.poly	5	ABOVE	1.043255673	1.043266105	1.610189993	1.614225556	1.543413	0.992513	above
+  (90.4 s)
+results/roombreak/hept1.poly: n 7  rho in [1.085589678, 1.085600534]  G in [1.930638504, 1.935477197] PROVED  G/rho in [1.778406, 1.782881]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 2.114514167 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.535255646
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.071648919, 0.072372652]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.143297837, 0.144745305]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.214946756, 0.217117957]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.286595675, 0.289490610]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.358244594, 0.361863262]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.429893512, 0.434235915]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.501542431, 0.506608567]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.573191350, 0.578981219]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.644840269, 0.651353872]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.716489187, 0.723726524]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.788138106, 0.796099177]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.859787025, 0.868471829]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.931435944, 0.940844482]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [1.003084862, 1.013217134]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [1.074733781, 1.085589787]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [1.146382700, 1.157962439]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [1.218031619, 1.230335091]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [1.289680537, 1.302707744]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [1.361329456, 1.375080396]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [1.432978375, 1.447453049]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [1.504627294, 1.519825701]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.573154309, 1.589044757]  G_sigma/sigma in [1.976078, 1.996039]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.629411425, 1.645870127]  G_sigma/sigma in [1.957756, 1.977531]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.680796315, 1.697774055]  G_sigma/sigma in [1.935349, 1.954898]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.729606402, 1.747077173]  G_sigma/sigma in [1.911890, 1.931202]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.775932683, 1.793871397]  G_sigma/sigma in [1.887594, 1.906661]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.821025497, 1.839419694]  G_sigma/sigma in [1.863836, 1.882663]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.864922530, 1.883760131]  G_sigma/sigma in [1.840595, 1.859187]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.907976368, 1.927248857]  G_sigma/sigma in [1.818153, 1.836519]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.916121550, 1.935476314]  G_sigma/sigma in [1.765051, 1.782880]  > 2/sqrt5 (theorem applies)
+  G* >= 1.916121550 PROVED (at sigma 1.085589678); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.535255646
+ROW	results/roombreak/hept1.poly	7	ABOVE	1.085589678	1.085600534	1.930638504	1.935477197	1.778406	0.992513	above
+  (120.6 s)
+results/sharp/sharp_48.poly: n 48  rho in [1.287766861, 1.287779739]  G in [1.348277359, 1.351656500] PROVED  G/rho in [1.046978, 1.049613]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.353842810 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.348277359
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.045222560, 0.045679353]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.090445119, 0.091358706]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.135671428, 0.137041846]  G_sigma/sigma in [1.053540, 1.064182]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.180890239, 0.182717413]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.226118680, 0.228402707]  G_sigma/sigma in [1.053539, 1.064180]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.271335358, 0.274076119]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.316561010, 0.319758596]  G_sigma/sigma in [1.053521, 1.064163]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.361780477, 0.365434826]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.403628098, 0.407705149]  G_sigma/sigma in [1.044775, 1.055329]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.454879740, 0.459474485]  G_sigma/sigma in [1.059694, 1.070398]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.495530262, 0.500535619]  G_sigma/sigma in [1.049449, 1.060050]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.527726407, 0.533056976]  G_sigma/sigma in [1.024499, 1.034848]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.558173316, 0.563811430]  G_sigma/sigma in [1.000253, 1.010356]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.588587311, 0.594532638]  G_sigma/sigma in [0.979415, 0.989308]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.618974872, 0.625227143]  G_sigma/sigma in [0.961315, 0.971025]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.649341054, 0.655900055]  G_sigma/sigma in [0.945446, 0.954996]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.679690122, 0.686555678]  G_sigma/sigma in [0.931421, 0.940829]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.734878460, 0.742301474]  G_sigma/sigma in [0.951102, 0.960709]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.801864154, 0.809963791]  G_sigma/sigma in [0.983176, 0.993107]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.873444569, 0.882267242]  G_sigma/sigma in [1.017394, 1.027671]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [0.944915865, 0.954460470]  G_sigma/sigma in [1.048233, 1.058821]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [0.971856959, 0.981673696]  G_sigma/sigma in [1.029114, 1.039510]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.001106745, 1.011218934]  G_sigma/sigma in [1.013997, 1.024239]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.030483552, 1.040892477]  G_sigma/sigma in [1.000262, 1.010366]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.059876389, 1.070582211]  G_sigma/sigma in [0.987641, 0.997617]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.094926640, 1.105986505]  G_sigma/sigma in [0.981060, 0.990970]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.137405795, 1.148894743]  G_sigma/sigma in [0.981377, 0.991289]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.179878490, 1.191796455]  G_sigma/sigma in [0.981665, 0.991581]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.223404477, 1.235762098]  G_sigma/sigma in [0.982779, 0.992707]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.338139935, 1.351656500]  G_sigma/sigma in [1.039117, 1.049613]  > 2/sqrt5 (theorem applies)
+  G* >= 1.338139935 PROVED (at sigma 1.287766861); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.338139935
+ROW	results/sharp/sharp_48.poly	48	ABOVE	1.287766861	1.287779739	1.348277359	1.351656500	1.046978	0.992513	above
+  (42.7 s)
+results/sharp/sharp_51.poly: n 51  rho in [1.242915186, 1.242927615]  G in [1.347000847, 1.350376789] PROVED  G/rho in [1.083732, 1.086459]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.350981956 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.347000847
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.051031029, 0.051546494]  G_sigma/sigma in [1.231726, 1.244168]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.080964642, 0.081782466]  G_sigma/sigma in [0.977114, 0.986984]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.122087033, 0.123320235]  G_sigma/sigma in [0.982264, 0.992185]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.163784930, 0.165439323]  G_sigma/sigma in [0.988311, 0.998294]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.208477067, 0.210582896]  G_sigma/sigma in [1.006394, 1.016560]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.263804996, 0.266469693]  G_sigma/sigma in [1.061235, 1.071954]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.322029964, 0.325282792]  G_sigma/sigma in [1.110396, 1.121612]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.380250763, 0.384091679]  G_sigma/sigma in [1.147255, 1.158843]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.438463644, 0.442892570]  G_sigma/sigma in [1.175901, 1.187779]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.500007906, 0.505058491]  G_sigma/sigma in [1.206859, 1.219050]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.539260872, 0.544707951]  G_sigma/sigma in [1.183276, 1.195228]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.573733577, 0.579528866]  G_sigma/sigma in [1.154008, 1.165665]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.608006177, 0.614147654]  G_sigma/sigma in [1.128871, 1.140274]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.642125194, 0.648611307]  G_sigma/sigma in [1.107061, 1.118243]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.676121687, 0.682951199]  G_sigma/sigma in [1.087961, 1.098951]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.712673562, 0.719872285]  G_sigma/sigma in [1.075104, 1.085964]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.769234921, 0.777004970]  G_sigma/sigma in [1.092169, 1.103201]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.844671429, 0.853203464]  G_sigma/sigma in [1.132648, 1.144089]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.885830664, 0.894778448]  G_sigma/sigma in [1.125322, 1.136689]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.920439784, 0.929737156]  G_sigma/sigma in [1.110824, 1.122044]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [0.960234374, 0.969933712]  G_sigma/sigma in [1.103666, 1.114814]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.006701765, 1.016870470]  G_sigma/sigma in [1.104480, 1.115637]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.058719342, 1.069413477]  G_sigma/sigma in [1.111048, 1.122271]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.118550130, 1.129848616]  G_sigma/sigma in [1.124926, 1.136289]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.239594490, 1.252115646]  G_sigma/sigma in [1.196794, 1.208883]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.259478242, 1.272200244]  G_sigma/sigma in [1.169222, 1.181033]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.279471202, 1.292395154]  G_sigma/sigma in [1.143791, 1.155344]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.279471202, 1.292395154]  G_sigma/sigma in [1.102941, 1.114082]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.297632196, 1.310739592]  G_sigma/sigma in [1.080024, 1.090933]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.336873021, 1.350376789]  G_sigma/sigma in [1.075595, 1.086459]  > 2/sqrt5 (theorem applies)
+  G* >= 1.336873021 PROVED (at sigma 1.242915186); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.336873021
+ROW	results/sharp/sharp_51.poly	51	ABOVE	1.242915186	1.242927615	1.347000847	1.350376789	1.083732	0.992513	above
+  (45.5 s)
+results/verify2/paloviita_H1000.poly: n 16  rho in [2997.572398569, 2997.602374293]  G in [13.942405407, 13.977348778] PROVED  G/rho in [0.004651, 0.004663]  G <= (2/sqrt5) rho PROVED (open case)  S 40.716512751 (exact square list, 7 squares, 0 families)
+  NOT COVERED at sigma = 15.510142714 (= 1.118 T, T = (1 - eps/2) G_lo = 13.872693380): exact pair a = (41.054687500, -39.281250000) on edge 7, b = (33.750000000, -32.750000000) on edge 6,
+    |a-b| in [9.798759413, 9.798759413] < T, reachm in [24.283602999, 24.283602999] >= sigma (exact), |a-b|/G_hi <= 0.701046
+    feature: wedge at corner 7 (reflex, interior angle 340.626 deg [float]), midpoint exterior
+    reachm >= (sqrt5/2) G_hi (exact): G* <= |a-b| < G CERTIFIED (the scale theorem cannot give G for this polygon)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.138488, 0.139887]  
+    sigma/rho_lo 0.0667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.069244, 0.069943]  
+    sigma/rho_lo 0.1000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.046163, 0.046629]  
+    sigma/rho_lo 0.1333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.034622, 0.034972]  
+    sigma/rho_lo 0.1667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.027698, 0.027977]  
+    sigma/rho_lo 0.2000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.023081, 0.023314]  
+    sigma/rho_lo 0.2333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.019784, 0.019984]  
+    sigma/rho_lo 0.2667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.017311, 0.017486]  
+    sigma/rho_lo 0.3000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.015388, 0.015543]  
+    sigma/rho_lo 0.3333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.013849, 0.013989]  
+    sigma/rho_lo 0.3667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.012590, 0.012717]  
+    sigma/rho_lo 0.4000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.011541, 0.011657]  
+    sigma/rho_lo 0.4333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.010653, 0.010761]  
+    sigma/rho_lo 0.4667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.009892, 0.009992]  
+    sigma/rho_lo 0.5000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.009233, 0.009326]  
+    sigma/rho_lo 0.5333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.008655, 0.008743]  
+    sigma/rho_lo 0.5667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.008146, 0.008229]  
+    sigma/rho_lo 0.6000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.007694, 0.007771]  
+    sigma/rho_lo 0.6333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.007289, 0.007362]  
+    sigma/rho_lo 0.6667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006924, 0.006994]  
+    sigma/rho_lo 0.7000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006595, 0.006661]  
+    sigma/rho_lo 0.7333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006295, 0.006358]  
+    sigma/rho_lo 0.7667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.006021, 0.006082]  
+    sigma/rho_lo 0.8000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005770, 0.005829]  
+    sigma/rho_lo 0.8333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005540, 0.005595]  
+    sigma/rho_lo 0.8667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005326, 0.005380]  
+    sigma/rho_lo 0.9000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.005129, 0.005181]  
+    sigma/rho_lo 0.9333  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004946, 0.004996]  
+    sigma/rho_lo 0.9667  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004775, 0.004824]  
+    sigma/rho_lo 1.0000  G_sigma in [13.837575291, 13.977348778]  G_sigma/sigma in [0.004616, 0.004663]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify2/paloviita_H1000.poly	16	NOTCOVERED*	2997.572398569	2997.602374293	13.942405407	13.977348778	0.004651	0.992513	below
+  (82.7 s)
+results/verify/arm_family_G1000.poly: n 16  rho in [2997.571616028, 2997.601591744]  G in [10.376760821, 10.402767740] PROVED  G/rho in [0.003462, 0.003470]  G <= (2/sqrt5) rho PROVED (open case)  S 68.968308180 (exact square list, 5 squares, 0 families)
+  NOT COVERED at sigma = 11.543563434 (= 1.118 T, T = (1 - eps/2) G_lo = 10.324877017): exact pair a = (-251751.864694583, 5202.918597308) on edge 15, b = (-251754.150364024, 5212.987300919) on edge 14,
+    |a-b| in [10.324876619, 10.324876619] < T, reachm in [247.025624585, 247.025624585] >= sigma (exact), |a-b|/G_hi <= 0.992512
+    feature: wedge at corner 15 (convex, interior angle 2.326 deg [float]), midpoint interior
+    reachm >= (sqrt5/2) G_hi (exact): G* <= |a-b| < G CERTIFIED (the scale theorem cannot give G for this polygon)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [4.052321594, 4.093254135]  G_sigma/sigma in [0.040556, 0.040966]  
+    sigma/rho_lo 0.0667  G_sigma in [8.104615301, 8.186480102]  G_sigma/sigma in [0.040556, 0.040966]  
+    sigma/rho_lo 0.1000  G_sigma in [10.337265233, 10.441682054]  G_sigma/sigma in [0.034485, 0.034834]  
+    sigma/rho_lo 0.1333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.025869, 0.026130]  
+    sigma/rho_lo 0.1667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.020695, 0.020904]  
+    sigma/rho_lo 0.2000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.017246, 0.017420]  
+    sigma/rho_lo 0.2333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.014782, 0.014931]  
+    sigma/rho_lo 0.2667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.012934, 0.013065]  
+    sigma/rho_lo 0.3000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.011497, 0.011613]  
+    sigma/rho_lo 0.3333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.010347, 0.010452]  
+    sigma/rho_lo 0.3667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.009407, 0.009502]  
+    sigma/rho_lo 0.4000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.008623, 0.008710]  
+    sigma/rho_lo 0.4333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.007960, 0.008040]  
+    sigma/rho_lo 0.4667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.007391, 0.007466]  
+    sigma/rho_lo 0.5000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006898, 0.006968]  
+    sigma/rho_lo 0.5333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006467, 0.006532]  
+    sigma/rho_lo 0.5667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.006087, 0.006148]  
+    sigma/rho_lo 0.6000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005749, 0.005807]  
+    sigma/rho_lo 0.6333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005446, 0.005501]  
+    sigma/rho_lo 0.6667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.005174, 0.005226]  
+    sigma/rho_lo 0.7000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004927, 0.004977]  
+    sigma/rho_lo 0.7333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004703, 0.004751]  
+    sigma/rho_lo 0.7667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004499, 0.004544]  
+    sigma/rho_lo 0.8000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004311, 0.004355]  
+    sigma/rho_lo 0.8333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.004139, 0.004181]  
+    sigma/rho_lo 0.8667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003980, 0.004020]  
+    sigma/rho_lo 0.9000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003832, 0.003871]  
+    sigma/rho_lo 0.9333  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003696, 0.003733]  
+    sigma/rho_lo 0.9667  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003568, 0.003604]  
+    sigma/rho_lo 1.0000  G_sigma in [10.339057767, 10.443492694]  G_sigma/sigma in [0.003449, 0.003484]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify/arm_family_G1000.poly	16	NOTCOVERED*	2997.571616028	2997.601591744	10.376760821	10.402767740	0.003462	0.992513	below
+  (193.9 s)
+results/verify/gon41.poly: n 41  rho in [17788.755158800, 17788.933046351]  G in [13553.147945799, 13587.115735137] PROVED  G/rho in [0.761887, 0.763804]  G <= (2/sqrt5) rho PROVED (open case)  S 13587.115735137 (exact square list, 7 squares, 0 families)
+  PROVED BY THE SCALE THEOREM: sigma = 12061692526135287467230132087156677183/800000000000000000000000000000000 (= 15077.115657669 = 1.112444 G_lo < rho), G_sigma >= T = 13485.382206070 PROVED (2032 cells), 4 sigma^2 < 5 T^2 exact,
+    so S >= min(sqrt2 rho, T) >= 13485.382206070, and T/G >= T/G_hi = 0.992513 >= 1 - eps = 0.9900: true
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [78.254705422, 79.045156992]  G_sigma/sigma in [0.131973, 0.133306]  
+    sigma/rho_lo 0.0667  G_sigma in [190.913981752, 192.842405810]  G_sigma/sigma in [0.160984, 0.162610]  
+    sigma/rho_lo 0.1000  G_sigma in [429.478874795, 433.817045248]  G_sigma/sigma in [0.241433, 0.243872]  
+    sigma/rho_lo 0.1333  G_sigma in [572.638487934, 578.422715085]  G_sigma/sigma in [0.241433, 0.243871]  
+    sigma/rho_lo 0.1667  G_sigma in [893.804673174, 902.833003206]  G_sigma/sigma in [0.301473, 0.304518]  
+    sigma/rho_lo 0.2000  G_sigma in [1688.950405916, 1706.010511026]  G_sigma/sigma in [0.474724, 0.479519]  
+    sigma/rho_lo 0.2333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.445839, 0.450343]  
+    sigma/rho_lo 0.2667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.390110, 0.394050]  
+    sigma/rho_lo 0.3000  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.346764, 0.350267]  
+    sigma/rho_lo 0.3333  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.312088, 0.315240]  
+    sigma/rho_lo 0.3667  G_sigma in [1850.550243132, 1869.242669831]  G_sigma/sigma in [0.283716, 0.286582]  
+    sigma/rho_lo 0.4000  G_sigma in [1975.649685984, 1995.605743418]  G_sigma/sigma in [0.277654, 0.280459]  
+    sigma/rho_lo 0.4333  G_sigma in [2911.368022391, 2940.775780193]  G_sigma/sigma in [0.377685, 0.381500]  
+    sigma/rho_lo 0.4667  G_sigma in [4692.949182364, 4740.352709459]  G_sigma/sigma in [0.565319, 0.571029]  
+    sigma/rho_lo 0.5000  G_sigma in [6426.384768289, 6491.297745746]  G_sigma/sigma in [0.722522, 0.729820]  
+    sigma/rho_lo 0.5333  G_sigma in [7956.271452156, 8036.637830461]  G_sigma/sigma in [0.838620, 0.847091]  
+    sigma/rho_lo 0.5667  G_sigma in [9270.521655201, 9364.163288082]  G_sigma/sigma in [0.919668, 0.928957]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [9983.593247731, 10084.437623971]  G_sigma/sigma in [0.935384, 0.944833]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [10758.290329853, 10866.959929144]  G_sigma/sigma in [0.954916, 0.964562]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [11622.609876570, 11740.009976333]  G_sigma/sigma in [0.980053, 0.989952]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [12495.070109094, 12621.282938479]  G_sigma/sigma in [1.003449, 1.013584]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [13235.432617126, 13369.123855683]  G_sigma/sigma in [1.014591, 1.024840]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.986303, 0.996266]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.945207, 0.954755]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.907399, 0.916564]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.872499, 0.881312]  
+    sigma/rho_lo 0.9000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.840184, 0.848671]  
+    sigma/rho_lo 0.9333  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.810177, 0.818361]  
+    sigma/rho_lo 0.9667  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.782240, 0.790142]  
+    sigma/rho_lo 1.0000  G_sigma in [13451.244577785, 13587.115735137]  G_sigma/sigma in [0.756166, 0.763804]  
+  G* >= 13485.382206070 PROVED (at sigma 15077.115657669); G*/G_hi >= 0.992513; theorem: S >= min(sqrt2 rho, G*) >= 13485.382206070
+ROW	results/verify/gon41.poly	41	PROVED	17788.755158800	17788.933046351	13553.147945799	13587.115735137	0.761887	0.992513	below
+  (20.1 s)
+results/verify/paloviita_H100.poly: n 16  rho in [297.673440114, 297.676416849]  G in [13.731707307, 13.766122613] PROVED  G/rho in [0.046130, 0.046246]  G <= (2/sqrt5) rho PROVED (open case)  S 575.627354213 (exact square list, 9 squares, 0 families)
+  NOT COVERED at sigma = 15.275752915 (= 1.118 T, T = (1 - eps/2) G_lo = 13.663048770): exact pair a = (-0.387898825, 15.000000000) on edge 0, b = (0.068518763, 11.241025703) on edge 1,
+    |a-b| in [3.786582203, 3.786582203] < T, reachm in [15.275754442, 15.275754442] >= sigma (exact), |a-b|/G_hi <= 0.275065
+    feature: wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 3.815156331, reachm >= 15.390994514 >= (sqrt5/2) G_hi (exact): G* <= 3.815156331 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 345.870 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [2.434991520, 2.459587394]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.0667  G_sigma in [4.869984061, 4.919175820]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1000  G_sigma in [7.304975116, 7.378762743]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1333  G_sigma in [9.739966080, 9.838349576]  G_sigma/sigma in [0.245402, 0.247881]  
+    sigma/rho_lo 0.1667  G_sigma in [12.174971850, 12.297951363]  G_sigma/sigma in [0.245403, 0.247881]  
+    sigma/rho_lo 0.2000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.228916, 0.231229]  
+    sigma/rho_lo 0.2333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.196214, 0.198196]  
+    sigma/rho_lo 0.2667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.171687, 0.173421]  
+    sigma/rho_lo 0.3000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.152611, 0.154152]  
+    sigma/rho_lo 0.3333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.137350, 0.138737]  
+    sigma/rho_lo 0.3667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.124863, 0.126125]  
+    sigma/rho_lo 0.4000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.114458, 0.115614]  
+    sigma/rho_lo 0.4333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.105654, 0.106721]  
+    sigma/rho_lo 0.4667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.098107, 0.099098]  
+    sigma/rho_lo 0.5000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.091567, 0.092491]  
+    sigma/rho_lo 0.5333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.085844, 0.086711]  
+    sigma/rho_lo 0.5667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.080794, 0.081610]  
+    sigma/rho_lo 0.6000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.076305, 0.077076]  
+    sigma/rho_lo 0.6333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.072289, 0.073020]  
+    sigma/rho_lo 0.6667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.068675, 0.069369]  
+    sigma/rho_lo 0.7000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.065405, 0.066065]  
+    sigma/rho_lo 0.7333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.062432, 0.063062]  
+    sigma/rho_lo 0.7667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.059717, 0.060321]  
+    sigma/rho_lo 0.8000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.057229, 0.057807]  
+    sigma/rho_lo 0.8333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.054940, 0.055495]  
+    sigma/rho_lo 0.8667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.052827, 0.053360]  
+    sigma/rho_lo 0.9000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.050870, 0.051384]  
+    sigma/rho_lo 0.9333  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.049053, 0.049549]  
+    sigma/rho_lo 0.9667  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.047362, 0.047840]  
+    sigma/rho_lo 1.0000  G_sigma in [13.628461387, 13.766122613]  G_sigma/sigma in [0.045783, 0.046246]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify/paloviita_H100.poly	16	NOTCOVERED*	297.673440114	297.676416849	13.731707307	13.766122613	0.046130	0.992513	below
+  (25.3 s)
+results/verify/paloviita_P100.poly: n 13  rho in [300.881591797, 300.884600613]  G in [1.240409047, 1.243517841] PROVED  G/rho in [0.004123, 0.004133]  G <= (2/sqrt5) rho PROVED (open case)  S 31.469394030 (exact square list, 1 squares, 0 families)
+  NOT COVERED at sigma = 1.379885377 (= 1.118 T, T = (1 - eps/2) G_lo = 1.234207002): exact pair a = (-4.379849383, -2.989612175) on edge 0, b = (-4.379880698, -2.995353937) on edge 1,
+    |a-b| in [0.005741847, 0.005741847] < T, reachm in [1.379885515, 1.379885515] >= sigma (exact), |a-b|/G_hi <= 0.004617
+    feature: wedge at corner 1 (reflex, interior angle 359.762 deg [float]), midpoint exterior
+    second pair on edges 0, 1: |a-b| <= 0.005785164, reachm >= 1.390295351 >= (sqrt5/2) G_hi (exact): G* <= 0.005785164 < G CERTIFIED (wedge at corner 1 (reflex, interior angle 359.762 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.041315991, 0.041733324]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.0667  G_sigma in [0.082631982, 0.083466648]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.1000  G_sigma in [0.123947973, 0.125199972]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.1333  G_sigma in [0.164142714, 0.165800721]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.1667  G_sigma in [0.205178392, 0.207250901]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.2000  G_sigma in [0.246214070, 0.248701081]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.2333  G_sigma in [0.289211936, 0.292133269]  G_sigma/sigma in [0.004119, 0.004161]  
+    sigma/rho_lo 0.2667  G_sigma in [0.328285427, 0.331601442]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3000  G_sigma in [0.369321106, 0.373051622]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3333  G_sigma in [0.410356784, 0.414501802]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.3667  G_sigma in [0.451392463, 0.455951982]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4000  G_sigma in [0.492428141, 0.497402163]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4333  G_sigma in [0.533463819, 0.538852343]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.4667  G_sigma in [0.574499498, 0.580302523]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5000  G_sigma in [0.615535176, 0.621752703]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5333  G_sigma in [0.656570855, 0.663202883]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.5667  G_sigma in [0.697606533, 0.704653064]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6000  G_sigma in [0.738642211, 0.746103244]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6333  G_sigma in [0.779677890, 0.787553424]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.6667  G_sigma in [0.820713568, 0.829003604]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7000  G_sigma in [0.861749247, 0.870453784]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7333  G_sigma in [0.902784925, 0.911903965]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.7667  G_sigma in [0.943820603, 0.953354145]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8000  G_sigma in [0.984856282, 0.994804325]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8333  G_sigma in [1.025891960, 1.036254505]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.8667  G_sigma in [1.066927639, 1.077704686]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9000  G_sigma in [1.107963317, 1.119154866]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9333  G_sigma in [1.148998996, 1.160605046]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 0.9667  G_sigma in [1.190034674, 1.202055226]  G_sigma/sigma in [0.004092, 0.004133]  
+    sigma/rho_lo 1.0000  G_sigma in [1.231070352, 1.243505406]  G_sigma/sigma in [0.004092, 0.004133]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify/paloviita_P100.poly	13	NOTCOVERED*	300.881591797	300.884600613	1.240409047	1.243517841	0.004123	0.992513	below
+  (95.2 s)
+results/verify/r2_gg_random_6_2_4.poly: n 9  rho in [0.126222646, 0.126223908]  G in [0.000481550, 0.000482757] PROVED  G/rho in [0.003815, 0.003825]  G <= (2/sqrt5) rho PROVED (open case)  S 0.218094392 (exact square list, 5 squares, 0 families)
+  NOT COVERED at sigma = 0.000535697 (= 1.118 T, T = (1 - eps/2) G_lo = 0.000479142): exact pair a = (0.128809409, -0.877137514) on edge 3, b = (0.128822968, -0.877141870) on edge 4,
+    |a-b| in [0.000014241, 0.000014241] < T, reachm in [0.000535697, 0.000535697] >= sigma (exact), |a-b|/G_hi <= 0.029499
+    feature: wedge at corner 4 (convex, interior angle 1.523 deg [float]), midpoint interior
+    second pair on edges 3, 4: |a-b| <= 0.000014348, reachm >= 0.000539739 >= (sqrt5/2) G_hi (exact): G* <= 0.000014348 < G CERTIFIED (wedge at corner 4 (convex, interior angle 1.523 deg [float]), midpoint interior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.000110731, 0.000111850]  G_sigma/sigma in [0.026318, 0.026584]  
+    sigma/rho_lo 0.0667  G_sigma in [0.000221463, 0.000223700]  G_sigma/sigma in [0.026318, 0.026584]  
+    sigma/rho_lo 0.1000  G_sigma in [0.000332194, 0.000335550]  G_sigma/sigma in [0.026318, 0.026584]  
+    sigma/rho_lo 0.1333  G_sigma in [0.000442926, 0.000447400]  G_sigma/sigma in [0.026318, 0.026584]  
+    sigma/rho_lo 0.1667  G_sigma in [0.000480988, 0.000485846]  G_sigma/sigma in [0.022864, 0.023095]  
+    sigma/rho_lo 0.2000  G_sigma in [0.000481669, 0.000486534]  G_sigma/sigma in [0.019080, 0.019273]  
+    sigma/rho_lo 0.2333  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.016359, 0.016524]  
+    sigma/rho_lo 0.2667  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.014314, 0.014459]  
+    sigma/rho_lo 0.3000  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.012724, 0.012852]  
+    sigma/rho_lo 0.3333  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.011451, 0.011567]  
+    sigma/rho_lo 0.3667  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.010410, 0.010515]  
+    sigma/rho_lo 0.4000  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.009543, 0.009639]  
+    sigma/rho_lo 0.4333  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.008809, 0.008898]  
+    sigma/rho_lo 0.4667  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.008180, 0.008262]  
+    sigma/rho_lo 0.5000  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.007634, 0.007711]  
+    sigma/rho_lo 0.5333  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.007157, 0.007229]  
+    sigma/rho_lo 0.5667  G_sigma in [0.000481806, 0.000486673]  G_sigma/sigma in [0.006736, 0.006804]  
+    sigma/rho_lo 0.6000  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.006311, 0.006374]  
+    sigma/rho_lo 0.6333  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.005979, 0.006039]  
+    sigma/rho_lo 0.6667  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.005680, 0.005737]  
+    sigma/rho_lo 0.7000  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.005409, 0.005464]  
+    sigma/rho_lo 0.7333  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.005163, 0.005215]  
+    sigma/rho_lo 0.7667  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004939, 0.004989]  
+    sigma/rho_lo 0.8000  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004733, 0.004781]  
+    sigma/rho_lo 0.8333  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004544, 0.004590]  
+    sigma/rho_lo 0.8667  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004369, 0.004413]  
+    sigma/rho_lo 0.9000  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004207, 0.004250]  
+    sigma/rho_lo 0.9333  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.004057, 0.004098]  
+    sigma/rho_lo 0.9667  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.003917, 0.003957]  
+    sigma/rho_lo 1.0000  G_sigma in [0.000477929, 0.000482757]  G_sigma/sigma in [0.003786, 0.003825]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify/r2_gg_random_6_2_4.poly	9	NOTCOVERED*	0.126222646	0.126223908	0.000481550	0.000482757	0.003815	0.992513	below
+  (80.1 s)
+results/verify/arm_family_G100.poly: n 16  rho in [297.673408838, 297.676385572]  G in [6.489608948, 6.505873632] PROVED  G/rho in [0.021801, 0.021856]  G <= (2/sqrt5) rho PROVED (open case)  S 68.995611715 (exact square list, 5 squares, 0 families)
+  NOT COVERED at sigma = 7.219325360 (= 1.118 T, T = (1 - eps/2) G_lo = 6.457160903): exact pair a = (38.581320346, -18.922427976) on edge 6, b = (41.150170546, -19.336903802) on edge 7,
+    |a-b| in [2.602072551, 2.602072551] < T, reachm in [7.219326082, 7.219326082] >= sigma (exact), |a-b|/G_hi <= 0.399957
+    feature: wedge at corner 7 (reflex, interior angle 339.568 deg [float]), midpoint exterior
+    second pair on edges 6, 7: |a-b| <= 2.621696726, reachm >= 7.273788574 >= (sqrt5/2) G_hi (exact): G* <= 2.621696726 < G CERTIFIED (wedge at corner 7 (reflex, interior angle 339.568 deg [float]), midpoint exterior)
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.215554922, 0.217732245]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.0667  G_sigma in [0.431109831, 0.435464476]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.1000  G_sigma in [0.644210463, 0.650717640]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.1333  G_sigma in [0.862219648, 0.870928937]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.1667  G_sigma in [1.083396580, 1.094339979]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.2000  G_sigma in [1.288420927, 1.301435280]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.2333  G_sigma in [1.501868343, 1.517038730]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.2667  G_sigma in [1.724439282, 1.741857860]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.3000  G_sigma in [1.949545698, 1.969238079]  G_sigma/sigma in [0.021831, 0.022051]  
+    sigma/rho_lo 0.3333  G_sigma in [2.166792893, 2.188679690]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.3667  G_sigma in [2.361038818, 2.384887695]  G_sigma/sigma in [0.021632, 0.021850]  
+    sigma/rho_lo 0.4000  G_sigma in [2.576841854, 2.602870560]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.4333  G_sigma in [2.796563885, 2.824812005]  G_sigma/sigma in [0.021680, 0.021899]  
+    sigma/rho_lo 0.4667  G_sigma in [3.003736686, 3.034077461]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.5000  G_sigma in [3.228356518, 3.260966180]  G_sigma/sigma in [0.021691, 0.021910]  
+    sigma/rho_lo 0.5333  G_sigma in [3.448878558, 3.483715715]  G_sigma/sigma in [0.021724, 0.021943]  
+    sigma/rho_lo 0.5667  G_sigma in [3.654517215, 3.691431530]  G_sigma/sigma in [0.021665, 0.021884]  
+    sigma/rho_lo 0.6000  G_sigma in [3.862470169, 3.901485019]  G_sigma/sigma in [0.021626, 0.021844]  
+    sigma/rho_lo 0.6333  G_sigma in [4.081321984, 4.122547458]  G_sigma/sigma in [0.021649, 0.021867]  
+    sigma/rho_lo 0.6667  G_sigma in [4.333585476, 4.377359066]  G_sigma/sigma in [0.021837, 0.022058]  
+    sigma/rho_lo 0.7000  G_sigma in [4.537214134, 4.583044580]  G_sigma/sigma in [0.021775, 0.021995]  
+    sigma/rho_lo 0.7333  G_sigma in [4.722077637, 4.769775391]  G_sigma/sigma in [0.021632, 0.021850]  
+    sigma/rho_lo 0.7667  G_sigma in [4.937795982, 4.987672709]  G_sigma/sigma in [0.021636, 0.021855]  
+    sigma/rho_lo 0.8000  G_sigma in [5.153683708, 5.205741119]  G_sigma/sigma in [0.021642, 0.021860]  
+    sigma/rho_lo 0.8333  G_sigma in [5.384448561, 5.438836930]  G_sigma/sigma in [0.021706, 0.021925]  
+    sigma/rho_lo 0.8667  G_sigma in [5.605320452, 5.661939850]  G_sigma/sigma in [0.021727, 0.021947]  
+    sigma/rho_lo 0.9000  G_sigma in [5.835252559, 5.894194504]  G_sigma/sigma in [0.021781, 0.022001]  
+    sigma/rho_lo 0.9333  G_sigma in [6.007473336, 6.068154884]  G_sigma/sigma in [0.021623, 0.021841]  
+    sigma/rho_lo 0.9667  G_sigma in [6.260561320, 6.323799313]  G_sigma/sigma in [0.021757, 0.021977]  
+    sigma/rho_lo 1.0000  G_sigma in [6.456713010, 6.521932333]  G_sigma/sigma in [0.021691, 0.021910]  
+  G*: no grid radius certified with G_sigma > (2/sqrt5) sigma
+ROW	results/verify/arm_family_G100.poly	16	NOTCOVERED*	297.673408838	297.676385572	6.489608948	6.505873632	0.021801	0.992513	below
+  (491.0 s)
+results/verify2/nobottle_30gon.poly: n 30  rho in [0.147815244, 0.147816722]  G in [0.291600218, 0.292331045] PROVED  G/rho in [1.972715, 1.977679]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 0.209045961 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 0.209042322
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.009755806, 0.009854351]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.019511612, 0.019708701]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.029267418, 0.029563052]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.039023224, 0.039417402]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.048779030, 0.049271753]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.058534836, 0.059126103]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.068290643, 0.068980454]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.078046449, 0.078834804]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.087802255, 0.088689155]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.097558061, 0.098543506]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.107313867, 0.108397856]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.117069673, 0.118252207]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.126825479, 0.128106557]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.136581285, 0.137960908]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.146337091, 0.147815258]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.156092897, 0.157669609]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.165848703, 0.167523960]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.175604509, 0.177378310]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.185360316, 0.187232661]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.195116122, 0.197087011]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [0.204871928, 0.206941362]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [0.214627734, 0.216795712]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [0.224383540, 0.226650063]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [0.234139346, 0.236504413]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [0.243895152, 0.246358764]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [0.253650958, 0.256213115]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [0.263406764, 0.266067465]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [0.273162570, 0.275921816]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [0.282918376, 0.285776166]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [0.289408252, 0.292331567]  G_sigma/sigma in [1.957905, 1.977682]  > 2/sqrt5 (theorem applies)
+  G* >= 0.289408252 PROVED (at sigma 0.147815244); G*/G_hi >= 0.990002; theorem: S >= min(sqrt2 rho, G*) >= 0.209042322
+ROW	results/verify2/nobottle_30gon.poly	30	ABOVE	0.147815244	0.147816722	0.291600218	0.292331045	1.972715	0.992513	above
+  (623.1 s)
+results/sharp/descents/br.poly: n 40  rho in [1.249097425, 1.249109916]  G in [1.317462190, 1.320764100] PROVED  G/rho in [1.054721, 1.057375]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.346471379 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.317462190
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.045912347, 0.046376108]  G_sigma/sigma in [1.102693, 1.113831]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.090019504, 0.090928792]  G_sigma/sigma in [1.081015, 1.091934]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.117816186, 0.119006248]  G_sigma/sigma in [0.943211, 0.952738]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.149763599, 0.151276362]  G_sigma/sigma in [0.899231, 0.908314]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.183404468, 0.185257038]  G_sigma/sigma in [0.880978, 0.889876]  
+    sigma/rho_lo 0.2000  G_sigma in [0.217332669, 0.219527948]  G_sigma/sigma in [0.869959, 0.878746]  
+    sigma/rho_lo 0.2333  G_sigma in [0.251655341, 0.254197315]  G_sigma/sigma in [0.863442, 0.872163]  
+    sigma/rho_lo 0.2667  G_sigma in [0.285984586, 0.288873320]  G_sigma/sigma in [0.858574, 0.867246]  
+    sigma/rho_lo 0.3000  G_sigma in [0.323572606, 0.326841016]  G_sigma/sigma in [0.863484, 0.872206]  
+    sigma/rho_lo 0.3333  G_sigma in [0.364689735, 0.368373469]  G_sigma/sigma in [0.875888, 0.884735]  
+    sigma/rho_lo 0.3667  G_sigma in [0.407859212, 0.411979002]  G_sigma/sigma in [0.890518, 0.899513]  
+    sigma/rho_lo 0.4000  G_sigma in [0.451048397, 0.455604441]  G_sigma/sigma in [0.902749, 0.911867]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.494231671, 0.499223910]  G_sigma/sigma in [0.913087, 0.922310]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.537556393, 0.542986256]  G_sigma/sigma in [0.922191, 0.931506]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.580658686, 0.586523925]  G_sigma/sigma in [0.929725, 0.939116]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.623802935, 0.630103975]  G_sigma/sigma in [0.936381, 0.945839]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.667039377, 0.673777148]  G_sigma/sigma in [0.942383, 0.951902]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.715572227, 0.722800229]  G_sigma/sigma in [0.954786, 0.964430]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.798234067, 0.806297038]  G_sigma/sigma in [1.009024, 1.019216]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.891483549, 0.900488433]  G_sigma/sigma in [1.070553, 1.081367]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [0.955073285, 0.964720490]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [1.000552965, 1.010659561]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.046032645, 1.056598632]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.091512325, 1.102537702]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.136992006, 1.148476773]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.182471686, 1.194415844]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.227951366, 1.240354915]  G_sigma/sigma in [1.092301, 1.103334]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.273449636, 1.286312764]  G_sigma/sigma in [1.092317, 1.103350]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.297295346, 1.310399339]  G_sigma/sigma in [1.074400, 1.085252]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.307556459, 1.320764100]  G_sigma/sigma in [1.046801, 1.057375]  > 2/sqrt5 (theorem applies)
+  G* >= 1.307556459 PROVED (at sigma 1.249097425); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.307556459
+ROW	results/sharp/descents/br.poly	40	ABOVE	1.249097425	1.249109916	1.317462190	1.320764100	1.054721	0.992513	above
+  (32.0 s)
+results/sharp/descents/ch26.poly: n 34  rho in [1.241547310, 1.241559726]  G in [1.107103952, 1.109878648] PROVED  G/rho in [0.891704, 0.893948]  G <= (2/sqrt5) rho PROVED (open case)  S 1.352778153 (exact square list, 11 squares, 2 families)
+  NOT COVERED at sigma = 1.231590948 (= 1.118 T, T = (1 - eps/2) G_lo = 1.101568432): exact pair a = (-4.404262080, -0.739482115) on edge 12, b = (-3.304178446, -0.773174405) on edge 21,
+    |a-b| in [1.100599460, 1.100599460] < T, reachm in [1.231591071, 1.231591071] >= sigma (exact), |a-b|/G_hi <= 0.991639
+    feature: finger/neck: chord across the interior, 9 corners on the shorter arc
+    no pair closer than T found admissible at (sqrt5/2) G_hi: G* < G not certified
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.051683031, 0.052205082]  G_sigma/sigma in [1.248838, 1.261452]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.061456592, 0.062077366]  G_sigma/sigma in [0.742500, 0.750000]  
+    sigma/rho_lo 0.1000  G_sigma in [0.061456592, 0.062077366]  G_sigma/sigma in [0.495000, 0.500000]  
+    sigma/rho_lo 0.1333  G_sigma in [0.061456592, 0.062077366]  G_sigma/sigma in [0.371250, 0.375000]  
+    sigma/rho_lo 0.1667  G_sigma in [0.061456592, 0.062077366]  G_sigma/sigma in [0.297000, 0.300000]  
+    sigma/rho_lo 0.2000  G_sigma in [0.061456592, 0.062077366]  G_sigma/sigma in [0.247500, 0.250000]  
+    sigma/rho_lo 0.2333  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.423861, 0.428143]  
+    sigma/rho_lo 0.2667  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.370879, 0.374625]  
+    sigma/rho_lo 0.3000  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.329670, 0.333000]  
+    sigma/rho_lo 0.3333  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.296703, 0.299700]  
+    sigma/rho_lo 0.3667  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.269730, 0.272455]  
+    sigma/rho_lo 0.4000  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.247252, 0.249750]  
+    sigma/rho_lo 0.4333  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.228233, 0.230538]  
+    sigma/rho_lo 0.4667  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.211931, 0.214071]  
+    sigma/rho_lo 0.5000  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.197802, 0.199800]  
+    sigma/rho_lo 0.5333  G_sigma in [0.122790270, 0.124030575]  G_sigma/sigma in [0.185439, 0.187312]  
+    sigma/rho_lo 0.5667  G_sigma in [0.122790270, 0.124030576]  G_sigma/sigma in [0.174531, 0.176294]  
+    sigma/rho_lo 0.6000  G_sigma in [0.122790270, 0.124030576]  G_sigma/sigma in [0.164835, 0.166500]  
+    sigma/rho_lo 0.6333  G_sigma in [0.195921161, 0.197900162]  G_sigma/sigma in [0.249164, 0.251681]  
+    sigma/rho_lo 0.6667  G_sigma in [0.274417263, 0.277189154]  G_sigma/sigma in [0.331543, 0.334892]  
+    sigma/rho_lo 0.7000  G_sigma in [0.356295247, 0.359894188]  G_sigma/sigma in [0.409967, 0.414108]  
+    sigma/rho_lo 0.7333  G_sigma in [0.439449004, 0.443887883]  G_sigma/sigma in [0.482663, 0.487538]  
+    sigma/rho_lo 0.7667  G_sigma in [0.523121239, 0.528405292]  G_sigma/sigma in [0.549582, 0.555133]  
+    sigma/rho_lo 0.8000  G_sigma in [0.606992560, 0.613123798]  G_sigma/sigma in [0.611125, 0.617298]  
+    sigma/rho_lo 0.8333  G_sigma in [0.690914376, 0.697893309]  G_sigma/sigma in [0.667794, 0.674539]  
+    sigma/rho_lo 0.8667  G_sigma in [0.774813786, 0.782640188]  G_sigma/sigma in [0.720082, 0.727356]  
+    sigma/rho_lo 0.9000  G_sigma in [0.858747811, 0.867422031]  G_sigma/sigma in [0.768528, 0.776291]  
+    sigma/rho_lo 0.9333  G_sigma in [0.942419293, 0.951938680]  G_sigma/sigma in [0.813288, 0.821503]  
+    sigma/rho_lo 0.9667  G_sigma in [1.020894034, 1.031206095]  G_sigma/sigma in [0.850630, 0.859222]  
+    sigma/rho_lo 1.0000  G_sigma in [1.098756414, 1.109854964]  G_sigma/sigma in [0.884990, 0.893929]  
+  G* >= 0.051683031 PROVED (at sigma 0.041384910); G*/G_hi >= 0.046566; theorem: S >= min(sqrt2 rho, G*) >= 0.051683031
+ROW	results/sharp/descents/ch26.poly	34	NOTCOVERED	1.241547310	1.241559726	1.107103952	1.109878648	0.891704	0.992513	below
+  (12.2 s)
+results/sharp/descents/house.poly: n 8  rho in [2.000000000, 2.000020000]  G in [2.593803691, 2.600304452] PROVED  G/rho in [1.296889, 1.300152]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 4.000000000 (exact square list, 5 squares, 53 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 2.593803691
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.132000000, 0.133333347]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.264000000, 0.266666693]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.396000000, 0.400000040]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.528000000, 0.533333387]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.660000000, 0.666666733]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.792000000, 0.800000080]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.924000000, 0.933333427]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [1.056000000, 1.066666773]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.980000, 2.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.782000, 1.800000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.620000, 1.636364]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.485000, 1.500000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.370769, 1.384615]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.272857, 1.285714]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.188000, 1.200000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.113750, 1.125000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [1.048235, 1.058824]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.990000, 1.000000]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.937895, 0.947368]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.891000, 0.900000]  
+    sigma/rho_lo 0.7000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.848571, 0.857143]  
+    sigma/rho_lo 0.7333  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.810000, 0.818182]  
+    sigma/rho_lo 0.7667  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.774783, 0.782609]  
+    sigma/rho_lo 0.8000  G_sigma in [1.188000000, 1.200000000]  G_sigma/sigma in [0.742500, 0.750000]  
+    sigma/rho_lo 0.8333  G_sigma in [1.438437408, 1.452967079]  G_sigma/sigma in [0.863062, 0.871780]  
+    sigma/rho_lo 0.8667  G_sigma in [1.719804162, 1.737175921]  G_sigma/sigma in [0.992195, 1.002217]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.970075770, 1.989975525]  G_sigma/sigma in [1.094487, 1.105542]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [2.199890618, 2.222111736]  G_sigma/sigma in [1.178513, 1.190417]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [2.415095636, 2.439490541]  G_sigma/sigma in [1.249187, 1.261805]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [2.574300611, 2.600303647]  G_sigma/sigma in [1.287150, 1.300152]  > 2/sqrt5 (theorem applies)
+  G* >= 2.574300611 PROVED (at sigma 2.000000000); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 2.574300611
+ROW	results/sharp/descents/house.poly	8	ABOVE	2.000000000	2.000020000	2.593803691	2.600304452	1.296889	0.992513	above
+  (50.8 s)
+results/sharp/descents/out_br.poly: n 48  rho in [1.287766861, 1.287779739]  G in [1.348277359, 1.351656500] PROVED  G/rho in [1.046978, 1.049613]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.353842810 (exact square list, 1 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.348277359
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.045222560, 0.045679353]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.0667  G_sigma in [0.090445119, 0.091358706]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1000  G_sigma in [0.135671428, 0.137041846]  G_sigma/sigma in [1.053540, 1.064182]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1333  G_sigma in [0.180890239, 0.182717413]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.1667  G_sigma in [0.226118680, 0.228402707]  G_sigma/sigma in [1.053539, 1.064180]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2000  G_sigma in [0.271335358, 0.274076119]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2333  G_sigma in [0.316561010, 0.319758596]  G_sigma/sigma in [1.053521, 1.064163]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.2667  G_sigma in [0.361780477, 0.365434826]  G_sigma/sigma in [1.053511, 1.064153]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3000  G_sigma in [0.403628098, 0.407705149]  G_sigma/sigma in [1.044775, 1.055329]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3333  G_sigma in [0.454879740, 0.459474485]  G_sigma/sigma in [1.059694, 1.070398]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.3667  G_sigma in [0.495530262, 0.500535619]  G_sigma/sigma in [1.049449, 1.060050]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4000  G_sigma in [0.527726407, 0.533056976]  G_sigma/sigma in [1.024499, 1.034848]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4333  G_sigma in [0.558173316, 0.563811430]  G_sigma/sigma in [1.000253, 1.010356]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.4667  G_sigma in [0.588587311, 0.594532638]  G_sigma/sigma in [0.979415, 0.989308]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5000  G_sigma in [0.618974872, 0.625227143]  G_sigma/sigma in [0.961315, 0.971025]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5333  G_sigma in [0.649341054, 0.655900055]  G_sigma/sigma in [0.945446, 0.954996]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.5667  G_sigma in [0.679690122, 0.686555678]  G_sigma/sigma in [0.931421, 0.940829]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6000  G_sigma in [0.734878460, 0.742301474]  G_sigma/sigma in [0.951102, 0.960709]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6333  G_sigma in [0.801864154, 0.809963791]  G_sigma/sigma in [0.983176, 0.993107]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.6667  G_sigma in [0.873444569, 0.882267242]  G_sigma/sigma in [1.017394, 1.027671]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7000  G_sigma in [0.944915865, 0.954460470]  G_sigma/sigma in [1.048233, 1.058821]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7333  G_sigma in [0.971856959, 0.981673696]  G_sigma/sigma in [1.029114, 1.039510]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.7667  G_sigma in [1.001106745, 1.011218934]  G_sigma/sigma in [1.013997, 1.024239]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8000  G_sigma in [1.030483552, 1.040892477]  G_sigma/sigma in [1.000262, 1.010366]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [1.059876389, 1.070582211]  G_sigma/sigma in [0.987641, 0.997617]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.094926640, 1.105986505]  G_sigma/sigma in [0.981060, 0.990970]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.137405795, 1.148894743]  G_sigma/sigma in [0.981377, 0.991289]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.179878490, 1.191796455]  G_sigma/sigma in [0.981665, 0.991581]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.223404477, 1.235762098]  G_sigma/sigma in [0.982779, 0.992707]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.338139935, 1.351656500]  G_sigma/sigma in [1.039117, 1.049613]  > 2/sqrt5 (theorem applies)
+  G* >= 1.338139935 PROVED (at sigma 1.287766861); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.338139935
+ROW	results/sharp/descents/out_br.poly	48	ABOVE	1.287766861	1.287779739	1.348277359	1.351656500	1.046978	0.992513	above
+  (40.8 s)
+results/sharp/descents/out_ch26.poly: n 52  rho in [1.233305789, 1.233318122]  G in [1.307548230, 1.310825294] PROVED  G/rho in [1.060187, 1.062855]  G > (2/sqrt5) rho PROVED (theorem mid:B(2) applies directly)  S 1.324614731 (exact square list, 9 squares, 0 families)
+  scale test not needed: theorem mid:B(2) gives S >= min(sqrt2 rho, G) >= 1.307548230
+  profile sigma -> G_sigma (PROVED enclosures, eps 1/100), sigma_k = rho_lo k/30:
+    sigma/rho_lo 0.0333  G_sigma in [0.017647030, 0.017825283]  G_sigma/sigma in [0.429262, 0.433598]  
+    sigma/rho_lo 0.0667  G_sigma in [0.035291857, 0.035648340]  G_sigma/sigma in [0.429235, 0.433571]  
+    sigma/rho_lo 0.1000  G_sigma in [0.052937786, 0.053472511]  G_sigma/sigma in [0.429235, 0.433571]  
+    sigma/rho_lo 0.1333  G_sigma in [0.058139102, 0.058726366]  G_sigma/sigma in [0.353556, 0.357128]  
+    sigma/rho_lo 0.1667  G_sigma in [0.058424701, 0.059014850]  G_sigma/sigma in [0.284235, 0.287106]  
+    sigma/rho_lo 0.2000  G_sigma in [0.105361955, 0.106426217]  G_sigma/sigma in [0.427153, 0.431467]  
+    sigma/rho_lo 0.2333  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.439269, 0.443706]  
+    sigma/rho_lo 0.2667  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.384360, 0.388243]  
+    sigma/rho_lo 0.3000  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.341654, 0.345105]  
+    sigma/rho_lo 0.3333  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.307488, 0.310594]  
+    sigma/rho_lo 0.3667  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.279535, 0.282358]  
+    sigma/rho_lo 0.4000  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.256240, 0.258828]  
+    sigma/rho_lo 0.4333  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.236529, 0.238919]  
+    sigma/rho_lo 0.4667  G_sigma in [0.126408974, 0.127685832]  G_sigma/sigma in [0.219634, 0.221853]  
+    sigma/rho_lo 0.5000  G_sigma in [0.150948259, 0.152472989]  G_sigma/sigma in [0.244786, 0.247259]  
+    sigma/rho_lo 0.5333  G_sigma in [0.236672104, 0.239062731]  G_sigma/sigma in [0.359814, 0.363448]  
+    sigma/rho_lo 0.5667  G_sigma in [0.322197200, 0.325451718]  G_sigma/sigma in [0.461024, 0.465681]  
+    sigma/rho_lo 0.6000  G_sigma in [0.407351086, 0.411465743]  G_sigma/sigma in [0.550487, 0.556047]  
+    sigma/rho_lo 0.6333  G_sigma in [0.492138092, 0.497109184]  G_sigma/sigma in [0.630063, 0.636427]  
+    sigma/rho_lo 0.6667  G_sigma in [0.576594846, 0.582419036]  G_sigma/sigma in [0.701280, 0.708363]  
+    sigma/rho_lo 0.7000  G_sigma in [0.660761492, 0.667435851]  G_sigma/sigma in [0.765378, 0.773109]  
+    sigma/rho_lo 0.7333  G_sigma in [0.744674794, 0.752196762]  G_sigma/sigma in [0.823369, 0.831686]  
+    sigma/rho_lo 0.7667  G_sigma in [0.828366735, 0.836734075]  G_sigma/sigma in [0.876083, 0.884932]  
+    sigma/rho_lo 0.8000  G_sigma in [0.911864668, 0.921075422]  G_sigma/sigma in [0.924208, 0.933543]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8333  G_sigma in [0.995191883, 1.005244327]  G_sigma/sigma in [0.968316, 0.978097]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.8667  G_sigma in [1.077511629, 1.088395585]  G_sigma/sigma in [1.008090, 1.018272]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9000  G_sigma in [1.143186062, 1.154733396]  G_sigma/sigma in [1.029920, 1.040324]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9333  G_sigma in [1.188251266, 1.200253804]  G_sigma/sigma in [1.032288, 1.042715]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 0.9667  G_sigma in [1.233622977, 1.246083815]  G_sigma/sigma in [1.034749, 1.045201]  > 2/sqrt5 (theorem applies)
+    sigma/rho_lo 1.0000  G_sigma in [1.297717041, 1.310825294]  G_sigma/sigma in [1.052227, 1.062855]  > 2/sqrt5 (theorem applies)
+  G* >= 1.297717041 PROVED (at sigma 1.233305789); G*/G_hi >= 0.990000; theorem: S >= min(sqrt2 rho, G*) >= 1.297717041
+ROW	results/sharp/descents/out_ch26.poly	52	ABOVE	1.233305789	1.233318122	1.307548230	1.310825294	1.060187	0.992513	above
+  (39.1 s)
+# named run stopped here after 39 of 48 (the remaining sharp/descents polygons are rerun without profile in scale_named2.txt)

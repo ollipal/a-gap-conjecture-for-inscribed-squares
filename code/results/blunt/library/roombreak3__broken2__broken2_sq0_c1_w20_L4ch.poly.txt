@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak3__broken2__broken2_sq0_c1_w20_L4ch.poly: 35 corners
+rho in [1.212781544, 1.212793672] PROVED
+G = g_mid in [0.041558845, 0.041600446] (certified by gapmid / refined)   G/rho <= 0.034302
+corners with interior angle < 48.19 deg (tip pairs sharp): []
+levels: N = 81: cells: no loop, nodes: loop (refine);  |  N = 145: certified graph loop; also with arc < L/2; c = 0.041559 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 145): height: d >= 0.227785 (exact lower bound), F >= 0.113892 (exact lower bound), forward arc length in [0.0063, 0.2673] L (float)
+graph loop with forward arc < L/2 on every cell (N = 145): height: d >= 0.227785 (exact lower bound), F >= 0.113892 (exact lower bound), forward arc length in [0.0063, 0.2673] L (float)
+QUESTION B: certified c = 0.041558845 (N = 145; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 0.999000
+  loop: height: d >= 0.227785 (exact lower bound), F >= 0.113892 (exact lower bound), forward arc length in [0.0063, 0.2673] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 0.041558845  (min(sqrt2 rho_lo, G_lo) = 0.041558845)   (S = 2.485174084 known)
+ROW	roombreak3__broken2__broken2_sq0_c1_w20_L4ch.poly	35	1.212781544	0.041558845	0.041600446	CERTIFIED GRAPH LOOP	c>=0.99G	0.041558845	0.041558845	145	3.6s

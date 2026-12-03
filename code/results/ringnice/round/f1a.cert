@@ -1,0 +1,21 @@
+The curve: 10 pieces (6 segments, 3 inner arcs, 1 outer arcs)
+R1 = 3017767/1250000, DELTA = 1/25000000
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    no segment is degenerate
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 11748
+  closed by SIDE 415, by DISTANCE 5364, by the LEMMA 145
+  deepest subdivision 18
+  ok    cells left open: 0
+
+PROVED: for every R with 1 + sqrt2 < R <= 3017767/1250000, the curve J_R lies in the annulus 1 <= |x| <= R,
+winds once around the origin, and has no inscribed square of side >= sqrt2.
+2.68 s

@@ -1,0 +1,118 @@
+validation: corecheck: cases with answers known independently, run before anything else
+validation: maxd2 of three sides of the 4-square from the midpoint of the fourth = 20 (F = (sqrt5/2) 4): expected 20, got 20: PASS
+validation: tri_width2 of the 3-4-5 triangle = (12/5)^2: expected 144/25, got 144/25: PASS
+validation: lerp at 1/4 of (0,0)-(4,8) = (1,2): expected 1,2, got 1,2: PASS
+validation: the 4-square has a cyclic inscribed square: expected true, got true: PASS
+validation: NEGATIVE: quadruple with boundary order 0,2,1,3 is not cyclic: expected false, got false: PASS
+validation: quadruple in boundary order is cyclic: expected true, got true: PASS
+validation-arc (three sides of the 4-square; must print false for fat): chord^2 = 16 (chord 4.000000 display); chord^2 < GLO2: true
+validation-arc (three sides of the 4-square; must print false for fat): max |x - m|^2 on the arc = 20.000 (display) < RHO_LO2: true  (the arc lies in the open disc B(m, rho))
+validation-arc (three sides of the 4-square; must print false for fat): fat at its own chord (w^2 >= triangle bound 8.0 > d^2, E^2 > 2 d^2, F^2 > (5/4) d^2): false
+validation-arc (three sides of the 4-square; must print false for fat): not confined at tau^2 = GLO2 (w^2 >= tau^2, E^2 >= 2 tau^2, F^2 >= (5/4) tau^2): false
+validation: NEGATIVE: three sides of a square are refused (not fat: equality): expected false, got false: PASS
+validation: NEGATIVE: crossing chords detected: expected true, got true: PASS
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: corecheck: 14 of 14 cases PASS
+POLYGON results/ladder/horn_m4_G2_T5.poly: n = 42, simple true, positively oriented true
+CONSTANTS: GLO2 = 3358 < g_lo^2, GHI2 = 3365 > g_hi^2, RHO_LO2 = 222571 < rho_lo^2 (g_lo, g_hi, rho_lo from the gapmid file; checks: true true true)
+A (corridor pair v37, pA on side 3): chord^2 = 4514339359972/1863217225 (chord 49.222691 display); chord^2 < GLO2: true
+A (corridor pair v37, pA on side 3): max |x - m|^2 on the arc = 171358.733 (display) < RHO_LO2: true  (the arc lies in the open disc B(m, rho))
+A (corridor pair v37, pA on side 3): fat at its own chord (w^2 >= triangle bound 39999.7 > d^2, E^2 > 2 d^2, F^2 > (5/4) d^2): true
+A (corridor pair v37, pA on side 3): not confined at tau^2 = GLO2 (w^2 >= tau^2, E^2 >= 2 tau^2, F^2 >= (5/4) tau^2): true
+A: midpoint of the chord strictly inside P: true
+B (wall pair qB on side 36, v0): chord^2 = 132734465665/74528689 (chord 42.201716 display); chord^2 < GLO2: true
+B (wall pair qB on side 36, v0): max |x - m|^2 on the arc = 90050.631 (display) < RHO_LO2: true  (the arc lies in the open disc B(m, rho))
+B (wall pair qB on side 36, v0): fat at its own chord (w^2 >= triangle bound 20000.4 > d^2, E^2 > 2 d^2, F^2 > (5/4) d^2): true
+B (wall pair qB on side 36, v0): not confined at tau^2 = GLO2 (w^2 >= tau^2, E^2 >= 2 tau^2, F^2 >= (5/4) tau^2): true
+B: midpoint of the chord strictly inside P: false ; on the boundary: false
+C: arc A = [v37 -> pA] contains v0 and not qB; arc B = [qB -> v0] contains v37 and not pA: INTERLACED (by the side indices 36 < 37 <= 41 < 42 = 0 < 3)
+C: the chords [v37, pA] and [qB, v0] meet: false; |qB - pA|^2 = 7735.150 (display) > GHI2: true
+RESULT A ok true; B ok true; chords disjoint true; union chord longer than g_mid true
+K1: n = 35, simple true, positively oriented true
+K2: n = 38, simple true, positively oriented true
+K1: n = 35, squares in the exact list: 2093, sliding families: 12 (list complete only if 0)
+K1: SQUARE with a corner on the inserted chord: side 726.537410 (display), cyclic true, side^2 >= GLO2 true, edges [8, 34, 27, 23]
+K1: SQUARE with a corner on the inserted chord: side 606.594178 (display), cyclic false, side^2 >= GLO2 true, edges [7, 8, 34, 27]
+K1: SQUARE with a corner on the inserted chord: side 585.286098 (display), cyclic false, side^2 >= GLO2 true, edges [8, 8, 34, 27]
+K1: SQUARE with a corner on the inserted chord: side 426.620410 (display), cyclic true, side^2 >= GLO2 true, edges [26, 34, 31, 27]
+K1: SQUARE with a corner on the inserted chord: side 416.642762 (display), cyclic true, side^2 >= GLO2 true, edges [4, 8, 26, 34]
+K1: SQUARE with a corner on the inserted chord: side 398.336557 (display), cyclic false, side^2 >= GLO2 true, edges [28, 31, 34, 29]
+K1: SQUARE with a corner on the inserted chord: side 370.107642 (display), cyclic true, side^2 >= GLO2 true, edges [1, 2, 31, 34]
+K1: SQUARE with a corner on the inserted chord: side 367.616976 (display), cyclic true, side^2 >= GLO2 true, edges [26, 26, 34, 31]
+K1: SQUARE with a corner on the inserted chord: side 153.073712 (display), cyclic false, side^2 >= GLO2 true, edges [29, 29, 33, 34]
+K1: SQUARE with a corner on the inserted chord: side 144.659256 (display), cyclic false, side^2 >= GLO2 true, edges [4, 30, 34, 30]
+K1: SQUARE with a corner on the inserted chord: side 66.913299 (display), cyclic true, side^2 >= GLO2 true, edges [0, 1, 33, 34]
+K1: RESULT cyclic squares 1263; cyclic with side^2 >= GLO2: 1263, of which with a corner on the inserted chord 6, without 1257
+K1: RESULT least side (display) among cyclic squares with side^2 >= GLO2: with a corner on the chord Some(66.91329944960928), without Some(59.80072646642995)
+K2: n = 38, squares in the exact list: 2610, sliding families: 14 (list complete only if 0)
+K2: SQUARE with a corner on the inserted chord: side 1523.345660 (display), cyclic true, side^2 >= GLO2 true, edges [13, 37, 24, 17]
+K2: SQUARE with a corner on the inserted chord: side 1483.066700 (display), cyclic false, side^2 >= GLO2 true, edges [14, 21, 15, 37]
+K2: SQUARE with a corner on the inserted chord: side 1464.324759 (display), cyclic false, side^2 >= GLO2 true, edges [14, 22, 15, 37]
+K2: SQUARE with a corner on the inserted chord: side 1362.837296 (display), cyclic true, side^2 >= GLO2 true, edges [14, 14, 15, 37]
+K2: SQUARE with a corner on the inserted chord: side 1362.837296 (display), cyclic true, side^2 >= GLO2 true, edges [14, 15, 15, 37]
+K2: SQUARE with a corner on the inserted chord: side 1191.141142 (display), cyclic true, side^2 >= GLO2 true, edges [13, 37, 24, 23]
+K2: SQUARE with a corner on the inserted chord: side 518.094825 (display), cyclic true, side^2 >= GLO2 true, edges [6, 10, 29, 37]
+K2: SQUARE with a corner on the inserted chord: side 477.843830 (display), cyclic true, side^2 >= GLO2 true, edges [6, 11, 29, 37]
+K2: SQUARE with a corner on the inserted chord: side 476.539280 (display), cyclic true, side^2 >= GLO2 true, edges [6, 37, 31, 9]
+K2: SQUARE with a corner on the inserted chord: side 453.801116 (display), cyclic true, side^2 >= GLO2 true, edges [6, 37, 31, 31]
+K2: SQUARE with a corner on the inserted chord: side 444.806544 (display), cyclic false, side^2 >= GLO2 true, edges [6, 30, 29, 37]
+K2: SQUARE with a corner on the inserted chord: side 426.538034 (display), cyclic false, side^2 >= GLO2 true, edges [6, 29, 29, 37]
+K2: SQUARE with a corner on the inserted chord: side 389.577601 (display), cyclic true, side^2 >= GLO2 true, edges [7, 37, 35, 30]
+K2: SQUARE with a corner on the inserted chord: side 360.068743 (display), cyclic true, side^2 >= GLO2 true, edges [5, 6, 34, 37]
+K2: SQUARE with a corner on the inserted chord: side 350.828399 (display), cyclic true, side^2 >= GLO2 true, edges [8, 28, 32, 37]
+K2: SQUARE with a corner on the inserted chord: side 350.291514 (display), cyclic true, side^2 >= GLO2 true, edges [5, 5, 34, 37]
+K2: SQUARE with a corner on the inserted chord: side 319.061391 (display), cyclic false, side^2 >= GLO2 true, edges [6, 33, 37, 35]
+K2: SQUARE with a corner on the inserted chord: side 312.271671 (display), cyclic true, side^2 >= GLO2 true, edges [2, 6, 7, 37]
+K2: SQUARE with a corner on the inserted chord: side 288.257764 (display), cyclic true, side^2 >= GLO2 true, edges [3, 37, 35, 34]
+K2: SQUARE with a corner on the inserted chord: side 278.752108 (display), cyclic true, side^2 >= GLO2 true, edges [2, 37, 35, 34]
+K2: SQUARE with a corner on the inserted chord: side 272.177815 (display), cyclic true, side^2 >= GLO2 true, edges [2, 7, 7, 37]
+K2: SQUARE with a corner on the inserted chord: side 270.213042 (display), cyclic true, side^2 >= GLO2 true, edges [2, 37, 35, 35]
+K2: SQUARE with a corner on the inserted chord: side 213.186952 (display), cyclic false, side^2 >= GLO2 true, edges [8, 32, 37, 33]
+K2: SQUARE with a corner on the inserted chord: side 196.126775 (display), cyclic false, side^2 >= GLO2 true, edges [7, 32, 37, 33]
+K2: SQUARE with a corner on the inserted chord: side 153.073712 (display), cyclic false, side^2 >= GLO2 true, edges [32, 32, 36, 37]
+K2: SQUARE with a corner on the inserted chord: side 124.787361 (display), cyclic false, side^2 >= GLO2 true, edges [3, 32, 4, 37]
+K2: SQUARE with a corner on the inserted chord: side 123.075956 (display), cyclic false, side^2 >= GLO2 true, edges [4, 32, 4, 37]
+K2: SQUARE with a corner on the inserted chord: side 119.793828 (display), cyclic false, side^2 >= GLO2 true, edges [3, 33, 4, 37]
+K2: SQUARE with a corner on the inserted chord: side 89.499358 (display), cyclic true, side^2 >= GLO2 true, edges [3, 4, 4, 37]
+K2: SQUARE with a corner on the inserted chord: side 89.499358 (display), cyclic true, side^2 >= GLO2 true, edges [3, 3, 4, 37]
+K2: RESULT cyclic squares 1577; cyclic with side^2 >= GLO2: 1574, of which with a corner on the inserted chord 19, without 1555
+K2: RESULT least side (display) among cyclic squares with side^2 >= GLO2: with a corner on the chord Some(89.49935845317307), without Some(59.66727450538389)
+P: n = 42, squares in the exact list: 3209, sliding families: 30 (list complete only if 0)
+P: SQUARE with a corner on the inserted chord: side 1229.202611 (display), cyclic true, side^2 >= GLO2 true, edges [13, 41, 24, 16]
+P: SQUARE with a corner on the inserted chord: side 1118.114614 (display), cyclic true, side^2 >= GLO2 true, edges [13, 41, 24, 24]
+P: SQUARE with a corner on the inserted chord: side 1052.484556 (display), cyclic false, side^2 >= GLO2 true, edges [15, 25, 41, 26]
+P: SQUARE with a corner on the inserted chord: side 1014.256696 (display), cyclic false, side^2 >= GLO2 true, edges [14, 25, 41, 26]
+P: SQUARE with a corner on the inserted chord: side 956.111047 (display), cyclic true, side^2 >= GLO2 true, edges [25, 41, 26, 26]
+P: SQUARE with a corner on the inserted chord: side 956.111047 (display), cyclic true, side^2 >= GLO2 true, edges [25, 25, 41, 26]
+P: SQUARE with a corner on the inserted chord: side 868.280375 (display), cyclic true, side^2 >= GLO2 true, edges [12, 24, 27, 41]
+P: SQUARE with a corner on the inserted chord: side 425.256492 (display), cyclic false, side^2 >= GLO2 true, edges [5, 41, 8, 9]
+P: SQUARE with a corner on the inserted chord: side 369.532536 (display), cyclic true, side^2 >= GLO2 true, edges [7, 41, 34, 30]
+P: SQUARE with a corner on the inserted chord: side 338.481053 (display), cyclic false, side^2 >= GLO2 true, edges [5, 41, 8, 8]
+P: SQUARE with a corner on the inserted chord: side 315.493803 (display), cyclic true, side^2 >= GLO2 true, edges [1, 41, 32, 31]
+P: SQUARE with a corner on the inserted chord: side 308.041232 (display), cyclic false, side^2 >= GLO2 true, edges [6, 7, 41, 34]
+P: SQUARE with a corner on the inserted chord: side 295.664377 (display), cyclic false, side^2 >= GLO2 true, edges [7, 7, 41, 34]
+P: SQUARE with a corner on the inserted chord: side 270.691370 (display), cyclic true, side^2 >= GLO2 true, edges [1, 6, 33, 41]
+P: SQUARE with a corner on the inserted chord: side 254.001641 (display), cyclic true, side^2 >= GLO2 true, edges [4, 41, 32, 8]
+P: SQUARE with a corner on the inserted chord: side 247.337351 (display), cyclic true, side^2 >= GLO2 true, edges [1, 41, 32, 5]
+P: SQUARE with a corner on the inserted chord: side 232.986625 (display), cyclic false, side^2 >= GLO2 true, edges [1, 34, 3, 41]
+P: SQUARE with a corner on the inserted chord: side 229.157691 (display), cyclic true, side^2 >= GLO2 true, edges [1, 41, 32, 4]
+P: SQUARE with a corner on the inserted chord: side 218.527354 (display), cyclic true, side^2 >= GLO2 true, edges [0, 1, 38, 41]
+P: SQUARE with a corner on the inserted chord: side 218.424717 (display), cyclic true, side^2 >= GLO2 true, edges [33, 41, 38, 34]
+P: SQUARE with a corner on the inserted chord: side 213.813651 (display), cyclic false, side^2 >= GLO2 true, edges [35, 38, 41, 36]
+P: SQUARE with a corner on the inserted chord: side 209.615961 (display), cyclic true, side^2 >= GLO2 true, edges [1, 41, 32, 32]
+P: SQUARE with a corner on the inserted chord: side 208.013514 (display), cyclic true, side^2 >= GLO2 true, edges [3, 7, 33, 41]
+P: SQUARE with a corner on the inserted chord: side 201.395563 (display), cyclic true, side^2 >= GLO2 true, edges [0, 41, 32, 32]
+P: SQUARE with a corner on the inserted chord: side 189.719565 (display), cyclic true, side^2 >= GLO2 true, edges [33, 33, 41, 38]
+P: SQUARE with a corner on the inserted chord: side 137.852585 (display), cyclic true, side^2 >= GLO2 true, edges [4, 4, 40, 41]
+P: SQUARE with a corner on the inserted chord: side 108.231180 (display), cyclic false, side^2 >= GLO2 true, edges [0, 41, 4, 4]
+P: SQUARE with a corner on the inserted chord: side 76.536856 (display), cyclic false, side^2 >= GLO2 true, edges [36, 36, 40, 41]
+P: SQUARE with a corner on the inserted chord: side 71.399541 (display), cyclic false, side^2 >= GLO2 true, edges [3, 37, 41, 37]
+P: SQUARE with a corner on the inserted chord: side 43.480212 (display), cyclic true, side^2 >= GLO2 false, edges [0, 41, 36, 36]
+P: SQUARE with a corner on the inserted chord: side 32.711163 (display), cyclic true, side^2 >= GLO2 false, edges [0, 0, 40, 41]
+P: RESULT cyclic squares 1959; cyclic with side^2 >= GLO2: 1947, of which with a corner on the inserted chord 18, without 1929
+P: RESULT least side (display) among cyclic squares with side^2 >= GLO2: with a corner on the chord Some(137.85258491752094), without Some(58.26790982145792)

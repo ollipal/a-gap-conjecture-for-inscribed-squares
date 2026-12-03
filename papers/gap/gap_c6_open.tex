@@ -1,0 +1,1288 @@
+% gap_c6_open.tex -- paper C, Section 6: where the conjecture is open.
+\section{Where it is open}\label{sec:open}
+\emergencystretch=2.5em
+
+\subsection{The open case}\label{sec:opencase}
+
+A \emph{marginal pair} of a Jordan curve $J$ is a pair of points $a\ne b$ of
+$J$ with
+\[
+|a-b|\ \le\ \frac2{\sqrt5}\,\rho=0.8944\ldots\rho\qquad\text{and}\qquad\reachm(a,b)=\rho .
+\]
+Conjecture~\ref{conj:mid} is proved for a Jordan curve $J$ in each of the
+following cases (Remark~\ref{open:exact} states them exactly):
+\begin{enumerate}
+\item[\textup{(i)}] $J$ is convex or centrally symmetric.
+\item[\textup{(ii)}] The midpoint gap exceeds $\frac2{\sqrt5}\rho$, or more
+generally $J$ has no marginal pair.
+\item[\textup{(iii)}] Confined arcs: at some scale $\tau$ with
+$\gm\le\tau<\frac2{\sqrt5}\rho$, every two points closer than $\tau$ are
+joined by an arc confined at that scale in one of the three ways of the
+joint theorem (thin, near one of its ends, or near the middle of its chord).
+\item[\textup{(iv)}] The same holds with a scale that varies along the curve,
+or with boxes.
+\end{enumerate}
+
+\begin{remark}[Exact hypotheses]\label{open:exact}
+\textup{(i)} is Theorems~\ref{c:convex} and~\ref{c:symref}.
+\textup{(ii)} is Theorem~\ref{c:M}\textup{(5)}; a curve with
+$\gm>\frac2{\sqrt5}\rho$ has no marginal pair.
+\textup{(iii)} means: some scale $\tau$ with $\gm\le\tau<\frac2{\sqrt5}\rho$
+is good for the joint criterion (Theorem~\ref{c:J}\textup{(3)}), or the
+hypothesis of Theorem~\ref{c:J}\textup{(2)} holds; more generally, the joint
+theorem \cite[Theorem~\extG{jt:J}]{pG} has admissible parameters
+$\mathbf p$ for which its joint gap $\Gamma(\mathbf p)$ is at least its
+threshold $\tau(\mathbf p)$ and at least $\min(\sqrt2\,\rho,\gm)$.
+\textup{(iv)} means: the box theorem or the theorem with a variable scale
+applies at a scale at least $\min(\sqrt2\,\rho,\gm)$
+(Corollary~\ref{c:box}).
+The level-set forms also prove the conjecture, and are counted among the
+cases covered: \cite[Theorem~\extB{mid:N}\textup{(1)}]{pB} at a radius
+$\sigma<\rho$ outside the sharp spectrum $\Sigma(J)$ with
+$\gms{\sigma}(J)\ge\min(\sqrt2\,\rho,\gm)$, or
+\cite[Theorem~\extB{mid:N}\textup{(2)}]{pB}, that is, $\rho$ is a limit of
+radii outside $\Sigma(J)$ (a weaker condition than having no marginal pair),
+or \cite[Remark~\extG{jt:Jrem}\textup{(3)}]{pG} for admissible parameters
+$\mathbf p$ with $\Gamma(\mathbf p)\ge\min(\sqrt2\,\rho,\gm)$.
+\end{remark}
+
+So the conjecture is not covered by the theorems listed only for curves that
+have a marginal pair and to which none of \textup{(i)}, \textup{(iii)},
+\textup{(iv)} and none of the level-set forms of Remark~\ref{open:exact}
+applies.
+Curves with a marginal pair can nevertheless be covered: the hub polygons
+$H(m)$ and $P(m)$ of \cite{pA} have marginal pairs
+(Section~\ref{sec:census}) and satisfy the conjecture by
+Theorem~\ref{hub:mid}, for every real $m\ge28$, respectively $m\ge6$; for
+the tested members $m=30$, $100$, $300$, $1000$ of both families it also
+follows from the joint theorem, by a scale $\tau\ge\gm$ that is good
+(Section~\ref{sec:census}).
+The list names classes defined by hypotheses on the curve; the hub
+polygons other than the tested members are in the open case so defined,
+although the conjecture holds for them.
+(We call this the open case; it is the case not covered by the theorems of
+these papers, not a class of curves shown to resist every method.)
+A marginal pair is midpoint-admissible, so such a curve has
+$\gm\le\frac2{\sqrt5}\rho$; in this range the bound of the conjecture is
+$M=\gm$, because then $\gm<\sqrt2\,\rho$, and the conjecture says $S\ge\gm$.
+In words, the open case is this: one of the two arcs between two points
+closer than $\frac2{\sqrt5}\rho$ reaches the circle of radius $\rho$ about
+their midpoint and does not cross it, while the other arc is not inside the
+open disc; and at every scale $\tau$ from $\gm$ up to $\frac2{\sqrt5}\rho$
+there are two points closer than $\tau$ neither of whose arcs is thin, or
+near one of its ends, or near the middle of its chord, at that scale
+(Proposition~\ref{open:scale} says this precisely, for the scales above
+$S$). Both conditions occur in polygons for which the conjecture is true:
+Section~\ref{sec:limits} gives a $21$-gon, with certificates, which has a
+marginal pair, on which no scale $\tau\ge\gm$ is good and the joint theorem
+\cite[Theorem~\extG{jt:J}]{pG} as stated, with any admissible parameters
+that do not use its criterion of the chord line, gives no bound of the size
+of $\gm$, whose sharp spectrum contains $(0,\rho)$, so that
+\cite[Theorem~\extB{mid:N}\textup{(1)}, \textup{(2)}]{pB} do not apply,
+and which has $S>39\,\gm$; it is covered by one box, case \textup{(iv)}.
+It also gives a $42$-gon on which the region theorem of \cite{pB} and the variable-scale and box
+theorems of \cite{pG} prove at most $S\ge35.56$, less than $0.62\,\gm$,
+while $S>73\,\gm$ (Proposition~\ref{lim:horn}). So the
+methods stop before the conjecture does, and what is open is not a narrow
+class: of the $3540$ polygon files of our library and of this paper
+($3531$ distinct vertex lists) with $\gm\le\frac2{\sqrt5}\rho$, the scale
+version of Theorem~\ref{c:M} covers $720$ ($718$ distinct vertex lists), up to a factor
+$0.9925$ in the bound, and of the $3522$ library polygons with
+$\gm\le\frac2{\sqrt5}\rho$ the joint theorem proves the bound in full for
+$1240$ (Section~\ref{sec:census}). By the reduction (Theorem~\ref{mid:reduction}) it
+would suffice to prove the bound for simple polygons. The curves that make
+the inscribed square problem hard, those with narrow midpoint necks, have
+$\gm$ small compared with $\rho$ and lie in the range
+$\gm\le\frac2{\sqrt5}\rho$.
+
+Marginal pairs do not come from fingers and corners only. The arc that
+reaches the circle may go round a part of the interior (a finger, a sharp
+corner with long sides, a room behind a door) or round a part of the
+exterior: in the $16$-gon $P_2$ of \cite[Proposition~\extB{mid:finger}]{pB},
+two rooms of side $20$ separated by a wall of thickness $1$, two points at
+the foot of the wall form a marginal pair
+\cite[Example~\extB{mid:wall}]{pB}. All three kinds are certified on
+polygons in Section~\ref{sec:limits}.
+
+\paragraph{Why the method with one disc stops.} The proof of
+Theorem~\ref{c:M} works at a radius $\sigma<\rho$ with the set of pairs one
+of whose arcs lies in the open disc of radius $\sigma$ about the midpoint of
+its chord, and needs that no special trapezoid of convex type has its
+closing side on the boundary of that set, that is, has the arc through its
+corners in the closed disc of radius $\sigma$ about the midpoint of its
+closing side and in no smaller one. The closing side $b$ of such a trapezoid
+is shorter than $\frac2{\sqrt5}\sigma$, and it is a midpoint-admissible pair
+at radius $\sigma$; so there is none when
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$. More precisely, its closing side is
+a pair of points closer than $\frac2{\sqrt5}\sigma$ whose midpoint reach is
+exactly $\sigma$; if the curve has no marginal pair, there is no pair of
+that kind for $\sigma$ close to $\rho$, by compactness, and this gives
+Theorem~\ref{c:M}(5) \cite[Theorem~\extB{mid:N}]{pB}. When
+$\gms{\sigma}<\frac2{\sqrt5}\sigma$ the computation does not exclude the
+trapezoid, and it cannot: for every $b<\frac2{\sqrt5}\sigma$ there is an
+isosceles trapezoid with three sides $a>b$ and fourth side $b$ whose three
+long sides lie in the disc of radius $\sigma$ about the midpoint of the
+fourth \cite[Remark~\extB{mid:rem}]{pB}. We do not know whether
+Theorem~\ref{c:M}(1) holds with a constant smaller than $2/\sqrt5$.
+
+\paragraph{The scale version, and fingers.} Theorem~\ref{c:M}(3) reaches
+below the threshold: if at some radius $\sigma<\rho$ the curve has
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$, it has a square of side at least
+$\min(\sqrt2\,\rho,\gms{\sigma})$. For a curve with a midpoint neck of width
+$\gm\le\frac2{\sqrt5}\rho$ this gives $S\ge\gm$, the conjecture, as soon as
+$\gms{\sigma}=\gm$ for some $\sigma<\frac{\sqrt5}2\gm$, that is, as soon as
+no chord shorter than $\gm$ is a midpoint neck at such a smaller radius
+\cite[Corollary~\extB{mid:scale}]{pB}. One might hope that this is automatic
+at a radius comparable to $\gm$. It is not: a thin finger, or a sharp corner
+with long sides, is a midpoint neck at every radius below about its length,
+and need not lower $\gm$ to its width. Two polygons with a finger of width
+$\frac1{50}$, certified in \cite[Proposition~\extB{mid:finger}]{pB}, have
+$\gms{\sigma}\le\frac1{50}<\frac2{\sqrt5}\sigma$ for all $\sigma=c\,\gm$
+with $c$ in $[0.0091,\,0.2]$, respectively $[0.0224,\,1.5]$. In these two
+polygons the fingers destroy the proof and not the squares: $S/\gm\ge1.61$
+and $S/\gm\ge20$. A sharp corner alone is enough: in a polygon with a
+corner of angle $\alpha$ between two long sides, the pairs of points at
+equal distance from the corner on its two sides have distance
+$2\tan(\alpha/2)$ times their midpoint reach, which is less than
+$\frac2{\sqrt5}$ times it when $\tan(\alpha/2)<1/\sqrt5$, that is, for
+$\alpha<48.19\ldots^\circ$; this is what blocks the scale version in most
+polygons of the library (Section~\ref{sec:census}).
+
+\paragraph{The joint criterion, and blunt rooms.} For the joint criterion of
+Theorem~\ref{c:J} fingers, sharp corners and thin walls are harmless: the
+arc round a finger or a corner lies in a thin strip. It stops at a part of
+the curve that is at least as wide as the scale and lies behind a door
+narrower than the scale. The next proposition says that a counterexample
+must have such a part at every scale; it is a statement about all Jordan
+curves.
+
+\begin{proposition}[Blunt rooms at every scale above $S$]\label{open:scale}
+Let $J$ be a Jordan curve with inradius $\rho$, and let $\tau$ be a number
+with
+\[
+S(J)\ <\ \tau\ <\ \frac2{\sqrt5}\,\rho .
+\]
+Then there are two points $p\ne q$ of $J$ with $|p-q|<\tau$ such that each
+of the two arcs of $J$ between them
+\begin{itemize}
+\item has width at least $\tau$,
+\item contains a point at distance at least $\frac{\sqrt5}2\,\tau$ from the
+midpoint $\frac12(p+q)$,
+\item contains a point at distance at least $\min(\sqrt2\,\tau,\rho)$ from
+$p$, and a point at that distance from $q$.
+\end{itemize}
+If moreover $\tau\le\gm(J)$, one of the two arcs lies in the open disc of
+radius $\rho$ about $\frac12(p+q)$.
+\end{proposition}
+
+\begin{proof}
+If there were no such pair, the scale $\tau$ would be good for the joint
+criterion, and Theorem~\ref{c:J}\textup{(1)} would give $S(J)\ge\tau$. If
+$|p-q|<\tau\le\gm$, the pair is not midpoint-admissible.
+\end{proof}
+
+For a curve with $S<\gm\le\frac2{\sqrt5}\rho$, a counterexample to the
+conjecture, the proposition applies to every $\tau$ in the interval
+$(S,\frac2{\sqrt5}\rho)$, which is not empty: at every scale $\tau$ from its
+largest square up to $0.894\,\rho$ the curve has a part at least $\tau$
+wide, reaching farther than $1.118\,\tau$ from the middle of its door and
+farther than $1.414\,\tau$ (or $\rho$) from each door post, behind a door
+narrower than $\tau$, on both sides of the door; and for $\tau\le\gm$ one
+of the two parts fits in the disc of radius $\rho$ about the middle of the
+door. Fingers, wedges and every thin appendage, of any length, are excused,
+and so are parts of diameter less than $1.414\,\tau$. This makes precise,
+as a statement about pairs of points, the picture of
+Remark~\ref{open:room}.
+
+\subsection{What a counterexample would have to look like}
+
+\begin{proposition}[Necessary conditions]\label{open:nec}
+Let $J$ be a Jordan curve with
+\[
+S(J)\ <\ \min\bigl(\sqrt2\,\rho,\ \gm(J)\bigr),
+\]
+and put $S=S(J)$. Then:
+\begin{enumerate}
+\item $J$ has a marginal pair: two points $a\ne b$ with
+$|a-b|\le\frac2{\sqrt5}\rho$ and $\reachm(a,b)=\rho$. Hence
+$\gm\le\frac2{\sqrt5}\rho$ and $S<\gm\le\frac2{\sqrt5}\rho$; the
+curve has a midpoint neck; and $\gE\le\frac2{\sqrt5}\rho$, so it has a neck in
+the endpoint sense.
+\item $J$ is not convex and not centrally symmetric.
+\item The set $\Lambda=\{\sigma\in(0,\rho):\gms{\sigma}(J)>S\}$ is an
+interval with right end point $\rho$; it is not empty, and it lies in
+$(\frac{\sqrt5}2S,\rho)$. For every $\sigma\in\Lambda$,
+\[
+S\ <\ \gms{\sigma}(J)\ <\ \frac2{\sqrt5}\,\sigma ,
+\]
+and $J$ has a special trapezoid of convex type whose closing side $b$
+satisfies $\gms{\sigma}(J)\le b<\frac2{\sqrt5}\sigma$ and for which the arc
+of $J$ from its first corner through the second and third to the last lies
+in the closed disc of radius $\sigma$ about the midpoint of its closing side
+and in no smaller one. The same bound holds for the endpoint gaps: if
+$\sigma<\rho$ and $\gEr{\sigma}(J)>S$, then $\gEr{\sigma}(J)<\frac2{\sqrt5}\sigma$.
+\item Let $\sigma\in\Lambda$ or $\sigma=\rho$. Every inscribed square of $J$
+with corners in cyclic order has a side such that the arc of $J$ from one
+end of that side through the other two corners to the other end lies in the
+open disc of radius $\sigma$ about the midpoint of the side.
+\item Every chord of $J$ that, with each of its two arcs, encloses a disc of
+radius $\rho/2$ is at least $\gm$ long, hence longer than $S$.
+\item Every Jordan curve uniformly close to $J$ has the same property: if
+$J_n\to J$ uniformly, then $S(J_n)<\min(\sqrt2\,\rho(J_n),\gm(J_n))$ for
+large $n$. So if there is a counterexample to Conjecture~\ref{conj:mid},
+there is one with rational vertices.
+\item For every $\tau$ with $S<\tau<\frac2{\sqrt5}\rho$ the curve has a pair
+of points as in Proposition~\ref{open:scale}: no scale above $S$ is good for
+the joint criterion. In particular $g_W(J)\le S$ for the width gap of
+Theorem~\ref{c:J}\textup{(4)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Theorem~\ref{c:M}(5) gives the marginal pair; it is midpoint-admissible,
+so $\gm\le\frac2{\sqrt5}\rho$. Then $\gm<\sqrt2\,\rho$, so the minimum is $\gm$;
+$\gm<2\rho$ says that there is a midpoint neck; and $\gE\le\gm$ by
+\eqref{mid:geq}, with $\frac2{\sqrt5}\rho<\rho$. (2)
+Theorems~\ref{c:convex} and~\ref{c:symref}.
+
+(3) $\gms{\sigma}$ is nondecreasing in $\sigma$ and tends to $\gm>S$ as
+$\sigma$ increases to $\rho$ \cite[Lemma~\extB{mid:radius}]{pB}; so $\Lambda$
+is an interval that ends at $\rho$ and is not empty. Let $\sigma\in\Lambda$.
+As $\gms{\sigma}\le\gm<\sqrt2\,\rho$, we have
+$S<\gms{\sigma}=\min(\sqrt2\,\rho,\gms{\sigma})$. By Theorem~\ref{c:M}(3)
+this is impossible if $\gms{\sigma}\ge\frac2{\sqrt5}\sigma$; so
+$\gms{\sigma}<\frac2{\sqrt5}\sigma$, and then
+$\sigma>\frac{\sqrt5}2\gms{\sigma}>\frac{\sqrt5}2S$. The trapezoid is
+Theorem~\ref{c:M}(4). For the endpoint gaps: $\gms{\sigma}\ge \gEr{\sigma}$
+\cite[Lemma~\extB{mid:ge}]{pB}, so $\gEr{\sigma}>S$ gives $\sigma\in\Lambda$ and
+$\gEr{\sigma}\le\gms{\sigma}<\frac2{\sqrt5}\sigma$.
+
+(4) The side $s$ of the square is at most $S$, and
+$S<\min(\sqrt2\,\rho,\gms{\sigma})$: for $\sigma\in\Lambda$ by (3), and for
+$\sigma=\rho$ by hypothesis. The statement is
+\cite[Lemma~\extB{mid:Q}(3)]{pB}, which holds for every $\sigma\le\rho$.
+
+(5) Corollary~\ref{cut:cor}(1). (6) By Lemma~\ref{mid:usc},
+$\limsup S(J_n)\le S(J)$, and by Lemma~\ref{mid:Msemi}, with $\Phi=M$,
+$\liminf M(J_n)\ge M(J)>S(J)$. Every Jordan curve is a uniform limit of
+simple polygons, and the vertices of a simple polygon can be moved a little
+to rational points. (7) Proposition~\ref{open:scale} and
+Theorem~\ref{c:J}\textup{(4)}.
+\end{proof}
+
+So a counterexample has a marginal pair and, at every scale $\sigma$ from some $\sigma_0$ at or above
+$1.118\,S$ up to the inradius, a midpoint neck at radius $\sigma$ that is
+narrower than $\frac2{\sqrt5}\sigma=0.894\ldots\sigma$, and all its squares in cyclic order are
+confined, at each of these scales, by one of their sides; and at every
+scale $\tau$ from $S$ up to $0.894\,\rho$ it has a blunt room behind a
+narrower door, in the sense of Proposition~\ref{open:scale}. The polygons of
+Section~\ref{sec:limits} show that each of these conditions, and all of
+them at the scales from $\gm$ on, can hold in a polygon that is not a
+counterexample.
+
+\paragraph{Fat ladders.} The blunt rooms of Proposition~\ref{open:scale} at
+different scales are not independent: in a counterexample with
+$S<\rho/\sqrt2$ they are joined by a path in the fat set of \cite{pG}. We
+use the notation of \cite[Section~\extG{jt:varsec}]{pG}, recalled before
+Lemma~\ref{lim:fatbd}, with $o=c_0$ an incentre, so that $r_o=\rho$ and an
+h-set is a subset of $J$ in an open half-plane that does not contain $c_0$
+\cite[Definition~\extG{jt:hset}]{pG}; $m(x)$ is the midpoint of the chord of
+$x\in\mathcal A$. For $0<\tau<\frac2{\sqrt5}\rho$ let $W_a(\tau)$ be the set
+of pairs whose forward arc is confined at the scale $\tau$ (at the
+parameters $\mathbf p_\tau$ of \cite[Corollary~\extG{jt:scale}]{pG}), let
+$\mathrm{Bad}_\tau$ be the set of pairs $x$ with $d(x)<\tau$ whose forward
+arc is not confined at the scale $\tau$ and whose backward arc is not an
+h-set, and let $V_\tau$ be the union of the components of $\mathcal F$ that
+meet $\mathrm{Bad}_\tau\cap\mathcal F$.
+
+\begin{lemma}\label{open:V}
+Let $0<\tau<\frac2{\sqrt5}\rho$ and $S(J)<\min(\tau,\rho/\sqrt2)$. Then the
+closure of $V_\tau$ in $\mathcal A$ contains a pair whose forward arc is not
+an h-set.
+\end{lemma}
+
+\begin{proof}
+Suppose that every pair of $\cl V_\tau$ has an h-set as its forward arc,
+and put $W=W_a(\tau)\cup V_\tau$. It is open: $W_a(\tau)$ as in the proof
+of \cite[Theorem~\extG{jt:J}]{pG}, and $V_\tau$ is a union of components of
+the open set $\mathcal F$ \cite[Lemma~\extG{jt:fatlem}]{pG}. We verify the
+hypotheses of \cite[Proposition~\extG{jt:reg}]{pG} with $o=c_0$.
+\textup{(R1)}: $W_a(\tau)$ contains a strip $S^1\times(0,\varepsilon]$, as
+in step \textup{(a)} of the proof of \cite[Theorem~\extG{jt:J}]{pG}.
+\textup{(R2)}, first form: $\cl W=\cl W_a(\tau)\cup\cl V_\tau$; a pair of
+$\cl W_a(\tau)$ has a forward arc that is weakly confined at
+$\mathbf p_\tau$, which is admissible because $\tau<\frac2{\sqrt5}\rho$, so
+it is an h-set \cite[Lemma~\extG{jt:weak}]{pG}; for $\cl V_\tau$ this is
+the assumption. \textup{(R3)} in the form $\partial W\cap\mathcal F=\emptyset$:
+let $y\in\partial W$ be fat, and $C$ its component in $\mathcal F$, an open
+neighbourhood of $y$. If $y\in\cl V_\tau$, then $C$ meets $V_\tau$, so
+$C\subset V_\tau\subset W$, which is false. So $y\in\cl W_a(\tau)\setminus
+W_a(\tau)$, and as in the proof of Lemma~\ref{lim:fatbd} $d(y)<\tau$, the
+forward arc of $y$ is an h-set and not confined, and the backward arc is
+not an h-set \cite[Lemma~\extG{jt:C}]{pG}. So $y\in\mathrm{Bad}_\tau\cap
+\mathcal F\subset W$, which is false. The proposition gives a cyclic square
+of side at least $\min(\sqrt2\,\rho,\Gamma_W)$. Let $x\notin W$ with
+$d(x)<\min(\tau,\rho/\sqrt2)$ and a backward arc that is not an h-set. As
+$x\notin W_a(\tau)$, $x\in\mathrm{Bad}_\tau$, and $w^+(x)\ge\tau>d(x)$,
+$F^+(x)\ge\frac{\sqrt5}2\tau>\frac{\sqrt5}2d(x)$,
+$E^+(x)\ge\min(\sqrt2\,\tau,\rho)>\sqrt2\,d(x)$: $x$ is fat, so $x\in
+V_\tau\subset W$, which is false. Hence $\Gamma_W\ge\min(\tau,\rho/\sqrt2)$
+and $S(J)\ge\min(\tau,\rho/\sqrt2)$, against the hypothesis.
+\end{proof}
+
+\begin{lemma}\label{open:Upm}
+On the set of pairs $x\in\mathcal A$ with $d(x)<\gm$ let $U^+$ be the set
+where the forward arc lies in the open disc $B(m(x),\rho)$, and $U^-$ the
+set where the backward arc does. Then $U^+$ and $U^-$ are open, disjoint,
+and cover $\{d<\gm\}$; so a connected set of pairs with $d<\gm$ lies in
+$U^+$ or in $U^-$. On $U^+$ the forward arc is an h-set and the backward arc
+is not. If $x_k\in U^+$ converge to $x\in\mathcal A$ with $d(x)<2\rho$,
+then the forward arc of $x$ is an h-set.
+\end{lemma}
+
+\begin{proof}
+Open: $F^+$, the midpoint radius of the backward arc and $d$ are continuous
+\cite[Lemma~\extG{jt:cont}]{pG}. Cover: a pair with $d<\gm$ is not
+midpoint-admissible, so one of its arcs lies in $B(m(x),\rho)$
+(Definition~\ref{def:mid}). Disjoint, and the
+statement on $U^+$: an arc in an open disc of radius $\rho$ is an h-set
+\cite[Lemma~\extG{jt:H}\textup{(1)}]{pG}, and $J$ is not the union of two
+h-sets \cite[Lemma~\extG{jt:C}]{pG}. Limit: the forward arc of $x$ lies in
+the closed disc $\cl B(m(x),\rho)$, and $m(x)\ne c_0$, because an end point
+$p$ of the chord has $|p-m(x)|=d(x)/2<\rho\le|p-c_0|$;
+\cite[Lemma~\extG{jt:H}\textup{(1)}]{pG} applies.
+\end{proof}
+
+\begin{theorem}[A fat ladder from every scale above $S$ up to $\gm$]\label{open:ladder}
+Let $J$ be a Jordan curve with an incentre $c_0$, and let $\tau$ satisfy
+\[
+S(J)<\tau\le\gm(J),\qquad\tau<\frac2{\sqrt5}\,\rho,\qquad S(J)<\frac\rho{\sqrt2}.
+\]
+\begin{enumerate}
+\item If $\tau<\gm$, then for every $\delta\in(0,\gm-\tau]$ there is a path
+$u\mapsto x_u$ in $\mathcal F$, $u\in[0,1]$, depending on $\tau$ and
+$\delta$, with
+\begin{enumerate}
+\item[\textup{(A1)}] $x_0\in\mathrm{Bad}_\tau$: $d(x_0)<\tau$,
+$w^+(x_0)\ge\tau$, $F^+(x_0)\ge\frac{\sqrt5}2\tau$,
+$E^+(x_0)\ge\min(\sqrt2\,\tau,\rho)$, and the backward arc of $x_0$ is not
+an h-set;
+\item[\textup{(A2)}] $d(x_1)=\gm-\delta$, and $d(x_u)<\gm-\delta$ for $u<1$;
+\item[\textup{(A3)}] for every $u$ the forward arc of $x_u$ lies in the open
+disc $B(m(x_u),\rho)$, is fat, is an h-set, and with its chord encloses no
+disc of radius $\rho/2$.
+\end{enumerate}
+In particular the chords $d(x_u)$ take every value in $[\tau,\gm-\delta]$.
+\item If $\tau=\gm$, there is a fat pair $x_0$ with \textup{(A1)} whose
+forward arc lies in $B(m(x_0),\rho)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $C$ be a component of $\mathcal F$ that meets $\mathrm{Bad}_\tau$, and
+$x\in C\cap\mathrm{Bad}_\tau$. Then $d(x)<\tau\le\gm$, and the backward arc
+of $x$ is not an h-set, so it does not lie in $B(m(x),\rho)$
+\cite[Lemma~\extG{jt:H}\textup{(1)}]{pG}; by Lemma~\ref{open:Upm},
+$x\in U^+$. By Lemma~\ref{open:V}, $V_\tau$ is not empty; this proves (2).
+(1) Suppose that for some $\delta\in(0,\gm-\tau]$ every such component $C$
+lies in $\{d\le\gm-\delta\}$. Each is connected, lies in $\{d<\gm\}$ and
+meets $U^+$, so it lies in $U^+$. A pair of $\cl V_\tau$ is then a limit
+of pairs of $U^+$ with $d\le\gm-\delta<2\rho$ (as $\gm\le2\rho$), and its
+forward arc is an h-set by Lemma~\ref{open:Upm}, against
+Lemma~\ref{open:V}. So some component $C$ contains a pair
+$x_0\in\mathrm{Bad}_\tau$ and a pair $z$ with $d(z)>\gm-\delta$. $C$ is a
+connected open subset of a surface, hence path-connected; take a path in
+$C$ from $x_0$ to $z$ and stop it at the first parameter at which
+$d=\gm-\delta$, which exists because $d(x_0)<\tau\le\gm-\delta<d(z)$. Up to
+that parameter $d<\gm$, so the path lies in $U^+$: its forward arcs lie in
+the open discs, are h-sets, and are fat. If such an arc and its chord
+enclosed a disc of radius $\rho/2$, the arc would contain a point at
+distance at least $\rho$ from the midpoint of the chord
+(Lemma~\ref{cut:lemma}). (A1) is $x_0\in\mathrm{Bad}_\tau$: the forward
+arc is not confined at $\mathbf p_\tau$.
+\end{proof}
+
+For a counterexample to the conjecture, $S<\gm\le\frac2{\sqrt5}\rho$
+(Proposition~\ref{open:nec}), and if moreover $S<\rho/\sqrt2$ the theorem
+applies to every $\tau$ in $(S,\gm]$: a blunt room behind a door narrower
+than $\tau$ is the first rung of a path in the fat set whose rungs are
+oriented pairs, each wider than its chord and inside the open disc of
+radius $\rho$ about the middle of its own door, and whose doors widen
+continuously up to $\gm-\delta$. The theorem does not say that one path
+serves all $\delta$, that $d$ is monotone along the path, or that the path
+continues below $\tau$. The range $\rho/\sqrt2\le S<\gm$ is not covered:
+the step of Lemma~\ref{open:V} that bounds $\Gamma_W$ uses
+$\sqrt2\,d<\rho$, and for a counterexample with $S$ in this range we prove
+nothing of this kind; it is open.
+
+\begin{remark}[Where an induction on scale breaks]\label{open:induction}
+One would like to close the arc of a rung with its chord, apply the
+conjecture to the smaller curve so obtained, and transfer its square to
+$J$. A square of the smaller curve may have a corner on the chord: the
+obtuse triangle with vertices $(0,0)$, $(10,0)$, $(1,2)$ has exactly one
+inscribed square, of side $\frac53$, with two corners on the long side
+(exact enumeration, \file{results/ladder/refladder.txt}), so if the door is
+a short piece of the long side around one of these corners, every square of
+the closed-up room has a corner on the door and is not a square of $J$.
+Moreover (A1) bounds the width and the radii of a rung from below, but not
+its inradius or its midpoint gap: a bent corridor much narrower than $\tau$
+behind the door is not confined at the scale $\tau$, and its own squares
+are of the size of its width, so no constant survives one step of the
+induction.
+\end{remark}
+
+\begin{remark}[A picture; heuristic, not proved]\label{open:room}
+The trapezoid of Proposition~\ref{open:nec}(3) has three sides of length $a>b$ that lie in the disc of
+radius $\sigma$ about the midpoint of its closing side $b<\frac2{\sqrt5}\sigma$,
+and the arc of the curve through its four corners lies in the closed disc.
+If that arc ran near the three long sides, the curve would have there a room
+with three walls of length $a$ behind a door of width $b<a$, all of it
+within $\sigma$ of the middle of the door: a short room that widens behind
+its door, not a hub and not a spiral. We have not proved that the arc runs
+near the sides of the trapezoid; the proved statements are
+those of Propositions~\ref{open:nec} and~\ref{open:scale}, of which the
+second gives the room as a statement about pairs of points and not about
+the shape of the arc. The picture suggests where to search:
+curves with rooms that are as wide as they are deep, bent or branching
+rooms, and rooms behind rooms, at every scale
+between the size of their squares and their inradius.
+\end{remark}
+
+\subsection{The limits of the methods}\label{sec:limits}
+
+For each of the theorems that prove the conjecture in a part of the range
+$\gm\le\frac2{\sqrt5}\rho$ we give a polygon on which its hypothesis is
+proved to fail and for which the conjecture is true: a $21$-gon on which
+all the theorems with a constant scale fail and one box succeeds, and a
+$42$-gon on which boxes and variable scales fail as well. We also give
+polygons on which one theorem applies and the others do not. The methods
+are numbered as follows.
+\begin{enumerate}
+\item[(M1)] Theorem~\ref{c:M}\textup{(1)}: $\gm>\frac2{\sqrt5}\rho$.
+\item[(M2)] Theorem~\ref{c:M}\textup{(3)}, the scale version:
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$ for some $\sigma<\rho$. It \emph{fails
+at every radius} if $\gms{\sigma}<\frac2{\sqrt5}\sigma$ for every
+$\sigma\in(0,\rho]$.
+\item[(M3)] Theorem~\ref{c:M}\textup{(5)}: no marginal pair.
+\item[(M4)] Theorem~\ref{c:M}\textup{(6)} and its form at smaller radii
+\cite[Corollary~\extB{nb:Rgap}]{pB}: $\gEr{r}\ge r/\sqrt2$ for some $r\le\rho$,
+which gives $S\ge \gEr{r}$ (for $r=\rho$ the earlier form $S\ge \gE$, not the
+conjecture itself). It \emph{fails at every radius} if $\gEr{r}<r/\sqrt2$ for
+every $r\in(0,\rho]$.
+\item[(M5)] The joint criterion, Theorem~\ref{c:J}\textup{(3)}: some scale
+$\tau\ge\gm$ is good.
+\item[(M6)] Boxes and a variable scale, Corollary~\ref{c:box}: the box
+theorem or the theorem with a variable scale of \cite{pG} applies at a
+scale at least $\gm$.
+\end{enumerate}
+The list does not contain the level-set forms
+\cite[Theorem~\extB{mid:N}\textup{(1)}, \textup{(2)}]{pB} and
+\cite[Remark~\extG{jt:Jrem}\textup{(3)}]{pG}; ``all five methods fail''
+below refers to (M1) to (M5) only. For the polygon of
+Proposition~\ref{lim:barrier} the proof shows that
+\cite[Theorem~\extB{mid:N}\textup{(1)}, \textup{(2)}]{pB} do not apply
+either, and that the level-set form of the joint theorem applies with the
+parameters of the scale form at $\tau=\frac12$ and gives only a bound below
+$0.400045<\gm$.
+All statements of this subsection are computer-assisted. The programs work
+in exact rational arithmetic, with certified enclosures of $\rho$ and $\gm$;
+the one exception is the certificate that a polygon has \emph{no} marginal
+pair, which is a covering in interval arithmetic with outward rounding.
+Each program prints a validation block first (Appendix~\ref{sec:comp}). The polygon
+files and result files are in the directory \file{results/barriers/}; its
+file \file{summary.txt} lists what each program proves. In this subsection
+``$S=\dots$'' means the largest side in the complete exact list of the
+inscribed squares of a polygon that has finitely many.
+
+\begin{proposition}[A polygon on which the constant-scale methods fail; computer-assisted]\label{lim:barrier}
+Let $P$ be the simple $21$-gon with the vertices
+\begin{gather*}
+(0,0),\ (20,\tfrac17),\ (\tfrac{201}{10},8),\ (32,\tfrac{81}{10}),\ (\tfrac{319}{10},\tfrac19),\ (41,-\tfrac3{100}),\ (\tfrac{389}{10},-1),\ (39,-7),\\
+(\tfrac{451}{10},-\tfrac{71}{10}),\ (\tfrac{449}{10},-\tfrac{11}{10}),\ (\tfrac{207}5,-\tfrac9{250}),\ (52,-\tfrac15),\ (\tfrac{523}{10},20),\ (32,\tfrac{199}{10}),\\
+(\tfrac{321}{10},12),\ (\tfrac{199}{10},\tfrac{121}{10}),\ (20,20),\ (-\tfrac1{10},\tfrac{203}{10}),\ (0,\tfrac{21}2),\ (-20,10),\ (\tfrac1{10},\tfrac{19}2):
+\end{gather*}
+two rooms of inradius about $10$ joined by a corridor of width about $3.9$,
+with a spike of length $20$ on the left wall and a room of about $6$ by $6$
+behind a door of width $0.4$ in the bottom wall of the right room. No two
+sides of $P$ are parallel and no two adjacent sides are perpendicular. Then
+$\rho(P)\in[10.011084,\,10.011185]$ and
+$\gm(P)\in[0.498814,\,0.499315]$, and:
+\begin{enumerate}
+\item $\gm<0.05\,\rho$: \textup{(M1)} fails.
+\item $\gms{\sigma}<\frac2{\sqrt5}\sigma$ for every $\sigma\in(0,\rho]$:
+\textup{(M2)} fails at every radius.
+\item $P$ has a marginal pair: \textup{(M3)} fails.
+\item $\gEr{r}<r/\sqrt2$ for every $r\in(0,\rho]$: \textup{(M4)} fails at every
+radius.
+\item Every scale $\tau$ with $0.400045<\tau<\frac2{\sqrt5}\rho$ is bad for
+the joint criterion, and $0.400045<\gm$: \textup{(M5)} fails. More
+generally, the joint theorem \cite[Theorem~\extG{jt:J}]{pG} as stated,
+with its hypothesis $\Gamma(\mathbf p)\ge\tau(\mathbf p)$ and with any
+admissible parameters in which the criterion of the chord line is not used,
+either does not apply to $P$ or gives a bound for $S$ that is less than
+$0.400045$. The level-set form \cite[Remark~\extG{jt:Jrem}\textup{(3)}]{pG}
+applies to $P$ with the parameters $\mathbf p_{1/2}$ of the scale form at
+$\tau=\frac12$, and the bound it gives is
+$\min(\sqrt2\,\rho,\Gamma(\mathbf p_{1/2}))\le\frac{\sqrt{40009}}{500}<0.400045<\gm$.
+\item $P$ has exactly $15$ inscribed squares, and
+$S(P)=19.9061\ldots>39\,\gm(P)$: the conjecture holds for $P$.
+\item One box proves the conjecture for $P$: \textup{(M6)} applies, and
+$S(P)\ge\frac{39}{10}>7.8\,\gm(P)$ by Corollary~\ref{c:box}\textup{(3)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Polygon \file{common21b.poly}; result files \file{common21b.barrier.txt}
+(program \file{barrier}), \file{common21b.gapmid.txt} (\file{gapmid}),
+\file{common21b.margcert.txt} (\file{margcert}) and
+\file{common21b.gapj.txt} (\file{gapj}). The enclosures of $\rho$ and $\gm$
+are those of \file{gapmid}, rounded outwards, and (1) follows. (6) is the
+exact list of squares, which has no one-parameter family, with
+$S^2\ge|a-b|^2$ for an exact midpoint-admissible pair $a,b$.
+
+(2), (4): \file{barrier} covers the interval $(0,\rho_+]$ of the radii,
+where $\rho_+$ is the upper end of the enclosure of $\rho$, by three
+one-parameter families of pairs, at the tip of the spike and at the two
+ends of the door, and three single pairs. A family consists of the pairs
+of points at proportional distances from a corner on its two sides; along
+it the midpoint reach is a fixed multiple of the parameter, and the
+inequality $5\,|a-b|^2<4\,\reachm(a,b)^2$, respectively
+$2\,|a-b|^2<\reach(a,b)^2$, is verified for the whole family by exact
+quadratic inequalities. A pair with $\reachm(a,b)\ge\sigma$ gives
+$\gms{\sigma}\le|a-b|$, and a pair with $\reach(a,b)\ge r$ gives
+$\gEr{r}\le|a-b|$. For the family at the tip of the spike (corner $19$), which
+covers $\sigma^2\in(0,400.001]$, the arc through the corner has midpoint
+radius a fixed multiple of the parameter, so it takes every value in
+$(0,\rho)$; where it is less than $\rho$, the other arc has midpoint radius
+at least $\rho$ \cite[Lemma~\extB{mid:radius}(2)]{pB}, so the midpoint reach
+of the pair is that value, and the pair is at distance less than
+$\frac2{\sqrt5}$ times it. Hence the sharp spectrum $\Sigma(P)$ of
+\cite[Theorem~\extB{mid:N}]{pB} contains $(0,\rho)$, and neither
+\cite[Theorem~\extB{mid:N}\textup{(1)}]{pB} nor
+\cite[Theorem~\extB{mid:N}\textup{(2)}]{pB} applies to $P$.
+
+(3) \file{margcert} gives two exact pairs of points on the two sides of the
+spike, both at distance at most $\frac2{\sqrt5}\rho_-$, one with midpoint
+reach below the lower end $\rho_-$ of the enclosure of $\rho$ and one with
+midpoint reach above the upper end. On the segment that joins them in the
+space of pairs on these two sides (its pairs consist of two distinct points,
+one on each of the two open sides, away from the tip, because the
+parameters along the segment are affine combinations of those of the two
+certificate pairs) the distance is a convex function, so it
+stays at most $\frac2{\sqrt5}\rho_-$, and the midpoint reach is continuous;
+so a pair on the segment has midpoint reach exactly $\rho$. (This marginal
+pair is across the spike, at distance about $\rho$ from its tip; the result
+file has two further certificates, on the bottom wall next to the door.)
+
+(5) \file{barrier} gives two exact pairs. For the ends
+$(41,-\frac3{100})$, $(\frac{207}5,-\frac9{250})$ of the door, at distance
+$d_1$ with $d_1^2=\frac{40009}{250000}$, $d_1<0.400045$, neither arc is
+confined at the scale $\tau$ for $d_1^2<\tau^2\le31.79$; for a pair across
+the corridor, at distance $d_2$ with $d_2^2<15.2154$, neither arc is
+confined at the scale $\tau$ for $15.2154\le\tau^2\le408.35$, where ``not
+confined at the scale $\tau$'' is verified in the form: width at least
+$\tau$, a point at distance at least $\frac{\sqrt5}2\tau$ from the
+midpoint, and from each end a point at distance at least $\sqrt2\,\tau$ or at
+least $\rho_+$. The two ranges overlap and cover
+$(d_1,\frac2{\sqrt5}\rho)$. (The program \file{gapj} confirms the scales
+$\frac12$, $2$, $5$ and $8$ as bad.) Now let $\mathbf p=(\sigma,r,c,0)$ be
+admissible parameters, with threshold
+$\tau=\max(\frac2{\sqrt5}\sigma,\frac r{\sqrt2},c)$, and suppose that the
+hypothesis $\Gamma(\mathbf p)\ge\tau$ of the joint theorem holds. The pair
+across the corridor has both arcs of width more than $20>\rho>c$ (admissible parameters have
+$c<\rho$, \cite[(\extG{jt:P})]{pG}), with
+points farther than $22$ from the midpoint and points at distance at least
+$\rho_+\ge r$ from each end; so neither of its arcs is confined at
+$\mathbf p$, and $\Gamma(\mathbf p)\le d_2<3.91$. Hence
+$\tau<3.91<\frac2{\sqrt5}\rho$. Then each parameter of $\mathbf p$ is at
+most the corresponding parameter of the scale form at $\tau$, namely
+$\sigma\le\frac{\sqrt5}2\tau$, $r\le\min(\sqrt2\,\tau,\rho)$ and $c\le\tau$;
+the joint gap is nondecreasing in the parameters, so the scale $\tau$ is
+good, and therefore $\tau\le d_1$. For $\tau\le d_1$ neither arc of the
+door pair is confined at the scale $\tau$, because it is not confined at
+slightly larger scales. Since $\mathbf p\le\mathbf p_\tau$ componentwise
+(shown above), an arc that is not confined at $\mathbf p_\tau$ is not
+confined at $\mathbf p$; so $\Gamma(\mathbf p)\le d_1<0.400045$, and the
+bound $\min(\sqrt2\,\rho,\Gamma(\mathbf p))$ of the theorem is less than
+$0.400045<\gm$.
+
+The level-set form at $\tau=\frac12$: the pairs of sides without a common
+vertex at distance less than $\frac12$ are exactly the four pairs of a side
+$4$ or $5$ with a side $9$ or $10$ (exact list in
+\file{results/barriers/refvscale.txt}, program \file{refvscale}). Two
+points closer than $\frac12$ on one side, or on two sides with a common
+vertex, are joined by an arc of at most two segments, of width at most
+their distance \cite[Lemma~\extG{jt:width}\textup{(4)}]{pG}, which is
+confined; the other arc contains all vertices of $P$ but at most two,
+among them points of both large rooms, and it is not weakly confined at
+$\mathbf p_{1/2}$. For a
+pair on the four pairs of sides across the door, the arc through the small
+room contains the vertices $(\frac{389}{10},-1)$, $(39,-7)$,
+$(\frac{451}{10},-\frac{71}{10})$, so it has width more than $4$ and points
+farther than $6$ from both ends and from the midpoint, and it is not weakly
+confined at $\mathbf p_{1/2}$; nor is the other arc, which contains the
+two large rooms. So no pair closer than $\frac12$ is marginal for
+$\mathbf p_{1/2}$ in the sense of \cite[Remark~\extG{jt:Jrem}\textup{(3)}]{pG},
+which therefore applies. The door pair has no confined arc; so
+$\Gamma(\mathbf p_{1/2})\le d_1=\frac{\sqrt{40009}}{500}$. The program
+\file{gapj} confirms the door pair as a bad pair at $\tau=\frac12$, in
+exact arithmetic (\file{common21b.gapj.txt}).
+(7) is \cite[Proposition~\extG{jt:c21}]{pG}.
+\end{proof}
+
+So the $21$-gon is no longer a barrier for all the methods of these
+papers: it defeats the theorems with a constant scale, and one box covers
+it. What is not proved for this polygon: that the joint theorem fails with the
+criterion of the chord line among its criteria (it was not tested); that the
+level-set form \cite[Remark~\extG{jt:Jrem}\textup{(3)}]{pG} gives no bound
+of the size of $\gm$ with parameters other than $\mathbf p_{1/2}$ (its
+hypothesis does not include $\Gamma(\mathbf p)\ge\tau(\mathbf p)$, so the
+argument of (5) does not apply); and
+anything about methods that are not in these papers. The polygon is
+neither convex nor centrally symmetric, and it is not a hub polygon. The
+three features have separate roles. The long spike gives the marginal pair
+and, with the corners, defeats the two theorems with one disc at every
+radius. The small room is at least as wide as every scale between its door
+and its own size, and the corridor, with a large room on either side, takes
+over from there. The same polygon with a spike of length $9.5$ and a door of
+width $2$ (\file{common21.poly}) behaves in the same way, with
+$\gm\in[3.897380,\,3.901282]$ and all scales
+$\tau\in(2.000225,\frac2{\sqrt5}\rho)$ bad.
+
+\paragraph{A barrier for boxes and variable scales.} The theorems of
+\cite[Section~\extG{jt:varsec}]{pG} locate a square through a region $W$ of
+the cylinder $\mathcal A=S^1\times(0,1)$ of oriented pairs: the square has
+no marking in $W$, and its side is bounded below in terms of the pairs
+outside $W$ \cite[Proposition~\extG{jt:reg}]{pG}. We use the notation of
+\cite{pB} and \cite{pG}: for $x\in\mathcal A$, $d(x)$ is the length of its chord, its
+forward arc has midpoint radius $F^+(x)$, end radius $E^+(x)$ and width
+$w^+(x)$, and $\mathcal F$ is the open set of \emph{fat} pairs, those with
+$w^+>d$, $E^+>\sqrt2\,d$ and $F^+>\frac{\sqrt5}2d$
+\cite[Definition~\extG{jt:fat}]{pG}. For $o\in D$, $r_o$, ``h-set for
+$o$'', ``confined at the scale $\tau$'', the regions $W$ of the box theorem
+and $W_\tau$ of the theorem with a variable scale, and the quantity
+$\Gamma_W$, see \cite[Section~\extG{jt:varsec}]{pG}. A component of
+$\mathcal F$ is a \emph{top component} if it contains pairs $(t,\lambda)$
+with $\lambda$ arbitrarily close to $1$, that is, pairs whose backward arc
+is arbitrarily short; this does not depend on the parametrisation.
+
+\begin{lemma}[The regions of boxes and variable scales miss the fat set on their boundary]\label{lim:fatbd}
+\textup{(1)} Let $o\in D$, $0<\tau<\frac2{\sqrt5}r_o$ and boxes
+$\Omega_1,\dots,\Omega_k$ satisfy \textup{(B1)}, \textup{(B2)} and
+\textup{(B3)} of \cite[Theorem~\extG{jt:box}]{pG}, and let $W$ be the union
+of $\Omega_1,\dots,\Omega_k$ and the set $W_a$ of pairs whose forward arc is
+confined at the scale $\tau$. Then $W$ satisfies \textup{(R1)} and
+\textup{(R2)} of \cite[Proposition~\extG{jt:reg}]{pG}, and
+$\partial W\cap\mathcal F=\emptyset$.
+
+\textup{(2)} Let $o\in D$ and a continuous
+$\tau\colon\mathcal A\to(0,\frac2{\sqrt5}r_o)$ satisfy \textup{(a)} and
+\textup{(C)} of \cite[Theorem~\extG{jt:VS}]{pG}. Then $W_\tau$ satisfies
+\textup{(R1)} and \textup{(R2)}, and $\partial W_\tau\cap\mathcal F=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+\textup{(R1)} and \textup{(R2)} are verified in the proofs of
+\cite[Theorems~\extG{jt:box} and~\extG{jt:VS}]{pG}.
+(1) Let $y\in\partial W$ be fat. As $\partial W$ lies in the union of the
+sets $\cl X\setminus W$ over the pieces $X$ of $W$, and a pair on the
+frontier of a box is not fat by \textup{(B2)}, $y$ lies in
+$\cl W_a\setminus W_a$: its forward arc $A$ is weakly confined and not
+confined at the scale $\tau$. So $F^+(y)=\frac{\sqrt5}2\tau$, or
+$E^+(y)=\min(\sqrt2\,\tau,r_o)\le\sqrt2\,\tau$, or $w^+(y)=\tau$; with the
+strict inequalities that define a fat pair, each gives $d(y)<\tau$. The arc
+$A$ is an h-set for $o$ \cite[Section~\extG{jt:varsec}]{pG}, so the
+backward arc $A'$ is not \cite[Lemma~\extG{jt:C}]{pG}, and therefore it is
+not confined. By \textup{(B3)} the two points of $y$ form a pair of a box in
+one of the two orders. If $y\in\Omega_j$, then $y\in W$, which is false; if
+the reversed pair lies in $\Omega_j$, then $A'\subset H_j$ is an h-set for
+$o$ by \textup{(B1)}, which is false.
+(2) A fat pair $y$ on $\partial W_\tau$ has a forward arc that is weakly
+confined and not confined at the scale $\tau(y)$, and $d(y)<\tau(y)$ by the
+same computation. Hypothesis \textup{(C)} excludes such a pair.
+\end{proof}
+
+The proof of \cite[Theorem~\extG{jt:box}]{pG} shows this for closing pairs
+of trapezoids; the lemma says it for all fat pairs. With
+\cite[Lemma~\extG{jt:fatlem}\textup{(2)}]{pG} it follows that each of these
+regions is, as far as the fat set is concerned, a union of whole components
+of $\mathcal F$. The next proposition turns this into a criterion that
+bounds what these theorems can prove on a given curve.
+
+\begin{proposition}[A barrier criterion]\label{lim:crit}
+Let $Q$ be a cyclic square of $J$ of side $s$ whose four markings
+$x_1,\dots,x_4$ all lie in top components of $\mathcal F$.
+\begin{enumerate}
+\item For every $o\in D$ and every open $W\subset\mathcal A$ with
+\textup{(R1)}, \textup{(R2)} of \cite[Proposition~\extG{jt:reg}]{pG} and
+$\partial W\cap\mathcal F=\emptyset$, no $x_i$ lies in $W$, and
+$\min(\sqrt2\,r_o,\Gamma_W)\le s$.
+\item For every $o\in D$, every finite family of boxes and every $\tau>s$,
+the hypotheses \textup{(B1)}, \textup{(B2)}, \textup{(B3)} of
+\cite[Theorem~\extG{jt:box}]{pG} do not all hold. So the bound that the box
+theorem proves is at most $s$.
+\item For every $o\in D$ and every continuous
+$\tau\colon\mathcal A\to(0,\frac2{\sqrt5}r_o)$ with \textup{(a)} and
+\textup{(C)} of \cite[Theorem~\extG{jt:VS}]{pG}, no $x_i$ lies in
+$W_\tau$, and the bound $\min(\sqrt2\,r_o,\Gamma_{W_\tau})$ is at most $s$.
+Under \textup{(C$'$)} moreover $\min_i\tau(x_i)\le s$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By \textup{(R1)} and \textup{(R2)}, $\cl W\subset S^1\times(0,1-\varepsilon)$
+for some $\varepsilon>0$ (proof of \cite[Proposition~\extG{jt:reg}]{pG}
+and the remark after \cite[Theorem~\extB{el:E}]{pB}). By
+\cite[Lemma~\extG{jt:fatlem}\textup{(2)}]{pG} a component of $\mathcal F$
+lies in $W$ or does not meet it; a top component contains pairs with
+$\lambda>1-\varepsilon$, so it does not meet $W$. Hence no $x_i$ is in $W$.
+If $s\ge\sqrt2\,r_o$ there is nothing more to prove. If $s<\sqrt2\,r_o$,
+some short arc $G_i$ of $Q$ is not an h-set for $o$
+\cite[Lemma~\extG{jt:Z}]{pG}, for $o$ in the place of $c_0$; the marking
+$x_i$ lies outside $W$, has $d(x_i)=s$ and the backward arc $G_i$; so
+$\Gamma_W\le s$.
+
+(2) Suppose that the hypotheses hold with some $\tau>s$. Then
+$s<\tau<\frac2{\sqrt5}r_o<\sqrt2\,r_o$, so some $G_i$ is not an h-set for
+$o$. Apply \textup{(B3)} to the neighbouring corners $p_{i-1},p_i$, at
+distance $s<\tau$. The arc $G_i$ is not confined, since a confined arc is
+an h-set for $o$; the reversed marking, with forward arc $G_i$, is in no
+box, since $G_i$ would then lie in some $H_j$; so $T_i$ is confined, or
+$x_i$ lies in a box. In both cases $x_i\in W$. By
+Lemma~\ref{lim:fatbd}\textup{(1)} and part (1) this is impossible.
+
+(3) By Lemma~\ref{lim:fatbd}\textup{(2)} and part (1), no $x_i$ is in
+$W_\tau$, so no $T_i$ is confined at the scale $\tau(x_i)$, and the bound
+is at most $s$. Under \textup{(C$'$)}, if $s<\tau(x_i)$ for every $i$,
+then each $G_i$ is confined at the scale $\tau(x_i)$, hence an h-set for
+$o$, and \cite[Lemma~\extG{jt:Z}]{pG} gives
+$s\ge\sqrt2\,r_o>\tau(x_i)$, a contradiction.
+\end{proof}
+
+Part (1) also covers the regions of
+\cite[Theorem~\extG{jt:E}\textup{(2)}]{pG}, whose boundary misses
+$\mathcal F$ \cite[Lemma~\extG{jt:Weps}]{pG}, and, with
+\cite[Remark~\extG{jt:VSrem}\textup{(1)}]{pG}, part (3) covers the joint
+criterion at every constant scale: no scale $\tau>s$ is good. The criterion
+is a finite computation on a polygon: a sufficient test certifies that all
+pairs in a cell (a piece of one side times a piece of another) are fat, and
+two certified cells with a common edge lie in one component of
+$\mathcal F$.
+
+\begin{proposition}[A $42$-gon on which boxes and variable scales stop below $\gm$; computer-assisted]\label{lim:horn}
+Let $P$ be the $42$-gon with the vertices
+{\small
+\begin{gather*}
+(\tfrac{13712}{97},\tfrac{378}{89}),\ (-\tfrac{489}{97},\tfrac{14961}{89}),\ (-\tfrac{19391}{97},-6),\ (\tfrac{692}{97},-\tfrac{21158}{89}),\ (\tfrac{27423}{97},\tfrac{755}{89}),\\
+(-\tfrac{979}{97},\tfrac{29922}{89}),\ (-\tfrac{38783}{97},-12),\ (\tfrac{1384}{97},-\tfrac{42317}{89}),\ (\tfrac{54847}{97},\tfrac{1510}{89}),\ (-\tfrac{1957}{97},\tfrac{59845}{89}),\\
+(-\tfrac{77565}{97},-24),\ (\tfrac{2768}{97},-\tfrac{84633}{89}),\ (\tfrac{109694}{97},\tfrac{3020}{89}),\ (-\tfrac{3915}{97},\tfrac{119690}{89}),\ (-\tfrac{155130}{97},-\tfrac{4271}{89}),\\
+(\tfrac{5536}{97},-\tfrac{169267}{89}),\ (\tfrac{219387}{97},\tfrac{6041}{89}),\ (-\tfrac{7829}{97},\tfrac{239380}{89}),\ (-\tfrac{310260}{97},-\tfrac{8543}{89}),\ (\tfrac{11072}{97},-\tfrac{338534}{89}),\\
+(\tfrac{438774}{97},\tfrac{12081}{89}),\ (3200,0),\ (0,-\tfrac{239487}{89}),\ (-\tfrac{219486}{97},0),\ (0,\tfrac{169343}{89}),\\
+(1600,0),\ (0,-\tfrac{119744}{89}),\ (-\tfrac{109743}{97},0),\ (0,\tfrac{84672}{89}),\ (800,0),\\
+(0,-\tfrac{59872}{89}),\ (-\tfrac{54871}{97},0),\ (0,\tfrac{42336}{89}),\ (400,0),\ (0,-\tfrac{29936}{89}),\\
+(-\tfrac{27436}{97},0),\ (0,\tfrac{21168}{89}),\ (200,0),\ (0,-\tfrac{14968}{89}),\ (-\tfrac{13718}{97},0),\\
+(0,\tfrac{10584}{89}),\ (100,0).
+\end{gather*}}%
+two polygonal logarithmic spirals with four vertices per turn, the radius
+doubling per turn, five turns, the outer one $\sqrt2$ times the inner one
+and turned slightly; the interior is the corridor between them, closed at
+both ends. Then:
+\begin{enumerate}
+\item $P$ is simple and positively oriented,
+$\rho(P)\in[471.777392,\,471.782111]$, $\gm(P)^2\ge3358$ and
+$\gm(P)^2<3365$, so $57.94<\gm(P)<58.01$ and $\gm<0.123\,\rho$.
+\item $P$ has a cyclic square $Q$, with corners on the sides $1$, $1$, $38$,
+$39$ (side $i$ joins vertex $i$ to vertex $i+1$, from $0$), of side
+$s=35.5574\ldots$, $s<0.62\,\gm$, whose four markings lie in top
+components of $\mathcal F$.
+\item Hence, by Proposition~\ref{lim:crit}: for every interior point $o$,
+every region of \cite[Proposition~\extG{jt:reg}]{pG} whose boundary misses
+$\mathcal F$, the theorem with a variable scale with any scale function,
+and the box theorem with any finite family of boxes and any $\tau$ prove at
+most $S\ge s$, and $s<35.56<0.62\,\gm$. In particular \textup{(M5)} and
+\textup{(M6)} fail.
+\item $P$ has an inscribed cyclic square of side at least $4243.84$; so
+$S(P)>73\,\gm(P)$, and the conjecture holds for $P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Polygon \file{results/ladder/horn_m4_G2_T5.poly}; result file
+\file{results/ladder/refladder.txt} of the program \file{refladder}, exact
+rational arithmetic, which prints first a validation block of $53$ checks
+with known answers, among them cases that must be refused or answered
+negatively, all passed.
+(1) Simplicity and orientation by an exact test. The lower bound for
+$\rho$ is the exact distance from the rational interior point
+$(\frac{155269}{1024},-\frac{3212915}{1024})$ to $P$; the upper bound is
+proved by an exact covering with $965$ cells. A pair $a$, $b$ with $a$ on
+side $4$ at a dyadic parameter and $b$ the vertex $(0,\frac{21168}{89})$
+has $\reachm(a,b)\ge\rho_+$, so it is midpoint-admissible and
+$\gm\le|a-b|$, with $|a-b|^2<3365$ exactly; $\gm^2\ge3358$ is proved by an
+exact covering with $1139$ cells that uses only $\rho\ge\rho_-$. The
+comparisons $\gm<0.123\,\rho$ are exact.
+(2) The square has rational corners, printed in the result file, and is
+verified from the definition (four corners on $P$, equal sides, right
+angles); it is cyclic and has no corner at a vertex. Its side $s$ satisfies
+\[
+s^2=\frac{236602003367336015876614936048928463261569856}{187136659364955886242461715570768015241489}<3358
+\]
+and $s<0.62\,\gm$, by exact comparisons with the lower bound for $\gm$. Each side of $P$ is cut into $8$
+pieces; a cell is a product of a piece of one side and a piece of another.
+A cell is certified fat if the vertex set of the forward arc and the
+largest chord $D$ of the cell satisfy exact sufficient conditions for the
+three inequalities of a fat pair at every pair of the closed cell. Each of
+the four markings is fat by the exact definition and lies in a certified
+cell that is joined, by a chain of certified cells with common edges, to a
+certified cell made of a piece and the preceding piece, which contains
+pairs with arbitrarily short backward arc; every chain is rechecked cell by
+cell. Two certified closed cells with a common edge lie in one component
+of $\mathcal F$, so the component of each marking is a top component.
+(3) is Proposition~\ref{lim:crit}, with
+$35.5574\ldots<0.62\cdot57.94<0.62\,\gm$. A constant scale $\tau$ with
+$\gm\le\tau<\frac2{\sqrt5}\rho$ that were good would be a scale function
+with \textup{(a)} and \textup{(C$'$)}
+\cite[Remark~\extG{jt:VSrem}\textup{(1)}]{pG} and $\min_i\tau(x_i)=\tau>s$,
+against part (3) of Proposition~\ref{lim:crit}.
+(4) A second square of the candidate list, verified from the definition and
+cyclic, has $s'^2\ge4243.84^2$ exactly, and $s'^2>73^2\gm^2$ by the exact
+comparison with the upper bound for $\gm$; and $s'>\sqrt2\,\rho_+$.
+\end{proof}
+
+The barrier does not cover everything in \cite{pG}. Not shown for $P$:
+that \cite[Proposition~\extG{jt:reg}]{pG} fails with a region whose
+boundary crosses $\mathcal F$ between closing pairs of trapezoids (its
+hypothesis \textup{(R3)} in the general form), and that the joint theorem
+fails with its criterion of the chord line ($\eta>0$; the fat set has no
+height condition). The list of squares of $P$, which has $3209$ squares and
+$30$ one-parameter families, is not certified complete; only the two
+squares named are used. In the $21$-gon of Proposition~\ref{lim:barrier}
+the two squares in the small room do not satisfy the criterion, since each
+has a marking in the box of Corollary~\ref{c:box}\textup{(3)}
+\cite[Remark~\extG{jt:c21rem}]{pG}, which Lemma~\ref{lim:fatbd} and
+Proposition~\ref{lim:crit}\textup{(1)} exclude. In words, in the $42$-gon a square across the
+corridor has four arcs that wind round the centre, and each can be
+deformed through fat arcs, by sliding one end outward along its spiral,
+until it is almost the whole curve.
+
+\begin{table}[ht]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrllllllll@{}}
+\toprule
+polygon (file) & $n$ & $\gm/\rho$ & (M1) & (M2) & (M3) & (M4) & (M5) & (M6) & $S/\gm$\\
+\midrule
+dart (\file{dart4}) & $4$ & $<0.30$ & F & F & F & F & A, $\tau=1$ & A, $\tau>1.598$ & $>7.8$\\
+spike dumbbell (\file{spike_dumbbell}) & $15$ & $<0.39$ & F & F & A & F & A & -- & $>5.1$\\
+door and spike (\file{common21}) & $21$ & $<0.39$ & F & F & F & F & F & -- & $>5.1$\\
+Proposition~\ref{lim:barrier} (\file{common21b}) & $21$ & $<0.05$ & F & F & F & F & F & A, $\tau=\frac{39}{10}$ & $>39$\\
+$P(100)$ (\file{P100}) & $13$ & $<0.005$ & F & F & F & F & A, $\tau=\frac54$ & A, $\tau>10.549$ & $>25$\\
+$H(100)$ (\file{H100}) & $16$ & $<0.047$ & F & F & F & F & A & A, $\tau>37.507$ & $>41$\\
+doorway $39$-gon (\file{doorway_rec_}\dots) & $39$ & $<0.18$ & F & F & F & F & -- & -- & $>12$\\
+short corridor (\file{m4pos12}) & $12$ & $<0.79$ & F & -- & -- & A & -- & -- & $>2.5$\\
+horn, Prop.~\ref{lim:horn} (\file{horn_m4_G2_T5}) & $42$ & $<0.123$ & F & -- & -- & -- & F & F & $>73$\\
+\bottomrule
+\end{tabular}
+\caption{Certified barrier examples and positive examples (directory
+\file{results/barriers/}; the entries $\gm/\rho$ and $S/\gm$ of the row
+$P(100)$ are from \file{results/census/scale_named.txt}, as
+\file{barriers/P100.barrier.txt} alone gives only $\gm/\rho\le0.0078$; the
+row of the $42$-gon is from \file{results/ladder/refladder.txt}; the
+entries ``A'' of the column (M6) for \file{dart4}, \file{P100} and \file{H100}
+are from \file{results/boxj/barriers.out.txt}, an exact scale whose square
+is given there, of which a lower bound is shown). F: the
+hypothesis is proved to fail, for (M2) and (M4) at every radius in
+$(0,\rho]$, for (M5) at every scale $\tau\ge\gm$, for (M6) at every scale
+$\tau\ge\gm$, every interior point, every family of boxes and every scale
+function with \textup{(a)} and \textup{(C$'$)}; A: the hypothesis is
+certified; --: not determined. In every row except the last the list of
+inscribed squares is complete; in every row the conjecture holds. The
+entries of the columns $\gm/\rho$ and $S/\gm$ are bounds that follow from
+the certified enclosures, or from an exact midpoint-admissible pair, in the
+result files.}\label{tab:limits}
+\end{table}
+
+\begin{proposition}[Barriers and positive examples; computer-assisted]\label{lim:pos}
+\begin{enumerate}
+\item \textup{(A polygon for which only the theorem on marginal pairs and
+the joint criterion apply.)} Let $P_{15}$ be the simple $15$-gon with the
+vertices
+\begin{gather*}
+(0,0),\ (20,\tfrac17),\ (\tfrac{201}{10},8),\ (32,\tfrac{81}{10}),\ (\tfrac{319}{10},\tfrac19),\ (52,-\tfrac15),\ (\tfrac{523}{10},20),\\
+(32,\tfrac{199}{10}),\ (\tfrac{321}{10},12),\ (\tfrac{199}{10},\tfrac{121}{10}),\ (20,20),\ (-\tfrac1{10},\tfrac{203}{10}),\ (0,\tfrac{21}2),\ (-7,10),\ (\tfrac1{10},\tfrac{19}2):
+\end{gather*}
+the polygon of Proposition~\ref{lim:barrier} without the small room and
+with a spike of length $7$. It has no parallel sides and no right angle,
+$\rho\in[10.011092,\,10.011193]$ and $\gm\in[3.897380,\,3.901282]$, so
+$\gm<0.39\,\rho$. \textup{(M1)} fails, \textup{(M2)} and \textup{(M4)} fail
+at every radius, and $P_{15}$ has no marginal pair. So
+Theorem~\ref{c:M}\textup{(5)} proves $S\ge\gm$ for $P_{15}$, and
+Theorem~\ref{c:M}\textup{(1)}, \textup{(3)} and \textup{(6)} do not apply
+at any radius. The joint criterion applies as well: the scale $\tau$ with
+$\tau^2=\frac{22648081}{1488500}$, the distance $3.90068\ldots$ of an exact
+midpoint-admissible pair, is good. The polygon has $9$ inscribed squares,
+and $S=19.9060\ldots$.
+\item \textup{(A polygon on which the methods with one disc fail at every
+radius, while the joint criterion applies.)} The $4$-gon with the vertices
+\[
+(20,0),\quad(\tfrac1{10},3),\quad(6,\tfrac17),\quad(0,-\tfrac{29}{10}),
+\]
+a dart, has no parallel sides and no right angle,
+$\rho\in[1.787058,\,1.787077]$ and $\gm\in[0.528001,\,0.528531]$.
+\textup{(M1)} fails, \textup{(M2)} and \textup{(M4)} fail at every radius,
+and it has a marginal pair; the scales $\tau=\frac{53}{100}$ and $\tau=1$
+are good for the joint criterion, so Theorem~\ref{c:J} gives
+$S\ge1>\gm$. It has $3$ inscribed squares, and $S=4.1511\ldots$.
+\item \textup{(Marginal pairs of three kinds.)} In each of the following
+polygons \textup{(M2)} fails at every radius and a marginal pair is
+certified: across a doorway, with a part of the interior of inradius more
+than $\frac35$ of the length of the chord on the side of the shorter arc, a
+$39$-gon found by a search \textup{(}\file{doorway_rec_push_fwd_s3_round6.poly},
+$\rho\in[402.3295,\,402.3336]$, $\gm\le70.0302$, $S=878.8287\ldots$\textup{)};
+across a thin part of the exterior, $P(100)$; across a finger or wedge of
+the interior, the $21$-gon of Proposition~\ref{lim:barrier} and the dart of
+\textup{(2)}.
+\item \textup{(The theorem on the endpoint gap.)} The $12$-gon with the
+vertices
+\begin{gather*}
+(0,0),\ (20,\tfrac17),\ (\tfrac{201}{10},6),\ (24,\tfrac{61}{10}),\ (\tfrac{239}{10},\tfrac19),\ (44,-\tfrac15),\\
+(\tfrac{443}{10},\tfrac{201}{10}),\ (24,\tfrac{199}{10}),\ (\tfrac{241}{10},14),\ (\tfrac{199}{10},\tfrac{141}{10}),\ (20,20),\ (-\tfrac1{10},\tfrac{2031}{100}),
+\end{gather*}
+two rooms joined by a corridor of width about $7.9$ and length about $4$,
+has $\rho\in[10.040775,\,10.040876]$, and both $\gE$ and $\gm$ lie in the
+interval $[7.892732,\,7.900633]$. So $\gE/\rho$ lies in
+$[0.78606,\,0.78686]$, between $1/\sqrt2$ and $\frac2{\sqrt5}$. So \textup{(M1)} fails and
+Theorem~\ref{c:M}\textup{(6)} gives $S\ge \gE\ge7.892732$, which is at least
+$0.9989\,\gm$. It has $11$ inscribed squares, and $S=20.0167\ldots$. The
+$41$-gon of Proposition~\ref{mid:sharp2}, with
+$\gE/\rho\in[0.763788,\,0.763804]$, is a second example; it has a marginal
+pair, and the scale version \textup{(M2)} applies to it at a radius
+$\sigma$ just below $\frac{\sqrt5}2\gm$ and gives $S\ge0.9925\,\gm$
+\textup{(}Section~\ref{sec:census}\textup{)}.
+\item \textup{(The joint criterion.)} Besides \textup{(1)} and \textup{(2)}:
+the polygons $P(100)$ and $H(100)$ \textup{(Proposition~\ref{hub:joint})},
+on which \textup{(M1)} to \textup{(M4)} all fail, and the $23$-gon of
+\cite[Proposition~\extG{jt:exA}]{pG}. A barrier for it alone, on which
+\textup{(M1)} to \textup{(M4)} fail as well, is the polygon
+\file{common21.poly} described after Proposition~\ref{lim:barrier}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each polygon \file{NAME.poly} the result files are
+\file{NAME.barrier.txt} (program \file{barrier}: the parallel sides and
+right angles, the enclosure of $\rho$, the exact list of squares, an exact
+midpoint-admissible pair closer than $\frac2{\sqrt5}\rho_-$, which proves
+that (M1) fails and, with $S^2\ge|a-b|^2$, that the conjecture holds, and
+the coverings of the radii for (M2) and (M4), as in the proof of
+Proposition~\ref{lim:barrier}), \file{NAME.gapmid.txt} (the enclosure of
+$\gm$), \file{NAME.margcert.txt} (program \file{margcert}: a marginal pair,
+by two pairs joined by a path as in the proof of
+Proposition~\ref{lim:barrier}; or the certificate (CERT) of
+\cite[Remark~\extB{mid:Nrem}]{pB} that there is none, for $P_{15}$ with
+$249$ cells) and \file{NAME.gapj.txt} (program \file{gapj}: the scales
+named, by an exact covering of the pairs of points closer than $\tau$,
+described in \cite[Proposition~\extG{jt:exA}]{pG}). The names are
+\file{spike_dumbbell} for (1), \file{dart4} for (2) and \file{m4pos12} for
+(4). For the $39$-gon the marginal pair is in
+\file{results/marginal/library.out.txt}, for $P(100)$ and $H(100)$ in
+\file{results/marginal/hubs.out.txt}, for the $41$-gon in
+\file{results/marginal/named.out.txt}. In (4) the endpoint gap is enclosed
+by \file{gapx} (\file{m4pos12.gapx.txt}); the ratio is computed from the
+enclosures with outward rounding, and $7.892732/7.900633>0.9989$.
+\end{proof}
+
+In Table~\ref{tab:limits} the entries ``A'' of the column (M5) without a
+scale are the scales named in the two propositions. For the $39$-gon the
+joint criterion was not run. For the short corridor the methods (M2), (M3)
+and (M5) were not decided; the polygon has no sharp corner, and (M2) may
+well apply.
+
+\subsection{How much of the open range the theorems cover}\label{sec:census}
+
+\paragraph{The scale version.} The program \file{gapscale}
+(computer-assisted; result files \file{results/census/scale_named.txt} and
+\file{scale_library.txt}, summary in \file{results/census/summary.txt})
+tested the scale version at the scale of the gap on the polygons of the
+library of Section~\ref{sec:gridtest} with $\gm\le\frac2{\sqrt5}\rho$ and on
+the named polygons of this paper: $3540$ distinct polygon files (some
+named polygons are listed twice, by name and by file, and some files repeat
+the vertex list of another; the $3540$ files have $3531$ distinct vertex
+lists, and in the counts below a file is counted once, a vertex list possibly
+more than once). For $3538$ of them the program gives a certified enclosure
+$[\gamma_-,\gamma_+]$ of $\gm$ of relative width at most $\frac1{400}$ and
+certifies $\gamma_+\le\frac2{\sqrt5}\rho$; for the other $2$ the run was
+stopped before it printed an enclosure. For each of
+them it takes $T=0.995\,\gamma_-$ and a rational $\sigma<\rho$ just below
+$\frac{\sqrt5}2T$, and tries to prove $\gms{\sigma}\ge T$ by an exact
+covering; then Theorem~\ref{c:M}\textup{(3)} gives $S\ge T\ge0.9925\,\gm$.
+The outcome:
+\begin{itemize}
+\item for $720$ polygons the bound $S\ge0.9925\,\gm$ is proved in this way,
+among them the $41$-gon of Proposition~\ref{mid:sharp2};
+\item for $2733$ polygons it is certified that no radius serves: there is an
+exact pair closer than $T$ whose midpoint reach is at least
+$\frac{\sqrt5}2\gamma_+$, so that $\gms{\sigma}<T$ for the radii up to that
+reach, while for larger radii the hypothesis
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$ would need $\gms{\sigma}>\gm$;
+\item for $85$ polygons the radius tested fails, by an exact pair, and other
+radii were not excluded; for $2$ the run was stopped before a decision.
+\end{itemize}
+Counted by distinct vertex lists instead of files, the three counts are
+$718$, $2727$ and $84$.
+In the $2818$ polygons that are not covered the pair found lies across a
+wedge at a reflex corner of the polygon, a sharp spike or notch of the
+exterior, in $1823$ cases; across a wedge at a convex corner in $649$;
+across a notch or slit of the exterior with at least two corners on the
+shorter arc in $296$; and across a finger or neck of the interior in $50$.
+(The classification is by exact tests on the pair. The angles of the wedges
+were computed in floating point only, unconfirmed; they are all below
+$48.19^\circ$, as the computation with $\tan(\alpha/2)$ above predicts.) So
+in the library the scale version is blocked by sharp corners far more often
+than by fingers. The nine hub and arm polygons $P(m)$, $H(m)$, $G(m)$ with
+$m\in\{30,100,1000\}$ are among those for which no radius serves, and at
+each of thirty radii $\sigma=\frac k{30}\rho_-$ a certified upper bound for
+$\gms{\sigma}/\sigma$ is at most $0.2492$ (the largest upper end of an
+enclosure in \file{scale_named.txt} is $0.249174$, for $H(30)$), far below $\frac2{\sqrt5}$: the
+scale version gives nothing for the hub families, at any radius.
+
+\paragraph{The theorem on marginal pairs.} The program \file{margcert}
+(\file{results/marginal/summary.txt}) was run on the $510$ library polygons
+with $\gm\le\frac2{\sqrt5}\rho$ that have the smallest ratios $S/\gm$: $13$
+are certified to have no marginal pair, so that Theorem~\ref{c:M}\textup{(5)}
+proves the conjecture for them, and $497$ have a marginal pair, by an exact
+certificate; none is undecided. The other $3012$ were not processed. The
+nine hub and arm polygons $P(m)$, $H(m)$ with $m\in\{30,100,1000\}$ and
+$G(m)$ with $m\in\{100,300,1000\}$ (for $G$ not the
+same members as in the previous paragraph) all have a marginal pair
+(\file{results/marginal/hubs.out.txt}).
+
+\paragraph{The joint criterion.} The program \file{jcensus} (exact
+rational arithmetic; validation block of $22$ cases with known answers,
+among them cases that must be answered negatively, all passed; result files
+in \file{results/jcensus/}, summary in \file{results/jcensus/summary.txt},
+one row per polygon in \file{table.tsv}) tested the joint criterion
+(Theorem~\ref{c:J}) on the $3522$ polygons of the library
+\file{results/refined/library.txt} with $\gm\le\frac2{\sqrt5}\rho$, at
+exact scales at or just below the certified enclosure of $\gm$, and
+combined the outcome with the other theorems. The base set differs from
+that of the scale version above: there the $3540$ files ($3531$ vertex
+lists) are the library polygons with $\gm\le\frac2{\sqrt5}\rho$ together
+with the named polygons of this paper; here they are the $3522$ rows of the
+library file with this flag, without the named polygons. On the $3522$
+polygons:
+\begin{itemize}
+\item for $1240$ the joint criterion holds at an exact scale $\tau\ge\gm$,
+so Theorem~\ref{c:J}\textup{(3)} proves the conjecture in full;
+\item for $1242$ the conjecture is proved in full by at least one of the
+joint theorem ($1240$), the theorem on the endpoint gap ($4$) and the
+certificate of no marginal pair ($13$), which overlap;
+\item for $3407$ some theorem proves $S\ge c\,\gm$ with $c\ge0.99$, almost
+all of them by the joint criterion at a scale just below $\gm$;
+\item for $115$, the \emph{residual} list
+\file{results/jcensus/residual_list.txt}, no method gives even
+$S\ge0.99\,\gm$.
+\end{itemize}
+On the same $3522$ polygons the scale version proves $S\ge0.9925\,\gm$ for
+$716$. The residual polygons are almost all outputs of searches for rooms and
+pockets ($109$ from \file{results/roombreak}, \file{roombreak2},
+\file{roombreak3}). In each, the program
+reports one exact pair of points closer than the scale $0.99\,\gm$ neither
+of whose arcs is confined; for $109$ of the $115$ it is on file. Its chord
+runs through the exterior in $92$ of them, a notch or slit: two walls of a
+narrow inlet whose closed-off side is a deep pocket, and through the
+interior in $17$, a door into a room (exact test on the midpoint of the
+chord); the shorter arc of the pair has at most $5$ corners in $94$ of the
+$109$ and at most $10$ in $108$. Measured in floating point
+(unconfirmed), the pockets are long and thin: the midpoint radius of the
+shorter arc is at least $20\tau$ in $66$ cases, while its width is between
+$\tau$ and $2.5\tau$ in $54$. Other pockets of the same polygons were not counted, and
+the position of the pocket relative to the largest square was not computed.
+For the hub polygons, $P(m)$ and $H(m)$ with $m=30$, $100$, $300$, $1000$
+are certified good for the joint criterion at a scale $\tau\ge\gm$ (for
+$H(m)$ at the exact distance of a midpoint-admissible pair); a proof for
+all $m$ along these lines was not attempted.
+
+\paragraph{Boxes.} The program \file{boxj} (exact rational arithmetic; floating
+point only proposes an interior point $c$, whose depth is then computed
+exactly; validation block of $46$ cases with known answers, among them cases
+that must be answered negatively, all passed; result files in
+\file{results/boxj/}, summary in \file{results/boxj/summary.txt}) checks the
+hypotheses \textup{(B1)}--\textup{(B3)} of the box theorem
+\cite[Theorem~\extG{jt:box}]{pG} exactly, with boxes chosen automatically
+and made of whole sides, and records a polygon as covered when the scale it
+proves is at least $\min(\sqrt2\,\rho,\gm)$, decided exactly against the
+certified enclosures. The outcome:
+\begin{itemize}
+\item of the $115$ residual polygons of the joint census above, boxes prove
+the conjectured bound for $64$ and leave $51$
+\textup{(}\file{priority.out.txt}, the $51$ in
+\file{residual115_uncovered.tsv}\textup{)};
+\item of the $2280$ library polygons that no earlier theorem covers at a
+scale $\tau\ge\gm$ \textup{(}\file{results/jcensus/table.tsv}\textup{)},
+boxes cover $2048$, $231$ are not covered and $1$ was not run, its run being
+stopped after $45$ minutes \textup{(}\file{library_rest.out.txt},
+\file{library_extra.out.txt}\textup{)};
+\item of the $497$ polygons with a marginal pair from \file{margcert}
+above, boxes cover $373$ and not $124$ \textup{(}\file{marginal.out.txt}\textup{)};
+\item of the $13$ barrier polygons \textup{(}\file{barriers.out.txt}\textup{)},
+boxes cover $7$: \file{dart4}, \file{octagon}, \file{common21b},
+\file{H100}, \file{P100}, \file{arm_family_G100} and \file{best_gap_40};
+for \file{spike_dumbbell}, \file{common21}, \file{m4pos12},
+\file{doorway_rec_push_fwd_s3_round6} and \file{exampleA} they do not, and
+for \file{gon41} the outcome is undecided, the bound lying inside the
+enclosure of $\gm$.
+\end{itemize}
+Over all $3335$ polygon runs (all runs on the five input lists of
+\file{results/boxj/}: $13$ barriers, $118$ polygons of the priority list, which
+contains the $115$ residual ones, $497$ with a marginal pair and $2707$ library
+polygons, which contain the $2280$ above; a polygon is counted once for each
+list it is on) no proved bound exceeds the certified $S$, and
+every square without a marking in the region of the theorem has side at
+least the scale, as the proof of the theorem requires. The limits are
+these. The search for boxes is narrow: whole sides only, with at most $3$
+extra sides at each end; a polygon not covered is one for which this search
+found no box, which proves nothing about $S$. The scale proved is the first
+good scale of a short ladder, a lower bound and not the largest scale for
+which the hypotheses hold (an upward search was run on the barriers only).
+One polygon, \file{results/roombreak/n26b/n26b_sq0_c3_w50_corridor.poly},
+was not run to the end. Combined with the joint census, of the $3522$
+library polygons with $\gm\le\frac2{\sqrt5}\rho$ the conjecture is proved in
+full for $1242+2048=3290$ by the theorems of these papers, and the remaining
+$232$ are listed in \file{results/boxj/residual.tsv} ($231$ not covered and
+$1$ not run); they contain the $51$ residual polygons above that boxes leave.
+\textup{(}The theorem with a computed region,
+\cite[Proposition~\extG{jt:reg}]{pG}, was run on the $497$ polygons with a
+marginal pair only; it covers $36$ of them for which boxes failed, and these
+are not subtracted from the $232$.\textup{)}
+
+\subsection{Squares that are large for midpoint discs}\label{sec:mlargeopen}
+
+\begin{problem}[Squares that are large for midpoint discs]\label{open:mlarge}
+Does every simple polygon $P$ have an inscribed square, with corners in
+cyclic order along $P$, such that for none of its four sides the arc of $P$
+from one end of the side through the other two corners to the other end
+lies in the open disc of radius $\rho(P)$ about the midpoint of the side?
+\end{problem}
+
+Such a square (in \cite{pB}: a cyclic square that is m-large at $\rho$) has
+side at least $\min(\sqrt2\,\rho,\gm)$ \cite[Lemma~\extB{mid:Q}(2)]{pB}; so
+a positive answer implies Conjecture~\ref{conj:mid}. The answer is positive
+for every Jordan curve with $\gm>\frac2{\sqrt5}\rho$
+\cite[Theorem~\extB{mid:B}(2)]{pB}, more generally for every Jordan curve
+without a marginal pair \cite[Corollary~\extB{mid:nomarg}]{pB}, and for centrally symmetric curves
+(Theorem~\ref{c:symref}), and every grid curve with at most $15$ cells has
+such a square with its corners at lattice points (computer-assisted,
+Section~\ref{sec:gridtest}). By Proposition~\ref{open:nec}(4) a counterexample
+to the conjecture has no such square.
+
+\paragraph{A census (computer-assisted).} The program \file{mcensus} (exact
+rational arithmetic; result file \file{results/census/mcensus.txt}, summary
+in \file{results/census/summary.txt}) counted the cyclic squares that are
+m-large at $\rho$ on every polygon file that the repository held when the
+census was run (list \file{results/census/mcensus_list.txt}, of
+2~December~2026; later files, among them all those of
+\file{results/barriers/}, are not in it) with at most $40$ vertices and a complete exact list of squares: $4439$ polygons.
+Whether a square is m-large is decided by comparing the squares of the four
+midpoint radii, which are rational, with an enclosure of $\rho^2$, refined
+until the comparison is decided; no polygon is undecided.
+\begin{itemize}
+\item No polygon has no such square: the least number is $1$.
+\item For the $914$ polygons with $\gm>\frac2{\sqrt5}\rho$ the number is odd
+in every case, as \cite[Corollary~\extB{mid:oddm}]{pB} says for polygons in
+general position without a marginal pair.
+\item For the $3500$ polygons with $\gm\le\frac2{\sqrt5}\rho$ the number is
+odd for $1971$ and even for $1529$; it is $2$ for $467$ of them and $4$ for
+$502$. (A $15$-gon with two is \file{results/freecorner/c15.poly}.) Neither
+the number of these squares nor the numbers of those of each of the two
+types of cyclic squares has a fixed parity in this range.
+\end{itemize}
+(For $25$ further polygons the comparison of $\gm$ with
+$\frac2{\sqrt5}\rho$ is not on file; they have at least one such square
+each.) The comparison of $\gm$ with the threshold is the certified one of
+the library run of Section~\ref{sec:gridtest}.
+So a count does not settle the problem: below the threshold an even number
+of such squares is common, and zero is an even number. The $8$-gon of
+\cite[Proposition~\extB{mid:oct}]{pB}, with four, is one case among many.
+
+\paragraph{A search (computer-assisted).} For a polygon $P$ let $F(P)$ be
+the largest, over its cyclic squares, of the least of the four midpoint
+radii of the arcs through three corners, divided by $\rho$; so $P$ has a
+square as in Problem~\ref{open:mlarge} exactly when $F(P)\ge1$. The program
+\file{qsearch} looked for polygons with small $F$, in floating point, with
+exact tests that a candidate is simple and has a complete list of squares
+(result files \file{results/qsearch/summary.txt},
+\file{results/qsearch/round2/summary.txt} and the logs of the runs). The
+lowest value found by the search is $F\in[1.468277,\,1.468278]$
+(\file{round2/cs_q1_max.poly}, a $106$-gon with nine such squares; certified
+by the exact run \file{round2/cs_q1_max.cert.txt}).
+Among the $25$ library polygons with the smallest $F$ in a floating-point
+scan, which were then certified (\file{results/qsearch/library_cert_top25.txt}),
+the lowest is $F\in[1.501971,\,1.501986]$ (\file{results/greedy/best_q.poly},
+certified); library polygons outside these $25$ were not certified, and the
+floating-point scan can miss squares. Searches from four unrelated starts
+ended at polygons with one cyclic square and $F$ between about $1.66669$ and
+$1.66708$ (exact squares, $\rho$ in floating point, unconfirmed; the logs
+in \file{results/qsearch/runs/} record them so). Nothing with $F<1$ was
+found, in floating point or certified. In
+two families built to confine the squares the outcome was the same
+(certified values in \file{round2/family_map.txt}): in a $12$-gon with a
+T-shaped room behind a door, and in the variants of it with other doors,
+depths and sizes of the room that were tried, exactly three squares are
+m-large at $\rho$; in the $12$-gon itself these are squares of the body,
+which the room does not touch, and all eight squares with a corner in the
+room are confined. In the hub polygon $P(100)$ with two of its three rooms
+shrunk to a quarter, and to a tenth, of the third, all squares at the hub
+are confined and exactly one square is not, a square inscribed in the large
+room.
+
+\paragraph{An observation, and a problem.} In every family examined in this
+search the squares that remain m-large at $\rho$ when all others have been
+confined are squares of the largest part of the polygon, the part that
+contains a largest inscribed disc: when a room is made to confine the
+squares that pass through it, the body keeps squares of its own, and when
+two rooms of a hub are shrunk, the third room becomes a body with a square
+of its own. This is an observation on the polygons listed in the two result
+files; it is not proved, and the phrase ``the part that contains a largest
+disc'' has no definition that we could give for a general polygon.
+
+\begin{problem}\label{open:carrier}
+Give a definition of the part of a simple polygon $P$ that carries a
+largest inscribed disc (for example, the part that is not separated from
+such a disc by a chord shorter than $\gm(P)$) for which the following can be
+proved or refuted: $P$ has an inscribed square, with corners in cyclic
+order, that is m-large at $\rho$ and has its four corners on that part.
+\end{problem}
+
+The problem of the square that is m-large at $\rho$ is the form for midpoint
+discs of the question whether every polygon has a $\rho$-large square, which
+for the earlier form is discussed in the reports \cite{rStructure} and
+\cite{rRoutes}.
+
+\subsection{Further problems}
+\begin{enumerate}
+\item Prove or refute $S\ge\gm$ for simple polygons with a marginal pair
+(they have $\gm\le\frac2{\sqrt5}\rho$); or $S\ge c\,\gm$ for some $c>0$. The
+$42$-gon of Proposition~\ref{lim:horn} is a test case for any new method:
+it should apply there. (The $21$-gon of Proposition~\ref{lim:barrier},
+the earlier test case, is covered by one box.)
+\item Is there a polygon without a marginal pair for which no scale
+$\tau\ge\gm$ is good for the joint criterion? (For the one polygon without
+a marginal pair on which both were computed,
+Proposition~\ref{lim:pos}\textup{(1)}, a scale is good.)
+\item Is Theorem~\ref{c:M}(1) true with a constant smaller than $2/\sqrt5$?
+Is there a polygon with $\gm<\sqrt2\,\rho$ and $S=\gm$?
+\item Is the earlier form $S\ge \gE$ true for Jordan curves with
+$\gE<\rho/\sqrt2$? (For $\gE\ge\rho/\sqrt2$ it is Theorem~\ref{c:M}\textup{(6)}.)
+Can the constant $1/\sqrt2$ there be lowered?
+\item Does $\gm=2\rho$ imply $\gE=\rho$? (The converse fails:
+Appendix~\ref{sec:earlier}.) Does the earlier form $S\ge \gE$ imply a bound
+$S\ge c\,\gm$? (The ratio $\gm/\gE$ is $2$ for the circle and above $2$ for
+some polygons, Section~\ref{sec:evidence}; we do not know whether it is
+bounded.)
+\item Check Conjecture~\ref{conj:mid} on the grid curves with few cells, as
+is done for the earlier form in Proposition~\ref{grid:small}; the reduction
+to grid curves holds for $\min(\sqrt2\,\rho,\gm)$ as well
+(Remark~\ref{grid:mid}). This has been done for at most $15$ cells
+(Section~\ref{sec:gridtest}); the curves with $16$ cells are not done.
+\end{enumerate}
+\emergencystretch=0pt

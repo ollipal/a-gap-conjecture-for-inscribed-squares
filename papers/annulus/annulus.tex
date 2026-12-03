@@ -1,0 +1,34 @@
+% Paper M: The constant in Matschke's annulus theorem is optimal.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={The constant in Matschke's annulus theorem is optimal},pdfauthor={Olli Paloviita}}
+\title{The constant in Matschke's annulus theorem is optimal}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785038}}
+\def\thisdoc{pM}
+\begin{document}
+\maketitle
+\begin{abstract}
+Matschke proved that every closed curve in the annulus of radii $1$ and
+$1+\sqrt2$ that winds once around the centre has an inscribed square, four of
+its points forming a square, of side at least $\sqrt2$, and asked whether the
+outer radius can be increased. It cannot: for every $\sigma>1+\sqrt2$ there
+is a simple closed curve in the annulus of radii $1$ and $\sigma$, winding
+once around the centre and made of two arcs of the inner circle, one arc of
+a larger concentric circle and six segments, all of whose inscribed squares have side less than $\sqrt2$. The theorem is
+computer-assisted; its proof is a computation in exact rational arithmetic.
+For every $\sigma\ge1+\sqrt2+2\cdot10^{-5}$ the same holds with a simple
+polygon in place of the curve, again by a computer-assisted proof. An
+elementary lemma explains the constant: if two neighbouring corners of a
+square lie on the unit circle, the other two lie within $1+\sqrt2$ of its
+centre. Whether every such curve in a wider annulus still has an inscribed
+square of some smaller positive size is open for outer radii up to
+$\sqrt{106}/3$; above that it is not so, by a companion paper on small
+inscribed squares.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{gap_annulus}
+\input{../common/refs}
+\end{document}

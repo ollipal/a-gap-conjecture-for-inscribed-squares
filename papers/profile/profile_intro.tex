@@ -1,0 +1,135 @@
+%======================================================================
+\section{Introduction}\label{pf:intro}
+
+A Jordan curve $J$ in the plane \emph{inscribes} a square if four points of
+$J$ are the corners of a square of positive side. Toeplitz asked in 1911
+whether every Jordan curve does \cite{toeplitz}; see \cite{matschke-survey}
+for a survey. The question is open. This paper does not answer it, in
+either direction, and we know no Jordan curve that is a candidate for a
+counterexample. What it does is to put together, in one place and with
+their exact sources, the properties that a counterexample would have to
+have, and to prove the few statements of this kind that have no home in
+the companion papers.
+
+\paragraph{The premise of Asano and Ike.} Asano and Ike proved that every
+Liouville regular Jordan curve inscribes a rectangle of every shape
+\cite[Theorem~1.3]{ai-rect}, \cite[Definition~1.5]{ai-liouville}; in
+particular every rectifiable one does \cite[Corollary~1.4]{ai-rect}. Their
+theorem for curves that are images of a circle under a Hamiltonian
+homeomorphism rests on a step of the proof of their Lemma~4.6 which we have
+not been able to check independently (see \cite[Section ``Rectangles on
+approximating curves: the pinned value'', Premise~(P)]{pI}). Every statement
+below that uses their Theorem~1.3 says so by the words \emph{given
+Asano--Ike}; in the table of Part~I such rows are marked~AI. Statements
+without this mark do not depend on that step.
+
+\paragraph{Part~I: the table.} Section~\ref{pf:table} lists the necessary
+conditions on a Jordan curve without an inscribed square that follow from
+statements of the companion papers, the note and reports of this
+collection \cite{nStability,rRoutes,rLit,rStructure}, and the literature.
+The companion papers are: small inscribed squares \cite{pA}; the position
+and size of inscribed squares, through special trapezoids \cite{pB}; the gap
+conjecture \cite{pC}; parity laws \cite{pD}; curves of finite
+$2$-variation, and winding and regularity \cite{nVariation}; squares on
+monotone spirals \cite{pF}; confined arcs \cite{pG}; a non-regular arc
+without inscribed squares \cite{pH}; curves with one singular point
+\cite{pI}; the odd number of squares on polygons in general
+position \cite{pK}; spirals without inscribed squares, among them logarithmic
+spirals and steep coils \cite{pL}, on which no row depends; and the constant
+in Matschke's annulus theorem \cite{nAnnulus}. Each
+row gives the condition and the statement it comes from. The part contains
+no new mathematics: where a row is the contrapositive of a cited theorem, we
+say so; where it combines two cited statements, the combination is
+immediate and is spelled out. The rows that need more than that point to
+Part~II, where they are proved.
+
+\paragraph{Part~II: new results.} We did not find the following statements
+in the literature or in the companion papers.
+\begin{itemize}
+\item \emph{A curve with every point bad} (Section~\ref{pf:rough}). A
+point of a Jordan curve is \emph{bad} if no sub-arc containing it in its
+relative interior is Liouville regular. We construct a Jordan curve of plane
+measure zero all of whose points are bad (Theorem~\ref{pf:nowhere}); the
+tool is a crosscut lemma, a form of the argument of
+\cite[Lemma~6.2]{ai-liouville} that needs no $C^1$ piece of the curve
+(Lemma~\ref{pf:R}), and a test built on it (Proposition~\ref{pf:tube}). The
+curve inscribes squares in every sub-arc (Theorem~\ref{pf:roughsq}): being
+non-regular everywhere excludes nothing. We did not find a Jordan curve
+with every point bad in the literature; we have not searched for one beyond
+the papers we cite.
+\item \emph{Persistence and no-go statements for constructions}
+(Section~\ref{pf:persist}). A family of inscribed squares of non-zero degree
+with margin $m$ (the least size, on the boundary of a region of parameter
+quadruples that isolates the family, of the map whose zeros are the
+squares) survives every change of the curve that moves its four
+corner arcs by less than $m/4$, whatever the change does elsewhere
+(Theorem~\ref{pf:P}); four paths that cross four thin tubes at the corners
+of a square carry a square, with an explicit constant in one exact instance
+(Theorem~\ref{pf:Pprime}, Example~\ref{pf:kappa6}). The consequences say
+what a construction of a counterexample by successive insertions must do at
+every stage (Corollaries~\ref{pf:P1} to~\ref{pf:P4}), and
+Proposition~\ref{pf:E} relates all this exactly to the upper
+semicontinuity of the size of the largest square. Persistence of this kind
+is classical in spirit (a degree argument); what is added is that it is
+local to four corner arcs, with an explicit constant.
+\item \emph{Bad points and necks} (Section~\ref{pf:necks}). A \emph{neck} at
+scale $\tau$ is a pair of points closer than $\tau$ neither of whose arcs is
+confined in the sense of \cite{pG}; the \emph{neck set} $X(J)$ is the set of
+points near which there are necks of arbitrarily small scale. It is exactly
+the set of points near which there are arbitrarily small fat sub-arcs
+(Proposition~\ref{pf:PhiX}), and it contains the ladder points of \cite{pG}
+(Corollary~\ref{pf:ladderX}). An arc without fat sub-arcs winds about a
+point at most logarithmically in the distance to it
+(Proposition~\ref{pf:G}), and so, for every Jordan curve, the set $L(J)$ of
+bad points is contained in $X(J)\cup N(J)$, where $N(J)$ is the set of
+points near which $\log(1/\dist(\cdot,J))$ is not integrable
+(Theorem~\ref{pf:C}). On a curve of upper box dimension less than $2$ every
+bad point is a neck point. This is independent of the step of Asano and Ike
+named above.
+\item \emph{Parity of trapezoids} (Section~\ref{pf:parity}). Polygons in
+general position that approximate a Jordan curve without an inscribed square
+have an odd number of bridge trapezoids, in the sense of \cite{pD}, at every
+radius below twice the inradius outside a countable set
+(Theorem~\ref{pf:bridge}).
+\item \emph{The residual class} (Section~\ref{pf:residual}). Given
+Asano--Ike, the bad set of a counterexample is either nowhere dense, and
+then every system of short arcs closing it off creates small squares hung
+on those arcs, or it contains an arc, and then no theorem is known
+(Theorem~\ref{pf:dichotomy}).
+\end{itemize}
+Section~\ref{pf:open} states the open problems that these results leave,
+among them an inequality for arcs without fat sub-arcs (Lemma~W) that would
+remove the dimension hypothesis above, a stronger conjecture, and the
+evidence for it from exact computations.
+
+\paragraph{What the results mean.} Taken together, the conditions describe
+one kind of object: a curve all of whose approximating polygons in general
+position carry an odd number of cyclic squares, all of which shrink into
+points of the curve; which has narrow necks at every scale, and a non-empty
+closed set of points near which necks occur at arbitrarily small scales; and
+which, given Asano--Ike, has bad points, arbitrarily near which it winds
+without bound, and which are neck points if the curve is not too dense near
+them. It is not proved that the points into which the squares shrink, the
+neck points and the bad points are the same points. Combining the conditions adds little beyond their
+union. We found no contradiction among them, and none of the results of
+Part~II excludes either case of the residual class.
+
+\paragraph{Conventions.} A \emph{Jordan curve} is the image of a continuous
+injective map $\gamma\colon\T=\R/\Z\to\R^2$, and \emph{uniform convergence}
+$J_n\to J$ of Jordan curves means that there are parametrisations
+$\gamma_n\to\gamma$ uniformly. $\rho(J)$ is the inradius, $S(J)$ the supremum
+of the sides of the inscribed squares ($0$ if there are none), $\gm(J)$ the
+midpoint gap of \cite{pB,pC}, and $M(J)=\min(\sqrt2\,\rho,\gm)$. A
+\emph{square-free} curve is a Jordan curve without inscribed square. On
+$\R^2$ with coordinates $(x,\xi)$ let $\lambda=\xi\,dx$, as in
+\cite{nVariation} and \cite{ai-liouville}. Liouville regularity of a Jordan
+arc is that of \cite[Definition~1.5]{ai-liouville}, quoted in
+\cite[Definition~1]{nVariation}: there are $C^1$ embeddings $\gamma_n\to\gamma$
+uniformly such that $f_n(t)=\int_a^t\gamma_n^*\lambda$ converges uniformly to
+a continuous $f$, a \emph{Liouville primitive}. The bad set $L(J)$ is as
+in \cite[Section~7]{nVariation}; it is closed. Statements of papers of this
+collection that are being revised are cited by their names; the others by
+their numbers in the present versions. ``Computer-assisted'' and
+``certified'' are used as in the cited papers: exact arithmetic, or interval
+arithmetic with proved enclosures. A number obtained in floating point and
+not certified is labelled \emph{floating point, unconfirmed}.

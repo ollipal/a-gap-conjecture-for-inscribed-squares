@@ -1,0 +1,198 @@
+Inscribed rectangles of P(m) and H(m): "the smallness is specific to exact squares"
+==============================================================================
+
+Program: code/rust/src/bin/rectx.rs (new).  Every output file starts with its validation block
+(VALIDATION PASSED): k = 1 reproduces exact::inscribed_squares on the 3-4-5 triangle (2 squares,
+side^2 144/49 and 3600/1369) and on P(100) (1 square, side 31.469394); k = 2 on the 3-4-5
+triangle gives exactly the four hand-computed rectangles (short sides 6/5, 12/11, 60/49, 30/31);
+k = 2 on the unit square gives 2 sliding families (1 x 1/2), their 4 end rectangles and the two
+45-degree rectangles (sides^2 2/9, 8/9), all by hand; the sweep on the triangle reproduces the
+hand threshold (aspect 2 covered for R = 120/49, NOT covered for R^2 = (120/49)^2 (1 + 10^-6));
+NEGATIVE cases: a rectangle with a corner moved by 1/1000, and the same rectangle declared as
+aspect 3, are rejected by the exact verifier.
+
+Method.  A rectangle c0 = p, c1 = p + v, c2 = p + v + sRv, c3 = p + sRv (R = quarter turn) has
+side ratio s.  Every inscribed rectangle of aspect k >= 1 has a labelling with s = k, so all are
+found from all ordered quadruples of edges at s = k.
+ * enum: for rational s the 4 x 4 linear system of every quadruple is solved exactly;
+   singular systems are classified by exact elimination (inconsistent / point-sized / a
+   one-parameter family with its exact parameter interval / UNDECIDED if >= 2 parameters).
+   Every listed rectangle is re-verified by an independent exact check (corners on their
+   closed edges, right angle, side ratio).
+ * sweep: per quadruple the solution is a rational function of s, D(s) and all numerators of
+   degree <= 2.  Validity (each corner on its closed edge) and largeness (long side >= R) are
+   sign conditions on polynomials of degree <= 4; all their roots in (1, smax) are isolated
+   (Sturm), made distinct (gcd), and the status is decided exactly at every root and at a
+   rational point of every gap.  Output: the exact set of s in [1, smax] carrying a valid
+   rectangle of long side >= R, for every quadruple with D not identically 0.
+   - quadruples with D identically 0: all put four corners on ONE edge (output: distinct
+     edges used = {1}); four collinear points are never a rectangle, so nothing is lost.
+   - isolated poles D(s0) = 0 below k0: if such a pole carried a valid large rectangle, the
+     |v|^2-largest point of the (compact, convex) valid part of the solution set has a corner
+     at a polygon vertex, hence is the unique solution of a neighbour quadruple (that corner
+     moved to the adjacent edge) unless that neighbour is singular at s0 too.  The program
+     checks every neighbour of every pole below k0: none is singular (all files: "with a
+     singular neighbour swap: 0").  So the computed k0 is the exact infimum.
+ rho is enclosed by exact::enclose_rho; every sweep is run with R = rho_hi and R = rho_lo.
+
+Notation: rho_P(100) in [300.881591797, 300.884600613] (proved).  Edge i joins vertex i to
+vertex i+1 of code/data/rooms13.txt.  The hub walls of P(m) are edges 1, 5, 8, 10
+(v1 = (-3,-3) to v2 = (-6m-3,-1); v5 = (3,-16) to v6 = (7,-7m-1); v8 = (6m+5,1) to v9 = (9,0);
+v10 = (0,9) to v11 = (4,6m+1)).
+
+-------------------------------------------------------------------------------------------
+STATEMENTS
+-------------------------------------------------------------------------------------------
+
+(S1) PROVED (exact).  For m in {40, 100, 200, 400}, P(m) has exactly one inscribed square,
+     and it lies on the four hub walls (edges 1, 5, 8, 10); sides 33.058980, 31.469394,
+     30.967545, 30.721808.  (enum_P*.txt, k = 1; = exact::inscribed_squares.)
+
+(S2) PROVED (exact), the threshold aspect.  Let k0(R) be the least aspect k >= 1 such that P(m)
+     has an inscribed rectangle of aspect k with long side >= R.  Then k0 exists, k0 > 1, and
+       P(40):  k0(rho) = 1.000636421... (in [1.000636418783862, 1.000636421175271])
+       P(100): k0(rho) = 1.000317248... (in [1.000317248045456, 1.000317248415230])
+               k0(2.8 rho) = 1.000341019... (in [1.000341019169462, 1.000341019301522])
+       P(200): k0(rho) = 1.000168686... (in [1.000168686584544, 1.000168686675994])
+       P(400): k0(rho) = 1.000086825... (in [1.000086825357669, 1.000086825380410])
+     (the brackets come only from the enclosure of rho; for fixed R, k0 is an explicit root of a
+     quartic, printed in sweep_P*.txt with an isolating interval of width < 10^-30).  For P(m)
+     the extremal rectangle lies on the hub walls (edges 5, 8, 10, 1), with long side exactly R
+     at k = k0.  For P(100), every k in [k0(rho), 10] carries an inscribed rectangle of long
+     side >= rho (union of the exact runs has no gap), and likewise for P(40), P(200), P(400).
+     For aspects in [1, k0(rho)) every inscribed rectangle has long side < rho.
+
+(S3) PROVED (exact), explicit rectangles of P(100).
+     (a) Nearly square and of size rho: at the rational aspect s = 3126/3125 = 1.00032 there is
+         an inscribed rectangle on the hub walls (edges 5, 8, 10, 1) with corners
+           (51030442418271/11995722879977, -2768092200620357/11995722879977)
+           (2791303920462021/11995722879977, 4502252373393/11995722879977)
+           (17822237243313/11995722879977, 2745652617930117/11995722879977)
+           (-2722451240800437/11995722879977, -26941835063633/11995722879977)
+         short^2 = 15196378735241702191664453125000/143897367413203691147520529 (short 324.970269)
+         long^2  = 15206105973741439369817422801440/143897367413203691147520529 (long 325.074260),
+         long side 1.0804 rho, more than 10 times the side of the only square.
+     (b) Nearly square and of size 2.8 rho: at s = 10003411/10000000 = 1.0003411 there is an
+         inscribed rectangle on edges 5, 8, 10, 1 with long side >= 2.8 rho_hi = 842.4769
+         (exact corners in sweep_P100.txt, "RATIONAL RECTANGLE at s = 10003411/10000000").
+         So P(100) has an inscribed rectangle of aspect < 1.00035 whose long side exceeds
+         2.8 rho, about 27 times the side of its only square.
+     (c) Aspect exactly 1.01: 16 inscribed rectangles, all with long side >= rho; the largest,
+         on edges 5, 7, 11, 0, has long^2 = 394509718803251131797918756244/538837073336587630950081
+         (long 855.657811, short 847.185951) (enum_P100.txt, scan_P100.txt with exact corners).
+     (d) Largest found: area 898973.40 at s = 79/50 on edges 6, 7, 11, 0 (short 754.301335, long
+         1191.796109; exact corners in scan_P100.txt).  The rectangle is exact; that it is the
+         largest is floating point, unconfirmed (grid of 201 rational aspects in [1, 3]).
+
+(S4) PROVED (exact), complete lists for P(100) at fixed aspect (enum_P100.txt).  Number of
+     inscribed rectangles of aspect exactly k (distinct corner sets; no families, no undecided
+     quadruples), number with long side >= rho, and the largest long side:
+        k        count  large  largest long side
+        1          1      0     31.469394   (the square)
+        1.001      4      2    848.673285
+        1.002      4      3    850.801902
+        1.005      8      8    851.442046
+        1.01      16     16    855.657811
+        1.1       46     46    931.507516
+        1.5       52     52   1152.105846
+        2         54     54   1284.028808
+        5         56     56   1597.898859
+     For every k in the list with k > 1 a large rectangle exists; for k = 1 none.  (All counts
+     for k > 1 are even, as Matschke's orientation count predicts for generic polygons.)
+
+(S5) PROVED (exact), the limit k -> 1.  On the quadruple of hub walls (5, 8, 10, 1) the
+     rectangle of aspect s is unique and valid for every s in [1, 1.000341111...] (sweep with
+     R = 0, sweep_P100_R0.txt); at s = 1 it is the only square (side 31.469394), at the right
+     end a corner reaches the end v8 = (605, 1) of the hub wall 8 and the curve continues on
+     edges 5, 7, 10, 1 up to s = 1.169.  For this quadruple
+        D(s) = -143568485184 s^2 + 110812856 s + 143559362296   (m = 100),
+     and the long side is s |V(s)| / |D(s)| with |V(s)|^2 of degree 2 (hubcross_quad.txt).
+     D depends only on the DIRECTIONS of the four walls and has the root
+        s_inf = 1.000354225393725...  (m = 100; closed form in hubcross_quad.txt),
+     the aspect of the rectangle "at infinity" spanned by the four wall directions.  The size
+     grows from the square at s = 1 (31.47) through rho at k0 = 1.000317 to > 2.8 rho at
+     1.000341 and would tend to infinity at s_inf; the walls end (at the room corners) before.
+     Hence as k -> 1+ the large rectangles do NOT persist: they shrink continuously, with all
+     four corners staying on the same four hub walls, to the small square.  No corner leaves
+     the curve and no side changes; what goes is the SIZE.  The large ones need aspect close
+     to s_inf, which differs from 1 because the hub walls are not exactly perpendicular and
+     concurrent (their directions are tilted by O(1/m)).
+     s_inf for m = 40, 100, 200, 400: 1.000875546, 1.000354225, 1.000177832, 1.000089100
+     (each an explicit quadratic irrational, exact).
+
+(S6) PROVED (exact), general principle behind (S2).  For any polygon and any R larger than the
+     largest inscribed square, k0(R) > 1: the set of inscribed rectangles with aspect in [1, 2]
+     and long side >= R is compact, so its least aspect is attained, and it is not 1.  For P(m)
+     the computation gives the values in (S2).
+
+(S7) PROVED (exact), dependence on m.  Largest long side of an inscribed rectangle of aspect
+     exactly 1.01:  P(40) 343.228070, P(100) 855.657811, P(200) 1712.640103, P(400) 3426.651364,
+     i.e. between 8.556 m and 8.581 m (exact values / m), so proportional to m within 0.3 %
+     (enum_P40/100/200/400.txt; the ratio "about 8.56 m, tending to a constant" beyond m = 400 is
+     floating point, unconfirmed).  The threshold k0(rho) - 1 shrinks like 1/m:
+     m (k0 - 1) = 0.02546, 0.03172, 0.03374, 0.03473 for m = 40, 100, 200, 400 (from the exact
+     enclosures), and m (s_inf - 1) = 0.0350, 0.0354, 0.0356, 0.0356.  That these tend to a limit
+     near 0.036 is floating point, unconfirmed.
+
+(S8) PROVED (exact), the hub family H(m).
+     H(100) is NOT a small-square polygon: 9 inscribed squares, the largest of side 575.627354
+     (rho_H(100) in [297.673440114, 297.676416849]); so k0 = 1 there (sweep_H100.txt,
+     enum_H100.txt).  The seven-squares regime holds at m = 1000: H(1000) has 7 squares, largest
+     side 40.716513, rho in [2997.572398569, 2997.602374293], and
+        k0(rho) = (-47028593026489/27596441490 + sqrt(2216883669893889484823060521/761563582910993420100)) / 2
+                = 1.000148983746485...,
+     attained on edges 5, 0, 3, 4 with a corner at the vertex v1 (the active constraint is a
+     vertex, not the size, so k0 is the same for rho_lo and rho_hi).  At s = 5001/5000 there is
+     an exact inscribed rectangle with long side 5628.918698 = 1.878 rho (sweep_H1000.txt).
+     Every k in [k0, 10] carries a rectangle of long side >= rho.  Aspect 1.01: 56 rectangles,
+     41 large, largest long side 8552.940260 (enum_H1000.txt).
+
+-------------------------------------------------------------------------------------------
+Answer to (c), in one paragraph
+-------------------------------------------------------------------------------------------
+There is a threshold: for each R above the largest square, large rectangles (long side >= R)
+exist exactly for the aspects k >= k0(R) up to 10 at least (no gaps), and k0(R) > 1.  For P(100)
+and R = rho, k0 = 1.000317248... (exact algebraic, PROVED).  The threshold is tiny because the
+extremal rectangles sit on the four hub walls, which form an almost perpendicular, almost
+concurrent cross; on four such lines the rectangle of aspect s has size |V(s)|/|D(s)| with
+D(s_inf) = 0 at s_inf = 1 + O(1/m) (1.000354 for m = 100).  Along this curve the square
+(s = 1, side 31.47) and the huge rectangles (s near s_inf) are the same continuous family; as
+k -> 1 the rectangles shrink to the square, they do not converge to a large degenerate or
+non-inscribed configuration.  This corrects the note (midpoint-relatives.md, section 3): "aspects
+in [1, 1.0017) occur only on the hub cross, all nearly square and small (largest 118 x 118)" is
+wrong; the hub cross carries rectangles of every size from 31.47 up to beyond 2.8 rho, with
+aspects in [1, 1.000341].
+
+-------------------------------------------------------------------------------------------
+rectpath count (49 vs 48 thin chords)
+-------------------------------------------------------------------------------------------
+Not reproduced.  rectpath (unmodified, current main) on P(40) and P(100) built from
+data/rooms13.txt, with and without --verbose, in both orientations, and on the decimal
+"three rooms P(40)", "three rooms P(80)" and "P(171) published" strings of
+results/depthg/polys.txt: always "thin chords: 48 (VE 18, VV 30); criterion ... disagrees ... in
+0 cases", EVEN, arcs 24, pairing and parity failures 0 (P(20): 46, EVEN).  --verbose does not
+enter the chord computation (it only controls printing, rectpath.rs lines 718 and 774), so a
+verbose/non-verbose difference cannot change the count.  Reading of the code: for n > 12
+(rectpath.rs line 376, `full = n <= 12`) a chord is tested exactly only if it passes the
+local-extremum criterion; `mism` (line 647) counts chords where the criterion and the exact
+start test disagree, but for n > 12 only in one direction (predicted, no start), because
+unpredicted chords are never pushed (line 378).  So for n > 12 the thin-chord count is complete
+only if the criterion is a proved necessary condition (note 1.2); the printed "disagrees in 0
+cases" does not check the other direction.  This is a limitation, not the cause of 49.  A count
+of 49 with "one disagreement" and an extra VV(v6, v8) with an empty path must therefore come
+from a different polygon (other parameters or coordinates) than P(40)/P(100) from rooms13.txt;
+no bug in rectpath was found.  The note's statement should be withdrawn or tied to the exact
+polygon string that produced it.
+
+-------------------------------------------------------------------------------------------
+Not done
+-------------------------------------------------------------------------------------------
+ * The maximal AREA rectangle is only a grid maximum (floating point, unconfirmed as maximum).
+ * The claim that m (k0 - 1) and m (s_inf - 1) converge is an observation from four m.
+ * H(100) was replaced by H(1000) for the bounded-squares comparison (H(100) has large squares).
+ * Aspects above 10 were not swept (the enumeration at k = 5 and the sweep to 10 cover the list).
+
+Files: sweep_P40/100/200/400.txt, sweep_P100_R0.txt, sweep_H100.txt, sweep_H1000.txt,
+enum_P40/100/200/400.txt, enum_H100.txt, enum_H1000.txt, scan_P100.txt, scan_P100_fine.txt,
+hubcross_quad.txt.  Reproduce from code/: rust/target/release/rectx sweep data/rooms13.txt 100 10 1 14/5
+(and the other commands in the file headers' usage).

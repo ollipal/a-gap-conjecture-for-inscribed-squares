@@ -1,0 +1,76 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+# H1000: largest square 40.716513, G~13.977349 (float, unconfirmed)
+corner 0 on edge 0: outward locus direction (-0.9527,-0.3040), d side / d|corner| = 0.9115 (float), other corners stay on their edges for |corner move| < 2.619 (float)
+H1000_corr_c0e0_w4_L0.25: NOT SIMPLE
+H1000_corr_c0e0_w4_L0.5: NOT SIMPLE
+H1000_corr_c0e0_w4_L1: NOT SIMPLE
+H1000_corr_c0e0_w4_L2: NOT SIMPLE
+H1000_corr_c0e0_w4_L4: NOT SIMPLE
+H1000_corr_c0e0_w4_L8: NOT SIMPLE
+H1000_corr_c0e0_w4_L16: NOT SIMPLE
+H1000_corr_c0e0_w8_L0.25: n 21 squares 17 fam 0 S 44.528002 S/G0~3.1857 top 44.5280[2, 11, 15, 16] 39.0680[6, 12, 16, 16] 39.0243[5, 12, 16, 16] 35.8846[0, 0, 7, 6] 29.0919[10, 12, 12, 11]
+H1000_corr_c0e0_w8_L0.5: NOT SIMPLE
+H1000_corr_c0e0_w8_L1: NOT SIMPLE
+H1000_corr_c0e0_w8_L2: NOT SIMPLE
+H1000_corr_c0e0_w8_L4: NOT SIMPLE
+H1000_corr_c0e0_w8_L8: NOT SIMPLE
+H1000_corr_c0e0_w8_L16: NOT SIMPLE
+corner 1 on edge 6: outward locus direction (0.6730,0.7396), d side / d|corner| = -0.9950 (float), other corners stay on their edges for |corner move| < 1.777 (float)
+H1000_corr_c1e6_w4_L0.25: NOT SIMPLE
+H1000_corr_c1e6_w4_L0.5: NOT SIMPLE
+H1000_corr_c1e6_w4_L1: NOT SIMPLE
+H1000_corr_c1e6_w4_L2: NOT SIMPLE
+H1000_corr_c1e6_w4_L4: NOT SIMPLE
+H1000_corr_c1e6_w4_L8: NOT SIMPLE
+H1000_corr_c1e6_w4_L16: NOT SIMPLE
+H1000_corr_c1e6_w8_L0.25: NOT SIMPLE
+H1000_corr_c1e6_w8_L0.5: NOT SIMPLE
+H1000_corr_c1e6_w8_L1: NOT SIMPLE
+H1000_corr_c1e6_w8_L2: NOT SIMPLE
+H1000_corr_c1e6_w8_L4: NOT SIMPLE
+H1000_corr_c1e6_w8_L8: NOT SIMPLE
+H1000_corr_c1e6_w8_L16: NOT SIMPLE
+corner 2 on edge 11: outward locus direction (0.1173,0.9931), d side / d|corner| = 0.9191 (float), other corners stay on their edges for |corner move| < 50.076 (float)
+H1000_corr_c2e11_w4_L0.25: NOT SIMPLE
+H1000_corr_c2e11_w4_L0.5: NOT SIMPLE
+H1000_corr_c2e11_w4_L1: NOT SIMPLE
+H1000_corr_c2e11_w4_L2: NOT SIMPLE
+H1000_corr_c2e11_w4_L4: NOT SIMPLE
+H1000_corr_c2e11_w4_L8: NOT SIMPLE
+H1000_corr_c2e11_w4_L16: NOT SIMPLE
+H1000_corr_c2e11_w8_L0.25: n 21 squares 7 fam 0 S 44.630797 S/G0~3.1931 top 44.6308[0, 6, 13, 16] 42.4012[0, 7, 14, 16] 41.5723[1, 7, 12, 16] 35.8846[0, 0, 2, 1] 29.0919[5, 7, 7, 6]
+H1000_corr_c2e11_w8_L0.5: n 21 squares 9 fam 0 S 48.077361 S/G0~3.4397 top 48.0774[0, 6, 13, 16] 45.4763[0, 7, 14, 16] 41.5723[1, 7, 12, 16] 35.8846[0, 0, 2, 1] 29.0919[5, 7, 7, 6]
+H1000_corr_c2e11_w8_L1: n 21 squares 7 fam 0 S 55.260721 S/G0~3.9536 top 55.2607[0, 6, 13, 16] 51.9102[0, 7, 14, 16] 41.5723[1, 7, 12, 16] 35.8846[0, 0, 2, 1] 29.0919[5, 7, 7, 6]
+H1000_corr_c2e11_w8_L2: n 21 squares 9 fam 0 S 70.366457 S/G0~5.0343 top 70.3665[0, 6, 13, 16] 65.4743[0, 7, 14, 16] 41.5723[1, 7, 12, 16] 35.8846[0, 0, 2, 1] 29.0919[5, 7, 7, 6]
+H1000_corr_c2e11_w8_L4: n 21 squares 9 fam 0 S 95.513186 S/G0~6.8334 top 95.5132[0, 6, 12, 17] 94.3630[0, 7, 12, 17] 41.5723[1, 7, 12, 16] 35.8846[0, 0, 2, 1] 29.0919[5, 7, 7, 6]
+H1000_corr_c2e11_w8_L8: n 21 squares 11 fam 0 S 95.513186 S/G0~6.8334 top 95.5132[0, 6, 12, 17] 94.3630[0, 7, 12, 17] 91.5304[0, 10, 12, 17] 90.0424[0, 10, 15, 17] 89.2572[1, 10, 12, 16]
+H1000_corr_c2e11_w8_L16: n 21 squares 13 fam 0 S 95.513186 S/G0~6.8334 top 95.5132[0, 6, 12, 17] 94.3630[0, 7, 12, 17] 91.5304[0, 10, 12, 17] 90.0424[0, 10, 15, 17] 89.2572[1, 10, 12, 16]
+corner 3 on edge 11: outward locus direction (0.8031,0.5958), d side / d|corner| = 1.9969 (float), other corners stay on their edges for |corner move| < 0.626 (float)
+H1000_corr_c3e11_w4_L0.25: n 21 squares 11 fam 0 S 46.224609 S/G0~3.3071 top 46.2246[1, 7, 10, 15] 45.9620[0, 7, 10, 14] 44.3983[0, 6, 10, 15] 40.6097[0, 7, 10, 12] 40.5429[1, 7, 10, 12]
+H1000_corr_c3e11_w4_L0.5: n 21 squares 11 fam 0 S 46.727785 S/G0~3.3431 top 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15] 40.6097[0, 7, 10, 12] 40.5429[1, 7, 10, 12]
+H1000_corr_c3e11_w4_L1: n 21 squares 13 fam 0 S 46.727785 S/G0~3.3431 top 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15] 40.6097[0, 7, 10, 12] 40.5429[1, 7, 10, 12]
+H1000_corr_c3e11_w4_L2: n 21 squares 11 fam 0 S 46.727784 S/G0~3.3431 top 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15] 40.6097[0, 7, 10, 12] 40.5429[1, 7, 10, 12]
+H1000_corr_c3e11_w4_L4: n 21 squares 13 fam 0 S 95.240290 S/G0~6.8139 top 95.2403[0, 7, 12, 17] 91.2396[0, 7, 12, 16] 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15]
+H1000_corr_c3e11_w4_L8: n 21 squares 13 fam 0 S 95.240290 S/G0~6.8139 top 95.2403[0, 7, 12, 17] 91.2396[0, 7, 12, 16] 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15]
+H1000_corr_c3e11_w4_L16: n 21 squares 15 fam 0 S 95.240290 S/G0~6.8139 top 95.2403[0, 7, 12, 17] 91.2396[0, 7, 12, 16] 46.7278[0, 7, 10, 15] 46.2246[1, 7, 10, 15] 44.3983[0, 6, 10, 15]
+H1000_corr_c3e11_w8_L0.25: n 21 squares 13 fam 0 S 45.197921 S/G0~3.2337 top 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15] 42.1388[0, 7, 10, 12] 41.9605[1, 7, 10, 12]
+H1000_corr_c3e11_w8_L0.5: n 21 squares 13 fam 0 S 45.197921 S/G0~3.2337 top 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15] 42.1388[0, 7, 10, 12] 41.9605[1, 7, 10, 12]
+H1000_corr_c3e11_w8_L1: n 21 squares 11 fam 0 S 45.197921 S/G0~3.2337 top 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15] 42.1388[0, 7, 10, 12] 41.9605[1, 7, 10, 12]
+H1000_corr_c3e11_w8_L2: n 21 squares 13 fam 0 S 45.197921 S/G0~3.2337 top 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15] 42.1388[0, 7, 10, 12] 41.9605[1, 7, 10, 12]
+H1000_corr_c3e11_w8_L4: n 21 squares 15 fam 0 S 93.352111 S/G0~6.6788 top 93.3521[0, 7, 12, 17] 92.5021[0, 7, 12, 16] 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15]
+H1000_corr_c3e11_w8_L8: n 21 squares 15 fam 0 S 93.352111 S/G0~6.6788 top 93.3521[0, 7, 12, 17] 92.5021[0, 7, 12, 16] 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15]
+H1000_corr_c3e11_w8_L16: n 21 squares 13 fam 0 S 93.352111 S/G0~6.6788 top 93.3521[0, 7, 12, 17] 92.5021[0, 7, 12, 16] 45.1979[0, 7, 10, 15] 44.8015[1, 7, 10, 15] 43.1850[0, 6, 10, 15]

@@ -1,0 +1,359 @@
+% gap_annulus.tex -- paper M, "The constant in Matschke's annulus theorem is optimal".
+% From the earlier note annulus.tex, with a simpler curve; the outer radius is written sigma here.
+\section{Introduction}\label{ann:sec}
+
+This paper contains the earlier note \cite{annulus}, where the result
+first appeared, with a simpler curve. The outer radius of the annulus, written $\rho$
+there, is written $\sigma$ here, since in the companion papers $\rho$ is the
+inradius. For $\sigma>1$ let
+$A_\sigma=\{x\in\mathbb R^2: 1\le\|x\|\le\sigma\}$. Matschke's theorem
+(used in the theorem on curves in an annulus of \cite{pC}; \cite[Theorem~1.3]{matschke}) says that every
+closed curve in $A_{1+\sqrt2}$ that represents a generator of
+$\pi_1(A_{1+\sqrt2})$ inscribes a square of side at least $\sqrt2$. Matschke
+remarks \cite[Remark~2.6]{matschke} that for any $\sigma>1+\sqrt2$ it is open
+whether the same holds for $A_\sigma$. It does not.
+
+\begin{theorem}[computer-assisted; \cite{annulus}]\label{ann:sharp}
+For every $\sigma>1+\sqrt2$ there is a simple closed curve in $A_\sigma$, winding
+once around the origin, all of whose inscribed squares have side less than
+$\sqrt2$. It can be taken to consist of two arcs of the unit circle, one arc
+of a circle of larger radius centred at the origin, and six straight segments.
+\end{theorem}
+
+So the outer radius $1+\sqrt2$ in Matschke's theorem cannot be increased at all.
+The bound $\sqrt2$ on the side cannot be improved either, since a circle of
+radius $1$ lies in every $A_\sigma$.
+
+What the theorem does and does not decide: it shows that the side bound
+$\sqrt2$ fails in every wider circular annulus. Whether a wider annulus still
+forces an inscribed square of some smaller positive size is a different
+question. Above the ratio $\sqrt{106}/3=3.4318\ldots$ it does not: there are
+curves in $A_\sigma$, winding once around the origin, with all inscribed
+squares arbitrarily small \cite{pA}. For $1+\sqrt2<\sigma\le\sqrt{106}/3$ this
+is open.
+
+Section~\ref{ann:polygons} gives
+polygons with the same property for every $\sigma\ge1+\sqrt2+2\cdot10^{-5}$
+(Theorem~\ref{ann:ring}). They are not needed for Theorem~\ref{ann:sharp}, but
+they are a weaker statement on firmer ground: every inscribed square of a
+rational polygon can be listed by solving linear equations, and that list
+agrees with the output of the independent programs of \cite{schulz}.
+
+\emph{Known before.} Matschke's theorem: a square of side at least $\sqrt2$ on
+every closed curve in $A_{1+\sqrt2}$ that winds once around the origin
+\cite[Theorem~1.3]{matschke}; whether the annulus can be wider was left open
+\cite[Remark~2.6]{matschke}. \emph{Added here.} It cannot: the constant
+$1+\sqrt2$ is optimal (Theorem~\ref{ann:sharp}, first in \cite{annulus}), and
+polygons do the same from $1+\sqrt2+2\cdot10^{-5}$ on (Theorem~\ref{ann:ring}).
+
+The paper is self-contained. Section~\ref{ann:sec2} explains where $1+\sqrt2$
+comes from, Sections~\ref{ann:curves} and~\ref{ann:proof} give the curves and the
+computer-assisted proof, Section~\ref{ann:polygons} the polygons, and
+Section~\ref{ann:data} the curve as the program reads it.
+
+\section{Where \texorpdfstring{$1+\sqrt2$}{1+sqrt2} comes from}\label{ann:sec2}
+
+\begin{lemma}\label{ann:circle}
+If two neighbouring corners of a square lie on the unit circle, then the other
+two corners are at distance at most $1+\sqrt2$ from the centre of the circle.
+Equality holds exactly when the side is $\sqrt{2+\sqrt2}$ and the square lies on
+the far side of its chord from the centre.
+\end{lemma}
+
+\begin{proof}
+Let the side be $s=2\sin\varphi$ with $0<\varphi\le\pi/2$. The two corners on the
+circle span a chord of length $s$, whose midpoint is at distance $\cos\varphi$
+from the centre. The opposite side is parallel to the chord at distance $s$ from
+it, on one side or the other, so its midpoint is at distance
+$|\cos\varphi\pm2\sin\varphi|$ from the centre, and its ends are $\sin\varphi$
+away from that midpoint along the direction of the chord. Hence the squared
+distance of either of the two other corners from the centre is
+\[
+(\cos\varphi\pm2\sin\varphi)^2+\sin^2\varphi
+ \;=\;3-2\cos2\varphi\pm2\sin2\varphi\;\le\;3+2\sqrt2\;=\;(1+\sqrt2)^2 ,
+\]
+with equality only for the sign $+$ and $2\varphi=3\pi/4$, that is,
+$s=2\sin(3\pi/8)=\sqrt{2+\sqrt2}$.
+\end{proof}
+
+The extremal square has side $\sqrt{2+\sqrt2}=1.8477\ldots$, larger than
+$\sqrt2$. Its two corners on the unit circle are $135^\circ$ apart and the other
+two, at distance $1+\sqrt2$, are $45^\circ$ apart (Figure~\ref{ann:figarcs},
+dashed). Matschke's proof uses squares of this kind. The lemma says what happens
+beyond: a curve that follows the unit circle near the first two corners cannot
+have such a square once the place where the other two would be has been moved
+out past $1+\sqrt2$. The curves of Theorem~\ref{ann:sharp} are built on that.
+
+\section{The curves}\label{ann:curves}
+
+Let $R>1+\sqrt2$. The curve $J_R$ (Figure~\ref{ann:figarcs}) consists of nine
+pieces, met in this order when it is run through counterclockwise:
+\begin{itemize}
+\item an arc of the unit circle from $(1,0)$ to $(-\tfrac35,\tfrac45)$, of
+about $127^\circ$ (the first \emph{inner arc});
+\item the segment from $(-\tfrac35,\tfrac45)$ along the tangent of the unit
+circle to $(-\tfrac{11}5,-\tfrac25)$, and the segment from there to
+$(-\tfrac45,-\tfrac35)$;
+\item an arc of the unit circle from $(-\tfrac45,-\tfrac35)$ to
+$(\tfrac8{17},-\tfrac{15}{17})$, of about $81^\circ$ (the second inner arc);
+\item the segment from $(\tfrac8{17},-\tfrac{15}{17})$ to
+$(-\tfrac35,-\tfrac{11}5)$, and the segment from there to $R\,(\tfrac7{25},-\tfrac{24}{25})$;
+\item an arc of the circle of radius $R$ from $R\,(\tfrac7{25},-\tfrac{24}{25})$ to
+$R\,(\tfrac{12}{13},-\tfrac5{13})$, between the directions $(7,-24)$ and
+$(12,-5)$, of about $51^\circ$ (the \emph{outer arc});
+\item the segment from $R\,(\tfrac{12}{13},-\tfrac5{13})$ to
+$(\tfrac{11}{10},-\tfrac12)$, and the segment from there to $(1,0)$.
+\end{itemize}
+So $J_R$ is made of two inner arcs, one outer arc and six segments. All corners
+and the directions of the arc ends are rational and do not depend on $R$; only
+the outer arc and the two segments that end on it depend on $R$.
+
+\begin{figure}[H]\centering\input{fig_arcs}
+\caption{The curve $J_R$ for $R=R_1$, just above $1+\sqrt2$. Thin circles: radius $1$
+and radius $1+\sqrt2$ (dashed). Thick blue: the two inner arcs, on the unit
+circle. Thick red: the outer arc, on the circle of radius $R$. Dashed
+violet: a square of Lemma~\ref{ann:circle} with two corners on the inner arcs;
+its other two corners are at distance exactly $1+\sqrt2$, just short of the
+outer arc.}\label{ann:figarcs}
+\end{figure}
+
+\section{Proof of Theorem~\ref{ann:sharp}}\label{ann:proof}
+
+Fix the rational numbers $R_1=483/200=2.415$ and $\delta=1/1000$; then
+$R_1-\delta=2.414<1+\sqrt2<R_1$. We prove:
+
+\begin{quote}
+For every $R$ with $1+\sqrt2<R\le R_1$, the curve $J_R$ is a simple closed curve
+in $A_R$, winds once around the origin, and has no inscribed square of side at
+least $\sqrt2$.
+\end{quote}
+This gives the theorem: for $\sigma\le R_1$ take $J_\sigma$, and for $\sigma>R_1$ take
+$J_{R_1}$, which lies in $A_{R_1}\subset A_\sigma$.
+
+All computations are in rational arithmetic and are carried out on $J_{R_1}$.
+For $R<R_1$ the curve $J_R$ differs from $J_{R_1}$ only in the three pieces that
+depend on $R$ (the outer arc and the two segments that end on it), and points of
+those pieces with the same parameter are at most $R_1-R$ apart, and
+$R_1-R<R_1-(1+\sqrt2)<\delta$. So every statement below is proved for all $R$ in the
+range at once, by two rules. A disc that is to contain a point of one of these
+three pieces is taken on $J_{R_1}$ and its radius is increased by $\delta$. And a
+disc of radius $r$ is declared disjoint from one of these three pieces only if it
+is at distance more than $r+\delta$ from that piece of $J_{R_1}$.
+
+\paragraph{The curve.} The program (\file{ringnice}) reads $J_R$ from a file
+(Section~\ref{ann:data}); for the computation the first inner arc is cut at
+$(\tfrac35,\tfrac45)$ into two pieces, so that it works with ten pieces. It
+checks that consecutive pieces share an endpoint; that each arc runs
+counterclockwise through less than a quarter turn; that no segment is
+degenerate; that every segment is at distance at least $1$ from the origin, and
+the two segments depending on $R$ at distance more than $1+\delta$; that every
+corner other than the ends of the outer arc is at distance less than
+$1+\sqrt2$; that neighbouring pieces meet only in their common endpoint; that
+pieces which are not neighbours are disjoint (both for every $R$ in the range, by
+the rules above); and that the ray from the origin in the direction $(0,1)$
+crosses the curve exactly once, in a piece that does not depend on $R$. So $J_R$
+is a simple closed curve in $A_R$ with the origin inside, and therefore winds
+once around it.
+
+\paragraph{The squares.} A square with corners $P_0,P_1,P_2,P_3$ in
+counterclockwise order is determined by $(P_0,P_1)$:
+\[
+P_2=P_1+U(P_1-P_0),\qquad P_3=P_0+U(P_1-P_0),
+\]
+where $U$ is the quarter turn. If the square is inscribed in $J_R$ then
+$(P_0,P_1)\in J_R\times J_R$. The program covers $J_R\times J_R$ by
+\emph{cells}: a cell is a sub-piece of one piece of the curve for $P_0$ and a
+sub-piece of one piece for $P_1$. A sub-piece is enclosed in a disc with
+rational centre $z$ and rational radius $r$. If $P_0$ is within $r_0$ of $z_0$
+and $P_1$ within $r_1$ of $z_1$, then $P_2$ is within $2r_1+r_0$ of
+$z_1+U(z_1-z_0)$ and $P_3$ within $2r_0+r_1$ of $z_0+U(z_1-z_0)$. For each cell
+the program proves that no inscribed square of side at least $\sqrt2$ has
+$(P_0,P_1)$ in the cell, by one of three arguments.
+\begin{itemize}
+\item \textsc{Side.} $|P_1-P_0|\le|z_1-z_0|+r_0+r_1<\sqrt2$.
+\item \textsc{Distance.} The disc that contains $P_2$, or the one that contains
+$P_3$, is disjoint from the curve.
+\item \textsc{Lemma.} Two neighbouring corners of the square are forced to lie
+on inner arcs, and one of the other two on an outer arc. Here a corner is
+forced onto an inner arc if its piece is an inner arc (for $P_0$, $P_1$), or if
+its disc is disjoint from every piece that is not an inner arc (for $P_2$,
+$P_3$); likewise for outer arcs. This is impossible by
+Lemma~\ref{ann:circle}, because a point of an outer arc is at distance
+$R>1+\sqrt2$.
+\end{itemize}
+If none applies, the cell is cut in two and both halves are treated in the same
+way. The process ends: $9032$ cells are examined; $379$ are closed by
+\textsc{Side}, $4035$ by \textsc{Distance} and $152$ by \textsc{Lemma}; the
+others were cut; the deepest cell is $16$ cuts down; no cell is left open. Since every $(P_0,P_1)\in
+J_R\times J_R$ lies in a closed cell, $J_R$ has no inscribed square of side at
+least $\sqrt2$. \qed
+
+\begin{remark}
+The three arguments differ in how they depend on $R$. \textsc{Side} and
+\textsc{Distance} are proved with the tolerance $\delta$ and so hold for all $R$ in
+the range at once. \textsc{Lemma} needs only $R>1+\sqrt2$. This is why one run
+covers a whole interval of radii reaching down to the limit. Without the lemma
+the cells near the square of Figure~\ref{ann:figarcs} could not be closed, since
+there the corners miss the curve by only $R-(1+\sqrt2)$.
+\end{remark}
+
+\begin{remark}[A check that the search is not vacuous]\label{ann:selftest}
+Run on the curve of \cite{annulus} in a ring narrower than
+Matschke's, $R=2.41$, and with the \textsc{Lemma} argument switched off, the
+program fails to close the cells near the squares of Lemma~\ref{ann:circle}, as
+it must by Matschke's theorem (\texttt{ringnice validate}). The program also
+leaves cells open, and reports the theorem not proved, on the unit circle
+cut into arcs, which has inscribed squares of side exactly $\sqrt2$.
+\end{remark}
+
+\section{Polygons}\label{ann:polygons}
+
+A simple polygon $P$ with a point $o$ in its interior lies in the annulus about
+$o$ with inner radius $r$, the distance from $o$ to $P$, and outer radius $R$, the
+largest distance from $o$ to a vertex; it winds once around~$o$. If every
+inscribed square of $P$ has side less than $\sqrt2\,r$, then $P$ scaled by $1/r$
+shows that the conclusion of Matschke's theorem fails in $A_\sigma$ for every
+$\sigma\ge R/r$.
+
+\begin{theorem}[computer-assisted; \cite{annulus}]\label{ann:ring}
+For every $\sigma\ge 1+\sqrt2+2\cdot10^{-5}$ there is a simple polygon in $A_\sigma$,
+winding once around the origin, all of whose inscribed squares have side less
+than $\sqrt2$.
+\end{theorem}
+
+We expect this for every $\sigma>1+\sqrt2$ as well, with polygons approximating
+curves of the kind of $J_R$; see the end of this section. The polygons and their
+certificate are separate from Theorem~\ref{ann:sharp}: they are not
+approximations of the curve $J_R$ of Section~\ref{ann:curves}.
+ For a polygon with rational vertices every inscribed square can be
+found exactly: for each choice of four sides, the condition that the corners of
+a square lie on the four lines is a system of four linear equations.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rlrrrr}\toprule
+vertices&centre $o$&$r$&largest side&$\sqrt2\,r$&$R/r$\\\midrule
+5&$(16/3,\,16/3)$&$1.8856$&$2.5686$&$2.6667$&$3.1623$\\
+8&$(49/5,\,129/10)$&$5.1800$&$7.2801$&$7.3256$&$2.6062$\\
+12&$(641/10,\,3059/50)$&$21.9883$&$31.0644$&$31.0961$&$2.4340$\\
+16&$(-18/5,\,-4/5)$&$29998.5$&$42150.0$&$42424.3$&$2.41439$\\
+20&$(2/5,\,1/5)$&$100000.1$&$141070.8$&$141421.4$&$2.41427$\\
+26&$(1/10,\,1/10)$&$299999.8$&$422040.0$&$424263.8$&$2.414235$\\
+31&$(-2553443.3,\,8917955)$&$20271425.1$&$28371009.1$&$28668124.3$&$2.4142253$\\\bottomrule
+\end{tabular}
+\caption{Polygons violating the conclusion of Matschke's theorem in wider annuli.
+The pentagon is $(1,2)$, $(3,5)$, $(8,0)$, $(7,7)$, $(0,8)$; the others are listed in
+the repository. All comparisons are exact; the decimals shown are rounded, so they are approximate values, not bounds.}\label{ann:tabring}
+\end{table}
+
+\begin{figure}[H]\centering\input{fig_ring12}
+\caption{The $12$-gon of Table~\ref{ann:tabring}:
+$(43,47)$, $(82,28)$, $(100,52)$, $(87,71)$, $(76,81)$, $(63,84)$, $(42,77)$,
+$(20,91)$, $(14,80)$, $(12,49)$, $(16,38)$, $(35,25)$. Thin circles about the centre
+$o$ of Table~\ref{ann:tabring}: radius $r$ and radius $R$ (dashed). Dashed violet: its
+only inscribed square, of side $\sqrt{965}$.}
+\end{figure}
+
+
+\begin{proof}[Proof of Theorem~\ref{ann:ring}]
+The last row of Table~\ref{ann:tabring}, verified by \texttt{verify.py --slow}:
+the $31$-gon has three inscribed squares, the largest of side
+$1.39956\,r<\sqrt2\,r$, and $R/r<2.41423<1+\sqrt2+2\cdot10^{-5}$.
+\end{proof}
+
+The ratio falls quickly as vertices are added (Table~\ref{ann:tabring}). The
+extremal polygons have a common shape: they touch the inner circle near the
+first two corners of the square of Lemma~\ref{ann:circle} and the outer circle
+near the other two, and stay clear of both elsewhere. The curves $J_R$ have
+the same shape.
+
+The following concerns the curve of \cite{annulus} (program \file{ringarc},
+output \file{ringarc/results/proof.txt}), made of $25$ segments and four arcs, not
+$J_R$. Replacing each of its four arcs by $m$ short edges gives polygons with
+$25+4m$ sides and ratio $1+\sqrt2+\varepsilon$. The smallest
+$\varepsilon$ for which this works is about $0.012/m^2$ for $m$ up to $96$
+(floating point, unconfirmed); the members
+with $57$, $73$ and $89$ sides were verified in exact arithmetic, with ratios about $2.41432$,
+$2.41428$ and $2.41427$. These are not in the repository. So we expect
+Theorem~\ref{ann:ring} for every $\sigma>1+\sqrt2$, but have not proved it: the
+argument of the proof above does not apply directly, because a corner on a short
+edge near the unit circle is not on the circle. Whether a polygon with a
+bounded number of vertices can come arbitrarily close is also open.
+
+Simple examples exist a little further out: the $8$-gon
+$(-2,7)$, $(4,12)$, $(13,0)$, $(16,17)$, $(6,19)$, $(7,26)$, $(-1,21)$, $(-3,14)$
+has a single inscribed square, with corners at four of its vertices and side
+$\sqrt{53}$, in an annulus of ratio exactly $13.5/5.18$.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The proof of Theorem~\ref{ann:sharp} is computer-assisted. The lemma is
+proved above and the method is elementary; the $9032$ cells are examined by a
+program in Rust, in rational arithmetic.
+\item The curves have three curved pieces. Matschke's theorem is a
+statement about all closed curves, so a curve with circular arcs is a legitimate
+example and Theorem~\ref{ann:sharp} settles his question. A narrower question
+remains: is the same true with polygons only? There we have
+Theorem~\ref{ann:ring}, which leaves the outer radii between $1+\sqrt2$ and
+$1+\sqrt2+2\cdot10^{-5}$ undecided for polygons.
+\item The curve comes from a computer search, and we do not claim that nine
+pieces are the fewest possible. Two constraints are proved. An inner arc of
+$270^\circ$ or more contains four points at $90^\circ$ from each other, the
+corners of a square of side exactly $\sqrt2$. And, with the other arc ends as
+in $J_R$, the second inner arc must end before the point $(\tfrac35,-\tfrac45)$:
+if it ended there, the points $(\tfrac45,\tfrac35)$ and $(-\tfrac35,\tfrac45)$ of
+the first inner arc and $(-\tfrac45,-\tfrac35)$ and $(\tfrac35,-\tfrac45)$ of the
+second would form a square of side $\sqrt2$. Everything else we know about the
+shape comes from floating-point searches and is unconfirmed: curves with a
+single inner arc, and curves symmetric under a reflection, were tried and
+always kept inscribed squares of side at least $\sqrt2$.
+\end{itemize}
+
+The program for Theorem~\ref{ann:sharp} is \file{ringnice}; its input and
+output are described in Section~\ref{ann:data}. The program for the polygons
+(\texttt{verify.py --slow}) is that of \cite{annulus}. The two exact
+programs of~\cite{schulz} were run on the polygons of
+Table~\ref{ann:tabring}; they give the same number of squares and the same
+largest side (for the $26$- and $31$-gons only the largest side was
+compared). The $31$-gon was also verified independently in a note communicated by
+B.~Matschke (personal communication, 27~November~2026; produced, as he informs
+us, by an AI system that he ran): about the centre
+$(-25534433/10,\,8917955)$ it finds winding number $1$, exactly three inscribed
+squares, $R/r<2.414225337337$ and largest side $1.399556713673\ldots\,r$; its
+rational values of $r^2$, $R^2$ and the largest squared side agree exactly with
+those recomputed by the program \file{annuli} of \cite{pA}. Lemma~\ref{ann:circle} has been formalised in Lean
+(the formalisation report of \cite{rComp}).
+
+\section{The curve in numbers}\label{ann:data}
+
+The program \file{ringnice} reads the curve from the file
+\file{results/ringnice/final_B.spec}:
+\begin{quote}\small\ttfamily
+R1 2.415\\
+DELTA 1/1000\\
+inner 0 1/2\\
+inner 1/2 2\\
+v -11/5 -2/5\\
+inner -3 -3/5\\
+v -3/5 -11/5\\
+outer -3/4 -1/5\\
+v 11/10 -1/2
+\end{quote}
+A line \texttt{v} gives a corner. A line \texttt{inner}~$a$~$b$ (or
+\texttt{outer}) gives an arc running counterclockwise on the circle about the
+origin of radius $1$ (or $R$) from the point in the direction $d(a)$ to the point
+in the direction $d(b)$, where $d(t)=\bigl(1-t^2,\;2t\bigr)/(1+t^2)$; so
+$d(0)=(1,0)$, $d(\tfrac12)=(\tfrac35,\tfrac45)$, $d(2)=(-\tfrac35,\tfrac45)$,
+$d(-3)=(-\tfrac45,-\tfrac35)$, $d(-\tfrac35)=(\tfrac8{17},-\tfrac{15}{17})$,
+$d(-\tfrac34)=(\tfrac7{25},-\tfrac{24}{25})$ and
+$d(-\tfrac15)=(\tfrac{12}{13},-\tfrac5{13})$. Consecutive items are joined by a
+segment (the last to the first) unless one ends where the next begins. All of
+these numbers are rational, and for rational $R$ so is every corner of $J_R$.
+The certificate, with every check of Section~\ref{ann:proof} and the cell
+counts, is \file{results/ringnice/final_B.certificate.txt}. Before it is used,
+\texttt{ringnice validate} (output \file{results/ringnice/validation.txt})
+reproduces cell for cell the certificate of the curve of \cite{annulus}, and checks
+that the program fails where it must: on that curve at $R=2.41$ without
+\textsc{Lemma}, and on the unit circle cut into arcs in two ways; it also checks
+that a curve rotated by $180^\circ$ gives the same cell counts and that cutting
+arcs at other points does not change the verdict.

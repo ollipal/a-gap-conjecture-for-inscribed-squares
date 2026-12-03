@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak__n25__n25_sq0_c0_w50_tracecorr.poly: 29 corners
+rho in [1.201397611, 1.201409625] PROVED
+G = g_mid in [0.007041165, 0.007041166] (certified by gapmid / refined)   G/rho <= 0.005861
+corners with interior angle < 48.19 deg (tip pairs sharp): [10:5.8]
+levels: N = 81: cells: no loop, nodes: loop (refine);  |  N = 144: cells: no loop, nodes: loop (refine);  |  N = 271: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 271: 8-connected path of 163 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 9, q on edge 10, F at v10) (p on edge 8, q on edge 10, F at v10) (p on edge 7, q on edge 10, F at v10) (p on edge 6, q on edge 10, F at v10) (p on edge 5, q on edge 10, F at v10) (p on edge 4, q on edge 10, F at v10) (p on edge 3, q on edge 10, F at v10) (p on edge 2, q on edge 10, F at v10) (p on edge 1, q on edge 10, F at v10) (p on edge 0, q on edge 10, F at v10) (p on edge 28, q on edge 10, F at v10) (p on edge 27, q on edge 10, F at v10) (p on edge 26, q on edge 10, F at v10) (p on edge 25, q on edge 10, F at v10) (p on edge 25, q on edge 11, F at v10) (p on edge 24, q on edge 11, F at v10) (p on edge 24, q on edge 12, F at v10) (p on edge 24, q on edge 13, F at v10) (p on edge 24, q on edge 14, F at v10) (p on edge 23, q on edge 14, F at v10) (p on edge 23, q on edge 15, F at v10) (p on edge 23, q on edge 15, F at v0) (p on edge 22, q on edge 15, F at v0) (p on edge 21, q on edge 15, F at v0) (p on edge 20, q on edge 15, F at v0) (p on edge 19, q on edge 16, F at v0) (p on edge 18, q on edge 16, F at v0) (p on edge 18, q on edge 17, F at v0) (p on edge 18, q on edge 18, F at v0)
+corners attaining F on the path: v0 (angle 131.3), v10 (angle 5.8)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	roombreak__n25__n25_sq0_c0_w50_tracecorr.poly	29	1.201397611	0.007041165	0.007041166	NO LOOP ON THE GRID	noBloop	-	-	271	1.1s

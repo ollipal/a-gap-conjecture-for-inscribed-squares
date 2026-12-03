@@ -1,0 +1,86 @@
+% Paper F: Inscribed squares on monotone spirals.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={Inscribed squares on monotone spirals},pdfauthor={Olli Paloviita}}
+\title{Inscribed squares on monotone spirals}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784987}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\Bt}{\widetilde B}
+\begin{document}
+\maketitle
+\begin{abstract}
+A spiral is a curve that winds infinitely often around a point, its centre;
+it is monotone if it does not meet itself and its distance from the centre
+never increases and tends to zero. By a theorem of Asano and Ike, a closed
+curve without self-intersections that has no inscribed square (no four of
+its points forming a square) has a point near which it is not Liouville
+regular, a condition of theirs on the convergence of the areas swept by
+smooth approximations of the curve; the centre of a spiral is the model of
+such a point. We prove that a monotone spiral has inscribed squares in every
+neighbourhood of its centre whenever the area swept by the segment from the
+centre to the moving point is infinite. No condition on the rate at which
+the distance shrinks is needed. When the distance is continuously
+differentiable and strictly decreasing, these are exactly the monotone
+spirals that are not Liouville regular, by a companion paper on
+$p$-variation. The same holds for rectangles whose diagonals meet at an
+angle greater than $2\arctan(2\sqrt3-\sqrt{10})$, a little more than a third
+of a right angle. So at a point of a closed curve near which the curve
+consists of two monotone spirals, either one of them carries squares
+arbitrarily close to the point or some piece of the curve through the point
+is Liouville regular; this does not use the theorem of Asano and Ike.
+
+For curves whose distance from the centre decreases but whose sense of
+rotation reverses, we prove that there is a square between two consecutive
+reversals when the three windings involved are thin and shrink slowly, and
+we give a criterion for squares that needs only three strands of a curve
+and no monotonicity. Open are spirals whose distance from the centre is not
+monotone, curves whose sense of rotation reverses in general, and thin
+rectangles. The main theorem, for strictly decreasing distance, is also
+formalised in Lean. A companion paper proves, with computer assistance, that
+the condition on the swept area cannot simply be dropped: some logarithmic
+spirals, which sweep a finite area, have no inscribed square; a companion
+paper on beads shows that squares need not appear near a non-regular point
+of other shapes.
+\end{abstract}
+\clearpage
+{\footnotesize\enlargethispage{3\baselineskip}\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{sp_intro}
+\input{sp_equations}
+\input{sp_centre}
+\input{sp_monotone}
+\input{sp_strands}
+\input{sp_hairpin}
+\input{sp_data}
+\input{sp_open}
+
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057}
+(2024; version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598}
+(2026; version~3).
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{kulpa} W.~Kulpa, The Poincar\'e--Miranda theorem, Amer.\ Math.\
+Monthly 104 (1997), no.~6, 545--550.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{miranda} C.~Miranda, Un'osservazione su un teorema di Brouwer,
+Boll.\ Un.\ Mat.\ Ital.\ (2) 3 (1940), 5--7.
+\bibitem{pH} O.~Paloviita, \emph{A non-regular arc with no inscribed square}, this collection, \href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{pG} O.~Paloviita, \emph{Confined arcs and the size of inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784991}{doi:10.5281/zenodo.24784991}.
+\bibitem{pL} O.~Paloviita, \emph{Spirals without inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24785035}{doi:10.5281/zenodo.24785035}.
+\bibitem{nVariation} O.~Paloviita, \emph{Inscribed rectangles in curves of finite $2$-variation}, this collection, \href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke-survey}).
+\end{thebibliography}}
+\end{document}

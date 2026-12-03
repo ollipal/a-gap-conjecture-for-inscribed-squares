@@ -1,0 +1,73 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+P(30): n 13  squares 1 (exact count)  S 33.996843 (exact, printed to 6 places)  rho~90.8948 (proved to 1e-4 rel.)  G~1.256067 (float, unconfirmed)  S/G~27.0661 (float, unconfirmed)
+    side 33.996843  edges [1, 5, 8, 10]  corners (-22.242,-2.779) (3.192,-25.338) (25.751,0.095) (0.318,22.655)
+    polygon -240,3;-3,-3;-177,-1;-182,-179;4,-182;3,-16;7,-211;188,-238;185,1;9,0;0,9;4,181;-218,181
+P(100): n 13  squares 1 (exact count)  S 31.469394 (exact, printed to 6 places)  rho~300.8789 (proved to 1e-4 rel.)  G~1.243619 (float, unconfirmed)  S/G~25.3047 (float, unconfirmed)
+    side 31.469394  edges [1, 5, 8, 10]  corners (-20.641,-2.941) (3.045,-23.661) (23.765,0.025) (0.079,20.745)
+    polygon -800,3;-3,-3;-597,-1;-602,-599;4,-602;3,-16;7,-701;608,-798;605,1;9,0;0,9;4,601;-708,601
+H(30): n 16  squares 15 (exact count)  S 242.685902 (exact, printed to 6 places)  rho~87.9657 (proved to 1e-4 rel.)  G~13.151367 (float, unconfirmed)  S/G~18.4533 (float, unconfirmed)
+    side 242.685902  edges [3, 5, 10, 12]  corners (-141.476,-4.338) (38.891,-166.709) (201.261,13.658) (20.894,176.029)
+    side 237.051911  edges [2, 5, 10, 12]  corners (-139.055,-4.842) (37.507,-163.017) (195.682,13.545) (19.120,171.720)
+    side 211.613023  edges [3, 7, 13, 14]  corners (-158.358,-87.214) (41.385,-17.340) (-28.489,182.404) (-228.233,112.529)
+    side 209.955000  edges [3, 6, 13, 14]  corners (-158.084,-85.868) (39.752,-15.571) (-30.545,182.266) (-228.382,111.968)
+    side 182.848344  edges [1, 13, 14, 3]  corners (12.186,14.291) (-65.252,179.933) (-230.893,102.496) (-153.456,-63.146)
+    side 182.228713  edges [0, 13, 14, 3]  corners (11.532,15.000) (-66.075,179.877) (-230.952,102.271) (-153.346,-62.607)
+    side 148.594974  edges [1, 4, 5, 6]  corners (-109.358,-16.307) (-110.102,-164.900) (38.491,-165.644) (39.235,-17.051)
+    side 148.486903  edges [1, 4, 4, 6]  corners (-109.741,-16.403) (-111.833,-164.876) (36.640,-166.967) (38.731,-18.495)
+    side 132.299567  edges [1, 3, 4, 5]  corners (-24.837,4.971) (-148.926,-40.910) (-103.045,-164.999) (21.044,-119.118)
+    side 128.603098  edges [0, 3, 4, 6]  corners (-78.309,15.000) (-158.084,-85.869) (-57.215,-165.645) (22.560,-64.776)
+    side 40.716513  edges [0, 6, 11, 11]  corners (12.622,15.000) (39.859,-15.264) (70.124,11.974) (42.886,42.238)
+    side 31.988350  edges [0, 0, 3, 1]  corners (-112.065,15.000) (-144.053,15.000) (-144.053,-16.988) (-112.065,-16.988)
+    side 29.693096  edges [5, 7, 7, 6]  corners (18.463,-112.235) (48.079,-110.098) (45.942,-80.482) (16.326,-82.619)
+    side 29.635565  edges [0, 0, 2, 1]  corners (-102.719,15.000) (-132.355,15.000) (-132.355,-14.636) (-102.719,-14.636)
+    side 18.856572  edges [4, 7, 7, 5]  corners (33.274,-166.919) (52.082,-165.562) (50.725,-146.754) (31.917,-148.112)
+    polygon -244,15;15,15;-128,-21;-141,-2;-174,-164;39,-167;12,-95;41,-12;55,-206;229,-243;218,14;71,11;-10,101;25,186;-213,170;-235,87
+H(100): n 16  squares 9 (exact count)  S 575.627354 (exact, printed to 6 places)  rho~297.6694 (proved to 1e-4 rel.)  G~13.766123 (float, unconfirmed)  S/G~41.8148 (float, unconfirmed)
+    side 575.627354  edges [1, 3, 4, 5]  corners (13.730,14.680) (-561.404,-9.133) (-537.591,-584.267) (37.543,-560.454)
+    side 506.308170  edges [0, 3, 4, 6]  corners (-481.739,15.000) (-588.104,-480.010) (-93.094,-586.374) (13.270,-91.364)
+    side 40.716513  edges [0, 6, 11, 11]  corners (12.622,15.000) (39.859,-15.264) (70.124,11.974) (42.886,42.238)
+    side 38.982777  edges [1, 7, 11, 11]  corners (14.963,14.991) (41.041,-13.985) (70.016,12.093) (43.938,41.069)
+    side 38.970780  edges [0, 7, 11, 11]  corners (14.970,15.000) (41.040,-13.967) (70.007,12.103) (43.937,41.070)
+    side 34.703249  edges [0, 0, 2, 1]  corners (-122.849,15.000) (-157.552,15.000) (-157.552,-19.703) (-122.849,-19.703)
+    side 29.756034  edges [5, 7, 7, 6]  corners (13.494,-122.218) (43.243,-121.609) (42.635,-91.859) (12.885,-92.468)
+    side 17.778168  edges [0, 0, 3, 2]  corners (-543.266,15.000) (-561.044,15.000) (-561.044,-2.778) (-543.266,-2.778)
+    side 14.256569  edges [4, 7, 7, 5]  corners (38.509,-586.998) (52.763,-586.706) (52.471,-572.452) (38.218,-572.744)
+    polygon -804,15;15,15;-128,-21;-561,-2;-594,-584;39,-587;12,-95;41,-12;55,-696;649,-803;638,14;71,11;-10,101;25,606;-703,590;-795,297
+H(1000): n 16  squares 7 (exact count)  S 40.716513 (exact, printed to 6 places)  rho~2997.5623 (proved to 1e-4 rel.)  G~13.977349 (float, unconfirmed)  S/G~2.9130 (float, unconfirmed)
+    side 40.716513  edges [0, 6, 11, 11]  corners (12.622,15.000) (39.859,-15.264) (70.124,11.974) (42.886,42.238)
+    side 39.068027  edges [1, 7, 11, 11]  corners (14.869,14.967) (41.004,-14.072) (70.043,12.063) (43.908,41.102)
+    side 39.024347  edges [0, 7, 11, 11]  corners (14.898,15.000) (41.004,-14.007) (70.011,12.099) (43.905,41.106)
+    side 35.884605  edges [0, 0, 2, 1]  corners (-127.542,15.000) (-163.426,15.000) (-163.426,-20.885) (-127.542,-20.885)
+    side 29.091872  edges [5, 7, 7, 6]  corners (12.132,-123.880) (41.224,-123.822) (41.166,-94.730) (12.074,-94.788)
+    side 17.055555  edges [0, 0, 3, 2]  corners (-5943.945,15.000) (-5961.000,15.000) (-5961.000,-2.056) (-5943.945,-2.056)
+    side 14.013474  edges [4, 7, 7, 5]  corners (38.964,-5987.000) (52.977,-5986.972) (52.949,-5972.958) (38.936,-5972.987)
+    polygon -8004,15;15,15;-128,-21;-5961,-2;-5994,-5984;39,-5987;12,-95;41,-12;55,-6996;6049,-8003;6038,14;71,11;-10,101;25,6006;-7003,5990;-7995,2997

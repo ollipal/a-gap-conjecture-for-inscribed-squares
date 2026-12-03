@@ -1,6 +1,6 @@
 # Anatomy of the bridged first-exit loop at radii up to the inradius
 
-Note: `/home/olli/projects/2026-inscribed-square-solution/drafts/bottleneck-crossing.md`.
+Note: the author's working notes (`bottleneck-crossing.md`, not part of this repository).
 Program: `src/bin/bottleneck.rs` (floating point; adapted from `prove2.rs`).
 
 - `an_*.txt`: `bottleneck "<poly>" RHO r1,r2,...` on the examples of `examples.txt`: squares with

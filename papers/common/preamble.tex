@@ -1,0 +1,52 @@
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,tikz,microtype,float}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+
+% colours of the figures taken from the earlier notes
+\definecolor{curveC}{HTML}{111111}\definecolor{squareC}{HTML}{D1342F}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{outerC}{HTML}{2A7DE1}
+\definecolor{lostC}{HTML}{B9770E}\definecolor{dotC}{HTML}{111111}\definecolor{looseC}{HTML}{B9770E}\definecolor{markC}{HTML}{7A3DB8}
+\definecolor{inC}{HTML}{2A7DE1}\definecolor{outC}{HTML}{D1342F}\definecolor{sqC}{HTML}{7A3DB8}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+% a statement printed a second time under the number it already has
+\newenvironment{restated}[1]{\begin{trivlist}\item[\hskip\labelsep\textbf{#1.}]\itshape}{\end{trivlist}}
+\newtheorem{problem}{Problem}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+% file and program names: breakable after / _ . and -
+\DeclareRobustCommand{\file}[1]{\path{#1}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
+\newcommand{\reach}{\operatorname{reach}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cl}[1]{\overline{#1}}
+% the document's own DOI, printed in the title block under the date
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+% layout: the references and the appendices each start on a new page
+\usepackage{etoolbox}
+% closing paragraph on how the document was produced, printed before the references
+% (author's decision of 2026-12-03); \dockind is paper (default), note or report
+\providecommand{\dockind}{paper}
+\newcommand{\producedpar}{\par\bigskip\noindent\textbf{How this \dockind\ was produced.}
+The author is a software engineer, not a mathematician. The statements, proofs and
+computations of this \dockind\ were produced with AI systems, and the proofs were checked by
+AI referees. Where a result is computer-assisted, the computation uses exact rational or
+interval arithmetic and can be reproduced from the repository of this collection. Corrections
+are welcome.\par}
+\AtBeginEnvironment{thebibliography}{\producedpar\clearpage}
+\pretocmd{\appendix}{\clearpage}{}{}
+% Notation for the two gaps: \gm is the midpoint gap g and \gms{s} its form at scale s;
+% \gE is the endpoint gap g_end and \gEr{r} the endpoint gap at radius r.
+\providecommand{\gE}{g_{\mathrm{end}}}
+\providecommand{\gEr}[1]{g_{\mathrm{end},#1}}
+\providecommand{\gm}{g}
+\providecommand{\gms}[1]{g_{#1}}

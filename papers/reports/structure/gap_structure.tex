@@ -1,0 +1,595 @@
+% gap_structure.tex -- content of Appendix D (the heading is in gap.tex).
+
+This section collects statements about the gap conjecture in its earlier form ($S\ge \gE$, \cite{pC}) itself:
+which weaker bounds would still give an inscribed square on every Jordan
+curve, how the gap is related to the three-point constant, where the gap is
+attained and how $\gEr{r}$ depends on the radius $r$, what the walls of a hub do
+and do not force, and why the conjecture does not follow by cutting the curve
+into rooms. It proves the conjecture for two classes only, one restricted
+shape of hub (Theorem~\ref{str:equihub}) and curves with a vertex over a
+straight side that opens fast enough (Corollary~\ref{str:vertexside}, which
+gives $S\ge \gE$ but not a non-local square); the last subsection says what
+remains open.
+
+Non-local squares, admissible pairs and necks are as in
+the preliminaries of \cite{pB} (the definition of cyclic squares, heights, $r$-large and non-local squares there); a non-local square has
+side at least $\gE(J)$.
+
+\subsection{Which bounds would suffice}
+
+The reduction theorem for the earlier form in \cite{pC} asks for $S\ge c\,\gE$. This subsection shows that a
+bound by any function of $\gE/\rho$ and $\diam/\rho$ that is bounded below on
+compact sets is enough.
+
+\begin{proposition}\label{str:F}
+Let $F\colon(0,1]\times[2,\infty)\to(0,\infty)$ be bounded below by a positive
+constant on every compact subset. If every simple polygon $P$ has an inscribed
+square of side at least
+\[
+\rho(P)\,F\!\left(\frac{\gE(P)}{\rho(P)},\ \frac{\diam P}{\rho(P)}\right),
+\]
+then every Jordan curve has an inscribed square.
+\end{proposition}
+
+\begin{proof}
+Let $J$ be a Jordan curve and $P_n\to J$ uniformly, $P_n$ simple polygons. By
+the semicontinuity lemma of \cite{pC}, $\rho(P_n)\to\rho(J)>0$ and $\liminf \gE(P_n)\ge \gE(J)>0$;
+also $\diam P_n\to\diam J$, and $\gE\le\rho$ and $\diam\ge2\rho$ by
+the basic lemma on the gap of \cite{pB}. Fix $0<x<\gE(J)/\rho(J)$ and $y>\diam J/\rho(J)$. For large
+$n$ the pair $(\gE(P_n)/\rho(P_n),\,\diam P_n/\rho(P_n))$ lies in the compact set
+$[x,1]\times[2,y]$, on which $F\ge m>0$. So $S(P_n)\ge m\,\rho(P_n)$, which is
+bounded below, and the lemma on upper semicontinuity of $S$ of \cite{pB} gives an inscribed square of $J$.
+\end{proof}
+
+The same proof works with $\gE$ replaced by the gap $\gEr{\lambda\rho}$ at a
+radius $\lambda\rho$, $0<\lambda\le1$, which is smaller and has the same
+semicontinuity.
+Positivity of $F$ alone is not enough: if $F$ has infimum $0$ on some compact
+set, the bound gives nothing along the sequence $P_n$. Any $F$ that is
+continuous, or non-decreasing in the first variable and non-increasing in the
+second, qualifies.
+
+\subsection{The endpoint gap is the non-local part of the three-point constant}
+
+This subsection splits the three-point constant $\Theta(J)$ into a part that
+comes from pairs of reach less than $\rho$ and a part that comes from
+admissible pairs, and shows that the second is controlled by $\gE$.
+
+\begin{lemma}[Local arcs]\label{str:localarc}
+Let $a\ne b$ be points of $J$ with $|a-b|<\gE(J)$. Exactly one of the two arcs
+between $a$ and $b$ is contained in the open disc $B(a,\rho)$. That arc is
+also contained in $B(b,\rho)$, and the other arc is contained in neither disc.
+\end{lemma}
+
+\begin{proof}
+Since $|a-b|<\gE$ the pair $(a,b)$ is not admissible, so $\reach(a,b)<\rho$ and
+some arc $A$ lies in $B(a,\rho)$. Let $A'$ be the other arc.
+
+$A'\not\subset B(a,\rho)$: otherwise $J\subset B(a,\rho)$, and then
+$\diam J<2\rho$, against part~(1) of the basic lemma on the gap of \cite{pB}.
+
+$A'\not\subset B(b,\rho)$: otherwise $J\subset U=B(a,\rho)\cup B(b,\rho)$. The
+complement of $U$ is connected and unbounded and does not meet $J$, so it lies
+in the unbounded component of the complement of $J$; hence $D\subset U$. Let
+$c_0\in D$ with $\operatorname{dist}(c_0,J)=\rho$; the open disc $B(c_0,\rho)$ lies
+in $D$, hence in $U$. Let $N$ be the line through $c_0$ perpendicular to the line
+$ab$, and $p$ the point where the two lines meet. Each of the two discs meets
+$N$ in an open interval centred at $p$, or not at all, so $U\cap N$ is an
+interval centred at $p$ of length at most $2\rho$, with equality only if $N$
+passes through $a$ or through $b$, that is, only if $p=a$ or $p=b$. But
+$B(c_0,\rho)\cap N$ is an interval of length $2\rho$ centred at $c_0$ and contained
+in $U\cap N$. So $c_0=p\in\{a,b\}\subset J$, which is absurd.
+
+Finally $|b-a|<\gE$ gives $\reach(b,a)<\rho$, so one of the two arcs lies in
+$B(b,\rho)$; it is not $A'$, so it is $A$.
+\end{proof}
+
+So below the gap every pair of points has a well-defined \emph{local arc},
+inside both discs, and a well-defined long arc. For the three-point constant
+$\Theta(J)=\sup_{a\ne b}\reach(a,b)/|a-b|$ of the preliminaries of \cite{pB} put
+\[
+\Theta_{\mathrm{loc}}(J)=\sup\Bigl\{\frac{\reach(a,b)}{|a-b|}:\reach(a,b)<\rho\Bigr\},
+\qquad
+\Theta_{\mathrm{nl}}(J)=\sup\Bigl\{\frac{\reach(a,b)}{|a-b|}:\reach(a,b)\ge\rho\Bigr\}.
+\]
+
+\begin{proposition}\label{str:Tnl}
+$\Theta=\max(\Theta_{\mathrm{loc}},\Theta_{\mathrm{nl}})$, and for every Jordan curve
+\[
+\frac{\rho}{\gE}\ \le\ \Theta_{\mathrm{nl}}\ \le\ \frac{\diam J}{\gE}.
+\]
+In particular $\Theta_{\mathrm{nl}}$ is finite for every Jordan curve.
+\end{proposition}
+
+\begin{proof}
+The first statement is the definition. A pair that realises $\gE$
+(part~(2) of the basic lemma on the gap of \cite{pB}) has reach at least $\rho$ and distance $\gE$, which
+gives the lower bound. If $\reach(a,b)\ge\rho$ then $|a-b|\ge \gE$ by the
+definition of $\gE$, and $\reach(a,b)\le\diam J$, which gives the upper bound.
+\end{proof}
+
+\begin{remark}\label{str:Tloc}
+By Proposition~\ref{str:Tnl}, on curves with $\diam J/\rho$ bounded, a lower
+bound for $\gE/\rho$ is the same thing as an upper bound for $\Theta_{\mathrm{nl}}$.
+With Proposition~\ref{str:F} this gives a reformulation of what the conjecture
+asks, in its weakest useful form: the lower bound for inscribed squares
+of curves with bounded three-point constant, $S\ge c(\Theta)\,\rho$ (the weak form
+of Conjecture~2 of \cite{conj}), should hold with a constant that depends on
+$\Theta_{\mathrm{nl}}$ and $\diam/\rho$ only, and not on $\Theta_{\mathrm{loc}}$, that
+is, not on what the curve does inside discs of radius $\rho$. If $\Theta$ is
+infinite, it is $\Theta_{\mathrm{loc}}$ that is infinite. This is a
+restatement and not a new result; it locates what is missing between a
+bound for quasicircles and the inscribed square problem.
+\end{remark}
+
+\begin{remark}[Squares with two markings of small height]
+By the lemma $T_i\cup T_j=J$ of \cite{pB} a cyclic square of side less than $\rho/\sqrt2$ has
+at most one marking of height less than $\rho/2$, and by
+the lemma of \cite{pB} that a cyclic square has at most one index $i$ with $T_i\subset B(p_i,r)$ every cyclic square, whatever its side, has at most one
+marking of height less than $r$, for each $r\le\rho$.
+\end{remark}
+
+\subsection{Where the endpoint gap is attained}
+
+This subsection distinguishes three ways in which an admissible pair can
+realise the gap, and shows that the third, at a sharp vertex, cannot be
+removed by filling dents of the curve.
+
+\begin{proposition}\label{str:where}
+Let $(a,b)$ be a pair with $\reach(a,b)\ge\rho$ and $|a-b|=\gE(J)$. Then one of
+the following holds.
+\begin{enumerate}
+\item[\textup{(I)}] $\gE=\rho$.
+\item[\textup{(II)}] $\gE<\rho$ and $\reach(a,b)>\rho$. Then $(a,b)$ is a local
+minimum of the distance: there are neighbourhoods of $a$ and of $b$ in $J$ such
+that $|a'-b'|\ge|a-b|$ for all $a'$, $b'$ in them.
+\item[\textup{(III)}] $\gE<\rho$ and $\reach(a,b)=\rho$. Then one of the two arcs
+between $a$ and $b$ lies in the closed disc of radius $\rho$ about $a$ and
+meets its boundary circle, and the other arc contains a point at distance at
+least $\rho$ from $a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Only (II) needs an argument. For $a\ne b$ the reach is continuous in the pair,
+as was used in the proof of part~(2) of the basic lemma on the gap of \cite{pB}. So if
+$\reach(a,b)>\rho$, all pairs $(a',b')$ near $(a,b)$ have reach greater than
+$\rho$, hence are counted in the definition of $\gE$, hence
+$|a'-b'|\ge \gE=|a-b|$.
+\end{proof}
+
+In case (II) the pair is a neck that is a local minimum of the distance, a
+\emph{locally shortest neck}: for a polygon, a segment between two
+reflex vertices, or from a reflex vertex to the nearest point of a side, or a
+common perpendicular of two parallel sides. Its open segment may lie in the
+interior of $J$ (between two parts of the interior), in the exterior (across
+a thin wall or slit), or cross $J$. In case (III) we call the pair a
+\emph{tight pair}: its reach equals the radius $\rho$ exactly. A tight pair
+is a neck in the sense of the preliminaries of \cite{pB}, but it is not a local
+minimum of the distance; it is held where it is by the condition
+$\reach(a,b)\ge\rho$, and moves when the radius in that condition is changed
+(Section~\ref{str:thresholds}). The typical instance is a sharp vertex.
+
+\begin{lemma}[Bound at a sharp vertex]\label{str:corner}
+Suppose that $J$ contains two segments $[v,p]$ and $[v,q]$ that are consecutive
+along $J$ and make an angle $\varphi$ at $v$, $0<\varphi<\pi/2$, with
+$|v-p|\ge\rho$ and $|v-q|\ge\rho\cos\varphi$. Then $\gE\le\rho\sin\varphi$.
+\end{lemma}
+
+\begin{proof}
+Let $a\in[v,p]$ with $|a-v|=\rho$ and let $b$ be the foot of the perpendicular
+from $a$ to the line $vq$; then $|v-b|=\rho\cos\varphi$, so $b\in[v,q]$, and
+$|a-b|=\rho\sin\varphi$. One arc from $a$ to $b$ is $[a,v]\cup[v,b]$; it
+contains $v$, at distance $\rho$ from $a$. By part~(1) of the basic lemma on the gap of \cite{pB} there are
+$x,y\in J$ with $|x-y|\ge2\rho$, so one of them, say $x$, has $|x-a|\ge\rho$.
+If $x$ is on the other arc we are done. If not, $x\in[a,v]\cup[v,b]$, all of
+whose points are within $\rho$ of $a$ with equality only at $v$; so $x=v$.
+Then $|y-a|\ge|y-v|-|v-a|\ge\rho$, and $y\ne v$, so $y$ is on the other arc.
+In either case $\reach(a,b)\ge\rho$.
+\end{proof}
+
+The vertex may be convex or reflex. Among the polygons for
+which $\gE$ was enclosed (the table of certified values of \cite{pC}), both
+cases occur with $\gE<\rho$. Case (II), with the reach of the certified pair far above
+$\rho$: the two-room polygon of \cite{conj} (a neck in the interior; reach
+$2.63$, $\rho=1.12$), and $H(135)$, $H(1000)$ and the long-arm $16$-gons (a
+neck across a thin exterior wedge between two rooms; reach about $2\rho$). Case
+(III), with the reach of the certified pair equal to $\rho$ within the
+enclosure: $P(40)$, Pochuev's $10$-gon, the ring octagon, and the $29$-gon and
+the $40$-gon from the searches.
+
+So at these last two polygons, where $S/\gE$ is
+small, the gap is attained by a tight pair and not at a locally shortest neck, while
+the largest square sits at the hub elsewhere in the polygon and
+is non-local there. The same is true of the integer $41$-gon of
+the proposition on a $41$-gon of \cite{pC}: the pair certified there, two vertices of the
+hub that are neighbouring corners of the largest square, has reach $1.23\,\rho$,
+but a pair closer by one part in a million, away from the hub, has reach at
+least $\rho$ as well (the section on searches and data of version~1 \cite{v1} of \cite{pC}).
+
+One would like to reduce case (III) to the other two by removing the feature
+that carries the tight pair. What is true is the following monotonicity.
+
+\begin{lemma}[Filling a dent]\label{str:fill}
+Let $A$ be an arc of $J$ with ends $a\ne b$, $A\ne J$, such that the open
+segment $(a,b)$ does not meet $J$; let $J'=(J\setminus A)\cup[a,b]$, a Jordan
+curve, and let $\Omega$ be the bounded component of the complement of the
+Jordan curve $A\cup[a,b]$.
+\begin{enumerate}
+\item If a square inscribed in $J'$ has no corner in the open segment $(a,b)$,
+it is inscribed in $J$, and
+$\reach_J(x,y)\ge\reach_{J'}(x,y)$ for any two of its corners $x,y$.
+\item If $\Omega$ does not meet the interior of $J$ (the arc $A$ bounds a dent,
+which is filled), then $\rho(J')\ge\rho(J)$.
+\end{enumerate}
+Consequently, in the situation of \textup{(2)}, every non-local inscribed square
+of $J'$ with no corner in $(a,b)$ is a non-local inscribed square of $J$.
+\end{lemma}
+
+\begin{proof}
+(1) The corners lie in $J'\setminus(a,b)\subset J$. Let $x,y$ be two of them.
+Each arc of $J'$ from $x$ to $y$ either avoids $(a,b)$, and is then an arc of
+$J$, or contains $[a,b]$, and becomes an arc of $J$ when $[a,b]$ is replaced by
+$A$. The largest distance from $x$ to a point of $[a,b]$ is
+$\max(|x-a|,|x-b|)$, and $a,b\in A$. So the largest distance from $x$ over an
+arc of $J$ is at least that over the corresponding arc of $J'$.
+
+(2) Let $D$ be the interior of $J$. The open segment $(a,b)$ lies outside $J$:
+it does not meet $J$, and if it lay in the open set $D$, the points of
+$\Omega$ near it would be in $D$. Let $c_0\in D$ with
+$\operatorname{dist}(c_0,J)=\rho(J)$. The open disc $B(c_0,\rho(J))$ lies in $D$,
+so it meets neither $J\setminus A$ nor $(a,b)$; hence
+$\operatorname{dist}(c_0,J')\ge\rho(J)$. It remains to see that $c_0$ is inside
+$J'$. Orient $J$ so that it runs from $a$ to $b$ along $A$ and back along the
+complementary arc. As closed paths, $J'$ is $J$ minus the closed path that
+runs from $a$ to $b$ along $A$ and back along the segment, so the winding
+number of $J'$ about $c_0$ is that of $J$, which is $\pm1$ because $c_0$ is inside
+the Jordan curve $J$, minus that of $A\cup[a,b]$, which is $0$ because
+$c_0\in D$ is not in $\Omega$ and not on $A\cup[a,b]$. So $c_0$ has winding number
+$\pm1$ with respect to $J'$ and lies inside it.
+
+The last statement follows: for neighbouring corners $x,y$ of the square with
+$\reach_{J'}(x,y)\ge\rho(J')$ we get
+$\reach_J(x,y)\ge\reach_{J'}(x,y)\ge\rho(J')\ge\rho(J)$.
+\end{proof}
+
+\begin{remark}[Why this is not a reduction]\label{str:noreduction}
+Lemma~\ref{str:fill} lets one fill an exterior dent, slit or wedge and keep
+every non-local square that does not rest on the filling segment. It does
+not reduce case (III), or necks across the exterior, to the remaining cases, because the
+squares of the filled curve may all rest on the filling segments. This is not a
+defect of the proof. In $H(m)$ the gap is attained across a thin
+exterior wedge between two rooms. If such wedges are filled, rooms merge into
+a larger region; by Lemma~\ref{str:fill}(1) every inscribed square of the
+filled polygon that avoids the filling segments is an inscribed square of
+$H(m)$, whose squares have side at most $40.72$, so every larger square of the
+filled polygon rests on a filling segment. The same happens when a room of a
+hub polygon is closed by a wall across its opening to the hub: in the rooms we computed
+(of $P(20)$ and of $H(200)$) every inscribed square of the closed room has a
+corner on the wall. For a sharp convex vertex
+there is not even an analogue of Lemma~\ref{str:fill}: cutting the vertex off
+at the depth of the tight pair removes a part of the interior, and may lower
+the inradius. We have no statement of the form ``it suffices to prove the
+conjecture for curves whose gap is attained at a locally shortest neck or equals $\rho$''.
+\end{remark}
+
+\input{gap_thresholds}
+
+\subsection{Hubs}\label{str:hubs}
+
+In the polygons $H(m)$ and $P(m)$ of \cite{pA}, and in the polygons at which
+the searches of the section on searches and data of version~1 \cite{v1} of \cite{pC} stop, several rooms meet at a small
+central region, a \emph{hub}, and the largest inscribed square has its corners
+on the walls that end at the hub. This subsection collects what can be proved
+about squares on such walls. The statements are elementary and do not
+use the theorem on general loops of \cite{pB}. The first four concern the walls alone. The
+last part says which squares at a hub are non-local
+(Proposition~\ref{hub:core}); that $H(m)$ and $P(m)$ satisfy
+the gap conjecture in its earlier form ($S\ge \gE$, \cite{pC}) for every $m$ is the theorem on
+the families $H(m)$ and $P(m)$ in the earlier form of \cite{pC}.
+
+\begin{lemma}[Squares on hub walls are not small]\label{str:hubwall}
+Let $W_1,\dots,W_m$ be pairwise disjoint closed convex wedges in the plane,
+with angles in $(0,\pi)$, any two of them at distance at least $w$ from each
+other. Every square whose four corners lie on the boundary rays of the wedges
+has side at least $w$.
+\end{lemma}
+
+\begin{proof}
+Three corners of a square are not collinear, so a ray carries at most two
+corners. Suppose all four corners lie on the two boundary rays of one wedge.
+If the tip is a corner, each ray carries at most one other corner, three in
+all. So the tip is not a corner and each ray carries exactly two corners. Two
+disjoint pairs of corners of a square are two opposite sides or the two
+diagonals. In the first case the two rays are parallel, which they are not.
+In the second, the centre of the square lies on both rays, strictly between
+two points of each; but the rays have only the tip in common, and the tip is
+not strictly between two points of a ray. So corners lie on at least two
+wedges, and going round the square there are two neighbouring corners on
+different wedges. Their distance, the side of the square, is at least $w$.
+\end{proof}
+
+So if a hub has a square on its walls, the square is at least as wide as the
+narrowest passage between two rooms, with constant $1$. The difficulty is
+existence, and existence fails:
+
+\begin{proposition}[A hub without a square]\label{str:threerays}
+Let $u_0,u_1,u_2$ be unit vectors at mutual angles of $120^\circ$, let
+$r\ge0$, and $R_i=\{(r+s)\,u_i:\ s\ge0\}$. No square has its four corners on
+$R_0\cup R_1\cup R_2$.
+\end{proposition}
+
+\begin{proof}
+Let $u_0=(1,0)$. A ray carries at most two corners. If $r=0$ and the common
+point of the rays is a corner, each ray carries at most one other corner, so
+the other three corners lie one on each ray and are seen from the first corner
+in directions at mutual angles of $120^\circ$; but from a corner of a square
+the other three are seen within an angle of $90^\circ$. So no corner is a
+common point of two rays, and the corners are distributed over the rays as
+$(2,2,0)$ or $(2,1,1)$. In the first case the two pairs are opposite sides or
+the two diagonals, so the lines of the two rays are parallel or perpendicular;
+they meet at $60^\circ$. In the second case we may assume, by the symmetry of
+the figure, that $R_0$ carries two corners, $(a,0)$ and $(a',0)$ with
+$r\le a<a'$. If they span a side, the other two corners lie in one open
+half-plane $y>0$ or $y<0$, which only one of $R_1,R_2$ enters; so that ray
+carries two corners, a contradiction. If they span a diagonal, the other two
+corners are $(a+k,\pm k)$ with $k=(a'-a)/2>0$, and have positive first
+coordinate, while all points of $R_1$ and $R_2$ have first coordinate
+$-(r+s)/2\le0$.
+\end{proof}
+
+So three slits meeting at $120^\circ$ carry no square at all, and no argument
+confined to the walls of a hub can produce one in general. This is not special
+to the symmetric figure: in a floating-point enumeration of all squares on the
+six boundary rays of three disjoint random wedges, about $19$ per cent of the
+configurations had none ($31\,088$ of $159\,821$, and $6\,110$ of $31\,867$ in
+a second run), and with four wedges about $1.3$ per cent ($51$ of $4\,051$).
+Where there was one, the largest was at least $1.05$ and $1.10$ times the
+smallest distance between two wedges, in agreement with
+Lemma~\ref{str:hubwall}. (These counts are floating point, unconfirmed.) One hub of three wedges without a square was closed to
+a polygon with $14$ vertices by generic far sides. For it the computations are
+exact: it has $27$ inscribed squares and no one-parameter family of inscribed squares; every one of them
+has a corner on a far side of a room; and $S/\gE\in[103.535,\,103.639]$. So the
+polygon satisfies the conjecture, by squares of the size of its rooms and not
+by its hub. A hub does not force a square by itself; where the square is small,
+as in $H(m)$, it comes from the hub and the rooms together.
+
+\begin{lemma}[Three lines]\label{str:threelines}
+Let the lines $A$ and $B$ meet at a point $Z$ and cross a line $C$ at points
+$X$ and $Y$, with $|X-Y|=d>0$, and let $h>0$ be the distance from $Z$ to $C$.
+The squares that have a side on $C$ and one further corner on each of $A$ and
+$B$ are the following: one of side
+\[
+\frac{dh}{d+h},
+\]
+on the same side of $C$ as $Z$; and, if $d\ne h$, one of side
+\[
+\frac{dh}{|d-h|},
+\]
+on the same side of $C$ as $Z$ and reaching beyond $Z$ if $d>h$, on the other
+side of $C$ if $d<h$.
+\end{lemma}
+
+\begin{proof}
+Take coordinates with $X=(0,0)$, $Y=(d,0)$, $Z=(p,h)$. The line $A$ through
+$X,Z$ meets the height $y$ at the abscissa $yp/h$, and $B$ through $Y,Z$ at
+$d-y(d-p)/h$. A square with a side on $C$ has corners $(x,0)$, $(x+s,0)$,
+$(x,y)$, $(x+s,y)$ with $s>0$ and $y=\pm s$. If $(x,y)\in A$ and
+$(x+s,y)\in B$, subtracting gives $s=d-yd/h$: for $y=s$ this is $s=dh/(d+h)$,
+and for $y=-s$ it is $s=dh/(h-d)$, which requires $h>d$. If $(x,y)\in B$ and
+$(x+s,y)\in A$, subtracting gives $s=yd/h-d$: for $y=-s$ there is no positive
+solution, and for $y=s$ it is $s=dh/(d-h)$, which requires $d>h$; then
+$y=s>h$, so the two corners are beyond $Z$.
+\end{proof}
+
+\paragraph{The largest square of $H(m)$.} Three sides of $H(m)$ lie on lines that do
+not depend on $m$: one on the line $y=15$, one on the line through $(12,-95)$
+and $(41,-12)$, one on the line through $(71,11)$ and $(-10,101)$. The largest
+inscribed square of $H(m)$, of side $\sqrt{3988088116}/1551=40.7165\ldots$, has
+a side on the third and one corner on each of the other two (exact
+enumeration for $m=135$). With $C$ the third line and $A,B$ the first two,
+$X=(67.4,15)$, $Z=(50.434,15)$, $d=18.269$, $h=12.611$, and
+\[
+\frac{dh}{d-h}=40.716 ,
+\]
+the second square of Lemma~\ref{str:threelines}, in agreement with the exact
+value to the digits shown. This is why the side does not depend on $m$: the
+three lines do not.
+
+\begin{theorem}[A restricted hub]\label{str:equihub}
+Let $\Delta$ be an equilateral triangle of side $d$. Cut off each vertex of $\Delta$ by a
+chord perpendicular to the bisector of the angle, the chords having lengths
+$w_1\le w_2\le w_3$, with
+\[
+w_2\le(2-\sqrt3)\,d\qquad\text{and}\qquad w_3\le(2\sqrt3-3)\,d .
+\]
+Let $P$ be a simple polygon that contains the three remaining pieces of the
+sides of $\Delta$, met along $P$ in the same cyclic order and direction as along
+the boundary of $\Delta$. Then $P$ has an inscribed square, with corners in cyclic
+order along $P$ and on those three pieces, of side
+\[
+(2\sqrt3-3)\,d\ \ge\ \max\bigl(w_3,\ \sqrt3\,w_2\bigr).
+\]
+If moreover none of the three arcs of $P$ complementary to the three pieces
+lies in an open disc of radius $\rho(P)$ about a point of $P$ outside that arc,
+then the square is non-local, and $S(P)\ge \gE(P)$.
+\end{theorem}
+
+Here $(2-\sqrt3)d=0.2679\,d$ and $(2\sqrt3-3)d=0.4641\,d$. The three pieces are
+the walls of the hub, the three chords are its openings to the rooms, and the three
+complementary arcs of $P$ bound the rooms, which may have any shape. The
+additional hypothesis says that the rooms are large at the scale of the
+inradius.
+
+\begin{proof}
+Take as base the side of $\Delta$ opposite the vertex cut by the longest chord. The
+chord of length $w_i$ cuts off an equilateral triangle of side $w_i$, so the
+remaining piece of the base runs from distance $w_1$ or $w_2$ of one base
+vertex to distance $w_2$ or $w_1$ of the other, and the remaining pieces of the
+other two sides run from distance at most $w_2$ of a base vertex to distance
+$w_3$ of the apex. By Lemma~\ref{str:threelines} with $h=\sqrt3d/2$, the
+triangle $\Delta$ contains a square with a side on the base and its other two
+corners on the other two sides, of side
+\[
+s=\frac{dh}{d+h}=\frac{\sqrt3}{2+\sqrt3}\,d=(2\sqrt3-3)\,d .
+\]
+Its two base corners are at distance $s\cot60^\circ=(2-\sqrt3)d\ge w_2$ from
+the base vertices, so they lie on the remaining piece of the base. Its other
+two corners are at distance $s/\sin60^\circ=(4-2\sqrt3)d\ge w_2$ from the base
+vertices and $d-(4-2\sqrt3)d=(2\sqrt3-3)d\ge w_3$ from the apex, so they lie on
+the remaining pieces of the other two sides. Going along $P$, one meets the two
+base corners, then the corner on the next piece, then the corner on the third:
+the cyclic order of the square. And $s\ge w_3$,
+$s/w_2\ge(2\sqrt3-3)/(2-\sqrt3)=\sqrt3$.
+
+For the last statement, let $a$ be a base corner and $b$ the neighbouring
+corner on another piece. One of the two arcs of $P$ between $a$ and $b$
+contains the complementary arc between their two pieces, and the other contains
+the other two complementary arcs. The point $a$ is outside all three. By the
+hypothesis each of the two arcs contains a point at distance at least $\rho(P)$
+from $a$, so $\reach(a,b)\ge\rho(P)$: the square is non-local, and
+$S(P)\ge s\ge \gE(P)$.
+\end{proof}
+
+When two of the openings are wider than $0.2679\,d$ the theorem gives nothing:
+the second square of Lemma~\ref{str:threelines} has side $6.46\,d$ and is not
+on the walls. Whether such a hub has a square on its walls we have not determined.
+
+\begin{remark}[The endpoint gap of $H(m)$ is not attained at the hub]\label{str:Hgap}
+In $H(m)$ the pair that realises $\gE$ is not one of the openings of the hub. It lies at
+the far end of a thin exterior wedge between two rooms, where the wedge is
+$13$ to $14$ wide, while the passages between the rooms at the hub are $37$ to
+$39$ wide. So the value $S/\gE\approx2.9$ for $H(m)$ compares the square at the
+hub with the width of a slit far from it; compared with the passages at the
+hub, the same square is larger by a factor of about $1.09$. (The widths and
+the two factors are floating point, unconfirmed; $S/\gE$ is enclosed in
+the table of certified values of \cite{pC} for $m=135$ and $m=1000$ only.)
+\end{remark}
+
+\input{gap_hubs}
+
+\input{gap_floor}
+
+\input{gap_rooms}
+
+\subsection{A programme and its limits}\label{str:programme}
+
+By the lemma $\reach(a,b)\ge|a-b|$ of \cite{pB} every inscribed square of side at least $\rho$ is
+non-local, so the sharp conjecture concerns only curves with $S<\rho$. Two
+special cases can be stated separately. The first is answered in
+the section on squares at the scale of the inradius of \cite{pB}; the second is open. This subsection states them
+and lists what the results of the companion papers leave open.
+
+\begin{remark}[The case of no neck, answered by the theorem on no neck at radius $r$ of \cite{pB}]\label{str:N}
+The first special case is the question:
+\emph{If $\gE(J)=\rho(J)$, does $J$ have an inscribed square of side at least
+$\rho(J)$?
+}\end{remark}
+
+This is the question of the remark on curves without a neck of version~1 \cite{v1} of \cite{pC}. The answer is yes, for every Jordan
+curve, by the theorem on no neck at radius $r$ of \cite{pB}. For convex curves the stronger bound
+$S\ge\sqrt2\,\rho$ holds (the theorem on convex curves of \cite{pC}). In
+the table of certified values of \cite{pC}, all polygons with $\gE\ge0.99\,\rho$ have $S\ge1.41\,\rho$, and the
+searches started from round polygons end at $S=\sqrt2\,\rho=\sqrt2\,\gE$; but
+$\gE=\rho$ does not imply $S\ge\sqrt2\,\rho$: a $26$-gon has $\gE=\rho$ and
+$S=1.0863\,\rho$ (the proposition of \cite{pB} that the constant is not $\sqrt2$).
+
+\begin{problem}[Hubs]\label{str:H}
+Let $P$ be a simple polygon with interior $D$ and inradius $\rho$, and let
+$\sigma_1,\dots,\sigma_m$, $m\ge2$, be pairwise disjoint open segments in $D$ with ends on
+$P$, each joining the two points of a neck of $P$. Suppose that one component of $D\setminus\bigcup\sigma_i$, the
+\emph{hub}, has all the $\sigma_i$ on its boundary and has diameter less than
+$\rho$. Is there a constant $c>0$, independent of $P$, such that $P$ has a
+non-local inscribed square of side at least $c\,\min_i|\sigma_i|$?
+\end{problem}
+
+In the polygons $H(m)$ and $P(m)$ of \cite{pA}, in the long-arm polygons and
+in the polygons at which our searches stop, there is such a square, with
+corners on the walls of the hub. In $H(m)$ its side is $40.72$ for every $m$
+(Section~\ref{str:hubs}), and for $H(m)$ and $P(m)$ it is
+non-local for every $m$ (the theorem on the families $H(m)$ and $P(m)$ in the earlier form of \cite{pC}); how its
+side compares with the segments $\sigma_i$ of the problem we have not determined for
+all $m$ (for the widths at $m=135$ see Remark~\ref{str:Hgap}).
+
+At the polygons at which the searches stop, hubs with
+four rooms, the four reflex vertices of the hub are within $0.1$ per cent of the
+corners of the largest square, consecutive ones are admissible pairs, and the side
+exceeds their distances by less than $0.2$ per cent. The squares of the single
+rooms are of no use here: closed by walls across their openings, the rooms have
+large squares, but these rest on the walls. And the walls of the hub are of no
+use alone: by Proposition~\ref{str:threerays} they may carry no square. A
+proof would have to produce a square from the hub and the rooms together.
+Theorem~\ref{str:equihub} treats one restricted shape of hub with three
+rooms. A search for a counterexample by annealing from $P(300)$ and
+$H(300)$, moving the vertices of the hub or all vertices ($56$ million polygons,
+floating point), found none: the smallest certified enclosures of $S/\gE$ at its end
+points were $[1.4143,\,1.4158]$ and $[1.9038,\,1.9057]$.
+
+\medskip
+\noindent\textbf{What is settled and what is not.}
+The section on squares at the scale of the inradius of \cite{pB} changes the picture of the cases of
+Proposition~\ref{str:where}. The theorem on no special trapezoid on a bridge of \cite{pB} does not distinguish them: its
+hypothesis is about the first exit from discs of radius $\rho$, and it gives a
+non-local square whenever no bridge of the first exit carries a special
+trapezoid. Case (I) is of this kind (the theorem on no neck at radius $r$ of \cite{pB}). A neck between
+two walls, inside or outside the curve, produces no jump of the first exit, so
+some curves of case (II) are of this kind as well: smooth dumbbells
+(the corollary on $C^2$ curves of \cite{pB}) and polygons with long sides and interior angles
+between $90^\circ$ and $270^\circ$ (the corollary on polygons with long sides and no acute turn of \cite{pB}). Jumps of the first exit occur at sharp vertices,
+which is also where tight pairs are found, and special trapezoids on
+bridges were found at thin wedges. So what remains is the
+following.
+\begin{itemize}
+\item \emph{Bridges that carry special trapezoids.} This is the case of
+$H(m)$, with its thin exterior wedges between the rooms
+(Section~\ref{nb:missing}). A parity law (the parity law of \cite{pD}) settles the
+polygons in general position whose bridges carry an even number of them, at
+some radius between $\rho$ and $2\rho$, in one of the two directions; polygons
+with an odd number at every such radius in both directions remain, and an
+explicit $15$-gon is one. For them the loop must be changed:
+the theorem on loops above first exit of \cite{pB} allows any loop above the first exit, no two of whose arcs
+cover the curve, with no special trapezoid just above it, and
+Problem~\ref{nb:K} asks whether one exists. Section~\ref{sec:wind} replaces
+the loop by a condition on the finitely many arcs of special trapezoids that
+start at $\rho$-small marked squares (Corollary~\ref{wind:Kmin}), and then
+shows that for some polygons neither the loop nor that condition exists,
+although they have $\rho$-large squares (Section~\ref{ctr:sec}); what
+remains is whether a polygon without a $\rho$-large square exists
+(Problem~\ref{wind:prob}).
+\item \emph{Tight pairs.} No choice of the radius removes them
+(Proposition~\ref{str:triangle}), and no argument near a vertex can produce a
+square. In the examples with a sharp vertex the inequality $S\ge \gE$ is
+inherited from a locally shortest pair at a larger radius, where the ramp of the vertex
+ends (Table~\ref{str:ramptab}, floating point, unconfirmed); this is not a reduction, since
+the ramp need not end. When the gap is attained in case (III) of
+Proposition~\ref{str:where}, at a sharp vertex or across an exterior wedge,
+the pair lies, in the examples, on a bridge of the first exit; we have not
+proved this in general. If the bridges carry no special trapezoid, the theorem on no special trapezoid on a bridge of \cite{pB} applies, and according to floating-point
+computations this is so for $P(40)$ and for the decimal $41$-gon of the searches; but
+we have no class of polygons with sharp vertices for which it is proved, and by
+Remark~\ref{str:noreduction} we cannot reduce case (III) to the others.
+\item \emph{A decomposition.} One would like to cut the interior along its
+necks into rooms without necks, joined at necks and hubs,
+and to apply the theorem on no neck at radius $r$ of \cite{pB} to the rooms and Problem~\ref{str:H} to the
+hubs. Section~\ref{str:rooms} carries this as far as we can. There is a
+canonical family of cuts, and the rooms form a tree (Lemma~\ref{str:cuts});
+there is a relative form of the theorem on no neck at radius $r$ of \cite{pB}, whose conclusion is a
+square of $J$ or a square with a corner in a cut
+(Theorem~\ref{str:relative}). But each statement that would complete the plan
+fails in one of the examples (Table~\ref{str:candtab}): the rooms of a hub
+polygon, closed, have squares only with a corner in a cut; the gap of $H(m)$
+and $P(m)$ is not attained at a cut; and some polygons with $\gE<\rho$
+have no cut at all. The passage of a square through a cut, which we observe
+in the examples, is proved where the neck lies over a straight piece of the curve
+(Lemma~\ref{str:floorlem}) and is false in its literal form, even for two
+convex rooms (Remark~\ref{door:limits}); for convex rooms it is not needed,
+every inscribed square being large there (Theorem~\ref{door:two}), and such a
+bound on all squares cannot single out a non-local one.
+\end{itemize}
+So the programme is not a reduction of the conjecture to two lemmas, and
+cutting into rooms does not make it one.
+Remark~\ref{str:N} is now a theorem, and it extends to some curves with necks; Problem~\ref{str:H} is open, Theorem~\ref{str:equihub} treating one
+restricted shape of hub and the theorem on the families $H(m)$ and $P(m)$ in the earlier form of \cite{pC} the two
+families $H(m)$ and $P(m)$, where the square at the hub is exhibited; and the
+hard examples as a class, hubs with thin wedges and polygons with long sharp
+vertices, are covered by no theorem of the companion papers.

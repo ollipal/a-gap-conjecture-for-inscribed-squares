@@ -1,0 +1,147 @@
+ALL NUMBERS BELOW: floating point, unconfirmed (f64, Newton, no enclosures). Illustration only.
+validation (start at certified 0.0383544665): kappa 0.038354466475, residual 7.5e-16
+validation, negative: generic non-solution start has residual before Newton 0.131 (not zero)
+triple (a,b,k), sign, lead kappa0 = 2k/(pi(a^2-b^2)), Newton kappa, final A/pi B/pi Delta/pi, |z0-z2| , match with certified list
+ ( 0,-16,-8) sg=+1 k0=0.019894 -> kappa=0.0242634990 (-18.0%)  A/pi=-0.3171 B/pi=-15.9858 D/pi=-7.9881 diag 0.944  = certified 0.0242634990
+ ( 0,-16,-4) sg=+1 k0=0.009947 -> kappa=0.0103886233 (-4.2%)  A/pi=-0.1591 B/pi=-15.9981 D/pi=-3.9991 diag 0.493  NOT in certified list (new, unconfirmed)
+ ( 0,-14,-6) sg=+1 k0=0.019488 -> kappa=0.0223899338 (-13.0%)  A/pi=-0.2724 B/pi=-13.9907 D/pi=-5.9930 diag 0.822  NOT in certified list (new, unconfirmed)
+ ( 0,-12,-4) sg=+1 k0=0.017684 -> kappa=0.0191543970 (-7.7%)  A/pi=-0.2121 B/pi=-11.9948 D/pi=-3.9968 diag 0.650  NOT in certified list (new, unconfirmed)
+ ( 0,-10,-2) sg=+1 k0=0.012732 -> kappa=0.0130874369 (-2.7%)  A/pi=-0.1273 B/pi=-9.9982 D/pi=-1.9993 diag 0.396  = certified 0.0130874369
+ ( 0, -8,-4) sg=+1 k0=0.039789 -> kappa=0.0486304030 (-18.2%)  A/pi=-0.3175 B/pi=-7.9716 D/pi=-3.9762 diag 0.935  = certified 0.0486304030
+ ( 0, -6,-2) sg=+1 k0=0.035368 -> kappa=0.0383544665 (-7.8%)  A/pi=-0.2121 B/pi=-5.9897 D/pi=-1.9936 diag 0.646  = certified 0.0383544665
+ ( 0,  6,-2) sg=+1 k0=0.035368 -> kappa=0.0383544665 (-7.8%)  A/pi=+0.2121 B/pi=+5.9897 D/pi=-1.9936 diag 0.663  = certified 0.0383544665
+ ( 0,  8,-4) sg=+1 k0=0.039789 -> kappa=0.0486304030 (-18.2%)  A/pi=+0.3175 B/pi=+7.9716 D/pi=-3.9762 diag 0.981  = certified 0.0486304030
+ ( 0, 10,-2) sg=+1 k0=0.012732 -> kappa=0.0130874369 (-2.7%)  A/pi=+0.1273 B/pi=+9.9982 D/pi=-1.9993 diag 0.398  = certified 0.0130874369
+ ( 0, 12,-4) sg=+1 k0=0.017684 -> kappa=0.0191543970 (-7.7%)  A/pi=+0.2121 B/pi=+11.9948 D/pi=-3.9968 diag 0.658  NOT in certified list (new, unconfirmed)
+ ( 0, 14,-6) sg=+1 k0=0.019488 -> kappa=0.0223899338 (-13.0%)  A/pi=+0.2724 B/pi=+13.9907 D/pi=-5.9930 diag 0.838  NOT in certified list (new, unconfirmed)
+ ( 0, 16,-8) sg=+1 k0=0.019894 -> kappa=0.0242634990 (-18.0%)  A/pi=+0.3171 B/pi=+15.9858 D/pi=-7.9881 diag 0.968  = certified 0.0242634990
+ ( 0, 16,-4) sg=+1 k0=0.009947 -> kappa=0.0103886233 (-4.2%)  A/pi=+0.1591 B/pi=+15.9981 D/pi=-3.9991 diag 0.496  NOT in certified list (new, unconfirmed)
+ ( 1,-15,-5) sg=-1 k0=0.014210 -> kappa=0.0154457736 (-8.0%)  A/pi=+1.2137 B/pi=-14.9761 D/pi=-4.9851 diag 1.946  NOT in certified list (new, unconfirmed)
+ ( 1,-13,-3) sg=-1 k0=0.011368 -> kappa=0.0118262339 (-3.9%)  A/pi=+1.1481 B/pi=-12.9848 D/pi=-2.9932 diag 1.989  NOT in certified list (new, unconfirmed)
+ ( 1,-11,-5) sg=-1 k0=0.026526 -> kappa=0.0315152214 (-15.8%)  A/pi=+1.2955 B/pi=-10.9327 D/pi=-4.9463 diag 1.912  NOT in certified list (new, unconfirmed)
+ ( 1, -9,-3) sg=-1 k0=0.023873 -> kappa=0.0261363998 (-8.7%)  A/pi=+1.2168 B/pi=-8.9592 D/pi=-2.9744 diag 1.984  NOT in certified list (new, unconfirmed)
+ ( 1, -7,-1) sg=-1 k0=0.013263 -> kappa=0.0135162269 (-1.9%)  A/pi=+1.0932 B/pi=-6.9846 D/pi=-0.9956 diag 2.026  NOT in certified list (new, unconfirmed)
+ ( 1, -3,-1) sg=-1 k0=0.079577 -> kappa=0.1002746561 (-20.6%)  A/pi=+1.2790 B/pi=-2.8172 D/pi=-0.8629 diag 2.270  = certified 0.1002746561
+ ( 1,  5,-1) sg=-1 k0=0.026526 -> kappa=0.0270571660 (-2.0%)  A/pi=+0.8676 B/pi=+5.0256 D/pi=-1.0103 diag 2.032  = certified 0.0270571660
+ ( 1,  7,-3) sg=-1 k0=0.039789 -> kappa=0.0454889246 (-12.5%)  A/pi=+0.7208 B/pi=+7.0509 D/pi=-3.0391 diag 1.910  = certified 0.0454889246
+ ( 1, 11,-3) sg=-1 k0=0.015915 -> kappa=0.0167354575 (-4.9%)  A/pi=+0.8250 B/pi=+11.0162 D/pi=-3.0085 diag 1.968  NOT in certified list (new, unconfirmed)
+ ( 1, 13,-5) sg=-1 k0=0.018947 -> kappa=0.0210921122 (-10.2%)  A/pi=+0.7538 B/pi=+13.0222 D/pi=-5.0155 diag 1.900  NOT in certified list (new, unconfirmed)
+ ( 1, 15,-7) sg=-1 k0=0.019894 -> kappa=0.0235163827 (-15.4%)  A/pi=+0.7020 B/pi=+15.0278 D/pi=-7.0224 diag 1.833  NOT in certified list (new, unconfirmed)
+ ( 1, 15,-3) sg=-1 k0=0.008526 -> kappa=0.0087555560 (-2.6%)  A/pi=+0.8721 B/pi=+15.0083 D/pi=-3.0032 diag 1.984  NOT in certified list (new, unconfirmed)
+ ( 2,-16,-6) sg=+1 k0=0.015158 -> kappa=0.0168098852 (-9.8%)  A/pi=+1.7565 B/pi=-16.0408 D/pi=-6.0282 diag 0.788  NOT in certified list (new, unconfirmed)
+ ( 2,-14,-4) sg=+1 k0=0.013263 -> kappa=0.0140384590 (-5.5%)  A/pi=+1.8138 B/pi=-14.0305 D/pi=-4.0168 diag 0.606  NOT in certified list (new, unconfirmed)
+ ( 2,-12,-2) sg=+1 k0=0.009095 -> kappa=0.0092534187 (-1.7%)  A/pi=+1.8908 B/pi=-12.0186 D/pi=-2.0062 diag 0.355  NOT in certified list (new, unconfirmed)
+ ( 2,-10,-4) sg=+1 k0=0.026526 -> kappa=0.0299592867 (-11.5%)  A/pi=+1.7306 B/pi=-10.0770 D/pi=-4.0574 diag 0.908  NOT in certified list (new, unconfirmed)
+ ( 2, -8,-2) sg=+1 k0=0.021221 -> kappa=0.0220992408 (-4.0%)  A/pi=+1.8292 B/pi=-8.0468 D/pi=-2.0239 diag 0.581  NOT in certified list (new, unconfirmed)
+ ( 2,  8,-2) sg=+1 k0=0.021221 -> kappa=0.0226950002 (-6.5%)  A/pi=+2.1736 B/pi=+7.9427 D/pi=-1.9704 diag 0.606  = certified 0.0226950002
+ ( 2, 10,-4) sg=+1 k0=0.026526 -> kappa=0.0309781178 (-14.4%)  A/pi=+2.2767 B/pi=+9.8939 D/pi=-3.9196 diag 0.973  = certified 0.0309781178
+ ( 2, 12,-2) sg=+1 k0=0.009095 -> kappa=0.0093150096 (-2.4%)  A/pi=+2.1096 B/pi=+11.9791 D/pi=-1.9930 diag 0.359  NOT in certified list (new, unconfirmed)
+ ( 2, 14,-4) sg=+1 k0=0.013263 -> kappa=0.0141695812 (-6.4%)  A/pi=+2.1872 B/pi=+13.9629 D/pi=-3.9794 diag 0.617  NOT in certified list (new, unconfirmed)
+ ( 2, 16,-6) sg=+1 k0=0.015158 -> kappa=0.0169897665 (-10.8%)  A/pi=+2.2453 B/pi=+15.9472 D/pi=-5.9633 diag 0.808  NOT in certified list (new, unconfirmed)
+ ( 3,-15,-7) sg=-1 k0=0.020631 -> kappa=0.0255439053 (-19.2%)  A/pi=+3.3300 B/pi=-14.8445 D/pi=-6.8676 diag 2.009  NOT in certified list (new, unconfirmed)
+ ( 3,-15,-3) sg=-1 k0=0.008842 -> kappa=0.0091582769 (-3.5%)  A/pi=+3.1336 B/pi=-14.9686 D/pi=-2.9872 diag 2.048  NOT in certified list (new, unconfirmed)
+ ( 3,-13,-5) sg=-1 k0=0.019894 -> kappa=0.0230409230 (-13.7%)  A/pi=+3.2712 B/pi=-12.8892 D/pi=-4.9173 diag 2.067  NOT in certified list (new, unconfirmed)
+ ( 3,-11,-3) sg=-1 k0=0.017052 -> kappa=0.0184598468 (-7.6%)  A/pi=+3.1932 B/pi=-10.9290 D/pi=-2.9598 diag 2.104  NOT in certified list (new, unconfirmed)
+ ( 3, -9,-1) sg=-1 k0=0.008842 -> kappa=0.0090092046 (-1.9%)  A/pi=+3.0803 B/pi=-8.9714 D/pi=-0.9929 diag 2.075  NOT in certified list (new, unconfirmed)
+ ( 3, -5,-1) sg=-1 k0=0.039789 -> kappa=0.0499398292 (-20.3%)  A/pi=+3.2563 B/pi=-4.7912 D/pi=-0.8551 diag 2.467  NOT in certified list (new, unconfirmed)
+ ( 3,  1, 1) sg=-1 k0=0.079577 -> kappa=0.1002746561 (-20.6%)  A/pi=+2.8172 B/pi=+1.2790 D/pi=+0.8629 diag 3.313  = certified 0.1002746561
+ ( 3,  7,-1) sg=-1 k0=0.015915 -> kappa=0.0160363823 (-0.8%)  A/pi=+2.8880 B/pi=+7.0491 D/pi=-1.0169 diag 2.124  = certified 0.0160363823
+ ( 3,  9,-3) sg=-1 k0=0.026526 -> kappa=0.0290633705 (-8.7%)  A/pi=+2.7518 B/pi=+9.1092 D/pi=-3.0760 diag 2.117  NOT in certified list (new, unconfirmed)
+ ( 3, 11,-5) sg=-1 k0=0.028421 -> kappa=0.0341555705 (-16.8%)  A/pi=+2.6657 B/pi=+11.1680 D/pi=-5.1439 diag 2.024  NOT in certified list (new, unconfirmed)
+ ( 3, 13,-3) sg=-1 k0=0.011937 -> kappa=0.0123879861 (-3.6%)  A/pi=+2.8439 B/pi=+13.0398 D/pi=-3.0187 diag 2.054  NOT in certified list (new, unconfirmed)
+ ( 3, 15,-5) sg=-1 k0=0.014737 -> kappa=0.0160189382 (-8.0%)  A/pi=+2.7764 B/pi=+15.0578 D/pi=-5.0372 diag 2.019  NOT in certified list (new, unconfirmed)
+ ( 4,-16,-4) sg=+1 k0=0.010610 -> kappa=0.0111167705 (-4.6%)  A/pi=+3.8286 B/pi=-16.0493 D/pi=-4.0252 diag 0.587  NOT in certified list (new, unconfirmed)
+ ( 4,-14,-6) sg=+1 k0=0.021221 -> kappa=0.0250933974 (-15.4%)  A/pi=+3.6823 B/pi=-14.1584 D/pi=-6.1314 diag 1.157  NOT in certified list (new, unconfirmed)
+ ( 4,-12,-4) sg=+1 k0=0.019894 -> kappa=0.0219326397 (-9.3%)  A/pi=+3.7506 B/pi=-12.1125 D/pi=-4.0786 diag 0.918  NOT in certified list (new, unconfirmed)
+ ( 4,-10,-2) sg=+1 k0=0.015158 -> kappa=0.0156217901 (-3.0%)  A/pi=+3.8458 B/pi=-10.0673 D/pi=-2.0311 diag 0.567  NOT in certified list (new, unconfirmed)
+ ( 4, 10,-2) sg=+1 k0=0.015158 -> kappa=0.0161496980 (-6.1%)  A/pi=+4.1576 B/pi=+9.9246 D/pi=-1.9644 diag 0.593  NOT in certified list (new, unconfirmed)
+ ( 4, 12,-4) sg=+1 k0=0.019894 -> kappa=0.0228906775 (-13.1%)  A/pi=+4.2584 B/pi=+11.8649 D/pi=-3.9034 diag 0.988  NOT in certified list (new, unconfirmed)
+ ( 4, 14,-6) sg=+1 k0=0.021221 -> kappa=0.0263048883 (-19.3%)  A/pi=+4.3342 B/pi=+13.7982 D/pi=-5.8283 diag 1.274  NOT in certified list (new, unconfirmed)
+ ( 4, 16,-4) sg=+1 k0=0.010610 -> kappa=0.0112653622 (-5.8%)  A/pi=+4.1729 B/pi=+15.9454 D/pi=-3.9719 diag 0.599  NOT in certified list (new, unconfirmed)
+ ( 5,-15,-5) sg=-1 k0=0.015915 -> kappa=0.0182253585 (-12.7%)  A/pi=+5.2574 B/pi=-14.8674 D/pi=-4.9054 diag 2.166  NOT in certified list (new, unconfirmed)
+ ( 5,-13,-3) sg=-1 k0=0.013263 -> kappa=0.0142924240 (-7.2%)  A/pi=+5.1803 B/pi=-12.9136 D/pi=-2.9541 diag 2.173  NOT in certified list (new, unconfirmed)
+ ( 5, -7,-1) sg=-1 k0=0.026526 -> kappa=0.0332689340 (-20.3%)  A/pi=+5.2487 B/pi=-6.7829 D/pi=-0.8536 diag 2.540  NOT in certified list (new, unconfirmed)
+ ( 5, -1, 1) sg=-1 k0=0.026526 -> kappa=0.0270571660 (-2.0%)  A/pi=+5.0256 B/pi=-0.8676 D/pi=+1.0103 diag 2.531  = certified 0.0270571660
+ ( 5,  3, 1) sg=-1 k0=0.039789 -> kappa=0.0499398292 (-20.3%)  A/pi=+4.7912 B/pi=+3.2563 D/pi=+0.8551 diag 2.976  NOT in certified list (new, unconfirmed)
+ ( 5,  9,-1) sg=-1 k0=0.011368 -> kappa=0.0114167587 (-0.4%)  A/pi=+4.8967 B/pi=+9.0586 D/pi=-1.0186 diag 2.163  = certified 0.0114167587
+ ( 5, 11,-3) sg=-1 k0=0.019894 -> kappa=0.0214979857 (-7.5%)  A/pi=+4.7665 B/pi=+11.1322 D/pi=-3.0871 diag 2.226  NOT in certified list (new, unconfirmed)
+ ( 5, 13,-5) sg=-1 k0=0.022105 -> kappa=0.0258838384 (-14.6%)  A/pi=+4.6774 B/pi=+13.2021 D/pi=-5.1679 diag 2.165  NOT in certified list (new, unconfirmed)
+ ( 5, 15,-3) sg=-1 k0=0.009549 -> kappa=0.0098519156 (-3.1%)  A/pi=+4.8550 B/pi=+15.0530 D/pi=-3.0232 diag 2.107  NOT in certified list (new, unconfirmed)
+ ( 6,-16,-6) sg=+1 k0=0.017362 -> kappa=0.0201659159 (-13.9%)  A/pi=+5.6924 B/pi=-16.1831 D/pi=-6.1477 diag 1.194  NOT in certified list (new, unconfirmed)
+ ( 6,-14,-4) sg=+1 k0=0.015915 -> kappa=0.0173593146 (-8.3%)  A/pi=+5.7622 B/pi=-14.1307 D/pi=-4.0874 diag 0.930  NOT in certified list (new, unconfirmed)
+ ( 6,-12,-2) sg=+1 k0=0.011789 -> kappa=0.0120993939 (-2.6%)  A/pi=+5.8550 B/pi=-12.0779 D/pi=-2.0340 diag 0.563  NOT in certified list (new, unconfirmed)
+ ( 6,  0, 2) sg=+1 k0=0.035368 -> kappa=0.0383544665 (-7.8%)  A/pi=+5.9897 B/pi=-0.2121 D/pi=+1.9936 diag 1.059  = certified 0.0383544665
+ ( 6, 12,-2) sg=+1 k0=0.011789 -> kappa=0.0125414908 (-6.0%)  A/pi=+6.1488 B/pi=+11.9149 D/pi=-1.9620 diag 0.590  NOT in certified list (new, unconfirmed)
+ ( 6, 14,-4) sg=+1 k0=0.015915 -> kappa=0.0181900068 (-12.5%)  A/pi=+6.2476 B/pi=+13.8494 D/pi=-3.8964 diag 1.003  NOT in certified list (new, unconfirmed)
+ ( 6, 16,-6) sg=+1 k0=0.017362 -> kappa=0.0212409188 (-18.3%)  A/pi=+6.3257 B/pi=+15.7786 D/pi=-5.8157 diag 1.318  NOT in certified list (new, unconfirmed)
+ ( 7,-15,-3) sg=-1 k0=0.010851 -> kappa=0.0116670776 (-7.0%)  A/pi=+7.1722 B/pi=-14.9042 D/pi=-2.9512 diag 2.218  NOT in certified list (new, unconfirmed)
+ ( 7, -9,-1) sg=-1 k0=0.019894 -> kappa=0.0249453311 (-20.2%)  A/pi=+7.2448 B/pi=-8.7789 D/pi=-0.8531 diag 2.578  NOT in certified list (new, unconfirmed)
+ ( 7, -3, 1) sg=-1 k0=0.015915 -> kappa=0.0160363823 (-0.8%)  A/pi=+7.0491 B/pi=-2.8880 D/pi=+1.0169 diag 2.419  = certified 0.0160363823
+ ( 7, -1, 3) sg=-1 k0=0.039789 -> kappa=0.0454889246 (-12.5%)  A/pi=+7.0509 B/pi=-0.7208 D/pi=+3.0391 diag 3.730  = certified 0.0454889246
+ ( 7,  1, 1) sg=-1 k0=0.013263 -> kappa=0.0135162269 (-1.9%)  A/pi=+6.9846 B/pi=+1.0932 D/pi=+0.9956 diag 2.345  NOT in certified list (new, unconfirmed)
+ ( 7,  5, 1) sg=-1 k0=0.026526 -> kappa=0.0332689340 (-20.3%)  A/pi=+6.7829 B/pi=+5.2487 D/pi=+0.8536 diag 2.878  NOT in certified list (new, unconfirmed)
+ ( 7, 11,-1) sg=-1 k0=0.008842 -> kappa=0.0088677101 (-0.3%)  A/pi=+6.9016 B/pi=+11.0638 D/pi=-1.0193 diag 2.186  NOT in certified list (new, unconfirmed)
+ ( 7, 13,-3) sg=-1 k0=0.015915 -> kappa=0.0170913817 (-6.9%)  A/pi=+6.7753 B/pi=+13.1447 D/pi=-3.0919 diag 2.293  NOT in certified list (new, unconfirmed)
+ ( 7, 15,-5) sg=-1 k0=0.018086 -> kappa=0.0209133564 (-13.5%)  A/pi=+6.6848 B/pi=+15.2199 D/pi=-5.1789 diag 2.260  NOT in certified list (new, unconfirmed)
+ ( 8,-16,-4) sg=+1 k0=0.013263 -> kappa=0.0143839651 (-7.8%)  A/pi=+7.7699 B/pi=-16.1419 D/pi=-4.0921 diag 0.942  NOT in certified list (new, unconfirmed)
+ ( 8,-14,-2) sg=+1 k0=0.009646 -> kappa=0.0098786748 (-2.4%)  A/pi=+7.8608 B/pi=-14.0845 D/pi=-2.0355 diag 0.563  NOT in certified list (new, unconfirmed)
+ ( 8, -2, 2) sg=+1 k0=0.021221 -> kappa=0.0226950002 (-6.5%)  A/pi=+7.9427 B/pi=-2.1736 D/pi=+1.9704 diag 0.798  = certified 0.0226950002
+ ( 8,  0, 4) sg=+1 k0=0.039789 -> kappa=0.0486304030 (-18.2%)  A/pi=+7.9716 B/pi=-0.3175 D/pi=+3.9762 diag 2.386  = certified 0.0486304030
+ ( 8,  2, 2) sg=+1 k0=0.021221 -> kappa=0.0220992408 (-4.0%)  A/pi=+8.0468 B/pi=+1.8292 D/pi=+2.0239 diag 0.773  NOT in certified list (new, unconfirmed)
+ ( 8, 14,-2) sg=+1 k0=0.009646 -> kappa=0.0102532172 (-5.9%)  A/pi=+8.1432 B/pi=+13.9088 D/pi=-1.9608 diag 0.590  = certified 0.0102532172
+ ( 8, 16,-4) sg=+1 k0=0.013263 -> kappa=0.0151038077 (-12.2%)  A/pi=+8.2404 B/pi=+15.8398 D/pi=-3.8927 diag 1.016  NOT in certified list (new, unconfirmed)
+ ( 9,-11,-1) sg=-1 k0=0.015915 -> kappa=0.0199539071 (-20.2%)  A/pi=+9.2425 B/pi=-10.7764 D/pi=-0.8529 diag 2.602  NOT in certified list (new, unconfirmed)
+ ( 9, -5, 1) sg=-1 k0=0.011368 -> kappa=0.0114167587 (-0.4%)  A/pi=+9.0586 B/pi=-4.8967 D/pi=+1.0186 diag 2.374  = certified 0.0114167587
+ ( 9, -3, 3) sg=-1 k0=0.026526 -> kappa=0.0290633705 (-8.7%)  A/pi=+9.1092 B/pi=-2.7518 D/pi=+3.0760 diag 3.256  NOT in certified list (new, unconfirmed)
+ ( 9,  1, 3) sg=-1 k0=0.023873 -> kappa=0.0261363998 (-8.7%)  A/pi=+8.9592 B/pi=+1.2168 D/pi=+2.9744 diag 3.081  NOT in certified list (new, unconfirmed)
+ ( 9,  3, 1) sg=-1 k0=0.008842 -> kappa=0.0090092046 (-1.9%)  A/pi=+8.9714 B/pi=+3.0803 D/pi=+0.9929 diag 2.287  NOT in certified list (new, unconfirmed)
+ ( 9,  7, 1) sg=-1 k0=0.019894 -> kappa=0.0249453311 (-20.2%)  A/pi=+8.7789 B/pi=+7.2448 D/pi=+0.8531 diag 2.831  NOT in certified list (new, unconfirmed)
+ ( 9, 15,-3) sg=-1 k0=0.013263 -> kappa=0.0141952004 (-6.6%)  A/pi=+8.7812 B/pi=+15.1526 D/pi=-3.0945 diag 2.340  NOT in certified list (new, unconfirmed)
+ (10, -4, 2) sg=+1 k0=0.015158 -> kappa=0.0161496980 (-6.1%)  A/pi=+9.9246 B/pi=-4.1576 D/pi=+1.9644 diag 0.722  NOT in certified list (new, unconfirmed)
+ (10, -2, 4) sg=+1 k0=0.026526 -> kappa=0.0309781178 (-14.4%)  A/pi=+9.8939 B/pi=-2.2767 D/pi=+3.9196 diag 1.706  = certified 0.0309781178
+ (10,  0, 2) sg=+1 k0=0.012732 -> kappa=0.0130874369 (-2.7%)  A/pi=+9.9982 B/pi=-0.1273 D/pi=+1.9993 diag 0.508  = certified 0.0130874369
+ (10,  2, 4) sg=+1 k0=0.026526 -> kappa=0.0299592867 (-11.5%)  A/pi=+10.0770 B/pi=+1.7306 D/pi=+4.0574 diag 1.629  NOT in certified list (new, unconfirmed)
+ (10,  4, 2) sg=+1 k0=0.015158 -> kappa=0.0156217901 (-3.0%)  A/pi=+10.0673 B/pi=+3.8458 D/pi=+2.0311 diag 0.694  NOT in certified list (new, unconfirmed)
+ (11,-13,-1) sg=-1 k0=0.013263 -> kappa=0.0166271888 (-20.2%)  A/pi=+11.2409 B/pi=-12.7748 D/pi=-0.8528 diag 2.618  NOT in certified list (new, unconfirmed)
+ (11, -7, 1) sg=-1 k0=0.008842 -> kappa=0.0088677101 (-0.3%)  A/pi=+11.0638 B/pi=-6.9016 D/pi=+1.0193 diag 2.349  NOT in certified list (new, unconfirmed)
+ (11, -5, 3) sg=-1 k0=0.019894 -> kappa=0.0214979857 (-7.5%)  A/pi=+11.1322 B/pi=-4.7665 D/pi=+3.0871 diag 3.063  NOT in certified list (new, unconfirmed)
+ (11, -3, 5) sg=-1 k0=0.028421 -> kappa=0.0341555705 (-16.8%)  A/pi=+11.1680 B/pi=-2.6657 D/pi=+5.1439 diag 4.209  NOT in certified list (new, unconfirmed)
+ (11, -1, 3) sg=-1 k0=0.015915 -> kappa=0.0167354575 (-4.9%)  A/pi=+11.0162 B/pi=-0.8250 D/pi=+3.0085 diag 2.784  NOT in certified list (new, unconfirmed)
+ (11,  1, 5) sg=-1 k0=0.026526 -> kappa=0.0315152214 (-15.8%)  A/pi=+10.9327 B/pi=+1.2955 D/pi=+4.9463 diag 3.935  NOT in certified list (new, unconfirmed)
+ (11,  3, 3) sg=-1 k0=0.017052 -> kappa=0.0184598468 (-7.6%)  A/pi=+10.9290 B/pi=+3.1932 D/pi=+2.9598 diag 2.869  NOT in certified list (new, unconfirmed)
+ (11,  9, 1) sg=-1 k0=0.015915 -> kappa=0.0199539071 (-20.2%)  A/pi=+10.7764 B/pi=+9.2425 D/pi=+0.8529 diag 2.804  NOT in certified list (new, unconfirmed)
+ (12, -6, 2) sg=+1 k0=0.011789 -> kappa=0.0125414908 (-6.0%)  A/pi=+11.9149 B/pi=-6.1488 D/pi=+1.9620 diag 0.688  NOT in certified list (new, unconfirmed)
+ (12, -4, 4) sg=+1 k0=0.019894 -> kappa=0.0228906775 (-13.1%)  A/pi=+11.8649 B/pi=-4.2584 D/pi=+3.9034 diag 1.494  NOT in certified list (new, unconfirmed)
+ (12, -2, 2) sg=+1 k0=0.009095 -> kappa=0.0093150096 (-2.4%)  A/pi=+11.9791 B/pi=-2.1096 D/pi=+1.9930 diag 0.427  NOT in certified list (new, unconfirmed)
+ (12,  0, 4) sg=+1 k0=0.017684 -> kappa=0.0191543970 (-7.7%)  A/pi=+11.9948 B/pi=-0.2121 D/pi=+3.9968 diag 1.058  NOT in certified list (new, unconfirmed)
+ (12,  2, 2) sg=+1 k0=0.009095 -> kappa=0.0092534187 (-1.7%)  A/pi=+12.0186 B/pi=+1.8908 D/pi=+2.0062 diag 0.424  NOT in certified list (new, unconfirmed)
+ (12,  4, 4) sg=+1 k0=0.019894 -> kappa=0.0219326397 (-9.3%)  A/pi=+12.1125 B/pi=+3.7506 D/pi=+4.0786 diag 1.409  NOT in certified list (new, unconfirmed)
+ (12,  6, 2) sg=+1 k0=0.011789 -> kappa=0.0120993939 (-2.6%)  A/pi=+12.0779 B/pi=+5.8550 D/pi=+2.0340 diag 0.659  NOT in certified list (new, unconfirmed)
+ (13,-15,-1) sg=-1 k0=0.011368 -> kappa=0.0142513246 (-20.2%)  A/pi=+13.2398 B/pi=-14.7737 D/pi=-0.8527 diag 2.629  NOT in certified list (new, unconfirmed)
+ (13, -7, 3) sg=-1 k0=0.015915 -> kappa=0.0170913817 (-6.9%)  A/pi=+13.1447 B/pi=-6.7753 D/pi=+3.0919 diag 2.957  NOT in certified list (new, unconfirmed)
+ (13, -5, 5) sg=-1 k0=0.022105 -> kappa=0.0258838384 (-14.6%)  A/pi=+13.2021 B/pi=-4.6774 D/pi=+5.1679 diag 3.778  NOT in certified list (new, unconfirmed)
+ (13, -3, 3) sg=-1 k0=0.011937 -> kappa=0.0123879861 (-3.6%)  A/pi=+13.0398 B/pi=-2.8439 D/pi=+3.0187 diag 2.656  NOT in certified list (new, unconfirmed)
+ (13, -1, 5) sg=-1 k0=0.018947 -> kappa=0.0210921122 (-10.2%)  A/pi=+13.0222 B/pi=-0.7538 D/pi=+5.0155 diag 3.368  NOT in certified list (new, unconfirmed)
+ (13,  1, 3) sg=-1 k0=0.011368 -> kappa=0.0118262339 (-3.9%)  A/pi=+12.9848 B/pi=+1.1481 D/pi=+2.9932 diag 2.619  NOT in certified list (new, unconfirmed)
+ (13,  3, 5) sg=-1 k0=0.019894 -> kappa=0.0230409230 (-13.7%)  A/pi=+12.8892 B/pi=+3.2712 D/pi=+4.9173 diag 3.499  NOT in certified list (new, unconfirmed)
+ (13,  5, 3) sg=-1 k0=0.013263 -> kappa=0.0142924240 (-7.2%)  A/pi=+12.9136 B/pi=+5.1803 D/pi=+2.9541 diag 2.762  NOT in certified list (new, unconfirmed)
+ (13, 11, 1) sg=-1 k0=0.013263 -> kappa=0.0166271888 (-20.2%)  A/pi=+12.7748 B/pi=+11.2409 D/pi=+0.8528 diag 2.786  NOT in certified list (new, unconfirmed)
+ (14, -8, 2) sg=+1 k0=0.009646 -> kappa=0.0102532172 (-5.9%)  A/pi=+13.9088 B/pi=-8.1432 D/pi=+1.9608 diag 0.669  = certified 0.0102532172
+ (14, -6, 4) sg=+1 k0=0.015915 -> kappa=0.0181900068 (-12.5%)  A/pi=+13.8494 B/pi=-6.2476 D/pi=+3.8964 diag 1.393  NOT in certified list (new, unconfirmed)
+ (14, -4, 6) sg=+1 k0=0.021221 -> kappa=0.0263048883 (-19.3%)  A/pi=+13.7982 B/pi=-4.3342 D/pi=+5.8283 diag 2.396  NOT in certified list (new, unconfirmed)
+ (14, -2, 4) sg=+1 k0=0.013263 -> kappa=0.0141695812 (-6.4%)  A/pi=+13.9629 B/pi=-2.1872 D/pi=+3.9794 diag 0.876  NOT in certified list (new, unconfirmed)
+ (14,  0, 6) sg=+1 k0=0.019488 -> kappa=0.0223899338 (-13.0%)  A/pi=+13.9907 B/pi=-0.2724 D/pi=+5.9930 diag 1.676  NOT in certified list (new, unconfirmed)
+ (14,  2, 4) sg=+1 k0=0.013263 -> kappa=0.0140384590 (-5.5%)  A/pi=+14.0305 B/pi=+1.8138 D/pi=+4.0168 diag 0.867  NOT in certified list (new, unconfirmed)
+ (14,  4, 6) sg=+1 k0=0.021221 -> kappa=0.0250933974 (-15.4%)  A/pi=+14.1584 B/pi=+3.6823 D/pi=+6.1314 diag 2.226  NOT in certified list (new, unconfirmed)
+ (14,  6, 4) sg=+1 k0=0.015915 -> kappa=0.0173593146 (-8.3%)  A/pi=+14.1307 B/pi=+5.7622 D/pi=+4.0874 diag 1.307  NOT in certified list (new, unconfirmed)
+ (14,  8, 2) sg=+1 k0=0.009646 -> kappa=0.0098786748 (-2.4%)  A/pi=+14.0845 B/pi=+7.8608 D/pi=+2.0355 diag 0.640  NOT in certified list (new, unconfirmed)
+certified values reproduced from an integer triple: 12 of 21; distinct Newton limits in class: 74
+  not reproduced: 0.0266086670
+  not reproduced: 0.0347542139
+  not reproduced: 0.0353084710
+  not reproduced: 0.0377478894
+  not reproduced: 0.0524118474
+  not reproduced: 0.0540146893
+  not reproduced: 0.0547486881
+  not reproduced: 0.0551013610
+  not reproduced: 0.0552751194

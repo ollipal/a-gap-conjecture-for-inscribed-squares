@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon verify__arm_family_G1000.poly: 16 corners
+rho in [2997.571616028, 2997.601591744] PROVED
+G = g_mid in [10.378433298, 10.384318778] (certified by gapmid / refined)   G/rho <= 0.003464
+corners with interior angle < 48.19 deg (tip pairs sharp): [15:2.3]
+levels: N = 72: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 72: 8-connected path of 35 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 14, q on edge 15, F at v15) (p on edge 13, q on edge 15, F at v15) (p on edge 13, q on edge 0, F at v15) (p on edge 13, q on edge 1, F at v15) (p on edge 12, q on edge 2, F at v15) (p on edge 11, q on edge 3, F at v15) (p on edge 10, q on edge 4, F at v15) (p on edge 9, q on edge 5, F at v15) (p on edge 8, q on edge 6, F at v15)
+corners attaining F on the path: v15 (angle 2.3)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	verify__arm_family_G1000.poly	16	2997.571616028	10.378433298	10.384318778	NO LOOP ON THE GRID	noBloop	-	-	72	140.3s

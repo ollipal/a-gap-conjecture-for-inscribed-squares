@@ -1,0 +1,235 @@
+% gap_floor.tex -- \input from gap_structure.tex, after the subsection on hubs.
+
+\subsection{Squares over a straight segment}\label{str:floor}
+
+This subsection proves an elementary lemma that produces an inscribed square
+where a straight piece of the curve lies under two pieces that move apart.
+It accounts for the squares at the thin wedges of $H(m)$ and for its largest
+square, and gives a class of curves with $S\ge \gE$.
+
+\begin{lemma}[A square over a straight segment]\label{str:floorlem}
+Let $J$ contain the segment $E=[x_0,x_1]\times\{0\}$. Let $0<w<H$ and let
+$\alpha,\beta\colon[w,H]\to[x_0,x_1]$ be continuous with
+$(\alpha(y),y)\in J$ and $(\beta(y),y)\in J$ for all $y$. If
+\[
+|\alpha(w)-\beta(w)|\le w\qquad\text{and}\qquad|\alpha(H)-\beta(H)|\ge H,
+\]
+then for some $y^*\in[w,H]$ the points
+$(\alpha(y^*),y^*)$, $(\beta(y^*),y^*)$, $(\beta(y^*),0)$, $(\alpha(y^*),0)$
+are the corners of a square of side $y^*$ inscribed in $J$.
+\end{lemma}
+
+\begin{proof}
+The continuous function $|\alpha(y)-\beta(y)|-y$ is at most $0$ at $w$ and at
+least $0$ at $H$. Where it vanishes the four points are the corners of a
+square of side $y^*\ge w>0$; the upper two are on $J$ by hypothesis and the
+lower two are on $E$.
+\end{proof}
+
+The square is inscribed in the sense of $S(J)$: the lemma does not say that
+its corners are in cyclic order along $J$, and it does not say that the square
+is non-local. For a vertex over a side, Theorem~\ref{str:floornl} below gives
+non-locality under a condition on the reach of the pair.
+
+\begin{corollary}[A vertex over a side]\label{str:vertexside}
+Let $J$ contain the segment $E=[x_0,x_1]\times\{0\}$ with $x_0<0<x_1$, and two
+segments that start at the point $a_0=(0,w)$, $w>0$, are consecutive along $J$,
+and rise from $a_0$ to the heights $H_1,H_2>w$ at angles
+$0<\theta_1<\theta_2<\pi$ with the positive $x$-axis. Let
+$k=\cot\theta_1-\cot\theta_2$ and suppose that
+\[
+k>1,\qquad y^*=\frac{k\,w}{k-1}\le\min(H_1,H_2),\qquad
+x_0\le(y^*-w)\cot\theta_i\le x_1\quad(i=1,2).
+\]
+Then $J$ has an inscribed square of side $y^*>w$ with two corners on $E$ and
+one on each of the two segments at $a_0$. If the open segment from $a_0$ to
+$b_0=(0,0)$ does not meet $J$, the corners of this square are in cyclic order
+along $J$. If $\reach(a_0,b_0)\ge\rho$, then
+\[
+S(J)\ \ge\ \frac{k\,w}{k-1}\ >\ w\ \ge\ \gE(J).
+\]
+\end{corollary}
+
+\begin{proof}
+At the height $y\in[w,\min(H_1,H_2)]$ the two segments are at the abscissae
+$(y-w)\cot\theta_i$, at distance $k(y-w)$ from each other, and
+$k(y-w)=y$ for $y=y^*$. With $x_i=(y^*-w)\cot\theta_i$, so that $x_1>x_2$, the
+four points $(x_1,y^*)$, $(x_1,0)$, $(x_2,0)$, $(x_2,y^*)$ are the corners of a
+square in this order, the first and last on the two segments and the other two
+on $E$. If $\reach(a_0,b_0)\ge\rho$ then $\gE\le|a_0-b_0|=w$.
+
+For the cyclic order, suppose that the open segment $\sigma$ from $a_0$ to
+$b_0$ does not meet $J$. Then $\sigma$ and the two arcs of $J$ between $a_0$
+and $b_0$ are the three edges of a graph embedded in the plane with the two
+vertices $a_0$, $b_0$, and the three edges leave the two vertices in opposite
+rotational orders. Counterclockwise from $\sigma$, the edges at $b_0$ are: the
+part of $E$ to the left of $b_0$, then the part to the right. Counterclockwise
+from $\sigma$, the edges at $a_0$ are: the segment at the angle $\theta_1$,
+then the one at the angle $\theta_2$. So the arc of $J$ that leaves $a_0$ along
+the first segment arrives at $b_0$ along $E$ from the right, passing the points
+of $E$ with positive abscissa in decreasing order, and the arc that leaves
+along the second segment arrives from the left. Going along $J$ from $a_0$
+along the first segment one therefore meets $(x_1,y^*)$, then those of
+$(x_1,0)$, $(x_2,0)$ that have positive abscissa, in this order, then $b_0$,
+then those with negative abscissa, in this order, and finally $(x_2,y^*)$ on
+the second segment before returning to $a_0$. This is the order of the square.
+\end{proof}
+
+The corollary does not ask whether the segment from $a_0$ to $b_0$ is inside or
+outside the curve. Two further remarks. If two
+parallel sides of a polygon at distance $w$ face each other along a length of
+at least $w$, there is an inscribed square of side $w$ with two corners on
+each. And in Lemma~\ref{str:floorlem} $\alpha$ and $\beta$ may run on two different pieces of the curve
+over the same $E$, each with its own lowest point: then $w$ is the larger of
+the two lowest heights.
+
+\paragraph{The two squares of $H(135)$.} Both applications were computed from
+the list of vertices and compared with the exact enumeration of the inscribed
+squares.
+\begin{itemize}
+\item \emph{The square at the endpoint gap.} The vertex $(39,-797)$ lies over the side
+from $(41,-12)$ to $(55,-941)$, across a thin wedge of the exterior, at
+distance $w=13.828354502$; this pair is the one that realises $\gE$ (floating
+point, unconfirmed; the certified enclosure of $\gE$ contains $w$). The two sides at the vertex
+separate at the rate $k=42.7566$ per unit of height, and
+$kw/(k-1)=14.159520289$. The exact enumeration lists a square of side
+$14.159520289$ on these three sides. So for $H(135)$ the inequality $S\ge \gE$
+has a reason that does not involve the hub: next to the pair that realises $\gE$
+there is a square $2.4$ per cent wider than it.
+\item \emph{The largest square.} Let $E$ be the side from $(71,11)$ to
+$(-10,101)$, of length $121.08$. Two other sides end over it: the side from
+$(41,-12)$ towards $(12,-95)$, whose end $(41,-12)$ is at the height
+$37.685013$ over $E$, and the side on the line $y=15$ from $(15,15)$, whose end
+$(15,15)$ is at the height $38.948613$. At the height $38.948613$ they are $38.155360$ apart, less than
+the height, and they separate at the rate $1.4486982$ per unit of height; so
+the separation equals the height at $y^*=40.71651275110$, with both feet on
+$E$. The exact value of the largest side is
+$\sqrt{3988088116}/1551=40.71651275110509\ldots$, on the same three sides. This
+is the square of Lemma~\ref{str:threelines} again: there the two lines are $L$
+apart on $C$ and meet at the height $h$, so they separate at the rate $L/h$,
+and $L/h=1.4487$.
+\end{itemize}
+The lemma applies where a vertex faces a straight piece and the two walls at
+the vertex open faster than they rise, $k>1$; a thin exterior wedge between a
+vertex of one room and a straight wall of the next always has large $k$. It does
+not apply to a neck between two vertices, where there is no straight piece below, nor at a
+vertex of a thin wall, where $k\le1$: these are the necks at the hubs of
+$P(m)$ and of the polygons at which the searches stop. And by itself it
+produces a square without saying that it is non-local.
+
+\paragraph{When the square at a vertex over a side is non-local.} The reach of
+a pair changes little when its two points are moved a little, in the
+following sense.
+
+\begin{lemma}[Reach is stable]\label{str:reachstable}
+Let $q,r,q',r'$ be points of a Jordan curve $J$ and $\eta>0$. Suppose that an
+arc of $J$ from $q$ to $q'$ and an arc of $J$ from $r$ to $r'$ are disjoint and
+lie in the closed disc of radius $\eta$ about $q$, and that
+$\reach(q,r)>\eta$. Then $\reach(q',r')\ge\reach(q,r)-|q-q'|$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_q$, $\sigma_r$ be the two arcs. Their complement in $J$ consists of
+two open arcs $C_1$, $C_2$, each with one end on $\sigma_q$ and one on
+$\sigma_r$. Each of the two arcs of $J$ from $q$ to $r$ contains one of
+$C_1,C_2$ and is otherwise contained in $\sigma_q\cup\sigma_r$; the same holds
+for the two arcs from $q'$ to $r'$. Let $\alpha$ be the arc from $q$ to $r$
+that contains $C_1$ and $x\in\alpha$ a point with
+$|x-q|=\max_\alpha|\cdot-q|\ge\reach(q,r)>\eta$. Then $x$ is not in
+$\sigma_q\cup\sigma_r$, so $x\in C_1$, and $x$ lies on the arc from $q'$ to
+$r'$ that contains $C_1$; and $|x-q'|\ge|x-q|-|q-q'|$. The same for $C_2$.
+\end{proof}
+
+\begin{theorem}[The square at a vertex over a side is non-local]\label{str:floornl}
+In the situation of Corollary~\ref{str:vertexside}, let $q$ be one of the two
+upper corners of its square, $r$ the corner below it on $E$, and
+\[
+d=|a_0-q|,\qquad e=\max\bigl(w,\,|a_0-r|\bigr).
+\]
+If $\reach(a_0,b_0)>\max(d,e)$ and $\reach(a_0,b_0)-d\ge\rho$, then
+$\reach(q,r)\ge\rho$: the square is non-local, and
+$S(J)\ge kw/(k-1)>w\ge \gE(J)$. If the foot $b_0$ lies in the base of the square,
+that is $x_2\le0\le x_1$, then $d$ and $e$ are less than $\sqrt2\,y^*$, and
+$\reach(a_0,b_0)\ge\rho+\sqrt2\,y^*$ suffices.
+\end{theorem}
+
+\begin{proof}
+The arc of $J$ from $a_0$ to $q$ is a piece of one of the two segments at
+$a_0$, all of whose points are within $d$ of $a_0$. The arc from $b_0$ to $r$
+is a piece of $E$, whose points are at distances between $w$ and $|a_0-r|$
+from $a_0$. The two pieces are disjoint, the first lying at heights at least
+$w$. Lemma~\ref{str:reachstable} with $\eta=\max(d,e)$, applied to the pairs
+$(a_0,b_0)$ and $(q,r)$, gives
+$\reach(q,r)\ge\reach(a_0,b_0)-d\ge\rho$. The points $q$ and $r$ are
+neighbouring corners of the square, so it is non-local, and
+$\reach(a_0,b_0)\ge\rho$ gives $\gE\le w$. If $x_2\le0\le x_1$, the abscissa
+$x$ of $q$ satisfies $|x|\le x_1-x_2=y^*$, so
+$d^2=x^2+(y^*-w)^2<2y^{*2}$ and $|a_0-r|^2=x^2+w^2<2y^{*2}$.
+\end{proof}
+
+Without the condition on the foot the corners of the square can be far from
+$a_0$ compared with $y^*$ (two walls that lean the same way, with nearly equal
+cotangents), and then the bound $d\le\sqrt2\,y^*$ does not hold; a hypothesis
+of the form $\reach(a_0,b_0)\ge\rho+C\,y^*$ alone, with a constant $C$, does
+not suffice for this proof.
+
+\paragraph{The square at the endpoint gap of $H(135)$ is non-local.} In $H(135)$ take $a_0=(39,-797)$ and the side from $(41,-12)$ to
+$(55,-941)$. Both sides at $a_0$ lean the same way, the foot of the
+perpendicular lies $0.0062$ outside the base of the square, and the last
+sentence of Theorem~\ref{str:floornl} does not apply; the first does. The
+squared distances from $a_0$ to the vertices on the two arcs between $a_0$ and
+its foot give $\reach(a_0,b_0)^2=616229$ exactly, so
+$\reach(a_0,b_0)=785.0025\ldots$ Take for $q$ the upper corner on the side that
+leads to $(-804,-794)$: then $d=0.331223$ and $|a_0-r|=13.828356$, so
+$e<13.83<\reach(a_0,b_0)$, and $\reach(q,r)\ge785.0025-0.3313>784.67$. The
+inradius of $H(135)$ is at most $402.68$ (the certified enclosure behind
+the table of certified values of \cite{pC}, file \file{results/gap/H_135_.txt}). So the inscribed square of side
+$14.159520289=1.024\,w$ next to the pair that realises $\gE$ is non-local, by
+Lemma~\ref{str:floorlem} and a distance estimate. The reach is exact; $d$, $|a_0-r|$,
+$k$ and the position of the foot are evaluations to thirty digits of exact
+algebraic expressions, and the final inequality holds by a factor $1.9$; this
+is not a formal certificate. This is for $m=135$. For all $m$ one
+would need the square on the same three sides, the foot interior to its side
+with both walls leaning away, and a bound $\rho(H(m))<6m-27$; we have proved none of
+these. For every $m$ at once, another inscribed square of $H(m)$, the
+one at the hub, is proved to be non-local (the theorem on the families $H(m)$ and $P(m)$ in the earlier form of \cite{pC}).
+
+\begin{remark}[Rectangles from a neck]\label{str:rect}
+The square of Corollary~\ref{str:vertexside} is one member of a family of
+inscribed rectangles with base on $E$, which starts as a thin rectangle along
+the segment from $a_0$ to $b_0$. This suggests following, from the pair that
+realises $\gE$, the family of inscribed rectangles that starts there, until it
+reaches a square. We record what this gives; except for the first statement it
+rests on a structure statement for the inscribed rectangles of a polygon in
+general position (they form a $1$-manifold whose ends are the chords at which
+the distance between two points of the polygon is critical, one arc for each),
+which we have not proved and therefore do not state as a theorem.
+\begin{itemize}
+\item Two rays from a point, and two disjoint segments on non-parallel lines,
+carry no inscribed rectangle: three corners cannot lie on a line; two
+neighbouring corners on each segment would make the segments parallel; two
+opposite corners on each would make the segments cross. So a thin wedge
+carries no rectangle without a third side, and rectangles cannot shrink to a
+vertex. (This is elementary and does not rest on the unproved structure statement.)
+\item Following the arc of rectangles from a chord $ab$ at which the distance
+is critical and $\reach(a,b)>\rho$, with $(q,r)$ the long side that starts at
+$(a,b)$, one of three things happens first: the arc reaches a square while
+$\reach(q,r)\ge\rho$ throughout, and this square is non-local with side at
+least $\gE$; or it reaches a rectangle that is not a square at which
+$\reach(q,r)=\rho$; or it ends at a second such chord. Nothing forces the
+first: the squares are interior points of these arcs, not their ends, so
+counting ends gives no parity for squares.
+\item The first alternative fails for some neck of $P(40)$. That polygon
+has exactly one inscribed square (exact enumeration), and three pairs across
+the openings of its hub at which the distance has a strict local minimum, of lengths
+$14.3178$, $17.0880$ (two vertices) and $10.6066$ (a vertex over a side), with
+reach from the first point $335.9$, $388.2$ and $375.2$ (the squares
+$112817$, $150730$, $140761$ are integers) against $\rho\le120.91$. Three ends
+lie on at least two arcs and the one square on one of them.
+\item There is no chord to start from when $\gE$ is realised by a tight pair at a sharp
+vertex, whose reach is exactly $\rho$ (Section~\ref{str:thresholds}), as in
+$P(m)$ and the polygons at which the searches stop.
+\end{itemize}
+So this route has a simple structure and loses nothing in size, but it has no
+count that forces a square, and it does not replace the special trapezoids.
+\end{remark}

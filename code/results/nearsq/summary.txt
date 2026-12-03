@@ -1,0 +1,126 @@
+Near-square rectangles of small-square polygons: the hub law exactly, and a search against T_S
+==============================================================================================
+
+Programs (new): code/rust/src/bin/hublaw.rs (exact, symbolic in m), code/rust/src/bin/nearsq.rs
+(floating search with exact qualification).  Certification: code/rust/src/bin/rectx.rs (unchanged).
+Every program prints its validation block first (VALIDATION PASSED in every output file here).
+Notation: rho = inradius, S = largest inscribed square, k0 = k0(rho) = least aspect (>= 1) of an
+inscribed rectangle with long side >= rho.  Statement under test (T_S, open-case-near-squares.md):
+k0 - 1 -> 0 as S/rho -> 0.
+
+-------------------------------------------------------------------------------------------
+TASK 1: the hub law (hublaw.txt; statements quoted from there)
+-------------------------------------------------------------------------------------------
+Validation: the symbolic D(s, m), |V(s, m)|^2 evaluated at m = 40, 100, 200, 400 equal the
+rectx quad output digit for digit (quad_P200.txt is the new m = 200 run); the square of P(100)
+equals exact::inscribed_squares; NEGATIVE: m = 101 and a one-unit move of v11 do not match.
+
+(H1) PROVED (exact).  On the hub quadruple (edges 5, 8, 10, 1) of P(m), D(s, m) = c2 s^2 + c1 s + c0,
+       c2 = -1512 m^4 + 7776 m^3 - 14568 m^2 + 11984 m - 3584
+       c1 = 108 m^3 + 288 m^2 - 676 m + 456
+       c0 = 1512 m^4 - 7776 m^3 + 13632 m^2 - 9600 m + 2296,   D(1, m) = 108 m^3 - 648 m^2 + 1708 m - 832.
+     (Confirms the note's scratch polynomials with project code.)
+(H2) PROVED (exact).  s_inf(m) = 1 + (1/28) m^-1 - (47/1568) m^-2 + (2713/37044) m^-3
+                                 + (86357317/132765696) m^-4 + O(m^-5);   m (s_inf - 1) -> 1/28.
+(H3) PROVED (exact).  S(m)^2 = |V(1, m)|^2 / D(1, m)^2 -> 929, i.e. the hub square tends to side
+     sqrt(929) = 30.4795...; with rho >= 2m this gives m (k0(rho) - 1) -> 1/28 as well (k0 - 1 lies
+     between (s_inf - 1)(1 - S/rho)(1 - 5e-4) and s_inf - 1, see H4).
+(H4) certified (rational interval arithmetic against the PROVED brackets of rectangles/summary.txt S2).
+     The law k0(rho) - 1 = (s_inf - 1)(1 - S/rho) holds with relative error in
+       m = 40: [-4.75e-4, -4.67e-4]; m = 100: [-2.26e-4, -2.24e-4]; m = 200: [-1.19e-4, -1.17e-4];
+       m = 400: [-6.06e-5, -6.00e-5]
+     (the error decreases like 1/m; the law is a first-order statement, not an identity).
+(H5) Erratum (no file edited): results/rectangles/summary.txt, notation paragraph, writes
+     v2 = (-6m-3, -1); data/rooms13.txt gives v2 = (-6m+3, -1) (at m = 100: (-597, -1)).
+
+-------------------------------------------------------------------------------------------
+TASK 2: the search
+-------------------------------------------------------------------------------------------
+Validation of nearsq (in every output): floating rho(P(100)) within 0.01 of the proved enclosure;
+floating enumeration at aspect 1.01 gives the 16 rectangles of S4, largest 855.657811 (and 4 at
+1.001, largest 848.673285); floating k0(rho_hi) of P(100) = 1.000317248415 (exact 1.000317248415230);
+exact qualification passes P(100) (1 square, 31.469394); NEGATIVE: P(100; t = -2) (one square
+848.52 > rho/5) is rejected by the exact qualification and has floating k0 = 1; a self-crossing
+vertex swap is rejected as not simple.
+
+How k0 is estimated during the search (floating point, unconfirmed): all ordered edge quadruples,
+D and the four Cramer numerators interpolated as quadratics in s; the least s on the ladder
+1 + 1e-6 * 1.12^i with a valid rectangle of long side >= rho_f, refined by 40 bisection steps.
+Known defect: where the active constraint at k0 is a corner reaching a vertex, the tolerance
+1e-9 on the edge parameter lets the float value fall below the exact one (best_P300: float
+5.56e-6, exact 5.7369e-6).  Hence only rectx values are reported as results.
+Qualification (exact, doorways::exact): integer vertices; simple; inscribed_squares complete (no
+family); S <= cap * rho decided by S^2 <= cap^2 lo2 with lo2 <= rho^2 from enclose_rho.  The chain
+moves on floating evaluation; every RECORD (new best objective or new Pareto point) is exactly
+qualified before it is recorded, and a failure reverts the chain to the last qualified polygon
+(failures: 0 / 3 / 2 of 63 / 61 / 54 records).  So every polygon listed below is exactly qualified;
+its k0 is floating point unless a rectx line says otherwise.
+
+(L) Library scan (lib/scan_float.txt; S, rho from results/refined/library.txt are PROVED; k0f - 1
+    floating point, unconfirmed except the rows marked PROVED).  All 23 library polygons with
+    S < rho are hub designs (P(m), H(m) and their searched variants); no other mechanism for
+    S < rho occurs in the 4517 polygons.  Ten smallest S/rho:
+      S/rho      k0 - 1          polygon (vertices)
+      0.013009   5.56e-6 f       midsearch/round2/out/srho_best_P300_3 (18)
+      0.013599   5.56e-6 f       midsearch/round2/out/ratio_best_P300_1 (19)
+      0.013647   5.56e-6 f       midsearch/round2/out/ratio_best_P300_2 (20)
+      0.013788   5.7369e-6 PROVED  hub/best_P300 (13)  (rectx, lib/sweep_best_P300.txt: k0 = 1.000005736898021...,
+                                 explicit quadratic irrational, attained on edges 0, 3, 5, 9, active constraint
+                                 a corner at vertex v10; exact infimum)
+      0.016397   3.40e-6 f       midsearch/round2/out/ratio_best_P300_all_1 (21)
+      0.016531   3.40e-6 f       midsearch/round2/out/srho_best_P300_all_3 (24)
+      0.016532   3.40e-6 f       midsearch/round2/out/ratio_best_P300_all_2 (22)
+      0.016940   3.40e-6 f       hub/best_P300_all (13)
+      0.023024   1.63e-4 f       verify/arm_family_G1000 (16)
+      0.027981   9.42e-7 f       midsearch/round2/out/ratio_best_H300_1 (18)
+    Largest (k0 - 1)/(S/rho) over the 23: 0.0155 f (srho_best_H300_3); over all, k0 - 1 <= 1.5e-3 f.
+
+(R) Search runs (runs/*.txt; 15 min each, one thread each; moves: vertex moves at 6 scales from
+    1e-4 to 3e-2 of the diameter, wall rotation, vertex insertion and deletion, n <= 20).
+      seed       cap   alpha  records  best: S/rho (S exact), k0 - 1 (float)
+      P(100)     1/5   0      61       0.1678, 1.095e-3   (Pareto: 0.0616 -> 6.2e-4, 0.0647 -> 1.05e-3)
+      P(400)     1/10  1/2    54       0.0298, 3.92e-4    (Pareto: 0.0196 -> 1.8e-4)
+      H(1000)    1/20  1      63       0.0206, 5.65e-4    (Pareto: 0.0132 -> 1.5e-4, 0.0350 -> 8.5e-4)
+    Mechanism of every improvement: the hub mechanism only - the hub walls are tilted further
+    (and, in the P(100) run, split into two segments by inserted vertices, i.e. bent hub walls);
+    S grows with the tilt as the hub law predicts, k0 - 1 grows with it.  No run found a polygon
+    with S/rho <= 1/20 and k0 - 1 above 1e-3 (float), let alone k0 > 1.01.
+    Floating Pareto front over all runs and the library (S/rho, k0 - 1):
+      (0.0132, 1.5e-4) (0.0181, 4.1e-4) (0.0206, 5.6e-4) (0.0350, 8.5e-4) (0.0647, 1.05e-3)
+      (0.1678, 1.09e-3) (0.2318, 1.21e-3 library arm_family_G100) (0.80, 1.48e-3 library best_gap_40)
+    Ratio (k0 - 1)/(S/rho): at most 0.027 f anywhere (H(1000) run); (k0 - 1)/sqrt(S/rho) at most 0.0041 f (P(100) run, Pareto point 0.0647).
+
+(C) Certification of the best search polygons (rectx sweep, R = rho_hi and rho_lo, aspects
+    [1, 1.1]; files cert_*.txt):
+    runs/H1000_cap20_a1_best.fam (20 vertices, integer): PROVED (exact).  5 inscribed squares
+      (exact::inscribed_squares, no family), largest S = 246.549889; rho in [11979.587130153,
+      11979.706926024]; S/rho in [0.020580, 0.020581] (< 1/20).
+      k0(rho) = (13813381893041179/13570362339246864 + sqrt(178027033124457562939852111093561
+                 /184154734018449618777970733834496)) / 2 = 1.000564994102568...
+      (the same algebraic number for R = rho_lo and R = rho_hi, so it is k0(rho) itself), attained
+      on edges 0, 4, 6, 7 with active constraint a corner at vertex v8; exact infimum; every aspect
+      in [k0, 1.1] carries an inscribed rectangle of long side >= rho (no gaps).
+      So: no inscribed rectangle of aspect in [1, 1.000564994) has long side >= rho, and
+      (k0 - 1)/(S/rho) = 0.02745 (from the enclosures).  The floating estimate (5.649941e-4) agreed
+      to 7 digits.
+    The other three candidates (P100 Pareto 0.0647, P400 best, P100 best) were NOT certified:
+    one 20-gon sweep takes about 28 minutes with 4 threads, beyond the budget.  Their k0 values
+    stay floating point, unconfirmed (the S and the cap are exact).
+
+-------------------------------------------------------------------------------------------
+Answer to the decisive question
+-------------------------------------------------------------------------------------------
+No polygon with S <= rho/20 and k0(rho) > 1.01 was found; the largest k0 - 1 seen at S/rho <= 1/20
+is 5.65e-4 (PROVED for the H(1000)-derived 20-gon, S/rho = 0.0206; C), at S/rho <= 1/10 about 1.05e-3 (float), at
+S/rho <= 1/5 about 1.1e-3 (float).  All small-square polygons known (library and search) are hub
+designs, and in all of them k0 - 1 is governed by the hub law: k0 - 1 ~ (s_inf - 1)(1 - S/rho)
+with s_inf - 1 ~ (hub size)/rho.  The data are consistent with T_S with LINEAR f:
+(k0 - 1) <= 0.03 S/rho on every polygon examined (float; for the certified ones see C and
+rectangles/summary.txt, maximum 0.011 there).  This is evidence from one mechanism only.
+
+Not done: no genuinely different hub geometry (five or six walls, 60/72-degree hubs, three rooms
+at 120 degrees, curved or zigzag walls) was built - the search only perturbs existing hubs, and
+in 15 minutes per run it never left the hub regime; combs, spirals and stars were not tried
+(the library contains none with S < rho); the library certification by rectx was done for
+best_P300 only (9 min per 13-gon; sweep run killed after it to stay within the thread budget; the others are floating point); the sweep for the search
+polygons was limited to aspects <= 1.1.

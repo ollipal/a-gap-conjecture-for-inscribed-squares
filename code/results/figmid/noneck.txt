@@ -1,0 +1,28 @@
+== figure noneck: a pair at distance exactly 2 rho counts although its arc stays inside the closed disc (band with a cap)
+polygon: inside the strip |y| <= 1; top and bottom edges on y = 1 and y = -1 for x in [-8/5, 0] (length 8/5 < 2, so no square of side 2 slides along them); the right end is a polygonal arc through a and b: 33 rational points (angles jittered) on the circle of radius 13/12 about (-5/12, 0), which passes through a = (0,1) and b = (0,-1); the points are strictly inside the unit disc about m = (0,0) (default cap; see FIGMID_CAPC); the left end is a short point at (-12/5, 0).
+polygon (38 vertices): 0,-1;249657991/3300228006,-530790000/550038001;809188723/6127207518,-2861650000/3063603759;586278079/3075814614,-1379690000/1537907307;300675919/1153716054,-162581250/192286009;22818295759/71454469494,-28400450000/35727234747;1014892279/2790071814,-1048190000/1395035907;28133601511/67910932326,-23602150000/33955466163;148541107/317639262,-99387500/158819631;32827095751/64781936166,-18350150000/32390968083;2640866563/4906088958,-1254850000/2453044479;35986650799/62675566134,-4575350000/10445927689;1495162879/2469891414,-443690000/1234945707;11491603/18380598,-909375/3063433;38950434391/60699710406,-7019350000/30349855203;39585429679/60276380214,-4411550000/30138190107;1596506839/2402328774,-80990000/1201164387;399995239/600003174,-1495000/300001587;9977332879/15015111414,171925000/2502518569;39529153399/60313897734,1567150000/10052316289;19035242/29627547,6743750/29627547;38344893511/61103404326,8814650000/30551702163;14916319/24722454,4511000/12361227;89638039/156907974,34872500/78453987;34503408679/63664394214,16063450000/31832197107;8238770911/16174152726,1515475000/2695692121;30628404751/66247730166,20974850000/33123865083;7009988239/16993341174,5923775000/8496670587;1609514719/4343656854,1616387500/2171828427;5706736471/17862175686,7098325000/8931087843;1442594683/5704936878,2429350000/2852468439;3697386679/19201742214,2866825000/3200290369;2775169999/19816553334,9208225000/9908276667;5907701119/82728199254,40005550000/41364099627;0,1;-8/5,1;-12/5,0;-8/5,-1
+simple (exact); parallel side pairs: [(34, 37)]; right angles at vertices: []
+family on edges [34, 34, 37, 37] (lines only): the edges [34, 37] are parallel and one is shorter than the distance between their lines, so no square of the family has its corners on the closed edges (exact)
+family on edges [34, 37, 37, 34] (lines only): the edges [34, 37] are parallel and one is shorter than the distance between their lines, so no square of the family has its corners on the closed edges (exact)
+inscribed squares: 1 (complete list; no genuine family; exact)
+largest square: side^2 = 2808312778940892482409609447543742432249/838410123418538945123841586087637994084 , S in [1.830182850, 1.830182850]; corners on edges [2, 31, 35, 36]
+  corners (exact): (4715325551886431633/28955312524967485578, -17655917631424735481/19303541683311657052), (4680989061677071633/28955312524967485578, 17673085876529415481/19303541683311657052), (-24156258100127077405/14477656262483742789, 52950584649169526443/57910625049934971156), (-24139089855022397405/14477656262483742789, -53036425874692926443/57910625049934971156)
+rho in [1.000000000, 1.000010000] (PROVED, enclose_rho)
+rho = 1 EXACTLY: every vertex has |y| <= 1 (exact), so the polygon lies in the strip |y| <= 1 and no disc of radius > 1 fits (rho <= 1);
+  the point (-11/10, 0) is inside and its exact distance^2 to the boundary is 1 = rho^2 (rho >= 1); consistent with the enclosure above
+g_mid / rho in [1.879993, 1.881875] (PROVED, with rho exact)
+g_mid in [1.879992701, 1.881874576] (PROVED, branch and bound: 7298 cells, 1 rounds, eps 1/1000)
+g_mid / rho in [1.879993, 1.881875] (PROVED)
+drawn red pair: CHOSEN (not the pair found by the branch and bound, which is a = (-0.866476, 1.000000), b = (-1.995600, -0.505500))
+  |a-b|^2 = 4 rho^2 EXACTLY; reachm(a,b)^2 = rho^2 EXACTLY (attained at a and b only: every corner of the short arc has distance^2 to m at most 466830689929/496369195524 < rho^2, exact;
+  along an edge the distance from m is convex, so every other point of the short arc is strictly inside the open disc). The arc is inside the CLOSED disc but meets the circle at a, b: ADMISSIBLE (reachm = rho)
+red pair (exact): a = (0, 1) on edge 33, b = (0, -1) on edge 0
+  m = (0, 0); |a-b|^2 = 4; reachm(a,b)^2 = 1 >= rho_hi^2 (exact): ADMISSIBLE
+  approx: a = (0.000000, 1.000000), b = (0.000000, -1.000000), |a-b| ~ 2.000000
+  distance from m to the curve >= 0.666219901 (exact depth, rounded down); so the disc of radius rho about m reaches at most 0.333780 = 33.3780% of rho_lo beyond the curve
+S^2 >= g_hi^2 / 2 (exact): S >= g_mid / sqrt 2 holds; S / g_mid >= 0.972532
+grey pair (exact): a' = (30628404751/66247730166, 20974850000/33123865083) on edge 26, b' = (148541107/317639262, -99387500/158819631) on edge 8
+  |a'-b'|^2 = 8338990824531250000/5260720029775844373 < g_lo^2 (exact; |a'-b'| ~ 1.259024); reachm(a',b')^2 = 2084747706132812500/5260720029775844373 < rho_lo^2 (exact): one arc stays in the open disc about m', NOT admissible
+blue disc: centre (-11/10, 0), exact depth^2 = 1 >= rho_lo^2 (1 - 10^-4) (checked); drawn radius 1.000000000
+CAPTION rho ~ 1.0000, g_mid ~ 1.8819, S ~ 1.8302, |a'-b'| ~ 1.2590
+drawn in floating point from the exact data above (coordinates rounded to 1e-4); label positions chosen in floating point

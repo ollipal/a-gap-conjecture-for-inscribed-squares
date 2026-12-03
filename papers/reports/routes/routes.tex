@@ -1,0 +1,66 @@
+% Report: Routes that did not work.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{report}
+\input{../../common/preamble}
+\hypersetup{pdftitle={Routes that did not work},pdfauthor={Olli Paloviita}}
+\title{Routes that did not work}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785073}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report records attempts to prove the gap conjecture for inscribed
+squares that did not succeed, with the place where each stops: the shape that
+a polygon without a square large at the scale of the inradius would have to
+take; the last such square under deformation, with persistence, pockets and
+closedness; families in which one room is enlarged; a filtered parity count
+under deformation; polygons with one room and one door; and a list of the
+limitations of the whole collection. It is a record of routes that did not
+lead to a proof, kept so that they need not be repeated, and not a paper.
+A final section records the routes tried in December 2026: the action of
+Greene and Lobb, twist maps and two-scale squares on coils, cores and the
+transfer through a door, the midpoint threshold, an induction on scale,
+coils against the size bounds, forcing squares at a non-regular point,
+the one-singular-point programme, and which squares the spectral selection
+picks on a coil.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\section{Introduction}
+
+This is a report, not a paper. It is a record of partial results, of the
+structure of the open case and of routes that did not lead to a proof, kept so
+that they need not be repeated. In this report ``the gap'' without qualification means the endpoint gap $\gE$
+of the preliminaries of \cite{pB}, measured from the endpoints of an admissible
+pair ($\gEr{r}$ at a radius $r$); the midpoint gap of the companion papers is
+written $\gm$, and $\gm\ge \gE$. ``The gap conjecture in its earlier form'', or
+``the gap conjecture'' without qualification, is $S\ge \gE$ (the sharp form), or its
+weak form $S\ge c\,\gE$. The conjecture of \cite{pC} is now stated for the
+midpoint gap, as $S\ge\min(\sqrt2\,\rho,\gm)$ with the weak form $S\ge c\,\gm$,
+and it implies the earlier form. The text was written as part of a single manuscript, and where it
+says ``this paper'' it means that manuscript, whose parts are now the papers,
+notes and reports of this collection: the papers \cite{pA,pB,pC,pD,nVariation,pF,pG,pH,pI,pJ,pK,pL,nAnnulus}, the
+notes and the reports. General position, the conditions \textup{(Z1)--(Z3)},
+and the theorem that the number of cyclic squares of a polygon in general
+position is odd are those of \cite{pK}, which was split from \cite{pB}.
+
+Section~\ref{sec:failure} describes what a polygon without a $\rho$-large
+square would have to look like, and what the tools that see only the sizes of
+squares cannot do. Section~\ref{sec:last} follows the last $\rho$-large square
+along deformations: persistence and pockets, families with one room enlarged,
+the parity of a filtered count, and the case of one room and one door, which
+is the simplest case left open. Section~\ref{sec:weak} lists, for the
+collection as a whole, what is not proved, what rests on computation, and
+which sources could not be consulted; it is kept here because it was written
+for the single manuscript. Section~\ref{sec:dec} records the routes tried in
+December 2026.
+
+\section{What a failure would look like}\label{sec:failure}
+\input{gap_failure}
+\section{The last large square}\label{sec:last}
+\input{gap_last}
+\input{routes_dec2026}
+\input{gap_weak}
+\input{../../common/refs}
+\end{document}

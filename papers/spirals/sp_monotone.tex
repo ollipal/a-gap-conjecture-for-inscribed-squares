@@ -1,0 +1,1138 @@
+\section{Monotone spirals}\label{sp:monotone}
+
+This section proves the main theorem. Throughout, $g$ is positive, continuous
+and non-increasing on $[\theta_0,\infty)$ with $g\to0$ and
+$g(\theta+2\pi)<g(\theta)$ for all $\theta$, that is \eqref{sp:INJ}, so that
+$Z(u)=r(u)e^{iu}$, $r=\sqrt g$, is injective: $Z$ is its monotone spiral
+(Section~\ref{sp:equations}). Where $g$ has to be strictly decreasing we say
+so. No derivative of $g$ is used.
+
+\begin{theorem}[Theorem M]\label{sp:M}
+Let $g$ be positive, continuous and non-increasing on $[\theta_0,\infty)$,
+$g\to0$, with $g(\theta+2\pi)<g(\theta)$ for all $\theta$, and suppose that
+\[
+\int_{\theta_0}^\infty g(\theta)^c\,d\theta=\infty\qquad\text{for some }c\ge\tfrac1{20}.
+\]
+Then the monotone spiral $r^2=g(\theta)$ has squares near its centre: for
+every $\Theta$ there are four pairwise distinct parameters $u_k\ge\Theta$ such
+that the points $Z(u_k)$ are the corners of a square of positive side. In
+particular this holds if $\int^\infty g\,d\theta=\infty$ $(c=1)$; for $g$ of
+class $C^1$ and strictly decreasing this says that every monotone spiral that
+is not Liouville regular has squares near its centre
+\cite[the proposition on monotone spirals]{nVariation}.
+\end{theorem}
+
+The hypothesis $g(\theta+2\pi)<g(\theta)$ is injectivity of the curve. Without
+it ``four distinct parameters'' need not mean four distinct points, and a
+circular arc of length at least $3\pi/2$ contains squares inscribed in its
+circle, which are not the squares of the theorem.
+
+\begin{remark}[the class of Theorem~\ref{sp:M}]\label{sp:Mclass}
+The class covered by Theorem~\ref{sp:M} is exactly: $g$ positive,
+continuous and non-increasing, $g(\theta+2\pi)<g(\theta)$, and
+$\int^\infty g^c\,d\theta=\infty$ for some $c\ge1/20$. There is no
+hypothesis on the pitch: $g$ need not be differentiable, and where the pitch
+exists it may oscillate in any way, vanish on intervals and be unbounded. So
+for squares, a monotone spiral with oscillating pitch is not an open case.
+What remains open is listed in Remark~\ref{sp:Mnot} and
+Section~\ref{sp:open}: for curves whose distance from the centre is
+monotone, arms that reverse their sense of rotation beyond what
+Section~\ref{sp:hairpin} proves, and thin rectangles; for curves whose
+radius is not monotone, coils that are not covered by
+Section~\ref{sp:strands}. A pitch that stays in a band with positive lower
+end gives a Liouville regular centre (Proposition~\ref{sp:band}).
+\end{remark}
+
+The proof combines a criterion for one square in a window of the spiral
+(Theorem~\ref{sp:H}), a choice of window that satisfies it at a flat stretch
+longer than the preceding halving (Proposition~\ref{sp:W}), and a statement
+about non-increasing functions which says that divergence of the integral
+forces such flat stretches (Lemma~\ref{sp:Vlem}). This gives the theorem for
+$c\ge1/10$; the exponent $1/20$ needs a backward factor slightly below $2$ and
+is obtained in Subsection~\ref{sp:rect} together with rectangles
+(Corollary~\ref{sp:M20}). A second theorem (Theorem~\ref{sp:T}) uses the same
+criterion for spirals whose halving length tends to infinity.
+
+\subsection{The window criterion}
+
+For integers $a,b\ge1$ put
+\[
+A_F=2\pi a-\tfrac\pi2,\qquad B_F=2\pi b+\tfrac\pi4,\qquad
+A_S=2\pi a+\tfrac\pi4,\qquad B_S=2\pi b-\tfrac{3\pi}4,
+\]
+and define
+\begin{align*}
+\mathbf F_{a,b}&=\{t:\ g(t-A_F)+g(t+B_F)>2g(t)\},\\
+\mathbf S_{a,b}&=\{t:\ g(t-A_S)+g(t+B_S)<2g(t)\},\\
+\mathbf K_b&=\{v:\ \big(r(v)-r(v+\tfrac\pi2)\big)^2\ge2g(v+2\pi b-\tfrac\pi4)\}
+\end{align*}
+(for the arguments where $g$ is defined). The sets $\mathbf F_{a,b}$ and
+$\mathbf S_{a,b}$ are open and $\mathbf K_b$ is closed in the domain. At a
+point of $\mathbf F_{a,b}$ the spiral has lost more of $r^2$ over the last
+$a-\frac14$ turns than it will lose over the next $b+\frac18$ turns; at a
+point of $\mathbf S_{a,b}$ it has lost less over the last $a+\frac18$ turns
+than it will lose over the next $b-\frac38$ turns. A point $v$ of $\mathbf
+K_b$ is a \emph{cliff}: over the quarter turn after $v$ the radius falls by at
+least $\sqrt2$ times the radius about $b$ turns further in. Since
+$A_F<A_S$ and $B_F>B_S$, the sets $\mathbf F_{a,b}$ and $\mathbf S_{a,b}$ are
+disjoint.
+
+\begin{lemma}\label{sp:cliff}
+A cliff $v\in\mathbf K_b$ satisfies $g(v)>2g(v+2\pi b-\frac\pi4)$.
+\end{lemma}
+
+\begin{proof}
+$r(v)>r(v)-r(v+\frac\pi2)\ge\sqrt2\,r(v+2\pi b-\frac\pi4)$, because
+$r(v+\frac\pi2)>0$.
+\end{proof}
+
+\begin{theorem}[window criterion]\label{sp:H}
+Let $a,b\ge1$ be integers, $f\in\mathbf F_{a,b}$, $s\in\mathbf S_{a,b}$ with
+$s\ge f+\pi/2$, and suppose that $g$ is defined on
+$J=[f+\frac\pi4-2\pi a,\ s-\frac\pi4+2\pi b]$ and that no point of
+$[f,s-\frac\pi2]$ is a cliff of $\mathbf K_b$. Then there are
+$m\in[f+\frac\pi4,s-\frac\pi4]$, $\varphi\in(0,\frac\pi4]$,
+$\psi_{\rm out}\in[m-2\pi a,m-2\pi a+\frac\pi4]$ and $\psi_{\rm in}\in[m+2\pi
+b-\frac\pi2,m+2\pi b]$ such that
+\[
+Z(m+\varphi),\ Z(\psi_{\rm in}),\ Z(m-\varphi),\ Z(\psi_{\rm out})
+\]
+are, in this order, the corners of a square. The four parameters are pairwise
+distinct and lie in $J$. If $g$ is strictly decreasing, then
+$m\in(f+\frac\pi4,s-\frac\pi4)$, $\varphi\in(0,\frac\pi4)$, and $\psi_{\rm
+out}$, $\psi_{\rm in}$ are those of Lemma~\ref{sp:formII}, with $\psi_{\rm
+out}<m-2\pi a+\frac\pi4$.
+\end{theorem}
+
+\begin{proof}
+First let $g$ be strictly decreasing. Every argument at which $g$ is evaluated below, including those in the
+definitions of $f\in\mathbf F_{a,b}$, $s\in\mathbf S_{a,b}$ and of $\mathbf
+K_b$ on $[f,s-\frac\pi2]$, lies in $J$: the smallest is $m-2\pi a\ge
+f+\frac\pi4-2\pi a$ (note $s-A_S\ge f+\frac\pi4-2\pi a$ and
+$f-A_F>f+\frac\pi4-2\pi a$), the largest is $m+2\pi b\le s-\frac\pi4+2\pi b$
+(note $f+B_F\le s-\frac\pi4+2\pi b$ and $v+2\pi b-\frac\pi4\le s+B_S$ for
+$v\le s-\frac\pi2$).
+
+On the rectangle $Q=[f+\frac\pi4,s-\frac\pi4]\times[0,\frac\pi4]$, which is
+non-empty because $s\ge f+\pi/2$, let $u_0=m+\varphi$, $u_2=m-\varphi$ and
+$r_i,\Sigma,\delta,X,\vartheta,\alpha_{\rm out},\alpha_{\rm in},\psi_{\rm
+out},\psi_{\rm in}$ be as in Lemma~\ref{sp:formII}; at $\varphi=0$ we have
+$\delta=0$, $X=\vartheta=0$ and the formulas give $\alpha_{\rm
+out}=\alpha_{\rm in}=0$. Put
+\[
+E_{\rm out}=\Sigma^2(1+X)+\delta^2(1-X)-g(\psi_{\rm out}),\qquad
+E_{\rm in}=\Sigma^2(1-X)+\delta^2(1+X)-g(\psi_{\rm in}),
+\]
+and $S_0=E_{\rm in}+E_{\rm out}$. Since $2\Sigma^2+2\delta^2=r_0^2+r_2^2$,
+\[
+S_0=g(u_0)+g(u_2)-g(\psi_{\rm out})-g(\psi_{\rm in}).
+\]
+
+\emph{Continuity.} $\alpha_{\rm out}$ and $\alpha_{\rm in}$ are the arguments
+of the vectors $\big(\Sigma(1+\vartheta),\delta(1-\vartheta)\big)$ and
+$\big(\Sigma(1-\vartheta),\delta(1+\vartheta)\big)$, which depend continuously
+on $(m,\varphi)$ and lie in the closed first quadrant. The first never
+vanishes, as $\Sigma>0$. The second vanishes only if $\vartheta=1$ and
+$\delta=0$, that is $\varphi=\pi/4$ and $r(m-\frac\pi4)=r(m+\frac\pi4)$; this
+is excluded because $g$ is strictly decreasing. The argument is continuous on
+the closed quadrant without the origin, so $E_{\rm out}$, $E_{\rm in}$ and
+$S_0$ are continuous on $Q$. Strict monotonicity is what makes $\alpha_{\rm
+in}$ continuous up to $\varphi=\pi/4$, where it equals $\pi/2$.
+
+\emph{Bottom side, $\varphi=0$.} $E_{\rm in}=g(m)-g(m+2\pi b)>0$.
+
+\emph{Top side, $\varphi=\pi/4$.} Here $X=1$, $\alpha_{\rm in}=\pi/2$,
+$\psi_{\rm in}=m+2\pi b-\frac\pi2$ and
+$2\delta^2=\frac12\big(r(m-\frac\pi4)-r(m+\frac\pi4)\big)^2$. With
+$v=m-\frac\pi4\in[f,s-\frac\pi2]$ we get $m+2\pi b-\frac\pi2=v+2\pi
+b-\frac\pi4$, so $E_{\rm in}<0$ if and only if $v\notin\mathbf K_b$, which
+holds by hypothesis.
+
+\emph{Left side, $m=f+\frac\pi4$.} $u_0,u_2\in[f,f+\frac\pi2]$, so
+$g(u_0)+g(u_2)\le2g(f)$. $\psi_{\rm out}<m+\frac\pi4-2\pi a=f-A_F$, so
+$g(\psi_{\rm out})\ge g(f-A_F)$. $\psi_{\rm in}\le m+2\pi b=f+B_F$, so
+$g(\psi_{\rm in})\ge g(f+B_F)$. Hence $S_0\le2g(f)-g(f-A_F)-g(f+B_F)<0$.
+
+\emph{Right side, $m=s-\frac\pi4$.} $u_0,u_2\le s$, so $g(u_0)+g(u_2)\ge2g(s)$.
+$\psi_{\rm out}\ge m-2\pi a=s-A_S$ and $\psi_{\rm in}\ge m-\frac\pi2+2\pi
+b=s+B_S$. Hence $S_0\ge2g(s)-g(s-A_S)-g(s+B_S)>0$.
+
+By the Poincar\'e--Miranda theorem, applied to $(S_0,E_{\rm in})$ on $Q$,
+there is a common zero; there also $E_{\rm out}=S_0-E_{\rm in}=0$. All four
+side signs are strict, so the zero is interior: $f+\frac\pi4<m<s-\frac\pi4$
+and $0<\varphi<\frac\pi4$. Lemma~\ref{sp:formII} gives the square and the
+order $\psi_{\rm out}<u_2<u_0<\psi_{\rm in}$, so the four parameters are
+distinct; the ranges of $\psi_{\rm out},\psi_{\rm in}$ come from
+$\alpha_{\rm out}\in[0,\frac\pi4)$ and $\alpha_{\rm in}\in(0,\frac\pi2]$.
+
+\emph{Weakly decreasing $g$.} If $r(m-\frac\pi4)=r(m+\frac\pi4)$ the inner
+corner of the square on the chord is the origin and $\alpha_{\rm in}$ has no
+continuous extension, so we approximate. Let $g_n=g\,(1+e^{-\theta}/n)$. Each
+$g_n$ is positive, continuous and strictly decreasing (a positive
+non-increasing function times a positive strictly decreasing one), and
+$g_n\to g$ uniformly on $J$. The conditions $f\in\mathbf F_{a,b}$ and
+$s\in\mathbf S_{a,b}$ are strict inequalities between finitely many values,
+so they hold for $g_n$ when $n$ is large. The function
+$v\mapsto2g(v+2\pi b-\frac\pi4)-(r(v)-r(v+\frac\pi2))^2$ is continuous and
+positive on the compact interval $[f,s-\frac\pi2]$, so it has a positive
+minimum, and the same function for $g_n$ is positive there for $n$ large. The
+case already proved gives, for $g_n$, numbers $(m_n,\varphi_n)$ in
+$[f+\frac\pi4,s-\frac\pi4]\times[0,\frac\pi4]$ and parameters $\psi_{{\rm
+out},n}\in[m_n-2\pi a,m_n-2\pi a+\frac\pi4]$, $\psi_{{\rm
+in},n}\in[m_n+2\pi b-\frac\pi2,m_n+2\pi b]$ whose points $Z_n(\cdot)$ satisfy
+$P_0+P_2=P_1+P_3$ and $P_3-P_1=i(P_2-P_0)$. Pass to a convergent
+subsequence. Since $Z_n\to Z$ uniformly on $J$, the limit parameters satisfy
+the same two equations on the curve of $g$, and they lie in the closed ranges
+of the statement. If the limit $\varphi$ were $0$, then $P_0=P_2$, so all four
+points coincide and $Z(\psi_{\rm in})=Z(m)$; equal arguments and
+$\psi_{\rm in}\in[m+2\pi b-\frac\pi2,m+2\pi b]$ force $\psi_{\rm
+in}=m+2\pi b$, and then $g(m+2\pi b)=g(m)$, against \eqref{sp:INJ}. So
+$\varphi>0$, $P_0\ne P_2$ (their arguments differ by $2\varphi\in(0,\frac\pi2]$),
+and the four points are the corners of a square of positive side. The
+parameters are distinct because $\psi_{\rm out}\le m-2\pi+\frac\pi4<m-\varphi<
+m+\varphi<m+\frac{3\pi}2\le\psi_{\rm in}$.
+\end{proof}
+
+\begin{corollary}\label{sp:Hprime}
+In Theorem~\ref{sp:H} the hypothesis on cliffs may be replaced by
+$g(f)\le2g(s+B_S)$.
+\end{corollary}
+
+\begin{proof}
+For $v\in[f,s-\frac\pi2]$, $v+2\pi b-\frac\pi4\le s+B_S$, so $g(v)\le g(f)\le
+2g(s+B_S)\le2g(v+2\pi b-\frac\pi4)$, and $v$ is not a cliff by
+Lemma~\ref{sp:cliff}.
+\end{proof}
+
+\begin{remark}\label{sp:Hrem}
+(1) On a logarithmic spiral $g=e^{-2\kappa\theta}$ the conditions $t\in\mathbf
+F_{a,b}$ and $t\in\mathbf S_{a,b}$ read $e^{2\kappa A_F}+e^{-2\kappa B_F}>2$
+and $e^{2\kappa A_S}+e^{-2\kappa B_S}<2$; they do not depend on $t$ and
+exclude each other, so Theorem~\ref{sp:H} never applies inside one
+logarithmic piece; for $\kappa\ge1$ it could not, by
+\cite[the proposition on logarithmic spirals of pitch at least~$1$]{pL}. (2) With
+$\mathrm{Bal}(t)=\int_{t-A_F}^tg-\int_t^{t+B_F}g$ one has
+$\mathrm{Bal}'(t)=2g(t)-g(t-A_F)-g(t+B_F)$, so $\mathbf F_{a,b}$ is the set
+where this window balance decreases; likewise $\mathbf S_{a,b}$ is where the
+balance with lags $A_S,B_S$ increases. A square is forced not by the size of
+a drop of $r^2$ but by its order: more drop behind than ahead at $f$, less
+behind than ahead at $s$, and no cliff in between. (3) Theorem~\ref{sp:G}
+uses the same form of square and the same rectangle; there the side signs are
+obtained from pinned ratios of $g$, here from pointwise lag inequalities.
+(4) The squares of Theorem~\ref{sp:H} have $\varphi<\pi/4$: the centre of the
+spiral lies outside them, unlike those of Theorems~\ref{sp:A}
+and~\ref{sp:E}.
+\end{remark}
+
+\subsection{A flat stretch longer than the last halving}
+
+For $q,h>1$ and $\theta\ge\theta_0$ define the \emph{forward $q$-time} and,
+if $g(\theta_0)\ge hg(\theta)$, the \emph{backward $h$-time}
+\[
+\Lambda_q(\theta)=\max\{L\ge0:\ g(\theta+L)\ge g(\theta)/q\},\qquad
+\Lambda^-_h(\theta)=\theta-\max\{u\le\theta:\ g(u)\ge hg(\theta)\}.
+\]
+Both maxima are attained, because $g$ is continuous and tends to $0$, and
+$g(\theta+\Lambda_q(\theta))=g(\theta)/q$,
+$g(\theta-\Lambda^-_h(\theta))=hg(\theta)$. If $g$ is strictly decreasing,
+these are the unique solutions of the two equations and are continuous in
+$\theta$. We write $\Lambda^-=\Lambda^-_2$, the \emph{backward halving time};
+the \emph{halving length} is $\Lambda_2$.
+
+\begin{proposition}\label{sp:W}
+Let $\theta$ be such that $u=\theta-\Lambda^-(\theta)$ exists and
+$u-\frac\pi4\ge\theta_0$, and let $L>0$ satisfy
+\[
+\text{(W1)}\quad g(\theta+L)\ge\tfrac{25}{48}\,g(\theta),\qquad
+\text{(W2)}\quad L\ge\Lambda^-(\theta)+7\pi .
+\]
+Let $z$ be a point with $g(z)=g(\theta)/25$. Then the spiral has a square as
+in Theorem~\ref{sp:H}, with four pairwise distinct parameters in
+$[u-\frac\pi4,\,z+\frac\pi2]$.
+\end{proposition}
+
+The proof uses only that $g$ is non-increasing.
+
+\begin{proof}
+Normalise $g(\theta)=1$ and write $P=\Lambda^-(\theta)$, so $g(u)=2$.
+
+\emph{Choice of $a$ and $f$.} Let $a\ge1$ be the least integer with
+$A_F=2\pi a-\frac\pi2\ge P$, and $f=u+A_F$. Then $f=\theta+(A_F-P)\ge\theta$,
+so $g(f)\le1$, and $g(f-A_F)=g(u)=2\ge2g(f)$; since $g(f+B_F)>0$, \emph{$f$
+lies in $\mathbf F_{a,b}$ for every $b\ge1$.} Moreover $A_F<P+2\pi$: for $a=1$
+because $A_F=\frac{3\pi}2$, for $a\ge2$ by minimality.
+
+\emph{Choice of $s$ and $b$.} Since $g(z)=\frac1{25}<\frac{25}{48}\le
+g(\theta+L)$, we have $z>\theta+L$. The numbers $z+\frac{3\pi}4-2\pi b$,
+$b\in\mathbb Z$, are spaced $2\pi$ apart, so exactly one of them lies in the
+half-open interval $[\theta+A_S,\theta+A_S+2\pi)$; let $s$ be this number and
+$b$ the corresponding integer, so that $s+B_S=z$. Then
+\[
+s<\theta+A_S+2\pi=\theta+A_F+\tfrac{11\pi}4<\theta+P+\tfrac{19\pi}4\le\theta+L
+\]
+by (W2), so $s<z$ and $2\pi b=z-s+\frac{3\pi}4>\frac{3\pi}4$: $b\ge1$. Also
+$s\ge\theta+A_S=f+P+\frac{3\pi}4>f+\frac\pi2$.
+
+\emph{$s$ lies in $\mathbf S_{a,b}$.} $s-A_S\ge\theta$ gives $g(s-A_S)\le1$;
+$s\le\theta+L$ gives $g(s)\ge\frac{25}{48}$ by (W1); and $g(s+B_S)=g(z)=\frac1{25}$.
+So $g(s-A_S)+g(s+B_S)\le\frac{26}{25}<\frac{25}{24}\le2g(s)$, as
+$26\cdot24=624<625$.
+
+\emph{No cliff in $[f,s-\frac\pi2]$.} For $v$ there, $v\ge f\ge\theta$ gives
+$r(v)\le1$, and $v+\frac\pi2\le s\le\theta+L$ gives $r(v+\frac\pi2)\ge
+x:=\sqrt{25/48}$. So $0\le r(v)-r(v+\frac\pi2)\le1-x$. We have
+$(1-x)^2<\frac2{25}$: this is $x>1-\frac{\sqrt2}5$, that is
+$\frac{25}{48}>\frac{27}{25}-\frac{2\sqrt2}5$, that is
+$\sqrt2>\frac{671}{480}$, true as $2\cdot480^2=460800>671^2=450241$. On the
+other hand $v+2\pi b-\frac\pi4\le s+B_S=z$, so $2g(v+2\pi
+b-\frac\pi4)\ge\frac2{25}>(r(v)-r(v+\frac\pi2))^2$, and $v\notin\mathbf
+K_b$. (Corollary~\ref{sp:Hprime} would not serve here: $g(f)$ lies between
+$\frac{25}{48}$ and $1$, that is between $13$ and $25$ times $g(s+B_S)$.)
+
+\emph{Conclusion.} The interval $J$ of Theorem~\ref{sp:H} is
+$[f+\frac\pi4-2\pi a,\,s-\frac\pi4+2\pi b]=[u-\frac\pi4,\,z+\frac\pi2]$,
+inside the domain of $g$. Theorem~\ref{sp:H} applies to $(a,b,f,s)$.
+\end{proof}
+
+\begin{remark}\label{sp:Wrem}
+(1) (W2) is used only through $s\le\theta+L$, so $L\ge\Lambda^-(\theta)+\frac{19\pi}4$
+suffices. (2) The constants $\frac{25}{48}$ and $\frac1{25}$ may be replaced
+by $1/q$ and $\delta_0$ with $\frac12(1-q^{-1/2})^2<\delta_0<\frac2q-1$; such
+$\delta_0$ exists if and only if $3x^2+2x-3>0$ for $x=q^{-1/2}$, that is
+$q<(11+2\sqrt{10})/9=1.9249\ldots$ (3) No condition is put on $g$ before $u$
+or between $\theta+L$ and $z$: the inner corner may lie many turns and many
+drops further in. The pattern is $(a,b)$ with $a$ about
+$\Lambda^-(\theta)/(2\pi)$ and $b$ determined by $z$. (4) For fixed $\theta$,
+an $L$ with (W1) and (W2) exists if and only if
+$\Lambda_{48/25}(\theta)\ge\Lambda^-(\theta)+7\pi$ (take
+$L=\Lambda_{48/25}(\theta)$; conversely (W1) forces $L\le\Lambda_{48/25}(\theta)$).
+\end{remark}
+
+\subsection{Divergence forces long flat stretches}
+
+\begin{lemma}\label{sp:Vlem}
+Let $q,h>1$ and $c>0$ with $q^c+h^{-c}>2$, and $C\ge0$. If there is
+$\Theta_1$ with $g(\theta_0)\ge hg(\Theta_1)$ and
+\[
+\Lambda_q(\theta)<\Lambda^-_h(\theta)+C\qquad\text{for all }\theta\ge\Theta_1,
+\]
+then $\int_{\theta_0}^\infty g^c\,d\theta<\infty$. In particular, if
+$\int^\infty g^c\,d\theta=\infty$ and $q^c+h^{-c}>2$, then for every $C$ and
+every $\Theta_1$ with $g(\theta_0)\ge hg(\Theta_1)$ there is
+$\theta\ge\Theta_1$ with $\Lambda_q(\theta)\ge\Lambda^-_h(\theta)+C$.
+\end{lemma}
+
+\begin{proof}
+The map $\theta\mapsto y(\theta)=-\log g(\theta)$ is continuous and
+non-decreasing from $[\theta_0,\infty)$ onto $[y_*,\infty)$,
+$y_*=-\log g(\theta_0)$. Let $\mu$ be the image of Lebesgue measure under
+$y$, and $T(x)=\max\{\theta:y(\theta)\le x\}$ for $x\ge y_*$. Then
+$y(T(x))=x$, $\{\theta:y(\theta)\le x\}=[\theta_0,T(x)]$, so
+$\mu((x_1,x_2])=T(x_2)-T(x_1)$; $\mu$ is finite on bounded sets (it may have
+atoms, at the levels of the intervals where $g$ is constant), and
+$\int_{\theta_0}^\infty g^c\,d\theta=\int e^{-cx}\,d\mu(x)$. With
+$\ell_q=\log q$, $\ell_h=\log h$ and $\theta=T(y)$,
+\[
+\Lambda_q(T(y))=T(y+\ell_q)-T(y)=\mu((y,y+\ell_q]),\qquad
+\Lambda^-_h(T(y))=T(y)-T(y-\ell_h)=\mu((y-\ell_h,y]).
+\]
+Let $y_1=y(\Theta_1)\ge y_*+\ell_h$; then $T(y)\ge\Theta_1$ for $y\ge y_1$,
+and the hypothesis at the points $\theta=T(y)$ says
+$\mu((y,y+\ell_q])<\mu((y-\ell_h,y])+C$ for all $y\ge y_1$. Multiply by
+$e^{-cy}$ and integrate over $y\in[y_1,Y]$; exchange the order of integration
+(Tonelli; all integrands are non-negative, atoms do no harm). On the left, a
+point $x$ is counted for $y\in[x-\ell_q,x)\cap[y_1,Y]$; keeping only
+$x\in[y_1+\ell_q,Y]$, for which this is all of $[x-\ell_q,x)$,
+\[
+\text{left}\ge\frac{q^c-1}c\,I(Y),\qquad I(Y)=\int_{[y_1+\ell_q,Y]}e^{-cx}\,d\mu(x).
+\]
+On the right, $x$ is counted for $y\in[x,x+\ell_h)\cap[y_1,Y]$, which is
+empty unless $x\in(y_1-\ell_h,Y]$; enlarging it to $[x,x+\ell_h)$,
+\[
+\text{right}\le\frac{1-h^{-c}}c\big(I(Y)+I_0\big)+\frac Cc\,e^{-cy_1},\qquad
+I_0=\int_{(y_1-\ell_h,\,y_1+\ell_q)}e^{-cx}\,d\mu(x)<\infty .
+\]
+As $I(Y)$ is finite, $(q^c+h^{-c}-2)\,I(Y)\le(1-h^{-c})I_0+Ce^{-cy_1}$ for
+every $Y$. So $I(Y)$ is bounded, and the integral of $g^c$ over the
+parameters with $y(\theta)\ge y_1+\ell_q$ is finite; the rest is an integral
+over a compact interval.
+\end{proof}
+
+For $h=2$ and strictly decreasing $g$, where $T$ is the inverse function of
+$y$ and $\mu$ has no atoms, this is the form of the lemma used for the
+exponent $1/10$. The lemma is formalised in Lean~4 with Mathlib, for a
+general pair $(q,h)$ and non-increasing $g$, in the files
+\file{code/lean/Gap/SpiralV.lean} (the case $h=2$) and
+\file{code/lean/Gap/SpiralVH.lean} of the repository, by a different argument
+(a comparison with a geometric series along level times, without the
+push-forward measure). The same files and \file{code/lean/Gap/RectConst.lean}
+contain Lemmas~\ref{sp:phi10} and~\ref{sp:phi20} and the equivalences in the
+proof of Lemma~\ref{sp:c0}(3) below. Theorem~\ref{sp:M} itself is formalised
+for strictly decreasing $g$ and every $c\ge1/20$ (theorem
+\texttt{monotone\_spiral\_square} in \file{code/lean/Gap/SpiralW.lean}, with
+the window criterion of Theorem~\ref{sp:H} in \file{code/lean/Gap/SpiralH.lean}
+and the Poincar\'e--Miranda theorem for a rectangle, with strict signs, in
+\file{code/lean/Gap/PoincareMiranda.lean}): the formal statement gives, for
+every $\Theta$, four distinct parameters at least $\Theta$ whose points on the
+spiral are the corners of a square. The case of a radius that is only
+non-increasing, the window criterion for rectangles (Theorem~\ref{sp:HR}) and
+the theorems of Section~\ref{sp:strands} are not formalised.
+
+For $c=1$ the condition $q^c+h^{-c}>2$ is $q+1/h>2$ ($q>3/2$ for $h=2$). On a
+logarithmic spiral $\mu$ is a multiple of Lebesgue measure and
+$\Lambda_q<\Lambda^-_h$ for every $q<h$: the hypothesis of the lemma holds
+and all integrals converge, consistently with Remark~\ref{sp:Hrem}(1). For
+$g=\theta^{-1/c'}$ one has $\Lambda_q(\theta)=(q^{c'}-1)\theta$ and
+$\Lambda^-_h(\theta)=(1-h^{-c'})\theta$, so
+$\Lambda_q\ge\Lambda^-_h+C$ holds far out if and only if
+$q^{c'}+h^{-c'}>2$, while $\int^\infty g^c\,d\theta=\infty$ if and only if
+$c\le c'$: the lemma is sharp on power spirals. For $g=1/\theta$,
+$\Lambda^-(\theta)=\theta/2$ and $\Lambda_{48/25}(\theta)=\frac{23}{25}\theta$,
+so (W1), (W2) hold with $L=\Lambda_{48/25}(\theta)$ exactly when
+$\theta\ge7\pi/0.42$.
+
+\subsection{Proof of Theorem M}
+
+\begin{lemma}\label{sp:phi10}
+$\phi(c)=(48/25)^c+2^{-c}-2$ is positive for every $c\ge\frac1{10}$.
+\end{lemma}
+
+\begin{proof}
+$\phi$ is convex with $\phi(0)=0$, so $\phi(c)\ge10c\,\phi(\frac1{10})$ for
+$c\ge\frac1{10}$, and it suffices that $\phi(\frac1{10})>0$. We use
+$0.693147<\log2<0.693148$ and
+$\log\frac{25}{24}=\sum_{k\ge1}\frac{0.04^k}k\le0.04+0.0008+\frac{0.04^3}{3\cdot0.96}<0.040823$,
+so $\log\frac{48}{25}=\log2-\log\frac{25}{24}>0.652324$. With $e^t\ge1+t+t^2/2$
+for $t\ge0$ and $e^{-t}\ge1-t+t^2/2-t^3/6$ for $t\ge0$:
+$(48/25)^{1/10}\ge e^{0.0652324}\ge1.0673600$ and $2^{-1/10}\ge
+e^{-0.0693148}\ge0.9330318$, whose sum exceeds $2.00039$.
+\end{proof}
+
+With $q=48/25$ and the backward factor $2$ the exponent $\frac1{10}$ is close
+to the limit: $\phi(\frac9{100})<0$ is certified in Section~\ref{sp:data}. A
+backward factor slightly below $2$ does better (Lemma~\ref{sp:phi20}).
+
+\begin{lemma}\label{sp:phi20}
+$(48/25)^c+(1961/1000)^{-c}>2$ for every $c\ge\frac1{20}$.
+\end{lemma}
+
+\begin{proof}
+By convexity in $c$, as in Lemma~\ref{sp:phi10}, it suffices to take
+$c=\frac1{20}$. From the proof of Lemma~\ref{sp:phi10},
+$\log\frac{48}{25}>0.652324$, so with $t=0.0326162$,
+$(48/25)^{1/20}\ge e^t\ge1+t+t^2/2>1.0331481$. Next
+$\log1.961=\log2+\log(1-0.0195)$ and $-\log(1-x)\ge x+x^2/2+x^3/3$, so
+$\log1.961<0.693148-0.0196925=0.6734555$ and
+$(1961/1000)^{-1/20}\ge e^{-t'}$ with $t'=0.0336728$. Since
+$1-t+t^2/2-t^3/6$ is decreasing in $t$ and below $e^{-t}$ for $t\ge0$,
+$e^{-t'}\ge1-t'+t'^2/2-t'^3/6>0.9668877$. The sum exceeds $2.0000358$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sp:M}]
+Let first $c\ge\frac1{10}$. Let $\Theta\ge\theta_0$ and choose $\Theta_1$ with
+$2g(\Theta_1)\le g(\Theta+\frac\pi4)$. For $\theta\ge\Theta_1$ the point
+$u=\theta-\Lambda^-(\theta)$, the last point with $g(u)\ge2g(\theta)$, exists,
+and $u\ge\Theta+\frac\pi4$: otherwise $g(\Theta+\frac\pi4)<2g(\theta)\le
+2g(\Theta_1)$. So $u-\frac\pi4\ge\Theta\ge\theta_0$. By
+Lemma~\ref{sp:phi10}, $q=48/25$ and the given $c$ satisfy $q^c+2^{-c}>2$, so
+by Lemma~\ref{sp:Vlem} with $h=2$ and $C=7\pi$ there is $\theta\ge\Theta_1$
+with $L:=\Lambda_q(\theta)\ge\Lambda^-(\theta)+7\pi$. Then (W1) holds with
+equality and (W2) holds, and Proposition~\ref{sp:W} gives a square with four
+pairwise distinct parameters in $[u-\frac\pi4,z+\frac\pi2]$, all $\ge\Theta$.
+For $\frac1{20}\le c<\frac1{10}$ the theorem is Corollary~\ref{sp:M20} below:
+the same argument with the backward factor $1961/1000$ in place of $2$ and
+Lemma~\ref{sp:phi20} in place of Lemma~\ref{sp:phi10}; there (W2) asks
+for $\Lambda^-_h(\theta)+5\pi$, slightly more than the $\frac{19\pi}4$ of
+Remark~\ref{sp:Wrem}(1) (Proposition~\ref{sp:WR} with $\chi=\pi/2$).
+\end{proof}
+
+The proof shows more: the spiral has squares near its centre whenever
+$\Lambda_{48/25}(\theta)\ge\Lambda^-(\theta)+\frac{19\pi}4$ for arbitrarily
+large $\theta$ (Proposition~\ref{sp:W} and Remark~\ref{sp:Wrem}(1)), with no
+integral condition. Eight squares produced by this construction, on spirals
+chosen to strain it, are certified in Table~\ref{sp:tab-M}.
+
+\subsection{Halving length tending to infinity}
+
+\begin{lemma}\label{sp:noS}
+Let $0<A<B$ and $T_0$ be such that $g(s-A)+g(s+B)\ge2g(s)$ for all $s\ge T_0$
+(with $T_0-A\ge\theta_0$), and let $\lambda>0$ be the positive root of
+$e^{\lambda A}+e^{-\lambda B}=2$. Then $g(s)\le g(T_0-A)\,e^{-\lambda(s-T_0)}$
+for all $s\ge T_0$. Consequently, if $g$ does not decay exponentially (there
+are no $C_0,\lambda>0$ with $g(s)\le C_0e^{-\lambda s}$ for all large $s$),
+then $\mathbf S_{a,b}$ is unbounded for all integers $a\ge1$, $b\ge a+1$.
+\end{lemma}
+
+\begin{proof}
+$k(\lambda)=e^{\lambda A}+e^{-\lambda B}-2$ is convex, $k(0)=0$,
+$k'(0)=A-B<0$ and $k\to\infty$, so the root exists and is unique. The
+functions $1$ and $e(s)=e^{-\lambda(s-T_0)}$ satisfy
+$v(s-A)+v(s+B)=2v(s)$. Fix $d>0$ and let
+$w=g-g(T_0-A)\,e-d$ on $[T_0-A,\infty)$. On $[T_0-A,T_0]$, $e\ge1$ and $g\le
+g(T_0-A)$, so $w\le-d$; and $w\to-d$ at infinity. If $w>0$ somewhere, its
+maximum is attained, only at points $>T_0$, and the set of maximisers is
+compact; let $s^*$ be the largest. Then $w(s^*-A)+w(s^*+B)\ge2w(s^*)$ by the
+hypothesis and the equation for $1$ and $e$, while $w(s^*-A)\le w(s^*)$ and
+$w(s^*+B)<w(s^*)$: a contradiction. So $w\le0$ for every $d>0$. For the
+consequence take $A=A_S$, $B=B_S$; $A_S<B_S$ if and only if $b\ge a+1$. If
+$\mathbf S_{a,b}$ were bounded, the hypothesis would hold for some $T_0$,
+and $g$ would decay exponentially.
+\end{proof}
+
+\begin{lemma}\label{sp:Fexists}
+For an integer $a\ge1$ put $A=A_F(a)=2\pi a-\frac\pi2$,
+$B=B_F(a+1)=A+\frac{11\pi}4$ and
+$\mathrm{Bal}_a(t)=\int_{t-A}^tg-\int_t^{t+B}g$ for $t\ge\theta_0+A$. Let
+$\Theta\ge\theta_0$.
+\begin{enumerate}
+\item There are infinitely many $a$ with $\mathrm{Bal}_a(\Theta+A)>0$.
+\item If $\mathrm{Bal}_a(t)>0$, there is $f>t$ in $\mathbf F_{a,a+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $G(x)=\int_\Theta^{\Theta+x}g$; it is increasing and concave, and
+$G(x)/x\to0$ because $g\to0$. Now $\mathrm{Bal}_a(\Theta+A)=2G(A)-G(2A+\frac{11\pi}4)$.
+Suppose $G(2A_F(a)+\frac{11\pi}4)\ge2G(A_F(a))$ for all $a\ge a_0$. Since
+$2A_F(a)+\frac{11\pi}4=4\pi a+\frac{7\pi}4\le A_F(2a+2)$, we get
+$G(A_F(2a+2))\ge2G(A_F(a))$. With $a_{k+1}=2a_k+2$, so that
+$a_k+2=2^k(a_0+2)$, this gives $G(A_F(a_k))\ge2^kG(A_F(a_0))$ while
+$A_F(a_k)\le2^k\cdot2\pi(a_0+2)$; so $G(x)/x$ stays above
+$G(A_F(a_0))/(2\pi(a_0+2))>0$ along a sequence $x\to\infty$, a
+contradiction.
+
+(2) $\mathrm{Bal}_a$ is $C^1$ with
+$\mathrm{Bal}_a'(t)=2g(t)-g(t-A)-g(t+B)$, and
+$|\mathrm{Bal}_a(t)|\le(A+B)\,g(t-A)\to0$. If $\mathrm{Bal}_a(t)>0$, the mean
+value theorem gives $f>t$ with $\mathrm{Bal}_a'(f)<0$, that is $f\in\mathbf
+F_{a,a+1}$.
+\end{proof}
+
+\begin{theorem}\label{sp:T}
+Let $g$ be positive, continuous and strictly decreasing on $[\theta_0,\infty)$,
+$g\to0$, and suppose that the halving length tends to infinity:
+$\Lambda_2(\theta)\to\infty$. Then for every $\Theta\ge\theta_0+\frac\pi4$
+there are infinitely many integers $a\ge7$ for which the spiral has a square
+as in Theorem~\ref{sp:H} with $b=a+1$ and all four parameters greater than
+$\Theta-\frac\pi4$. In particular the spiral has squares near its centre.
+\end{theorem}
+
+\begin{proof}
+Let $a\ge7$ be one of the infinitely many integers of
+Lemma~\ref{sp:Fexists}(1) for $\Theta$, large enough that
+$\Lambda_2(\Theta)<2\pi(a+1)$. Put $b=a+1$, $A=A_F$, $B=B_F$, so
+$B-A=\frac{11\pi}4$, and let $p=\sup\{\theta\ge\Theta:\Lambda_2(\theta)\le2\pi
+b\}$. The set contains $\Theta$ and is bounded because $\Lambda_2\to\infty$;
+by continuity $\Lambda_2(p)=2\pi b$ and $\Lambda_2>2\pi b$ on $(p,\infty)$. By
+Lemma~\ref{sp:cliff} a cliff $v$ of $\mathbf K_b$ has $\Lambda_2(v)<2\pi
+b-\frac\pi4$, so \emph{there is no cliff in $[p,\infty)$}.
+
+\emph{Claim: there is $t\ge\max(p,\Theta+A)$ with $\mathrm{Bal}_a(t)>0$.} If
+$p\le\Theta+A$, take $t=\Theta+A$. Otherwise let $p_1=p+2\pi b$, so
+$g(p)=2g(p_1)$, and let $\mu$ be the measure $-dg$, so that
+$\mu((x,y])=g(x)-g(y)$. For $t\in[p,p_1]$ (then $t-A>\Theta$),
+\[
+\mathrm{Bal}_a(t)=\int_0^A\big(g(t-A+v)-g(t+v)\big)\,dv-\int_{t+A}^{t+B}g
+\ge\int w_t\,d\mu-\tfrac{11\pi}4\,g(p),
+\]
+where $w_t(x)=\max(0,A-|x-t|)$: by Fubini, the set of $v\in[0,A]$ with
+$t-A+v<x\le t+v$ has length $w_t(x)$; and $g(t+A)\le g(p)$. For $x\in[p,p_1]$
+the integral $\int_p^{p_1}w_t(x)\,dt$ is at least $A^2/2$: the two parts of
+$[p,p_1]$ on either side of $x$ have total length $2\pi b>A$, and
+$\ell\mapsto\int_0^{\min(\ell,A)}(A-\tau)\,d\tau$ is concave, vanishes at $0$
+and equals $A^2/2$ for $\ell\ge A$, hence is subadditive. Integrating over
+$t\in[p,p_1]$ and exchanging the order,
+$\int_p^{p_1}\big(\int_{(p,p_1]}w_t\,d\mu\big)dt\ge\frac{A^2}2\,\mu((p,p_1])=\frac{A^2}2\,g(p_1)$.
+The inner integral is continuous in $t$, so some $t\in[p,p_1]$ has
+$\int w_t\,d\mu\ge A^2g(p_1)/(4\pi b)$, and then
+\[
+\mathrm{Bal}_a(t)\ge g(p_1)\Big(\frac{A^2}{4\pi b}-\frac{11\pi}2\Big)>0,
+\]
+because $A^2>22\pi^2b$ means $(2a-\frac12)^2>22(a+1)$, which holds at $a=7$
+($182.25>176$) and for all larger $a$ (the difference increases). This $t$
+satisfies $t\ge p>\Theta+A$.
+
+By Lemma~\ref{sp:Fexists}(2) there is $f>t$ in $\mathbf F_{a,b}$. The
+hypothesis $\Lambda_2\to\infty$ excludes exponential decay (if
+$\Lambda_2\ge M$ beyond $\theta_1$, then $g(\theta_1+kM)\ge2^{-k}g(\theta_1)$
+for all $k$, so $g$ is not $O(e^{-\lambda s})$ for any
+$\lambda>\log2/M$, and $M$ is arbitrary),
+so by Lemma~\ref{sp:noS} there is $s\in\mathbf S_{a,b}$ with $s\ge
+f+\frac\pi2$. The interval $[f,s-\frac\pi2]$ lies in $[p,\infty)$ and contains
+no cliff. The interval $J$ of Theorem~\ref{sp:H} starts at
+$f+\frac\pi4-2\pi a=f-A-\frac\pi4>\Theta-\frac\pi4\ge\theta_0$, and
+Theorem~\ref{sp:H} gives the square.
+\end{proof}
+
+\paragraph{Relation to Theorem~\ref{sp:E}.} Hypothesis (b) of
+Theorem~\ref{sp:E} implies $\Lambda_2\to\infty$: for every $W$, eventually
+$g(\theta)\le1.01\,g(\theta+W)<2g(\theta+W)$, that is $\Lambda_2(\theta)>W$.
+So does $g'/g\to0$ (proof of Corollary~\ref{sp:E1}). Hence the conclusion
+``squares near the centre'' of
+Theorem~\ref{sp:E} and Corollaries~\ref{sp:E1}, \ref{sp:E2} also follows from
+Theorem~\ref{sp:T}, without the pitch bound (a), without differentiability,
+and for drops of $r^2$ by any factor below $2$ within an arbitrarily short
+angle, recurring forever, as long as each halving takes longer and longer.
+The squares are different: Theorem~\ref{sp:E} gives squares of pattern
+$(j,-j)$ of form I, which contain the centre of the spiral, for every large
+$j$, with an explicit bound on where they lie; Theorem~\ref{sp:T} gives
+off-centre squares of form II and pattern $(a,a+1)$ for infinitely many $a$.
+For squares that contain the centre of the spiral, Theorems~\ref{sp:A}
+and~\ref{sp:E} remain the results of this paper.
+
+Neither Theorem~\ref{sp:M} nor Theorem~\ref{sp:T} contains the other. For
+$g=e^{-\sqrt\theta}$, $T(y)=y^2$ and $\Lambda_{48/25}<\Lambda^-$ eventually,
+so Proposition~\ref{sp:W} does not apply far out, and $\int g^c<\infty$ for
+every $c>0$; but $\Lambda_2(\theta)=2\sqrt\theta\log2+(\log2)^2\to\infty$, and
+Theorem~\ref{sp:T} applies. In the other direction, let $g$ be the
+continuous function on $[4,\infty)$ with $g(4^n)=\frac43\,3^{-n}$ and
+$g(4^n+1)=\frac23\,3^{-n}$ for $n\ge1$, linear in between. It is strictly
+decreasing, with a steep unit interval $[4^n,4^n+1]$ on which it halves and
+a nearly flat stretch $[4^n+1,4^{n+1}]$ on which it falls from
+$\frac23\,3^{-n}$ to $\frac49\,3^{-n}$. So $\Lambda_2(4^n)=1$ for all $n$, and
+Theorem~\ref{sp:T} does not apply; but
+$\int g\ge\sum_n(4^{n+1}-4^n-1)\,\frac49\,3^{-n}=\infty$, and
+Theorem~\ref{sp:M} applies.
+
+\subsection{Rectangles}\label{sp:rect}
+
+For $\chi\in(0,\pi)$ and $w=e^{i\chi}$ four points form a rectangle whose
+diagonals make the angle $\chi$, labelled counter-clockwise, if
+\begin{equation}\label{sp:RECT}
+P_0+P_2=P_1+P_3,\qquad P_3-P_1=w\,(P_2-P_0),\qquad P_0\ne P_2.
+\end{equation}
+With $c=(P_0+P_2)/2$ and $h=(P_0-P_2)/2$ this says $P_1=c+wh$, $P_3=c-wh$:
+the diagonals have the common length $2|h|$, bisect each other and make the
+angle $\chi$, and the sides are $2|h|\sin\frac\chi2$ and $2|h|\cos\frac\chi2$.
+For $\chi=\pi/2$ these are the squares $c+i^kh$ of
+Section~\ref{sp:equations}. If $(P_0,P_1,P_2,P_3)$ satisfies
+\eqref{sp:RECT} with $\chi$, then $(P_1,P_2,P_3,P_0)$ satisfies it with
+$\pi-\chi$, because $P_0-P_2=-w^{-1}(P_3-P_1)=e^{i(\pi-\chi)}(P_3-P_1)$. So a
+rectangle with diagonal angle $\chi$ is the same set of four points as one
+with $\pi-\chi$; its shape is given by the \emph{acute diagonal angle}
+$\epsilon=\min(\chi,\pi-\chi)$, and its sides are in the ratio
+$\tan\frac\epsilon2$. We treat $\pi/2\le\chi<\pi$ and write
+\[
+c_\chi=\cos\tfrac\chi2,\qquad s_\chi=\sin\tfrac\chi2,\qquad\sigma_\chi=\sin\chi=2c_\chi s_\chi,
+\]
+so that $0<c_\chi\le s_\chi$.
+
+\begin{lemma}[form II for rectangles]\label{sp:Rlem}
+Let $\pi/2\le\chi<\pi$, $m$ real, $0\le\varphi\le\pi/4$, $u_0=m+\varphi$,
+$u_2=m-\varphi$, $r_0=r(u_0)\le r_2=r(u_2)$, and if $\chi=\pi/2$ and
+$\varphi=\pi/4$ assume $r_0<r_2$. Put $\varsigma=\sin2\varphi$,
+$\varkappa=\cos2\varphi$,
+\begin{align*}
+B_{\rm in}&=(c_\chi r_0-s_\chi r_2\varsigma)-is_\chi r_2\varkappa,&
+N_{\rm in}&=|B_{\rm in}|^2=c_\chi^2r_0^2+s_\chi^2r_2^2-\sigma_\chi r_0r_2\varsigma,\\
+B_{\rm out}&=(c_\chi r_2+s_\chi r_0\varsigma)-is_\chi r_0\varkappa,&
+N_{\rm out}&=|B_{\rm out}|^2=c_\chi^2r_2^2+s_\chi^2r_0^2+\sigma_\chi r_0r_2\varsigma,
+\end{align*}
+so $N_{\rm in}+N_{\rm out}=g(u_0)+g(u_2)$, and the offsets
+$\epsilon_{\rm out}=\frac\chi2-\varphi+\arg B_{\rm out}$ with $\arg B_{\rm
+out}\in(-\frac\pi2,\frac\pi2)$, $\epsilon_{\rm in}=\frac\chi2+\varphi+\arg
+B_{\rm in}$ with $\arg B_{\rm in}\in[-\pi,0)$. Then $B_{\rm in}\ne0$ and
+\begin{enumerate}
+\item $0\le\epsilon_{\rm out}<\chi/2$;
+\item $\chi/2-3\pi/4\le\epsilon_{\rm in}\le0$, with equality on the left
+exactly when $\varphi=\pi/4$;
+\item at $\varphi=0$: $\epsilon_{\rm in}=\epsilon_{\rm out}=0$ and $N_{\rm
+in}=N_{\rm out}=g(m)$;
+\item at $\varphi=\pi/4$: $N_{\rm in}=(s_\chi r_2-c_\chi r_0)^2$.
+\end{enumerate}
+If $\varphi>0$, $a,b$ are integers, $\psi_{\rm out}=m-2\pi a+\epsilon_{\rm
+out}$, $\psi_{\rm in}=m+2\pi b+\epsilon_{\rm in}$, $g(\psi_{\rm in})=N_{\rm
+in}$ and $g(\psi_{\rm out})=N_{\rm out}$, then $Z(u_0),Z(\psi_{\rm
+in}),Z(u_2),Z(\psi_{\rm out})$ satisfy \eqref{sp:RECT} in this order; for
+$a,b\ge1$, $\psi_{\rm out}<u_2<u_0<\psi_{\rm in}$.
+\end{lemma}
+
+\begin{proof}
+Since $(1+w)/2=c_\chi e^{i\chi/2}$ and $(1-w)/2=-is_\chi e^{i\chi/2}$, the
+corners $P_1=c+wh$ and $P_3=c-wh$ on the diagonal $P_0=Z(u_0)$, $P_2=Z(u_2)$
+are $e^{i\chi/2}(c_\chi P_0-is_\chi P_2)$ and $e^{i\chi/2}(c_\chi
+P_2-is_\chi P_0)$. In the frame rotated by $e^{-im}$, $P_0=r_0e^{i\varphi}$,
+$P_2=r_2e^{-i\varphi}$, and a direct computation gives $c_\chi
+P_0-is_\chi P_2=e^{i\varphi}B_{\rm in}$ and $c_\chi P_2-is_\chi
+P_0=e^{-i\varphi}B_{\rm out}$. So $P_1$ has argument $m+\epsilon_{\rm in}$
+and squared modulus $N_{\rm in}$, and $P_3$ has argument $m+\epsilon_{\rm
+out}$ and squared modulus $N_{\rm out}$; the point $Z(\psi_{\rm in})$ has the
+argument of $P_1$, so it equals $P_1$ if and only if $g(\psi_{\rm
+in})=N_{\rm in}$, and likewise for $P_3$. $P_0\ne P_2$ because their arguments
+differ by $2\varphi\in(0,\frac\pi2]$. Write $\rho=r_0/r_2\in(0,1]$.
+
+At $\varphi=\pi/4$, $B_{\rm in}=c_\chi r_0-s_\chi r_2\le(c_\chi-s_\chi)r_2\le0$,
+with equality only if $c_\chi=s_\chi$ and $r_0=r_2$, which is excluded; so
+$B_{\rm in}<0$, $\arg B_{\rm in}=-\pi$, and this gives (4) and the equality
+case of (2). For $\varphi<\pi/4$, $\operatorname{Im}B_{\rm in}<0$. (3): at
+$\varphi=0$, $r_0=r_2=r(m)$ and $B_{\rm in}=B_{\rm out}=r(m)(c_\chi-is_\chi)$,
+of argument $-\chi/2$.
+
+(1) $\arg B_{\rm out}=-\gamma$ with $\tan\gamma=s_\chi\rho\varkappa/(c_\chi+
+s_\chi\rho\varsigma)\ge0$, which increases with $\rho$. So $\gamma\ge0$ and
+$\epsilon_{\rm out}\le\frac\chi2-\varphi$, with equality only if $\gamma=0$;
+at $\varphi=0$, $\gamma=\chi/2$; so $\epsilon_{\rm out}<\chi/2$. And
+$\gamma\le\gamma_1=\arctan(s_\chi\varkappa/(c_\chi+s_\chi\varsigma))$; both
+$\gamma_1$ and $\frac\chi2-\varphi$ lie in $[0,\frac\pi2)$, and
+$\gamma_1\le\frac\chi2-\varphi$ because, with $\tan(\frac\chi2-\varphi)=
+(s_\chi\cos\varphi-c_\chi\sin\varphi)/(c_\chi\cos\varphi+s_\chi\sin\varphi)$,
+\[
+(s_\chi\cos\varphi-c_\chi\sin\varphi)(c_\chi+s_\chi\varsigma)-s_\chi\varkappa(c_\chi\cos\varphi+s_\chi\sin\varphi)
+=(s_\chi^2-c_\chi^2)\sin\varphi=-\sin\varphi\cos\chi\ge0
+\]
+(use $1-\varkappa=2\sin^2\varphi$ and $\varsigma\cos\varphi-\varkappa\sin\varphi=\sin\varphi$).
+Hence $\epsilon_{\rm out}\ge0$.
+
+(2) For $\varphi<\pi/4$, $\arg B_{\rm in}=-\gamma$ with $\gamma\in(0,\pi)$
+and $\cot\gamma=(c_\chi\rho-s_\chi\varsigma)/(s_\chi\varkappa)$, which
+increases with $\rho$; so $\gamma$ decreases in $\rho$. As $\rho\to0$,
+$\cot\gamma\to-\tan2\varphi$, that is $\gamma\to\frac\pi2+2\varphi$; hence
+$\gamma<\frac\pi2+2\varphi$ and $\epsilon_{\rm
+in}>\frac\chi2-\frac\pi2-\varphi>\frac\chi2-\frac{3\pi}4$. At $\rho=1$,
+$\gamma\ge\frac\chi2+\varphi$, because $\cot(\frac\chi2+\varphi)=
+(c_\chi\cos\varphi-s_\chi\sin\varphi)/(s_\chi\cos\varphi+c_\chi\sin\varphi)$ and
+\[
+(c_\chi-s_\chi\varsigma)(s_\chi\cos\varphi+c_\chi\sin\varphi)-s_\chi\varkappa(c_\chi\cos\varphi-s_\chi\sin\varphi)
+=(c_\chi^2-s_\chi^2)\sin\varphi=\sin\varphi\cos\chi\le0 .
+\]
+So $\gamma\ge\frac\chi2+\varphi$ for every $\rho\le1$, and $\epsilon_{\rm
+in}\le0$.
+
+Order: $\psi_{\rm out}<m-2\pi+\frac\chi2<m-\frac\pi4\le u_2<u_0\le
+m+\frac\pi4<m+2\pi+\frac\chi2-\frac{3\pi}4\le\psi_{\rm in}$.
+\end{proof}
+
+For $\chi=\pi/2$ this is Lemma~\ref{sp:formII}: $\epsilon_{\rm
+out}=\alpha_{\rm out}$, $\epsilon_{\rm in}=-\alpha_{\rm in}$. For integers
+$a,b\ge1$ and $\pi/2\le\chi<\pi$ put
+\[
+A_F=2\pi a-\tfrac\pi4-\tfrac\chi2,\quad B_F=2\pi b+\tfrac\pi4,\quad
+A_S=2\pi a+\tfrac\pi4,\quad B_S=2\pi b+\tfrac\chi2-\pi,
+\]
+and define $\mathbf F^\chi_{a,b}$, $\mathbf S^\chi_{a,b}$ as $\mathbf
+F_{a,b}$, $\mathbf S_{a,b}$ with these lags, and
+\[
+\mathbf K^\chi_b=\{v:\ \big(s_\chi r(v)-c_\chi r(v+\tfrac\pi2)\big)^2\ge g(v+2\pi b+\tfrac\chi2-\tfrac\pi2)\}.
+\]
+For $\chi=\pi/2$ these are the sets of Theorem~\ref{sp:H} (the cliff
+condition there is this one multiplied by $2$).
+
+\begin{theorem}[window criterion for rectangles]\label{sp:HR}
+Let $\pi/2\le\chi<\pi$, $a,b\ge1$, $f\in\mathbf F^\chi_{a,b}$, $s\in\mathbf
+S^\chi_{a,b}$ with $s\ge f+\pi/2$, let $g$ be defined on
+$J=[f+\frac\pi4-2\pi a,\ s-\frac\pi4+2\pi b]$, and suppose that no point of
+$[f,s-\frac\pi2]$ lies in $\mathbf K^\chi_b$. Then there are four pairwise
+distinct parameters in $J$ whose points satisfy \eqref{sp:RECT} with this
+$\chi$. For $\chi>\pi/2$ they are $m\pm\varphi$, $\psi_{\rm in}$, $\psi_{\rm
+out}$ as in Lemma~\ref{sp:Rlem}, with $m\in(f+\frac\pi4,s-\frac\pi4)$,
+$\varphi\in(0,\frac\pi4)$, $\psi_{\rm out}-(m-2\pi a)\in[0,\frac\chi2)$ and
+$(m+2\pi b)-\psi_{\rm in}\in[0,\frac{3\pi}4-\frac\chi2]$; for $\chi=\pi/2$ they
+are as in Theorem~\ref{sp:H}.
+\end{theorem}
+
+\begin{proof}
+For $\chi=\pi/2$ this is Theorem~\ref{sp:H}. Let $\chi>\pi/2$. On
+$Q=[f+\frac\pi4,s-\frac\pi4]\times[0,\frac\pi4]$ let $E_{\rm in}=N_{\rm
+in}-g(\psi_{\rm in})$, $E_{\rm out}=N_{\rm out}-g(\psi_{\rm out})$ and
+$S_0=E_{\rm in}+E_{\rm out}=g(u_0)+g(u_2)-g(\psi_{\rm in})-g(\psi_{\rm out})$.
+$B_{\rm out}$ is continuous with positive real part. $B_{\rm in}$ is
+continuous with values in the closed lower half-plane without $[0,\infty)$
+(Lemma~\ref{sp:Rlem}; here $c_\chi<s_\chi$, so no strict monotonicity is
+needed), where the argument with values in $[-\pi,0)$ is continuous. So
+$E_{\rm in}$, $E_{\rm out}$, $S_0$ are continuous on $Q$.
+
+\emph{Bottom}, $\varphi=0$: $E_{\rm in}=g(m)-g(m+2\pi b)>0$ by
+\eqref{sp:INJ}. \emph{Top}, $\varphi=\pi/4$: $\psi_{\rm in}=m+2\pi
+b+\frac\chi2-\frac{3\pi}4$ and $N_{\rm in}=(s_\chi r_2-c_\chi r_0)^2$; with
+$v=m-\frac\pi4\in[f,s-\frac\pi2]$, $r_2=r(v)$, $r_0=r(v+\frac\pi2)$ and
+$\psi_{\rm in}=v+2\pi b+\frac\chi2-\frac\pi2$, so $E_{\rm in}<0$ because
+$v\notin\mathbf K^\chi_b$. \emph{Left}, $m=f+\frac\pi4$: $u_0,u_2\ge f$, so
+$g(u_0)+g(u_2)\le2g(f)$; by Lemma~\ref{sp:Rlem}(1) $\psi_{\rm
+out}<m-2\pi a+\frac\chi2=f-A_F$, and by (2) $\psi_{\rm in}\le m+2\pi
+b=f+B_F$; so $S_0\le2g(f)-g(f-A_F)-g(f+B_F)<0$. \emph{Right}, $m=s-\frac\pi4$:
+$u_0,u_2\le s$, $\psi_{\rm out}\ge m-2\pi a=s-A_S$, $\psi_{\rm in}\ge m+2\pi
+b+\frac\chi2-\frac{3\pi}4=s+B_S$, so $S_0\ge2g(s)-g(s-A_S)-g(s+B_S)>0$. Every
+argument of $g$ used lies in $J$. The Poincar\'e--Miranda theorem for
+$(S_0,E_{\rm in})$ on $Q$ gives a common zero, where also $E_{\rm out}=0$;
+the four signs are strict, so it is interior, and Lemma~\ref{sp:Rlem} gives
+the rectangle and the order of the parameters.
+\end{proof}
+
+As for squares, the lag on the top side is the extreme value of the lag on
+the right side: on the top $\epsilon_{\rm in}=\frac\chi2-\frac{3\pi}4$ for
+every value of $r_0/r_2$, the infimum of $\epsilon_{\rm in}$. This lets one
+point serve both sides in the next proposition, and it is where
+$\chi\ge\pi/2$ is used (Remark~\ref{sp:Rchir}).
+
+\paragraph{Admissible constants.} For $\pi/2\le\chi<\pi$ call a triple
+$(q,h,\delta_0)$ with $q,h>1$, $\delta_0>0$ \emph{admissible} if, with
+$x=q^{-1/2}$,
+\[
+\text{(P1)}\ \ (s_\chi-c_\chi x)^2<\delta_0,\qquad
+\text{(P2)}\ \ 1+\delta_0<2/q,\qquad
+\text{(P3)}\ \ h+\delta_0>2 .
+\]
+For $\chi=\pi/2$, (P1) reads $\frac12(1-x)^2<\delta_0$, and $(48/25,2,1/25)$
+and $(48/25,1961/1000,1/25)$ are admissible (proof of
+Proposition~\ref{sp:W}; $1961/1000+1/25=2001/1000$).
+
+\begin{proposition}[a flat stretch, rectangles]\label{sp:WR}
+Let $\pi/2\le\chi<\pi$ and $(q,h,\delta_0)$ admissible. Let $\theta$ and
+$u\le\theta$ be such that $g(u)=hg(\theta)$ and $u-\frac\chi2\ge\theta_0$; put
+$P=\theta-u$. Let $L$ satisfy
+\[
+\text{(W1)}\ \ g(\theta+L)\ge g(\theta)/q,\qquad
+\text{(W2)}\ \ L\ge P+\tfrac{19\pi}4+\tfrac\chi2,
+\]
+and let $z$ be a point with $g(z)=\delta_0g(\theta)$. Then the spiral has a
+rectangle with diagonal angle $\chi$ as in Theorem~\ref{sp:HR}, with four
+pairwise distinct parameters in $[u-\frac\chi2,\,z+\frac{3\pi}4-\frac\chi2]$.
+\end{proposition}
+
+\begin{proof}
+Normalise $g(\theta)=1$. \emph{$a$ and $f$.} Let $a\ge1$ be the least integer
+with $A_F\ge P$ and $f=u+A_F$. Then $f\ge\theta$, $g(f)\le1$,
+$g(f-A_F)=h$, and $A_F<P+2\pi$ (for $a=1$ because $A_F<2\pi$, otherwise by
+minimality).
+
+\emph{$s$ and $b$.} $g(z)=\delta_0<2/q-1\le1/q\le g(\theta+L)$, so
+$z>\theta+L$. Exactly one of the numbers $z+\pi-\frac\chi2-2\pi b$, $b$ an
+integer, lies in $[\theta+A_S+\frac\pi4,\theta+A_S+\frac{9\pi}4)$; call it $s$,
+so that $s+B_S=z$. Then
+$s<\theta+A_S+\frac{9\pi}4=\theta+A_F+\frac\pi2+\frac\chi2+\frac{9\pi}4<
+\theta+P+\frac{19\pi}4+\frac\chi2\le\theta+L$, so $s<z$ and $2\pi
+b=z-s+\pi-\frac\chi2>0$: $b\ge1$. Also $s-f\ge(\theta-f)+A_S+\frac\pi4=
+P+\frac{3\pi}4+\frac\chi2$, which is at least $\frac\pi2$ and, as
+$\chi\ge\pi/2$, at least $\frac{5\pi}4-\frac\chi2=B_F-B_S$; hence $f+B_F\le
+s+B_S=z$.
+
+\emph{$f\in\mathbf F^\chi_{a,b}$}: $g(f-A_F)+g(f+B_F)\ge h+g(z)=h+\delta_0>2\ge
+2g(f)$. \emph{$s\in\mathbf S^\chi_{a,b}$}: $s-A_S\ge\theta$ gives
+$g(s-A_S)\le1$, $s\le\theta+L$ gives $g(s)\ge1/q$, and $g(s+B_S)=\delta_0$; so
+$g(s-A_S)+g(s+B_S)\le1+\delta_0<2/q\le2g(s)$.
+
+\emph{No cliff in $[f,s-\frac\pi2]$.} For $v$ there, $r(v)\le1$,
+$r(v+\frac\pi2)\ge x$ (as $v+\frac\pi2\le s\le\theta+L$) and
+$r(v+\frac\pi2)\le r(v)$; so $0\le s_\chi r(v)-c_\chi r(v+\frac\pi2)\le
+s_\chi-c_\chi x$. And $v+2\pi b+\frac\chi2-\frac\pi2\le s+B_S=z$, so
+$g(v+2\pi b+\frac\chi2-\frac\pi2)\ge\delta_0>(s_\chi-c_\chi x)^2$ by (P1).
+
+\emph{Window.} $J=[f+\frac\pi4-2\pi a,\,s-\frac\pi4+2\pi b]=
+[u-\frac\chi2,\,z+\frac{3\pi}4-\frac\chi2]$, and Theorem~\ref{sp:HR}
+applies.
+\end{proof}
+
+For $h=2$ the shift by $\pi/4$ in the choice of $s$ is not needed ($f$ lies in
+$\mathbf F^\chi_{a,b}$ without the inner term); with $h<2$ it is, and it costs
+the constant $\frac{19\pi}4+\frac\chi2$ in (W2). Each of the bounds
+$g(f)\le g(\theta)$, $g(s-A_S)\le g(\theta)$, $g(s)\ge g(\theta)/q$ and
+$r(v+\frac\pi2)\ge r(\theta)/\sqrt q$ used in the proof is attained for some
+$g$ satisfying (W1); we have not looked for constants that use more
+information about $g$.
+
+\paragraph{Which constants are admissible.} (P1) and (P2) are compatible if
+and only if $(s_\chi-c_\chi x)^2<2x^2-1$; since $2-c_\chi^2=1+s_\chi^2$ this
+is $x^2+\tau x-1>0$ with
+\[
+\tau=\tau(\chi)=\frac{\sigma_\chi}{1+s_\chi^2}=\frac{2\sin\chi}{3-\cos\chi},
+\qquad\text{that is}\qquad
+q<q_{\max}(\chi)=\Big(\frac{\tau+\sqrt{\tau^2+4}}2\Big)^2 .
+\]
+$q_{\max}(\pi/2)=(11+2\sqrt{10})/9$, the bound of Remark~\ref{sp:Wrem}(2), and
+$q_{\max}$ decreases to $1$ as $\chi\to\pi$. For $c>0$ let $c\in\mathcal
+A_\chi$ if some admissible triple has $q^c+h^{-c}>2$, and
+$c_0(\chi)=\inf\mathcal A_\chi$.
+
+\begin{lemma}\label{sp:c0}
+(1) $c\in\mathcal A_\chi$ if and only if there is $q\in(1,q_{\max}(\chi))$
+with $q^c+(3-2/q)^{-c}>2$. (2) $\mathcal A_\chi=(c_0(\chi),\infty)$ and
+$c_0(\chi)<\infty$. (3) $c_0(\chi)<1$ if and only if
+$\chi<\chi_+=2\arctan(\sqrt3+\sqrt{10}/2)$, that is, if and only if the acute
+diagonal angle $\pi-\chi$ exceeds
+\[
+\epsilon_0=2\arctan\big(2\sqrt3-\sqrt{10}\big).
+\]
+(4) $c_0(\pi/2)<1/20$.
+\end{lemma}
+
+\begin{proof}
+(1) If $(q,h,\delta_0)$ is admissible, $q<q_{\max}$ and $h>2-\delta_0>3-2/q$.
+Conversely, for $q\in(1,q_{\max})$ take $\delta_0$ just below $2/q-1$ (above
+$(s_\chi-c_\chi x)^2$) and $h$ just above $2-\delta_0$, hence just above
+$3-2/q>1$. (2) For fixed $(q,h)$, $c\mapsto q^c+h^{-c}-2$ is convex, vanishes at
+$0$ and tends to infinity, so the set where it is positive is an open ray; a
+union of open rays is an open ray, and it is non-empty because admissible
+triples exist ($q_{\max}>1$). (3) At $c=1$, $q+q/(3q-2)>2$ means
+$(3q-4)(q-1)>0$, that is $q>4/3$. So $1\in\mathcal A_\chi$ if and only if
+$q_{\max}(\chi)>4/3$, that is $x=\sqrt3/2$ satisfies $x^2+\tau x-1>0$, that is
+$\tau>\sqrt3/6$. The derivative of $\tau$ has the sign of $3\cos\chi-1<0$, so
+$\tau$ decreases on $[\pi/2,\pi)$. With $t=\tan\frac\chi2\ge1$,
+$\tau=2t/(1+2t^2)$, and $\tau=\sqrt3/6$ is $2\sqrt3t^2-12t+\sqrt3=0$, whose
+root above $1$ is $t=\sqrt3+\sqrt{10}/2$. Finally
+$\pi-\chi_+=2\arctan\big(1/(\sqrt3+\sqrt{10}/2)\big)$ and
+$(\sqrt3+\sqrt{10}/2)(\sqrt3-\sqrt{10}/2)=\frac12$. (4) The triple
+$(48/25,1961/1000,1/25)$ and Lemma~\ref{sp:phi20}, with (2).
+\end{proof}
+
+Numerically $2\sqrt3-\sqrt{10}>0.3018$, and $\epsilon_0$ lies between
+$33.57$ and $33.61$ degrees (certified, Section~\ref{sp:data}).
+
+\begin{theorem}[rectangles on monotone spirals]\label{sp:MR}
+Let $\pi/2\le\chi<\pi$ and suppose that $\int^\infty g^c\,d\theta=\infty$ for
+some $c>c_0(\chi)$. Then for every $\Theta$ there are four pairwise distinct
+parameters $\ge\Theta$ whose points satisfy \eqref{sp:RECT}: the spiral has
+inscribed rectangles with diagonal angle $\chi$ in every neighbourhood of its
+centre. This holds more generally whenever, for some admissible
+$(q,h,\delta_0)$, $\Lambda_q(\theta)\ge\Lambda^-_h(\theta)+\frac{19\pi}4+\frac\chi2$
+for arbitrarily large $\theta$. In particular, if
+$\int^\infty g\,d\theta=\infty$, the spiral has inscribed rectangles of every
+shape whose acute diagonal angle exceeds $\epsilon_0$, that is, whose sides
+are in a ratio greater than $2\sqrt3-\sqrt{10}$, in every neighbourhood of its
+centre.
+\end{theorem}
+
+\begin{proof}
+Fix an admissible $(q,h,\delta_0)$ with $q^c+h^{-c}>2$ (Lemma~\ref{sp:c0}).
+Given $\Theta\ge\theta_0$, choose $\Theta_1$ with $g(\theta_0)\ge hg(\Theta_1)$
+and $hg(\Theta_1)\le g(\Theta+\frac\chi2)$. For $\theta\ge\Theta_1$ let $u$
+be the last point with $g(u)\ge hg(\theta)$; then $u\ge\Theta+\frac\chi2$,
+since otherwise $g(\Theta+\frac\chi2)<hg(\theta)\le hg(\Theta_1)$. By
+Lemma~\ref{sp:Vlem} with $C=\frac{19\pi}4+\frac\chi2$ there is
+$\theta\ge\Theta_1$ with $L:=\Lambda_q(\theta)\ge\Lambda^-_h(\theta)+C=
+(\theta-u)+C$. So (W1), (W2) hold, and Proposition~\ref{sp:WR} gives the
+rectangle, with parameters $\ge u-\frac\chi2\ge\Theta$. The last sentence is
+the case $c=1$ of Lemma~\ref{sp:c0}(3).
+\end{proof}
+
+\begin{corollary}\label{sp:M20}
+Theorem~\ref{sp:M} holds for every $c\ge1/20$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{sp:MR} with $\chi=\pi/2$ and Lemma~\ref{sp:c0}(4).
+\end{proof}
+
+\begin{remark}[thinner rectangles]\label{sp:Rthin}
+For every $\chi\in[\pi/2,\pi)$, $c_0(\chi)$ is finite, so
+Theorem~\ref{sp:MR} gives rectangles of every shape near the centre of every
+monotone spiral with $\int^\infty g^c\,d\theta=\infty$ for some large enough
+$c$; for instance $c_0(2\pi/3)<1$, $c_0(4\pi/5)<1$ and $c_0(7\pi/8)<9/4$ are
+certified in Section~\ref{sp:data}. For acute diagonal angles $\epsilon\le
+\epsilon_0$ the conditions (P1)--(P3) and $q+1/h>2$ are incompatible, so this
+proof does not give such rectangles from a divergent area integral alone; this
+is a statement about the method. We do not know whether every monotone
+spiral with $\int^\infty g\,d\theta=\infty$ has inscribed rectangles of every
+shape near its centre, and we do not know whether $c_0(\chi)$ tends to
+infinity as $\chi\to\pi$, as a first-order computation suggests.
+\end{remark}
+
+\paragraph{Thin rectangles on flat spirals.} For $Q>1$ the forward $Q$-time
+$\Lambda_Q$ is defined above.
+
+\begin{theorem}[Rectangles of every shape on flat spirals]\label{sp:TR}
+Let $g$ be strictly decreasing, $\pi/2\le\chi<\pi$,
+\[
+Q=Q_\chi=\cot^2\tfrac\chi4=\Big(\frac{1+c_\chi}{s_\chi}\Big)^2,
+\]
+and suppose that $\Lambda_Q(\theta)\to\infty$. Then for every
+$\Theta\ge\theta_0+\frac\chi2$ there are infinitely many integers $a\ge1$ for
+which the spiral has a rectangle with diagonal angle $\chi$ as in
+Theorem~\ref{sp:HR} with $b=a+1$ and all four parameters greater than
+$\Theta-\frac\chi2$. In particular the spirals $g=1/\theta$,
+$g=1/\log\theta$ and $g=e^{-\sqrt\theta}$, for which $\Lambda_Q\to\infty$ for
+every $Q>1$, have inscribed rectangles of every shape in every neighbourhood
+of their centres.
+\end{theorem}
+
+\begin{proof}
+Put $b=a+1$ and $W_b=2\pi b+\frac\chi2-\frac\pi2\ge\frac\pi2$.
+
+\emph{No cliffs where $\Lambda_Q>W_b$.} If $\Lambda_Q(v)>W_b$ then
+$g(v+W_b)>g(v)/Q$ and $r(v+\frac\pi2)\ge r(v+W_b)>r(v)/\sqrt Q$, so, as
+$s_\chi\sqrt Q-c_\chi=1$, $0\le s_\chi r(v)-c_\chi
+r(v+\frac\pi2)<r(v)(s_\chi-c_\chi/\sqrt Q)=r(v)/\sqrt Q$, and $(s_\chi
+r(v)-c_\chi r(v+\frac\pi2))^2<g(v)/Q<g(v+W_b)$: $v\notin\mathbf K^\chi_b$.
+
+\emph{$\mathbf S^\chi_{a,b}$ is unbounded.} $B_S-A_S=\frac{3\pi}4+\frac\chi2>0$.
+The first part of Lemma~\ref{sp:noS} uses only that $g$ is continuous and
+non-increasing; and $\Lambda_Q\to\infty$ excludes exponential decay (if
+$\Lambda_Q\ge M$ beyond $\theta_1$, then $g(\theta_1+kM)\ge Q^{-k}g(\theta_1)$,
+and $M$ is arbitrary). So, as in Lemma~\ref{sp:noS}, $\mathbf
+S^\chi_{a,b}$ is unbounded.
+
+\emph{Points of $\mathbf F^\chi_{a,b}$.} Let $A=A_F(a)$, $B=B_F(a+1)=A+\kappa$
+with $\kappa=\frac{5\pi}2+\frac\chi2$, and
+$\mathrm{Bal}_a(t)=\int_{t-A}^tg-\int_t^{t+B}g$. As in
+Lemma~\ref{sp:Fexists}: (i) there are infinitely many $a$ with
+$\mathrm{Bal}_a(\Theta+A)>0$, because $\mathrm{Bal}_a(\Theta+A)=2G(A)-G(2A+\kappa)$
+with $G(x)=\int_\Theta^{\Theta+x}g$, and
+$2A_F(a)+\kappa=4\pi a+2\pi-\frac\chi2\le A_F(2a+2)$, so the doubling
+argument of that lemma applies; (ii) if $\mathrm{Bal}_a(t)>0$ there is $f>t$ in
+$\mathbf F^\chi_{a,a+1}$.
+
+\emph{The window.} Take $a$ from (i) with $\Lambda_Q(\Theta)<W_b$ and so large
+that $A^2(Q-1)>2\kappa QW_b$ (the left side is quadratic in $a$, the right
+side linear). Let $p=\sup\{\theta\ge\Theta:\Lambda_Q(\theta)\le W_b\}$; by
+continuity of $\Lambda_Q$, $\Lambda_Q(p)=W_b$ and $\Lambda_Q>W_b$ on
+$(p,\infty)$, where there is no cliff. We claim that some
+$t\ge\max(p,\Theta+A)$ has $\mathrm{Bal}_a(t)>0$. If $p\le\Theta+A$ take
+$t=\Theta+A$. Otherwise let $p_1=p+W_b$, so $g(p)=Qg(p_1)$, and $\mu=-dg$.
+For $t\in[p,p_1]$, as in the proof of Theorem~\ref{sp:T},
+$\mathrm{Bal}_a(t)\ge\int w_t\,d\mu-\kappa g(p)$ with
+$w_t(x)=\max(0,A-|x-t|)$, and $\int_p^{p_1}w_t(x)\,dt\ge A^2/2$ for
+$x\in[p,p_1]$ because $p_1-p=W_b>A$. Integrating over $t$, some
+$t\in[p,p_1]$ has $\int w_t\,d\mu\ge A^2(Q-1)g(p_1)/(2W_b)$, and then
+$\mathrm{Bal}_a(t)\ge g(p_1)\big(A^2(Q-1)/(2W_b)-\kappa Q\big)>0$.
+
+By (ii) there is $f>t$ in $\mathbf F^\chi_{a,b}$, and there is $s\in\mathbf
+S^\chi_{a,b}$ with $s\ge f+\frac\pi2$. The interval $[f,s-\frac\pi2]$ lies in
+$(p,\infty)$ and has no cliff, and $J$ starts at
+$f-A_F-\frac\chi2>t-A-\frac\chi2\ge\Theta-\frac\chi2$. Theorem~\ref{sp:HR}
+applies. For the examples: $\Lambda_Q(\theta)$ equals $(Q-1)\theta$,
+$\theta^Q-\theta$ and $2\sqrt\theta\log Q+(\log Q)^2$ respectively.
+\end{proof}
+
+For squares, $Q_{\pi/2}=\cot^2\frac\pi8=3+2\sqrt2$. Since $\Lambda_Q$
+increases with $Q$, the hypothesis $\Lambda_{3+2\sqrt2}\to\infty$ is weaker
+than the hypothesis $\Lambda_2\to\infty$ of Theorem~\ref{sp:T}, so
+Theorem~\ref{sp:TR} with $\chi=\pi/2$ contains Theorem~\ref{sp:T} (both give
+infinitely many $a$; the bound $a\ge7$ of Theorem~\ref{sp:T} is then
+immaterial). The gain comes from the cliff estimate: in the proof of
+Theorem~\ref{sp:T}, Lemma~\ref{sp:cliff} discards the term
+$r(v+\frac\pi2)$. As $\chi\to\pi$, $Q_\chi\to1$. Theorem~\ref{sp:TR} is proved
+for strictly decreasing $g$ only (continuity of $\Lambda_Q$ is used), like
+Theorem~\ref{sp:T}; Theorems~\ref{sp:M} and~\ref{sp:MR} and the window
+criteria hold for non-increasing $g$ with \eqref{sp:INJ}.
+
+\begin{remark}[the other chirality]\label{sp:Rchir}
+On a chord $P_0P_2$ of one turn there are two rectangles of a given shape with
+this diagonal, mirror images of each other in the perpendicular bisector of
+the chord; in the labelling of Lemma~\ref{sp:Rlem} their diagonal angles are
+$\chi$ and $\pi-\chi$. Theorem~\ref{sp:HR} treats the family with
+$\chi\ge\pi/2$, in which the inner corner $P_1$ lies behind the chord along
+the spiral ($\epsilon_{\rm in}\le0$). For $\chi<\pi/2$ the same formulas hold,
+but on a flat stretch the inner corner moves forward while the level it needs
+goes down, the lag on the top side exceeds the least lag on the right side,
+and one point can no longer serve both sides as in
+Proposition~\ref{sp:WR}. A window criterion for this family would need an
+additional hypothesis on $g$; we have not written one. Since every rectangle
+has both diagonal angles $\chi$ and $\pi-\chi$, nothing is lost for the
+existence of rectangles of a given shape; the two families are different
+sets of rectangles on the spiral.
+\end{remark}
+
+\subsection{What Theorem M does not cover, and what it means}
+
+\begin{remark}\label{sp:Mnot}
+\emph{Not covered.} (1) Monotone spirals with
+$\int^\infty g^{1/20}\,d\theta<\infty$ for which the time
+$\Lambda_{3+2\sqrt2}$ of Theorem~\ref{sp:TR} does not tend to infinity (in
+particular the halving length $\Lambda_2\le\Lambda_{3+2\sqrt2}$ does not), or
+which are not strictly decreasing, and which do not satisfy the criterion
+stated after the proof of Theorem~\ref{sp:M} (or its form with the constants
+of Corollary~\ref{sp:M20}, stated in Theorem~\ref{sp:MR}). Logarithmic spirals are among them, and there the answer depends on
+the pitch: those with $\kappa\ge1/4$ have no square at all
+(\cite[the corollary on logarithmic spirals of pitch at least~$1/4$]{pL}, computer-assisted; for $\kappa\ge1$
+\cite[the proposition on logarithmic spirals of pitch at least~$1$]{pL}), and those of a resonant pitch have squares near
+their centre (\cite[the subsection ``Resonant pitches]{pL}: a square on $\mathcal S_\kappa$ is
+mapped to squares at every scale by the similarities of $\mathcal S_\kappa$).
+So the conclusion ``squares near the centre'' is false for some spirals of
+this class and true for others. (2) Spirals whose radius is not monotone,
+coils that are not polar graphs, and arcs that are not smooth away from one
+point. Section~\ref{sp:strands} gives squares near the centre for polar
+graphs whose radius oscillates by a small factor (Theorem~\ref{sp:Mstar}) and
+for coils whose turns converge in shape (Corollary~\ref{sp:F3}); for arcs that
+are $C^1$ off the point and coil about centres they do not reach, the
+conclusion can fail \cite{pH}.
+
+\emph{Meaning.} By the theorem of Asano and Ike quoted in
+Section~\ref{sp:intro}, a Jordan curve without an inscribed square must have
+a point at which no sub-arc through it is Liouville regular. Suppose a Jordan
+curve $J$ contains a sub-arc $\Gamma$ ending at $x$ which is, up to a
+similarity, the monotone spiral of some $g$ of class $C^1$, strictly
+decreasing to $0$, with centre $x$, and suppose $\Gamma$ is not Liouville
+regular. Then $\int g=\infty$ by the equivalence quoted in
+Section~\ref{sp:intro}, and Theorem~\ref{sp:M} gives inscribed squares
+of $J$ in every neighbourhood of $x$, with all four corners on $\Gamma$. So
+squares appear near every non-regular point that is the centre of a monotone
+spiral arc of this kind. Theorem~\ref{sp:M} is a statement about the spiral
+arc $\Gamma$ itself: it uses nothing about the rest of $J$, and it says
+nothing about non-regular points of other kinds, nor about a point $x$ that
+is non-regular for $J$ while the spiral arc ending at it is regular (there
+Theorem~\ref{sp:M} still applies if $\int g^c=\infty$ for some $c\ge1/20$,
+and Theorem~\ref{sp:T} if $\Lambda_2\to\infty$). The squares it provides do
+not detect regularity either: by the case $c<1$ they exist on many regular
+spirals, for instance on $r=\theta^{-\alpha}$ for $\frac12<\alpha\le10$
+($\int^\infty\theta^{-2\alpha c}d\theta=\infty$ for $c=1/20$, as
+$2\alpha c\le1$).
+\end{remark}
+
+\subsection{Bands of pitch and points with two spiral arms}
+
+\begin{proposition}[a band is regular]\label{sp:band}
+Let $g$ be positive and non-increasing with $g\to0$. If there are $W>0$ and
+$q<1$ with $g(\theta+W)\le q\,g(\theta)$ for all large $\theta$ (the pitch
+averaged over the window $W$ stays above $-\log q/(2W)$), then
+$\int^\infty g^c\,d\theta<\infty$ for every $c>0$. Consequently, if
+$\int^\infty g\,d\theta=\infty$, then $\limsup g(\theta+W)/g(\theta)=1$ for
+every $W>0$: the pitch averaged over any window has lower limit $0$. If $g$
+is moreover continuous with $g(\theta+2\pi)<g(\theta)$, the monotone spiral of
+$g$, with its centre, is Liouville regular.
+\end{proposition}
+
+\begin{proof}
+For large $T$, $g\le q^k\max_{[T,T+W]}g$ on $[T+kW,T+(k+1)W]$, so
+\[
+\int_T^\infty g^c\,d\theta\le W\Big(\max_{[T,T+W]}g\Big)^c\sum_{k\ge0}q^{kc}<\infty.
+\]
+The ratio is at most $1$, so the contrapositive gives upper limit $1$. Regularity follows
+from $\int g<\infty$ as in the proof of Theorem~\ref{sp:twoarms}.
+\end{proof}
+
+So a monotone spiral whose averaged pitch stays for ever in a band
+$[\kappa_1,\kappa_2]$ with $\kappa_1>0$ has a regular centre; at a non-regular
+centre the averaged pitch comes arbitrarily close to $0$ again and again, and
+Theorem~\ref{sp:M} finds its squares at the flat stretches
+(Lemma~\ref{sp:Vlem}), with no reference to resonances.
+
+A point $x$ of a Jordan curve $J$ is called \emph{bad} if no sub-arc of $J$
+containing $x$ in its relative interior is Liouville regular; by the theorem
+of Asano and Ike quoted in Section~\ref{sp:intro}, a Jordan curve without an
+inscribed square has a bad point. The next theorem does not use that theorem.
+
+\begin{theorem}\label{sp:twoarms}
+Let $x$ be a point of a Jordan curve $J$ such that near $x$ the curve is the
+union of $x$ and two arms, each of which is, after a rotation about $x$ and
+possibly a reflection in a line through $x$, a monotone spiral about $x$:
+$r^2=g_i(\theta)$ with $g_i$ positive, continuous, non-increasing, $g_i\to0$
+and $g_i(\theta+2\pi)<g_i(\theta)$. Then either one of the arms contains the
+four corners of a square in every neighbourhood of $x$, or $x$ is not a bad
+point of $J$.
+\end{theorem}
+
+\begin{proof}
+If $\int^\infty g_i\,d\theta=\infty$ for one arm, Theorem~\ref{sp:M} with $c=1$
+gives the squares; this is a statement about the arm and holds for every
+curve that contains it. Otherwise both integrals converge, and each arm with
+$x$ has finite $2$-variation: the computation in the proof of
+\cite[the proposition on monotone spirals]{nVariation}, part~(1), uses only
+that $r$ is continuous and non-increasing (a turn has length at most
+$2\pi r_k+r_k-r_{k+1}$: for each step of an inscribed polygon,
+$|\Delta z|\le|\Delta r|+r_k\,|\Delta\theta|$, as both radii are at most $r_k$;
+summing, the length of the turn is at most the total variation $r_k-r_{k+1}$
+of $r$ plus $2\pi r_k$), and $\sum_kr_k^2\le r_0^2+\frac1{2\pi}\int g$. Two
+arcs of finite $2$-variation joined at $x$ have finite $2$-variation, and
+\cite[the main theorem, on arcs of finite $2$-variation]{nVariation} makes the
+arc through $x$ Liouville regular. So $x$ is not bad.
+\end{proof}
+
+\begin{remark}[what this excludes]\label{sp:twoarmsrem}
+If $J$ has no inscribed square, then no sub-arc of $J$ is a monotone spiral
+with $\int^\infty g\,d\theta=\infty$ (more generally, with
+$\int^\infty g^c\,d\theta=\infty$ for some $c\ge1/20$), by
+Theorem~\ref{sp:M}, and no bad point of $J$ has two monotone spiral arms, by
+Theorem~\ref{sp:twoarms}. A bad point can have one monotone spiral arm, with
+convergent integral: that arm with $x$ is Liouville regular, and $x$ can
+still be bad because of the other arm.
+\end{remark}
+

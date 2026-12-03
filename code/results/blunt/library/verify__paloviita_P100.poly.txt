@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon verify__paloviita_P100.poly: 13 corners
+rho in [300.881591797, 300.884600613] PROVED
+G = g_mid in [1.242274189, 1.243517730] (certified by gapmid / refined)   G/rho <= 0.004133
+corners with interior angle < 48.19 deg (tip pairs sharp): []
+levels: N = 68: certified graph loop; also with arc < L/2; c = 1.242274 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 68): height: d >= 118.402703 (exact lower bound), F >= 59.201351 (exact lower bound), forward arc length in [0.0152, 0.3175] L (float)
+graph loop with forward arc < L/2 on every cell (N = 68): height: d >= 118.402703 (exact lower bound), F >= 59.201351 (exact lower bound), forward arc length in [0.0152, 0.3175] L (float)
+QUESTION B: certified c = 1.242274189 (N = 68; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 0.999000
+  loop: height: d >= 118.402703 (exact lower bound), F >= 59.201351 (exact lower bound), forward arc length in [0.0152, 0.3175] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 1.242274189  (min(sqrt2 rho_lo, G_lo) = 1.242274189)   (S = 31.469394030 known)
+ROW	verify__paloviita_P100.poly	13	300.881591797	1.242274189	1.243517730	CERTIFIED GRAPH LOOP	c>=0.99G	1.242274189	1.242274189	68	48.1s

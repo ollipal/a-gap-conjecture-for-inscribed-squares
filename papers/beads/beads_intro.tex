@@ -1,0 +1,84 @@
+\section{Introduction}\label{sp:Bintro}
+
+A Jordan curve in the plane \emph{inscribes} a square if four of its points
+are the corners of a square. Whether every Jordan curve does is Toeplitz's
+question \cite{toeplitz}; see \cite{matschke-survey} for a survey.
+
+\paragraph{Known before.} Asano and Ike \cite{ai-rect} introduced a class of
+Jordan curves, called \emph{Liouville regular} in \cite{ai-liouville}, and
+proved that every Liouville regular Jordan curve inscribes a rectangle of
+every similarity class \cite[Theorem~1.3]{ai-rect}; in particular every
+rectifiable Jordan curve does \cite[Corollary~1.4]{ai-rect}. A Jordan curve that is a
+finite union of Liouville regular Jordan arcs inscribes a rectangle of every
+similarity class \cite[Corollary~2.8]{ai-liouville}. So if a Jordan curve $J$
+has no inscribed square, then it has a point $x$ such that no sub-arc of $J$
+containing $x$ in its relative interior is Liouville regular: otherwise
+finitely many regular sub-arcs cover $J$ by compactness, and $J$, cut at
+finitely many points into sub-arcs of these, is a finite union of regular
+arcs (sub-arcs of regular arcs are regular
+\cite[Lemma~2.2]{ai-liouville}). These results are preprints, and we do not
+reprove them. The model of such a point is the centre of a spiral. The
+companion paper \cite{pF} proves that a monotone spiral that is not
+Liouville regular, with a radius of class $C^1$ and strictly decreasing, has
+inscribed squares in every neighbourhood of its centre
+\cite[Theorem~M]{pF}. This paper asks whether the same holds near every
+non-regular point.
+
+\paragraph{Added here.} A non-regular arc without squares
+(Section~\ref{sp:beads}). A
+string of beads converging to a point $x$; bead $n$ is a double coil of
+$10^{6n}$ turns about a centre at distance $200\cdot10^{-3n}$ from $x$,
+converging to a circle and closed by a hairpin. The arc is a Jordan arc,
+$C^1$ off $x$, piecewise real analytic and not Liouville regular, and the
+part from some bead on to $x$ has no inscribed square
+(Theorem~\ref{sp:Bd}). The proof reduces a square to one bead, excludes the
+outer part of a bead by a computation in interval arithmetic, and the thin
+part by exact identities. The bead
+number from which on there are no squares is not explicit
+(Remark~\ref{sp:Bn0}).
+
+The same holds for rectangles of nearly square shape: from some bead on, the
+arc contains no four corners of a rectangle whose diagonals meet at an angle
+$\phi$ with $|\phi-\frac\pi2|\le0.55$ (Theorem~\ref{sp:BR},
+Section~\ref{sp:Brect}). The proof follows the square case; its outer zone
+is a computation in interval arithmetic with $\phi$ as a third variable. For shapes further from the square, down to
+$\phi=\pi/8$, only a statement about one bead is proved
+(Proposition~\ref{sp:Bronebead}, Remark~\ref{sp:Brother}). A closed curve
+that continues the arc through $x$ along the line on which the beads are
+strung has, given the theorem of Asano and Ike for rectifiable curves, an
+inscribed square, and that square is not near $x$
+(Remark~\ref{sp:Bclose}).
+
+Section~\ref{sp:Bcoil} asks which coils converging to a circle carry squares
+near the circle. The \emph{height} of a point is the square of its distance
+from the centre of the circle minus the square of the radius. Theorem~\ref{sp:BE} and its corollaries give squares arbitrarily near the
+circle when the derivative of the height along the coil decays at most
+geometrically from one strand to the next, and for heights $\exp(-p^s)$,
+$s>1$, in the polar angle $p$; Theorem~\ref{sp:BT} excludes squares, and
+rectangles of a given shape, near the circle when the next strand lies below
+the drop of the height along a side of the rectangle; its hypotheses are
+checked for a list of laws (Corollary~\ref{sp:BTlaws}). Between the two
+nothing is proved.
+
+\paragraph{Computation.} Theorems~\ref{sp:Bd} and~\ref{sp:BR} are
+computer-assisted: each depends on one certified computation in interval
+arithmetic (Lemmas~\ref{sp:Bouter} and~\ref{sp:Brouter}), and
+Theorem~\ref{sp:BR} also on certified hypotheses of
+Proposition~\ref{sp:Bone}; the instances of Theorems~\ref{sp:BE}
+and~\ref{sp:BT} for given laws are certified in the same way.
+Section~\ref{sp:data-beads} describes the programs, their validation and
+which computations were done twice independently.
+
+\paragraph{What it means.} Non-regularity alone does not force squares near
+a point. Theorem~\ref{sp:Bd} is not a
+counterexample to the inscribed square problem: it concerns an arc, not a
+closed curve (Remarks~\ref{sp:Bmean} and~\ref{sp:Bclose}). The open problems are in
+Section~\ref{sp:Bopen}.
+
+\paragraph{Conventions.} Statements of other papers are cited by their
+numbers in the arXiv versions named in the references, statements of papers
+of this collection by their names. A \emph{square}, and a rectangle, always
+has four distinct corners. Numbers called \emph{certified} are enclosures proved by interval
+arithmetic in the programs named in Section~\ref{sp:data-beads}. Some
+statements are also formalised in Lean~4 with Mathlib (files in
+\file{code/lean/Gap/} of the repository); where this is so it is said.

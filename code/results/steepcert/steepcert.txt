@@ -1,0 +1,26 @@
+steepcert: squares on symmetric double coils with pitch >= 1/lambda (interval arithmetic)
+== validation (every line must say ok) ==
+  exp(1)                             [2.71828182845902644e0, 2.71828182845906197e0] contains 2.7182818284590451e0: ok
+  ln(2)                              [6.93147180559775977e-1, 6.93147180560114595e-1] contains 6.9314718055994529e-1: ok
+  sin(1)                             [8.41470984807893396e-1, 8.41470984807899502e-1] contains 8.4147098480789650e-1: ok
+  cos(1)                             [5.40302305868137989e-1, 5.40302305868141541e-1] contains 5.4030230586813977e-1: ok
+  sin(3)                             [1.41120008059853586e-1, 1.41120008059881313e-1] contains 1.4112000805986721e-1: ok
+  cos(3)                             [-9.89992496600465954e-1, -9.89992496600424210e-1] contains -9.8999249660044542e-1: ok
+  PI_LO < pi < 3.1415927 and HALFPI_LO < pi/2 < 1.5707964: ok
+  pair routine on the double log spiral kappa = 1/2: lambda 2.01 -> Holds, lambda 1.99 -> Fails: ok
+  same pair, wrong chirality, lambda 2.01 -> Fails (expected Fails): ok
+  known answer lambda = 6/5 on [-9,9]^2, both chiralities: 1736 boxes discarded, 0 undecided: ok
+  negative control: box around O1 = (0.58, -1.26), chirality -1, lambda = 9/2 discarded: false (expected false): ok
+validation PASSED
+== PART A (certified): lambda = 4, O in [-9,9]^2, both chiralities ==
+  chirality +1: 3964 boxes discarded, 0 UNDECIDED, smallest box side 1.758e-2
+  chirality -1: 3964 boxes discarded, 0 UNDECIDED, smallest box side 1.758e-2
+  RESULT (CERT): for lambda = 4, every O in [-9,9]^2 and both chiralities: some pair of corners of the square (+-1,+-1) fails its pair condition.
+== margin (certified in the same way; not used in the note beyond the remark in 3.4) ==
+  lambda = 4.25: 16136 boxes discarded, 0 undecided  (CERT: no square)
+  lambda = 4.3: 26072 boxes discarded, 0 undecided  (CERT: no square)
+== PART B (certified): O1 = (29/50, -63/50) as binary64 numbers (5.8e-1, -1.26e0), chirality -1, lambda = 9/2 ==
+  corners 1 (outer, |.|^2 in [7.604000000, 7.604000000]) and 0 (inner, |.|^2 in [5.284000000, 5.284000000]): pair condition Holds
+  corners 0 (outer, |.|^2 in [5.284000000, 5.284000000]) and 2 (inner, |.|^2 in [2.564000000, 2.564000000]): pair condition Holds
+  corners 2 (outer, |.|^2 in [2.564000000, 2.564000000]) and 3 (inner, |.|^2 in [0.244000000, 0.244000000]): pair condition Holds
+  RESULT (CERT): the four corners have pairwise distinct radii and the three consecutive pair conditions hold for lambda = 9/2.

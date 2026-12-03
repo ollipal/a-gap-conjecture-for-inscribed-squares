@@ -1,0 +1,26 @@
+VALIDATION (coilline)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+  V2 passed: branch and bound on the window pa in [-0.5, 0], pb in [-0.2, 0.3] ends with 1586 UNDECIDED boxes, one of which meets the certified square (31576 discarded by (G), 6 by (D))
+  V3: FLOAT search on the control (k = 1/2), pa in [-3.846, 4.465], strands up to p = 7.979:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.4141787915), b = A(-1.0395747755), Q1 = B(1.5249913905), Q2 = B(8.3821733259); box radius <= 4.2e-12; heights x = 2.154376e0, 1.722043e0, 4.323329e-1, 4.477452e-15
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.4079993520), b = A(-1.0341646659), Q1 = B(1.5321592168), Q2 = A(5.2460830565); box radius <= 3.8e-12; heights x = 2.146009e0, 1.716753e0, 4.303132e-1, 1.056819e-3
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-0.2421817279), b = A(0.0405783655), Q1 = B(2.7985733248), Q2 = A(6.3296708425); box radius <= 4.6e-12; heights x = 1.129062e0, 9.799139e-1, 1.491552e-1, 7.346311e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.4141787915), b = B(1.5249913905), Q1 = A(-1.0395747755), Q2 = B(8.3821733259); box radius <= 4.5e-12; heights x = 2.154376e0, 4.323329e-1, 1.722043e0, 4.477452e-15
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.4079993520), b = B(1.5321592168), Q1 = A(-1.0341646659), Q2 = A(5.2460830565); box radius <= 4.1e-12; heights x = 2.146009e0, 4.303132e-1, 1.716753e0, 1.056819e-3
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-0.2421817279), b = B(2.7985733248), Q1 = A(0.0405783655), Q2 = A(6.3296708425); box radius <= 6.4e-12; heights x = 1.129062e0, 1.491552e-1, 9.799139e-1, 7.346311e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-1.4079993520), b = A(5.2460830565), Q1 = A(-1.0341646659), Q2 = B(1.5321592168); box radius <= 3.5e-12; heights x = 2.146009e0, 1.056819e-3, 1.716753e0, 4.303132e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-0.2421817279), b = A(6.3296708425), Q1 = A(0.0405783655), Q2 = B(2.7985733248); box radius <= 4.8e-12; heights x = 1.129062e0, 7.346311e-6, 9.799139e-1, 1.491552e-1
+    15 float candidates; 8 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.8460; 3 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  V3 passed: the search finds the refereed control square; every certified description survives the box tests
+  V4: exclusion for k = 4 on pa in [-0.816, 1.097], explicit arms up to 3.002, F = [0, 3.9260e-8] (refereed: all discarded, 0 undecided)
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 29830, by (D) 452, outside pb >= pa 188, UNDECIDED 0, max depth 30
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 919, by (D) 428, outside pb >= pa 188, UNDECIDED 0, max depth 19
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1711, by (D) 568, outside pb >= pa 188, UNDECIDED 0, max depth 20
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 61, by (D) 0, outside pb >= pa 8, UNDECIDED 0, max depth 6
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1342, by (D) 0, outside pb >= pa 2, UNDECIDED 0, max depth 19
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 453, by (D) 0, outside pb >= pa 99, UNDECIDED 0, max depth 15
+  V4 passed: 0 undecided
+  V5 passed: (G) and (D) discard boxes away from all squares; (D) refuses next to the thin annulus
+VALIDATION PASSED

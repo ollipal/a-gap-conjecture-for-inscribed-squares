@@ -1,0 +1,52 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+# P100: S0 31.469394 (exact), G0~1.243619 (float, unconfirmed); hair width 0.001 G0
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 0.05 G0 -> S 31.382426 edges [3, 9, 12, 14] (3 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 0.1 G0 -> S 31.295454 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 0.2 G0 -> S 31.121521 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 0.4 G0 -> S 30.773675 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 0.8 G0 -> S 30.078012 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 1.6 G0 -> S 28.686976 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 3.2 G0 -> S 25.905955 edges [3, 9, 12, 14] (5 squares)
+  step 0 corner 0 edge 1 lambda -1.4200 reach 7.629: L 6.4 G0 -> S 20.649567 edges [4, 8, 12, 14] (5 squares)
+  step 0 corner 0 L 12.8: NOT SIMPLE
+  step 0 corner 1 edge 5: lambda 1.4145 (float) not shrinking
+  step 0 corner 2 edge 8: lambda 1.4022 (float) not shrinking
+  step 0 corner 3 edge 10: lambda 1.4074 (float) not shrinking
+STEP 0: c0L6.4: n 17 S 20.649567 (exact) S/G0~16.6044 (G0 float) squares 5
+    side 20.649567 edges [4, 8, 12, 14]
+    side 0.071387 edges [0, 0, 4, 1]
+    side 0.071382 edges [0, 0, 2, 1]
+    side 0.001244 edges [1, 1, 2, 4]
+  step 1 corner 0 edge 4: lambda 1.4125 (float) not shrinking
+  step 1 corner 1 edge 8: lambda 1.4098 (float) not shrinking
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 0.05 G0 -> S 20.650285 edges [4, 9, 13, 18] (7 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 0.1 G0 -> S 20.650285 edges [4, 9, 13, 18] (7 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 0.2 G0 -> S 20.650285 edges [4, 9, 13, 18] (7 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 0.4 G0 -> S 20.650285 edges [4, 9, 13, 18] (7 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 0.8 G0 -> S 20.650285 edges [4, 9, 13, 18] (9 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 1.6 G0 -> S 20.650285 edges [4, 9, 13, 18] (9 squares)
+  step 1 corner 2 edge 12 lambda -1.4006 reach 0.000: L 3.2 G0 -> S 20.650285 edges [4, 9, 13, 18] (7 squares)
+  step 1 corner 2 L 6.4: NOT SIMPLE
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 0.05 G0 -> S 20.650289 edges [4, 9, 12, 17] (7 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 0.1 G0 -> S 20.650289 edges [4, 9, 12, 17] (7 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 0.2 G0 -> S 20.650289 edges [4, 9, 12, 17] (7 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 0.4 G0 -> S 20.650289 edges [4, 9, 12, 17] (9 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 0.8 G0 -> S 20.650289 edges [4, 9, 12, 17] (7 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 1.6 G0 -> S 20.650289 edges [4, 9, 12, 17] (9 squares)
+  step 1 corner 3 edge 14 lambda -1.4038 reach 0.000: L 3.2 G0 -> S 20.650289 edges [4, 9, 12, 17] (7 squares)
+  step 1 corner 3 L 6.4: NOT SIMPLE
+step 1: no hair decreases S; stop

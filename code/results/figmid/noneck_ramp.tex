@@ -1,0 +1,40 @@
+% figure noneck_ramp written by figmid (code/rust/src/bin/figmid.rs); certified numbers in noneck_ramp.txt
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{2E8B57}\definecolor{pairC}{HTML}{D1342F}\definecolor{greyC}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[scale=2.2,line cap=round,line join=round]
+% the curve, first
+\draw[line width=1.1pt] (0.2938,-1.0297) -- (1.0000,-0.5000) -- (1.0523,-0.3509) -- (1.1128,-0.1801) -- (1.1332,0.0144) -- (1.1095,0.1939) -- (1.0462,0.3631) -- (1.0000,0.5000) -- (0.2938,1.0297) -- (-0.4696,0.9626) -- (-1.0000,0.3940) -- (-1.0000,-0.3940) -- (-0.4696,-0.9626) -- cycle;
+% largest disc (outline only) and its radius
+\draw[discC,line width=0.8pt] (0.0000,0.0000) circle (1.0000);
+\draw[discC,line width=0.6pt] (0.0000,0.0000) -- (0.9397,0.3420);
+% largest inscribed square
+\draw[squareC,line width=1.1pt] (0.7184,-0.7112) -- (0.7184,0.7112) -- (-0.7041,0.7112) -- (-0.7041,-0.7112) -- cycle;
+% pair that does not count
+\draw[greyC,dashed,line width=0.6pt] (0.6000,0.0000) circle (1.0000);
+\draw[greyC,line width=1.1pt] (0.6000,0.8000) -- (0.6000,-0.8000);
+% admissible pair realising g_mid
+\draw[pairC,dashed,line width=0.7pt] (0.3333,0.0000) circle (1.0000);
+\draw[pairC,line width=1.1pt] (0.3333,1.0000) -- (0.3333,-1.0000);
+% dots on top (radii given in pt, converted to picture units)
+\fill[discC] (0.0000,0.0000) circle (0.0208);
+\fill[greyC] (0.6000,0.8000) circle (0.0288) (0.6000,-0.8000) circle (0.0288); \fill[greyC] (0.6000,0.0000) circle (0.0192);
+\fill[pairC] (0.3333,1.0000) circle (0.0288) (0.3333,-1.0000) circle (0.0288); \fill[pairC] (0.3333,0.0000) circle (0.0208);
+% labels, in free space
+\node[pairC,font=\small,inner sep=0pt] at (0.4242,1.1575) {$a$};
+\node[pairC,font=\small,inner sep=0pt] at (0.3333,-1.1818) {$b$};
+\node[pairC,font=\small,inner sep=0pt] at (0.1711,-0.1245) {$m$};
+\node[greyC,font=\small,inner sep=0pt] at (0.4636,0.5638) {$a'$};
+\node[greyC,font=\small,inner sep=0pt] at (0.4636,-0.5638) {$b'$};
+\node[discC,font=\small,inner sep=0pt] at (0.4698,0.0187) {$\rho$};
+\node[squareC,font=\small,inner sep=0pt] at (0.0071,0.5203) {$S$};
+\node[anchor=north west,text width=8.80cm,font=\footnotesize,align=left] at (-1.0000,-1.4182) {%
+\tikz[baseline=-0.6ex]{\draw[line width=1.1pt] (0,0)--(0.45,0);} The curve (a polygon with 13 vertices). The body narrows to the right, so $a,b$ is the only vertical cross-section of width exactly $2\rho$.\\
+\tikz[baseline=-0.6ex]{\draw[discC,line width=0.8pt] (0,0)--(0.45,0);} The largest disc inside the curve (the incircle of the triangle the body is cut from), radius $\rho=1$ (exact).\\
+\tikz[baseline=-0.6ex]{\draw[pairC,line width=1.1pt] (0,0)--(0.45,0);\fill[pairC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a,b$ with midpoint $m$, at distance exactly $2\rho$. The arc from $a$ round the end to $b$ stays inside the dashed disc of radius $\rho$ about $m$, but $a$ and $b$ themselves lie on the dashed circle, so the arc is not inside the open disc and the pair counts. Every pair at distance $2\rho$ counts in this way, so $g\le2\rho$ always.\\
+\tikz[baseline=-0.6ex]{\draw[greyC,line width=1.1pt] (0,0)--(0.45,0);\fill[greyC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} A slightly closer pair $a',b'$ ($|a'-b'|\approx1.60$): the arc between them lies strictly inside the dashed disc about its midpoint, so it does not count.\\
+\tikz[baseline=-0.6ex]{\draw[squareC,line width=1.1pt] (0,0)--(0.45,0);} The largest inscribed square, side $S\approx1.422$.\\
+For this polygon $g/\rho\in[1.9540,1.9559]$ (certified).};
+\end{tikzpicture}
+\end{document}

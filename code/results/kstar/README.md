@@ -1,6 +1,6 @@
 # Statement (K*): search for a polygon with no admissible trapezoid-free loop
 
-Note: `/home/olli/projects/2026-inscribed-square-solution/drafts/kstar-search.md`.
+Note: the author's working notes (`kstar-search.md`, not part of this repository).
 Program: `src/bin/kstar.rs`. FLOATING POINT (a decision procedure for experiments, not a proof).
 Only `B1_exact.tsv` is exact (program `bridgex`).
 

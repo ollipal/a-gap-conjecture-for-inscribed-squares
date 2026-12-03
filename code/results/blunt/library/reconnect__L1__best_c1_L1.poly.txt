@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon reconnect__L1__best_c1_L1.poly: 30 corners
+rho in [456.146870773, 456.151432241] PROVED
+G = g_mid in [17.593788051, 17.593788403] (certified by gapmid / refined)   G/rho <= 0.038570
+corners with interior angle < 48.19 deg (tip pairs sharp): [2:14.0, 12:25.1]
+levels: N = 77: NO LOOP on node grid (exact);  |  N = 144: NO LOOP on node grid (exact);  |  N = 270: NO LOOP on node grid (exact);  |  N = 525: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 525: 8-connected path of 262 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 1, q on edge 2, F at v2) (p on edge 0, q on edge 2, F at v2) (p on edge 0, q on edge 3, F at v2) (p on edge 29, q on edge 3, F at v2) (p on edge 28, q on edge 3, F at v2) (p on edge 28, q on edge 4, F at v2) (p on edge 27, q on edge 4, F at v2) (p on edge 26, q on edge 4, F at v2) (p on edge 25, q on edge 4, F at v2) (p on edge 25, q on edge 5, F at v2) (p on edge 24, q on edge 5, F at v2) (p on edge 24, q on edge 5, F at v0) (p on edge 24, q on edge 6, F at v0) (p on edge 24, q on edge 7, F at v0) (p on edge 23, q on edge 7, F at v0) (p on edge 23, q on edge 8, F at v0) (p on edge 22, q on edge 8, F at v0) (p on edge 22, q on edge 9, F at v0) (p on edge 21, q on edge 9, F at v0) (p on edge 20, q on edge 9, F at v0) (p on edge 19, q on edge 9, F at v0) (p on edge 19, q on edge 10, F at v0) (p on edge 18, q on edge 10, F at v0) (p on edge 18, q on edge 11, F at v0) (p on edge 17, q on edge 11, F at v0) (p on edge 16, q on edge 11, F at v0) (p on edge 16, q on edge 11, F at v28) (p on edge 15, q on edge 11, F at v28) (p on edge 14, q on edge 11, F at v28) (p on edge 14, q on edge 12, F at v28) (p on edge 13, q on edge 12, F at v28) (p on edge 13, q on edge 13, F at v28)
+corners attaining F on the path: v0 (angle 122.4), v2 (angle 14.0), v28 (angle 107.7)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	reconnect__L1__best_c1_L1.poly	30	456.146870773	17.593788051	17.593788403	NO LOOP ON THE GRID	noBloop	-	-	525	0.3s

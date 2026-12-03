@@ -1,0 +1,66 @@
+% gap_topends.tex -- appendix C: which limit points of the non-compact ends occur,
+% stated with its hypothesis.
+\subsection{Which non-compact ends occur}\label{el:topsec}
+
+An arc of the curve $Z$ of special trapezoids that leaves every compact set
+of cyclic quadruples ($t_4\to0$) is called here a \emph{non-compact end}.
+Part~(3) of the structure theorem for special trapezoids of \cite{pB} lists the limit points of the non-compact ends;
+it does not say which of them occur. Nothing in the main part uses that; it
+is used in Proposition~\ref{st:laws}, where the ends themselves are counted.
+The second part of the following proposition has a regularity hypothesis that
+is not part of \textup{(Z1)--(Z3)}.
+
+\begin{proposition}[Which limit points occur]\label{el:topends}
+Let $P$ satisfy \textup{(Z1)--(Z3)}, and let a non-compact end of the curve
+$Z$ of special trapezoids converge to the triangle $(p,x_2,x_3)$,
+$p=\lim x_1=\lim x_4$. Let $u'$, $u$ be the unit directions in which $P$ is
+traversed just before and just after $p$ ($u'=u$ if $p$ is inside a side).
+\begin{enumerate}
+\item If $p$ is inside a side, the base $x_2x_3$ is parallel to that side; if
+$p$ is a vertex of $P$, the direction of the base lies in the closed cone
+spanned by $u$ and $u'$.
+\item Conversely, let $(p,x_2,x_3)$ be an inscribed equilateral triangle with
+$p$ a vertex of $P$ and $x_2,x_3$ inside sides, and suppose that the
+$2\times2$ matrix of the derivatives of
+$(d_{12}^2-d_{23}^2,\ d_{23}^2-d_{34}^2)$ in the side parameters of $x_2,x_3$
+is invertible at the triangle. Put $m=x_2+x_3-2p$, $\alpha=u\cdot m$,
+$\beta=u'\cdot m$. If $\alpha\beta<0$, that is, if the direction of the base
+lies in the open cone, exactly one arc of $Z$ ends at the triangle; if
+$\alpha\beta>0$, none does.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any four points
+\[
+(d_{12}^2-d_{23}^2)+(d_{23}^2-d_{34}^2)+(d_{13}^2-d_{24}^2)
+=2\,(x_1-x_4)\cdot(x_1+x_4-x_2-x_3),
+\]
+so in a special trapezoid $x_1-x_4$ is orthogonal to $x_1+x_4-x_2-x_3$; it is
+a positive multiple of $x_2-x_3$ for the convex type and a negative one for the
+crossed type. (1) Near the end, $x_1-x_4=s\,u+s'u'$ with $s,s'\ge0$ lies in the
+closed cone spanned by $u$ and $u'$, and in the limit it is orthogonal to the
+median $2p-x_2-x_3$, that is, parallel to the base. (2) Solving the two
+equations $d_{12}^2=d_{23}^2=d_{34}^2$ for $x_2,x_3$ in terms of $(s,s')$, by
+the implicit function theorem, leaves the one equation
+$(s\,u+s'u')\cdot(2p+s\,u-s'u'-x_2-x_3)=0$, whose left side is
+$-(\alpha s+\beta s')$ up to terms of second order. If $\alpha\beta<0$ its zero
+set meets the open quadrant $s,s'>0$ near $0$ in exactly one arc; if
+$\alpha\beta>0$, in none.
+\end{proof}
+
+The condition $\alpha\beta<0$ is open in the polygon: inscribed
+equilateral triangles with a corner at a vertex of $P$ are, generically, ends
+of the curve. For $p$ inside a side the analogous system, in the midpoint of
+$x_4x_1$ and $x_2,x_3$, is the one used in the proof of
+Proposition~\ref{ctr:fifteen}. At a vertex with angle $\vartheta<60^\circ$ the
+family of the case $j=2$ in the proof of the structure theorem for special trapezoids of \cite{pB} exists for
+every small $q$, the polygon being two rays near the vertex, and is one arc of
+convex type; along it the parameter length $t_2=x_3-x_2$ tends to~$1$.
+
+The ends at vertices are needed for the count of ends to be consistent. The
+number of ends of a $1$-manifold is even, and in exact counts the number of
+marked squares plus the number of non-compact ends is even when the ends at
+vertices of $P$ are included: $4+8$ for a convex quadrilateral with one
+square, $12+10$ for a convex pentagon with three. For that pentagon the ends
+at triangles with $p$ inside a side are $5$ in number, and $12+5$ is odd.

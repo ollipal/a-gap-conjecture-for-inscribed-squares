@@ -1,0 +1,229 @@
+\section{Certified examples}\label{sp:data}
+
+The numbers in this section are enclosures proved by interval arithmetic
+(outward rounding after every operation, Taylor series with explicit
+remainders) together with the Krawczyk test or the Poincar\'e--Miranda
+theorem on boxes whose sides are certified to carry the required signs. Each
+program prints a validation block first (known values of elementary functions,
+at least one known answer, such as a known square on an ellipse or a square
+certified by another program, and at least one negative case) and aborts if it
+fails. The result files are in \file{code/results/} of the repository; we name
+for each table the file that certifies it. Printed enclosures were rounded
+outwards to the number of digits shown here. Counts are counts of certified
+boxes; where pairwise distinctness of boxes was not proved we say so. None of
+the theorems of Sections~\ref{sp:equations}--\ref{sp:hairpin} depends on these
+data.
+
+\subsection{Squares on \texorpdfstring{$r=\theta^{-1/2}$}{r = theta\^{}(-1/2)}}
+
+\emph{The square $C_1$.} The file \file{spiral/summary.txt} certifies, on
+$Z(t)=t^{-1/2}e^{it}$, a square with corners $Z(t_0),\dots,Z(t_3)$ in
+counter-clockwise order with
+\begin{gather*}
+t_3\in[111.6677823,111.6677824],\quad t_2\in[122.7251327,122.7251328],\\
+t_0\in[125.7540618,125.7540620],\quad t_1\in[139.9543841,139.9543842],
+\end{gather*}
+side in $[0.126683417,0.126683422]$, and Jacobian determinant in
+$[1.29\cdot10^{-8},1.30\cdot10^{-8}]$ over the box (a transversal square). In
+the notation of Theorem~\ref{sp:A},
+\begin{gather*}
+m=(t_0+t_2)/2\in[124.239597329,124.239597345],\\
+\eta=t_0-t_2-\pi\in[-0.1126635288,-0.1126634990],
+\end{gather*}
+inside $Q_2$, and
+$(m,\eta)$ is a common zero of $\Psi_S,\Psi_D$ with $j_1=2$, $j_3=-2$
+(\file{spiral/refnonreg.txt}, section~A). So $C_1$ is a square of the type of
+Theorem~\ref{sp:A} for $j=2$; uniqueness in $Q_2$ is not proved. The same
+section checks two further certified squares in the same way against $Q_3$
+and $Q_4$.
+
+\emph{Boundary signs} (\file{spiral/refnonreg.txt}, section~B). For
+$j=1,\dots,60$ the four sign conditions of the proof of Theorem~\ref{sp:A} on
+the sides of $Q_j$ are certified directly from the definitions, independently
+of the inequalities of the proof.
+
+\subsection{Squares of the type of Theorem~\ref{sp:E}}
+
+\file{spiral/refnonreg2.txt}, section~A. For seven spirals and one $j$ each,
+a rectangle $[m_-,m_+]\times[\eta_-,\eta_+]\subset\mathbb R\times[-0.01,0]$
+is certified with $\Psi_D<0$ on $\eta=\eta_-$, $\Psi_D>0$ on $\eta=\eta_+$
+and $\Psi_S$ of opposite strict signs on $m=m_\pm$; by the
+Poincar\'e--Miranda theorem and Lemma~\ref{sp:formI} it contains a square with
+$j_1=j$, $j_3=-j$. Also certified, with $\Theta=m_--2\pi j-\pi$: the pitch is
+at most $2.5\cdot10^{-6}$ and $g(\theta)\le1.01\,g(\theta+W_j)$ for all
+$\theta\ge\Theta$. By the uniqueness in Lemma~\ref{sp:curve} the zero is a
+zero of $F_j$: a square of exactly the kind Theorem~\ref{sp:E} predicts.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+$g$ & regular & $j$ & $m$ & $\psi_3\ge$ & pitch $\le$ & drop $\le$\\
+\midrule
+$\theta^{-1}$ & no & 160 & $[645407.2196,645407.2330]$ & $644401.9$ & $7.76\cdot10^{-7}$ & $1.00314$\\
+$\theta^{-2/5}$ & no & 160 & $[451785.0083,451785.0176]$ & $450779.6$ & $4.44\cdot10^{-7}$ & $1.00180$\\
+$\theta^{-1/50}$ & no & 160 & $[329157.6253,329157.7332]$ & $328152.3$ & $3.05\cdot10^{-8}$ & $1.00013$\\
+$\theta^{-3}$ & yes & 160 & $[1290814.833,1290814.860]$ & $1289809.5$ & $1.163\cdot10^{-6}$ & $1.00471$\\
+$1/\log\log\theta$ & no & 160 & $[367631.312,367631.795]$ & $366626.0$ & $4.18\cdot10^{-8}$ & $1.00017$\\
+$1/(\theta+6\sin\frac\theta7)$ & no & 200 & $[372703.49589,372703.49591]$ & $371446.8$ & $2.49994\cdot10^{-6}$ & $1.00683$\\
+$1/(\theta+390\sin\frac\theta{400})$ & no & 200 & $[397095.29208,397095.29210]$ & $395838.6$ & $2.4972\cdot10^{-6}$ & $1.00836$\\
+\bottomrule
+\end{tabular}
+\caption{Certified squares of pattern $(j,-j)$ on $r^2=g$. ``Drop'' is a
+bound for $\sup_{\theta\ge\Theta}g(\theta)/g(\theta+W_j)$; ``regular'' refers to
+Liouville regularity, that is, to $\int g<\infty$
+(\file{spiral/refnonreg2.txt}, section~A).}
+\label{sp:tab-E}
+\end{table}
+
+\subsection{The junction of Proposition~\ref{sp:J}}
+
+\file{spiral/refnonreg2.txt}, section~B. The four hypotheses (G1)--(G4) are
+certified for every $n=1,\dots,200$, with least margins (relative to $g(m)$
+for (G1), (G2)) at least $0.0095$, $0.0172$, $0.0079$, $0.0104$, all at $n=1$.
+For $n=1$ a square of form~II ($a=4$, $b=6$) is certified by a
+Poincar\'e--Miranda rectangle, and checked directly on the four points
+(Table~\ref{sp:tab-J}). Its corners lie on both sides of the junction
+$\theta=0$; at most $8.4208$ turns of the inner spiral are used.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll}
+\toprule
+$m$ & $[15.210572,15.210575]$\\
+$\varphi$ & $[0.0363449078,0.0363449081]$\\
+$\psi_{\rm out}$ & $[-9.922135,-9.922132]$\\
+$u_2$ & $[15.174228,15.174231]$\\
+$u_0$ & $[15.246917,15.246920]$\\
+$\psi_{\rm in}$ & $[52.909645,52.909648]$\\
+side & $[0.050611,0.050614]$\\
+\bottomrule
+\end{tabular}
+\caption{The square of Proposition~\ref{sp:J} for $n=1$
+(\file{spiral/refnonreg2.txt}, section~B).}
+\label{sp:tab-J}
+\end{table}
+
+\subsection{Squares of Theorem~\ref{sp:M}}
+
+\file{spiral/refmono.txt}. The program certifies, for each of eight choices
+of a spiral and of $(\theta,L)$, every hypothesis of
+Proposition~\ref{sp:W} and of Theorem~\ref{sp:H} that the construction uses:
+(W1), (W2), the least $a$, the integer $b$, $f\in\mathbf F_{a,b}$, $s$ in its
+window and in $\mathbf S_{a,b}$, $s\ge f+\pi/2$, and the absence of cliffs on
+$[f,s-\pi/2]$; then, by the Krawczyk test on the system $P_0+P_2=P_1+P_3$,
+$P_3-P_1=i(P_2-P_0)$ in the four parameters, a box containing exactly one
+square; and finally that the four parameters are pairwise distinct, the side
+is positive, $(m,\varphi)$ lies in the interior of the rectangle $Q$ of the
+proof of Theorem~\ref{sp:H}, $\psi_{\rm out},\psi_{\rm in}$ lie in the ranges
+stated there, and all parameters lie in $[u-\frac\pi4,z+\frac\pi2]$. All
+eight runs are certified with no undecided item (Table~\ref{sp:tab-M}).
+Except for E1 ($g=1/\theta$), $-\log g$ is piecewise linear through exactly
+representable breakpoints, listed in the program:
+E2 exhausts both margins of Proposition~\ref{sp:W} nearly completely (a fall
+of $g$ by the factor $1.9197$ within a quarter turn just before $s$; the
+certified margins of the conditions $s\in\mathbf S_{a,b}$ and ``no cliff'' are
+at least $0.00192\,g(\theta)$ and $0.0026\,g(\theta)$); E3 has drops of $g$ by
+the factor $e^{6.9}$ within $1/64$ radian around a flat stretch of $40$
+radians (E3b: the same spiral, another $\theta$); E4 has drops by the factor
+$e^{0.668}$ within a quarter radian at all scales, with flat stretches of
+lengths about $20\cdot1.95^k$ (E4b: the next flat); E5 has drops alternately
+by the factors $e^{0.7}$ and $e^{0.64}$ within $1/16$ radian and flat
+stretches doubling in length (E5b: the next flat, where the drop behind is
+smaller than $2$).
+
+The same file certifies the constants of the proofs:
+$(1-\sqrt{25/48})^2\in[0.0774576,0.0774577]$, $\phi(\frac1{10})\ge0.000439$
+and $\phi(\frac9{100})\le-0.0000093$ for the function $\phi$ of
+Lemma~\ref{sp:phi10}; so with $q=48/25$ Lemma~\ref{sp:Vlem} gives nothing for
+$c=9/100$. It also checks, as negative controls, that the hypothesis
+$\Lambda_{48/25}\ge\Lambda^-+7\pi$ of Proposition~\ref{sp:W} is certified
+false at $200$ of $200$ sample points on each of five logarithmic spirals,
+and that on $g=1/\theta$ it is certified false at $\theta=52$ and true at
+$\theta=52.7$ (the exact threshold is $7\pi/0.42=52.36\ldots$).
+
+\begin{table}[ht]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llllll}
+\toprule
+ & $(a,b)$ & $u_2=m-\varphi$ & $u_0=m+\varphi$ & $\psi_{\rm out}$ & $\psi_{\rm in}$\\
+\midrule
+E1 & $(6,223)$ & $[76.853160,76.853161]$ & $[78.098910,78.098911]$ & $[39.777583,39.777584]$ & $[1478.601848,1478.601849]$\\
+E2 & $(1,3)$ & $[4.915473,4.915474]$ & $[5.415072,5.415073]$ & $[-1.117910,-1.117909]$ & $[24.014823,24.014824]$\\
+E3 & $(1,5)$ & $[6.279259,6.279260]$ & $[6.287082,6.287083]$ & $[-0.000015,-0.000014]$ & $[37.699096,37.699097]$\\
+E3b & $(2,3)$ & $[12.564016,12.564017]$ & $[12.568717,12.568718]$ & $[-0.000004,-0.000003]$ & $[31.415922,31.415923]$\\
+E4 & $(7,339)$ & $[102.637369,102.637370]$ & $[103.835036,103.835037]$ & $[59.253906,59.253907]$ & $[2233.236001,2233.236002]$\\
+E4b & $(13,663)$ & $[215.624494,215.624495]$ & $[216.882296,216.882297]$ & $[134.571986,134.571987]$ & $[4382.005240,4382.005241]$\\
+E5 & $(6,309)$ & $[53.160621,53.160622]$ & $[54.359421,54.359422]$ & $[16.060910,16.060911]$ & $[1995.264269,1995.264270]$\\
+E5b & $(1,630)$ & $[117.812502,117.812503]$ & $[119.011309,119.011310]$ & $[112.128720,112.128721]$ & $[4076.818643,4076.818644]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified squares of the construction of Proposition~\ref{sp:W}
+(\file{spiral/refmono.txt}), at $\theta=60,0,0,8,59.5,135.75,49.125,113.1875$ respectively; corners $Z(u_0),Z(\psi_{\rm in}),Z(u_2),Z(\psi_{\rm
+out})$ in this order. The squared side divided by $g(\theta)$ lies in
+$[0.527157,0.527158]$, $[0.122207,0.122208]$, $[3.0553,3.0554]\cdot10^{-5}$,
+$[1.1038,1.1039]\cdot10^{-5}$, $[0.635102,0.635103]$, $[0.691715,0.691716]$,
+$[0.636501,0.636502]$, $[0.636518,0.636519]$ respectively. In E3 and E3b the
+square is tiny and its inner corner lies on the flat stretch, not at $z$;
+Theorem~\ref{sp:H} only places it somewhere in the window.}
+\label{sp:tab-M}
+\end{table}
+
+\subsection{Rectangles and the constants of Subsection~\ref{sp:rect}}
+
+\file{spiral/refrect.txt}. The program first validates itself: enclosures of
+$\sin$, $\cos$, $\exp$; the residual of \eqref{sp:RECT} on exact rectangles in
+the plane for five diagonal angles encloses $0$, and for the four that are not
+right angles it excludes $0$ when $P_1$ and $P_3$ are exchanged; with $\chi=\pi/2$ the whole construction of
+Proposition~\ref{sp:WR} on $g=1/\theta$ reproduces $(a,b)=(6,223)$ and the
+square E1 of Table~\ref{sp:tab-M}; shifted boxes, the wrong angle and the
+wrong orientation are rejected; and on three logarithmic spirals the
+hypotheses (W1), (W2) are certified impossible.
+
+\emph{Constants.} The triples $(q,h,\delta_0)=(48/25,1961/1000,1/25)$ at
+$\chi=\pi/2$, $(3/2,9/5,27/100)$ at $\chi=2\pi/3$, $(27/20,153/100,19/40)$ at
+$\chi=4\pi/5$ and $(6/5,34/25,131/200)$ at $\chi=7\pi/8$ are admissible
+(certified). $(48/25)^{1/20}+(1961/1000)^{-1/20}-2\ge3.9\cdot10^{-5}$
+(certified; Lemma~\ref{sp:phi20} proves it by hand);
+$(6/5)^{9/4}+(34/25)^{-9/4}-2\ge0.0076$ (certified), so
+$c_0(7\pi/8)<9/4$; $q+1/h$ equals $37/18$ and $6131/3060$ for the triples at
+$2\pi/3$ and $4\pi/5$ (exact), so $c_0<1$ there. $\tau(0.8133\pi)>\sqrt3/6>
+\tau(0.8135\pi)$ (certified), so $0.8133\pi<\chi_+<0.8135\pi$ and the
+threshold $\epsilon_0$ of Lemma~\ref{sp:c0} lies between $33.57$ and $33.61$
+degrees.
+
+\emph{Rectangles.} For each run the program certifies every hypothesis of
+Theorem~\ref{sp:HR} (and, for R1, R2, R4, of Proposition~\ref{sp:WR}), then by
+the Krawczyk test a box containing exactly one solution of \eqref{sp:RECT},
+pairwise distinct parameters, positive sides, enclosures of the angle at
+$P_1$ and of the side ratio, computed from the boxes, that contain $\pi/2$ and
+$\tan\frac\chi2$, $(m,\varphi)$ interior,
+and the offsets in the ranges of Lemma~\ref{sp:Rlem}; no item is undecided.
+The staircases have $-\log g$ piecewise linear, rising by $0.6$ (R2), $0.32$
+(R4) on risers of width $\frac14$, and by $0.05$ (R2), $0.02$ (R4) on flat
+stretches of lengths $24\cdot1.85^k$ (R2), $24\cdot1.5^k$ (R4), rounded to
+multiples of $\frac18$; $\theta$ is the start of the second flat stretch
+($24.25$). R3 applies Theorem~\ref{sp:HR} directly at $f=60$, $s=260$:
+on $1/\theta$ Proposition~\ref{sp:WR} needs $q+1/h>2$ (the remark after
+Lemma~\ref{sp:Vlem}), which no admissible triple satisfies for this thin
+shape (Lemma~\ref{sp:c0}).
+
+\begin{table}[ht]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\tiny\setlength{\tabcolsep}{1.5pt}\begin{tabular}{lllllll}
+\toprule
+ & $\chi$, $g$ & $(a,b)$ & $u_0=m+\varphi$ & $u_2=m-\varphi$ & $\psi_{\rm out}$ & $\psi_{\rm in}$\\
+\midrule
+R1 & $2\pi/3$, $1/\theta$ & $(22,107)$ & $[347.976689,347.976690]$ & $[347.110635,347.110636]$ & $[209.477382,209.477383]$ & $[1019.475546,1019.475547]$\\
+R2 & $2\pi/3$, staircase & $(1,23)$ & $[30.624132,30.624133]$ & $[29.625703,29.625704]$ & $[24.024924,24.024925]$ & $[174.160863,174.160864]$\\
+R3 & $7\pi/8$, $1/\theta$ & $(3,4)$ & $[149.116801,149.116802]$ & $[148.729193,148.729194]$ & $[130.240730,130.240731]$ & $[173.861872,173.861873]$\\
+R4 & $7\pi/8$, staircase & $(1,13)$ & $[30.420728,30.420729]$ & $[29.521993,29.521994]$ & $[24.047971,24.047972]$ & $[111.152646,111.152647]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified rectangles with diagonal angle $\chi$ (acute diagonal
+angles $\pi/3$ and $\pi/8$) on monotone spirals
+(\file{spiral/refrect.txt}); R1 at $\theta=300$; corners $Z(u_0),Z(\psi_{\rm
+in}),Z(u_2),Z(\psi_{\rm out})$ in this order.}
+\label{sp:tab-rect}
+\end{table}
+

@@ -1,0 +1,94 @@
+% Paper B: Position and size of inscribed squares.
+\documentclass[11pt,a4paper]{article}
+% References to the numbers of papers C (gap.tex), D (parity.tex), G
+% (scales.tex) and K (oddcount.tex) are taken from their .aux files: \extC{label}
+% prints the number of the label in paper C, \extD{label} that in paper D,
+% \extG{label} that in paper G, \extK{label} that in paper K. The files
+% ../build/gap.aux, ../build/parity.aux, ../build/scales.aux and ../build/oddcount.aux
+% are written by papers/build.sh (tectonic --keep-intermediates), which builds
+% K, B, G, D, C twice so that the numbers converge. Papers D and G are cited only for
+% pointers; no proof in this paper uses them. Paper K (general position and the
+% odd count) is used in proofs; it uses nothing from this paper. xr-hyper must be loaded before
+% hyperref (in the preamble).
+\usepackage{xr-hyper}
+\input{../common/preamble}
+% midpoint radius of an arc (Definition mid:mr)
+\newcommand{\mrad}{\operatorname{mr}}
+% midpoint reach and midpoint gap (Definition def:mid)
+\newcommand{\reachm}{\operatorname{reach_m}}
+% (after the macros above: the titles stored in the .aux files of papers C, D and G use them)
+\externaldocument[C-]{../build/gap}
+\newcommand{\extC}[1]{\ref*{C-#1}}
+\externaldocument[D-]{../build/parity}
+\newcommand{\extD}[1]{\ref*{D-#1}}
+\externaldocument[G-]{../build/scales}
+\newcommand{\extG}[1]{\ref*{G-#1}}
+\externaldocument[K-]{../build/oddcount}
+\newcommand{\extK}[1]{\ref*{K-#1}}
+\hypersetup{pdftitle={Position and size of inscribed squares},pdfauthor={Olli Paloviita}}
+\title{Position and size of inscribed squares}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784961}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A special trapezoid of a closed curve, in the sense of Matschke, is an
+inscribed quadrilateral with three equal consecutive sides, equal diagonals
+and a shorter fourth side. Matschke proved that a curve with no special
+trapezoid whose fourth side spans a fixed length along the curve has an
+inscribed square, four of its points forming a square, and located that
+square; for a length that varies along the curve he proved existence and
+remarked without proof that the position statement also holds. We give an
+elementary proof of the position statement for a length that varies along
+the curve, and more generally for open regions of pairs of points.
+
+From it we derive lower bounds for the side length of the square, $S$, of a
+Jordan curve, with no regularity assumed. Let $\rho$ be the inradius, the
+radius of the largest disc inside the curve, and let the midpoint gap $\gm$
+be the length of the shortest chord neither of whose arcs stays within
+distance $\rho$ of the chord's midpoint. If $\gm>\frac2{\sqrt5}\rho$, then
+$S\ge\min(\sqrt2\,\rho,\ \gm)$; the circle shows that the first term cannot
+be raised, and a polygon shows that the second can be raised by at most a
+small fraction of a per cent. The same bound holds for every curve without a
+marginal pair, that is, a chord of length at most $\frac2{\sqrt5}\rho$
+neither of whose arcs lies in the open disc of radius $\rho$ about its
+midpoint while one lies in the closed disc. Measured from an end of the chord
+instead, the endpoint gap $\gE$ is the length of the shortest chord neither of
+whose arcs stays within distance $\rho$ of one of its end points; if
+$\gE\ge\rho/\sqrt2$, then $S\ge \gE$. The bound $S\ge \gE$ also holds for twice
+differentiable curves of curvature less than $2/\rho$ and for polygons all of
+whose sides are longer than $2\rho$, classes that contain curves with
+arbitrarily narrow necks.
+
+The proofs use the fact, proved in a companion paper on the odd count, that
+a simple polygon in general position with at least five vertices has an odd
+number of inscribed squares whose corners follow one another along the curve
+in their order round the square. We do
+not claim a square on any curve where none was known; for the bound in terms
+of the midpoint gap this is not settled. Companion papers on confined arcs
+and on parity laws build on these results.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{gap_intro}
+\input{gap_prelim}
+\input{gap_elementary}
+\input{gap_m05_inradius}
+\input{gap_midneck}
+\clearpage
+\appendix
+\section{The general-loop theorem by obstruction theory, and the count of zeros}\label{app:obstruction}
+\input{gap_matschke}
+\input{gap_homotopy}
+\input{gap_x_twolines}
+\section{Deferred proofs}\label{app:deferred}
+This appendix contains the proofs deferred from Section~\ref{sec:nobottle},
+the proposition that curves with $\gEr{r}=r$ have no spiral, and the theorems on
+first exits at radii above the inradius and on loops above first exit.
+
+\input{gap_x_inradius}
+\input{gap_nobottle}
+\def\thisdoc{pB}
+\input{../common/refs}
+\end{document}

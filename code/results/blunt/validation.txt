@@ -1,0 +1,22 @@
+validation: bluntloop: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: square 2x2: a = (1,0), b = (1,2), forward arc via (2,0), (2,2): d^2 = 4, F^2 = 2: expected d^2 4, F^2 2, BLUNT (20 > 8), got d^2 4, F^2 2, BLUNT: PASS
+validation: square 2x2: a = (2,1), b = (1,2) across the corner (2,2): d^2 = 2, F^2 = 1/2: expected BLUNT (10 > 2), got d^2 2, F^2 1/2, BLUNT: PASS
+validation: NEGATIVE square 2x2: a = (1,0), b = (0,1) with the LONG forward arc via (2,0),(2,2),(0,2): d^2 = 2, F^2 = 9/2: expected SHARP (10 <= 18), got d^2 2, F^2 9/2, SHARP: PASS
+validation: circle 12-gon: minor arc (-4/5,-3/5) -> (4/5,-3/5): F = d/2: expected F^2 = d^2/4 = 16/25, BLUNT, got F^2 16/25, d^2/4 16/25, BLUNT: PASS
+validation: circle 12-gon: major arc (4/5,-3/5) -> (-4/5,-3/5), |cos(phi/2)| = 3/5 < 2/3: F = 8/5 = d: expected d^2 = F^2 = 64/25, BLUNT (5 > 4), got d^2 64/25, F^2 64/25, BLUNT: PASS
+validation: NEGATIVE circle 12-gon: major arc (3/5,-4/5) -> (-3/5,-4/5), |cos(phi/2)| = 4/5 > 2/3: d = 6/5, F = 9/5: expected SHARP (180 <= 324 in 25ths), got d^2 36/25, F^2 81/25, SHARP: PASS
+validation: cell bounds on the circle 12-gon: d_min^2 <= d^2, F_low^2 <= F^2 <= F_max^2 at 9 exact points per cell, F_max^2 attained at a corner pair: expected all hold, got 630 points: all hold: PASS
+validation: graph loop on a full grid: expected a loop, got a loop: PASS
+validation: NEGATIVE graph loop with one empty column: expected none, got none: PASS
+validation: NEGATIVE blocking path through the empty column found (8-connected): expected a path, got a path: PASS
+validation: no blocking path on the full grid: expected none, got none: PASS
+validation: graph loop on a band of offsets 5..6 (each step needs the offset below): expected a loop, got a loop: PASS
+validation: NEGATIVE one-offset band (a horizontal step needs offset 4, absent): no graph loop: expected none, got none: PASS
+validation: square 2x2: pipeline (opposite pairs are blunt by hand): expected CERTIFIED GRAPH LOOP with arc < L/2, got CERTIFIED GRAPH LOOP noG 1.414213562: PASS
+validation: circle 12-gon: pipeline (opposite pairs are blunt by hand): expected CERTIFIED GRAPH LOOP with arc < L/2, got CERTIFIED GRAPH LOOP noG 1.341640786: PASS

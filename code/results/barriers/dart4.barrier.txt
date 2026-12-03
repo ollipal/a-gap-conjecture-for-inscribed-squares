@@ -1,0 +1,71 @@
+validation: barrier: cases with answers known independently, run before anything else
+validation: width^2 of the 3-4-5 triangle (least height 12/5): expected 144/25, got 144/25: PASS
+validation: NEGATIVE width^2 of three collinear points (0): expected 0, got 0: PASS
+validation: reachm^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach^2 (from a) of (1,0),(1,2) on the 2x2 square (corner (2,2) or (0,2): 1 + 4): expected 5, got 5: PASS
+validation: cover (0,1] u (1,2] reaches 2: expected 2, got 2: PASS
+validation: NEGATIVE cover (0,1] u (3/2,2] stops at 1: expected 1, got 1: PASS
+validation: corner of 36.87 deg (tan(alpha/2) = 1/3 < 1/sqrt5) is midpoint-sharp: expected true, got true: PASS
+validation: NEGATIVE corner of 53.13 deg (tan(alpha/2) = 1/2 > 1/sqrt5) is not midpoint-sharp: expected false, got false: PASS
+validation: NEGATIVE right angle is neither midpoint- nor reach-sharp: expected false false, got false false: PASS
+== val_thin: n = 3, simple: yes (exact)
+val_thin: general position (exact): parallel side pairs 0 []; right angles 0 []
+val_thin: rho in [0.904987562, 0.905892550] PROVED (exact::enclose_rho, eps 1/1000)
+val_thin: corner 0 family u1 = (10, 1), u2 = (10, -1): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 25.000000000] (M2), r^2 in (0, 25.250000000] (M4)
+val_thin: G-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: G <= d = 0.199007034 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 0.219900
+val_thin: M1 (mid:B(2), needs G > (2/sqrt5) rho): FAILS, PROVED (5 d^2 <= 4 rho_lo^2)
+val_thin: M2-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: M2-witness pair edge 0 s = 6521/262144, edge 2 t = 255623/262144: a = (0.248756409, -0.024875641), b = (0.248756409, 0.024875641), d^2 = 0.002475190, reachm^2 = 0.061879751, reach^2 = 0.062498548, T^2 = 0.002450683
+val_thin: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): FAILS AT EVERY sigma in (0, rho], PROVED (exact covering of (0, rho_hi^2])
+val_thin: M4-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: M4-witness pair edge 0 s = 52169/1048576, edge 2 t = 996407/1048576: a = (0.497522354, -0.049752235), b = (0.497522354, 0.049752235), d^2 = 0.009901140, reachm^2 = 0.247528493, reach^2 = 0.250003778, T^2 = 0.009803109
+val_thin: M4-witness pair edge 0 s = 6521/262144, edge 2 t = 255623/262144: a = (0.248756409, -0.024875641), b = (0.248756409, 0.024875641), d^2 = 0.002475190, reachm^2 = 0.061879751, reach^2 = 0.062498548, T^2 = 0.002450683
+val_thin: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): FAILS AT EVERY r in (0, rho], PROVED (exact covering)
+val_thin: M5: no bad scale near (2/sqrt5) rho found (undecided; GOOD scales need a branch and bound, not done here)
+validation: thin triangle 0,0;10,-1;10,1 (apex 11.4 deg): M2 and M4 fail at every radius: expected true true, got true true: PASS
+== val_square: n = 4, simple: yes (exact)
+val_square: general position (exact): parallel side pairs 2 ["0||2", "1||3"]; right angles 4 [0, 1, 2, 3]
+val_square: rho in [1.000000000, 1.001000000] PROVED (exact::enclose_rho, eps 1/1000)
+val_square: G-witness pair edge 0 s = 1/8, edge 2 t = 7/8: a = (0.250000000, 0.000000000), b = (0.250000000, 2.000000000), d^2 = 4.000000000, reachm^2 = 1.062500000, reach^2 = 4.062500000, T^2 = 0.062500000
+val_square: G <= d = 2.000000000 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 2.000000
+val_square: M1 (mid:B(2), needs G > (2/sqrt5) rho): not decided by this pair
+val_square: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): covering reaches sigma <= 0.000000000 only: NOT DECIDED
+val_square: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): covering reaches r <= 0.000000000 only: NOT DECIDED
+val_square: M5: no bad scale near (2/sqrt5) rho found (undecided; GOOD scales need a branch and bound, not done here)
+validation: NEGATIVE 2x2 square (G_sigma = 2 sigma): M2 must NOT be shown to fail, no bad scale: expected false none, got false false: PASS
+validation: dumbbell with finger: corridor pair (41/2,19/2),(41/2,21/2): d^2 = 1 and T^2 >= 80 (bad for tau in (1, 0.894 rho]): expected d^2 = 1, T^2 >= 80, got d^2 = 1, T^2 = 400.000000000: PASS
+validation: NEGATIVE dumbbell with finger: finger pair (-3/2, 10.01), (-3/2, 9.99): arc round the tip has width 1/50, no bad scale (T^2 <= d^2): expected T^2 <= d^2 = 1/2500, got d^2 = 1/2500, T^2 = 1/2500: PASS
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: barrier: 19 of 19 cases PASS
+== dart4: n = 4, simple: yes (exact)
+dart4: general position (exact): parallel side pairs 0 []; right angles 0 []
+dart4: rho in [1.787058181, 1.787076052] PROVED (exact::enclose_rho, eps 1/100000)
+dart4: inscribed squares (exact): 3 squares, sliding families 0 -> list COMPLETE; S^2 = 122921849606149321565/7133278420096958809 ; S = 4.151164613
+dart4:   square 0: side^2 = 122921849606149321565/7133278420096958809 (side 4.151164613), edges [0, 1, 2, 3]
+dart4:   square 1: side^2 = 5769901188801068436/392415545935778401 (side 3.834520694), edges [0, 0, 2, 3]
+dart4:   square 2: side^2 = 42514899599969110361/2997306467145047929 (side 3.766214088), edges [0, 1, 3, 3]
+dart4: corner 0 family u1 = (-2610505/131072, -15140929/5242880), u2 = (-199/10, 3): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 99.085751064] (M2), r^2 in (0, 101.252461709] (M4)
+dart4: corner 1 family u1 = (67970241/10485760, -1024677/1048576), u2 = (59/10, -20/7): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 42.004954903] (M2), r^2 in (0, 42.973169521] (M4)
+dart4: corner 3 family u1 = (6, 213/70), u2 = (1745315/262144, 10122827/10485760): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 44.071788570] (M2), r^2 in (0, 45.258979592] (M4)
+dart4: G-witness pair edge 0 s = 104207/1048576, edge 3 t = 236201/262144: a = (18.022347164, 0.298138618), b = (18.020706177, -0.286997604), d^2 = 0.342387092, reachm^2 = 3.914387746, reach^2 = 3.999997375, T^2 = 0.335059179
+dart4: G <= d = 0.585138524 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 0.327431
+dart4: M1 (mid:B(2), needs G > (2/sqrt5) rho): FAILS, PROVED (5 d^2 <= 4 rho_lo^2)
+dart4: CONJECTURE S >= min(sqrt2 rho, G): HOLDS, PROVED (S^2 >= d^2 >= G^2, exact)
+dart4: M2-witness pair edge 0 s = 104207/1048576, edge 3 t = 236201/262144: a = (18.022347164, 0.298138618), b = (18.020706177, -0.286997604), d^2 = 0.342387092, reachm^2 = 3.914387746, reach^2 = 3.999997375, T^2 = 0.335059179
+dart4: M2-witness pair edge 0 s = 38930/40501, edge 1 t = 1/8: a = (0.871904397, 2.883632503), b = (0.837500000, 2.642857143), d^2 = 0.059156437, reachm^2 = 0.625628423, reach^2 = 0.609377793, T^2 = 0.053683956
+dart4: M2-witness pair edge 2 s = 15/16, edge 3 t = 23121/1048576: a = (0.375000000, -2.709821429), b = (0.440998077, -2.836055279), d^2 = 0.020290731, reachm^2 = 0.182607878, reach^2 = 0.176792889, T^2 = 0.018062839
+dart4: M2-witness pair edge 0 s = 6513/524288, edge 3 t = 258901/262144: a = (19.752791023, 0.037267685), b = (19.752578735, -0.035876083), d^2 = 0.005350056, reachm^2 = 0.061165253, reach^2 = 0.062501159, T^2 = 0.005235434
+dart4: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): FAILS AT EVERY sigma in (0, rho], PROVED (exact covering of (0, rho_hi^2])
+dart4: M4-witness pair edge 0 s = 104207/1048576, edge 3 t = 236201/262144: a = (18.022347164, 0.298138618), b = (18.020706177, -0.286997604), d^2 = 0.342387092, reachm^2 = 3.914387746, reach^2 = 3.999997375, T^2 = 0.335059179
+dart4: M4-witness pair edge 2 s = 7/8, edge 3 t = 36093/1048576: a = (0.750000000, -2.519642857), b = (0.688419342, -2.800179195), d^2 = 0.082492815, reachm^2 = 0.574905266, reach^2 = 0.707171556, T^2 = 0.049438322
+dart4: M4-witness pair edge 2 s = 15/16, edge 3 t = 23121/1048576: a = (0.440998077, -2.836055279), b = (0.375000000, -2.709821429), d^2 = 0.020290731, reachm^2 = 0.182607878, reach^2 = 0.198568232, T^2 = 0.018062839
+dart4: M4-witness pair edge 0 s = 6513/524288, edge 3 t = 258901/262144: a = (19.752578735, -0.035876083), b = (19.752791023, 0.037267685), d^2 = 0.005350056, reachm^2 = 0.061165253, reach^2 = 0.062504376, T^2 = 0.005235434
+dart4: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): FAILS AT EVERY r in (0, rho], PROVED (exact covering)
+dart4: M5: no bad scale near (2/sqrt5) rho found (undecided; GOOD scales need a branch and bound, not done here)
+ROW	dart4	4	M1fail=Some(true)	M2failall=true	M4failall=true	M5tau0=-	conj=Some(true)	complete=true

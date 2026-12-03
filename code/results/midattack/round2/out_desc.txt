@@ -1,0 +1,53 @@
+validation: midattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g 3/5, g_mid 2/3): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.599406, 0.600006] g_mid [0.666007, 0.666673]: PASS
+validation: dumbbell (rho 2, g 1, g_mid 1): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g [0.999000, 1.000000] g_mid [0.999000, 1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.999000, 1.000010] g_mid [1.998000, 2.000000]: PASS
+validation: P(100) (gapx/gapmid/armtest: S 31.469394, g [1.2311,1.2435], g_mid [1.2423,1.2435]): expected enclosures inside the known ones (+-1e-4), got 1 squares S 31.469394, g [1.242269, 1.243512], g_mid [1.242274, 1.243518]: PASS
+validation: reach_m^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach_a^2 of (1,0),(1,2) on the 2x2 square: expected 5, got 5: PASS
+validation: midattack: 12 of 12 cases PASS
+validation: midattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g 3/5, g_mid 2/3): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.599406, 0.600006] g_mid [0.666007, 0.666673]: PASS
+validation: dumbbell (rho 2, g 1, g_mid 1): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g [0.999000, 1.000000] g_mid [0.999000, 1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2): expected rho, g, g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g [0.999000, 1.000010] g_mid [1.998000, 2.000000]: PASS
+validation: P(100) (gapx/gapmid/armtest: S 31.469394, g [1.2311,1.2435], g_mid [1.2423,1.2435]): expected enclosures inside the known ones (+-1e-4), got 1 squares S 31.469394, g [1.242269, 1.243512], g_mid [1.242274, 1.243518]: PASS
+validation: reach_m^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach_a^2 of (1,0),(1,2) on the 2x2 square: expected 5, got 5: PASS
+validation: midattack: 12 of 12 cases PASS
+eval: rho-eps 1/100000, eps 1/1000
+paloviita_H30_t5: n 20  squares 1  families 0  S 208.597439394 (list complete)
+  rho in [147.224332416, 147.225804659] PROVED
+  g    : NOT PROVED (lower bound NOT proved: cell (13,17) undecided at depth 70: |a-b| ~ 147.077108085, reach ~ 147.224332416)
+  g_mid in [290.708210185, 290.999209394] PROVED   pair a=(67.1586,-137.8577) e3  b=(-7.9945,143.2696) e12  reach 147.225805
+  S/g in [NA, NA]   S/g_mid in [0.716832, 0.7175]   NA
+ROW	paloviita_H30_t5	20	1	0	208.597439394	147.224332416	147.225804659	NA	NA	290.708210185	290.999209394	NA	NA	0.716832	0.7175	NA
+paloviita_H100_t3: n 24  squares 7  families 0  S 47.786422065 (list complete)
+  rho in [294.150304096, 294.153245599] PROVED
+  g     in [26.425308109, 26.451759869] PROVED   pair a=(33.0000,-586.0000) e8  b=(59.4493,-586.3586) e12  reach 571.670469
+  g_mid in [26.425308109, 26.451759869] PROVED   pair a=(33.0000,-586.0000) e8  b=(59.4493,-586.3586) e12  reach 571.767473
+  S/g in [1.806550, 1.8083]   S/g_mid in [1.806550, 1.8083]   order undecided
+ROW	paloviita_H100_t3	24	7	0	47.786422065	294.150304096	294.153245599	26.425308109	26.451759869	26.425308109	26.451759869	1.806550	1.8083	1.806550	1.8083	order undecided
+arm_family_G300_t2: n 20  squares 3  families 0  S 10333.823339403 (list complete)
+  rho in [5729.622673935, 5729.679970161] PROVED
+  g     in [5634.812165891, 5640.452618510] PROVED   pair a=(-33933.8171,4353.7827) e17  b=(-28859.8269,1890.1819) e19  reach 5729.679976
+  g_mid in [10185.269388618, 10195.464853471] PROVED   pair a=(-44130.0459,16197.7878) e13  b=(-48535.5882,7003.2948) e16  reach 5729.679976
+  S/g in [1.832091, 1.8339]   S/g_mid in [1.013571, 1.0145]   gmid>=g PROVED
+ROW	arm_family_G300_t2	20	3	0	10333.823339403	5729.622673935	5729.679970161	5634.812165891	5640.452618510	10185.269388618	10195.464853471	1.832091	1.8339	1.013571	1.0145	gmid>=g PROVED
+paloviita_H1000_t13: n 24  squares 7  families 0  S 39.435640418 (list complete)
+  rho in [2996.495689680, 2996.525654637] PROVED
+  g     in [16.983000000, 17.000000000] PROVED   pair a=(-5963.0000,15.0000) e0  b=(-5963.0000,-2.0000) e2  reach 5978.000000
+  g_mid in [16.983000000, 17.000000000] PROVED   pair a=(-5963.0000,15.0000) e0  b=(-5963.0000,-2.0000) e2  reach 5978.006043
+  S/g in [2.319744, 2.3220]   S/g_mid in [2.319744, 2.3220]   order undecided
+ROW	paloviita_H1000_t13	24	7	0	39.435640418	2996.495689680	2996.525654637	16.983000000	17.000000000	16.983000000	17.000000000	2.319744	2.3220	2.319744	2.3220	order undecided

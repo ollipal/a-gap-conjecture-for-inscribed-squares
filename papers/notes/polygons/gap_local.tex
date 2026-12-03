@@ -1,0 +1,482 @@
+% gap_local.tex -- the note "A bound for every polygon, and a local form".
+
+\section{Introduction}\label{sec:local}
+
+The gap conjecture in its earlier form ($S\ge c\,\gE$, \cite{pC}), in terms of the endpoint gap $\gE$, bounds the largest inscribed square by the endpoint gap at the
+radius $\rho$. This note proves a bound of the same shape at a
+small radius, set by the regularity of the curve: half the shortest
+side of a polygon, or a fixed fraction of the radius of curvature of a $C^2$
+curve. With the endpoint gap $\gEr{r}$ at radius $r$ of the preliminaries of \cite{pB}, the results have the
+form
+\[
+S\ \ge\ \min\bigl(c\,r,\ \gEr{r/2}\bigr)
+\]
+for the radii $r$ allowed. These $r$ are far below $\rho$, so this
+does not prove the gap conjecture in its earlier form ($S\ge c\,\gE$, \cite{pC}); Section~\ref{sec:nogo} explains why
+the method cannot reach that scale in general, and the section on squares at the scale of the inradius of \cite{pB}
+treats the cases in which it does: curves with $\gE=\rho$, and curves whose
+first exit at radius $\rho$ has no jump, or no special trapezoid on its jumps.
+For those curves the results of the section on squares at the scale of the inradius of \cite{pB} are stronger than
+the ones here (the remark on the relation to the local form of this note in \cite{rStructure}). The method is that of Matschke~\cite{matschke}.
+All squares in this note are cyclic (the definition of cyclic squares, heights, $r$-large and non-local squares of \cite{pB});
+inscribed squares whose corners are met in another order along the curve are
+neither used nor produced.
+
+For a Jordan curve $J$ and $r>0$, the \emph{reach} $\reach(a,b)$ of an ordered
+pair of points $a\ne b$ of $J$ is the smaller, over the two arcs of $J$ from $a$
+to $b$, of the largest distance from $a$ on the arc, and the \emph{endpoint gap at
+radius $r$} is $\gEr{r}(J)=\inf\{|a-b|:\reach(a,b)\ge r\}$; the endpoint gap is $\gE=\gEr{\rho}$,
+where $\rho$ is the inradius (the preliminaries of \cite{pB}). The first result
+needs nothing else:
+\[
+S(P)\ \ge\ \min\Bigl(\frac{e}{6\sqrt2},\ \gEr{e/6}(P)\Bigr)
+\]
+for every simple polygon $P$ with shortest side $e$ (Theorem~\ref{loc:P}), a
+bound for every polygon. The others (Theorems~\ref{loc:R} and~\ref{loc:B1},
+Corollary~\ref{loc:C2}) rest on the theorem on general loops of \cite{pB}, the
+form of Matschke's theorem for a loop that carries no special trapezoid.
+
+\emph{Known before.} The method, a loop of pairs that carries no special
+trapezoid, is Matschke's \cite{matschke}. His Corollary~2.13 gives the
+existence of a square near a $C^2$ curve, without a bound for its size. A local
+lower bound of a different form, for every inscribed square of a curve of
+finite total curvature without cusps, is due to Cantarella, Denne and McCleary
+\cite{cdm}. \emph{Added here.} Bounds of the form $\min(c\,r,\,\gEr{r/2})$, in
+terms of the same quantity $\gEr{r}$ that the gap conjecture in its earlier form
+($S\ge c\,\gE$, \cite{pC}) uses at the radius $\rho$; and an account of why the
+method stops short of that radius (Section~\ref{sec:nogo}). The comparison with
+the literature is at the end of Section~\ref{sec:nogo}.
+
+\section{Elementary lemmas}
+
+\begin{lemma}[A square outside the loop is not small]\label{loc:C}
+Let $p_1,\dots,p_4$ be the corners of a cyclic square of side $s$,
+let $A_i$ be the arc of $J$ from $p_i$ to $p_{i+1}$ (indices modulo $4$) and
+$T_i=A_i\cup A_{i+1}\cup A_{i+2}$ the arc from $p_i$ through the other three
+corners, as in the definition of cyclic squares, heights, $r$-large and non-local squares of \cite{pB}. Suppose that for some $r>0$ every $T_i$ contains a point at distance
+at least $r$ from $p_i$, that is, the square is $r$-large. Then
+\[
+\gEr{r_1}(J)\le s\qquad\text{for every }r_1\text{ with }0<r_1\le r-\sqrt2\,s .
+\]
+Consequently $s\ge\min\bigl(r/(2\sqrt2),\ \gEr{r/2}(J)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\gEr{r_1}>s$. The points $p_i,p_{i+1}$ are at distance $s$, so
+$\reach(p_i,p_{i+1})<r_1$: one of the two arcs between them lies in the open
+disc $B(p_i,r_1)$. The two arcs are $A_i$ and $T_{i+1}$. If it were $T_{i+1}$,
+then $T_{i+1}\subset B(p_{i+1},r_1+s)$ with $r_1+s\le r$, against the hypothesis
+for $i+1$. So $A_i\subset B(p_i,r_1)$ for every $i$, and
+\[
+T_i\subset B(p_i,r_1)\cup B(p_{i+1},r_1)\cup B(p_{i+2},r_1)\subset
+B\bigl(p_i,\ r_1+\sqrt2\,s\bigr),
+\]
+against the hypothesis for $i$, since $r_1+\sqrt2\,s\le r$. For the last
+statement: if $s<r/(2\sqrt2)$ then $r_1=r/2$ is allowed.
+\end{proof}
+
+For a pair $x_1\ne x_4$ put $b=|\gamma(x_4)-\gamma(x_1)|$. The pair is a
+\emph{forward record} if $\gamma([x_1,x_4])$ lies in the closed disc
+$\cl B(\gamma(x_1),b)$, a \emph{backward record} if it lies in
+$\cl B(\gamma(x_4),b)$, and it satisfies the \emph{two-disc condition}
+\textup{(W)} if there is $z\in[x_1,x_4]$ with
+\[
+\gamma([x_1,z])\subset\cl B(\gamma(x_1),b)\qquad\text{and}\qquad
+\gamma([z,x_4])\subset\cl B(\gamma(x_4),b).
+\]
+Records are the cases $z=x_4$ and $z=x_1$.
+
+\begin{lemma}\label{loc:W}
+If $(x_1,x_4)$ satisfies \textup{(W)}, no special trapezoid has first corner
+$x_1$ and last corner $x_4$. Hence a loop all of whose pairs satisfy
+\textup{(W)} carries no special trapezoid.
+\end{lemma}
+
+\begin{proof}
+A special trapezoid $(x_1,x_2,x_3,x_4)$ has $|\gamma(x_2)-\gamma(x_1)|=a>b$, so
+$x_2\notin[x_1,z]$, and $|\gamma(x_3)-\gamma(x_4)|=a>b$, so $x_3\notin[z,x_4]$.
+Then $x_3<z<x_2$ along the arc, but $x_2$ comes before $x_3$.
+\end{proof}
+
+\begin{lemma}[Parametrisation]\label{loc:param}
+Let $0<r<\tfrac12\sin(2\pi/7)\,\rho$ $(\approx0.3909\,\rho)$, and for every
+$p\in J$ let $I(p)\subset\cl B(p,r)$ be an arc of $J$ starting at $p$. Then $J$
+has a parametrisation by $S^1=\mathbb R/\mathbb Z$ in which every $I(p)$ has
+length less than $1/2$.
+\end{lemma}
+
+\begin{proof}
+Let $c_0$ be an incentre, that is, a point of the interior of $J$ at distance $\rho$ from $J$, and let
+$z_1,\dots,z_7$ be the first points of $J$ on seven rays from $c_0$ at angles
+$2\pi k/7$. Each is at distance at least $\rho$ from $c_0$. Two points at
+distance at least $\rho$ from $c_0$ on rays making an angle $\varphi$ are at
+least $\rho\sin\varphi$ apart if $\varphi<\pi/2$ (the distance from one point
+to the other ray), and at least $\sqrt2\rho$ apart otherwise. So the $z_k$
+are pairwise at least $\rho\sin(2\pi/7)>2r$ apart, and no two of them lie in a
+common $I(p)$. Take a Borel probability measure on $J$ without atoms and with
+full support that gives mass $(1-\beta)/7$ to a small arc around each $z_k$,
+these arcs being pairwise disjoint, and total mass $\beta<1/8$ to the rest. An
+arc $I(p)$ contains at most one $z_k$, so it meets at most three of the small
+arcs and has mass at most $3(1-\beta)/7+\beta<1/2$. Parametrise $J$ by this
+measure.
+\end{proof}
+
+\section{The theorems}
+
+\begin{theorem}[Polygons]\label{loc:P}
+Every simple polygon $P$ with shortest side $e$ has a cyclic square of side at least
+\[
+\min\Bigl(\frac{e}{6\sqrt2},\ \gEr{e/6}(P)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By part~(2) of Matschke's theorem as stated in \cite{pB}, that is, by \cite[Theorem~2.8 and
+Remark~2.4.2(1)]{matschke}. Parametrise $P$ proportionally to arc length, let
+$|P|$ be its length and $\varepsilon=e/|P|\le1/3$. An arc of length $e$ lies in two
+consecutive closed sides, because an arc containing two vertices contains a
+whole side, of length at least $e$. By the lemma on two lines of \cite{pB} there is no special trapezoid of size
+$\varepsilon$. So there is a cyclic square with all parameter lengths $t_i$ at most
+$1-\varepsilon$: each arc $T_i$ of Lemma~\ref{loc:C} has length at least $e$ and
+contains the arc of length $e$ starting at $p_i$. That arc contains a point at
+distance at least $e/3$ from $p_i$: if it passes no vertex, its end is at
+distance $e$; if it passes a vertex at arc length $u$, the vertex is at distance
+$u$ and the end at distance at least $|e-2u|$, and $\max(u,|e-2u|)\ge e/3$.
+Lemma~\ref{loc:C} with $r=e/3$ gives the bound.
+\end{proof}
+
+The next three statements rest on the theorem on general loops of \cite{pB}.
+
+\begin{theorem}[Curves that leave their discs]\label{loc:R}
+Let $J$ be a Jordan curve, $0<r<\tfrac12\sin(2\pi/7)\,\rho$, and suppose that
+$(X_r)$ holds. Then $J$ has a cyclic square
+of side at least
+\[
+\min\Bigl(\frac{r}{2\sqrt2},\ \gEr{r/2}(J)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{loc:param}, applied to the arcs
+$I(\gamma(t))=\gamma([t,\tau_r(t)])$, we may assume that
+$\ell(t)=\tau_r(t)-t<1/2$ for all $t$; by part~(1) of the lemma on first exit of \cite{pB}, $\ell$ is
+continuous. The pairs $(t,t+\ell(t))$ are forward records, so by
+Lemma~\ref{loc:W} the hypothesis of the theorem on general loops of \cite{pB} holds. It gives a
+cyclic square such that each $T_i$ contains the arc
+$\gamma([y_i,\tau_r(y_i)])$, whose end is at distance $r$ from $p_i$.
+Lemma~\ref{loc:C} applies.
+\end{proof}
+
+\begin{corollary}[$C^2$ curves]\label{loc:C2}
+Let $J$ be a $C^2$ Jordan curve with curvature at most $\kappa$ in absolute
+value. For every $r<\min\bigl(2/\kappa,\ \tfrac12\sin(2\pi/7)\rho\bigr)$, $J$ has
+an inscribed square of side at least $\min\bigl(r/(2\sqrt2),\ \gEr{r/2}(J)\bigr)$.
+\end{corollary}
+
+\begin{proof}
+By part~(2) of the lemma on first exit of \cite{pB} and Theorem~\ref{loc:R}.
+\end{proof}
+
+\noindent The inradius can be removed from the hypothesis: by the next lemma
+$\rho\ge1/\kappa$, and since $\tfrac12\sin(2\pi/7)<2$ the corollary holds for
+every $r<\tfrac12\sin(2\pi/7)/\kappa\approx0.39/\kappa$. The statement of
+Corollary~\ref{loc:C2} itself does not depend on this.
+
+\begin{lemma}[Pestov--Ionin, for $C^2$ curves]\label{loc:pestov}
+Let $J$ be a $C^2$ regular Jordan curve with curvature at most $\kappa$ in
+absolute value. Then $\rho(J)\ge1/\kappa$.
+\end{lemma}
+
+\begin{proof}
+For smooth curves this is the theorem of Pestov and Ionin \cite{pestov}: the
+region bounded by a simple closed smooth regular plane curve with curvature at
+most $1$ in absolute value contains a unit disc. It is proved in this form
+in Petrunin and Zamora Barrera \cite[Theorem~1]{pzb}. The original
+paper was not available to us, so we reduce the $C^2$ case to the smooth one. (For
+convex curves the statement is Blaschke's rolling theorem.)
+
+Let $\gamma\colon\mathbb R/L\mathbb Z\to\mathbb R^2$ parametrise $J$ by arc
+length, and let $\gamma_\delta=\gamma*\varphi_\delta$ be its convolution with a
+smooth mollifier supported in $[-\delta,\delta]$. Then $\gamma_\delta$ is a
+smooth closed curve, and since $\gamma''$ is uniformly continuous,
+$\gamma_\delta\to\gamma$, $\gamma_\delta'\to\gamma'$ and
+$\gamma_\delta''\to\gamma''$ uniformly as $\delta\to0$. Three consequences, for
+small $\delta$.
+(i) $|\gamma_\delta'|\to1$ uniformly, so $\gamma_\delta$ is regular, and its
+curvature $\det(\gamma_\delta',\gamma_\delta'')/|\gamma_\delta'|^3$ converges
+uniformly to $\det(\gamma',\gamma'')$, the curvature of $\gamma$. So for every
+$\varepsilon>0$ the curvature of $\gamma_\delta$ is at most $\kappa+\varepsilon$
+in absolute value once $\delta$ is small.
+(ii) $\gamma_\delta$ is injective. Indeed, choose $\delta_0>0$ such that
+$\gamma'$ varies by at most $\tfrac14$ on intervals of length $\delta_0$; then
+for $0<|s-t|\le\delta_0$ and $\sup|\gamma_\delta'-\gamma'|\le\tfrac14$,
+\[
+\bigl\langle\gamma_\delta(s)-\gamma_\delta(t),\,\gamma'(t)\bigr\rangle
+=\int_t^s\langle\gamma_\delta'(u),\gamma'(t)\rangle\,du\ \ge\ \tfrac12\,|s-t|>0
+\]
+(for $s>t$; symmetrically otherwise), because
+$\langle\gamma_\delta'(u),\gamma'(t)\rangle\ge1-\tfrac14-\tfrac14$. And since
+$\gamma$ is injective, $|\gamma(s)-\gamma(t)|\ge m>0$ whenever $s$ and $t$ are at
+distance at least $\delta_0$ on the circle, so
+$\gamma_\delta(s)\ne\gamma_\delta(t)$ there as soon as
+$\sup|\gamma_\delta-\gamma|<m/2$.
+(iii) By the smooth case, applied to $\gamma_\delta$ scaled by
+$\kappa+\varepsilon$, the curve $J_\delta=\gamma_\delta(\mathbb R/L\mathbb Z)$
+has $\rho(J_\delta)\ge1/(\kappa+\varepsilon)$.
+
+Finally $J_\delta\to J$ uniformly, so $\rho(J_\delta)\to\rho(J)$ by
+part~(1) of the semicontinuity lemma of \cite{pC}. Hence $\rho(J)\ge1/(\kappa+\varepsilon)$ for every
+$\varepsilon>0$.
+\end{proof}
+
+\begin{theorem}[Polygons, up to half the shortest side]\label{loc:B1}
+Let $P$ be a simple polygon with shortest side $e$, and let $0<r\le e/2$ with
+$r<\tfrac12\sin(2\pi/7)\,\rho$. Then $P$ has a cyclic square of side at least
+\[
+\min\Bigl(\frac{r}{2\sqrt2},\ \gEr{r/2}(P)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\delta>0$ with $r+\delta<\tfrac12\sin(2\pi/7)\rho$ and $\delta\le r$. For
+a point $p$ of $P$ let $u>0$ be the arc length from $p$ to the next
+vertex $v$ ahead, and $\theta\in(0,\pi]$ the angle at $v$ between the side of
+$p$ and the next side. A point at arc length $w$ beyond $v$ is at distance
+$(u^2+w^2-2uw\cos\theta)^{1/2}$ from $p$; for $u\le r$ this equals $r$ at
+\[
+w_+(u)=u\cos\theta+\sqrt{r^2-u^2\sin^2\theta}\ \le\ 2r\le e,
+\]
+which is a point of the next side. Define the arc $I(p)$ from $p$ by its length
+$\lambda(p)$:
+\[
+\lambda(p)=\begin{cases}
+r,& u\ge r+\delta,\\[2pt]
+r+\dfrac{r+\delta-u}{\delta}\,\bigl(u+w_+(r)-r\bigr),& r\le u\le r+\delta,\\[6pt]
+u+w_+(u),& u\le r.
+\end{cases}
+\]
+This is continuous in $p$: the three formulas agree at $u=r+\delta$ and at
+$u=r$, and when $p$ passes a vertex, $\lambda\to w_+(0)=r$ from one side and
+$\lambda=r$ on the other (the next side has length at least $2r\ge r+\delta$).
+Every $I(p)$
+\begin{itemize}
+\item lies in two consecutive closed sides, since $\lambda(p)\le u+2r$;
+\item contains a point at distance at least $r$ from $p$: its end if $u\ge
+r+\delta$ or $u\le r$, and the point at arc length $r$ on the side of $p$ if
+$r\le u\le r+\delta$, because then $\lambda(p)\ge r$;
+\item lies in $\cl B(p,r+\delta)$: the part on the side of $p$ has length at
+most $r+\delta$; on the next side the squared distance from $p$ is a convex
+function of $w$, so it is at most its values at $w=0$, which is
+$u^2\le(r+\delta)^2$, and at the largest $w$ that can occur. For $u\le r$ that
+is $w_+(u)$, with value $r^2$; for $r\le u\le r+\delta$ it is
+$w_+(r)=2r\max(\cos\theta,0)$, with value at most
+$u^2-4r\cos^2\theta\,(u-r)\le u^2$.
+\end{itemize}
+By Lemma~\ref{loc:param} with $r+\delta$ in place of $r$ we may parametrise $P$
+so that the arcs $I(p)$ have parameter length $\ell<1/2$; $\ell$ is continuous.
+By the lemma on two lines of \cite{pB} no special trapezoid has first corner $p$ and last
+corner the end of $I(p)$. The theorem on general loops of \cite{pB} gives a cyclic square whose
+arcs $T_i$ contain $I(p_i)$, hence a point at distance at least $r$ from $p_i$,
+and Lemma~\ref{loc:C} applies.
+\end{proof}
+
+Theorem~\ref{loc:B1} improves the scale of Theorem~\ref{loc:P} from $e/3$ to
+$e/2$, but Theorem~\ref{loc:P} uses only what is stated in \cite{matschke}.
+
+\begin{remark}[Bridged loops]\label{loc:B2}
+At a parameter where the first exit $\tau_r$ jumps, from $x_a$ to $x_b$ say,
+one can try to close the loop by the pairs $(t,x)$, $x\in[x_a,x_b]$, with $t$
+fixed. Suppose that $0<r<\tfrac12\sin(2\pi/7)\rho$, that $\tau_r$ is continuous
+except for finitely many such jumps, that at each jump all these pairs satisfy
+\textup{(W)}, and that no pair of the resulting closed curve of pairs is the
+first and last corner of a cyclic square. We expect that then that curve has positive distance
+from the pairs carrying special trapezoids or squares, that it can be tilted
+slightly into a graph $(t,t+\ell(t))$ with the same property, and that
+the theorem on general loops of \cite{pB} and Lemma~\ref{loc:C} give an inscribed square of side
+at least $\min(r'/(2\sqrt2),\gEr{r'/2})$ for every $r'<r$. We have not written out
+a proof, and this is not used.
+\end{remark}
+
+\begin{remark}[Constants]
+The constants are weak. For the unit circle, $\gEr{r/2}=r/2$ and
+Corollary~\ref{loc:C2} gives a square of side about $0.138$, against the true
+$\sqrt2$.
+\end{remark}
+
+\section{Why this does not reach the scale of the endpoint gap}\label{sec:nogo}
+
+To prove the gap conjecture in its earlier form ($S\ge c\,\gE$, \cite{pC}) in this way one would need, for every
+polygon, a loop carrying no special trapezoid whose arcs reach distance
+comparable to $\rho$ from their starting points. Three facts show where this
+stops.
+
+\paragraph{Sharp vertices.} The first exit jumps at a sharp vertex, and the jump can
+be bridged with condition \textup{(W)} only down to $60^\circ$.
+
+\begin{proposition}\label{loc:corner}
+Let two sides of a polygon meet at $v$ at an angle $\theta<\pi/2$, both of
+length at least $2r$. Let $x_1$ be the point of the first side at distance $r$
+from $v$ and $x_4$ the point of the second side at distance $w\in[0,2r\cos\theta]$
+from $v$. Then $(x_1,x_4)$ satisfies \textup{(W)} for all such $w$ if and only
+if $\theta\ge\pi/3$.
+\end{proposition}
+
+\begin{proof}
+Here $b^2=r^2+w^2-2rw\cos\theta\le r^2$. The arc from $x_1$ leaves
+$\cl B(x_1,b)$ at the point $z$ of the first side at distance $b$ from $x_1$,
+and the point of division in \textup{(W)} cannot lie beyond $z$;
+so \textup{(W)} holds if and only if the path from $z$ through $v$ to $x_4$
+lies in $\cl B(x_4,b)$. The distance from $x_4$ is convex along each segment,
+so this means $|v-x_4|\le b$ and $|z-x_4|\le b$. The first is
+$w\le r/(2\cos\theta)$. For the second, $|z-v|=r-b$ and
+\[
+|z-x_4|^2-b^2=b\,\bigl(b-2r+2w\cos\theta\bigr),
+\]
+so it is $b+2w\cos\theta\le2r$. At $w=2r\cos\theta$, where $b=r$, both
+conditions read $4\cos^2\theta\le1$. If $\theta\ge\pi/3$ they hold for all
+$w\le2r\cos\theta$, since then $w\le2r\cos\theta\le r/(2\cos\theta)$ and
+$b+2w\cos\theta\le r+4r\cos^2\theta\le2r$.
+\end{proof}
+
+For polygons sharp vertices do no harm as long as the arcs stay within two
+sides (the lemma on two lines of \cite{pB}); that is what limits Theorems~\ref{loc:P}
+and~\ref{loc:B1} to the scale of the shortest side. For a general curve nothing
+replaces the lemma on two lines of \cite{pB}: a dip of the curve that returns more than
+half way towards the starting point cannot be bridged with \textup{(W)}, and
+can carry special trapezoids.
+
+\paragraph{Every loop is already allowed.} By part~(1) of Matschke's theorem as stated in \cite{pB}, a
+curve without a cyclic square has a special trapezoid on
+\emph{every} loop. So a loop without special trapezoids exists only if a square
+exists, and no way of choosing the loop, by records, by the two-disc condition,
+by bridges or otherwise, can succeed on a curve for which a square is not
+already forced. The discontinuity of the first exit is a symptom of this, not
+its cause.
+
+\paragraph{A reformulation.} Let $C=\{(x_1,x_4):x_1\ne x_4\}$, an open
+cylinder with coordinate $x_4-x_1\in(0,1)$, let $\cl A=S^1\times[0,1]$ be the
+closed annulus obtained by adding the circles $x_4-x_1=0$ and $x_4-x_1=1$, and
+let $Z\subset C$ be the set of pairs that are the first and last corner of a
+special trapezoid.
+
+\begin{proposition}\label{loc:Z}
+If no connected component of the closure of $Z$ in $\cl A$ meets both boundary
+circles, then $\gamma$ has a cyclic square. Equivalently, if $\gamma$
+has none, some component of the closure of $Z$ joins the two boundary circles.
+\end{proposition}
+
+\begin{proof}
+By part~(1) of Matschke's theorem as stated in \cite{pB} it suffices to find a loop in $C$ disjoint
+from $Z$. This follows from the lemma below, applied to the closure $K$ of
+$Z$, because a simple closed curve in $C$ separating the two ends generates
+the fundamental group of $C$.
+\end{proof}
+
+\begin{lemma}[Separation]\label{loc:sep}
+Let $K\subset\cl A$ be compact, and suppose that no component of $K$ meets both
+boundary circles $C_0=S^1\times\{0\}$ and $C_1=S^1\times\{1\}$. Then there is a
+simple closed polygon in $S^1\times(0,1)$, disjoint from $K$, that separates
+$C_0$ from $C_1$.
+\end{lemma}
+
+\begin{proof}
+We first show that there are disjoint closed sets $K_0\supset K\cap C_0$ and
+$K_1\supset K\cap C_1$ with $K=K_0\cup K_1$. This is the cut-wire theorem
+(\cite[Theorem~5.2]{nadler}, as quoted in
+\cite[Theorem~3.2]{lly}), applied to $X=K$ and its closed subsets $E_0=K\cap C_0$, $E_1=K\cap C_1$;
+we include the proof.
+
+\emph{Step 1.} In a compact metric space $X$, if $Q$ is the intersection of all
+sets containing a point $x$ that are both open and closed, then $Q$ is
+connected. Indeed, suppose $Q=F_1\cup F_2$ with $F_1,F_2$ closed and disjoint and
+$x\in F_1$. Take disjoint open sets $V_1\supset F_1$, $V_2\supset F_2$. The
+compact set $X\setminus(V_1\cup V_2)$ is covered by the complements of the
+open-and-closed sets containing $x$, hence by finitely many of them; the
+intersection $U$ of the corresponding sets is open and closed, contains $x$, and
+lies in $V_1\cup V_2$. Then $U\cap V_1=U\setminus V_2$ is both open and closed
+and contains $x$, so it contains $Q$; hence $F_2\subset Q\cap V_2=\emptyset$.
+
+\emph{Step 2.} Let $a\in E_0$ and $b\in E_1$. By Step~1 the set $Q$ of $a$ is a
+connected subset of $K$ containing $a$; it lies in a component of $K$, which by
+hypothesis does not meet both circles, so $b\notin Q$. Thus there is an
+open-and-closed subset $U_{a,b}$ of $K$ with $a\in U_{a,b}$ and
+$b\notin U_{a,b}$. For fixed $a$ the open sets $K\setminus U_{a,b}$ cover the
+compact set $E_1$; taking finitely many and intersecting the corresponding
+$U_{a,b}$ gives an open-and-closed $U_a\ni a$ disjoint from $E_1$. The sets $U_a$
+cover the compact set $E_0$; the union $K_0$ of finitely many of them that cover
+$E_0$ is open and closed in $K$, contains $E_0$ and is disjoint from $E_1$
+(if $E_0$ is empty, $K_0=\emptyset$). Put
+$K_1=K\setminus K_0$.
+
+\emph{Step 3.} The compact sets $K_0\cup C_0$ and $K_1\cup C_1$ are disjoint;
+let $d>0$ be their distance. Divide $\cl A=\mathbb R/\mathbb Z\times[0,1]$ into
+closed squares of side $1/N$ with $\sqrt2/N<d$, and let $Y$ be the union of the
+squares that meet $K_0\cup C_0$. Then $K_0\cup C_0$ lies in the interior of $Y$
+relative to $\cl A$, and $Y$ is disjoint from $K_1\cup C_1$. Let $Y'$ be the
+component of $Y$ containing $C_0$, let $U$ be the component of
+$\cl A\setminus Y'$ containing $C_1$, and $F=\cl A\setminus U$. Then $F$ is a
+union of closed grid squares, it contains $C_0$ and is disjoint from $C_1$, and
+its frontier $\partial F$ is a union of grid edges each lying on exactly one
+square of $F$. These edges belong to the frontier of $Y$, so they are disjoint
+from $K_0\cup C_0$ and from $K_1\cup C_1$, hence from $K$.
+
+Every grid vertex lies on an even number of edges of $\partial F$, so
+$\partial F$ is a union of simple closed polygons with pairwise disjoint edges.
+Adding the boundaries of the squares of $F$ modulo $2$ gives
+$\partial F+C_0$, so $\partial F$ is homologous to $C_0$ modulo $2$, and $C_0$
+generates $H_1(\cl A;\mathbb F_2)$. Hence one of the simple closed polygons is
+not null-homologous modulo $2$ in $\cl A$; a simple closed curve with this
+property separates the two boundary circles.
+\end{proof}
+
+The condition of Proposition~\ref{loc:Z} is not necessary for a square to
+exist. Matschke \cite[Remark~2.4.2(2)]{matschke} describes, with a drawing and
+without proof, a curve containing a spiral for which a path of special
+trapezoids runs from the centre of the spiral, where the quadruple degenerates
+to a point, all the way to $x_4-x_1=1$; for such a curve $Z$ joins the two ends
+whether or not the curve has squares. We have not verified that example. If it
+is right, avoiding special trapezoids can never prove the existence of a square
+for curves with such spirals, and for polygons approximating them the scale at
+which a loop without special trapezoids exists tends to zero. So the bounds of
+this note hold at the scale of the regularity of the curve and not at the
+scale of its endpoint gap, and they do not exclude that the squares of approximating
+polygons shrink to a point.
+
+\begin{remark}[A parametrised size bound]
+If, in some parametrisation, $\gamma$ has no special trapezoid of size
+$\varepsilon\le1/3$, then it has an inscribed square of side at least
+$\delta(\varepsilon)/\sqrt2$, where $\delta(\varepsilon)$ is the least distance
+between points of $J$ at parameter distance at least $\varepsilon$. Indeed, by
+part~(2) of Matschke's theorem as stated in \cite{pB} there is a cyclic square not contained in an open
+arc of length $\varepsilon$; if all its corners were pairwise at parameter
+distance less than $\varepsilon\le1/3$ they would lie in such an arc; so two of
+them are at distance at least $\delta(\varepsilon)$, and two corners of a square
+of side $s$ are at most $\sqrt2\,s$ apart.
+\end{remark}
+
+\paragraph{What is new.} The method of this note is Matschke's. We have not
+found bounds of the form $\min(c\,r,\,\gEr{r/2})$ stated; we did not search the
+literature systematically, and a bound of the same kind in other terms is known
+(see below). Matschke's Corollary~2.13 gives the existence of a
+square for every curve in a $C^0$-neighbourhood of radius $1/(4\kappa)$ of a
+$C^2$ curve with curvature at most $\kappa$, without a bound for its size;
+Corollary~\ref{loc:C2} bounds the size, but only for the $C^2$ curve itself.
+A local size bound of a different form is in Cantarella, Denne and
+McCleary \cite{cdm}. For an embedded closed curve of finite total curvature, in
+any dimension, they define the \emph{$\pi$-distance}: the supremum of the
+$d$ such that every subarc whose endpoints are less than $d$ apart has
+total curvature less than $\pi$ \cite[Definition~7]{cdm}. They show that
+\emph{every} inscribed square has side at least the $\pi$-distance
+\cite[Lemma~8]{cdm}, that the $\pi$-distance is positive when the curve has no
+cusps \cite[Lemma~9]{cdm}, and that such a curve has an inscribed square
+\cite[Theorem~11]{cdm}; $C^2$ curves and polygons are of this kind. So for the
+curves of Theorem~\ref{loc:P} and Corollary~\ref{loc:C2} the existence of a
+local lower bound for inscribed squares is not new, and theirs holds for every
+inscribed square, while ours is for one square. The two bounds are of the same
+nature, a scale below which the curve cannot turn back on itself, cut off by the
+distance at which it returns to itself; they are expressed through different
+quantities, total curvature of subarcs there and reach here, and we have not
+determined whether either implies the other. What the form
+$\min(c\,r,\,\gEr{r/2})$ adds is the connection with the endpoint gap: it is the same
+quantity $\gEr{r}$, at a small radius, that the gap conjecture in its earlier form ($S\ge c\,\gE$, \cite{pC}) is about
+at the radius $\rho$.

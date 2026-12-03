@@ -1,0 +1,205 @@
+% gap_stab_proofs.tex -- proofs of Proposition nb:R and Corollary nb:R1, Remark nb:Rrem, Example nb:B.
+\section{Proofs, a remark and an example}\label{nb:further}
+
+This section contains the proofs of Proposition~\ref{nb:R} and
+Corollary~\ref{nb:R1}, a remark on the constant and on $C^2$ base curves, and
+an example of a curve to which that corollary applies.
+
+\begin{proof}[Proof of Proposition~\ref{nb:R}]
+(1) Let $c_0$ be an incentre of $J$. Then
+$\operatorname{dist}(c_0,J)=\rho(J)\ge r>\eta$, so the curves
+$(1-u)\gamma+u\gamma_0$, $0\le u\le1$, avoid $c_0$, and $\gamma_0$ has the same
+winding number about $c_0$ as $\gamma$, namely $+1$.
+
+(2) Suppose that $(x_1,\dots,x_4)$ is such a special trapezoid, with
+distances $(s,s,s,b,e,e)$, $s>b$. Put $p=\gamma(x_1)$, $y_i=\gamma_0(x_i)$ and
+$\lambda_i=x_i-x_1$, so that
+$0<\lambda_2<\lambda_3<\lambda_4\le\ell^*(x_1)<1$, and let $\Delta$,
+$\lambda_{\max}$ and the rest be those of Definition~\ref{nb:N} for $t=x_1$,
+$y=y_1$; this is legitimate by (1). By parts~(1) and~(2) of the lemma on bridges of \cite{pB} the arc
+$\gamma([x_1,x_4])$ lies in $\cl B(p,r)$, and it contains the first exit
+$E(p)$, at distance $r$ from $p$, at the parameter $x_1+\ell(x_1)\le x_4$.
+Distances between points of $\gamma_0$ differ by at most $2\eta$ from those
+between the points of $\gamma$ with the same parameters. Hence
+$\Delta \le r+2\eta$ on $[0,\lambda_4]$, so $\lambda_4\le\lambda_{\max}$; and
+$\Delta(\ell(x_1))\ge r-2\eta$, so $\lambda_0$ exists and
+$\lambda_0\le\ell(x_1)\le\lambda_4$. Therefore $\Delta(\lambda_4)\ge d:=d(y_1)$,
+that is $|y_1-y_4|\ge d$, and $b=|\gamma(x_1)-\gamma(x_4)|\ge d-2\eta$. Then
+$s>d-2\eta$ and $\Delta(\lambda_2)=|y_1-y_2|\ge s-2\eta>d-4\eta$, so
+$\lambda_1\le\lambda_2$. As $\lambda_1\le\lambda_2<\lambda_3<\lambda_{\max}$,
+the points $y_2$ and $y_3$ lie in $K(y_1)$. But
+$|y_2-y_3|\ge s-2\eta>d-4\eta\ge\diam K(y_1)$, a contradiction. The hypothesis
+of the theorem on no special trapezoid on a bridge of \cite{pB} concerns the special trapezoids with
+$\ell(x_1)<x_4-x_1<\ell^*(x_1)$, which are among those excluded.
+
+(3) By (2), the theorem on no special trapezoid on a bridge of \cite{pB} applies to $J$ at the radius $r\le\rho(J)$; it
+gives the square, the alternative, and side at least $\gEr{r}(J)$. For the last
+inequality let $s\ne t$ with $\reach_J(\gamma(s),\gamma(t))\ge r$. Each of
+the two parameter arcs between $s$ and $t$ contains a point $u$ with
+$|\gamma(u)-\gamma(s)|\ge r$, hence with
+$|\gamma_0(u)-\gamma_0(s)|\ge r-2\eta$; so
+$\reach_{J_0}(\gamma_0(s),\gamma_0(t))\ge r-2\eta$, and
+$|\gamma(s)-\gamma(t)|\ge|\gamma_0(s)-\gamma_0(t)|-2\eta\ge
+\gEr{r-2\eta}(J_0)-2\eta$. Take the infimum over such pairs.
+
+For the last sentence let $c_0'$ be an incentre of $J_0$. Every point of $J$ is
+within $\eta$ of a point of $J_0$, so the open disc of radius
+$\rho(J_0)-\eta$ about $c_0'$ does not meet $J$; and the homotopy of (1)
+avoids $c_0'$, because $|\gamma_0-c_0'|\ge\rho(J_0)>\eta$, so $\gamma$ winds
+once about $c_0'$ as $\gamma_0$ does. Hence that disc lies in the interior of
+$J$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{nb:R1}]
+Reversing both parametrisations if necessary, we may take that of $J$
+counterclockwise. Put $r=R-\eta$. Since $\rho(\partial W)=R>\eta$, the last
+sentence of Proposition~\ref{nb:R} gives $r\le\rho(J)$. Also
+$r\ge40\eta>2\eta$ and $r+2\eta=R+\eta<2R\le L$.
+
+\emph{Property $(N_{r,\eta})$ of $\partial W$.} Let $y\in\partial W$, let $c>0$
+be the distance from $y$ to the first vertex $v$ strictly after $y$, and let
+$\Lambda\ge2R$ be the length of the side that begins at $v$. Going
+counterclockwise from $y$, the distance from $y$ is the path length $u$ on the
+segment from $y$ to $v$, and $\sqrt{c^2+w^2}$ at the point of the next side at
+distance $w$ from $v$. It is strictly increasing along these two segments, and
+at the end of the second it is at least $\Lambda\ge2R>r+2\eta$. So $\Delta$ is
+strictly increasing on $[0,\lambda_{\max}]$, with $\Delta(\lambda_{\max})=r+2\eta$;
+hence $\lambda_0$ exists, $d(y)=r-2\eta$, and $K(y)$ is the set of points of
+these two segments at distance between $r-6\eta$ and $r+2\eta$ from $y$. Let
+$z,z'$ be two points of $K(y)$, $z$ before $z'$. If both are on the first
+segment, $|z-z'|\le8\eta$. If both are on the second, at $w\le w'$, then
+$(w'-w)^2\le w'^2-w^2\le(r+2\eta)^2-(r-6\eta)^2=16\eta r-32\eta^2$. If $z$ is
+on the first, at $u$, and $z'$ on the second, at $w'$, then $c\le r+2\eta$
+and $u\ge r-6\eta$, so $c-u\le8\eta$, and
+$w'^2\le(r+2\eta)^2-c^2\le16\eta r-32\eta^2$ because $c\ge u\ge r-6\eta$; so
+$|z-z'|^2=(c-u)^2+w'^2\le32\eta^2+16\eta r$. In all cases
+\[
+(d(y)-4\eta)^2-|z-z'|^2\ \ge\ (r-6\eta)^2-32\eta^2-16\eta r
+=r\,(r-28\eta)+4\eta^2>0 ,
+\]
+since $r\ge40\eta$. So $\diam K(y)<d(y)-4\eta$.
+
+\emph{The endpoint gap of $\partial W$.} Let $0<r'\le R$ and $a\in\partial W$, on a
+side $\sigma$. The open disc $B(a,r')$ meets each side in a segment or not at
+all. It does not meet the side opposite to $\sigma$, which is at distance at
+least $2R$ from $a$. A side next to $\sigma$ is perpendicular to it, so the
+point of its line nearest to $a$ is the common vertex; hence the disc meets
+that side only if it contains that vertex, and then the piece in that side
+and the piece in $\sigma$, which contains $a$, have the vertex in common. So
+$\partial W\cap B(a,r')$ is connected, and $\gEr{r'}(\partial W)=r'$ by
+part~(3) of the lemma on the arc of first exit of \cite{pB}. With $r'=r-2\eta=R-3\eta$, Proposition~\ref{nb:R}(3)
+gives a cyclic square of side at least
+$\gEr{r}(J)\ge(R-3\eta)-2\eta=R-5\eta$.
+\end{proof}
+
+\begin{remark}\label{nb:Rrem}
+(1) The constant $41$ is not sharp. The proof uses $\eta\le R/41$ only
+through $r\,(r-28\eta)+4\eta^2>0$, $r>6\eta$ and $r+2\eta<2R$, which hold as
+soon as $R-\eta\ge28\eta$; so $\eta\le R/29$ would do with the same proof.
+
+(2) \emph{$C^2$ base curves.} Let $J_0$ be a $C^2$ Jordan curve with
+curvature at most $k$ in absolute value, and let $r,\eta$ satisfy
+$0<2\eta<r$, $6\eta<r$, $k\,(r+2\eta)<2$ and
+\[
+\frac{8\,\eta\,k\,(r+2\eta)}{m}\ \le\ r-6\eta,\qquad
+m=\min\Bigl(\sin\bigl(k(r-6\eta)\bigr),\ \sin\bigl(2\arcsin\tfrac{k(r+2\eta)}2\bigr)\Bigr).
+\]
+Then $J_0$ has $(N_{r,\eta})$, and so every Jordan curve $J$ with a
+parametrisation within $\eta$ of one of $J_0$ and with $r\le\rho(J)$ has a
+cyclic square of side at least $\gEr{r}(J)$, with the alternative of
+Proposition~\ref{nb:R}(3). Indeed, by the proof of part~(2) of the lemma on first exit of \cite{pB},
+along $J_0$ parametrised by arc length $w$ from $y$ the distance $D$ from $y$
+satisfies $D\,D'\ge\sin(kw)/k$ for $w<\pi/k$ and
+$D(w)\ge\frac2k\sin\frac{kw}2$; so $D$ is strictly increasing until it has
+passed $r+2\eta<2/k$, $d(y)=r-2\eta$, on $K(y)$ one has
+$r-6\eta\le w\le\frac2k\arcsin\frac{k(r+2\eta)}2$ and therefore
+$D'\ge m/(k(r+2\eta))$, and $K(y)$ has length at most
+$8\eta\,k\,(r+2\eta)/m$. The base curve may be a dumbbell with a neck of any
+width, as after the corollary on $C^2$ curves of \cite{pB}; then the bound $\gEr{r}(J)$ is at most of
+the order of the width of the neck plus $2\eta$. This adds no curve
+with a square: the condition forces $8\eta k<1$, so $J$ lies in the
+$\frac1{8k}$-neighbourhood of $J_0$, inside the $\frac1{4k}$-neighbourhood of
+Matschke's Corollary~2.13. It adds that the square is cyclic and $r$-large
+(the remark of \cite{pB} that the square of the theorem on no special trapezoid on a bridge is $r$-large), of side at least $\gEr{r}(J)$.
+\end{remark}
+
+\begin{example}[A curve near a rectangle with no tame arc]\label{nb:B}
+This example illustrates how wild a curve covered by
+Corollary~\ref{nb:R1} may be. It is not a curve beyond the literature:
+by Remark~\ref{nb:Rnew} it has a square by Matschke's Corollary~2.13.
+
+\emph{The spiral.} For a
+point $z$, a unit vector $e$ and $\delta>0$, the \emph{polygonal double
+spiral} $\Sigma(z,\delta,e)$ consists of $z$ and of two arms, the polygonal
+line through the points $z+\delta\sqrt{4/(4+j)}\;\mathrm i^{\,j}e$,
+$j=0,1,2,\dots$ ($\mathrm i$ the quarter turn), and its image under the
+reflection in $z$. It is a Jordan arc of infinite length from $z+\delta e$ to
+$z-\delta e$ in the closed disc of radius $\delta$ about $z$ (on each of the
+four rays the vertices of the two arms alternate, with decreasing distances
+from $z$, so the segments in each quadrant are nested).
+
+\emph{The construction.} Let $Q=[0,6]\times[0,2]$, and let
+$J_1$ be $\partial Q$ with the segment from $(2-\delta_0,0)$ to
+$(2+\delta_0,0)$ replaced by $\Sigma((2,0),\delta_0,e_1)$,
+$\delta_0=\frac1{200}$. Given $J_k$, a Jordan curve made of countably many
+segments that accumulate only at finitely many spiral centres, let $J_{k+1}$
+be obtained by replacing, in each of the finitely many segments $\sigma$ of
+$J_k$ of length at least $1/k$, the part within $\delta$ of its midpoint $m$
+by $\Sigma(m,\delta,e)$, $e$ parallel to $\sigma$, where
+$\delta=\delta(k,\sigma)\le|\sigma|/4$ is so small that the closed disc of radius
+$\delta$ about $m$ meets $J_k$ only in $\sigma$, and that the closed discs of
+one stage are pairwise disjoint (the midpoints are finitely many distinct
+points). The second condition is needed: two spirals of the same stage in
+overlapping discs can cross.
+
+The parametrisation
+$\gamma_{k+1}$ agrees with $\gamma_k$ outside the parameter intervals of the
+replaced parts, so $\sup|\gamma_{k+1}-\gamma_k|\le\Delta_k$, the largest
+$2\delta$ of the stage. The numbers $\delta$ of stage $k$ are chosen so that
+$\Delta_k\le2^{-k}/2400$ and $\Delta_k\le2^{-(k-i)-3}d_i$ for
+$2\le i\le k$, where
+$d_i=\min\{|\gamma_i(s)-\gamma_i(t)|:|s-t|\ge1/i\}>0$; these are finitely
+many conditions at each stage, all known when the stage is carried out, and
+this is how the infinitely many constraints are met. Then $\gamma_k$
+converges uniformly to a map $\gamma$ with
+$\sup|\gamma-\gamma_i|\le d_i/4$ for $i\ge2$, so $\gamma$ is injective, and
+$J_B=\gamma(S^1)$ is a Jordan curve with a parametrisation within
+$\eta=\frac1{100}+\frac1{2400}<\frac1{41}$ of one of $\partial Q$.
+By Corollary~\ref{nb:R1}, $J_B$ has a cyclic square of side
+at least $1-5\eta>0.94$.
+
+\emph{The centres are dense.} Centres and vertices of spirals are never moved.
+Every parameter $s$ is a limit of parameters of centres. Indeed, if $s$ is
+not itself the parameter of a centre, its image at each stage lies on a
+segment $\sigma$ of the current curve; that segment is cut at some later stage,
+and after the cut the image of $s$ lies on a segment at most half as long, a
+remaining piece of $\sigma$ or a segment of the new spiral (this is where
+$\delta\le|\sigma|/4$ is used). The parameter intervals of these segments are
+nested, each contains the parameter of the centre placed at its midpoint, and
+their images under $\gamma$ have diameters tending to $0$: the interval of a
+segment $\sigma$ of $J_k$ is mapped onto $\sigma$ by $\gamma_k$, and
+$\sup|\gamma-\gamma_k|\le\sum_{j\ge k}\Delta_j\le2^{1-k}/2400$, so its image
+under $\gamma$ has diameter at most $|\sigma|+2^{2-k}/2400$. As $\gamma$ is
+injective, the intervals shrink to $s$.
+
+\emph{No tame arc.} At a centre $z$ of a spiral, with $s_j=\delta\sqrt{4/(4+j)}$ the distance
+of the vertex $j$ of an arm from $z$, the
+chord from the vertex $j$ to the vertex $j+1$ is
+$\mathrm i^{\,j}(-s_j+\mathrm i\,s_{j+1})e$, and its direction
+converges along $j\equiv m\pmod 4$ to
+$v_m=\mathrm i^{\,m}(-1+\mathrm i)e/\sqrt2$, $m=0,1,2,3$: four directions a
+quarter turn apart. The directions of the ordered chords of an arc form a
+connected set, and a connected set of directions that contains four
+directions about a quarter turn apart contains an arc of more than a half
+turn. So every sub-arc of $J_B$ has a chord parallel to every line; it
+contains no segment, is not rectifiable, and is not locally monotone, in the
+sense recalled in the remark on the hypothesis and local monotonicity of \cite{rStructure}.
+
+\emph{No radius for the theorem on no neck at radius $r$ of \cite{pB}.} Moreover $\gEr{r}(J_B)<r$ for every
+$r\le\rho(J_B)$, so the theorem on no neck at radius $r$ of \cite{pB} applies to $J_B$ at no radius:
+otherwise part~(2) of the proposition on no spiral of \cite{pB}, applied at a centre $p$ to
+consecutive vertices of the arm that runs into $p$, would give
+$\langle v_m,\,p-a_*\rangle\ge0$ for all four $m$; as $v_{m+2}=-v_m$ and
+$v_0,v_1$ span the plane, this forces $p=a_*$, against $|p-a_*|=r$. We have
+not decided whether $J_B$ is Liouville regular.
+\end{example}

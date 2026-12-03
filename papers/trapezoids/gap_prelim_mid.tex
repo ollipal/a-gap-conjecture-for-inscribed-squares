@@ -1,0 +1,65 @@
+% gap_prelim_mid.tex -- the midpoint reach and the midpoint gap (used in Section sec:midgap)
+\begin{definition}[Midpoint reach and midpoint gap]\label{def:mid}
+For $a\ne b$ in $J$ let $m=\frac12(a+b)$ be the midpoint of the chord and
+$A_1,A_2$ the two closed arcs of $J$ from $a$ to $b$, and put
+\[
+\reachm(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-m| .
+\]
+For $\sigma>0$ the \emph{midpoint gap at radius $\sigma$} is
+\[
+\gms{\sigma}(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reachm(a,b)\ge\sigma\,\bigr\}
+\qquad(\inf\emptyset=+\infty),
+\]
+and the \emph{midpoint gap} of $J$ is $\gm(J)=\gms{\rho(J)}(J)$.
+An unordered pair $\{a,b\}$ with $\reachm(a,b)\ge\sigma$ is
+\emph{midpoint-admissible at radius $\sigma$}; without mention of a radius,
+$\sigma=\rho(J)$ is meant. A midpoint-admissible pair at radius $\sigma$ with
+$|a-b|<2\sigma$ is a \emph{midpoint neck at radius $\sigma$}, and for
+$\sigma=\rho(J)$ simply a \emph{midpoint neck}, of width $|a-b|$.
+\end{definition}
+
+So $\reachm(a,b)\ge\sigma$ means that neither of the two arcs from $a$ to $b$
+lies in the open disc $B(m,\sigma)$. The midpoint reach is symmetric in $a$
+and $b$, and $\gms{\sigma}$ is nondecreasing in $\sigma$. The definition is
+that of the reach and of $\gEr{r}$ with the disc centred at the midpoint of the
+chord and not at its first end. The midpoint gap is the subject of
+\cite{pC}, where its lower semicontinuity under uniform
+convergence is proved; that is not used in this paper. Its positivity is
+Lemma~\ref{mid:radius}(3). By
+Lemma~\ref{mid:basic}(2) below, $J$ has no midpoint neck exactly when
+$\gm(J)=2\rho(J)$. The midpoint gap is not used before
+Section~\ref{sec:midgap}.
+
+\begin{lemma}\label{mid:basic}
+Let $J$ be a Jordan curve with inradius $\rho$, and let $a\ne b$ be points of
+$J$ at distance $d=|a-b|$.
+\begin{enumerate}
+\item $\reach(a,b)-\frac d2\le\reachm(a,b)\le\reach(a,b)+\frac d2$, and
+$\reachm(a,b)\ge\frac d2$.
+\item For $0<\sigma\le\rho$, $\gms{\sigma}(J)\le2\sigma$. In particular
+$\gm(J)\le2\rho$.
+\item For a circle of radius $\rho$ and $0<\sigma\le\rho$,
+$\gms{\sigma}=2\sigma$. In particular $\gm=2\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For every point $x$ we have $\bigl||x-m|-|x-a|\bigr|\le|a-m|=\frac d2$. So
+on each of the two arcs the largest distance from $m$ and the largest
+distance from $a$ differ by at most $\frac d2$, and the same holds for the
+smaller of the two maxima. The point $a$ lies on both arcs, at distance
+$\frac d2$ from $m$.
+
+(2) By Lemma~\ref{lem:basic}(1), $\diam J\ge2\rho\ge2\sigma$. Let $p,q\in J$
+with $|p-q|\ge2\sigma$. The function $x\mapsto|x-p|$ is continuous on the
+connected set $J$ and takes the values $0$ and $|p-q|$, so there is $b\in J$
+with $|p-b|=2\sigma$. By (1), $\reachm(p,b)\ge\sigma$, so
+$\gms{\sigma}\le|p-b|=2\sigma$.
+
+(3) Let $a\ne b$ be points of the circle with $d<2\sigma\le2\rho$. A point $x$
+of the shorter of the two arcs sees the chord under an angle of at least
+$90^\circ$ (the inscribed angle over the longer arc), so it lies in the
+closed disc with diameter $ab$, that is, $|x-m|\le\frac d2$. Hence
+$\reachm(a,b)=\frac d2<\sigma$. So no pair at distance less than $2\sigma$ is
+admitted in the infimum, and $\gms{\sigma}\ge2\sigma$; equality holds by (2).
+\end{proof}

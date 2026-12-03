@@ -1,0 +1,19 @@
+COMPLETE n = 9: in-memory enumeration, 4 threads, 0.2 s; fixed polyominoes 9910, free hole-free with simple boundary 1248, checksum 302d9a8260e1e347
+curves 1248   verdicts [fails PROVED, holds PROVED, undecided]:
+  (R) S >= min(sqrt2 rho, G)                    [0, 1248, 0]
+  (W) S >= G/sqrt2                              [0, 1248, 0]
+  (T) Theorem B                                 [0, 1248, 0]
+  (O) G >= g                                    [0, 1248, 0]
+  (Q) a lattice cyclic square m-large at rho    [0, 1248, 0]   ('fails' = no LATTICE cyclic square is m-large: not a violation, family members untested)
+  G <= (2/sqrt5) rho                            [1242, 6, 0]   (here [no, yes, undecided])
+  G: exact (lo = hi) 1243   upper end an explicit pair 1246   cell budget hit 0   cells/curve 254 (max 33521)
+  histogram of G/rho (UPPER end sqrt(G_hi^2/rho_lo^2)), bins of 0.1 from 0, last >= 2: [0, 0, 0, 0, 0, 0, 0, 0, 6, 20, 405, 0, 0, 0, 49, 0, 617, 149, 0, 0, 2]
+  min S/min(sqrt2 rho, G) (lower end: S / min(sqrt2 rho_hi, G_hi)): 1.414213562  (ratio of squares 1099511627776/549755813888)
+      S^2 1 | rho^2 [0.250000000,0.250000000] exact | G^2 [1.000000000,1.000000000] exact (upper end = 4 rho_hi^2) | g^2 [0.250000000,0.250000000] exact | G/rho in [2.000000,2.000000] | S/G in [1.000000,1.000000] | cyclic lattice squares 9 (Q) 4*best^2 85 | poly 0,0;1,0;1,9;0,9 | cells [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8)]
+  min S/G (lower end S/G_hi): 1.000000000  (ratio of squares 1099511627776/1099511627776)
+      S^2 1 | rho^2 [0.250000000,0.250000000] exact | G^2 [1.000000000,1.000000000] exact (upper end = 4 rho_hi^2) | g^2 [0.250000000,0.250000000] exact | G/rho in [2.000000,2.000000] | S/G in [1.000000,1.000000] | cyclic lattice squares 9 (Q) 4*best^2 85 | poly 0,0;1,0;1,9;0,9 | cells [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8)]
+  min S/G (lower end) among curves NOT proved to have G > (2/sqrt5) rho: 2.220365032  (ratio of squares 5497558138880/1115118632960)
+      S^2 5 | rho^2 [1.372582557,1.372587026] | G^2 [1.014150891,1.014194489] | g^2 [1.000000000,1.000000000] exact | G/rho in [0.859570,0.859590] | S/G in [2.220365,2.220413] | cyclic lattice squares 4 (Q) 4*best^2 41 | poly 0,0;3,0;3,2;2,2;2,4;1,4;1,3;0,3 | cells [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1)]
+  min G/rho (upper end G_hi/rho_lo): 0.859586980  (ratio of squares 1115110638592/1509170481289)
+      S^2 5 | rho^2 [1.372582557,1.372587026] | G^2 [1.014150891,1.014187218] | g^2 [1.000000000,1.000000000] exact | G/rho in [0.859570,0.859587] | S/G in [2.220373,2.220413] | cyclic lattice squares 4 (Q) 4*best^2 41 | poly 0,0;3,0;3,2;2,2;2,3;1,3;1,4;0,4 | cells [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+  listed (verdict not 'holds' for R, W, T, O, Q): 0 (first 0 below)

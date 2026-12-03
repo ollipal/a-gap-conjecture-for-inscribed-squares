@@ -1,0 +1,27 @@
+% Note: A bound for every polygon, and a local form.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{note}
+\input{../../common/preamble}
+\hypersetup{pdftitle={A bound for every polygon, and a local form},pdfauthor={Olli Paloviita}}
+\title{A bound for every polygon, and a local form}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785051}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every simple polygon with shortest side $e$ has an inscribed square, with
+corners in cyclic order, of side at least $\min(e/(6\sqrt2),\,\gEr{e/6})$, where
+the endpoint gap $\gEr{r}$ at radius $r$ is the least distance between two points of the polygon each of whose
+connecting arcs goes at least $r$ away from the first. Bounds of the same
+shape, $\min(c\,r,\,\gEr{r/2})$, hold for Jordan curves that leave their discs of
+a small radius $r$ at once, for $C^2$ curves and for polygons up to half the
+shortest side. The method is Matschke's: a loop of pairs that carries no
+special trapezoid. Three facts show why it cannot reach the scale of
+the inradius in general.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{gap_local}
+\input{../../common/refs}
+\end{document}

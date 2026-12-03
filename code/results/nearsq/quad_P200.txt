@@ -1,0 +1,23 @@
+== VALIDATION
+  [ok] k = 1 on 3-4-5 triangle: 2 squares, side^2 = [144/49 (side 1.714286), 3600/1369 (side 1.621622)], identical to exact::inscribed_squares (2 squares; its 'families' list: [[0, 2, 0, 2]])
+  [ok] k = 1 on P(100): 1 squares, side^2 = [40003041854348309/40393943718129 (side 31.469394)], identical to exact::inscribed_squares (1 squares; its 'families' list: [])
+  [ok] 3-4-5 triangle squares have side^2 144/49 and 3600/1369 (hand)
+  [ok] k = 2 on the 3-4-5 triangle: 4 rectangles, short sides [0.967741935483871, 1.0909090909090908, 1.2, 1.2244897959183674] = hand values 6/5, 12/11, 60/49, 30/31
+  [ok] sweep on the 3-4-5 triangle (R = 0): some quadruple is valid on all of [1, 3]
+  [ok] sweep with R = 120/49: aspect 2 is covered (the hypotenuse rectangle has long side exactly R)
+  [ok] NEGATIVE: sweep with R^2 = (120/49)^2 (1 + 10^-6): aspect 2 is NOT covered
+  [ok] unit square, k = 2: 2 sliding families 1 x 1/2, 6 isolated rectangles = 4 family ends + 2 tilted 45-degree rectangles with sides^2 2/9, 8/9 (hand)
+  [ok] NEGATIVE: a rectangle with one corner moved by 1/1000 is rejected by the exact verifier
+  [ok] NEGATIVE: the same rectangle is rejected as an aspect-3 rectangle
+VALIDATION PASSED
+
+QUAD [5, 8, 10, 1] of data/rooms13.txt m = 200
+  D(s) = (-2357572326784) s^2 + (875385256) s^1 + (2357535362296) s^0
+  |V(s)|^2 = (99846505265531567694536960) s^2 + (-199727851177977032572639744) s^1 + (99882020033061676718610688) s^0
+  root of D: s_inf = (109423157/294696540848 + sqrt(347378770071161109380153/86846051187776932559104)) / 2 ~ 1.000177831635022 (enclosure (1.0001778316350223, 1.0001778316350223))
+  s = 1: long side^2 = 658320914269375496/686474008021201 (~ 30.967545); corners on their closed edges: true
+  s = 1.0001: long side^2 = 26240990245811362975643316188966785/5260436551607981829724363499776 (~ 70.628375); corners on their closed edges: true
+  s = 1.0002: long side^2 = 29204090010930460918025359665/475239957069565278396944 (~ 247.893629); corners on their closed edges: false
+  s = 1.0003: long side^2 = 26291338316994172675169712362669585/12963248933728212336279154041856 (~ 45.034922); corners on their closed edges: false
+  s = 1.00034: long side^2 = 16461799945278457727765080261871889985/14276639781690840303309080860631296 (~ 33.956714); corners on their closed edges: false
+  s = 1.000341: long side^2 = 2634022856602328866446292391933128743770385/2312523027789139330154644492643138844736 (~ 33.749453); corners on their closed edges: false

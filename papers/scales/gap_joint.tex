@@ -1,0 +1,1217 @@
+% gap_joint.tex -- paper G, Section 2: confined arcs and the joint theorem
+% (h-sets, Lemmas jt:H, jt:C, jt:Z; Theorem jt:J; the width gap; examples).
+\section{Confined arcs: the joint theorem}\label{sec:joint}
+
+\cite[Corollary~\extB{nb:Rgap}]{pB} and \cite[Theorem~\extB{mid:B}]{pB} apply the theorem on regions
+of pairs to the set of pairs whose arc lies in a disc: about the first point
+of the arc in the one, about the midpoint of its chord in the other. In each
+case a pair of points closer than the threshold is harmless when one of the
+two arcs between them stays in the disc. This section uses several such
+criteria at once. Call an arc with end points $p$ and $q$ \emph{confined} if
+it lies in a disc of radius $\sigma$ about the midpoint of its chord, or in
+a disc of radius $r$ about $p$, or in a disc of radius $r$ about $q$, or in
+a strip of width less than $c$, or within $\eta$ of the line through $p$ and
+$q$; and let the \emph{joint gap} $\Gamma$ be the least distance of two
+points neither of whose arcs is confined. The joint theorem
+(Theorem~\ref{jt:J}) says: if
+\[
+\Gamma\ \ge\ \max\Bigl(\frac2{\sqrt5}\,\sigma,\ \frac r{\sqrt2},\ c,\ \eta\Bigr),
+\]
+then the curve has a cyclic square none of whose four long arcs is confined,
+and its side is at least $\min(\sqrt2\,\rho,\Gamma)$. The parameters are
+restricted only by $\sigma<\rho$, $r\le\rho$, $c<\rho$ and $\eta<\rho/2$;
+there is no condition that couples them. With one criterion the theorem is
+\cite[Theorem~\extB{mid:B}\textup{(1)}]{pB}, or a form of \cite[Corollary~\extB{nb:Rgap}]{pB} in
+which one square is large for both directions along the curve, or a theorem
+on the width of arcs (Corollaries~\ref{jt:R} and~\ref{jt:W}). With all
+criteria at one scale $\tau$ it reads: if every two points closer than
+$\tau$ are joined by an arc that is thin, or near one of its ends, or near
+the middle of its chord, at the scale $\tau$, then $S\ge\tau$
+(Corollary~\ref{jt:scale}). Thin fingers, sharp corners and thin walls, which
+defeat the theorems of \cite[Sections~\extB{sec:nobottle} and~\extB{sec:midgap}]{pB}
+(\cite[Proposition~\extB{mid:finger}]{pB}), are confined by the strip; what remains
+unconfined at the scale $\tau$ is a part of the curve that is at least
+$\tau$ wide behind a door narrower than $\tau$.
+
+Three things make this possible. The region theorem is used in the form
+with hypotheses \textup{(S1)} and \textup{(S2)} (\cite[Theorem~\extB{el:E}]{pB}), which
+needs no special parametrisation. Its hypotheses are verified by one
+covering lemma: the curve is not the union of two sets each of which lies in
+an open half-plane that does not contain the incentre (Lemma~\ref{jt:C}).
+And the size of the square comes from a winding number: if each of the four
+short arcs of a cyclic square lies in such a half-plane, the incentre is
+inside the square and the side is at least $\sqrt2\,\rho$
+(Lemma~\ref{jt:Z}). The same constant $\sqrt2\,\rho$ therefore holds for
+every criterion, discs and strips alike.
+
+The last part of the section defines the \emph{width gap} $g_W$, the
+supremum of the scales $c<\rho$ at which every two points closer than $c$
+are joined by an arc of width less than $c$, and proves $S\ge g_W$ for every
+Jordan curve (Theorem~\ref{jt:U}). For a simple polygon this gives
+$S\ge\min(\lambda_0,\rho)$ with $\lambda_0$ the least distance between two
+sides without a common vertex (Proposition~\ref{jt:poly}). The width gap can
+be $0$ (Example~\ref{jt:J0}), and no existence of a square on a curve where
+none was known is claimed (Remark~\ref{jt:exist}).
+
+Throughout this section $J=\gamma(S^1)$ is a Jordan curve with interior $D$
+and inradius $\rho$, parametrisations are positively oriented, and $c_0$ is
+an incentre. The open disc $B(c_0,\rho)$ lies in $D$, so
+\begin{equation}\label{jt:far}
+|x-c_0|\ \ge\ \rho\qquad\text{for every }x\in J .
+\end{equation}
+The cylinder of pairs $\mathcal A=S^1\times(0,1)$, closing pairs, the forward
+and the backward arc of a pair and $\partial W$ are those of
+\cite[Sections~\extB{el:regions} and~\extB{sec:midgap}]{pB}; $u\cdot x$ is the scalar
+product.
+
+\subsection{Sets in a half-plane that misses the incentre}
+
+\begin{definition}[h-sets]\label{jt:hset}
+A subset $X$ of $J$ is an \emph{h-set} (for the incentre $c_0$) if it lies in
+an open half-plane that does not contain $c_0$.
+\end{definition}
+
+An open half-plane that does not contain $c_0$ has the form
+$\{x:n\cdot(x-c_0)>\alpha\}$ with a unit vector $n$ and a number
+$\alpha\ge0$; it lies in $\{x:n\cdot(x-c_0)>0\}$, whose boundary line passes
+through $c_0$.
+
+\begin{lemma}[Arcs in discs and strips]\label{jt:H}
+Let $X$ be a non-empty subset of $J$.
+\begin{enumerate}
+\item Suppose that $X$ lies in a closed disc $\cl B(z,R)$ with $R<\rho$, or
+with $R=\rho$ and $z\ne c_0$, or in an open disc $B(z,R)$ with $R\le\rho$.
+Then $z\ne c_0$ and $X$ lies in the open half-plane
+$\{x:(x-c_0)\cdot(z-c_0)>0\}$; so $X$ is an h-set. In particular this holds
+for a closed disc of radius at most $\rho$ whose centre $z$ is a point of
+$J$.
+\item Suppose that $X$ is connected and lies in a closed strip of width less
+than $\rho$. Then $X$ is an h-set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $z=c_0$, a point $x$ of $X$ has $|x-z|\ge\rho$ by \eqref{jt:far},
+which is excluded in each of the three cases; a point $z$ of $J$ is not
+$c_0$. Let $x\in J$ with $(x-c_0)\cdot(z-c_0)\le0$. Then, by \eqref{jt:far},
+\[
+|x-z|^2=|x-c_0|^2-2\,(x-c_0)\cdot(z-c_0)+|z-c_0|^2\ \ge\ \rho^2+|z-c_0|^2\ >\ \rho^2 ,
+\]
+so $x$ is in no closed disc of radius at most $\rho$ about $z$, and $x\notin X$.
+
+(2) Write the strip as $\{x:\alpha\le\nu\cdot(x-c_0)\le\alpha'\}$ with a unit
+vector $\nu$ and $\alpha'-\alpha<\rho$. If $\alpha>0$, the strip lies in the
+open half-plane $\{\nu\cdot(x-c_0)>0\}$, and if $\alpha'<0$, in
+$\{\nu\cdot(x-c_0)<0\}$; neither contains $c_0$. Otherwise
+$\alpha\le0\le\alpha'$. Let $t$ be a unit vector orthogonal to $\nu$. A point
+$x$ of the strip with $t\cdot(x-c_0)=0$ has
+$|x-c_0|=|\nu\cdot(x-c_0)|\le\max(-\alpha,\alpha')\le\alpha'-\alpha<\rho$, so
+it is not on $J$, by \eqref{jt:far}. Hence $t\cdot(x-c_0)\ne0$ on $X$. As
+$X$ is connected, the sign is constant on $X$, and $X$ lies in one of the
+open half-planes $\{t\cdot(x-c_0)>0\}$ and $\{t\cdot(x-c_0)<0\}$.
+\end{proof}
+
+In (2) the points of the strip on the line through $c_0$ across the strip
+are closer than $\rho$ to $c_0$; the curve cannot cross that segment, so a
+connected piece of it stays on one side. Connectedness is needed, and the
+statement fails for strips of width $\rho$.
+
+\begin{lemma}[Covering]\label{jt:C}
+A Jordan curve is not the union of two h-sets.
+\end{lemma}
+
+\begin{proof}
+Let $J\subset H_1\cup H_2$ with $H_k=\{x:n_k\cdot(x-c_0)>\alpha_k\}$, unit
+vectors $n_k$ and $\alpha_k\ge0$. There is a vector $v\ne0$ with
+$n_1\cdot v\le0$ and $n_2\cdot v\le0$: if $n_2\ne-n_1$ take $v=-(n_1+n_2)$,
+for which $n_k\cdot v=-(1+n_1\cdot n_2)\le0$; if $n_2=-n_1$ take $v$
+orthogonal to $n_1$. A point $x=c_0+\lambda v$ with $\lambda\ge0$ has
+$n_k\cdot(x-c_0)=\lambda\,n_k\cdot v\le0\le\alpha_k$, so the ray
+$\{c_0+\lambda v:\lambda\ge0\}$ meets neither $H_1$ nor $H_2$. It starts at
+the point $c_0$ of $D$ and is unbounded, and $D$ is bounded; so it contains
+a point of the boundary of $D$, which is a point of $J$ outside
+$H_1\cup H_2$.
+\end{proof}
+
+No connectedness is used here. For a circle the lemma is sharp in the sense
+that two closed half-circles, each of which lies in a closed half-plane
+through the centre, cover it.
+
+\paragraph{The change of the argument.} For a path
+$\beta\colon[0,1]\to\mathbb R^2\setminus\{c_0\}$ there is a continuous
+function $\varphi\colon[0,1]\to\mathbb R$ with
+$\beta(u)-c_0=|\beta(u)-c_0|\,(\cos\varphi(u),\sin\varphi(u))$, unique up to
+an additive multiple of $2\pi$; the number
+$\Delta(\beta)=\varphi(1)-\varphi(0)$ is the \emph{change of the argument
+about $c_0$} along $\beta$. It is additive when paths are joined end to
+end, it does not depend on the parametrisation of the path, and for a closed
+path $\Delta(\beta)/2\pi$ is the winding number of $\beta$ about $c_0$. We
+use two facts.
+\begin{enumerate}
+\item[\textup{(T1)}] \emph{If $\beta$ lies in an open half-plane $H$ that
+does not contain $c_0$, then $\Delta(\beta)$ depends only on the two end
+points of $\beta$; if $\beta$ is closed, $\Delta(\beta)=0$.} Indeed, let
+$H\subset\{x:n\cdot(x-c_0)>0\}$ with a unit vector $n=(\cos\varphi_0,\sin\varphi_0)$, and let $n^\perp=(-\sin\varphi_0,\cos\varphi_0)$. On
+$H$ the function
+\[
+\theta_H(x)=\arctan\frac{n^\perp\cdot(x-c_0)}{n\cdot(x-c_0)}\ \in\ \bigl(-\tfrac\pi2,\tfrac\pi2\bigr)
+\]
+is continuous, and $x-c_0=|x-c_0|\,(\cos\theta_H(x)\,n+\sin\theta_H(x)\,n^\perp)$.
+So $\varphi=\varphi_0+\theta_H\circ\beta$ is an admissible choice, and
+$\Delta(\beta)=\theta_H(\beta(1))-\theta_H(\beta(0))$.
+\item[\textup{(T2)}] \emph{The winding number of a Jordan curve about a point
+of its interior is not $0$} (it is $1$ or $-1$, according to the
+orientation). This is part of the Jordan curve theorem in the form that
+describes the two components of the complement by the winding number;
+see \cite[Theorem~66.2]{munkres}, which states it for every simple closed
+curve with a full proof. The proof of \cite[Theorem~\extD{wind:jordan}]{pD}
+uses the same fact, with the same reference.
+\end{enumerate}
+
+\begin{remark}[A direct proof of (T2)]\label{jt:T2proof}
+(T2) also follows from what \cite[Lemma~\extB{lem:polyapprox}]{pB} already uses. Let $f$
+be a conformal map of the unit disc onto the interior $D$ of $J$; by
+Carath\'eodory's theorem it extends to a homeomorphism of the closed disc
+onto $\overline D$. Let $c_0=f(z_0)$. For $|z_0|<r<1$ the curve
+$\theta\mapsto f(re^{i\theta})$ has winding number $1$ about $c_0$ by the
+argument principle, since $f-c_0$ has exactly one zero in $|z|<r$ ($f$ is
+injective). As $r\to1$ these curves converge uniformly to
+$\theta\mapsto f(e^{i\theta})$, and for $r$ near $1$ they stay at distance at
+least $\operatorname{dist}(c_0,J)/2$ from $c_0$; by homotopy invariance the
+winding number of $f(e^{i\theta})$ about $c_0$ is $1$. Every
+parametrisation of $J$ is this one composed with a homeomorphism of $S^1$,
+of degree $\pm1$.
+\end{remark}
+
+
+\begin{lemma}[Size]\label{jt:Z}
+Let $Q$ be a cyclic square of $J$ with side $s$, corners $p_1,\dots,p_4$ and
+short arcs $G_1,\dots,G_4$ \textup{(\cite[Definition~\extB{def:large}]{pB})}. If each of
+the four short arcs $G_i$ is an h-set, then $c_0$ lies in the open square
+and
+\[
+s\ \ge\ \sqrt2\,\rho .
+\]
+Equivalently: a cyclic square of side less than $\sqrt2\,\rho$ has a short
+arc that is not an h-set.
+\end{lemma}
+
+\begin{proof}
+Let $H_i$ be an open half-plane with $G_i\subset H_i$ and $c_0\notin H_i$.
+The end points $p_{i-1}$ and $p_i$ of $G_i$ lie in $H_i$, and $H_i$ is
+convex, so the side $L_i=[p_{i-1},p_i]$ of the square lies in $H_i$. By
+\textup{(T1)} the change of the argument about $c_0$ along $G_i$, from
+$p_{i-1}$ to $p_i$, is equal to that along $L_i$ from $p_{i-1}$ to $p_i$.
+The arcs $G_1,G_2,G_3,G_4$, in this order, are the curve $J$ traversed once
+in the positive direction, from $p_4$ through $p_1,p_2,p_3$ back to $p_4$.
+So the sum of the four changes along the arcs is $2\pi$ times the winding
+number of $J$ about $c_0$, which is not $0$ by \textup{(T2)}. Hence the
+closed polygon $p_4p_1p_2p_3p_4$, the boundary of the square, has a change
+of the argument about $c_0$ that is not $0$; it does not pass through $c_0$,
+because $L_i\subset H_i$.
+
+If $c_0$ were not in the closed square, which is compact and convex, there
+would be an open half-plane that contains the closed square and not $c_0$,
+and by \textup{(T1)} the change of the argument along the closed polygon
+would be $0$. So $c_0$ is in the closed square, and not on its boundary: it
+is in the open square.
+
+Every point of a closed square of side $s$ is at distance at most
+$s/\sqrt2$ from one of its corners: the two lines through the centre
+parallel to the sides divide it into four squares of side $\frac s2$, each
+with a corner of the large square as a corner and with diameter
+$s/\sqrt2$. The corners are points of $J$, so $s/\sqrt2\ge\rho$ by
+\eqref{jt:far}.
+\end{proof}
+
+\begin{remark}\label{jt:Zrem}
+(1) The bound is attained by the circle with its inscribed square.
+Lemma~\ref{jt:Z} contains \cite[Lemma~\extB{mid:Q}\textup{(1)}]{pB}: arcs $G_i$ inside
+$B(m_i,\sigma)$ with $\sigma\le\rho$ are h-sets by
+Lemma~\ref{jt:H}\textup{(1)}. It improves the first statement of
+\cite[Lemma~\extB{nb:S}]{pB}: if the four short arcs lie in the discs $B(p_i,r)$ with
+$r\le\rho$, then $s\ge\sqrt2\,\rho$, and not only $s\ge r$.
+
+(2) Lemmas~\ref{jt:H}, \ref{jt:C} and~\ref{jt:Z} hold for every incentre.
+The conditions of Lemma~\ref{jt:H} on an arc (a disc of radius less than
+$\rho$, a disc of radius at most $\rho$ centred on $J$, a strip of width
+less than $\rho$) do not mention the incentre. So if the four short arcs of
+a cyclic square satisfy such conditions, every incentre of $J$ lies in the
+open square.
+\end{remark}
+
+\subsection{The width of an arc}
+
+For a non-empty compact set $K\subset\mathbb R^2$ and a unit vector $u$ let
+$b_K(u)=\max_{x\in K}u\cdot x-\min_{x\in K}u\cdot x$ be the breadth of $K$
+in the direction $u$, and
+\[
+w(K)=\min_{|u|=1}b_K(u)
+\]
+the \emph{width} of $K$. A \emph{closed strip of width $\omega$} is a set
+$\{x:\alpha\le u\cdot x\le\alpha+\omega\}$.
+
+\begin{lemma}[Width]\label{jt:width}
+Let $K,K'$ be non-empty compact subsets of the plane.
+\begin{enumerate}
+\item The minimum in the definition of $w(K)$ is attained. $K$ lies in a
+closed strip of width $w(K)$ and in no closed strip of smaller width.
+\item If $K\subset K'$ then $w(K)\le w(K')$; $w(K)\le\diam K$; and $w(K)$ is
+the width of the convex hull of $K$.
+\item $|w(K)-w(K')|\le2\,d_{\mathrm H}(K,K')$, where $d_{\mathrm H}$ is the
+Hausdorff distance.
+\item If $K$ lies in the closed strip between two parallel lines through two
+points $p,q$ of the plane, then $w(K)\le|p-q|$. For three points $p,v,q$
+the union of the segments $[p,v]$ and $[v,q]$ has width at most $|p-q|$.
+\item A triangle has width equal to its least altitude, and a square of side
+$s$ has width $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The function $h_K(u)=\max_{x\in K}u\cdot x$ satisfies
+$|h_K(u)-h_K(u')|\le|u-u'|\max_K|x|$ and, for two compact sets,
+$|h_K(u)-h_{K'}(u)|\le d_{\mathrm H}(K,K')$ for unit vectors $u$: every point
+of $K$ is within $d_{\mathrm H}$ of a point of $K'$, and conversely. As
+$b_K(u)=h_K(u)+h_K(-u)$, the function $b_K$ is continuous on the unit
+circle, which gives the minimum in (1), and
+$|b_K(u)-b_{K'}(u)|\le2\,d_{\mathrm H}(K,K')$, which gives (3). A closed
+strip $\{\alpha\le u\cdot x\le\alpha+\omega\}$ contains $K$ exactly when
+$\alpha\le\min_Ku\cdot x$ and $\max_Ku\cdot x\le\alpha+\omega$, which is
+possible exactly when $b_K(u)\le\omega$; this is the rest of (1). (2) The
+functions $h_K$ and $b_K$ are monotone in $K$ and the same for $K$ and its
+convex hull; and $b_K(u)\le\diam K$ for every $u$. (4) The strip has a
+width that is the distance of the two lines, at most $|p-q|$. The two
+segments lie between the line through $p$ and $v$ and the parallel to it
+through $q$ (if $p=v$, their union is the segment $[v,q]$, of width $0$).
+
+(5) Let $T$ be a triangle with vertices $A,B,C$ and $u$ a unit vector,
+the vertices named so that $u\cdot A\le u\cdot B\le u\cdot C$. Then
+$b_T(u)=u\cdot(C-A)$. The line $\{x:u\cdot x=u\cdot B\}$ passes through $B$
+and meets the side $AC$ in a point $B'$; if $B'=B$ the triangle is
+degenerate and both sides of the claim are $0$. Otherwise the segment $BB'$
+divides $T$ into two triangles with the common base $BB'$ and the heights
+$u\cdot(B-A)$ and $u\cdot(C-B)$, so
+$\operatorname{Area}(T)=\frac12|B-B'|\,b_T(u)$. A segment in a triangle is
+not longer than the longest side $L$, so
+$b_T(u)\ge2\operatorname{Area}(T)/L$, the least altitude; and equality holds
+for $u$ orthogonal to the longest side. For the square
+$[0,s]^2$ and $u=(\cos\vartheta,\sin\vartheta)$,
+$b(u)=s\,(|\cos\vartheta|+|\sin\vartheta|)\ge s$, with equality for
+$\vartheta=0$.
+\end{proof}
+
+\subsection{Confined arcs and the joint gap}
+
+\begin{definition}[Criteria, confined arcs, the joint gap]\label{jt:conf}
+Let $A$ be a closed arc of $J$ with end points $p\ne q$, let
+$m=\frac12(p+q)$, and let $l$ be the line through $p$ and $q$. Besides the
+midpoint radius $\mrad(A)=\max_{x\in A}|x-m|$
+\textup{(\cite[Definition~\extB{mid:mr}]{pB})} and the width $w(A)$ put
+\[
+E(A)=\min\Bigl(\max_{x\in A}|x-p|,\ \max_{x\in A}|x-q|\Bigr),\qquad
+\operatorname{ch}(A)=\max_{x\in A}\operatorname{dist}(x,l),
+\]
+the \emph{end radius} of $A$ and its \emph{height over the chord line}.
+\emph{Parameters} are a quadruple $\mathbf p=(\sigma,r,c,\eta)$ of
+non-negative numbers, not all $0$. They are \emph{admissible} if
+\begin{equation}\label{jt:P}
+\sigma<\rho,\qquad r\le\rho,\qquad c<\rho,\qquad\eta<\frac\rho2 .
+\end{equation}
+The arc $A$ is \emph{confined at $\mathbf p$} if
+\[
+\mrad(A)<\sigma\quad\text{or}\quad E(A)<r\quad\text{or}\quad w(A)<c\quad\text{or}\quad\operatorname{ch}(A)<\eta ,
+\]
+that is, if $A$ lies in the open disc $B(m,\sigma)$, or in $B(p,r)$, or in
+$B(q,r)$, or in a closed strip of width less than $c$, or within a distance
+less than $\eta$ of the line $l$. It is \emph{weakly confined at $\mathbf p$}
+if, for one of the four parameters that is positive, the corresponding
+inequality holds with $\le$ in the place of $<$. The \emph{joint gap} of $J$
+at $\mathbf p$ is
+\[
+\Gamma(\mathbf p)=\Gamma_J(\mathbf p)=\inf\bigl\{\,|p-q|\ :\ p\ne q\in J,\ \text{neither of the two arcs from $p$ to $q$ is confined at }\mathbf p\,\bigr\}
+\]
+($\inf\emptyset=+\infty$), and the \emph{threshold} of $\mathbf p$ is
+\[
+\tau(\mathbf p)=\max\Bigl(\frac2{\sqrt5}\,\sigma,\ \frac r{\sqrt2},\ c,\ \eta\Bigr).
+\]
+\end{definition}
+
+The four quantities are non-negative, $\mrad(A)\ge\frac12|p-q|>0$ and
+$E(A)\ge|p-q|>0$; so a criterion whose parameter is $0$ is never satisfied,
+and such a criterion is \emph{not used}. Being confined is a property of
+the arc: it does not depend on a direction along $J$, because $E$ takes both
+end points into account. A confined arc is weakly confined. Adding a
+criterion or raising a parameter enlarges the set of confined arcs, so
+$\Gamma$ is nondecreasing in each parameter. With one criterion,
+\[
+\Gamma(\sigma,0,0,0)=\gms{\sigma}(J),
+\]
+by \cite[Definition~\extB{def:mid}]{pB}; we write
+\[
+\gEr{r}^{\mathrm{sym}}(J)=\Gamma(0,r,0,0),\qquad\Gamma_{\mathrm w}(c)=\Gamma(0,0,c,0)
+\]
+for the \emph{symmetric endpoint gap} at radius $r$ (the endpoint gap with the
+disc of radius $r$ allowed about either end of the arc, not only about the
+first) and the gap of the width. A pair $\{p,q\}$ neither
+of whose arcs lies in $B(p,r)$ has $\reach(p,q)\ge r$; so
+\begin{equation}\label{jt:gsym}
+\gEr{r}^{\mathrm{sym}}(J)\ \ge\ \gEr{r}(J),\qquad\text{and}\qquad
+\Gamma(\sigma,r,c,\eta)\ \ge\ \max\bigl(\gms{\sigma},\ \gEr{r}^{\mathrm{sym}},\ \Gamma_{\mathrm w}(c)\bigr)
+\end{equation}
+for the parameters that are positive.
+
+\begin{lemma}[Weakly confined arcs are h-sets]\label{jt:weak}
+Let $\mathbf p$ be admissible. Every arc of $J$ that is weakly confined at
+$\mathbf p$ is an h-set.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the arc, with end points $p,q$. If $\mrad(A)\le\sigma$, then $A$
+lies in a closed disc of radius $\sigma<\rho$, and
+Lemma~\ref{jt:H}\textup{(1)} applies. If $E(A)\le r$, then $A$ lies in the
+closed disc of radius $r\le\rho$ about $p$ or about $q$, a point of $J$;
+Lemma~\ref{jt:H}\textup{(1)}. If $w(A)\le c$, then $A$ lies in a closed
+strip of width $w(A)\le c<\rho$ (Lemma~\ref{jt:width}\textup{(1)}), and $A$
+is connected; Lemma~\ref{jt:H}\textup{(2)}. If $\operatorname{ch}(A)\le\eta$,
+then $A$ lies in the closed strip of width $2\eta<\rho$ about the line $l$;
+Lemma~\ref{jt:H}\textup{(2)}.
+\end{proof}
+
+\begin{lemma}[Trapezoids against the four criteria]\label{jt:trap}
+Let $x_1,x_2,x_3,x_4$ be the corners of a special trapezoid of convex type
+with closing side $b$, and let $A$ be an arc from $x_1$ to $x_4$ that
+contains $x_2$ and $x_3$. Then
+\[
+\mrad(A)>\frac{\sqrt5}2\,b,\qquad E(A)>\sqrt2\,b,\qquad w(A)>b,\qquad\operatorname{ch}(A)>b .
+\]
+\end{lemma}
+
+\begin{proof}
+Let the distances be $(a,a,a,b,e,e)$ with $a>b$. The first inequality is
+\cite[Lemma~\extB{mid:A}]{pB}, with its strict inequality for a trapezoid, because
+$x_2\in A$. For the second, $x_3$ is a point of $A$ at distance $e$ from
+$x_1$, and $x_2$ a point of $A$ at distance $e$ from $x_4$; so both maxima
+in the definition of $E(A)$ are at least $e$, and $e>\sqrt2\,b$ by
+\cite[Lemma~\extB{el:ptolemy}]{pB}.
+
+For the other two we use coordinates. By the proof of
+\cite[Lemma~\extB{el:shape}]{pB} the reflection in the perpendicular bisector of
+$x_2x_3$ exchanges $x_1$ and $x_4$; so the lines $x_1x_4$ and $x_2x_3$ are
+parallel, at a distance $H>0$ (the four points are not on a line), and we
+may take
+\[
+x_1=(-\tfrac b2,0),\quad x_4=(\tfrac b2,0),\quad x_2=(\mp\tfrac a2,H),\quad x_3=(\pm\tfrac a2,H).
+\]
+The sign is such that $|x_1-x_2|=a<e=|x_1-x_3|$ (for the convex type
+$e^2=a^2+ab$), so $x_2=(-\frac a2,H)$ and $x_3=(\frac a2,H)$, and
+\[
+H^2=a^2-\frac{(a-b)^2}4,\qquad H^2-b^2=\frac{(a-b)(3a+5b)}4>0 .
+\]
+The point $x_2$ of $A$ is at distance $H>b$ from the line $l$ through $x_1$
+and $x_4$; so $\operatorname{ch}(A)>b$. For the width it is enough, by
+Lemma~\ref{jt:width}\textup{(2)}, to show that the set
+$X=\{x_1,x_2,x_3,x_4\}$ has breadth $b_X(u)>b$ for every unit vector
+$u=(\cos\vartheta,\sin\vartheta)$. The set $X$ is symmetric in the vertical
+axis and $b_X(-u)=b_X(u)$, so we may assume $\cos\vartheta\ge0$ and
+$\sin\vartheta\ge0$. Then
+\[
+b_X(u)\ \ge\ u\cdot(x_3-x_2)=a\cos\vartheta\qquad\text{and}\qquad
+b_X(u)\ \ge\ u\cdot(x_3-x_1)=\frac{a+b}2\cos\vartheta+H\sin\vartheta .
+\]
+If $a\cos\vartheta>b$ we are done. Otherwise $0\le\cos\vartheta\le b/a$. On
+this range the function
+$\psi(\vartheta)=\frac{a+b}2\cos\vartheta+H\sin\vartheta$ is a concave
+function of $\cos\vartheta$, so it is at least its value at one of the two
+ends. At $\cos\vartheta=0$ it is $H>b$. At $\cos\vartheta=b/a$ it is
+\[
+\frac b2+\frac{b^2}{2a}+\frac Ha\sqrt{a^2-b^2}\ >\ b ,
+\]
+because $H\sqrt{a^2-b^2}>b\sqrt{(a-b)(a+b)}>\frac12\,b\,(a-b)$. So
+$b_X(u)>b$ for every $u$, and $w(A)\ge w(X)=\min_ub_X(u)>b$.
+\end{proof}
+
+All four inequalities become equalities, or nearly so, for the square
+($a=b$): its three sides taken as an arc have midpoint radius
+$\frac{\sqrt5}2b$, end radius $\sqrt2\,b$, width $b$ and height $b$ over the
+chord line. This is why the four thresholds in $\tau(\mathbf p)$ are what
+they are.
+
+For a parametrisation $\gamma$ and $(t,\lambda)\in\mathcal A$ let
+$F^+(t,\lambda)$, $E^+(t,\lambda)$, $w^+(t,\lambda)$ and
+$\operatorname{ch}^+(t,\lambda)$ be the values of $\mrad$, $E$, $w$ and
+$\operatorname{ch}$ on the forward arc $\gamma([t,t+\lambda])$; $F^+$ is the
+function of \cite[Definition~\extB{mid:mr}]{pB}.
+
+\begin{lemma}[Continuity]\label{jt:cont}
+The functions $F^+$, $E^+$, $w^+$ and $\operatorname{ch}^+$ are continuous on
+$\mathcal A$, and each of them is at most the diameter of the forward arc.
+\end{lemma}
+
+\begin{proof}
+For $F^+$ this is \cite[Lemma~\extB{mid:radius}\textup{(1)}]{pB}. The two maxima in
+$E^+$ are the maxima over $\theta\in[0,1]$ of
+$|\gamma(t+\theta\lambda)-\gamma(t)|$ and of
+$|\gamma(t+\theta\lambda)-\gamma(t+\lambda)|$, functions that are continuous
+in $(t,\lambda,\theta)$; so both are continuous, and so is their minimum.
+On $\mathcal A$ the chord has positive length
+$d(t,\lambda)=|\gamma(t)-\gamma(t+\lambda)|$, so the unit normal
+$\nu(t,\lambda)$ of the chord line, the vector
+$(\gamma(t+\lambda)-\gamma(t))/d(t,\lambda)$ turned by a right angle, is
+continuous, and
+$\operatorname{ch}^+(t,\lambda)=\max_{0\le\theta\le1}|\nu(t,\lambda)\cdot(\gamma(t+\theta\lambda)-\gamma(t))|$
+is continuous. For the width, the Hausdorff distance of the forward arcs of
+$(t,\lambda)$ and $(t',\lambda')$ is at most
+$\max_{0\le\theta\le1}|\gamma(t+\theta\lambda)-\gamma(t'+\theta\lambda')|$,
+which tends to $0$ as $(t',\lambda')\to(t,\lambda)$ by the uniform
+continuity of $\gamma$; and the width is Lipschitz for the Hausdorff
+distance (Lemma~\ref{jt:width}\textup{(3)}). Finally, for a point $x$ of an
+arc $A$ with end points $p,q$: $|x-m|\le\max(|x-p|,|x-q|)\le\diam A$,
+$\operatorname{dist}(x,l)\le|x-p|\le\diam A$, and $w(A)\le\diam A$
+(Lemma~\ref{jt:width}\textup{(2)}).
+\end{proof}
+
+\subsection{The joint theorem}
+
+\begin{theorem}[Joint theorem]\label{jt:J}
+Let $J$ be a Jordan curve with inradius $\rho$, and let
+$\mathbf p=(\sigma,r,c,\eta)$ be admissible parameters \eqref{jt:P}:
+$\sigma<\rho$, $r\le\rho$, $c<\rho$, $\eta<\rho/2$. Suppose that
+\[
+\Gamma(\mathbf p)\ \ge\ \tau(\mathbf p)=\max\Bigl(\frac2{\sqrt5}\,\sigma,\ \frac r{\sqrt2},\ c,\ \eta\Bigr);
+\]
+that is, every two points of $J$ at distance less than $\tau(\mathbf p)$
+are joined by an arc of $J$ that is confined at $\mathbf p$. Then $J$ has a
+cyclic square none of whose four arcs $T_1,\dots,T_4$
+\textup{(\cite[Definition~\extB{def:large}]{pB})} is confined at $\mathbf p$. The side
+of every such square is at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \Gamma(\mathbf p)\bigr)\ \ge\ \tau(\mathbf p),
+\]
+and if it is less than $\sqrt2\,\rho$, two neighbouring corners of the
+square form a pair neither of whose arcs is confined at $\mathbf p$. In
+particular $S(J)\ge\min(\sqrt2\,\rho,\Gamma(\mathbf p))$.
+\end{theorem}
+
+\begin{proof}
+Fix a positively oriented parametrisation $\gamma$. Let $\psi$ be the
+minimum of those of the four functions
+\[
+F^+-\sigma,\qquad E^+-r,\qquad w^+-c,\qquad\operatorname{ch}^+-\eta
+\]
+whose parameter is positive, and
+\[
+W=\{(t,\lambda)\in\mathcal A:\psi(t,\lambda)<0\}.
+\]
+By Lemma~\ref{jt:cont}, $\psi$ is continuous. A criterion whose parameter is
+$0$ is never satisfied; so $W$ is the set of pairs whose forward arc is
+confined at $\mathbf p$. It is open, its closure lies in $\{\psi\le0\}$, the
+set of pairs whose forward arc is weakly confined, and
+\begin{equation}\label{jt:level}
+\partial W\ \subset\ \{\psi=0\}.
+\end{equation}
+We verify the hypotheses \textup{(a)}, \textup{(S1)}, \textup{(S2)} and
+\textup{(c)} of \cite[Theorem~\extB{el:E}]{pB}.
+
+\emph{\textup{(a)}.} Let $\mu$ be the least of the positive parameters, and
+$\varepsilon>0$ such that the image of every parameter arc of length at most
+$\varepsilon$ has diameter less than $\mu$. By Lemma~\ref{jt:cont} each of
+the four functions is then less than $\mu$ on $S^1\times(0,\varepsilon]$, so
+$\psi<0$ there.
+
+\emph{\textup{(S1)}.} Let $\delta_0>0$ be such that the image of every
+parameter arc of length at most $\delta_0$ has diameter less than $\rho$. Let
+$(t,\lambda)\in\mathcal A$ with $1-\lambda\le\delta_0$, and suppose that its
+forward arc is weakly confined. Then the forward arc is an h-set
+(Lemma~\ref{jt:weak}). The backward arc $\gamma([t+\lambda,t+1])$ has
+diameter less than $\rho$ and contains the point $\gamma(t)$ of $J$, so it
+lies in a closed disc of radius less than $\rho$ about a point of $J$ and is
+an h-set (Lemma~\ref{jt:H}\textup{(1)}). The two arcs cover $J$, against
+Lemma~\ref{jt:C}. So $\{\psi\le0\}$, and with it $W$, lies in
+$S^1\times(0,1-\delta_0)$.
+
+\emph{\textup{(S2)}.} Let $(t,\lambda)\in\cl W$ and $(t',\lambda')\in W$ have
+parameter arcs that cover $S^1$. Their forward arcs are weakly confined and
+cover $J$. Both are h-sets (Lemma~\ref{jt:weak}), against
+Lemma~\ref{jt:C}.
+
+\emph{\textup{(c)}.} Suppose that a special trapezoid $(x_1,x_2,x_3,x_4)$ of
+convex type, with closing side $b$, has its closing pair on $\partial W$.
+Let $A=\gamma([x_1,x_4])$ be the forward arc of the closing pair, which
+contains $x_2$ and $x_3$, and $A'$ the backward arc; they are the two arcs
+of $J$ between the points $x_1$ and $x_4$. By \eqref{jt:level}, $\psi=0$ at
+the closing pair. This says two things. First, no criterion is satisfied by
+$A$: the arc $A$ is not confined. Secondly, for one of the criteria that are
+used there is equality: $\mrad(A)=\sigma$, or $E(A)=r$, or $w(A)=c$, or
+$\operatorname{ch}(A)=\eta$. By Lemma~\ref{jt:trap}, equality gives
+\[
+b<\frac2{\sqrt5}\,\sigma,\quad\text{or}\quad b<\frac r{\sqrt2},\quad\text{or}\quad b<c,\quad\text{or}\quad b<\eta ;
+\]
+in each case $b<\tau(\mathbf p)$. Now consider the other arc $A'$. The arc
+$A$ is weakly confined, so it is an h-set (Lemma~\ref{jt:weak}). If $A'$
+were confined, in any one of the senses that are used (the disc about the
+midpoint, a disc about either end point, a strip, the strip about the chord
+line), it would be an h-set as well, by the same lemma, and $J=A\cup A'$
+would be the union of two h-sets, against Lemma~\ref{jt:C}. So $A'$ is not
+confined; this needs no distinction of cases and no relation between the
+parameters. Thus neither of the two arcs between $x_1$ and $x_4$ is
+confined, and $b=|x_1-x_4|\ge\Gamma(\mathbf p)$ by the definition of the
+joint gap. Together
+\[
+\tau(\mathbf p)\ \le\ \Gamma(\mathbf p)\ \le\ b\ <\ \tau(\mathbf p),
+\]
+a contradiction.
+
+\emph{The square.} \cite[Theorem~\extB{el:E}]{pB} gives a cyclic square with corners
+$p_i=\gamma(y_i)$ such that $(y_i,a_i)\notin W$ for $i=1,\dots,4$. The
+forward arc of $(y_i,a_i)$ is $T_i$; so no $T_i$ is confined.
+
+\emph{The side.} Let $Q$ be a cyclic square none of whose arcs $T_i$ is
+confined, and let its side $s$ be less than $\Gamma(\mathbf p)$. For each
+$i$ the two arcs of $J$ between $p_{i-1}$ and $p_i$ are $T_i$ and $G_i$, and
+$|p_{i-1}-p_i|=s<\Gamma(\mathbf p)$; so one of them is confined, and it is
+$G_i$. Then every $G_i$ is an h-set (Lemma~\ref{jt:weak}), and
+$s\ge\sqrt2\,\rho$ by Lemma~\ref{jt:Z}. So
+$s\ge\min(\sqrt2\,\rho,\Gamma(\mathbf p))$; and if $s<\sqrt2\,\rho$, then
+some $G_i$ is not confined, and neither is $T_i$. Finally
+$\tau(\mathbf p)<\rho$ by \eqref{jt:P}, so
+$\min(\sqrt2\,\rho,\Gamma(\mathbf p))\ge\tau(\mathbf p)$.
+\end{proof}
+
+\begin{remark}[On the hypotheses]\label{jt:Jrem}
+(1) \emph{The restrictions \eqref{jt:P} are those of Lemma~\ref{jt:H}:} each
+disc has radius less than $\rho$, or at most $\rho$ if it is centred on the
+curve, and each strip has width less than $\rho$. They are used for the
+covering statements \textup{(S1)}, \textup{(S2)} and in \textup{(c)}, through
+Lemmas~\ref{jt:weak} and~\ref{jt:C}, and for the size, through
+Lemma~\ref{jt:Z}. No special parametrisation is chosen:
+\cite[Lemma~\extB{nb:param}]{pB}, \cite[Theorem~\extB{nb:pair}]{pB} and \cite[Corollary~\extB{nb:W1}]{pB} are
+not used.
+
+(2) \emph{The threshold.} A trapezoid on the boundary of the region lies on
+the level set of one criterion, and it is not known of which; so the
+hypothesis compares $\Gamma$ with the largest of the four thresholds.
+Nothing is lost by making the thresholds equal: if one of them is smaller
+than $\tau(\mathbf p)$, its parameter can be raised until it is equal, as
+far as \eqref{jt:P} allows; this enlarges the set of confined arcs, does
+not lower $\Gamma$, and leaves $\tau$ unchanged. This leads to the family
+with one parameter of Corollary~\ref{jt:scale}.
+
+(3) \emph{What the proof uses of the hypothesis $\Gamma\ge\tau$:} only that
+no special trapezoid of convex type has its closing pair on $\partial W$,
+and this only in step \textup{(c)}. As in \cite[Theorem~\extB{mid:N}]{pB}, the
+existence of a cyclic square with no confined arc $T_i$, and the bound
+$\min(\sqrt2\,\rho,\Gamma(\mathbf p))$ for its side, therefore hold whenever
+no two points of $J$ closer than $\tau(\mathbf p)$ are joined by an arc
+that is weakly confined and not confined at $\mathbf p$: by step
+\textup{(c)} the closing pair of a trapezoid on $\partial W$ is such a
+pair. The inequality $\min(\sqrt2\,\rho,\Gamma(\mathbf p))\ge\tau(\mathbf p)$
+is not part of the conclusion in this form: without the hypothesis
+$\Gamma\ge\tau$, the joint gap $\Gamma(\mathbf p)$ may be smaller than
+$\tau(\mathbf p)$.
+
+(4) $\Gamma(\mathbf p)=+\infty$ is allowed; the square then has side at
+least $\sqrt2\,\rho$.
+\end{remark}
+
+\begin{corollary}[Scale form]\label{jt:scale}
+Let $J$ be a Jordan curve with inradius $\rho$ and
+$0<\tau<\frac2{\sqrt5}\,\rho$. Put
+\[
+\mathbf p_\tau=\Bigl(\frac{\sqrt5}2\,\tau,\ \min(\sqrt2\,\tau,\rho),\ \tau,\ 0\Bigr).
+\]
+Suppose that every two points $p\ne q$ of $J$ with $|p-q|<\tau$ are joined
+by an arc of $J$ that
+\begin{itemize}
+\item lies in the open disc of radius $\frac{\sqrt5}2\,\tau$ about
+$\frac12(p+q)$, or
+\item lies in the open disc of radius $\min(\sqrt2\,\tau,\rho)$ about $p$ or
+about $q$, or
+\item has width less than $\tau$.
+\end{itemize}
+Then $J$ has a cyclic square none of whose arcs $T_i$ is confined at
+$\mathbf p_\tau$. Its side is at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \Gamma(\mathbf p_\tau)\bigr)\ \ge\ \tau .
+\]
+In particular $S(J)\ge\tau$.
+\end{corollary}
+
+\begin{proof}
+The parameters $\mathbf p_\tau$ are admissible, because
+$\frac{\sqrt5}2\tau<\rho$ and $\tau<\rho$, and $\tau(\mathbf p_\tau)=\tau$.
+The hypothesis says $\Gamma(\mathbf p_\tau)\ge\tau$.
+Theorem~\ref{jt:J}.
+\end{proof}
+
+We call a scale $\tau\in(0,\frac2{\sqrt5}\rho)$ \emph{good for the joint
+criterion} if the hypothesis of Corollary~\ref{jt:scale} holds at $\tau$,
+that is, if $\Gamma(\mathbf p_\tau)\ge\tau$.
+
+\begin{corollary}[Diameter or width]\label{jt:diam}
+Let $0<\tau\le\rho/\sqrt2$. If every two points of $J$ at distance less than
+$\tau$ are joined by an arc of $J$ of width less than $\tau$ or of diameter
+less than $\sqrt2\,\tau$, then $S(J)\ge\tau$.
+\end{corollary}
+
+\begin{proof}
+An arc of diameter less than $\sqrt2\,\tau$ lies in the open disc of radius
+$\sqrt2\,\tau\le\rho$ about either of its end points. So
+$\Gamma(0,\sqrt2\,\tau,\tau,0)\ge\tau$, the parameters are admissible, and
+their threshold is $\tau$.
+\end{proof}
+
+\subsection{One criterion at a time, and the relation to the earlier theorems}
+
+\begin{corollary}[End radius: one square for both directions]\label{jt:R}
+Let $0<r\le\rho$ and suppose that $\gEr{r}^{\mathrm{sym}}(J)\ge r/\sqrt2$; by
+\eqref{jt:gsym} this holds if $\gEr{r}(J)\ge r/\sqrt2$. Then $J$ has a cyclic
+square, with corners $p_1,\dots,p_4$, such that for no $i$ the arc $T_i$
+lies in $B(p_i,r)$ or in $B(p_{i-1},r)$: the square is $r$-large for the
+positive and for the negative direction along $J$. Its side is at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \gEr{r}^{\mathrm{sym}}(J)\bigr)\ \ge\ \gEr{r}(J).
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{jt:J} with $\mathbf p=(0,r,0,0)$, whose threshold is
+$r/\sqrt2$. The arc $T_i$ has the end points $p_i$ and $p_{i-1}$; it is not
+confined, so $E(T_i)\ge r$: it lies neither in $B(p_i,r)$ nor in
+$B(p_{i-1},r)$. The first says that the square is $r$-large
+(\cite[Definition~\extB{def:large}]{pB}). For the negative direction the arc from a
+corner through the other three corners is the same arc $T_i$, traversed
+from $p_{i-1}$; so the second says that the square is $r$-large for the
+negative direction. Finally $\gEr{r}^{\mathrm{sym}}\ge \gEr{r}$ and
+$\sqrt2\,\rho>r\ge \gEr{r}$ (\cite[Lemma~\extB{nb:arc}\textup{(2)}]{pB}).
+\end{proof}
+
+\begin{corollary}[Width]\label{jt:W}
+Let $0<c<\rho$ and suppose that $\Gamma_{\mathrm w}(c)\ge c$: every two
+points of $J$ at distance less than $c$ are joined by an arc of $J$ of
+width less than $c$. Then $J$ has a cyclic square all of whose arcs $T_i$
+have width at least $c$, and its side is at least
+\[
+\min\bigl(\sqrt2\,\rho,\ \Gamma_{\mathrm w}(c)\bigr)\ \ge\ c .
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{jt:J} with $\mathbf p=(0,0,c,0)$, whose threshold is $c$.
+\end{proof}
+
+\begin{corollary}[Midpoint disc or width]\label{jt:MW}
+Let $0<\sigma<\rho$ and $0<c<\rho$, and suppose that
+$\Gamma(\sigma,0,c,0)\ge\max(\frac2{\sqrt5}\sigma,c)$. Then
+$S(J)\ge\min(\sqrt2\,\rho,\Gamma(\sigma,0,c,0))$. In particular, for
+$0<\tau<\frac2{\sqrt5}\rho$: if every two points of $J$ at distance less
+than $\tau$ are joined by an arc of $J$ that lies in the open disc of radius
+$\frac{\sqrt5}2\tau$ about the midpoint of its chord or has width less than
+$\tau$, then $S(J)\ge\tau$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{jt:J} with $\mathbf p=(\sigma,0,c,0)$; for the second statement
+$\sigma=\frac{\sqrt5}2\tau$ and $c=\tau$.
+\end{proof}
+
+\begin{remark}[Which earlier statements are special cases, and which are not]\label{jt:rel}
+(1) \emph{\cite[Theorem~\extB{mid:B}\textup{(1)}]{pB} is the case
+$\mathbf p=(\sigma,0,0,0)$,} with the same hypothesis
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$ and the same conclusion: an arc that
+is not confined has midpoint radius at least $\sigma$, so the square is
+m-large at $\sigma$. This gives a second proof of
+\cite[Theorem~\extB{mid:B}\textup{(1)}]{pB}, in which the parametrisation of
+\cite[Corollary~\extB{nb:W1}\textup{(4)}]{pB} and \cite[Lemma~\extB{mid:disc}]{pB} are replaced by
+\textup{(S1)}, \textup{(S2)} and Lemma~\ref{jt:C}. The proofs of
+\cite[Section~\extB{sec:midgap}]{pB} are kept, because \cite[Theorem~\extB{mid:C}]{pB} is stated
+there for a hypothesis on trapezoids, which \cite[Theorem~\extB{mid:N}]{pB} uses.
+
+(2) \emph{\cite[Corollary~\extB{nb:Rgap}]{pB} is contained in Corollary~\ref{jt:R},}
+which has a weaker hypothesis ($\gEr{r}^{\mathrm{sym}}\ge \gEr{r}$) and a stronger
+conclusion: one square that is $r$-large for both directions, where
+\cite[Theorem~\extB{nb:R}]{pB} applied to $J$ and to its mirror image gives two squares
+that need not be the same; and the bound
+$\min(\sqrt2\,\rho,\gEr{r}^{\mathrm{sym}})$ for the side. With it
+\cite[Theorem~\extB{nb:main}]{pB}, the case $\gEr{r}=r$, is contained as well. What
+Corollary~\ref{jt:R} strengthens is the corollary and not
+\cite[Theorem~\extB{nb:R}]{pB} itself, whose hypothesis is on the trapezoids with an
+arc of end radius exactly $r$ about the first corner, for one direction.
+
+(3) \emph{\cite[Theorem~\extB{mid:B}\textup{(2)}]{pB} is not a case of
+Theorem~\ref{jt:J},} which needs $\sigma<\rho$. Applied with
+$\sigma_n\to\rho$ it gives squares of side at least
+$\min(\sqrt2\,\rho,\gms{\sigma_n})$, hence the bound
+$S\ge\min(\sqrt2\,\rho,\gm)$ when $\gm>\frac2{\sqrt5}\rho$; that one square
+is m-large at $\rho$ and attains the bound is the limit argument in the
+proof of \cite[Theorem~\extB{mid:B}\textup{(2)}]{pB}.
+
+(4) \emph{\cite[Theorem~\extB{mid:N}]{pB} and \cite[Corollary~\extB{mid:nomarg}]{pB} are statements
+of another kind.} Their hypothesis concerns only the pairs whose midpoint
+reach is exactly $\sigma$, respectively exactly $\rho$ (marginal pairs),
+and not all pairs closer than a threshold. For the midpoint criterion alone
+\cite[Theorem~\extB{mid:N}\textup{(1)}]{pB} is the stronger statement: it contains the
+case $\mathbf p=(\sigma,0,0,0)$ of Theorem~\ref{jt:J}
+(\cite[Remark~\extB{mid:Nrem}\textup{(1)}]{pB}), and Remark~\ref{jt:Jrem}\textup{(3)} is
+its analogue for several criteria. In the other direction, a curve with a
+marginal pair can satisfy the joint theorem with the strip or the end discs
+among the criteria: the polygons $P(100)$ and $H(100)$ of
+Proposition~\ref{jt:hubs} have marginal pairs, across the thin parts of the
+exterior between their rooms, and for them a scale $\tau\ge\gm$ is good for
+the joint criterion. We know of no curve to which
+\cite[Corollary~\extB{mid:nomarg}]{pB} applies and for which no scale $\tau\ge\gm$ is
+good; the question was examined on one polygon only
+(\cite[Section~\extC{sec:limits}]{pC}).
+
+(5) \emph{What each criterion adds at a common scale $\tau$.} A strip of
+width less than $\tau$ confines fingers, wedges, every arc made of two
+segments (Lemma~\ref{jt:width}\textup{(4)}) and every piece of the curve
+inside such a strip, of any length; the discs do not. The end discs confine
+every arc of diameter less than $\sqrt2\,\tau$, a room of that size behind a
+door of any width less than $\tau$; a room at least $\tau$ wide is not
+confined by the strip. If $|p-q|\le(2\sqrt2-\sqrt5)\,\tau=0.59\ldots\tau$,
+then $B(m,\frac{\sqrt5}2\tau)\subset B(p,\sqrt2\,\tau)$, by the triangle
+inequality: for narrow doors the midpoint disc adds nothing to the end
+discs, as long as $\sqrt2\,\tau\le\rho$.
+\end{remark}
+
+\subsection{The width gap}
+
+\begin{definition}[Good scales and the width gap]\label{jt:gW}
+A number $c\in(0,\rho)$ is a \emph{good scale} of $J$ if every two points of
+$J$ at distance less than $c$ are joined by an arc of $J$ of width less than
+$c$, that is, if $\Gamma_{\mathrm w}(c)\ge c$. A pair of points $p\ne q$ of
+$J$ both of whose arcs have width at least $c$, with $|p-q|<c$, is a
+\emph{width neck at scale $c$}; so $c$ is good exactly when $J$ has no width
+neck at scale $c$. The \emph{width gap} of $J$ is
+\[
+g_W(J)=\sup\{c\in(0,\rho):c\text{ is a good scale of }J\},
+\]
+and $g_W(J)=0$ if there is no good scale.
+\end{definition}
+
+The supremum is taken below $\rho$ because Corollary~\ref{jt:W} needs
+$c<\rho$; every $c$ larger than the width of $J$ would satisfy the condition
+trivially. With $d=|p-q|$ and $\omega(p,q)$ the smaller of the widths of the
+two arcs, the scales that are not good are those of the union of the
+intervals $(d,\omega(p,q)]$ over all pairs. The set of good scales need not
+be an interval, and $g_W$ is not the least scale at which there is a width
+neck: a room of width $\omega$ behind a door of width $d<\omega$ makes the
+scales in $(d,\omega]$ bad and has no effect on larger ones. Clearly
+$0\le g_W\le\rho$, and $g_W(\lambda J)=\lambda\,g_W(J)$ for a similarity of
+ratio $\lambda$. For a circle of radius $\rho$ every $c<\rho$ is good and
+$g_W=\rho$: the shorter arc between two points at distance $d<2\rho$ lies in
+the closed disc with diameter $pq$ (proof of \cite[Lemma~\extB{mid:basic}\textup{(3)}]{pB}) and
+between the chord line and a parallel to it, so its width is at most
+$\frac d2$.
+
+\begin{theorem}[The width gap bounds the largest square]\label{jt:U}
+Let $J$ be a Jordan curve with inradius $\rho$, and let $c$ be a good scale
+of $J$. Then $J$ has a cyclic square all of whose arcs $T_i$ have width at
+least $c$, of side at least $\min(\sqrt2\,\rho,\Gamma_{\mathrm w}(c))\ge c$.
+Consequently
+\[
+S(J)\ \ge\ g_W(J)\qquad\text{for every Jordan curve }J .
+\]
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{jt:W}; and $S$ is at least the side of every inscribed
+square, hence at least every good scale.
+\end{proof}
+
+The theorem has no hypothesis on special trapezoids and none on the
+regularity of the curve. It is not unconditional in a stronger sense: it
+says something only for curves that have a good scale, and $g_W$ can be $0$
+(Example~\ref{jt:J0}). In the same way Corollary~\ref{jt:scale} gives
+\[
+S(J)\ \ge\ \sup\bigl\{\tau\in(0,\tfrac2{\sqrt5}\rho):\ \tau\text{ is good for the joint criterion}\bigr\},
+\]
+and every good scale below $\frac2{\sqrt5}\rho$ is good for the joint
+criterion.
+
+\begin{proposition}[Polygons]\label{jt:poly}
+Let $P$ be a simple polygon with inradius $\rho$, and let $\lambda_0$ be the
+least distance between two sides of $P$ without a common vertex
+\textup{(}$\lambda_0=+\infty$ for a triangle\textup{)}. Then every
+$c<\min(\lambda_0,\rho)$ is a good scale of $P$; so
+$g_W(P)\ge\min(\lambda_0,\rho)>0$, and $P$ has an inscribed square of side
+at least
+\[
+\min(\lambda_0,\ \rho).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $p\ne q$ be points of $P$ with $|p-q|<\lambda_0$. They do not lie on two
+sides without a common vertex; so they lie on one side, or on two sides
+with a common vertex $v$. In the first case the segment $[p,q]$ is an arc of
+$P$, of width $0$. In the second the two segments $[p,v]$ and $[v,q]$ form
+an arc of $P$ between $p$ and $q$, of width at most $|p-q|$
+(Lemma~\ref{jt:width}\textup{(4)}). So every two points at distance less
+than $c<\min(\lambda_0,\rho)$ are joined by an arc of width less than $c$.
+Theorem~\ref{jt:U} gives squares of side at least $c$ for every such $c$,
+and $S(P)$ is attained, a polygon having an inscribed square of largest
+side (the set of inscribed squares of side at least a positive number is
+compact).
+\end{proof}
+
+\begin{remark}[What the polygon bound is, and is not]\label{jt:polyrem}
+(1) For $n\ge4$ the number $\lambda_0$ is at most the length of the shortest
+side: the sides before and after a side have no common vertex, and each
+contains an end point of that side. So the bound is at most
+$\min(\text{shortest side},\rho)$. It is uniform, in the sense that it
+involves no general position, but it is weak: for polygons that approximate
+a smooth curve it tends to $0$, and it does not give a square on a limit
+curve. For a triangle it is $S\ge\rho$.
+
+(2) (Computer-assisted check.) The inequality $S\ge\min(\lambda_0,\rho)$
+was tested, in exact rational arithmetic, on the polygons of the library of
+this collection with at most $40$ vertices (program \file{jointtest}, result
+file \file{results/jointtest/library.txt}): it holds for all $4516$
+polygons tested ($\lambda_0^2$ exact, $S$ from the exact list of squares,
+$\rho$ enclosed; for the $92$ polygons with a one-parameter family of
+squares $S$ is a lower bound, which is the safe direction), with no failure
+and none undecided. The same program tested Lemma~\ref{jt:Z}, in the form
+for an interior point $c$ at distance $r_c$ from the polygon in the place
+of the incentre and $\rho$: of the $21\,072$ cyclic squares with side less
+than $\sqrt2\,r_c$ found on these polygons, none has four short arcs that
+are h-sets for $c$; each has exactly three. Such a test cannot prove the
+statements; a single failure would have refuted them.
+\end{remark}
+
+\begin{proposition}[Regular $C^1$ curves]\label{jt:C1}
+Let $J$ be a Jordan curve with a $C^1$ parametrisation $\gamma$ whose
+derivative vanishes nowhere. Then $g_W(J)>0$.
+\end{proposition}
+
+\begin{proof}
+The direction $\gamma'/|\gamma'|$ is uniformly continuous. Let
+$0<\delta<\frac12$ be such that on every parameter arc of length at most
+$\delta$ it stays within $20^\circ$ of its value $v$ at the first point of
+the arc, and let $c_1>0$ be the least distance $|\gamma(s)-\gamma(t)|$ over
+the pairs at parameter distance at least $\delta$. Let
+$d=|\gamma(s)-\gamma(t)|<c_1$, $s\ne t$. Then $s$ and $t$ are the ends of a
+parameter arc $I$ of length less than $\delta$; let it run from $s$ to $t$,
+and let $L$ be the length of the arc $\gamma(I)$ of $J$. On $I$ we have
+$\gamma'\cdot v\ge|\gamma'|\cos20^\circ$ and
+$|\gamma'\cdot v^\perp|\le|\gamma'|\sin20^\circ$ for a unit vector $v^\perp$
+orthogonal to $v$. Integrating, the chord $\gamma(t)-\gamma(s)$ has
+component at least $L\cos20^\circ$ along $v$ and at most $L\sin20^\circ$ in
+absolute value along $v^\perp$; so its direction $u$ is within $20^\circ$ of
+$v$, and every tangent direction on $I$ is within $40^\circ$ of $u$. Hence
+\[
+d=u\cdot(\gamma(t)-\gamma(s))=\int_Iu\cdot\gamma'\ \ge\ L\cos40^\circ .
+\]
+Let $\nu$ be a unit vector orthogonal to $u$ and
+$f(x)=\nu\cdot(\gamma(x)-\gamma(s))$ for $x\in I$. Then $f(s)=f(t)=0$ and
+$|f'|\le|\gamma'|\sin40^\circ$, so $|f(x)|$ is at most $\sin40^\circ$ times
+the length of the shorter of the two parts into which $\gamma(x)$ divides
+the arc, hence at most $\frac L2\sin40^\circ$. So the arc $\gamma(I)$ lies in
+a closed strip of width $L\sin40^\circ\le d\tan40^\circ<d$. Thus every two
+points at distance $d<c_1$ are joined by an arc of width less than $d$, and
+every $c<\rho$ with $c\le c_1$ is a good scale: $g_W(J)\ge\min(c_1,\rho)$.
+\end{proof}
+
+\begin{example}[A rectifiable Jordan curve with $g_W=0$]\label{jt:J0}
+Let the \emph{body} be the square $[0,4]\times[-4,0]$. For $n\ge0$ put
+$s_n=2\cdot4^{-n}$. The \emph{room} $n$ is the square
+\[
+[4^{-n},\,3\cdot4^{-n}]\times[\tfrac18s_n,\,\tfrac98s_n]
+\]
+of side $s_n$, and it is joined to the body by the \emph{neck}
+$[2\cdot4^{-n}-\frac1{16}s_n,\,2\cdot4^{-n}+\frac1{16}s_n]\times[0,\frac18s_n]$,
+which meets the top side of the body in a \emph{door} of width
+$d_n=\frac18s_n$. The rooms are pairwise disjoint, because
+$3\cdot4^{-(n+1)}<4^{-n}$, and they shrink to the corner $(0,0)$. Let $J_0$
+be the boundary of the union of the body, the necks and the rooms. It is a
+Jordan curve: the top side of the body from $(4,0)$ to $(0,0)$ with a detour
+round each neck and room, the detours having diameters that tend to $0$; and
+it has finite length, the lengths of the detours being at most $5s_n$.
+
+\emph{$\rho(J_0)=2$.} The open disc of radius $2$ about $(2,-2)$ lies in the
+body. A point of the closed body is within $2$ of the left or the right side
+of the body, which are parts of $J_0$; a point of a room or a neck is within
+$\frac12s_n\le1$ of one of the two vertical walls of that room or neck,
+which are parts of $J_0$.
+
+\emph{$g_W(J_0)=0$.} Let $p,q$ be the two ends of the door $n$, at distance
+$d_n=\frac18s_n$. One of the two arcs of $J_0$ between them runs round the
+neck and the room $n$ and contains the four corners of the room; its width
+is at least $s_n$ (Lemma~\ref{jt:width}\textup{(2)},\textup{(5)}). The other
+arc contains the corners $(4,0)$, $(4,-4)$ and $(0,-4)$ of the body, a
+triangle of least altitude $2\sqrt2$; its width is at least
+$2\sqrt2>s_n$. So $\{p,q\}$ is a width neck at every scale
+$c\in(\frac18s_n,s_n]$. As $s_{n+1}=\frac14s_n>\frac18s_n$, these intervals
+cover $(0,s_0]=(0,2]$, which contains $(0,\rho)$. So $J_0$ has no good
+scale.
+
+The curve $J_0$ is rectifiable and has the inscribed square formed by the
+corners of its body; the example shows only that the curves with $g_W>0$ do
+not include all rectifiable curves.
+
+\emph{No scale is good for the joint criterion either.} Let $A$ be the arc
+round the neck and the room $n$, between the ends $p,q$ of the door $n$,
+and $m$ the middle of the door. The two upper corners of the room are at
+distance $\frac{\sqrt{97}}8s_n>1.23\,s_n$ from $m$, and the upper corner
+farther from $p$ is at distance $\frac{9\sqrt5}{16}s_n>1.25\,s_n$ from $p$;
+the same holds for $q$. So $\mrad(A)>1.23\,s_n$, $E(A)>1.25\,s_n$ and
+$w(A)\ge s_n$. The other arc contains $(4,-4)$ and $(0,-4)$, at distance at
+least $4$ from $p$, $q$ and $m$, and has width at least $2\sqrt2$. Let
+$0<\tau<\frac2{\sqrt5}\rho<1.79$. If $\frac18s_n<\tau\le\frac78s_n$ for some
+$n\ge0$, then $|p-q|<\tau$, and neither arc is confined at
+$\mathbf p_\tau$: $\frac{\sqrt5}2\tau<s_n$, $\sqrt2\,\tau<1.24\,s_n$ and
+$\tau<s_n$ for the first arc, and $\frac{\sqrt5}2\tau<2$,
+$\min(\sqrt2\,\tau,\rho)\le2$ and $\tau<2$ for the second. These intervals
+cover $(0,\frac74]$, because $\frac78s_{n+1}>\frac18s_n$. For
+$\frac74<\tau<1.79$ the door $0$ serves again: $|p-q|=\frac14<\tau$,
+$\frac{\sqrt5}2\tau<2.01<1.23\,s_0$, $\min(\sqrt2\,\tau,\rho)=2<1.25\,s_0$
+and $\tau<s_0$. So $\Gamma(\mathbf p_\tau)<\tau$ for every $\tau$.
+\end{example}
+
+\begin{remark}[No new existence is claimed]\label{jt:exist}
+Theorem~\ref{jt:U} and Corollary~\ref{jt:scale} give a square, with a bound
+for its side, on every Jordan curve that has a good scale. The classes for
+which we have proved that there is one are the simple polygons
+(Proposition~\ref{jt:poly}) and the regular $C^1$ curves
+(Proposition~\ref{jt:C1}), and for both the existence of an inscribed square
+is classical. The condition $g_W>0$ does not follow from rectifiability
+(Example~\ref{jt:J0}). It restricts only the arcs between points closer
+than one scale, and it asks nothing of an arc inside a strip narrower than
+that scale beyond its width; but we have not verified an example of a curve
+with $g_W>0$ that is not rectifiable. We have not determined whether there
+is a curve with $g_W>0$, or with a scale that is good for the joint
+criterion, that is covered by no earlier existence theorem; in particular
+we have not compared the class with the class of Matschke's
+Corollaries~2.9, 2.10 and~2.12 \cite{matschke}, which is defined by a
+condition that is not explicit. Rectifiable Jordan curves have inscribed
+squares (indeed every rectangle) by Asano and Ike \cite[Corollary~1.4]{ai-rect},
+and so do planar quasicircles \cite{ai-liouville} (both preprints);
+Example~\ref{jt:J0} is rectifiable. So a curve with a good scale on which no
+square was known before would have to be neither rectifiable nor a
+quasicircle. What is added is the bound for the side, $S\ge g_W$, and, for
+polygons, the bound $S\ge\min(\lambda_0,\rho)$. We know of no earlier
+statement of the first; our search of the literature, for bounds in terms of
+a neck or a width of a curve, was not exhaustive. For the second we did not
+search specifically for bounds for polygons in terms of the least distance
+between non-adjacent sides.
+\end{remark}
+
+\subsection{Examples}
+
+The first example is a polygon for which the joint theorem gives a square of
+the size of its midpoint gap and no theorem with a single criterion gives
+more than a twentieth of that. The second is the pair of hub polygons.
+
+\begin{proposition}[A dumbbell with a finger and a room behind a door; computer-assisted in part]\label{jt:exA}
+Let $P_A$ be the simple $23$-gon obtained from the $16$-gon $P_2$ of
+\cite[Proposition~\extB{mid:finger}]{pB} by inserting, between its vertices $(20,20)$
+and $(0,20)$, the seven vertices
+\[
+(\tfrac{1001}{100},20),\ (\tfrac{1001}{100},\tfrac{401}{20}),\ (\tfrac{53}5,\tfrac{401}{20}),\ (10,\tfrac{106}5),\ (\tfrac{47}5,\tfrac{401}{20}),\ (\tfrac{999}{100},\tfrac{401}{20}),\ (\tfrac{999}{100},20):
+\]
+a door of width $\frac1{50}$ in the top side of the left square, a neck of
+length $\frac1{20}$, and behind it a triangular room with base $\frac65$ and
+height $\frac{23}{20}$.
+\begin{enumerate}
+\item \textup{(Computer-assisted.)} $\rho(P_A)\in[9.99999,\,10.00011]$, and
+the scale $\tau=1$ is good for the joint criterion: every two points of
+$P_A$ at distance less than $1$ are joined by an arc that lies in the open
+disc of radius $\frac{\sqrt5}2$ about the midpoint of its chord, or in the
+open disc of radius $\sqrt2$ about one of its end points, or has width less
+than $1$. Moreover $\gm(P_A)\le1$. So Corollary~\ref{jt:scale} gives a
+cyclic square of side at least $1\ge\gm(P_A)$: the bound
+$S\ge\min(\sqrt2\,\rho,\gm)$ holds for $P_A$ by the joint theorem. The scale
+$\tau=\frac{11}{10}$ is not good.
+\item \textup{(By hand.)} None of the statements with a single criterion
+\textup{(}including Theorem~\ref{jt:J} with the criterion of the chord line
+alone\textup{)} gives a square of side more than $0.045$ on $P_A$:
+\cite[Theorem~\extB{mid:B}\textup{(1)}]{pB} and \cite[Corollary~\extB{mid:scale}]{pB} have their
+hypothesis only for $\sigma\le\frac{\sqrt5}{100}$, where their bound is at
+most $2\sigma<0.045$; \cite[Corollary~\extB{nb:Rgap}]{pB} and Corollary~\ref{jt:R} only for
+$r\le\frac{\sqrt2}{50}$, where their bound is at most $r<0.029$;
+Corollary~\ref{jt:W} only for $c\le\frac1{50}$, where its bound is at most
+$2c\le0.04$; and Corollary~\ref{jt:MW} only for
+$\sigma\le\frac{\sqrt5}{100}$ and $c\le\frac1{50}$, where its bound is less
+than $0.045$; Theorem~\ref{jt:J} with parameters $(0,0,0,\eta)$ only for
+$\eta\le\frac1{50}$, where its bound is at most $2\eta\le0.04$. The good scales of $P_A$ lie in $(0,\frac1{50}]$, so
+$g_W(P_A)\le\frac1{50}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Program \file{gapj}, in exact rational arithmetic, with the enclosure of
+$\rho$ by the routine also used by \file{gapmid}; polygon
+\file{results/barriers/exampleA.poly}, result file
+\file{results/barriers/exampleA.gapj.txt}. For a rational $\tau^2$ the
+program divides the pairs of points of the polygon into cells, products of
+two subsegments of sides, and closes a cell if its two subsegments are at
+distance at least $\tau$ or if one of the two arcs is confined at
+$\mathbf p_\tau$ for every pair of the cell (the midpoint radius and the end
+radius of a polygonal arc are attained at vertices of the arc or at its
+ends, and the width is that of the convex hull of these points; all
+comparisons are of squared lengths); it answers \emph{good} if all cells
+are closed, \emph{bad} if it finds an exact pair closer than $\tau$ neither
+of whose arcs is confined, and \emph{undecided} otherwise. It prints a
+validation block of $13$ cases with answers known independently, among them
+cases that must be answered \emph{bad} or refused. For $P_A$ and $\tau=1$
+the answer is \emph{good} ($1107$ cells), and for $\tau=\frac{11}{10}$ it is
+\emph{bad}, with the pair $(20,\frac{19}2)$, $(\frac{327}{16},\frac{21}2)$
+across the corridor. The bound $\gm(P_A)\le1$ is the exact pair
+$(20,\frac{19}2)$, $(20,\frac{21}2)$ at the left end of the corridor,
+whose midpoint reach exceeds the upper end of the enclosure of $\rho$
+(program \file{barrier}, result file
+\file{results/barriers/exampleA.barrier.txt}).
+
+(2) We use three pairs of points of $P_A$; in each case the distances named
+are distances from vertices of the arcs, and
+$\rho<10.0002$ by (1).
+
+\emph{The finger pair} $p=(-\frac32,\frac{1001}{100})$,
+$q=(-\frac32,\frac{999}{100})$, at distance $\frac1{50}$. One arc between
+them contains the vertex $(-3,\frac{1001}{100})$, the other the vertex
+$(0,\frac{1001}{100})$; both vertices are at distance $\frac32$ from $p$,
+more than $\frac32$ from $q$ and more than $\frac32$ from the midpoint
+(\cite[Proposition~\extB{mid:finger}]{pB}). So for $\sigma\le\frac32$ and $r\le\frac32$
+neither arc lies in $B(m,\sigma)$, in $B(p,r)$ or in $B(q,r)$.
+
+\emph{The door pair} $(\frac{999}{100},20)$, $(\frac{1001}{100},20)$, at
+distance $\frac1{50}$, with midpoint $(10,20)$. One arc contains the three
+corners $(\frac{47}5,\frac{401}{20})$, $(10,\frac{106}5)$,
+$(\frac{53}5,\frac{401}{20})$ of the room, a triangle with base $\frac65$,
+height $\frac{23}{20}$ and two sides of length $\sqrt{673}/20$; its least
+altitude is $\frac{138}{5\sqrt{673}}$, a number in
+$(1.0639,\,1.0640)$, so the width of this arc is more than $1.0639$
+(Lemma~\ref{jt:width}\textup{(2)},\textup{(5)}), and it contains the point
+$(10,\frac{106}5)$ at distance $\frac65$ from the midpoint. The other arc
+contains the corners $(0,20)$, $(0,0)$, $(20,0)$ of the left square; the
+last two are at distance more than $20$ from the midpoint, and the triangle
+of the three has least altitude $10\sqrt2$, so this arc has width at least
+$10\sqrt2$.
+
+\emph{The corridor pair} $(\frac{41}2,\frac{19}2)$,
+$(\frac{41}2,\frac{21}2)$, at distance $1$. One arc contains the four
+corners of the left square of side $20$ and the other four corners of the
+right one, the vertices $(21,0)$, $(41,0)$, $(41,20)$, $(21,20)$; so both
+arcs have width at least $20$ and contain points at distance more than $20$
+from both points of the pair and from their midpoint, and
+$20>\rho$.
+
+\emph{Midpoint discs.} For $\sigma\le\frac32$ the finger pair gives
+$\gms{\sigma}\le\frac1{50}$, so the hypothesis
+$\gms{\sigma}\ge\frac2{\sqrt5}\sigma$ requires
+$\sigma\le\frac{\sqrt5}{100}$. For $\frac32<\sigma\le\rho$ the corridor pair
+gives $\gms{\sigma}\le1<\frac2{\sqrt5}\cdot\frac32$. For
+$\sigma\le\frac{\sqrt5}{100}$ the bound is at most
+$\gms{\sigma}\le2\sigma<0.045$ (\cite[Lemma~\extB{mid:basic}\textup{(2)}]{pB}).
+
+\emph{End discs.} For $r\le\frac32$ the finger pair gives
+$\gEr{r}\le \gEr{r}^{\mathrm{sym}}\le\frac1{50}$, so
+$\gEr{r}^{\mathrm{sym}}\ge r/\sqrt2$ requires $r\le\frac{\sqrt2}{50}$; for
+$\frac32<r\le\rho$ the corridor pair gives
+$\gEr{r}^{\mathrm{sym}}\le1<r/\sqrt2$. And $\gEr{r}^{\mathrm{sym}}\le r$, a pair at
+distance exactly $r$ having no arc in the open disc of radius $r$ about
+either of its points; so the bound is at most $r<0.029$.
+
+\emph{Strips.} For $\frac1{50}<c\le1.0639$ the door pair is a width neck at
+scale $c$, and for $1<c<\rho$ the corridor pair is one. So the good scales
+are at most $\frac1{50}$. For $c\le\frac1{50}$ consider the two points
+$(\sqrt2\,c,0)$ and $(0,\sqrt2\,c)$ on the two sides at the right angle
+$(0,0)$, at distance $2c$: the arc through the corner is the two legs of a
+right isosceles triangle, of width $c$ (its least altitude), and the other
+arc contains three corners of the left square. So
+$\Gamma_{\mathrm w}(c)\le2c$, and the bound of Corollary~\ref{jt:W} is at
+most $2c\le0.04$.
+
+\emph{Midpoint disc and strip.} If $\sigma\le\frac65$ and $c\le1.0639$, the
+door pair has no arc confined at $(\sigma,0,c,0)$, so
+$\Gamma\le\frac1{50}$, and the hypothesis requires
+$\sigma\le\frac{\sqrt5}{100}$ and $c\le\frac1{50}$. Then, with
+$M=\max(\sigma,c)$, the two points $(\sqrt2M,0)$ and $(0,\sqrt2M)$ at the
+right angle $(0,0)$ are at distance $2M$, and the arc through the corner
+has midpoint radius $M\ge\sigma$ (the corner is at distance $M$ from the
+midpoint) and width $M\ge c$; so $\Gamma\le2M\le\frac{\sqrt5}{50}<0.045$. If
+$\sigma>\frac65$ or $c>1.0639$, the threshold
+$\max(\frac2{\sqrt5}\sigma,c)$ exceeds $1.06$, while the corridor pair gives
+$\Gamma\le1$.
+
+\emph{The chord line.} Let $\mathbf p=(0,0,0,\eta)$. If
+$\eta\le\frac65$, the door pair has no arc confined at $\mathbf p$: the arc
+round the room has its apex at height $\frac65$ over the chord line, and the
+other arc is far from it; so $\Gamma\le\frac1{50}$, and the hypothesis
+requires $\eta\le\frac1{50}$. Then the two points $(\sqrt2\,\eta,0)$ and
+$(0,\sqrt2\,\eta)$ at the right angle $(0,0)$ are at distance $2\eta$, the
+arc through the corner has height exactly $\eta$ over the chord line and the
+other arc is far from it, so $\Gamma\le2\eta\le0.04$. If $\eta>\frac65$, the
+corridor pair, whose arcs have width at least $20$ and so height at least
+$10>\eta$ over the chord line, gives $\Gamma\le1<\eta$.
+\end{proof}
+
+The room defeats the strip and the midpoint disc at the scale $1$: it is
+wider than $1$ and reaches farther than $\frac{\sqrt5}2$ from the middle of
+its door; its diameter, $\sqrt{673}/20<\sqrt2$, is small enough for the end
+discs. The finger defeats both kinds of disc and is thin. The polygon $P_A$
+has parallel sides and right angles, and the corners of its left square are
+an inscribed square of side $20$; the point of the example is the
+hypothesis, which involves only the pairs closer than $1$. Whether
+\cite[Corollary~\extB{mid:nomarg}]{pB} applies to $P_A$ was not determined.
+
+\begin{proposition}[The hub polygons $P(100)$ and $H(100)$; computer-assisted]\label{jt:hubs}
+Let $P(100)$ and $H(100)$ be the $13$-gon and the $16$-gon of \cite{pA} with
+parameter $m=100$ \textup{(}files \file{results/barriers/P100.poly} and
+\file{H100.poly}\textup{)}.
+\begin{enumerate}
+\item $\rho(P(100))\in[300.8815,\,300.8847]$,
+$\gm(P(100))\in[1.2404,\,1.2436]$, and the scales $\tau=\frac54$ and
+$\tau=10$ are good for the joint criterion. So Corollary~\ref{jt:scale}
+gives $S(P(100))\ge10>\gm(P(100))$.
+\item $\rho(H(100))\in[297.6734,\,297.6765]$,
+$\gm(H(100))\in[13.7317,\,13.7662]$, and the scale $\tau$ with
+$\tau^2=\frac{22174681}{117013}$, $\tau=13.76612\ldots$, the distance of an
+exact midpoint-admissible pair, is good for the joint criterion. So
+Corollary~\ref{jt:scale} gives $S(H(100))\ge\tau\ge\gm(H(100))$.
+\item For both polygons $\gms{\sigma}<\frac2{\sqrt5}\sigma$ for every
+$\sigma\in(0,\rho]$ and $\gEr{r}<r/\sqrt2$ for every $r\in(0,\rho]$, and both
+have a marginal pair. So neither \cite[Theorem~\extB{mid:B}]{pB}, nor
+\cite[Corollary~\extB{mid:scale}]{pB}, nor \cite[Corollary~\extB{mid:nomarg}]{pB}, nor
+\cite[Corollary~\extB{nb:Rgap}]{pB} applies to them at any radius.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1), (2): program \file{gapj}, result files
+\file{results/barriers/P100.gapj.txt} and \file{H100.gapj.txt}
+(\emph{good} with $592$, $3344$ and $424$ cells; for $H(100)$ the scale
+$\tau=13.77$ is \emph{bad}). The enclosures of $\gm$ are those of the
+program \file{gapscale} (\file{results/census/scale_named.txt}), rounded
+outwards; the upper end for $H(100)$ is the distance of the pair named.
+(3): program \file{barrier}, result files
+\file{results/barriers/P100.barrier.txt} and \file{H100.barrier.txt}: the
+radii $\sigma\in(0,\rho]$, respectively $r\in(0,\rho]$, are covered by
+finitely many one-parameter families of pairs at the sharp corners of the
+polygon and finitely many single pairs, for each of which the inequality
+$5\,|a-b|^2<4\,\reachm(a,b)^2$, respectively
+$2\,|a-b|^2<\reach(a,b)^2$, is verified exactly on the whole family; a pair
+with $\reachm(a,b)\ge\sigma$ gives $\gms{\sigma}\le|a-b|$. The marginal
+pairs are certified by the program \file{margcert}
+(\file{results/marginal/hubs.out.txt}).
+\end{proof}
+
+For these two polygons the conjecture $S\ge\min(\sqrt2\,\rho,\gm)$ of
+\cite{pC} is therefore a consequence of the joint theorem, by a computation
+that examines only the pairs of points closer than the scale. It is proved
+for the whole families, by an explicit square, in
+\cite[Theorem~\extC{hub:mid}]{pC}. The pairs that give the small midpoint
+gap of the hub polygons lie across thin wedges of the exterior between the
+rooms; the arc round such a wedge consists of two segments and is confined
+by the strip, although it reaches the distance $\rho$ from the midpoint of
+its chord, which is what defeats the theorems of
+\cite[Section~\extB{sec:midgap}]{pB}. The computation was made for $m=100$ only, and for
+the scale form of the theorem only; larger scales are bad for both polygons
+(from $\tau=10.61$ for $P(100)$ and from $\tau=37.49$ for $H(100)$ up to
+$\frac2{\sqrt5}\rho$, by exact pairs listed in the same result files of
+\file{barrier}), so that the joint theorem in its scale form does not give
+the true size of their squares, $S(P(100))=31.4693\ldots$ and
+$S(H(100))=575.6273\ldots$. Further examples, and polygons on which every
+method of this paper and of \cite{pB} fails while the conjecture holds, are in
+\cite[Section~\extC{sec:limits}]{pC}.

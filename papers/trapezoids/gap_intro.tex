@@ -1,0 +1,236 @@
+% gap_intro.tex -- paper B, Section 1: introduction.
+\section{Introduction}\label{sec:introB}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an
+inscribed square, four points of the curve that are the corners of a square
+\cite{toeplitz}. The question is open for general curves; it is answered for
+polygons and for curves with some regularity, and every Jordan curve is a
+uniform limit of polygons, but inscribed squares of the approximating polygons
+may shrink to a point. So what is wanted is control over the position and the
+size of the squares, and that is what this paper is about.
+
+The tool is Matschke's notion of a \emph{special trapezoid}
+\cite[Definition~2.7]{matschke}: for an injective continuous
+$\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$, a quadruple of
+parameters $x_1,x_2,x_3,x_4$ in cyclic order whose points have three equal
+consecutive sides $a$, equal diagonals, and a fourth side $b<a$ from the last
+point to the first; it is of \emph{convex type} if the four points, in this
+order, are the corners of a convex quadrilateral (Section~\ref{el:notation}).
+Matschke proved that if a curve has no special trapezoid whose last corner
+follows the first at a fixed parameter distance (a constant \emph{loop}), then
+it has an inscribed square that is not contained in the arc of that length
+starting at any of its corners \cite[Theorem~2.8, Remark~2.4.2(1)]{matschke};
+for a general loop he proved existence of the square
+\cite[Corollary~2.9]{matschke} and remarked, without a statement or a proof,
+that an analogue of the position statement holds. The
+squares produced are \emph{cyclic squares}, whose corners follow one another
+along the curve in their order round the square (Definition~\ref{def:large}).
+We do not claim that any result of this paper gives an inscribed square on a
+curve on which none was known to exist (for Theorem~\ref{mid:B} this is not
+settled; see below); what is added concerns the position and the size of the
+square, explicit classes of curves, and counts. Write $S(J)$ for the
+supremum of the sides of the squares inscribed in a Jordan curve $J$, and
+$\rho$ for its inradius, the radius of the largest disc in its interior. The
+yardsticks for the size are the endpoint gap $\gE$, the least length of a
+chord $ab$ neither of whose arcs stays in the open disc of radius $\rho$
+about $a$, the endpoint gap $\gEr{r}$ at a radius $r$, with $r$ in place of
+$\rho$ (Definition~\ref{def:reach}), and the midpoint gap $\gm$, with the
+disc centred at the midpoint of the chord (defined below); the gap conjecture, that every simple polygon has
+an inscribed square of side at least $\min(\sqrt2\,\rho,\gm)$, and its
+earlier form with the
+endpoint gap $\gE$, are the subject of \cite{pC}, and they are not used here.
+The names are collected at the beginning of Section~\ref{sec:prelim}.
+
+\paragraph{Curves with a large midpoint gap (Theorem~\ref{mid:B}).} For two
+points $a\ne b$ of $J$ let the disc of radius $\rho$ be centred at the
+midpoint of the chord $ab$ and not at $a$; the \emph{midpoint gap} $\gm(J)$
+is the least $|a-b|$ over the pairs for which neither arc from $a$ to $b$ lies
+in that open disc (Definition~\ref{def:mid}). Always $\gm\le2\rho$. If
+\[
+\gm(J)\ >\ \frac2{\sqrt5}\,\rho=0.8944\ldots\rho ,
+\]
+then $J$ has a cyclic square of side at least
+$\min(\sqrt2\,\rho,\,\gm(J))$. In particular, if $\gm(J)=2\rho$, that
+is, if every chord shorter than $2\rho$ has one of its two arcs inside the
+disc of radius $\rho$ about its midpoint, then $S(J)\ge\sqrt2\,\rho$, with
+equality for the circle; and $S(J)\ge\gm(J)$ whenever
+$\frac2{\sqrt5}\rho<\gm(J)\le\sqrt2\,\rho$. The second term is close to
+sharp as well: a $51$-gon in this range has
+$S/\gm\in[1.000448,\,1.000549]$ (computer-assisted;
+\cite[Proposition~\extC{mid:sharp2}]{pC}).
+
+More generally, for a radius $0<\sigma<\rho$ let $\gms{\sigma}$ be the
+midpoint gap with discs of radius $\sigma$; if
+$\gms{\sigma}(J)\ge\frac2{\sqrt5}\,\sigma$, then $J$ has a cyclic square of
+side at least $\min(\sqrt2\,\rho,\,\gms{\sigma}(J))$, with the inradius
+$\rho$ in the first term. The midpoint gap is never smaller than the
+endpoint gap, $\gms{\sigma}\ge \gEr{\sigma}$ for $\sigma\le\rho$
+(Lemma~\ref{mid:ge}). Hence, if $\gEr{r}(J)>\frac2{\sqrt5}\,r$ for some
+$r\le\rho$, then $S(J)\ge\min(\sqrt2\,\rho,\gms{r}(J))\ge \gEr{r}(J)$
+(Corollary~\ref{mid:endpoint}), which contains the no-neck theorem
+(Theorem~\ref{nb:main}, stated below; the case $\gEr{r}=r$) and raises its bound from $\rho$
+to $\min(\sqrt2\,\rho,\gm)$. (For the bound $S\ge \gEr{r}$ alone the range
+$\gEr{r}\ge r/\sqrt2$ of Corollary~\ref{nb:Rgap} is larger.) The proof
+applies the theorem on regions of pairs (Theorem~\ref{el:E}, stated below)
+to the set of pairs whose arc lies
+in the disc of radius $\sigma$ about the midpoint of its chord; it uses none
+of the first exits and bridges of the no-neck theorem, and no hypothesis on special trapezoids remains.
+
+The hypothesis on the midpoint gap can be replaced by one on fewer pairs.
+A pair of points $a\ne b$ of $J$ is \emph{marginal} if
+$|a-b|\le\frac2{\sqrt5}\rho$, neither arc from $a$ to $b$ lies in the open
+disc of radius $\rho$ about the midpoint of the chord, and one of them lies
+in the closed disc. If $J$ has no marginal pair, then $J$ has a cyclic
+square of side at least $\min(\sqrt2\,\rho,\gm(J))$ (Theorem~\ref{mid:N},
+Corollary~\ref{mid:nomarg}); a curve with $\gm>\frac2{\sqrt5}\rho$ has no
+marginal pair. The set of marginal pairs is compact, so the hypothesis,
+when it holds, holds with a margin (Remark~\ref{mid:Nrem}). For a polygon in
+general position without a marginal pair the number of cyclic squares that
+are large for midpoint discs (for each side, the arc between its ends
+that passes through the other two corners does not lie in the open disc of
+radius $\rho$ about the midpoint of the side) is odd (Corollary~\ref{mid:oddm}); this is not
+so for every polygon: an $8$-gon has four (Proposition~\ref{mid:oct},
+computer-assisted). A marginal pair need not come from a finger or a sharp
+corner; a thin wall between two rooms gives one (Example~\ref{mid:wall}).
+The midpoint gap does not control the gaps at smaller radii: two polygons
+with a thin finger have $\gEr{r}<\frac2{\sqrt5}r$ for all radii $r$ in a range
+around $\gm$ (Proposition~\ref{mid:finger}). The constant $\sqrt2$ is not
+available for discs centred on the curve: a $26$-gon has $\gE=\rho$ and
+$S<1.0863\,\rho$ (Proposition~\ref{nb:25}).
+
+\emph{Known before.} Apart from Devigili's theorem for convex curves, by
+which every inscribed square of a convex curve has side at least its
+bottleneck width \cite{devigili}, we know of no lower bound for the side of
+an inscribed square in terms of a neck, a width or a quantity measured at
+midpoints of chords; the other lower bounds for the side that we know are Matschke's, for
+curves in annuli \cite[Theorems~1.3, 2.3 and~2.4]{matschke}. Our search of
+the literature was not exhaustive. For convex curves the bound $S\ge\sqrt2\,\rho$ has been
+reported, but we have not found a published statement of it (\cite{pC}
+discusses its source).
+\emph{Added here.} An explicit, checkable class of Jordan curves, with no
+regularity assumed, defined by a condition on the pairs of points closer
+than $\frac2{\sqrt5}\rho$ (in its wider form: no marginal pair), and for it a lower bound for the side length of the square that
+is sharp in its first term and, in its second term, cannot be multiplied
+by a constant above $1.000549$ (the $51$-gon above). We do not claim that the theorem gives an inscribed square on a
+curve on which none was known. Whether every curve of the class is covered
+by an earlier existence theorem is not settled: the existence theorems with
+an explicit hypothesis that we know (among them those for locally monotone
+curves \cite{stromquist}, for curves in Matschke's annuli and near a $C^2$
+curve \cite[Corollary~2.13 and Remark~2.14]{matschke}, \cite{chambers}, and for the
+Liouville regular curves of Asano and Ike \cite{ai-rect,ai-liouville},
+which include the curves of finite $p$-variation with $p<2$, see also Li and
+Pan \cite{li-pan}) are stated for other classes, but Matschke's
+Corollaries~2.9, 2.10 and~2.12 \cite{matschke} give a square on every curve
+of a class that is open for uniform convergence and is defined by a
+condition that is not explicit (some loop carries no special trapezoid), and
+we have not determined whether that class contains ours.
+
+\paragraph{General loops (Theorem~\ref{el:main}).} Let $\gamma$ be injective
+and continuous and $\ell\colon S^1\to(0,1/2)$ continuous. If $\gamma$ has no
+special trapezoid of convex type with $x_4=x_1+\ell(x_1)$, then $\gamma$ has a
+cyclic square, with corners $y_1,\dots,y_4$, that is not contained in the arc
+$[y_i,y_i+\ell(y_i))$ for any of its corners $y_i$. The proof is elementary:
+for a polygon in general position the special trapezoids form a curve, each
+end of which is an inscribed square or leaves every loop behind
+(Theorem~\ref{el:structure}). A second proof, by obstruction theory following
+Matschke, is in Appendix~\ref{app:obstruction}. The elementary proof gives
+the same statement for an open region $W$ of pairs $(x_1,x_4)$ in the place
+of the set below a loop: if no special trapezoid of convex type has its
+first and last corner on the boundary of $W$, there is a cyclic square none
+of whose corners forms a pair in $W$ with the corner before it
+(Theorem~\ref{el:E}); the boundary need not be a curve, and the region need
+not lie below the middle level of the cylinder of pairs: when $W$ contains
+the pairs that are close along the curve, it is enough that no two of its
+arcs cover the curve (this also keeps $W$ away from the pairs whose arc is
+the whole curve, hypothesis \textup{(S1)}). For a polygon in
+general position such squares are odd in number if no square has a pair of
+this kind on the boundary of $W$ (Corollary~\ref{el:PWodd}).
+\emph{Known before.} Matschke: for a constant loop, with the position of the
+square; for a general loop, existence, and the remark that an analogous
+statement on the position holds. We know of no later paper that states or
+proves the position for a general loop; our search of the literature was not
+exhaustive.
+\emph{Added here.} A statement and a proof of the position for a general
+loop and for a region of pairs, by elementary
+means, with only special trapezoids of convex type excluded.
+
+\paragraph{The number of cyclic squares.} A simple
+polygon with at least five vertices in general position has an odd number of
+cyclic squares. This is known for a generic polygon (Schnirelman for smooth
+curves; Pak for polygons, in outline); a complete proof, counting the squares
+in cyclic order, together with the general position used here and its
+genericity, is in the companion paper \cite[Theorems~\extK{el:generic}
+and~\extK{el:odd}]{pK}. The proofs of Theorems~\ref{el:P} and~\ref{el:PW}
+use it; that paper uses nothing from the present one.
+
+\paragraph{Also proved: first exits, the no-neck theorem, and endpoint gaps of at least
+$\rho/\sqrt2$ (Theorems~\ref{nb:U}, \ref{nb:main} and~\ref{nb:R}).} Let $J$ be a Jordan curve with inradius $\rho$ and
+$0<r\le\rho$. The \emph{first exit} of a point $p$ of $J$ at radius $r$ is
+the first point after $p$, along $J$, at distance $r$ from $p$. Where it
+jumps as $p$ moves, the curve has reached the circle of radius $r$ about $p$
+and continues inside the disc for a while, up to a point $e^*(p)$; the pairs
+of $p$ with the points of this \emph{dip} form a \emph{bridge}, and $p$ is a
+\emph{jump point} (Section~\ref{sec:nobottle}). If no special trapezoid has
+its first corner at a jump point and its last corner on the dip, that is,
+lies on a bridge of the first exit at radius $r$, then $J$ has a cyclic square of side
+at least $\gEr{r}(J)$. If $\gEr{r}(J)=r$, that is, if every open disc of radius $r$
+centred on $J$ meets $J$ in a single arc, then $J$ has a cyclic square of side
+at least $r$; for $r=\rho$, if $\gE(J)=\rho(J)$ then $S(J)\ge\rho(J)$. In the
+first statement only the special trapezoids of convex type have to be
+excluded, and the square is $r$-large (Theorem~\ref{nb:R}, by the theorem
+on regions of pairs applied to the pairs below the first exit). The third
+corner of a special trapezoid of convex type on a bridge is within $r$ of
+the first, and by the theorem of Ptolemy its closing side is then shorter
+than $r/\sqrt2$; so
+\[
+\gEr{r}(J)\ \ge\ \frac r{\sqrt2}\quad\text{for some }r\le\rho
+\]
+gives an $r$-large cyclic square of side at least $\gEr{r}(J)$, and
+$\gE(J)\ge\rho/\sqrt2=0.7071\ldots\rho$ gives a non-local square and
+$S(J)\ge \gE(J)$ (Corollary~\ref{nb:Rgap}); this contains the case $\gEr{r}=r$.
+We do not know whether the constant $1/\sqrt2$ can be lowered. The
+hypothesis of the first statement, for both types, holds with $r=\rho$ for $C^2$ curves with
+curvature less than $2/\rho$, for polygons with all sides at least $\rho$ and
+all interior angles in $[90^\circ,270^\circ]$, and for polygons all of whose
+sides are longer than $2\rho$ (Corollaries~\ref{nb:C2}, \ref{nb:poly}
+and~\ref{nb:long}); these classes contain curves with arbitrarily narrow
+necks.
+\emph{Known before.} Existence of a square on every curve uniformly close to
+a $C^2$ curve of bounded curvature (Matschke
+\cite[Corollary~2.13]{matschke}, with the neighbourhood of radius $\frac1{4k}$, which by
+\cite[Remark~2.14]{matschke} could be replaced by $\frac1{3k}$, a remark given
+without proof; Chambers \cite{chambers}, with another
+constant and another notion of closeness).
+\emph{Added here.} A lower bound for the side length of the square: $S\ge\rho$ if $\gE=\rho$, and $S\ge \gE$
+if $\gE\ge\rho/\sqrt2$ and for the classes above. In the range
+$\gE\ge\rho/\sqrt2$ the bound $S\ge \gE$ cannot be improved by a factor of
+$1.00002$ (a $41$-gon, Remark~\ref{nb:Rrem}).
+
+\paragraph{Confined arcs, scales and boxes.} The joint theorem, which
+combines the criteria of the endpoint and the midpoint gap with the width
+of an arc, the bound $S\ge g_W$ for every Jordan curve by the width gap,
+variable scales, boxes with the $21$-gon of \cite{pC}, excision and fat
+ladders are in the companion paper \cite{pG}, which builds on the present
+one.
+
+\paragraph{Parity laws.} The parity law joining $r$-large squares and the
+special trapezoids on bridges, its form by type, the count for every
+injective continuous curve and the dichotomy at an interior point are in the
+companion paper \cite{pD}, which builds on the present one.
+
+\paragraph{Organisation.} Section~\ref{sec:prelim} collects the definitions.
+Section~\ref{sec:elem} proves the theorem on general loops, its form for
+regions of pairs (with hypotheses on the region that do not mention the
+curve), Section~\ref{sec:nobottle} the results on first exits and on
+endpoint gaps of at least $\rho/\sqrt2$ (with the
+facts on first exits at radii below $2\rho$ that the later sections use),
+Section~\ref{sec:midgap} the theorem on curves with a large midpoint gap
+and its form for curves without a marginal pair.
+Appendix~\ref{app:obstruction} gives the second proof of
+the general-loop theorem, the count of zeros and the proof of the lemma on two
+lines;
+Appendix~\ref{app:deferred} contains the deferred proofs, the proposition that
+curves with $\gEr{r}=r$ have no spiral, and the theorems on first exits at radii above the
+inradius and on other loops. Remarks on
+curves with no neck, the open case as a problem on loops and the computations
+for the parity law are in the report \cite{rStructure}.

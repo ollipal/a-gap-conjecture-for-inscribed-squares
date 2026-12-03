@@ -1,0 +1,40 @@
+% figure noneck_band written by figmid (code/rust/src/bin/figmid.rs); certified numbers in noneck_band.txt
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{2E8B57}\definecolor{pairC}{HTML}{D1342F}\definecolor{greyC}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[scale=1.25,line cap=round,line join=round]
+% the curve, first
+\draw[line width=1.1pt] (3.8755,0.9903) -- (3.4823,1.9681) -- (2.8485,2.8082) -- (2.0174,3.4540) -- (1.0448,3.8611) -- (-0.0010,4.0000) -- (-1.0453,3.8610) -- (-2.0160,3.4548) -- (-2.8475,2.8092) -- (-3.4827,1.9674) -- (-3.8759,0.9886) -- (-3.9065,0.7220) -- (-3.8670,0.4633) -- (-3.7661,0.2309) -- (-3.6108,0.0321) -- (-3.4048,-0.1249) -- (-3.1568,-0.2260) -- (-2.8884,-0.2576) -- (-2.6270,-0.2178) -- (-2.3930,-0.1157) -- (-2.1952,0.0396) -- (-2.0398,0.2438) -- (-1.9378,0.4948) -- (-1.7414,0.9836) -- (-1.4242,1.4042) -- (-1.0082,1.7273) -- (-0.5222,1.9306) -- (0.0000,2.0000) -- (0.5222,1.9306) -- (1.0082,1.7273) -- (1.4242,1.4042) -- (1.7414,0.9836) -- (1.9378,0.4948) -- (2.0390,0.2452) -- (2.1977,0.0370) -- (2.3978,-0.1185) -- (2.6293,-0.2185) -- (2.8854,-0.2575) -- (3.1514,-0.2274) -- (3.4022,-0.1264) -- (3.6125,0.0338) -- (3.7689,0.2356) -- (3.8681,0.4668) -- (3.9065,0.7205) -- cycle;
+% largest disc (outline only) and its radius
+\draw[discC,line width=0.8pt] (2.6079,1.4740) circle (0.9956);
+\draw[discC,line width=0.6pt] (2.6079,1.4740) -- (2.9484,0.5385);
+% largest inscribed square
+\draw[squareC,line width=1.1pt] (2.0548,3.4249) -- (-0.0479,3.9938) -- (-0.6167,1.8911) -- (1.4860,1.3223) -- cycle;
+% pair that does not count
+\draw[greyC,dashed,line width=0.6pt] (-3.5119,0.1187) circle (0.9956);
+\draw[greyC,line width=1.1pt] (-3.8670,0.4633) -- (-3.1568,-0.2260);
+% admissible pair realising g_mid
+\draw[pairC,dashed,line width=0.7pt] (-2.3738,1.7914) circle (0.9956);
+\draw[pairC,line width=1.1pt] (-3.1651,2.3883) -- (-1.5824,1.1944);
+% dots on top (radii given in pt, converted to picture units)
+\fill[discC] (2.6079,1.4740) circle (0.0366);
+\fill[greyC] (-3.8670,0.4633) circle (0.0506) (-3.1568,-0.2260) circle (0.0506); \fill[greyC] (-3.5119,0.1187) circle (0.0337);
+\fill[pairC] (-3.1651,2.3883) circle (0.0506) (-1.5824,1.1944) circle (0.0506); \fill[pairC] (-2.3738,1.7914) circle (0.0366);
+% labels, in free space
+\node[pairC,font=\small,inner sep=0pt] at (-3.3631,2.5863) {$a$};
+\node[pairC,font=\small,inner sep=0pt] at (-1.3844,0.9964) {$b$};
+\node[pairC,font=\small,inner sep=0pt] at (-2.1758,1.9893) {$m$};
+\node[greyC,font=\small,inner sep=0pt] at (-3.5344,0.6011) {$a'$};
+\node[greyC,font=\small,inner sep=0pt] at (-2.9768,0.0858) {$b'$};
+\node[discC,font=\small,inner sep=0pt] at (2.5305,0.9037) {$\rho$};
+\node[squareC,font=\small,inner sep=0pt] at (0.9157,3.3850) {$S$};
+\node[anchor=north west,text width=10.32cm,font=\footnotesize,align=left] at (-4.5076,-1.1570) {%
+\tikz[baseline=-0.6ex]{\draw[line width=1.1pt] (0,0)--(0.45,0);} The curve (a polygon with 44 vertices).\\
+\tikz[baseline=-0.6ex]{\draw[discC,line width=0.8pt] (0,0)--(0.45,0);} A largest disc inside the curve, radius $\rho\approx0.996$. The band has width about $2\rho$ all along, so this disc can slide along it.\\
+\tikz[baseline=-0.6ex]{\draw[pairC,line width=1.1pt] (0,0)--(0.45,0);\fill[pairC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} The pair $a,b$ straight across the band, with midpoint $m$. The dashed disc of radius $\rho$ about $m$ lies inside the curve and touches it only at $a$ and $b$ (to within 0.44\% of $\rho$); both arcs leave it at once, so the pair counts, at distance $|a-b|\approx1.983\approx2\rho$.\\
+\tikz[baseline=-0.6ex]{\draw[greyC,line width=1.1pt] (0,0)--(0.45,0);\fill[greyC] (0,0) circle (1.6pt) (0.45,0) circle (1.6pt);} A closer pair $a',b'$ ($|a'-b'|\approx0.99$): the short arc round the end stays inside the dashed disc about its midpoint, so it does not count. No pair closer than about $2\rho$ counts.\\
+\tikz[baseline=-0.6ex]{\draw[squareC,line width=1.1pt] (0,0)--(0.45,0);} The largest inscribed square, side $S\approx2.178$; only its corners lie on the curve.\\
+So the curve has no neck: $g\ge1.9885\,\rho$ (certified), and always $g\le2\rho$.};
+\end{tikzpicture}
+\end{document}

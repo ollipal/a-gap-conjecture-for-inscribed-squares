@@ -10,4 +10,4 @@ dovetail 16-gon, the squareless three-slit hub (14-gon), the integer 41-gon (not
 position), and the 89-gon end polygon of the nsmall search from P(40); `collection_labels.txt`:
 number of in-out arcs for the collection polygons with at most 30 sides.
 
-Nothing here is certified. Note: drafts/route3-freecorner.md in the notes repository.
+Nothing here is certified. Note: drafts/route3-freecorner.md (the author's working notes, not part of this repository).

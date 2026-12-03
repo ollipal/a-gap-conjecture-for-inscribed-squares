@@ -1,0 +1,27 @@
+validation: unit cell rho^2 (hand): expected 1/4, got [1/4, 1/4]: PASS
+validation: unit cell G^2 (hand): expected 1, got [1099511627776, 1099511627776]/2^40: PASS
+validation: unit cell g^2 (hand): expected 1/4, got [274877906944, 274877906944]/2^40: PASS
+validation: unit cell S^2: expected 1, got 1: PASS
+validation: 2 x 2 block rho^2 (hand): expected 1, got [1, 1]: PASS
+validation: 2 x 2 block G^2 (hand): expected 4, got [4398046511104, 4398046511104]/2^40: PASS
+validation: 2 x 2 block g^2 (hand): expected 1, got [1099511627776, 1099511627776]/2^40: PASS
+validation: 2 x 2 block S^2: expected 4, got 4: PASS
+validation: 1 x 2 domino rho^2 (hand): expected 1/4, got [1/4, 1/4]: PASS
+validation: 1 x 2 domino G^2 (hand): expected 1, got [1099511627776, 1099511627776]/2^40: PASS
+validation: 1 x 2 domino g^2 (hand): expected 1/4, got [274877906944, 274877906944]/2^40: PASS
+validation: 1 x 2 domino S^2: expected 1, got 1: PASS
+validation: L-tromino rho^2 = 6 - 4 sqrt2 (hand): expected in (0.3431457, 0.3431458), got [0.343145751, 0.343145751]: PASS
+validation: L-tromino G^2 = 1 (hand): expected 1, got [1099511627776, 1099511627776]/2^40: PASS
+validation: L-tromino S^2 = 2: expected 2, got 2: PASS
+validation: dumbbell x2 rho^2 = 16 (hand; upper end may exceed by < 1e-15 from irrational candidates): expected 16, got [16.000000000, 16.000000000]: PASS
+validation: dumbbell x2 G^2 = 4 (hand): expected 4, got [4398046511104, 4398046511104]/2^40: PASS
+validation: free polyominoes n = 1..8 (A000105): expected [1, 1, 2, 5, 12, 35, 108, 369], got [1, 1, 2, 5, 12, 35, 108, 369]: PASS
+validation: curves n = 1..8 (A000104): expected [1, 1, 2, 5, 12, 35, 107, 363], got [1, 1, 2, 5, 12, 35, 107, 363]: PASS
+validation: NEGATIVE: 8-cell ring (hole) rejected: expected rejected, got rejected: PASS
+validation: NEGATIVE: 7-cell loop through a corner touch (pinch and hole) rejected: expected rejected, got rejected: PASS
+validation: NEGATIVE: unit cell, false claim G^2 = 1 + 2^-10 rejected: expected rejected, got rejected: PASS
+validation: NEGATIVE: unit cell rho^2 enclosure excludes 0.26: expected excluded, got excluded: PASS
+validation: refcheck: 23 of 23 cases PASS
+curves 974  agree (rho^2, G^2, g^2 enclosures overlap, S^2 equal) 974  DISAGREE 0
+refcheck's own verdicts [fails PROVED, holds PROVED, undecided]: (R) [0, 974, 0] (W) [0, 974, 0] (T) [0, 974, 0] (O) [0, 974, 0]
+rho^2 exact in both programs 772; refined G^2 exact 974 of which inside refcheck's enclosure 974; widest refcheck G^2 enclosure 0.000e0 (display); B&B cells 469638; budget hit 0

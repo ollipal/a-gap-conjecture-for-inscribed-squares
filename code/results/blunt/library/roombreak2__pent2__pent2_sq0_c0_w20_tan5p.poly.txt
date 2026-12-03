@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak2__pent2__pent2_sq0_c0_w20_tan5p.poly: 9 corners
+rho in [1.043255673, 1.043266106] PROVED
+G = g_mid in [0.004541740, 0.004541740] (certified by gapmid / refined)   G/rho <= 0.004353
+corners with interior angle < 48.19 deg (tip pairs sharp): [3:6.4]
+levels: N = 69: NO LOOP on node grid (exact);  |  N = 132: cells: no loop, nodes: loop (refine);  |  N = 260: cells: no loop, nodes: loop (refine);  |  N = 516: certified non-graph band;
+QUESTION A: CERTIFIED BAND (not a graph: needs Theorem G, regions)
+N = 516: 2381 certified cells separate bottom from top
+N = 69: 8-connected path of 53 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 3, q on edge 4, F at v4) (p on edge 2, q on edge 4, F at v4) (p on edge 1, q on edge 4, F at v4) (p on edge 1, q on edge 4, F at v3) (p on edge 1, q on edge 3, F at v3) (p on edge 0, q on edge 3, F at v3) (p on edge 8, q on edge 3, F at v3) (p on edge 7, q on edge 3, F at v3) (p on edge 7, q on edge 4, F at v3) (p on edge 6, q on edge 4, F at v3) (p on edge 6, q on edge 4, F at v0) (p on edge 6, q on edge 4, F at v8) (p on edge 6, q on edge 5, F at v8) (p on edge 5, q on edge 5, F at v8)
+corners attaining F on the path: v0 (angle 93.8), v3 (angle 6.4), v4 (angle 355.0), v8 (angle 122.2)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	roombreak2__pent2__pent2_sq0_c0_w20_tan5p.poly	9	1.043255673	0.004541740	0.004541740	CERTIFIED BAND (not a graph: needs Theorem G, regions)	noBloop	-	-	516	0.8s

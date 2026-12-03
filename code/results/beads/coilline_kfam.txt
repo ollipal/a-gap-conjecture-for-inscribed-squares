@@ -1,0 +1,552 @@
+################ coilline kfam 0.25
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.25; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-5.2, 5.834]; explicit arms up to PE = 8.446; F = [0 <= x <= 3.9152e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 5.832816196, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.316117, 2.316117]
+      (Q') Lambda (phi_s - eta) >= 3.621712 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018676 < pi/2: true
+      (L') rho <= 2.433e-8, cw >= 0.495049, u <= 0.023161, L(p_lo + T - om) - 2 L(p_lo) >= 12.926306, product >= 4.657724e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 9.364), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-3.6176200126), b = A(-3.1517535781), Q1 = B(-0.8172299808), Q2 = A(9.3803540679); box radius <= 3.6e-12; heights x = 4.414227e0, 3.180499e0, 1.233728e0, 1.514680e-12
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-3.6155795245), b = A(-3.1505205671), Q1 = B(-0.8140554993), Q2 = B(6.2399611495); box radius <= 3.5e-12; heights x = 4.407180e0, 3.178030e0, 1.232667e0, 3.515950e-3
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-3.3936461685), b = A(-2.9988560559), Q1 = B(-0.4968906047), Q2 = A(3.2537485125); box radius <= 3.7e-12; heights x = 3.737175e0, 2.897844e0, 1.133720e0, 2.943897e-1
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-3.1212237077), b = A(-1.8952224550), Q1 = B(-1.2382279396), Q2 = B(9.3615055407); box radius <= 1.9e-12; heights x = 3.120308e0, 1.729736e0, 1.390572e0, 1.955277e-12
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-3.1166977133), b = A(-1.8894899838), Q1 = B(-1.2348189963), Q2 = A(6.2250592937); box radius <= 1.6e-12; heights x = 3.111552e0, 1.726066e0, 1.389154e0, 3.667165e-3
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-2.7251591787), b = A(-1.4140115589), Q1 = B(-0.9197870726), Q2 = B(3.5103399511); box radius <= 2.0e-12; heights x = 2.490701e0, 1.467702e0, 1.268885e0, 2.458858e-1
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(1.5089488520), b = A(2.9468704826), Q1 = B(3.1979339240), Q2 = B(7.7725940721); box radius <= 3.7e-12; heights x = 6.609620e-1, 3.556650e-1, 3.053022e-1, 5.145458e-6
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(2.0226302534), b = A(2.2078192456), Q1 = B(5.1278835127), Q2 = A(8.4962718615); box radius <= 1.1e-11; heights x = 5.508083e-1, 5.111509e-1, 3.965744e-2, 2.535879e-8
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-3.6176200126), b = B(-0.8172299808), Q1 = A(-3.1517535781), Q2 = A(9.3803540679); box radius <= 3.0e-12; heights x = 4.414227e0, 1.233728e0, 3.180499e0, 1.514680e-12
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-3.6155795245), b = B(-0.8140554993), Q1 = A(-3.1505205671), Q2 = B(6.2399611495); box radius <= 2.8e-12; heights x = 4.407180e0, 1.232667e0, 3.178030e0, 3.515950e-3
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-3.3936461685), b = B(-0.4968906047), Q1 = A(-2.9988560559), Q2 = A(3.2537485125); box radius <= 3.9e-12; heights x = 3.737175e0, 1.133720e0, 2.897844e0, 2.943897e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-3.1212237077), b = B(-1.2382279396), Q1 = A(-1.8952224550), Q2 = B(9.3615055407); box radius <= 2.4e-12; heights x = 3.120308e0, 1.390572e0, 1.729736e0, 1.955277e-12
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-3.1166977133), b = B(-1.2348189963), Q1 = A(-1.8894899838), Q2 = A(6.2250592937); box radius <= 2.0e-12; heights x = 3.111552e0, 1.389154e0, 1.726066e0, 3.667165e-3
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-2.7251591787), b = B(-0.9197870726), Q1 = A(-1.4140115589), Q2 = B(3.5103399511); box radius <= 2.1e-12; heights x = 2.490701e0, 1.268885e0, 1.467702e0, 2.458858e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(1.5089488520), b = B(3.1979339240), Q1 = A(2.9468704826), Q2 = B(7.7725940721); box radius <= 5.3e-12; heights x = 6.609620e-1, 3.053022e-1, 3.556650e-1, 5.145458e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(2.0226302534), b = B(5.1278835127), Q1 = A(2.2078192456), Q2 = A(8.4962718615); box radius <= 1.1e-11; heights x = 5.508083e-1, 3.965744e-2, 5.111509e-1, 2.535879e-8
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-3.6155795245), b = B(6.2399611495), Q1 = A(-3.1505205671), Q2 = B(-0.8140554993); box radius <= 2.6e-12; heights x = 4.407180e0, 3.515950e-3, 3.178030e0, 1.232667e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-3.1212237077), b = B(9.3615055407), Q1 = A(-1.8952224550), Q2 = B(-1.2382279396); box radius <= 2.2e-12; heights x = 3.120308e0, 1.955277e-12, 1.729736e0, 1.390572e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-2.7251591787), b = B(3.5103399511), Q1 = A(-1.4140115589), Q2 = B(-0.9197870726); box radius <= 2.1e-12; heights x = 2.490701e0, 2.458858e-1, 1.467702e0, 1.268885e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(1.5089488520), b = B(7.7725940721), Q1 = A(2.9468704826), Q2 = B(3.1979339240); box radius <= 3.2e-12; heights x = 6.609620e-1, 5.145458e-6, 3.556650e-1, 3.053022e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-3.3936461685), b = A(3.2537485125), Q1 = A(-2.9988560559), Q2 = B(-0.4968906047); box radius <= 3.7e-12; heights x = 3.737175e0, 2.943897e-1, 2.897844e0, 1.133720e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-3.1166977133), b = A(6.2250592937), Q1 = A(-1.8894899838), Q2 = B(-1.2348189963); box radius <= 1.4e-12; heights x = 3.111552e0, 3.667165e-3, 1.726066e0, 1.389154e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(2.0226302534), b = A(8.4962718615), Q1 = A(2.2078192456), Q2 = B(5.1278835127); box radius <= 9.9e-12; heights x = 5.508083e-1, 2.535879e-8, 5.111509e-1, 3.965744e-2
+    46 float candidates; 23 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -5.2000; 8 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.25: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.35
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.35; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-4.538, 5.167]; explicit arms up to PE = 7.773; F = [0 <= x <= 3.9309e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 5.165457132, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.329034, 2.329034]
+      (Q') Lambda (phi_s - eta) >= 3.641910 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018741 < pi/2: true
+      (L') rho <= 2.293e-8, cw >= 0.495049, u <= 0.023290, L(p_lo + T - om) - 2 L(p_lo) >= 12.985527, product >= 4.969125e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 8.692), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-2.7867630041), b = A(-2.3400034824), Q1 = B(0.0451010217), Q2 = B(7.0600158639); box radius <= 2.5e-12; heights x = 3.754951e0, 2.770620e0, 9.843373e-1, 6.568489e-6
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-2.7064577045), b = A(-2.2820960270), Q1 = B(0.1564536119), Q2 = A(3.9772334800); box radius <= 2.7e-12; heights x = 3.539635e0, 2.674325e0, 9.466606e-1, 8.135053e-2
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-2.1833842760), b = A(-0.9252314122), Q1 = B(-0.3322870394), Q2 = A(7.1681440280); box radius <= 1.9e-12; heights x = 2.522580e0, 1.398648e0, 1.123935e0, 3.381288e-6
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-2.0407903997), b = A(-0.7567030808), Q1 = B(-0.2133684557), Q2 = B(4.1801428659); box radius <= 1.8e-12; heights x = 2.327613e0, 1.311551e0, 1.077691e0, 6.162824e-2
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(0.5736089432), b = A(1.9884083855), Q1 = B(2.2824351062), Q2 = B(6.8314963816); box radius <= 2.6e-12; heights x = 8.158483e-1, 4.420226e-1, 3.738496e-1, 2.388160e-5
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(1.1742207512), b = A(1.3799868941), Q1 = B(4.2691709517), Q2 = A(7.6690042640); box radius <= 5.7e-12; heights x = 6.472659e-1, 5.931885e-1, 5.407752e-2, 9.333500e-8
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-2.7867630041), b = B(0.0451010217), Q1 = A(-2.3400034824), Q2 = B(7.0600158639); box radius <= 2.3e-12; heights x = 3.754951e0, 9.843373e-1, 2.770620e0, 6.568489e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-2.7064577045), b = B(0.1564536119), Q1 = A(-2.2820960270), Q2 = A(3.9772334800); box radius <= 2.5e-12; heights x = 3.539635e0, 9.466606e-1, 2.674325e0, 8.135053e-2
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-2.1833842760), b = B(-0.3322870394), Q1 = A(-0.9252314122), Q2 = A(7.1681440280); box radius <= 2.3e-12; heights x = 2.522580e0, 1.123935e0, 1.398648e0, 3.381288e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-2.0407903997), b = B(-0.2133684557), Q1 = A(-0.7567030808), Q2 = B(4.1801428659); box radius <= 2.2e-12; heights x = 2.327613e0, 1.077691e0, 1.311551e0, 6.162824e-2
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(0.5736089432), b = B(2.2824351062), Q1 = A(1.9884083855), Q2 = B(6.8314963816); box radius <= 3.0e-12; heights x = 8.158483e-1, 3.738496e-1, 4.420226e-1, 2.388160e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(1.1742207512), b = B(4.2691709517), Q1 = A(1.3799868941), Q2 = A(7.6690042640); box radius <= 7.4e-12; heights x = 6.472659e-1, 5.407752e-2, 5.931885e-1, 9.333500e-8
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-2.7867630041), b = B(7.0600158639), Q1 = A(-2.3400034824), Q2 = B(0.0451010217); box radius <= 1.9e-12; heights x = 3.754951e0, 6.568489e-6, 2.770620e0, 9.843373e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-2.0407903997), b = B(4.1801428659), Q1 = A(-0.7567030808), Q2 = B(-0.2133684557); box radius <= 1.9e-12; heights x = 2.327613e0, 6.162824e-2, 1.311551e0, 1.077691e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(0.5736089432), b = B(6.8314963816), Q1 = A(1.9884083855), Q2 = B(2.2824351062); box radius <= 2.1e-12; heights x = 8.158483e-1, 2.388160e-5, 4.420226e-1, 3.738496e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-2.7064577045), b = A(3.9772334800), Q1 = A(-2.2820960270), Q2 = B(0.1564536119); box radius <= 2.3e-12; heights x = 3.539635e0, 8.135053e-2, 2.674325e0, 9.466606e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-2.1833842760), b = A(7.1681440280), Q1 = A(-0.9252314122), Q2 = B(-0.3322870394); box radius <= 1.6e-12; heights x = 2.522580e0, 3.381288e-6, 1.398648e0, 1.123935e0
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(1.1742207512), b = A(7.6690042640), Q1 = A(1.3799868941), Q2 = B(4.2691709517); box radius <= 5.4e-12; heights x = 6.472659e-1, 9.333500e-8, 5.931885e-1, 5.407752e-2
+    36 float candidates; 18 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -4.5380; 6 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.35: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.5
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.5; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.846, 4.465]; explicit arms up to PE = 7.061; F = [0 <= x <= 3.9150e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.463823776, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.356247, 2.356247]
+      (Q') Lambda (phi_s - eta) >= 3.684463 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018877 < pi/2: true
+      (L') rho <= 2.024e-8, cw >= 0.495049, u <= 0.023562, L(p_lo + T - om) - 2 L(p_lo) >= 13.110293, product >= 5.694432e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.979), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.4141787915), b = A(-1.0395747755), Q1 = B(1.5249913905), Q2 = B(8.3821733259); box radius <= 4.2e-12; heights x = 2.154376e0, 1.722043e0, 4.323329e-1, 4.477452e-15
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.4079993520), b = A(-1.0341646659), Q1 = B(1.5321592168), Q2 = A(5.2460830565); box radius <= 3.8e-12; heights x = 2.146009e0, 1.716753e0, 4.303132e-1, 1.056819e-3
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-0.2421817279), b = A(0.0405783655), Q1 = B(2.7985733248), Q2 = A(6.3296708425); box radius <= 4.6e-12; heights x = 1.129062e0, 9.799139e-1, 1.491552e-1, 7.346311e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.4141787915), b = B(1.5249913905), Q1 = A(-1.0395747755), Q2 = B(8.3821733259); box radius <= 4.5e-12; heights x = 2.154376e0, 4.323329e-1, 1.722043e0, 4.477452e-15
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.4079993520), b = B(1.5321592168), Q1 = A(-1.0341646659), Q2 = A(5.2460830565); box radius <= 4.1e-12; heights x = 2.146009e0, 4.303132e-1, 1.716753e0, 1.056819e-3
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-0.2421817279), b = B(2.7985733248), Q1 = A(0.0405783655), Q2 = A(6.3296708425); box radius <= 6.4e-12; heights x = 1.129062e0, 1.491552e-1, 9.799139e-1, 7.346311e-6
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-1.4079993520), b = A(5.2460830565), Q1 = A(-1.0341646659), Q2 = B(1.5321592168); box radius <= 3.5e-12; heights x = 2.146009e0, 1.056819e-3, 1.716753e0, 4.303132e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-0.2421817279), b = A(6.3296708425), Q1 = A(0.0405783655), Q2 = B(2.7985733248); box radius <= 4.8e-12; heights x = 1.129062e0, 7.346311e-6, 9.799139e-1, 1.491552e-1
+    15 float candidates; 8 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.8460; 3 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.5: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.505
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.505; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.827, 4.446]; explicit arms up to PE = 7.041; F = [0 <= x <= 3.9195e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.444380719, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.357313, 2.357313]
+      (Q') Lambda (phi_s - eta) >= 3.686130 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018882 < pi/2: true
+      (L') rho <= 2.014e-8, cw >= 0.495049, u <= 0.023573, L(p_lo + T - om) - 2 L(p_lo) >= 13.115181, product >= 5.724891e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.959), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.3316260592), b = A(-0.9631319835), Q1 = B(1.6155958283), Q2 = B(8.4597085022); box radius <= 5.1e-12; heights x = 2.061161e0, 1.657648e0, 4.035125e-1, 8.598319e-16
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.3261831809), b = A(-0.9583252265), Q1 = B(1.6218440119), Q2 = A(5.3229993465); box radius <= 4.6e-12; heights x = 2.054210e0, 1.653157e0, 4.018026e-1, 7.501853e-4
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-0.3267295883), b = A(-0.0376065481), Q1 = B(2.7083343853), Q2 = A(6.2512714744); box radius <= 5.5e-12; heights x = 1.180258e0, 1.019174e0, 1.610947e-1, 1.034629e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.3316260592), b = B(1.6155958283), Q1 = A(-0.9631319835), Q2 = B(8.4597085022); box radius <= 5.4e-12; heights x = 2.061161e0, 4.035125e-1, 1.657648e0, 8.598319e-16
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.3261831809), b = B(1.6218440119), Q1 = A(-0.9583252265), Q2 = A(5.3229993465); box radius <= 4.9e-12; heights x = 2.054210e0, 4.018026e-1, 1.653157e0, 7.501853e-4
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-0.3267295883), b = B(2.7083343853), Q1 = A(-0.0376065481), Q2 = A(6.2512714744); box radius <= 7.2e-12; heights x = 1.180258e0, 1.610947e-1, 1.019174e0, 1.034629e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-1.3261831809), b = A(5.3229993465), Q1 = A(-0.9583252265), Q2 = B(1.6218440119); box radius <= 4.1e-12; heights x = 2.054210e0, 7.501853e-4, 1.653157e0, 4.018026e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-0.3267295883), b = A(6.2512714744), Q1 = A(-0.0376065481), Q2 = B(2.7083343853); box radius <= 5.5e-12; heights x = 1.180258e0, 1.034629e-5, 1.019174e0, 1.610947e-1
+    15 float candidates; 8 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.8270; 3 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.505: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.51
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.51; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.808, 4.427]; explicit arms up to PE = 7.021; F = [0 <= x <= 3.9305e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.425137968, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.358389, 2.358389]
+      (Q') Lambda (phi_s - eta) >= 3.687813 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018888 < pi/2: true
+      (L') rho <= 2.005e-8, cw >= 0.495049, u <= 0.023584, L(p_lo + T - om) - 2 L(p_lo) >= 13.120115, product >= 5.755803e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.939), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.2289031585), b = A(-0.8683637939), Q1 = B(1.7285190839), Q2 = A(5.4141559690); box radius <= 6.0e-12; heights x = 1.948246e0, 1.579189e0, 3.695530e-1, 4.961992e-4
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-0.4267115819), b = A(-0.1298933022), Q1 = B(2.6012066355), Q2 = A(6.1586638798); box radius <= 7.0e-12; heights x = 1.245177e0, 1.068539e0, 1.766538e-1, 1.563624e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.2289031585), b = B(1.7285190839), Q1 = A(-0.8683637939), Q2 = A(5.4141559690); box radius <= 6.6e-12; heights x = 1.948246e0, 3.695530e-1, 1.579189e0, 4.961992e-4
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-0.4267115819), b = B(2.6012066355), Q1 = A(-0.1298933022), Q2 = A(6.1586638798); box radius <= 8.4e-12; heights x = 1.245177e0, 1.766538e-1, 1.068539e0, 1.563624e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-1.2289031585), b = A(5.4141559690), Q1 = A(-0.8683637939), Q2 = B(1.7285190839); box radius <= 5.4e-12; heights x = 1.948246e0, 4.961992e-4, 1.579189e0, 3.695530e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-0.4267115819), b = A(6.1586638798), Q1 = A(-0.1298933022), Q2 = B(2.6012066355); box radius <= 6.6e-12; heights x = 1.245177e0, 1.563624e-5, 1.068539e0, 1.766538e-1
+    12 float candidates; 6 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.8080; 2 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.51: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.515
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.515; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.789, 4.408]; explicit arms up to PE = 7.002; F = [0 <= x <= 3.9145e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.406091688, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.359475, 2.359475]
+      (Q') Lambda (phi_s - eta) >= 3.689512 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018893 < pi/2: true
+      (L') rho <= 1.995e-8, cw >= 0.495049, u <= 0.023595, L(p_lo + T - om) - 2 L(p_lo) >= 13.125095, product >= 5.787174e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.920), then Krawczyk:
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-1.0997211137), b = A(-0.7491878949), Q1 = B(1.8701162634), Q2 = A(5.5347665341); box radius <= 1.0e-11; heights x = 1.813630e0, 1.484263e0, 3.296508e-1, 2.844756e-4
+    CERTIFIED (Krawczyk) NEW RECTANGLE: side, other side = 1.000000 x |ab|, Q left of a->b; a = A(-0.5585701288), b = A(-0.2513768722), Q1 = B(2.4592529694), Q2 = A(6.0366320810); box radius <= 1.1e-11; heights x = 1.338324e0, 1.138601e0, 1.997501e-1, 2.726016e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-1.0997211137), b = B(1.8701162634), Q1 = A(-0.7491878949), Q2 = A(5.5347665341); box radius <= 1.1e-11; heights x = 1.813630e0, 3.296508e-1, 1.484263e0, 2.844756e-4
+    CERTIFIED (Krawczyk) (same rectangle, other description): side, other side = 1.000000 x |ab|, Q right of a->b; a = A(-0.5585701288), b = B(2.4592529694), Q1 = A(-0.2513768722), Q2 = A(6.0366320810); box radius <= 1.3e-11; heights x = 1.338324e0, 1.997501e-1, 1.138601e0, 2.726016e-5
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-1.0997211137), b = A(5.5347665341), Q1 = A(-0.7491878949), Q2 = B(1.8701162634); box radius <= 8.7e-12; heights x = 1.813630e0, 2.844756e-4, 1.484263e0, 3.296508e-1
+    CERTIFIED (Krawczyk) (same rectangle, other description): diagonal, Q1 = centre + rotation by 1.570796 of (a - centre); a = A(-0.5585701288), b = A(6.0366320810), Q1 = A(-0.2513768722), Q2 = B(2.4592529694); box radius <= 1.0e-11; heights x = 1.338324e0, 2.726016e-5, 1.138601e0, 1.997501e-1
+    12 float candidates; 6 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.7890; 2 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+RESULT k = 0.515: SQUARES EXIST (Krawczyk certified, outermost corner in the outer zone x >= 0.01, inside the disc of radius 5.4143).
+
+################ coilline kfam 0.52
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.52; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.771, 4.389]; explicit arms up to PE = 6.982; F = [0 <= x <= 3.9384e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.387238156, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.360572, 2.360572]
+      (Q') Lambda (phi_s - eta) >= 3.691226 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018899 < pi/2: true
+      (L') rho <= 1.985e-8, cw >= 0.495049, u <= 0.023606, L(p_lo + T - om) - 2 L(p_lo) >= 13.130122, product >= 5.819008e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.900), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.7710; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 164048, by (D) 1083, outside pb >= pa 614, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 4220, by (D) 998, outside pb >= pa 614, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 41904, by (D) 1310, outside pb >= pa 614, UNDECIDED 0, max depth 30
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 27063, by (D) 0, outside pb >= pa 29, UNDECIDED 0, max depth 30
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 68994, by (D) 0, outside pb >= pa 23, UNDECIDED 0, max depth 31
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 49431, by (D) 0, outside pb >= pa 258, UNDECIDED 0, max depth 29
+RESULT k = 0.52: CERTIFIED: no square with a = A(pa), pa in [-3.771, 4.389] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.982, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.54
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.54; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.699, 4.315]; explicit arms up to PE = 6.907; F = [0 <= x <= 3.9271e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.313680668, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.365058, 2.365058]
+      (Q') Lambda (phi_s - eta) >= 3.698241 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018921 < pi/2: true
+      (L') rho <= 1.944e-8, cw >= 0.495049, u <= 0.023651, L(p_lo + T - om) - 2 L(p_lo) >= 13.150690, product >= 5.951088e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.825), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.6990; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 134797, by (D) 1038, outside pb >= pa 597, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 3999, by (D) 970, outside pb >= pa 597, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 11626, by (D) 1276, outside pb >= pa 597, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 25631, by (D) 0, outside pb >= pa 29, UNDECIDED 0, max depth 29
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 35211, by (D) 0, outside pb >= pa 23, UNDECIDED 0, max depth 30
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 46793, by (D) 0, outside pb >= pa 247, UNDECIDED 0, max depth 28
+RESULT k = 0.54: CERTIFIED: no square with a = A(pa), pa in [-3.699, 4.315] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.907, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.56
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.56; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.63, 4.244]; explicit arms up to PE = 6.834; F = [0 <= x <= 3.9411e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.242935324, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.369704, 2.369704]
+      (Q') Lambda (phi_s - eta) >= 3.705507 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018944 < pi/2: true
+      (L') rho <= 1.903e-8, cw >= 0.495049, u <= 0.023697, L(p_lo + T - om) - 2 L(p_lo) >= 13.171994, product >= 6.091027e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.752), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.6300; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 133420, by (D) 1048, outside pb >= pa 580, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 3801, by (D) 966, outside pb >= pa 580, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 9415, by (D) 1280, outside pb >= pa 580, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 24243, by (D) 0, outside pb >= pa 27, UNDECIDED 0, max depth 29
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 31662, by (D) 0, outside pb >= pa 23, UNDECIDED 0, max depth 29
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 44150, by (D) 0, outside pb >= pa 238, UNDECIDED 0, max depth 28
+RESULT k = 0.56: CERTIFIED: no square with a = A(pa), pa in [-3.63, 4.244] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.834, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.58
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.58; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.564, 4.176]; explicit arms up to PE = 6.764; F = [0 <= x <= 3.9402e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.174808800, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.374510, 2.374510]
+      (Q') Lambda (phi_s - eta) >= 3.713022 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018968 < pi/2: true
+      (L') rho <= 1.862e-8, cw >= 0.495049, u <= 0.023745, L(p_lo + T - om) - 2 L(p_lo) >= 13.194028, product >= 6.239202e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.682), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.5640; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 132294, by (D) 1075, outside pb >= pa 659, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 3654, by (D) 1005, outside pb >= pa 659, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 8316, by (D) 1296, outside pb >= pa 659, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 23121, by (D) 0, outside pb >= pa 28, UNDECIDED 0, max depth 29
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 29317, by (D) 0, outside pb >= pa 20, UNDECIDED 0, max depth 29
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 41698, by (D) 0, outside pb >= pa 266, UNDECIDED 0, max depth 28
+RESULT k = 0.58: CERTIFIED: no square with a = A(pa), pa in [-3.564, 4.176] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.764, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.6
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.6; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.5, 4.111]; explicit arms up to PE = 6.697; F = [0 <= x <= 3.9187e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.109127366, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.379474, 2.379474]
+      (Q') Lambda (phi_s - eta) >= 3.720784 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018993 < pi/2: true
+      (L') rho <= 1.820e-8, cw >= 0.495049, u <= 0.023795, L(p_lo + T - om) - 2 L(p_lo) >= 13.216788, product >= 6.396020e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.614), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.5000; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 130822, by (D) 1040, outside pb >= pa 610, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 3498, by (D) 961, outside pb >= pa 610, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 7636, by (D) 1253, outside pb >= pa 610, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 21910, by (D) 0, outside pb >= pa 27, UNDECIDED 0, max depth 29
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 27464, by (D) 0, outside pb >= pa 20, UNDECIDED 0, max depth 29
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 39477, by (D) 0, outside pb >= pa 246, UNDECIDED 0, max depth 28
+RESULT k = 0.6: CERTIFIED: no square with a = A(pa), pa in [-3.5, 4.111] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.697, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.7
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.7; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-3.212, 3.814]; explicit arms up to PE = 6.389; F = [0 <= x <= 3.9385e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.812395038, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.406636, 2.406636]
+      (Q') Lambda (phi_s - eta) >= 3.763257 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019129 < pi/2: true
+      (L') rho <= 1.607e-8, cw >= 0.495049, u <= 0.024066, L(p_lo + T - om) - 2 L(p_lo) >= 13.341321, product >= 7.325940e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.306), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -3.2120; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 114958, by (D) 966, outside pb >= pa 574, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 2886, by (D) 914, outside pb >= pa 574, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 5822, by (D) 1183, outside pb >= pa 574, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 18395, by (D) 0, outside pb >= pa 24, UNDECIDED 0, max depth 28
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 21986, by (D) 0, outside pb >= pa 20, UNDECIDED 0, max depth 28
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 32519, by (D) 0, outside pb >= pa 226, UNDECIDED 0, max depth 27
+RESULT k = 0.7: CERTIFIED: no square with a = A(pa), pa in [-3.212, 3.814] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.389, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.8
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.8; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-2.969, 3.56]; explicit arms up to PE = 6.123; F = [0 <= x <= 3.9372e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.558439843, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.437601, 2.437601]
+      (Q') Lambda (phi_s - eta) >= 3.811677 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019284 < pi/2: true
+      (L') rho <= 1.394e-8, cw >= 0.495049, u <= 0.024376, L(p_lo + T - om) - 2 L(p_lo) >= 13.483288, product >= 8.550727e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 7.040), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -2.9690; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 95126, by (D) 920, outside pb >= pa 558, UNDECIDED 0, max depth 35
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 2489, by (D) 874, outside pb >= pa 558, UNDECIDED 0, max depth 22
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 4934, by (D) 1124, outside pb >= pa 558, UNDECIDED 0, max depth 23
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 18742, by (D) 0, outside pb >= pa 25, UNDECIDED 0, max depth 28
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 21812, by (D) 0, outside pb >= pa 20, UNDECIDED 0, max depth 28
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 33366, by (D) 0, outside pb >= pa 201, UNDECIDED 0, max depth 27
+RESULT k = 0.8: CERTIFIED: no square with a = A(pa), pa in [-2.969, 3.56] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 6.123, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 0.9
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 0.9; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-2.758, 3.339]; explicit arms up to PE = 5.889; F = [0 <= x <= 3.9236e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.337429572, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.472225, 2.472225]
+      (Q') Lambda (phi_s - eta) >= 3.865819 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019457 < pi/2: true
+      (L') rho <= 1.189e-8, cw >= 0.495049, u <= 0.024722, L(p_lo + T - om) - 2 L(p_lo) >= 13.642035, product >= 1.016238e6 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 6.805), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -2.7580; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 81288, by (D) 874, outside pb >= pa 541, UNDECIDED 0, max depth 34
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 2200, by (D) 847, outside pb >= pa 541, UNDECIDED 0, max depth 21
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 4355, by (D) 1083, outside pb >= pa 541, UNDECIDED 0, max depth 22
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 17355, by (D) 0, outside pb >= pa 23, UNDECIDED 0, max depth 28
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 20492, by (D) 0, outside pb >= pa 19, UNDECIDED 0, max depth 28
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 31310, by (D) 0, outside pb >= pa 186, UNDECIDED 0, max depth 27
+RESULT k = 0.9: CERTIFIED: no square with a = A(pa), pa in [-2.758, 3.339] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 5.889, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 1
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 1; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-2.575, 3.144]; explicit arms up to PE = 5.679; F = [0 <= x <= 3.9429e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.142617597, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.510358, 2.510358]
+      (Q') Lambda (phi_s - eta) >= 3.925447 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019647 < pi/2: true
+      (L') rho <= 9.986e-9, cw >= 0.495049, u <= 0.025104, L(p_lo + T - om) - 2 L(p_lo) >= 13.816867, product >= 1.228818e6 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 6.594), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -2.5750; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 82106, by (D) 859, outside pb >= pa 518, UNDECIDED 0, max depth 33
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 2031, by (D) 826, outside pb >= pa 518, UNDECIDED 0, max depth 21
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 4049, by (D) 1062, outside pb >= pa 518, UNDECIDED 0, max depth 21
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 14928, by (D) 0, outside pb >= pa 23, UNDECIDED 0, max depth 27
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 18136, by (D) 0, outside pb >= pa 18, UNDECIDED 0, max depth 27
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 27050, by (D) 0, outside pb >= pa 193, UNDECIDED 0, max depth 26
+RESULT k = 1: CERTIFIED: no square with a = A(pa), pa in [-2.575, 3.144] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 5.679, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 1.5
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 1.5; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-1.923, 2.43]; explicit arms up to PE = 4.877; F = [0 <= x <= 3.9269e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 2.428106369, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.748072, 2.748072]
+      (Q') Lambda (phi_s - eta) >= 4.297160 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.020836 < pi/2: true
+      (L') rho <= 3.358e-9, cw >= 0.495050, u <= 0.027481, L(p_lo + T - om) - 2 L(p_lo) >= 14.906741, product >= 3.995612e6 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 5.787), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -1.9230; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 87509, by (D) 803, outside pb >= pa 451, UNDECIDED 0, max depth 33
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1562, by (D) 750, outside pb >= pa 451, UNDECIDED 0, max depth 21
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 3219, by (D) 970, outside pb >= pa 451, UNDECIDED 0, max depth 22
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 4672, by (D) 0, outside pb >= pa 19, UNDECIDED 0, max depth 24
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 7105, by (D) 0, outside pb >= pa 14, UNDECIDED 0, max depth 24
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 8498, by (D) 0, outside pb >= pa 173, UNDECIDED 0, max depth 23
+RESULT k = 1.5: CERTIFIED: no square with a = A(pa), pa in [-1.923, 2.43] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 4.877, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 2
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 2; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-1.523, 1.97]; explicit arms up to PE = 4.313; F = [0 <= x <= 3.9371e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.968828045, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.049901, 3.049901]
+      (Q') Lambda (phi_s - eta) >= 4.769131 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.022345 < pi/2: true
+      (L') rho <= 8.416e-10, cw >= 0.495050, u <= 0.030499, L(p_lo + T - om) - 2 L(p_lo) >= 16.290576, product >= 1.766720e7 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 5.216), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -1.5230; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 53762, by (D) 653, outside pb >= pa 397, UNDECIDED 0, max depth 32
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1202, by (D) 631, outside pb >= pa 397, UNDECIDED 0, max depth 20
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 2462, by (D) 819, outside pb >= pa 397, UNDECIDED 0, max depth 21
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 2273, by (D) 0, outside pb >= pa 15, UNDECIDED 0, max depth 21
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 3953, by (D) 0, outside pb >= pa 12, UNDECIDED 0, max depth 21
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 4289, by (D) 0, outside pb >= pa 128, UNDECIDED 0, max depth 20
+RESULT k = 2: CERTIFIED: no square with a = A(pa), pa in [-1.523, 1.97] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 4.313, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 2.5
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 2.5; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-1.256, 1.65]; explicit arms up to PE = 3.882; F = [0 <= x <= 3.9169e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.648839746, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.398808, 3.398808]
+      (Q') Lambda (phi_s - eta) >= 5.314717 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.024089 < pi/2: true
+      (L') rho <= 1.700e-10, cw >= 0.495050, u <= 0.033988, L(p_lo + T - om) - 2 L(p_lo) >= 17.890252, product >= 9.731263e7 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 4.776), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -1.2560; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 34913, by (D) 578, outside pb >= pa 349, UNDECIDED 0, max depth 31
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1009, by (D) 557, outside pb >= pa 349, UNDECIDED 0, max depth 19
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1996, by (D) 708, outside pb >= pa 349, UNDECIDED 0, max depth 20
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 717, by (D) 0, outside pb >= pa 11, UNDECIDED 0, max depth 17
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 2050, by (D) 0, outside pb >= pa 11, UNDECIDED 0, max depth 19
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1526, by (D) 0, outside pb >= pa 114, UNDECIDED 0, max depth 17
+RESULT k = 2.5: CERTIFIED: no square with a = A(pa), pa in [-1.256, 1.65] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 3.882, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 3
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 3; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-1.066, 1.416]; explicit arms up to PE = 3.535; F = [0 <= x <= 3.9133e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.414221841, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.781785, 3.781785]
+      (Q') Lambda (phi_s - eta) >= 5.913578 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.026003 < pi/2: true
+      (L') rho <= 2.936e-11, cw >= 0.495050, u <= 0.037818, L(p_lo + T - om) - 2 L(p_lo) >= 19.646132, product >= 6.255491e8 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 4.419), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -1.0660; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 35921, by (D) 577, outside pb >= pa 314, UNDECIDED 0, max depth 31
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1016, by (D) 538, outside pb >= pa 314, UNDECIDED 0, max depth 19
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1997, by (D) 714, outside pb >= pa 314, UNDECIDED 0, max depth 20
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 235, by (D) 0, outside pb >= pa 9, UNDECIDED 0, max depth 12
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1616, by (D) 0, outside pb >= pa 10, UNDECIDED 0, max depth 19
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 721, by (D) 0, outside pb >= pa 116, UNDECIDED 0, max depth 16
+RESULT k = 3: CERTIFIED: no square with a = A(pa), pa in [-1.066, 1.416] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 3.535, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 4
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 4; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-0.816, 1.097]; explicit arms up to PE = 3.002; F = [0 <= x <= 3.9260e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.095659790, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [4.615398, 4.615398]
+      (Q') Lambda (phi_s - eta) >= 7.217098 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.030169 < pi/2: true
+      (L') rho <= 6.426e-13, cw >= 0.495050, u <= 0.046154, L(p_lo + T - om) - 2 L(p_lo) >= 23.468098, product >= 3.473629e10 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 3.862), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -0.8160; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 29830, by (D) 452, outside pb >= pa 188, UNDECIDED 0, max depth 30
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 919, by (D) 428, outside pb >= pa 188, UNDECIDED 0, max depth 19
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1711, by (D) 568, outside pb >= pa 188, UNDECIDED 0, max depth 20
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 61, by (D) 0, outside pb >= pa 8, UNDECIDED 0, max depth 6
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 1342, by (D) 0, outside pb >= pa 2, UNDECIDED 0, max depth 19
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 453, by (D) 0, outside pb >= pa 99, UNDECIDED 0, max depth 15
+RESULT k = 4: CERTIFIED: no square with a = A(pa), pa in [-0.816, 1.097] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 3.002, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+
+################ coilline kfam 8
+VALIDATION (coilline kfam)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+VALIDATION PASSED
+
+K-FAMILY: double coil x = exp(-2k sinh(c p)), c = 0.5, k = 8; outermost corner a = A(pa) with |a| <= 5.4143 and x(a) >= 0.01, i.e. pa in [-0.417, 0.569]; explicit arms up to PE = 1.855; F = [0 <= x <= 3.8945e-8]
+  thin zone (x <= 0.01) for this k:
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 0.567980766, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [8.324776, 8.324776]
+      (Q') Lambda (phi_s - eta) >= 13.017454 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.048696 < pi/2: true
+      (L') rho <= 2.642e-20, cw >= 0.495050, u <= 0.083248, L(p_lo + T - om) - 2 L(p_lo) >= 40.474933, product >= 1.494849e18 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  FLOAT search (grid 0.004, strands up to p = 2.589), then Krawczyk:
+    0 float candidates; 0 certified descriptions with a outermost, x(a) >= 0.01 and pa >= -0.4170; 0 distinct rectangles; 0 candidates not certified (FLOAT, unconfirmed, nothing claimed about them)
+  exclusion (branch and bound, minimal width 1e-9):
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 8665, by (D) 286, outside pb >= pa 167, UNDECIDED 0, max depth 26
+  a on A, b on A, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 557, by (D) 284, outside pb >= pa 167, UNDECIDED 0, max depth 17
+  a on A, b on A, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 1042, by (D) 373, outside pb >= pa 167, UNDECIDED 0, max depth 18
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q left of a->b: discarded by (G) 32, by (D) 0, outside pb >= pa 5, UNDECIDED 0, max depth 2
+  a on A, b on B, side, other side = 1.000000 x |ab|, Q right of a->b: discarded by (G) 83, by (D) 0, outside pb >= pa 0, UNDECIDED 0, max depth 9
+  a on A, b on B, diagonal, Q1 = centre + rotation by 1.570796 of (a - centre): discarded by (G) 243, by (D) 0, outside pb >= pa 53, UNDECIDED 0, max depth 14
+RESULT k = 8: CERTIFIED: no square with a = A(pa), pa in [-0.417, 0.569] (x(a) >= 0.01, |a| <= 5.4143), b on the explicit arms with pa <= pb <= 1.855, the other corners on the explicit arms or in F with x <= x(a). All boxes discarded.
+

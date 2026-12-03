@@ -1,0 +1,161 @@
+boxj: the box theorem on the barrier, residual, marginal and library polygons (2026-12-02)
+=========================================================================================
+Bounds below are GIVEN Theorem jt:box (and Proposition jt:reg for g_comp) of paper B,
+papers/trapezoids/gap_boxes.tex. Those statements have been read by AI referees only
+(drafts/referee-moonshot-variable-scale.md). The program implements (B1)-(B3) as stated there.
+Program: code/rust/src/bin/boxj.rs (new). All decisions use exact BigRational arithmetic. Floats
+only propose the interior point c (its depth r_c is then computed exactly) and print decimals.
+Run from code/:
+  rust/target/release/boxj --list results/boxj/barriers.list --threads 4 --budget 600 --maximize --gcomp 4 > barriers.out.txt
+  rust/target/release/boxj --list results/boxj/priority.list --threads 4 --budget 90 --gcomp 4     > priority.out.txt
+  rust/target/release/boxj --list results/boxj/marginal.list --threads 4 --budget 40 --gcomp 4     > marginal.out.txt
+  rust/target/release/boxj --list results/boxj/library_rest.list  --threads 4 --budget 20          > library_rest.out.txt
+  rust/target/release/boxj --list results/boxj/library_extra.list --threads 4 --budget 20          > library_extra.out.txt
+Every output file starts with the same validation block.
+
+METHOD
+ c is a rational interior point with exact depth r_c <= rho. The confinement radius is
+ min(sqrt2 tau, r_c), and tau < (2/sqrt5) r_c is checked exactly.
+ (B3): gapj's branch and bound, unchanged except that a cell can also close by lying in a box.
+   The boundary lines of a box are split off as degenerate cells, and these must close by
+   confinement or distance.
+ Boxes are chosen automatically. The edge pairs that do not close are clustered. For each
+ cluster the program tries boxes made of whole sides, in order of the size of H: split boxes
+ I^L, I^R and single boxes I. These are the smallest runs containing the cluster, enlarged by up
+ to 3 sides at each end. A box is accepted when all three of these hold:
+   (B1) exactly: c is not in the hull of the vertices of H.
+   (B2) on every frontier family (a fixed end vertex, the other point moving on a side), proved
+        by an exact branch and bound with one of these certificates:
+          - a two-segment arc;
+          - E <= sqrt2 d, using an upper bound of E against the least d;
+          - F <= (sqrt5/2) d;
+          - w <= d.
+        An exact fat pair refuses the box.
+   (B3) the cluster and every edge pair next to the box close.
+   Up to 6 rounds.
+ Scale ladder: tau = G_hi(1+1e-6) first (G = g_mid from the certified list, widened by 1e-9),
+ then 0.999, 0.99, 0.9 and 0.5 G_lo. The first GOOD rung gives b(P). With --maximize (barriers
+ only) the program also searches upward and bisects 6 times. That search is coarse: for
+ common21b it found 3.8805, below the note's 39/10, which is GOOD by validation.
+ COVERED means b(P) >= min(sqrt2 rho, g_mid), decided exactly against the enclosures.
+ UNDECIDED means the enclosures overlap.
+ Squares: every cyclic square in the exact list is checked against W = W_a u boxes, exactly.
+   - Side check: a square with no marking in W must have side >= tau (from the proof of jt:box).
+   - Parity: the number of squares with a marking in W is predicted even. This is tested only
+     when there are no boundary markings, no corner at a vertex and no sliding family.
+   - b <= S is checked against the exact S.
+ g_comp (Proposition jt:reg). Set K = cells whose forward arc is certified an h-set and
+ W = int(K minus Bad), where Bad is the union of the fat components lying in bad
+ U-components. The grid is 4 pieces per edge on ordered pairs, with leaf refinement of depth 3.
+   - Cells are classified exactly: not fat (upper bounds against the least d, or a two-segment
+     arc), fat (lower bounds against the largest d), or undecided. U = fat or undecided.
+   - A U-component (8-neighbourhood on the torus) is bad if it contains a cell whose forward arc
+     is not certified an h-set.
+   - g_comp^2 is at most the least d^2 over the closed cells whose backward arc is not certified
+     an h-set and that lie in cl(K^c) or in a bad component.
+   - Then S >= min(sqrt2 r_c, g_comp).
+ The note's 4.4 wording counted only fat pairs outside the good components. The derivation here
+ also counts the non-fat pairs with a forward arc that is not an h-set. That is the correct
+ Gamma_W of jt:reg, and it is harmless.
+
+VALIDATION (46 cases, all PASS, printed first in every output)
+ - The note's appendix A.1 numbers for common21b:
+     |v5 v10|^2 = 40009/250000;
+     LIST t = 1/2 gives 4 side pairs, and t = 39/10 gives the 11 listed pairs;
+     HEIGHT 1/9 and -71/10;
+     ENDS.
+ - The note's box (sides 4-6 / 8-10) at tau = 39/10:
+     (B1) holds; (B2) holds on all 12 families; GOOD.
+     The squares: 15 cyclic, 2 in W (sides 6.085273 and 5.289579), 13 not, the smallest outside
+     3.966543. This matches appendix A.2 and paper B's Remark jt:c21rem.
+ - Automatic boxes at 39/10: GOOD with 1 box, I = sides 4..10 (H = v4..v11, the note's H).
+ - NEGATIVE cases:
+     39/10 without a box: BAD.
+     395/100 with the box: BAD (the corridor pair).
+     395/100 with automatic boxes: not GOOD.
+     A box whose H contains c: (B1) refused.
+     The box side 5 / side 9: (B2) refused. Its frontier pair (v6, v10) is fat, checked by hand.
+ - gapj agreement, with no box found:
+     GOOD for: 4x4 square; finger dumbbell (tau 1); Example A (tau 1); 3-4-5 triangle (tau 1/2);
+     dart4 (tau 53/100 and 1); P(100) (tau 5/4).
+     BAD without boxes for: finger dumbbell at 101/100; Example A at 11/10.
+     OUT for: 3-4-5 triangle at tau = 1.
+     Each GOOD case also passes tau <= S and the side check.
+ - The angular h-set test used by g_comp agrees with jointtest's is_hset on 3000 random exact
+   sets.
+ - g_comp(common21b) = 3.900688638 lies in [39/10, 3.9007]. This is a consistency check, not a
+   known answer.
+ - The library checks: square enumeration, rho enclosure, simplicity.
+
+NO CONTRADICTION FOUND (tested on 3335 polygon runs)
+ - The bound never exceeds S: 0 ALERT lines in all outputs.
+ - The side check holds in every run.
+ - Parity: even in all 687 cases where it is testable; never odd. In 2583 cases it was not
+   tested because a corner sits at a vertex (common in the library) or a marking is on a
+   boundary. In 19 cases it does not apply because of sliding families.
+ - g_comp never gives min(sqrt2 r_c, g_comp) > S.
+ Nothing contradicts the note or paper B.
+
+RESULTS
+1. Barriers (13; barriers.out.txt, with --maximize and g_comp)
+   COVERED (7): dart4, octagon, common21b, H100, P100, arm_family_G100, best_gap_40.
+     common21b: b = 3.8805 with the box I = v4..v11 (39/10 GOOD in validation), so S >= 39/10,
+       which is about 7.8 g_mid. This reproduces Proposition jt:c21.
+     best_gap_40: COVERED with b = 12.385386 >= G_hi. This one was not covered before.
+   NOT_COVERED (5):
+     spike_dumbbell, common21: b = 3.8935 < G_lo = 3.8974. g_comp = 3.900689 is inside the G
+       enclosure: undecided.
+     m4pos12: b = 7.8848. g_comp = 7.900633 is inside the G enclosure: undecided.
+     doorway_rec_push_fwd_s3_round6: b = 68.37 < G = 69.96.
+     exampleA: b = 0.998 < G = 1. tau = 1 itself is GOOD, but the G_hi ladder misses it. Its
+       g_comp = 20 = S.
+   UNDECIDED (1): gon41, b = 13576.64 inside the G enclosure. g_comp = 13587.1157 = S.
+
+2. The priority set (priority.list: jcensus residual_list.txt 115, BAD_AT_G 66, hub_s100_25,
+   cs_best_q, cs_q1_max; 118 distinct)
+   The 115 residual polygons: 64 COVERED by the box theorem, 51 remain
+     (residual115_uncovered.tsv).
+   The 66 BAD_AT_G polygons: 42 COVERED, 24 not.
+   Named polygons:
+     cs_best_q: COVERED (b = 21.7168 >= G_hi).
+     hub_s100_25, cs_q1_max: no GOOD rung.
+     rec_push_fwd_s3_round6: b = 62.96 < G.
+   Among the uncovered, many have b far below g_mid (0.1 G or no GOOD rung). These are the
+   roombreak3 run2/run3/search pockets: g_mid 1.2493 / 1.6047, n 28-40.
+
+3. Marginal-pair list (497; marginal.out.txt, with g_comp)
+   COVERED by boxes: 373. Not covered: 124.
+   g_comp >= g_mid PROVED in 276 of them. In 36 of these the box ladder had failed, so
+   Proposition jt:reg covers 36 more. g_comp undecided against g_mid: 80. Timed out: 141.
+
+4. Coverage of the open case
+   The jcensus final table has 2280 library polygons that no earlier theorem covers at tau >= G
+   (THEOREM_strict = 0, code/results/jcensus/table.tsv).
+   boxj results on these 2280:
+     COVERED: 2048
+     NOT_COVERED: 231
+     NOT_RUN: 1 (see below)
+   This count is from boxes alone. The 36 g_comp cases above are not added; g_comp was run on
+   the marginal list only.
+   THE RESIDUAL LIST (main deliverable): residual.tsv, 232 lines (231 + 1 not run). Columns:
+   file, vertex count, verdict, b(P), S/G_hi.
+   Vertex counts of the residual (count x n):
+     4x11, 5x12, 14x13, 18x14, 35x15, 17x17, 1x18, 4x19, 28x21, 3x25, 7x28, 7x29, 3x30, 5x31,
+     37x33, 1x34, 25x35, 1x37, 7x39, 10x40.
+
+TIMINGS (4 threads)
+ barriers 6.2 min; priority 30.7 min; marginal 57.1 min; library_rest 45.8 min (2559 of 2560);
+ library_extra 2.1 min; validation about 65 s per run.
+
+NOT RUN / LIMITS
+ - results/roombreak/n26b/n26b_sq0_c3_w50_corridor.poly did not finish. The (B2) branch and bound
+   (family_notfat, depth 24) has no time limit. The run was stopped by PID after 45 min.
+ - g_comp was not run on the library_rest and library_extra lists, for time.
+ - --maximize (the upward search for the largest tau) was run on the barriers only. For other
+   polygons b(P) is the first GOOD rung of the ladder, a proved lower bound and not the largest
+   tau.
+ - The 3540 library list was not rerun in full. Polygons already covered by earlier theorems
+   were skipped.
+ - Boxes are made of whole sides only, with at most 3 extra sides per end. A NOT_COVERED verdict
+   means only that this search found no box. It proves nothing about S.
+ - General position (el:gp) was not verified. The parity counts are a consistency test only.

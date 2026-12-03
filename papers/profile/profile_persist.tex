@@ -1,0 +1,361 @@
+%======================================================================
+\section{Persistence of squares and what a construction must do}\label{pf:persist}
+
+\subsection{The square map and the degree}
+
+For a continuous map $\gamma\colon\T\to\mathbb C=\R^2$ and
+$t=(t_1,t_2,t_3,t_4)\in\T^4$ put $P_i=\gamma(t_i)$ and
+\[
+F_\gamma(t)=\bigl(P_1+P_3-P_2-P_4,\ \ P_4-P_1-i\,(P_2-P_1)\bigr)\in\mathbb C^2,\qquad
+|F|=\max\bigl(|F^1|,|F^2|\bigr).
+\]
+$F_\gamma(t)=0$ if and only if $P_1P_2P_3P_4$ is a square, possibly of side
+$0$, with $P_4-P_1=i(P_2-P_1)$: its diagonals bisect each other and the
+side $P_1P_4$ is $P_1P_2$ turned by a quarter turn. If $\gamma$ is
+injective, a zero has side $0$ only on the thin diagonal
+$\Delta=\{t_1=t_2=t_3=t_4\}$. $F$ is real linear in $\gamma$, and for two
+maps $\gamma,\gamma'$
+\begin{equation}\label{pf:Flip}
+|F_{\gamma'}(t)-F_\gamma(t)|\ \le\ 4\max_i|\gamma'(t_i)-\gamma(t_i)| :
+\end{equation}
+the first component is a sum of four differences, the second is
+$\delta_4+(i-1)\delta_1-i\delta_2$ with $\delta_j=\gamma'(t_j)-\gamma(t_j)$,
+of modulus at most $(2+\sqrt2)\max|\delta_j|$. Only the four parameters $t_i$
+enter.
+
+\begin{definition}\label{pf:Fdef}
+An \emph{admissible region} for $\gamma$ is an open set $U\subset\T^4$ whose
+closure misses $\Delta$, with $F_\gamma\ne0$ on $\partial U$. Its
+\emph{degree} $\deg(\gamma,U)$ is the Brouwer degree of $F_\gamma$ on $U$ at
+$0$ ($\T^4$ and $\R^4$ oriented once and for all), its \emph{margin} is
+$m(\gamma,U)=\min_{\partial U}|F_\gamma|>0$, and its \emph{corner sets} are
+the four projections $I_1(U),\dots,I_4(U)\subset\T$ of $\cl U$. The region is
+\emph{robust} if its degree is not $0$. The \emph{robustness radius} of
+$\gamma$ is $r^*(\gamma)=\sup\{m(\gamma,U)/4:\ U\text{ admissible and
+robust}\}$ ($0$ if there is none).
+\end{definition}
+
+The cyclic relabelling $\sigma(t_1,t_2,t_3,t_4)=(t_2,t_3,t_4,t_1)$ satisfies
+$F\circ\sigma=\mathcal L\circ F$ for a fixed invertible real linear map
+$\mathcal L$ of $\mathbb C^2$, so $\sigma$ maps robust regions to robust
+regions (we use only the absolute value of the degree).
+
+\subsection{Persistence}
+
+\begin{theorem}[local persistence]\label{pf:P}
+Let $U$ be an admissible robust region for $\gamma$, with margin $m$ and
+corner sets $I_1,\dots,I_4$, and let $\gamma'\colon\T\to\R^2$ be continuous
+with
+\[
+|\gamma'(t)-\gamma(t)|<m/4\qquad\text{for all }t\in I_1\cup I_2\cup I_3\cup I_4 .
+\]
+Then $F_{\gamma'}$ has a zero in $U$. If $\gamma'$ is injective, this zero is
+an inscribed square of $\gamma'(\T)$ of positive side with corners
+$\gamma'(t_i)$, $t_i\in I_i$. Outside the four corner sets $\gamma'$ is
+arbitrary.
+\end{theorem}
+
+\begin{proof}
+The corner sets are compact, so the strict inequality holds with a margin,
+and by \eqref{pf:Flip} the homotopy $F_\gamma+s(F_{\gamma'}-F_\gamma)$,
+$0\le s\le1$, has no zero on $\partial U$. So
+$\deg(F_{\gamma'},U,0)=\deg(\gamma,U)\ne0$ and $F_{\gamma'}$ has a zero in
+$U$. As $\cl U$ misses $\Delta$, for injective $\gamma'$ the zero has
+positive side.
+\end{proof}
+
+\begin{theorem}[four tubes]\label{pf:Pprime}
+Let $P_1,\dots,P_4$ be the corners of a square with $P_4-P_1=i(P_2-P_1)$,
+let $u_1,\dots,u_4$ be non-zero vectors, and let $L\colon\R^4\to\mathbb
+C^2=\R^4$ be the linear map
+\[
+L(\tau)=\bigl(\tau_1u_1-\tau_2u_2+\tau_3u_3-\tau_4u_4,\ \ (i-1)\tau_1u_1-i\tau_2u_2+\tau_4u_4\bigr).
+\]
+Suppose that $|L\tau|\ge|\tau|_\infty/\kappa$ for all $\tau$, $|\cdot|$ as
+above. Let $l>0$, $\epsilon<l/(4\kappa)$, and let
+$a_1,\dots,a_4\colon[0,1]\to\R^2$ be continuous paths such that every point
+of $a_i$ is within $\epsilon$ of the line $P_i+\R u_i$, and the coordinate
+$\tau_i(z)=\mathrm{Re}\bigl((z-P_i)\overline{u_i}\bigr)/|u_i|^2$ along that
+line satisfies $\tau_i(a_i(0))\le-l$ and $\tau_i(a_i(1))\ge l$. Then there are
+$s_1,\dots,s_4$ such that $a_1(s_1),\dots,a_4(s_4)$ are the corners of a
+square, with $F=0$ in this order, and $|\tau_i(a_i(s_i))|\le4\kappa\epsilon$.
+If the four paths lie on a Jordan curve $J$ and $4\kappa\epsilon|u_i|+\epsilon$
+is less than half the side of $P_1P_2P_3P_4$ for each $i$, this is an
+inscribed square of $J$ of positive side.
+\end{theorem}
+
+\begin{proof}
+On the cube $[0,1]^4$ put $T(s)=(\tau_i(a_i(s_i)))_i$ and
+$G(s)=F(a_1(s_1),\dots,a_4(s_4))$, where $F(z_1,\dots,z_4)$ is the map of
+the definition evaluated at four points. $F$ is affine in the four points
+and vanishes at $(P_1,\dots,P_4)$, so $F(P_1+\tau_1u_1,\dots,P_4+\tau_4u_4)
+=L(\tau)$. The point $a_i(s_i)$ is within $\epsilon$ of its foot point
+$P_i+T_i(s)u_i$ on the line, so $|G(s)-L(T(s))|\le4\epsilon$ by
+\eqref{pf:Flip}. On the boundary of the cube some $|T_i|\ge l$, so
+$|L(T(s))|\ge l/\kappa>4\epsilon$, and $G$ and $L\circ T$ are homotopic
+without zeros on the boundary. $T$ is a product of four maps of $[0,1]$ to
+$\R$, each at most $-l$ at $0$ and at least $l$ at $1$; the straight-line
+homotopy in each coordinate to the affine map from $-l$ to $l$ keeps these
+end values on the right side of $\pm l$, so it has no zero of $L\circ T$ on
+the boundary, and $\deg(L\circ T)=\pm1$ ($L$ is invertible). Hence $G$ has
+a zero $s$, and there $|L(T(s))|\le4\epsilon$ gives
+$|T(s)|_\infty\le4\kappa\epsilon$. The corners are then within
+$4\kappa\epsilon|u_i|+\epsilon$ of the $P_i$; under the last hypothesis the
+discs of that radius about the $P_i$ are disjoint, so the corners are
+distinct.
+\end{proof}
+
+The paths need not be injective, monotone, or in any order along $J$, and
+nothing is assumed about $J$ elsewhere. The statement is invariant under
+similarities, with $l$ and $\epsilon$ scaled together.
+
+\begin{example}[an exact instance with $\kappa=6$]\label{pf:kappa6}
+Let $P_1=0$, $P_2=1$, $P_3=1+i$, $P_4=i$ and $u=(1,i,1,1+i)$: the lines
+$y=0$, $x=1$, $y=1$ and $y=x+1$. With $L\tau=(y_1+iy_2,\ y_3+iy_4)$,
+\[
+y_1=\tau_1+\tau_3-\tau_4,\quad y_2=-\tau_2-\tau_4,\quad y_3=-\tau_1+\tau_2+\tau_4,\quad y_4=\tau_1+\tau_4,
+\]
+with inverse $\tau_1=-y_2-y_3$, $\tau_2=-2y_2-y_3-y_4$,
+$\tau_3=y_1+2y_2+2y_3+y_4$, $\tau_4=y_2+y_3+y_4$ (the product with $L$ is the
+identity, entry by entry). The largest absolute row sum of the inverse is
+$6$ and $\max_j|y_j|\le|L\tau|$, so $\kappa=6$ is admissible (we do not claim
+it is optimal). So \emph{four paths that cross, end to end, the tubes of
+half-width $\epsilon<l/24$ about the four segments of half-length $l$ (in
+the coordinates $\tau_i$) on these lines contain the corners of a square}.
+The arithmetic is exact and was done by hand. By contrast the four tangents
+of the circumscribed circle at the corners, $u=(1-i,1+i,1-i,1+i)$, give a
+singular $L$: the vector $(1,1,-1,-1)$, the rotation about the centre, is in
+its kernel; such a configuration carries a one-parameter family of squares
+and is not robust.
+\end{example}
+
+\begin{corollary}[four strands]\label{pf:strands}
+Let $0<l<\frac18$ and $0<\epsilon<l/24$. A Jordan curve which, after a
+similarity, contains four paths crossing end to end the tubes of
+half-width $\epsilon$ about the segments of half-length $l$ (in the
+coordinates $\tau_i$) centred at the corners of the unit square on the
+lines of Example~\ref{pf:kappa6} has an inscribed square.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{pf:Pprime} with $\kappa=6$. The last hypothesis holds:
+$24\epsilon|u_i|+\epsilon<\sqrt2\,l+l/24<\frac12$ for $l<\frac18$.
+\end{proof}
+
+No regularity is assumed: the curve may be rough at every scale below
+$l/24$ and arbitrary outside the tubes. Matschke's Corollary~2.13 and
+\cite[Proposition~2]{nStability} need the whole curve near a tame curve;
+this needs four pieces. (Matschke's corollary is \cite[Corollary~2.13]{matschke}, as quoted in \cite{nStability}.)
+
+\begin{corollary}[a robust square and an arbitrary rest]\label{pf:robustrest}
+Let $\gamma_0$ be a closed curve with a robust region $U$ of margin $m$.
+Every Jordan curve with a parametrisation at distance less than $m/4$ from
+$\gamma_0$ on the corner sets of $U$ has an inscribed square. In particular, if $J_0$ is a
+Jordan curve with a robust region and $J$ is obtained from $J_0$ by
+replacing sub-arcs, each replaced sub-arc lying with its replacement in a
+disc of diameter less than $m/4$ (any number of them, any bad set), then $J$
+has an inscribed square.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{pf:P}; for the second statement parametrise each replacement
+over the parameter interval of the replaced sub-arc by any homeomorphism.
+\end{proof}
+
+\subsection{Consequences for constructions}
+
+Throughout, $J_n\to J$ means $\gamma_n\to\gamma$ uniformly.
+
+\begin{corollary}[a limit cannot outrun a robustness radius]\label{pf:P1}
+If $J$ is square-free, then for every $n$ and every robust admissible
+region $U$ of $\gamma_n$
+\[
+m(\gamma_n,U)\ \le\ 4\sup\{|\gamma(t)-\gamma_n(t)|:\ t\text{ in a corner set of }U\}\ \le\ 4\sup|\gamma-\gamma_n| ,
+\]
+so $r^*(\gamma_n)\le\sup|\gamma-\gamma_n|$. Equivalently: $J$ inscribes a
+square as soon as, for one closed curve $\gamma_0$ and one robust region $U$
+of it, $J$ has a parametrisation at distance less than $m(\gamma_0,U)/4$
+from $\gamma_0$ on the corner sets of $U$.
+\end{corollary}
+
+\begin{proof}
+The contrapositive of Theorem~\ref{pf:P}, the supremum over a compact set
+being attained.
+\end{proof}
+
+\begin{corollary}[planting]\label{pf:P2}
+Let $\gamma_m=\gamma_n$ outside an open parameter set $O_n$ for all $m\ge n$
+(insertions), as in Proposition~\ref{pf:survivors}. If the limit $J$ is
+square-free, then for every $n$ and every robust region $U$ of $\gamma_n$:
+\begin{enumerate}
+\item[(a)] $O_n$ meets a corner set of $U$ (this is all that
+Proposition~\ref{pf:survivors} gives);
+\item[(b)] the later stages move the corner sets by at least a quarter of
+the margin:
+$\sup\{|\gamma(t)-\gamma_n(t)|:\ t\in O_n\cap(I_1\cup\dots\cup I_4)\}\ge
+m(\gamma_n,U)/4$;
+\item[(c)] if the stage-$n$ curve contains four paths crossing four tubes as
+in Theorem~\ref{pf:Pprime}, with data $(l,\kappa)$, then the limit curve
+contains no four paths crossing tubes of a half-width $\epsilon<l/(4\kappa)$
+as in that theorem: the later stages must, at one of the four corners, leave such a tube or break
+the passage through it.
+\end{enumerate}
+Squares leave a region $U$ only through its boundary: if $J$ is square-free,
+for some $s\in[0,1]$ the closed curve $(1-s)\gamma_n+s\gamma$, which need not
+be injective, has a zero of $F$ on $\partial U$.
+\end{corollary}
+
+\begin{proof}
+(a) and (b): Corollary~\ref{pf:P1}, since $\gamma=\gamma_n$ outside $O_n$.
+(c): Theorem~\ref{pf:Pprime} applied to $J$. Last sentence: otherwise the
+straight-line homotopy keeps $U$ admissible with the same degree, and
+$F_\gamma$ has a zero in $U$, a square of $J$ of positive side.
+\end{proof}
+
+So in a square-free construction by insertions no robust region is emptied
+by small insertions: an insertion that is small on the scale of the margin
+does not destroy a family of non-zero degree; it moves it, and the moved
+family has the same degree.
+
+\begin{corollary}[equivariant rules]\label{pf:P3}
+\textup{(a)} A Jordan curve invariant under a rotation by a quarter turn has
+an inscribed square through each of its points. So has every limit of a
+planting rule that commutes with a quarter turn about one point, started
+from an invariant curve. A rule commuting with a half turn gives a centrally
+symmetric limit, which has a square of side at least $M$
+\cite[Theorem~22]{pC}.
+\textup{(b)} If $J$ contains a set $B$ and its translate $B+v$, $v\ne0$, and
+$B$ contains two points $p,q$ with $q-p=\pm iv$, then $p,q,q+v,p+v$ are the
+corners of an inscribed square. For an arc $B$ from $a$ to $b$ this holds
+whenever $iv$ or $-iv$ has non-zero winding number about the closed curve
+formed by $B-a$, from $0$ to $b-a$, followed by $b-B$, back to $0$.
+\textup{(c)} A rule that leaves the four corner sets of one robust region
+untouched keeps a square; so does a rule whose limit contains four paths
+crossing four tubes as in Theorem~\ref{pf:Pprime}, however rough the limit
+is inside the tubes.
+\end{corollary}
+
+\begin{proof}
+(a) If the centre of the quarter turn were on $J$, the quarter turn would
+restrict to a homeomorphism of the circle $J$ of finite order with a fixed
+point; such a homeomorphism has order at most $2$, so the half turn would
+fix every point of $J$, which is absurd. So the centre is not on $J$, and the orbit of every point of $J$
+consists of the four corners of a square. Limits of invariant curves are
+invariant. (b) The four points are a square of side $|v|$. For an arc
+$B\colon[0,1]\to\R^2$ the chord map $(s,t)\mapsto B(t)-B(s)$ on the triangle
+$0\le s\le t\le1$ sends the boundary to the closed curve described (the
+diagonal goes to $0$); a point of non-zero winding number about the image of
+the boundary of a disc is a value of the map, here at some $s<t$, and
+$p=B(s)$, $q=B(t)$. (c) Theorems~\ref{pf:P} and~\ref{pf:Pprime}.
+\end{proof}
+
+By (b), a rule that produces two translated strands that survive as sets
+(for instance Cantor sets of surviving points that are translates of each
+other, as in Section~\ref{pf:rough}) and are longer across than they are
+apart cannot give a square-free limit.
+
+\begin{corollary}[square-free curves are nowhere dense]\label{pf:P4}
+Every simple polygon with $n\ge5$ vertices that satisfies \textup{(Z3)} of
+\cite{pK} has a robust region, and every Jordan curve with a
+parametrisation at distance less than its robustness radius from a
+parametrisation of the polygon has an inscribed square. Such polygons are dense. Hence the
+square-free Jordan curves are nowhere dense for uniform convergence of
+parametrisations, and a square-free $J$ satisfies $r^*(P)\le d(P,J)$ for
+every such polygon $P$, $d$ the infimum over parametrisations of the
+supremum distance.
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem~8]{pK} the polygon has an odd number of cyclic squares,
+in particular one, say $X_0$; we may label its corners so that
+$P_4-P_1=i(P_2-P_1)$. By (Z3) its corners lie in open sides and the
+$4\times4$ matrix of the derivatives in the four side parameters of the map
+$\tilde F$ of \cite{pK}, which vanishes exactly on squares, is invertible.
+By \cite[Lemma~1]{pK} the derivative of $\tilde F$ on $\R^8$ at $X_0$ is
+onto, so near $X_0$ the zero set of $\tilde F$ is a $4$-dimensional
+submanifold with tangent space $\ker d\tilde F_{X_0}$; it contains the
+$4$-dimensional linear family of squares with $P_4-P_1=i(P_2-P_1)$ near
+$X_0$, which is $\ker F$, so $\ker d\tilde F_{X_0}=\ker F$. The side
+parameters embed $\R^4$ affinely into $\R^8$ with image transversal to this
+kernel, as the invertibility of the first matrix says; so the derivative of
+$F$ in the side parameters is invertible too. Hence $X_0$ is an isolated
+zero of $F$ of index $\pm1$, and a small neighbourhood of its parameters is
+a robust region. Polygons with (Z3) are dense for uniform convergence
+\cite[Theorem~4]{pK}. The rest is Theorem~\ref{pf:P}.
+\end{proof}
+
+That the curves with a square contain an open dense set is known in
+substance: Matschke's Corollary~2.12, as quoted in \cite{nStability}, says
+that the curves without a special trapezoid of some size form an open
+neighbourhood of the locally monotone curves. The statement here is for
+uniform convergence of parametrisations; for the Hausdorff distance nothing
+is claimed.
+
+\subsection{The exact relation to the size of squares}
+
+Let
+\[
+S_*(J)=\lim_{\epsilon\to0}\inf\{S(J'):\ J'\text{ a Jordan curve with a parametrisation within }\epsilon\text{ of one of }J\},
+\]
+the lower semicontinuous envelope of $S$.
+
+\begin{proposition}\label{pf:E}
+\textup{(1)} $S_*\le S$; so $S(J)=0$ implies $S_*(J)=0$.
+\textup{(2)} If $\gamma$ has a robust admissible region, then $S_*(J)>0$.
+If $S(J_n)\to0$ for some sequence $J_n\to J$, then $\gamma$ has no robust
+admissible region, and for every compact $C\subset\T^4\setminus\Delta$ the
+maps $F_{\gamma_n}$ have no zero in $C$ for large $n$. In particular, if $J$
+is square-free, the parameter quadruples of all squares of all curves $J_n$
+tend to $\Delta$.
+\textup{(3)} ``All robustness radii are beaten'' (for every sequence
+$J_n\to J$, every $n$ and every robust region $U$ of $\gamma_n$,
+$m(\gamma_n,U)\le4\sup$ over the corner sets of $|\gamma-\gamma_n|$) holds
+if and only if $\gamma$ has no robust admissible region.
+\textup{(4)} The gap conjecture of \cite{pC} ($S\ge M$ for all simple
+polygons) is equivalent to $S_*\ge M$ for all Jordan curves.
+\end{proposition}
+
+\begin{proof}
+(1) $J$ itself is among the curves within $\epsilon$ of $J$.
+(2) First part: let $U$ have margin $m$ and $\delta_0=\min_{t\in\cl
+U}\max_{i,j}|\gamma(t_i)-\gamma(t_j)|$, positive because $\cl U$ is
+compact, misses $\Delta$ and $\gamma$ is injective. For a Jordan curve with
+a parametrisation $\gamma'$ within $\epsilon<m/4$ of $\gamma$,
+Theorem~\ref{pf:P} gives a zero $t\in U$ of $F_{\gamma'}$, a square whose
+corners have pairwise distances at most $\sqrt2$ times its side $s$; so
+$\delta_0\le\sqrt2\,s+2\epsilon$ and $s\ge(\delta_0-2\epsilon)/\sqrt2$, a
+bound independent of $\gamma'$. Second part: zeros of $F_{\gamma_n}$ in $C$
+have sides bounded below uniformly in $n$, for otherwise a limit point
+would be a zero of $F_\gamma$ in $C$ with all $\gamma(t_i)$ equal, hence on
+$\Delta$; so $S(J_n)\to0$ leaves none for large $n$. If $U$ were a robust
+region of $\gamma$, then for large $n$ it would be admissible for
+$\gamma_n$ with the same degree (by \eqref{pf:Flip}), and $F_{\gamma_n}$
+would have a zero in the compact set $\cl U\subset\T^4\setminus\Delta$. If
+$J$ is square-free, $S(J_n)\to0$ for every $J_n\to J$ by
+\cite[Lemma~10]{pC}.
+(3) If $\gamma$ has a robust region, the constant sequence violates the
+inequality. If it has none, and $m(\gamma_n,U)>4\sup|\gamma-\gamma_n|$ on the
+corner sets for a robust region $U$ of $\gamma_n$, the straight-line
+homotopy makes $U$ a robust region of $\gamma$, a contradiction.
+(4) Suppose $S\ge M$ for simple polygons. Then $S\ge M$ for all Jordan
+curves \cite[Theorem~12]{pC}, and $M$ is lower semicontinuous
+\cite[Lemma~11]{pC}, so $S_*(J)=\liminf_{J'\to J}S(J')\ge\liminf_{J'\to
+J}M(J')\ge M(J)$. Conversely $S\ge S_*$ by (1).
+\end{proof}
+
+So there is a chain: $\gamma$ has a robust region $\Rightarrow S_*(J)>0
+\Rightarrow S(J)>0$, and ``all robustness radii of all approximants are
+beaten'' is, as a necessary condition on a square-free curve, a formal
+consequence of the upper semicontinuity of $S$ \cite[Lemma~10]{pC}. What is
+added in this section is that the inequality is local to four corner arcs,
+with an explicit constant, and survives arbitrary changes elsewhere; the
+four-tube condition with an exact constant in one instance; and the
+statements~\ref{pf:P2}, \ref{pf:P3} about constructions. Related
+statements of the collection: beads cannot remove a non-degenerate square
+from a curve that is $C^1$ near its corners \cite[Remark~11]{pH}; the degree
+argument for coils converging to a curve with a non-degenerate square
+\cite[the theorem of the subsection ``Coils with a limiting shape'']{pF}; persistence of a
+non-degenerate square and pockets \cite[Theorem~10, Corollary~11]{rRoutes}.
+The class ``no robust region'' is formally larger than ``square-free'': a
+curve all of whose squares have index $0$ would be in it. We know no Jordan
+curve in it.

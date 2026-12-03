@@ -1,0 +1,49 @@
+validation: refined: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: library routine: triangle 3-4-5 (rho 1, g 3/5, G 2/3): expected rho, G (and g) inside the proved enclosures, got rho [1.000000,1.000010] G [0.666007,0.666673] g [0.599406,0.600006]: PASS
+validation: library routine: square 2x2 (rho 1, G 2, S 2): expected rho, G (and g) inside the proved enclosures, got rho [1.000000,1.000010] G [1.998000,2.000000] g [NaN,NaN]: PASS
+validation: 2x2 square: S^2 = 4, (R), (W), (T) hold, (Q) holds (the square itself: T_i has the far corners at distance sqrt5 > 1 from m_i); (O) undecided (g not computed): expected verdicts [1,1,1,2,1,..], got S^2 4 verdicts [1, 1, 1, 2, 1, 0]: PASS
+validation: library routine: dumbbell (rho 2, g = G = 1): expected rho, G (and g) inside the proved enclosures, got rho [2.000000,2.000020] G [0.999000,1.000000] g [0.999000,1.000000]: PASS
+validation: NEGATIVE bow-tie (not simple: must be refused): expected error NOT SIMPLE, got error NOT SIMPLE: PASS
+validation: NEGATIVE fabricated row S = 1, rho = 1, G = 3/2 (> 2/sqrt5), g = 1/2: expected R, W, T fail; O holds; Q fails, got [0, 0, 0, 1, 0, 0]: PASS
+validation: grid unit square: rho 1/2, G = 1 = 2 rho (Thales: corner pairs have reach |a-b|/2), S 1: expected G^2 = 1 exact, rho^2 = 1/4, S^2 = 1, got G^2 [1,1] rho^2 [0.25,0.25] S^2 1: PASS
+validation: grid 2x2 square: G = 2, rho = 1, S = 2: expected G^2 in an enclosure containing 4 with explicit upper pair, S^2 = 4, got G^2 [4.000000000,4.000000000] wit false S^2 4: PASS
+validation: NEGATIVE grid 2x2 square: the G enclosure excludes 1.9 and 2.1: expected 1.9^2 < G_lo^2, G_hi^2 < 2.1^2, got [4.000000000,4.000000000]: PASS
+validation: grid 3x1 rectangle: rho 1/2, G = 1 (opposite long sides): expected G^2 = 1, got [1.000000000,1.000000000]: PASS
+validation: grid dumbbell (3x3 rooms, corridor 1 x 2): rho 3/2, G = g = 1: expected G^2 and g^2 enclosures contain 1, got rho^2 [2.25,2.25] G^2 [1.000000000,1.000000000] g^2 [1.000000000,1.000000000]: PASS
+validation: grid routines (G, rho, S, Q) against the rational routines (gapmid logic, exact::enclose_rho, exact::inscribed_squares) on 0 grid curves, n = 4..12, 0 per n: expected no disagreement (G and rho enclosures intersect; S equal when no family; (Q) verdicts agree where both decided), got 0 disagreements, 0 rational enclosures not obtained within the cell cap; largest |G_hi(rational) - G_hi(grid)| 0.00e0: PASS
+validation: refined: 18 of 18 cases PASS
+library: 8 files listed; unparsable 0; duplicates (same vertex list) 0; more than 40 vertices (NOT evaluated) 0; evaluated 8
+second-pass eps 1/100000, rho-eps 1/100000000
+results/roombreak2/r9a.poly	n 9	pass 1	squares 0.0s rho 0.3s G 0.4s g 2.8s	done 3s
+results/midsearch/run2/ngon8_2.poly	n 8	pass 1	squares 0.0s rho 0.3s G 6.9s g 3.9s	done 11s
+results/midsearch/round2/seeds/best_sup3.poly	n 32	pass 1	squares 0.2s rho 1.0s G 8.4s g 4.3s	done 17s
+results/midsearch/run1/sup3_2.poly	n 32	pass 1	squares 0.2s rho 0.6s G 9.7s g 4.3s	done 26s
+results/midsearch/run2/ngon32_1.poly	n 32	pass 1	squares 0.1s rho 0.8s G 10.9s g 3.8s	done 33s
+results/midsearch/round2/out/srho_best_sup3_3.poly	n 34	pass 1	squares 0.1s rho 0.9s G 7.8s g 4.7s	done 39s
+results/midsearch/round2/out/ratio_best_sup3_1.poly	n 36	pass 1	squares 0.2s rho 1.0s G 9.1s g 4.8s	done 48s
+results/midsearch/round2/out/ratio_best_sup3_2.poly	n 37	pass 1	squares 0.2s rho 1.3s G 11.6s g 7.7s	done 60s
+library: 8 files listed; unparsable 0; duplicates (same vertex list) 0; more than 40 vertices (NOT evaluated) 0; evaluated 8
+not simple 0; enclosure errors (undecided, listed) 0; evaluated 8; with sliding families (S lower bound only, (Q) list incomplete) 0
+  (R) S >= min(sqrt2 rho, G)                    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (W) S >= G/sqrt2                              [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (T) Theorem B                                 [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (O) G >= g                                    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  (Q) a lattice cyclic square m-large at rho    [fails PROVED, holds PROVED, undecided] [0, 8, 0]
+  G <= (2/sqrt5) rho                            [fails PROVED, holds PROVED, undecided] [8, 0, 0]
+  ((Q) 'fails' = no isolated cyclic square is m-large; with no families that is a proved failure of (Q) for this polygon)
+ten smallest lower ends of S/min(sqrt2 rho, G) (decimal rendering of proved bounds):
+  1.000001   G/rho >= 1.799751   results/roombreak2/r9a.poly
+  1.000002   G/rho >= 1.979999   results/midsearch/round2/out/ratio_best_sup3_1.poly
+  1.000002   G/rho >= 1.979999   results/midsearch/round2/out/ratio_best_sup3_2.poly
+  1.000002   G/rho >= 1.979393   results/midsearch/run1/sup3_2.poly
+  1.000002   G/rho >= 1.977678   results/midsearch/round2/out/srho_best_sup3_3.poly
+  1.000002   G/rho >= 1.979454   results/midsearch/round2/seeds/best_sup3.poly
+  1.000006   G/rho >= 1.977626   results/midsearch/run2/ngon8_2.poly
+  1.000008   G/rho >= 1.979363   results/midsearch/run2/ngon32_1.poly
+listed (0):

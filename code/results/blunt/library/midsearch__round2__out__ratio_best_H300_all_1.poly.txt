@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon midsearch__round2__out__ratio_best_H300_all_1.poly: 20 corners
+rho in [885.397165976, 885.406019948] PROVED
+G = g_mid in [57.265830591, 57.265831737] (certified by gapmid / refined)   G/rho <= 0.064678
+corners with interior angle < 48.19 deg (tip pairs sharp): []
+levels: N = 75: certified graph loop; also with arc < L/2; c = 57.265831 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 75): height: d >= 316.548987 (exact lower bound), F >= 158.274494 (exact lower bound), forward arc length in [0.0137, 0.3155] L (float)
+graph loop with forward arc < L/2 on every cell (N = 75): height: d >= 316.548987 (exact lower bound), F >= 158.274494 (exact lower bound), forward arc length in [0.0137, 0.3155] L (float)
+QUESTION B: certified c = 57.265830591 (N = 75; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 1.000000
+  loop: height: d >= 316.548987 (exact lower bound), F >= 158.274494 (exact lower bound), forward arc length in [0.0137, 0.3155] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 57.265830591  (min(sqrt2 rho_lo, G_lo) = 57.265830591)   (S = 80.995239782 known)
+ROW	midsearch__round2__out__ratio_best_H300_all_1.poly	20	885.397165976	57.265830591	57.265831737	CERTIFIED GRAPH LOOP	c>=0.99G	57.265830591	57.265830591	75	3.7s

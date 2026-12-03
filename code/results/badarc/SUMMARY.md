@@ -1,7 +1,7 @@
 # badarc: search for a bad arc of special trapezoids
 
 Program `src/bin/badarc.rs` (floating-point tracer and nearly greedy descents; proposals only).
-Note: `drafts/badarc.md` in the notes repository. Certificate of the one find:
+Note: `drafts/badarc.md` (the author's working notes, not part of this repository). Certificate of the one find:
 `best_badarc_59_certificate.txt`.
 
 ## Result

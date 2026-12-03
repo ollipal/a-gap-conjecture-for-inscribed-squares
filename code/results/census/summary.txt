@@ -1,0 +1,106 @@
+Census 2026-12-02: (A) how much of the open case the scale theorem covers; (B) m-large squares.
+Programs: code/rust/src/bin/gapscale.rs (A), code/rust/src/bin/mcensus.rs (B), both new, exact rational
+arithmetic, validation block printed first (cases with hand-derived answers + NEGATIVE cases; exit 1 on
+failure). Run from code/:
+  rust/target/release/gapscale --list results/census/scale_named_list.txt --threads 3 --profile 30 --squares   > scale_named.txt
+  rust/target/release/gapscale --list results/census/scale_library_list2.txt --threads 3 --deadline 3600       > scale_library.txt
+  rust/target/release/mcensus  --list results/census/mcensus_list.txt --threads 3                              > mcensus.txt
+Labels: PROVED (exact) / certified enclosure / floating point unconfirmed.  An angle printed with
+"[float]" describes a feature and is not used in any decision.
+
+=====================================================================================================
+A. THE SCALE THEOREM (paper B, Corollary mid:scale) ON THE OPEN CASE G <= (2/sqrt5) rho
+=====================================================================================================
+Method (all certified): rho enclosed (eps 1e-5), G = G_rho enclosed (relative width eps/4 = 1/400).
+T = (1 - eps/2) G_lo, eps = 1/100; sigma = rational just below (sqrt5/2) T with 4 sigma^2 < 5 T^2 exact
+and sigma < rho_lo.  PROVED = branch and bound proves G_sigma >= T, so Theorem mid:B(1) gives
+S >= min(sqrt2 rho, T) and T >= 0.9925 G (exact check T >= (1 - eps) G_hi).  NOT COVERED = an exact pair
+with |a - b| < T and reachm(a, b) >= sigma (exact); NOT COVERED* = moreover a pair (the same or a second
+one) with |a - b| < T and reachm >= (sqrt5/2) G_hi exactly, which CERTIFIES G* <= |a - b| < G (for
+sigma' <= reachm, G_sigma' <= |a - b|; for larger sigma' the hypothesis needs G_sigma' > G).
+
+Cross-check of G = G_rho against the archived gapmid outputs (enclosures overlap in all 8):
+finger_square, finger_dumbbell, sharp_43, sharp_51 (results/sharp/*.gapmid.txt), gon41, paloviita_H100,
+paloviita_P100, arm_family_G1000 (results/verify/gapmid_*.txt).
+
+Polygons: hub families, results/gap, hubproof/gon41, onesq, roombreak/*.poly, sharp (incl. descents and
+the two finger polygons), verify, verify2 (scale_named.txt, with a 30-radius profile), then every library
+polygon flagged G <= (2/sqrt5) rho in results/refined/library.txt, smallest S/G first (scale_library.txt).
+All 3522 library candidates were reached within the hour.
+
+Counts, distinct files, certified G <= (2/sqrt5) rho (3540 files):
+  PROVED BY THE SCALE THEOREM (S >= min(sqrt2 rho, 0.9925 G))      720
+  NOT COVERED, G* < G CERTIFIED (NOT COVERED*)                      2733
+  NOT COVERED at sigma = 1.118 T, G* < G not certified              85
+  UNDECIDED (run stopped before they finished)                      2
+      (results/reconnect/rec2/best_H135_s3.poly, results/roombreak3/broken3/broken3_sq0_c1_w20_N3.poly)
+  Branch-and-bound "undecided" verdicts: 0.
+  23 further files have G > (2/sqrt5) rho PROVED (Theorem mid:B(2) applies directly; includes
+  finger_square, which is above the threshold: G/rho in [1.2385, 1.2417]).
+
+The offending feature (exact pair; classification: shorter arc has 1 corner = wedge, else finger
+(midpoint inside) / notch (midpoint outside)), 2818 NOT COVERED files:
+  wedge, reflex corner (exterior spike/notch), midpoint outside      1823
+  wedge, convex corner, midpoint inside                               649
+  notch/slit through the exterior, >= 2 corners on the shorter arc    296
+  finger/neck across the interior, >= 2 corners on the shorter arc     50
+  Every wedge is sharper than 48.19 deg = 2 arctan(1/sqrt5) (convex interior angles <= 47.97 deg,
+  reflex <= 360 - 46.75 deg; angles floating point, unconfirmed), as the wedge formula
+  G_sigma = 2 sigma tan(alpha/2) predicts.  The full list with pairs: not_covered.txt.
+  The 85 uncertified ones: 81 wedges, 2 fingers, 2 notches; most have |a-b|/G_hi near 0.99, i.e.
+  G_sigma < G by a fraction of a percent at sigma = 1.118 T (tolerance cases).
+
+Notable PROVED: gon41 = descent_41 (the 41-gon of the gap paper / hubproof) and best_gap_41:
+  sigma = 1.11244 G_lo, G_sigma >= T = 0.9925 G: the scale theorem alone gives
+  S >= min(sqrt2 rho, 0.9925 G) (gon41: S >= 13485.38).  NOT COVERED: best_gap_40 (convex wedge of
+  45.2 deg at corner 37; G* <= 11.528 < G = 12.39 certified).
+
+Hub families (certified; scale_named.txt):
+  P(30), P(100), P(1000), H(30), H(100), H(1000), G(30), G(100), G(1000): all NOT COVERED*, G* < G
+  CERTIFIED, and at all 30 profile radii sigma = rho_lo k/30 the certified upper bound of G_sigma/sigma
+  is below 2/sqrt5: max over the grid 0.0139 (P30), 0.0042 (P100), 0.0004 (P1000), 0.249 (H30),
+  0.248 (H100), 0.140 (H1000), 0.038 (G30), 0.022 (G100), 0.041 (G1000).  So the scale theorem gives
+  NO bound for the hubs; the computer-assisted hub theorem is still needed.  Features: P(m) a reflex
+  spike at corner 1 (interior angle 359.2 / 359.76 / 359.976 deg [float] for m = 30/100/1000; G itself
+  is the width of that spike at distance about rho from its tip, so G_sigma/sigma is about G/rho at
+  every scale); H(m) a reflex corner (345.87 deg at corner 1 for m = 30, 100; 340.6 deg at corner 7 for
+  m = 1000); G(m) a reflex corner (336.6 / 339.6 deg [float], m = 30 / 100) and a convex wedge of
+  2.3 deg [float] at corner 15 (m = 1000).
+  (G(30) was built from attack2's g_arm(30, 1, 1) with 5.718 m, 5.212 m written exactly; it is simple.)
+
+Finger polygons: finger_dumbbell NOT COVERED* (finger across the interior, 3 corners; profile max
+G_sigma/sigma 0.30), finger_square above the threshold (see above).
+
+Profile lower bounds for G* (scale_named.txt, "G* >= ... PROVED"): given for every named polygon where a
+grid radius has G_sigma_lo > (2/sqrt5) sigma; none for the hubs.
+
+=====================================================================================================
+B. CENSUS OF m-LARGE SQUARES (exact counts)
+=====================================================================================================
+mcensus.txt.  All *.poly under results/ (5394 files; 4984 distinct vertex lists, 409 duplicates and 1
+unparsable dropped); n <= 40 (446 larger skipped, as in the library run); 98 with a sliding family
+(incomplete list) and 1 non-simple excluded.  4439 polygons with a complete exact list of squares.
+m-large at rho: min_i mrad(T_i)^2 against an enclosure of rho^2 (eps 1e-3, refined to 1e-6, 1e-9 when
+needed): UNDECIDED polygons 0.  The flag G vs (2/sqrt5) rho is the certified flag of
+results/refined/library.txt (not recomputed; 21 files not in that table are "unknown", 4 "undecided").
+
+PROVED (exact):
+  * M = 0 (no m-large square): NONE among the 4439.
+  * Hugelmeyer's law N_I odd, N_III even holds in all 4439 (type computation consistency check).
+  * G > (2/sqrt5) rho (914 polygons): M odd in all 914; M_I odd and M_III even (0, 2 or 4) in all.
+    M distribution {1: 674, 3: 169, 5: 38, 7: 13, 9: 6, 11: 3, 13: 2, 15: 1, 17: 2, 21: 2, 25: 1,
+    29: 1, 31: 1, 37: 1}.
+  * G <= (2/sqrt5) rho (3500 polygons): M odd 1971, M EVEN 1529.  There is no hidden parity law:
+    M = 2 occurs 467 times, M = 4 502 times (an example with M even: freecorner/c15.poly, n 15,
+    M_I = 2, M_III = 0, cyclic 3 + 0).  M_I is even in many of them too (M_I distribution
+    {1: 503, 2: 486, 3: 573, 4: 500, ...}), so neither M nor M_I nor M_III has a fixed parity below the
+    threshold.  Minimum of M is 1.
+    M distribution {1: 463, 2: 467, 3: 592, 4: 502, 5: 288, 6: 195, 7: 187, 8: 83, 9: 145, 10: 94, ...}
+    (full in mcensus.txt, lines SUMMARY).
+  * By the parity law (#m-large == 1 + T_rho mod 2) the 1529 polygons with M even have T_rho odd: the
+    convex special trapezoids at midpoint radius rho do not come in pairs.
+  * The one "unknown"-flag polygon with M even: results/qsearch/runs/H100_best.poly (M_I 17, M_III 1).
+List of all polygons with M even: lines M_EVEN in mcensus.txt (1530).  M = 0: none (lines M=0 absent).
+
+Not done: polygons with more than 40 vertices (446) were not censused; the "G vs threshold" split in B
+uses the earlier certified flag rather than a new computation; T_rho was not computed directly.

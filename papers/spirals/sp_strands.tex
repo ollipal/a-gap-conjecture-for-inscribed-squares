@@ -1,0 +1,527 @@
+\section{Strands: a window theorem without a spiral}\label{sp:strands}
+
+The window criterion of Section~\ref{sp:monotone} uses three turns of one
+monotone spiral: a middle turn carrying a chord, a turn $a$ turns further out
+and a turn $b$ turns further in. This section shows that only three
+\emph{strands} are needed, pieces of an arc that cross an angular sector
+about some point, one above and one below the middle one, and that the
+radius need not be monotone. It then applies this to polar graphs whose
+radius oscillates by a small factor, to coils whose turns converge in shape,
+to an arc of Asano and Ike, and to the entrance into a logarithmic piece.
+
+\subsection{Strands and an abstract window principle}
+
+Fix a centre $o=0$. Let $\widetilde{\mathbb C}=(0,\infty)\times\mathbb R$,
+with points $(\rho,\vartheta)$, be the universal cover of $\mathbb
+C\setminus\{0\}$ with projection $\mathrm{pr}(\rho,\vartheta)=\rho e^{i\vartheta}$.
+For $\alpha<\beta$ the strip $\Sigma[\alpha,\beta]=(0,\infty)\times[\alpha,\beta]$
+is metrised as a subset of $\mathbb R^2$. A \emph{strand over
+$[\alpha,\beta]$} is an arc $\sigma\subset\Sigma[\alpha,\beta]$ with one end on
+$\vartheta=\alpha$, the other on $\vartheta=\beta$, and no other point on these
+two lines. By the Jordan curve theorem (close $\sigma$ by a path outside the
+strip), $\Sigma[\alpha,\beta]\setminus\sigma$ has exactly two components,
+$\Sigma^+(\sigma)$ containing the points of large $\rho$ and $\Sigma^-(\sigma)$
+containing those of small $\rho$. Let $e_\sigma$ be the signed distance to
+$\sigma$, positive on $\Sigma^+(\sigma)$; it is continuous and vanishes
+exactly on $\sigma$. For $v\in[\alpha,\beta]$ let $\sigma^\pm(v)$ be the
+largest and the least $\rho$ with $(\rho,v)\in\sigma$, and
+$g^\pm_\sigma=(\sigma^\pm)^2$. A vertical half-line above $\sigma^+(v)$ or
+below $\sigma^-(v)$ does not meet $\sigma$, so
+\begin{equation}\label{sp:strandside}
+(\rho,v)\in\Sigma^+(\sigma)\cup\sigma\ \Rightarrow\ \rho\ge\sigma^-(v),\qquad
+(\rho,v)\in\Sigma^-(\sigma)\cup\sigma\ \Rightarrow\ \rho\le\sigma^+(v).
+\end{equation}
+A strand is a \emph{strand of the arc $\gamma$} if $\mathrm{pr}(\sigma)\subset\gamma$.
+If a continuous lift of the angle along a sub-arc of $\gamma$ goes from below
+$\alpha$ to above $\beta$, the piece from the last passage through $\alpha$
+before the first arrival at $\beta$ is a strand.
+
+\begin{lemma}\label{sp:PMp}
+Let $T$ be a closed topological disc whose boundary is divided into four
+consecutive arcs $\Delta$, $R'$, $C$, $L'$, with $L'\cap R'=\emptyset$, and let
+$E:T\to\mathbb R$ be continuous with $E>0$ on $\Delta$ and $E<0$ on $C$. Then
+$\{E=0\}$ has a connected subset that meets both $L'$ and $R'$.
+\end{lemma}
+
+\begin{proof}
+$N=\{E=0\}$ is compact. If no component of $N$ meets both $N\cap L'$ and
+$N\cap R'$, then $N=N_1\cup N_2$ with $N_1,N_2$ closed and disjoint, $N\cap
+L'\subset N_1$, $N\cap R'\subset N_2$ (in a compact Hausdorff space two
+closed sets that no component meets both are separated by a partition into
+two closed sets). $X_1=L'\cup N_1$ and $X_2=R'\cup N_2$ are disjoint and
+compact, and $F=\operatorname{dist}(\cdot,X_1)-\operatorname{dist}(\cdot,X_2)$
+is negative on $L'$ and positive on $R'$. The Poincar\'e--Miranda theorem on
+$T$, with $E$ on the pair $\Delta,C$ and $F$ on the pair $L',R'$, gives a
+common zero of $E$ and $F$; it lies in $N=N_1\cup N_2$, where $F\ne0$. A
+contradiction.
+\end{proof}
+
+\begin{theorem}[window principle]\label{sp:Aprinc}
+Let $\gamma$ be a set in the plane, $f<s$,
+$T=\{(t_2,t_0):f\le t_2\le t_0\le s\}$, $\Delta=\{t_2=t_0\}$, $L=\{t_2=f\}$,
+$R=\{t_0=s\}$, $V_0=(f,s)$. Let $P,P':T\to\mathbb C$ be continuous, $E:T\to
+\mathbb R$ continuous, and $E'$ continuous on a set containing $\{E=0\}$, and
+suppose:
+\begin{enumerate}
+\item[(i)] $E>0$ on $\Delta$ and $E<0$ on a neighbourhood of $V_0$ in $T$;
+\item[(ii)] at every point of $L$ where $E=0$, $E'<0$, and at every point of
+$R$ where $E=0$, $E'>0$ (or both reversed);
+\item[(iii)] $E(q)=0$ implies $P(q)\in\gamma$, and $E'(q)=0$ implies
+$P'(q)\in\gamma$.
+\end{enumerate}
+Then there is $q\in T\setminus(\Delta\cup L\cup R)$ with $P(q),P'(q)\in\gamma$.
+\end{theorem}
+
+\begin{proof}
+Let $C$ be a boundary arc about $V_0$ on which $E<0$, and $L',R'$ the rest of
+the two legs. Lemma~\ref{sp:PMp} gives a connected $N\subset\{E=0\}$ meeting
+$L'$ and $R'$. $E'$ is continuous on $N$, negative at its points on $L$ and
+positive at its points on $R$, so it vanishes at some $q\in N$; $q$ is not on
+$L$ or $R$ by (ii), nor on $\Delta$ by (i).
+\end{proof}
+
+\subsection{The diagonal form}
+
+Let $\mu(t)=(\rho(t),\vartheta(t))$, $t\in[f,s]$, be a continuous path in
+$\widetilde{\mathbb C}$ and $g(t)=\rho(t)^2$. For $q=(t_2,t_0)\in T$ put
+$z_j=\mathrm{pr}(\mu(t_j))$, $\Psi=\vartheta(t_0)-\vartheta(t_2)$,
+$M=(\vartheta(t_0)+\vartheta(t_2))/2$, $\Phi=\Psi/2$, $r_j=\rho(t_j)$,
+$\Sigma=(r_0+r_2)/2$, $\delta=(r_2-r_0)/2$ (of either sign, $|\delta|<\Sigma$).
+In the frame rotated by $e^{-iM}$ the square with diagonal $z_0z_2$ has the
+other corners $e^{iM}(c\pm ih)$ with
+\[
+c+ih=\Sigma(\cos\Phi-\sin\Phi)-i\delta(\cos\Phi+\sin\Phi),\qquad
+c-ih=\Sigma(\cos\Phi+\sin\Phi)+i\delta(\cos\Phi-\sin\Phi)
+\]
+(the computation of Lemma~\ref{sp:formII}, valid for either sign of
+$\delta$). Put $P_{\rm in}=e^{iM}(c+ih)$ and $P_{\rm out}=e^{iM}(c-ih)$; then
+$z_0,P_{\rm in},z_2,P_{\rm out}$ are the corners of a possibly degenerate
+square in this order, and
+\begin{equation}\label{sp:BF}
+|P_{\rm in}|^2+|P_{\rm out}|^2=g(t_0)+g(t_2),\qquad
+|P_{\rm in}|^2=\Sigma^2(1-\sin2\Phi)+\delta^2(1+\sin2\Phi).
+\end{equation}
+For $|\Phi|<\pi/4$ both $c\pm ih$ have positive real part, so
+$\alpha_{\rm out}=\arg(c-ih)$ and $-\alpha_{\rm in}=\arg(c+ih)$, with values
+in $(-\frac\pi2,\frac\pi2)$, are continuous, and so are the lifts
+$\widetilde P_{\rm out}=(|P_{\rm out}|,M+\alpha_{\rm out})$ and
+$\widetilde P_{\rm in}=(|P_{\rm in}|,M-\alpha_{\rm in})$. For
+$0\le\Phi<\pi/4$, $|\alpha_{\rm out}|<\pi/4$ (as $|\delta|<\Sigma$ and
+$(1-\tan\Phi)/(1+\tan\Phi)\le1$); for $\delta\ge0$, $\alpha_{\rm
+out}\in[0,\frac\pi4)$ and $\alpha_{\rm in}\in[0,\frac\pi2)$.
+
+\begin{theorem}[Theorem~H$^*$]\label{sp:Hstar}
+Let $\gamma$ be an arc in $\mathbb C\setminus\{0\}$ and $0<\epsilon<\pi/2$,
+and suppose:
+\begin{enumerate}
+\item[(M)] \emph{middle strand}: $\mu:[f,s]\to\widetilde{\mathbb C}$ is
+continuous, $\mathrm{pr}\circ\mu$ parametrises a sub-arc of $\gamma$,
+$\vartheta(t')-\vartheta(t)>-\pi/2$ for all $t\le t'$, and
+$\vartheta(s)-\vartheta(f)>\pi/2-\epsilon$. Let $D$ be the component of
+$\{q\in T:\Psi(q)<\pi/2-\epsilon\}$ that contains $\Delta$,
+$C_{\rm top}=\{q\in\overline D:\Psi(q)=\pi/2-\epsilon\}$,
+$L_D=\overline D\cap L$ and $R_D=\overline D\cap R$.
+\item[(St)] \emph{outer and inner strands}: $\sigma_{\rm out}$ and
+$\sigma_{\rm in}$ are strands of $\gamma$ over intervals that contain
+$M+\alpha_{\rm out}$, respectively $M-\alpha_{\rm in}$, for all
+$q\in\overline D$; $\mu([f,s])$ is disjoint from $\sigma_{\rm in}$, and one
+of its points lies in $\Sigma^+(\sigma_{\rm in})$.
+\item[(T$^*$)] $|P_{\rm in}(q)|^2<g^-_{\sigma_{\rm in}}(M-\alpha_{\rm in})$ for
+every $q\in C_{\rm top}$.
+\item[(F$^*$)] For every $q\in L_D$:
+$g(t_0)+g(t_2)<g^-_{\sigma_{\rm out}}(M+\alpha_{\rm out})+g^-_{\sigma_{\rm in}}(M-\alpha_{\rm in})$.
+\item[(S$^*$)] For every $q\in R_D$:
+$g(t_0)+g(t_2)>g^+_{\sigma_{\rm out}}(M+\alpha_{\rm out})+g^+_{\sigma_{\rm in}}(M-\alpha_{\rm in})$.
+\end{enumerate}
+Then there is $q\in D$ off the diagonal such that $z_0,P_{\rm in},z_2,P_{\rm
+out}$ are four distinct points of $\gamma$ and, in this order, the corners of
+a square, with $P_{\rm in}\in\mathrm{pr}(\sigma_{\rm in})$ and $P_{\rm
+out}\in\mathrm{pr}(\sigma_{\rm out})$. The same holds if (F$^*$) is assumed on
+$R_D$ and (S$^*$) on $L_D$.
+\end{theorem}
+
+\begin{proof}
+On $\overline D$, $-\pi/2<\Psi\le\pi/2-\epsilon$, so the lifts are
+continuous, and $E_{\rm in}=e_{\sigma_{\rm in}}(\widetilde P_{\rm in})$ and
+$E_{\rm out}=e_{\sigma_{\rm out}}(\widetilde P_{\rm out})$ are continuous on
+$\overline D$. $D$ is open in $T$ (a component of an open subset of a locally
+connected space), so $\overline D\setminus D=C_{\rm top}$ and $T\setminus D$
+is closed. On the diagonal $\widetilde P_{\rm in}=\mu(t)$; the angles of $\mu$
+lie in the interval of $\sigma_{\rm in}$ (the diagonal is in $\overline D$),
+$\mu$ is connected and disjoint from $\sigma_{\rm in}$, so all of it lies in
+$\Sigma^+(\sigma_{\rm in})$: $E_{\rm in}>0$ on $\Delta$. On $C_{\rm top}$, by
+(T$^*$) and \eqref{sp:strandside}, $\widetilde P_{\rm in}\in\Sigma^-(\sigma_{\rm
+in})$: $E_{\rm in}<0$ on this compact set. By Tietze's theorem, applied to
+$\log(-E_{\rm in})$, the restriction of $E_{\rm in}$ to $C_{\rm top}$ extends
+to a negative continuous function on $T\setminus D$; with $E_{\rm in}$ on
+$\overline D$ this defines a continuous $E$ on $T$ with $E>0$ on $\Delta$ and
+$E<0$ off $D$. As $\Psi(V_0)>\pi/2-\epsilon$, a neighbourhood of $V_0$ misses
+$\overline D$, so $E<0$ there, and the zeros of $E$ lie in $D$.
+
+\emph{Legs.} Let $q\in L_D$ with $E_{\rm in}(q)=0$. Then $\widetilde P_{\rm
+in}\in\sigma_{\rm in}$, so $|P_{\rm in}|^2\ge g^-_{\sigma_{\rm in}}$. If
+$E_{\rm out}(q)\ge0$, then $|P_{\rm out}|^2\ge g^-_{\sigma_{\rm out}}$ by
+\eqref{sp:strandside}, and \eqref{sp:BF} contradicts (F$^*$). So $E_{\rm
+out}<0$ there. In the same way $E_{\rm out}>0$ at the zeros of $E_{\rm in}$
+on $R_D$, by (S$^*$). With the two hypotheses exchanged the two signs are
+exchanged.
+
+Theorem~\ref{sp:Aprinc} with $E$, $E'=E_{\rm out}$, $P=P_{\rm in}$,
+$P'=P_{\rm out}$ gives $q\in D$ off $\Delta\cup L\cup R$ with $E_{\rm
+in}=E_{\rm out}=0$: $P_{\rm in}\in\mathrm{pr}(\sigma_{\rm in})$, $P_{\rm
+out}\in\mathrm{pr}(\sigma_{\rm out})$. If $z_0=z_2$, then $\Psi=0$ (as
+$|\Psi|<\pi/2$) and $\delta=0$, so $\widetilde P_{\rm in}=\mu(t_0)$ and $E_{\rm
+in}>0$; hence $z_0\ne z_2$, and the square has positive side.
+\end{proof}
+
+Nothing is assumed about $\gamma$ outside the three strands, and nothing
+about $\sigma_{\rm out}$ beyond (St); the centre $0$ need not be surrounded by
+$\gamma$, and the strands may be pieces of different arms of a double coil.
+What replaces ``$a$ turns behind, $b$ turns ahead'' is one strand above and
+one below the middle strand over the angular range of the window.
+
+\emph{Relation to Theorem~\ref{sp:H}.} For a strictly decreasing polar graph
+the proof works also with $\epsilon=0$ ($\delta\ne0$ at $\Psi=\pi/2$ keeps the
+lifts continuous), and with the turns $a$ turns behind and $b$ turns ahead as
+strands the hypotheses become those of Theorem~\ref{sp:H}: on $L_D$,
+$M=f+\Phi$ and $\alpha_{\rm out},\alpha_{\rm in}\ge0$ give $\psi_{\rm
+out}\le f-A_F$, $\psi_{\rm in}\le f+B_F$; on $R_D$, $\psi_{\rm out}\ge s-A_S$,
+$\psi_{\rm in}\ge s+B_S$. So Theorem~\ref{sp:H} for strictly decreasing $g$ is
+the case $\epsilon=0$ of this argument, with a triangle in place of the
+rectangle. We keep the separate proof of Theorem~\ref{sp:H}: it is shorter and
+places the square more precisely.
+
+\subsection{Polar graphs with non-monotone radius}
+
+In this subsection $Z(u)=\sqrt{g(u)}\,e^{iu}$ with $g$ positive and
+continuous on an interval and $g(u+2\pi)<g(u)$ wherever both are defined, so
+that $g(u+2\pi k)<g(u)$ for $k\ge1$ and $Z$ is injective; $g$ need not be
+monotone. Such a $Z$ is a \emph{Jordan polar graph}.
+
+\begin{corollary}\label{sp:Hpolar}
+Let $Z$ be a Jordan polar graph, $a,b\ge1$, $f<s$ with $s-f>\pi/2$,
+$0<\epsilon<\pi/2$, $g$ defined on $[f-\frac\pi2-2\pi a,\,s+\frac\pi2+2\pi b]$,
+and suppose
+\begin{align*}
+&\text{(F-env)}\quad 2\max_{[f,f+\pi/2]}g<\min_{v\in[f-\pi/4,f+\pi/2]}g(v-2\pi a)+\min_{v\in[f-\pi/2,f+3\pi/4]}g(v+2\pi b),\\
+&\text{(S-env)}\quad 2\min_{[s-\pi/2,s]}g>\max_{v\in[s-\pi/2,s+\pi/4]}g(v-2\pi a)+\max_{v\in[s-3\pi/4,s+\pi/2]}g(v+2\pi b),\\
+&\text{(T-env)}\quad \max\big(g(c),g(c+\tfrac\pi2-\epsilon)\big)(1-\cos\epsilon)+\tfrac12\big(r(c)-r(c+\tfrac\pi2-\epsilon)\big)^2\\
+&\hphantom{\text{(T-env)}\quad}<\min_{v\in[c-\pi/4-\epsilon/2,\,c+3\pi/4-\epsilon/2]}g(v+2\pi b)
+\end{align*}
+for every $c\in[f,s-\frac\pi2+\epsilon]$. Then $Z$ has an inscribed square
+with two corners $Z(u_2),Z(u_0)$, $f\le u_2<u_0\le s$, $u_0-u_2<\pi/2$, one
+corner on the turn $a$ turns further out and one on the turn $b$ turns further
+in. The same holds in the reversed order: if at $f$ the inequality of type
+(S-env) holds with the windows of $f$ (minimum of $g$ over $[f,f+\frac\pi2]$,
+maxima over $[f-\frac\pi4,f+\frac\pi2]$ and $[f-\frac\pi2,f+\frac{3\pi}4]$) and
+at $s$ the inequality of type (F-env) with the windows of $s$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{sp:Hstar} with $\vartheta(t)=t$ on $[f,s]$ and the graphs
+$\sigma_{\rm out}=\{(r(v-2\pi a),v)\}$, $\sigma_{\rm in}=\{(r(v+2\pi b),v)\}$
+as strands; on graphs $g^+=g^-$, and $\mu$ lies above $\sigma_{\rm in}$ by the
+Jordan condition. On $L_D$: $M=f+\Phi$ with $\Phi\in[0,\frac\pi4)$, so
+$M+\alpha_{\rm out}\in(f-\frac\pi4,f+\frac\pi2)$ and $M-\alpha_{\rm
+in}\in(f-\frac\pi2,f+\frac{3\pi}4)$. On $R_D$: $M\in(s-\frac\pi4,s]$,
+$M+\alpha_{\rm out}\in(s-\frac\pi2,s+\frac\pi4)$, $M-\alpha_{\rm
+in}\in(s-\frac{3\pi}4,s+\frac\pi2)$. On $C_{\rm top}$:
+$(t_2,t_0)=(c,c+\frac\pi2-\epsilon)$, $\sin2\Phi=\cos\epsilon$, so by
+\eqref{sp:BF} $|P_{\rm in}|^2=\Sigma^2(1-\cos\epsilon)+\delta^2(1+\cos\epsilon)$
+with $\Sigma^2\le\max g$ and $\delta^2(1+\cos\epsilon)\le2\delta^2$, and
+$M-\alpha_{\rm in}\in(c-\frac\pi4-\frac\epsilon2,c+\frac{3\pi}4-\frac\epsilon2)$.
+All arguments of $g$ lie in the stated interval: the largest is below
+$s-\frac\pi2+\epsilon+\frac{3\pi}4-\frac\epsilon2+2\pi b<s+\frac\pi2+2\pi b$.
+\end{proof}
+
+For a strictly decreasing $g$ the reversed order reads as follows.
+
+\begin{corollary}\label{sp:Hrev}
+Let $g$ be positive, continuous and strictly decreasing, $a,b\ge1$, $l<\varrho$
+with $\varrho-l>\pi/2$, $0<\epsilon\le\pi/4$, $g$ defined on
+$[l-2\pi a,\varrho+2\pi b]$, and
+\begin{align*}
+&\text{(S-rev)}\quad 2g(l+\tfrac\pi2)>g(l-2\pi a)+g(l-\tfrac\pi2+2\pi b),\\
+&\text{(F-rev)}\quad 2g(\varrho-\tfrac\pi2)<g(\varrho+\tfrac\pi4-2\pi a)+g(\varrho+2\pi b),\\
+&\text{(T-rev)}\quad g(c)(1-\cos\epsilon)+\tfrac12\big(r(c)-r(c+\tfrac\pi2-\epsilon)\big)^2<g(c+\tfrac\pi4+2\pi b)
+\end{align*}
+for all $c\in[l,\varrho-\tfrac\pi2+\epsilon]$.
+Then the spiral has an inscribed square with two corners on $Z([l,\varrho])$,
+one corner $a$ turns further out and one $b$ turns further in, all four
+parameters in $[l-2\pi a,\varrho+2\pi b]$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{sp:Hstar} with (S$^*$) on $L_D$ and (F$^*$) on $R_D$; here
+$\delta\ge0$, so $\alpha_{\rm out}\in[0,\frac\pi4)$, $\alpha_{\rm
+in}\in[0,\frac\pi2)$. On $L_D$: $g(t_0)+g(l)\ge2g(l+\frac\pi2)$;
+$M+\alpha_{\rm out}\in[l,l+\frac\pi2)$, so $g^+_{\rm out}\le g(l-2\pi a)$;
+$M-\alpha_{\rm in}\in(l-\frac\pi2,l+\frac\pi4]$, so $g^+_{\rm in}\le
+g(l-\frac\pi2+2\pi b)$. On $R_D$: $g(t_2)+g(\varrho)\le2g(\varrho-\frac\pi2)$;
+$M\in[\varrho-\frac\pi4,\varrho]$, $M+\alpha_{\rm out}<\varrho+\frac\pi4$, so
+$g^-_{\rm out}\ge g(\varrho+\frac\pi4-2\pi a)$; $M-\alpha_{\rm in}\le\varrho$,
+so $g^-_{\rm in}\ge g(\varrho+2\pi b)$. On $C_{\rm top}$, $M-\alpha_{\rm
+in}\le c+\frac\pi4-\frac\epsilon2$ and $c+\frac\pi4+2\pi b\le
+\varrho-\frac\pi4+\epsilon+2\pi b\le\varrho+2\pi b$ because $\epsilon\le\pi/4$;
+so (T-rev) gives (T$^*$). All arguments of $g$ used lie in
+$[l-2\pi a,\varrho+2\pi b]$.
+\end{proof}
+
+On a logarithmic spiral at most one of (S-rev), (F-rev) holds for a given
+pattern, as for $\mathbf F_{a,b}$ and $\mathbf S_{a,b}$
+(Remark~\ref{sp:Hrem}(1)). A spiral whose pitch decreases through the band of
+a pattern passes from $\mathbf F$ to $\mathbf S$ and Theorem~\ref{sp:H}
+applies; one whose pitch increases through it passes from (S-rev) to (F-rev)
+and Corollary~\ref{sp:Hrev} applies.
+
+\paragraph{Small ripple.} For a Jordan polar graph on $[\theta_0,\infty)$ with
+$g\to0$ let $G(u)=\max_{v\ge u}g(v)$, the upper envelope: continuous,
+non-increasing, $G\to0$, $g\le G$.
+
+\begin{proposition}\label{sp:Wstar}
+Let $Z$ be a Jordan polar graph on $[\theta_0,\infty)$, $\widehat G$
+continuous and strictly decreasing with $\widehat G/\omega\le g\le\widehat G$
+on $[\theta_0,\infty)$, and let $q>1$, $0<d<1/q$, $\varrho\ge1$,
+$0<\epsilon\le\pi/4$ satisfy
+\[
+\text{(c1)}\ \ 1+d<\frac2{q\omega},\qquad
+\text{(c2)}\ \ \omega\varrho\Big[(1-\cos\epsilon)+\tfrac12\big(1-(q\omega)^{-1/2}\big)^2\Big]<d .
+\]
+Let $\theta$ be a point with $\widehat G(\theta_0)\ge2\omega\widehat G(\theta)$;
+define $P$ by $\widehat G(\theta-P)=2\omega\widehat G(\theta)$ and $z$ by
+$\widehat G(z)=d\,\widehat G(\theta)$, and suppose that $\theta-P-\pi\ge\theta_0$
+and, for some $L$,
+\[
+\text{(W1$^*$)}\ \ \widehat G(\theta+L)\ge\widehat G(\theta)/q,\qquad
+\text{(W2$^*$)}\ \ L\ge P+5\pi,\qquad
+\text{(W3$^*$)}\ \ \widehat G(z+\tfrac{5\pi}4)\ge\widehat G(z)/\varrho .
+\]
+Then $Z$ has an inscribed square with all four parameters in
+$[\theta-P-\frac{3\pi}4,\,z+\frac{5\pi}4]$.
+\end{proposition}
+
+\begin{proof}
+Normalise $\widehat G(\theta)=1$; $u=\theta-P$, $\widehat G(u)=2\omega$.
+\emph{$a$ and $f$.} Let $a\ge1$ be least with $A_P:=2\pi a-\frac\pi2\ge P$,
+and $f=u+A_P$; then $\theta\le f<\theta+2\pi$. \emph{$s$ and $b$.} Let $s$ be
+the point of $[\theta+2\pi a+\frac\pi2,\theta+2\pi a+\frac{5\pi}2)$ with
+$z-s+\frac{3\pi}4\in2\pi\mathbb Z$, and $2\pi b=z-s+\frac{3\pi}4$. Since
+$2\pi a<P+\frac{5\pi}2$, $s<\theta+P+5\pi\le\theta+L$; and $\widehat
+G(z)=d<1/q\le\widehat G(\theta+L)$ gives $z>\theta+L\ge s$, so $b\ge1$. Also
+$s-f\ge P+\pi>\pi/2$.
+
+\emph{(F-env) at $f$.} For $v\in[f-\frac\pi4,f+\frac\pi2]$,
+$g(v-2\pi a)\ge\widehat G(v-2\pi a)/\omega\ge\widehat G(f+\frac\pi2-2\pi
+a)/\omega=\widehat G(u)/\omega=2$; the other minimum is positive, and
+$2\max_{[f,f+\pi/2]}g\le2\widehat G(f)\le2$. \emph{(S-env) at $s$.}
+$2\min_{[s-\pi/2,s]}g\ge2\widehat G(s)/\omega\ge2/(q\omega)$; for
+$v\in[s-\frac\pi2,s+\frac\pi4]$, $g(v-2\pi a)\le\widehat G(s-\frac\pi2-2\pi
+a)\le\widehat G(\theta)=1$; for $v\in[s-\frac{3\pi}4,s+\frac\pi2]$,
+$g(v+2\pi b)\le\widehat G(s-\frac{3\pi}4+2\pi b)=\widehat G(z)=d$; and (c1).
+\emph{(T-env).} For $c\in[f,s-\frac\pi2+\epsilon]$, $c\ge\theta$ and
+$c+\frac\pi2-\epsilon\le s\le\theta+L$, so $g(c)$ and
+$g(c+\frac\pi2-\epsilon)$ lie in $[1/(q\omega),1]$ and the left side of
+(T-env) is at most $(1-\cos\epsilon)+\frac12(1-(q\omega)^{-1/2})^2$. For
+$v\le c+\frac{3\pi}4-\frac\epsilon2\le s+\frac\pi4+\epsilon$, $v+2\pi b\le
+z+\pi+\epsilon\le z+\frac{5\pi}4$, so $g(v+2\pi b)\ge\widehat
+G(z+\frac{5\pi}4)/\omega\ge d/(\varrho\omega)$; and (c2).
+Corollary~\ref{sp:Hpolar} applies on $[f-\frac\pi2-2\pi a,s+\frac\pi2+2\pi
+b]=[u-\pi,z+\frac{5\pi}4]$; the outer corner has parameter $\ge
+f-\frac\pi4-2\pi a=u-\frac{3\pi}4$.
+\end{proof}
+
+\begin{theorem}[Theorem~M$^*$]\label{sp:Mstar}
+Let $Z$ be a Jordan polar graph on $[\theta_0,\infty)$ with $g\to0$ and
+envelope $G$, and suppose that for all large $u$
+\begin{enumerate}
+\item[(a)] $g(v)\le1.1\,g(u)$ for all $v\ge u$ (equivalently $g\ge G/1.1$),
+\item[(b)] $G(u+\frac{5\pi}4)\ge G(u)/4$,
+\item[(c)] $\int^\infty g\,d\theta=\infty$.
+\end{enumerate}
+Then for every $\Theta$ there is an inscribed square of $Z$ with four corners
+$Z(u_k)$, $u_k\ge\Theta$.
+\end{theorem}
+
+\begin{proof}
+Replacing $\theta_0$ by a large number, (a) and (b) hold for all $u\ge\theta_0$
+and $\theta_0\ge0$. Let $\widehat G(u)=G(u)(1+e^{-u}/1000)$: continuous,
+strictly decreasing, $\widehat G\to0$, $g\le\widehat G$, $g\ge\widehat
+G/\omega$ with $\omega=1.1011$, $\widehat G(u+\frac{5\pi}4)\ge\widehat
+G(u)/\varrho$ with $\varrho=4.004$, and $\int\widehat G=\infty$. Take $q=1.56$,
+$d=0.15$, $\epsilon=0.06$. (c1): $q\omega=1.717716$ and
+$2/1.717716>1.164>1.15$. (c2): $1.3107^2=1.71793449>q\omega$, so
+$(q\omega)^{-1/2}>0.7629$, $\frac12(1-0.7629)^2<0.02811$,
+$1-\cos0.06\le0.0018$, and $0.02991\cdot1.1011\cdot4.004<0.1319<0.15$. Also
+$d<1/q$. By Lemma~\ref{sp:Vlem} (whose proof uses only that the function is
+continuous, non-increasing and tends to $0$), applied to $\widehat G$ with $h=2\omega=2.2022$
+and $c=1$ ($1.56+1/2.2022>1.56+0.454>2$), there are arbitrarily large
+$\theta$ with $\Lambda_q(\theta)\ge\Lambda^-_{2\omega}(\theta)+5\pi$ for
+$\widehat G$; with $P=\Lambda^-_{2\omega}(\theta)$ and $L=\Lambda_q(\theta)$,
+(W1$^*$), (W2$^*$) hold, (W3$^*$) is (b), the remaining conditions of
+Proposition~\ref{sp:Wstar} hold for large $\theta$, and $\theta-P\to\infty$ as
+$\theta\to\infty$ because $\widehat G(\theta-P)=2\omega\widehat G(\theta)\to0$.
+Proposition~\ref{sp:Wstar} gives a square with parameters $\ge\theta-P-\frac{3\pi}4$.
+\end{proof}
+
+For example, $r=r_0(\theta)(1+\nu(\theta))$ with $r_0$ and $\nu$ continuous,
+$r_0$ non-increasing with $r_0\to0$, $|\nu|\le0.023$, $r_0(\theta+\frac{5\pi}4)\ge0.53\,r_0(\theta)$ and
+$\int^\infty r_0^2=\infty$ satisfies (a)--(c) whenever the graph is Jordan:
+$(1.023/0.977)^2<1.0964$ and $0.53^2(0.977/1.023)^2>0.256$. Hypothesis (b) is
+there because the top side of Corollary~\ref{sp:Hpolar} needs the inner
+strand to stay above a level over half a turn beyond the place where the
+right side needs it below another level; with a larger ripple on the middle
+strand the admissible fall of the inner strand over that half turn shrinks.
+We have no statement of the form ``almost monotone with divergent area''
+without a hypothesis like (b) or information on the ripple.
+
+\paragraph{Turns that converge in shape.} The next statement uses
+Theorem~\ref{sp:F} and removes from Corollary~\ref{sp:F2} the hypothesis
+$a(\theta+2\pi)/a(\theta)\to1$: divergence alone supplies the flat stretches.
+
+\begin{corollary}\label{sp:F3}
+Let $P:\mathbb R/2\pi\mathbb Z\to\mathbb C$ and $t^*$ be as in
+Theorem~\ref{sp:F} (a closed curve with a non-degenerate inscribed square),
+and $Z(\theta)=a(\theta)P(\theta)$ with $a$ positive, continuous,
+non-increasing, $a\to0$, and $\int^\infty a^2\,d\theta=\infty$. Then $Z$ has
+inscribed squares arbitrarily near $0$.
+\end{corollary}
+
+\begin{proof}
+Let $I_k$ and $\epsilon$ be as in Theorem~\ref{sp:F}, the $I_k$ lifted into
+$(-\pi,3\pi)$, and choose $q>1$ with $(1-1/q)\max|P|<\epsilon$. There are
+$\theta_n\to\infty$ with $a(\theta_n+8\pi)>a(\theta_n)/q$: otherwise, for some
+$T$, $a(\theta+8\pi)\le a(\theta)/q$ for all $\theta\ge T$, so $a\le
+q^{-k}\max_{[T,T+8\pi]}a$ on $[T+8\pi k,T+8\pi(k+1)]$ and $\int a^2<\infty$.
+Let $2\pi k_n$ be the least multiple of $2\pi$ that is $\ge\theta_n+\pi$. For
+$t\in I_k$, $t+2\pi k_n\in(\theta_n,\theta_n+6\pi)$, so
+$a(t+2\pi k_n)/a(\theta_n)\in(1/q,1]$ and $Q_k(t)=Z(t+2\pi k_n)/a(\theta_n)$
+satisfies $|Q_k(t)-P(t)|\le(1-1/q)|P(t)|<\epsilon$. Theorem~\ref{sp:F} gives
+$t_k\in I_k$ such that the $Q_k(t_k)$ are the corners of a square; multiplied
+by $a(\theta_n)$, the $Z(t_k+2\pi k_n)$ are the corners of a square, within
+$a(\theta_n)\max|P|$ of $0$.
+\end{proof}
+
+\subsection{Two applications of the reversed order}
+
+\paragraph{An arc of Asano and Ike.} In \cite[Proposition~6.6]{ai-liouville}
+Asano and Ike construct a Jordan arc that is $C^\infty$ off one end point $0$,
+differentiable at $0$, and not Liouville regular. For each $n$ it contains,
+inside the disc of radius $R_n=2^{-3n}$ about $(2^{-n},0)$, the double spiral
+of \cite[Lemma~6.5]{ai-liouville} with $N=N_n=n2^{6n}$ turns, whose arm is
+\[
+r(\theta)=R\big(\tfrac12-\tfrac\theta{8\pi N}\big),\qquad0\le\theta\le2\pi N,
+\]
+with $R=R_n$, up to a translation; the corners where the double spiral meets
+the rest of the arc are smoothed in small neighbourhoods.
+
+\begin{proposition}\label{sp:AI}
+For $N\ge400$ the arm $r(\theta)e^{i\theta}$, $2\pi\le\theta\le2\pi(N-1)$,
+contains the four corners of a square. Hence the arc of
+\cite[Proposition~6.6]{ai-liouville} has inscribed squares in every
+neighbourhood of its singular point, whenever the smoothing of its corners
+changes the arms only within their first and last turns ($N_n\ge400$ for
+$n\ge2$).
+\end{proposition}
+
+\begin{proof}
+Put $k=R/(8\pi N)$ and $\kappa(\theta)=r(\theta)/k=4\pi N-\theta$, so that
+$g(\theta+x)/k^2=(\kappa(\theta)-x)^2$ exactly. Take $b=a+3$,
+$l=2\pi(a+1)$, $\varrho=2\pi(N-b-1)$, and apply Corollary~\ref{sp:Hrev}. With
+$\kappa_l=2\pi(2N-a-1)$, (S-rev) reads
+$2(\kappa_l-\frac\pi2)^2>(\kappa_l+2\pi a)^2+(\kappa_l+\frac\pi2-2\pi b)^2$,
+that is $\kappa_l(4\pi(b-a)-3\pi)>4\pi^2a^2+(2\pi b-\frac\pi2)^2-\frac{\pi^2}2$,
+that is
+\[
+\text{(i)}\quad 36N>8a^2+40a+47.75 .
+\]
+With $\kappa_\varrho=2\pi(N+a+4)$, (F-rev) reads
+$2(\kappa_\varrho+\frac\pi2)^2<(\kappa_\varrho-\frac\pi4+2\pi a)^2+(\kappa_\varrho-2\pi b)^2$,
+that is $\kappa_\varrho(4\pi(b-a)+\frac{5\pi}2)<(2\pi a-\frac\pi4)^2+4\pi^2b^2-\frac{\pi^2}2$,
+that is
+\[
+\text{(ii)}\quad 29N<8a^2-6a-80.4375 .
+\]
+Let $a$ be the least positive integer with (ii) ($a\ge2$). Since (ii) fails
+for $a-1$, $8a^2-22a-66.4375\le29N$, so $8a^2+40a+47.75\le29N+62a+114.1875$.
+With $\varsigma=\sqrt{29N/8}\ge38$, every $x>\varsigma+1$ has
+$8x^2-6x>29N+10\varsigma+2>29N+80.44$, so $a\le\varsigma+2$ and
+$62a+114.1875\le118.05\sqrt N+238.2<7N$ for $N\ge400$ (at $N=400$:
+$2599.2<2800$, and $7N-118.05\sqrt N$ increases). Hence (i). For (T-rev) take
+$\epsilon=\frac12$, so $\epsilon\le\pi/4$ and $1-\cos\epsilon\le\frac18$. For
+$c\in[l,\varrho-\frac\pi2+\epsilon]$: $g(c)\le(4\pi N)^2k^2$,
+$\frac12(r(c)-r(c+\frac\pi2-\epsilon))^2\le\frac{\pi^2}8k^2$, and
+$c+\frac\pi4+2\pi b\le2\pi(N-1)$, so $g(c+\frac\pi4+2\pi b)\ge(2\pi
+N)^2k^2>(2\pi^2N^2+\frac{\pi^2}8)k^2$. Finally $\varrho-l=2\pi(N-2a-5)>\pi/2$
+because $a\le1.91\sqrt N+2$. All arguments of $g$ lie in
+$[l-2\pi a,\varrho+2\pi b]=[2\pi,2\pi(N-1)]$, and the arc contains a similar
+copy of this part of the arm.
+\end{proof}
+
+On an Archimedean arm the gaps between turns are equal in $r$, so in $r^2$
+the $a$ outer gaps and the $b$ inner gaps of a pattern with $b>a$ balance
+somewhere if the arm is long enough; this is the opposite extreme from the
+geometric gaps of a logarithmic spiral, which never balance.
+
+\paragraph{Entering a logarithmic piece.}
+
+\begin{proposition}\label{sp:Eentr}
+Let $a\ge1$, $0<\kappa\le1/(16\pi(a+1)^2)$, and let $g$ be positive,
+continuous and strictly decreasing on $[-2\pi a,\Theta_1]$ with
+$\Theta_1\ge2\pi(2a+1)$ and $g(\theta)=g(0)e^{-2\kappa\theta}$ on
+$[0,\Theta_1]$ (a logarithmic piece of at least $2a+1$ turns, entered at
+$\theta=0$ by any monotone polar arc). If
+\[
+g\big(-(2\pi a-\tfrac\pi2)\big)>\Big(2-e^{-2\kappa(2\pi(a+1)+\pi/4)}\Big)g(0),
+\]
+then the spiral has an inscribed square with parameters in
+$[-2\pi a+\frac\pi4,\,2\pi(2a+1)]$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{sp:H} with the pattern $(a,a+1)$, $f=0$ and $s=A_S$. Then
+$A_F=2\pi a-\frac\pi2$, $B_F=2\pi(a+1)+\frac\pi4$, so $f\in\mathbf F_{a,a+1}$
+is the hypothesis. With $x=2\kappa$, $A=A_S=2\pi(a+\frac18)$ and
+$B=B_S=2\pi(a+\frac58)$, $s\in\mathbf S_{a,a+1}$ means $e^{xA}+e^{-xB}<2$. We
+have $xA\le(a+\frac18)/(4(a+1)^2)\le\frac18$, $e^{xA}\le1.1332$,
+$e^{xA}+e^{-xB}-2\le x(A-B)+\frac{x^2}2(A^2e^{xA}+B^2)$, $A-B=-\pi$, and
+$A^2e^{xA}+B^2<8.54\pi^2(a+1)^2$, so the left side is at most
+$x\pi(-1+4.27/8)<0$. No cliff, by Corollary~\ref{sp:Hprime}: $g(f)\le2g(s+B_S)$
+because $x(A_S+B_S)\le(4a+\frac32)/(8(a+1)^2)<\frac14<\log2$. And $s\ge
+f+\frac\pi2$. The interval $J$ is $[-2\pi a+\frac\pi4,2\pi(2a+1)]$.
+\end{proof}
+
+To first order in $\kappa$ the hypothesis says that $r^2$, $a-\frac14$ turns
+before the junction, exceeds the logarithmic continuation of the piece by
+more than about $2\kappa\cdot\frac{11\pi}4\,g(0)$, that is by more than about
+$1.4$ gaps between consecutive turns of the piece. An arc that enters a fine
+logarithmic piece without a square of this kind has stayed close to the
+continuation of the piece over its last turns.
+
+\paragraph{Three concentric circles.} The squares of
+Theorem~\ref{sp:Hstar} have one corner on each of three strands and two on the
+middle one. On exact circles this pattern has codimension one.
+
+\begin{proposition}\label{sp:three}
+Let $0<r_{\rm in}<r<r_{\rm out}$. A square with one corner on the circle of
+radius $r_{\rm in}$ about $0$, two on that of radius $r$ and one on that of
+radius $r_{\rm out}$ exists if and only if $r_{\rm in}^2+r_{\rm out}^2=2r^2$.
+Then there are exactly two such squares up to rotation about $0$: their
+corners on the middle circle are $re^{\pm i\phi'}$ with
+$\sin2\phi'=(r_{\rm out}^2-r_{\rm in}^2)/(2r^2)$, one with $\phi'<\pi/4$
+(the centre $0$ outside the square) and one with $\phi'>\pi/4$ (the centre
+inside).
+\end{proposition}
+
+\begin{proof}
+The two middle corners cannot be adjacent: the perpendicular bisector of a
+chord of the middle circle passes through $0$ and is an axis of symmetry of
+the square, so the other two corners would be equidistant from $0$. So they
+are opposite, $re^{\pm i\phi'}$ with $0<\phi'<\pi/2$ after a rotation, and the
+other two corners are $r(\cos\phi'\pm\sin\phi')$ on the real axis. Their
+squared distances from $0$ are $r^2(1\pm\sin2\phi')$, whose sum is $2r^2$ and
+whose difference is $2r^2\sin2\phi'$. Given $r_{\rm in}^2+r_{\rm out}^2=2r^2$,
+the value $(r_{\rm out}^2-r_{\rm in}^2)/(2r^2)$ lies in $(0,1)$ and has the
+two solutions $\phi'$ and $\frac\pi2-\phi'$. For $\phi'>\pi/4$ the inner
+corner $r(\cos\phi'-\sin\phi')$ lies on the negative axis and $0$ is inside
+the square.
+\end{proof}

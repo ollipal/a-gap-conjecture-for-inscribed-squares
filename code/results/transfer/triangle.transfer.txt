@@ -1,0 +1,78 @@
+area2 K 30.000000, area2 J 31.540000
+== tri_room_4.2a: K n 5, door side 1 from (1.500000, 0.000000) to (1.600000, 0.000000) (length 0.100000000), pocket corners 6, J n 11
+three-corner family of the fixed part: 18 segments, 23 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 1 (sides ["2.307692308"]); N_H 1 (sides ["2.606466696"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 0), match true; squares of J with exactly one corner on the pocket 1 (families 79), match true
+squares: K 1 (largest 2.307692308; largest with no corner in the door -); J 6 (largest 2.606466696); by number of corners on the pocket: 0: 0, 1: 1, 2+: 5
+phi(F, R) = least side of a triple with fourth corner in R: 2.307692308; eps_R = reach of R from the door ends: 1.029563014
+EXCURSION from the door square of side 2.307692308 (side^2 = 900/169) at (1.538462, 0.000000): ends at POCKET side 3 (a square of J), fourth corner (1.930769, -0.900000); terminal side 2.606466696 (ratio 1.129469); least side on the way 2.307692308 (ratio 1.000000); 1 segments
+PATH from door square side 2.307692308 dir +: (1.538462, 0.000000) -> (2.727273, -2.727273) s 3.8569 e[3, 2, 1] -> (3.818182, -2.318182) s 3.2784 e[0, 2, 1] END(deg 1)
+PATH from door square side 2.307692308 dir -: (1.538462, 0.000000) -> (1.181818, 0.818182) s 2.3302 e[3, 2, 1] -> (10.000000, 0.000000) s 0.0000 e[2, 2, 1] END(deg 6)
+squares of K (side, corners in the open door): ["2.307692308 [1]"]
+squares of J (side, corners on the pocket): ["2.606466696 [1]", "0.900000000 [2]", "0.851469318 [3]", "0.850000000 [4]", "0.640312424 [3]", "0.050000000 [2]"]
+SUMMARY tri_room_4.2a: UNDECIDED (non-transversal events or sliding families: see above) ; S(K) 2.307692308 S(J) 2.606466696 ; N_door 1 N_H 1 E_R 0 law true ; cross-check true
+area2 K 30.000000, area2 J 28.460000
+== tri_notch_room_4.2b: K n 5, door side 1 from (1.500000, 0.000000) to (1.600000, 0.000000) (length 0.100000000), pocket corners 6, J n 11
+three-corner family of the fixed part: 18 segments, 23 nodes; non-transversal events 2 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 1, big_node: 0, end_on_bd: 1 }
+N_door 1 (sides ["2.307692308"]); N_H 4 (sides ["0.626227327", "0.660000000", "1.081665383", "2.113980308"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: FAILS
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 0), match true; squares of J with exactly one corner on the pocket 5 (families 79), match false
+squares: K 1 (largest 2.307692308; largest with no corner in the door -); J 14 (largest 2.113980308); by number of corners on the pocket: 0: 0, 1: 5, 2+: 9
+phi(F, R) = least side of a triple with fourth corner in R: 0.626227327; eps_R = reach of R from the door ends: 1.029563014
+EXCURSION from the door square of side 2.307692308 (side^2 = 900/169) at (1.538462, 0.000000): ends at POCKET side 4 (a square of J), fourth corner (2.000000, 0.742268); terminal side 2.113980308 (ratio 0.916058); least side on the way 2.113980308 (ratio 0.916058); 2 segments
+PATH from door square side 2.307692308 dir +: (1.538462, 0.000000) -> (2.727273, -2.727273) s 3.8569 e[3, 2, 1] -> (3.818182, -2.318182) s 3.2784 e[0, 2, 1] END(deg 1)
+PATH from door square side 2.307692308 dir -: (1.538462, 0.000000) -> (1.181818, 0.818182) s 2.3302 e[3, 2, 1] -> (10.000000, 0.000000) s 0.0000 e[2, 2, 1] END(deg 6)
+squares of K (side, corners in the open door): ["2.307692308 [1]"]
+squares of J (side, corners on the pocket): ["2.113980308 [1]", "1.081665383 [1]", "1.021572861 [2]", "0.900000000 [2]", "0.900000000 [1]", "0.851469318 [3]", "0.851469318 [2]", "0.850000000 [4]", "0.772618130 [2]", "0.661891230 [2]", "0.660000000 [1]", "0.640312424 [3]", "0.626227327 [1]", "0.050000000 [2]"]
+SUMMARY tri_notch_room_4.2b: UNDECIDED (non-transversal events or sliding families: see above) ; S(K) 2.307692308 S(J) 2.113980308 ; N_door 1 N_H 4 E_R 0 law false ; cross-check false
+area2 K 30.000000, area2 J 29.999625
+== tri_channel_1e-3: K n 5, door side 1 from (1.538000, 0.000000) to (1.539000, 0.000000) (length 0.001000000), pocket corners 1, J n 6
+three-corner family of the fixed part: 18 segments, 23 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 1 (sides ["2.307692308"]); N_H 1 (sides ["2.280949568"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 0), match true; squares of J with exactly one corner on the pocket 1 (families 0), match true
+squares: K 1 (largest 2.307692308; largest with no corner in the door -); J 1 (largest 2.280949568); by number of corners on the pocket: 0: 0, 1: 1, 2+: 0
+phi(F, R) = least side of a triple with fourth corner in R: 2.280857764; eps_R = reach of R from the door ends: 0.409289287
+EXCURSION from the door square of side 2.307692308 (side^2 = 900/169) at (1.538462, 0.000000): ends at POCKET side 0 (a square of J), fourth corner (1.378467, 0.367047); terminal side 2.280949568 (ratio 0.988411); least side on the way 2.280857764 (ratio 0.988372); 1 segments
+PATH from door square side 2.307692308 dir +: (1.538462, 0.000000) -> (2.727273, -2.727273) s 3.8569 e[3, 2, 1] -> (3.845818, -2.307818) s 3.2637 e[0, 2, 1] END(deg 1)
+PATH from door square side 2.307692308 dir -: (1.538462, 0.000000) -> (1.181818, 0.818182) s 2.3302 e[3, 2, 1] -> (10.000000, 0.000000) s 0.0000 e[2, 2, 1] END(deg 6)
+squares of K (side, corners in the open door): ["2.307692308 [1]"]
+squares of J (side, corners on the pocket): ["2.280949568 [1]"]
+SUMMARY tri_channel_1e-3: DECIDED (transversal, complete lists) ; S(K) 2.307692308 S(J) 2.280949568 ; N_door 1 N_H 1 E_R 0 law true ; cross-check true
+area2 K 30.000000, area2 J 30.000000
+== tri_channel_1e-6: K n 5, door side 1 from (1.538461, 0.000000) to (1.538462, 0.000000) (length 0.000001000), pocket corners 1, J n 6
+three-corner family of the fixed part: 18 segments, 23 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 1 (sides ["2.307692308"]); N_H 1 (sides ["2.280959972"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 0), match true; squares of J with exactly one corner on the pocket 1 (families 0), match true
+squares: K 1 (largest 2.307692308; largest with no corner in the door -); J 1 (largest 2.280959972); by number of corners on the pocket: 0: 0, 1: 1, 2+: 0
+phi(F, R) = least side of a triple with fourth corner in R: 2.280857764; eps_R = reach of R from the door ends: 0.409078015
+EXCURSION from the door square of side 2.307692308 (side^2 = 900/169) at (1.538462, 0.000000): ends at POCKET side 0 (a square of J), fourth corner (1.377980, 0.368163); terminal side 2.280959972 (ratio 0.988416); least side on the way 2.280857764 (ratio 0.988372); 1 segments
+PATH from door square side 2.307692308 dir +: (1.538462, 0.000000) -> (2.727273, -2.727273) s 3.8569 e[3, 2, 1] -> (3.846153, -2.307692) s 3.2636 e[0, 2, 1] END(deg 1)
+PATH from door square side 2.307692308 dir -: (1.538462, 0.000000) -> (1.181818, 0.818182) s 2.3302 e[3, 2, 1] -> (10.000000, 0.000000) s 0.0000 e[2, 2, 1] END(deg 6)
+squares of K (side, corners in the open door): ["2.307692308 [1]"]
+squares of J (side, corners on the pocket): ["2.280959972 [1]"]
+SUMMARY tri_channel_1e-6: DECIDED (transversal, complete lists) ; S(K) 2.307692308 S(J) 2.280959972 ; N_door 1 N_H 1 E_R 0 law true ; cross-check true
+REGION-POCKET tri_upper_half_octagon_r34/25: door side 1; R simple true; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }; phi(F, R) = 0.108166538; ends of the family inside R: 4; eps_R 1.519608868
+REGION-EXCURSION from the door square of side 2.307692308 at (1.538462, 0.000000): ends at POCKET side 4 (a square of J), fourth corner (2.809508, 0.667159) [in region mode POCKET side m = leaves R through side m of its boundary]; terminal side 1.900069924; least side on the way 1.900069924 (least side^2 = 279578977/77440000; ratio 0.823364); 2 segments
+REGION-POCKET tri_lower_half_octagon_r34/25: door side 1; R simple true; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }; phi(F, R) = 2.307692308; ends of the family inside R: 0; eps_R 1.519608868
+REGION-EXCURSION from the door square of side 2.307692308 at (1.538462, 0.000000): ends at POCKET side 4 (a square of J), fourth corner (2.126845, -1.349821) [in region mode POCKET side m = leaves R through side m of its boundary]; terminal side 2.854652246; least side on the way 2.307692308 (least side^2 = 900/169; ratio 1.000000); 1 segments
+tri_channel3: n 6  squares 1 (families 0)  S 2.280949568
+rho in [1.354429015, 1.354442559] PROVED
+g_mid in [0.490723577, 0.491214791] PROVED (442 cells, 1 rounds)   g_mid/rho in [0.362307, 0.362673]
+S/g_mid >= 4.643487 PROVED
+ROW	tri_channel3	6	1	2.280949568	1.354429015	1.354442559	0.490723577	0.491214791	4.643487	4.648135
+ROW	tri_channel3_J	tau^2 = 2401/10000 (tau = 0.490000000)	GOOD	rho in [1.354429015, 1.354442559]; all 69 cells closed: every pair closer than tau has a confined arc, S >= tau PROVED (Corollary J1)
+tri_channel6: n 6  squares 1 (families 0)  S 2.280959972
+rho in [1.354429015, 1.354442559] PROVED
+g_mid in [0.490723558, 0.491214773] PROVED (442 cells, 1 rounds)   g_mid/rho in [0.362307, 0.362673]
+S/g_mid >= 4.643508 PROVED
+ROW	tri_channel6	6	1	2.280959972	1.354429015	1.354442559	0.490723558	0.491214773	4.643508	4.648157
+ROW	tri_channel6_J	tau^2 = 2401/10000 (tau = 0.490000000)	GOOD	rho in [1.354429015, 1.354442559]; all 69 cells closed: every pair closer than tau has a confined arc, S >= tau PROVED (Corollary J1)
+ROW	T	tau^2 = 2401/10000 (tau = 0.490000000)	GOOD	rho in [1.354429015, 1.354442559]; all 67 cells closed: every pair closer than tau has a confined arc, S >= tau PROVED (Corollary J1)
+T: n 3  squares 1 (families 0)  S 2.307692308
+rho in [1.354429015, 1.354442559] PROVED
+g_mid in [0.490723405, 0.491214620] PROVED (370 cells, 1 rounds)   g_mid/rho in [0.362307, 0.362673]
+S/g_mid >= 4.697931 PROVED
+ROW	T	3	1	2.307692308	1.354429015	1.354442559	0.490723405	0.491214620	4.697931	4.702633

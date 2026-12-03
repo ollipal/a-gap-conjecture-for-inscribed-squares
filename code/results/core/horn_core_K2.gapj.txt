@@ -1,0 +1,16 @@
+validation: gapj: cases with answers known independently, run before anything else
+validation: gapj 4x4 square (rho 2), tau = 1 (pairs closer than 1 lie on one side or on adjacent sides: two-segment arcs, width < 1): expected GOOD, got GOOD: PASS
+validation: gapj 3-4-5 triangle 0,0;4,0;4,3, tau = 1/2 (convex; pairs closer than 1/2 near a corner: two-segment arcs): expected GOOD, got GOOD: PASS
+validation: NEGATIVE 3-4-5 triangle (rho = 1), tau = 1 > (2/sqrt5) rho: refused: expected OUT, got OUT: PASS
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: gapj: 13 of 13 cases PASS
+ROW	horn_core_K2	tau^2 = 2450 (tau = 49.497474683)	GOOD	rho in [471.774930742, 471.779648491]; all 2307 cells closed: every pair closer than tau has a confined arc, S >= tau PROVED (Corollary J1)
+ROW	horn_core_K2	tau^2 = 3358 (tau = 57.948252778)	BAD	rho in [471.774930742, 471.779648491]; witness edge 0 s = 1, edge 35 t = 13/16: p = (-5.041237113, 168.101123596), q = (-53.033505155, 193.247191011), d^2 = 3500561840697/1192459024 < tau^2, neither arc confined (exact)
+ROW	horn_core_K2	tau^2 = 3365 (tau = 58.008620049)	BAD	rho in [471.774930742, 471.779648491]; witness edge 0 s = 1, edge 35 t = 13/16: p = (-5.041237113, 168.101123596), q = (-53.033505155, 193.247191011), d^2 = 3500561840697/1192459024 < tau^2, neither arc confined (exact)
+ROW	horn_core_K2	tau^2 = 3600 (tau = 60.000000000)	BAD	rho in [471.774930742, 471.779648491]; witness edge 0 s = 1, edge 35 t = 25/32: p = (-5.041237113, 168.101123596), q = (-61.872422680, 185.814606742), d^2 = 16902158126617/4769836096 < tau^2, neither arc confined (exact)
+ROW	horn_core_K2	tau^2 = 4000 (tau = 63.245553203)	BAD	rho in [471.774930742, 471.779648491]; witness edge 0 s = 31/32, edge 35 t = 13/16: p = (-0.466172680, 162.980688202), q = (-53.033505155, 193.247191011), d^2 = 140400531331745/38158688768 < tau^2, neither arc confined (exact)

@@ -1,0 +1,61 @@
+Review of code/rust/src/bin/refined.rs (grid mode; the run behind results/refined/grid_total.txt
+and paper C, sec:gridtest).  Reviewer's independent checker: rust/src/bin/refcheck.rs.
+Verdicts: OK = checked and correct; CONCERN = something to fix or state.
+
+ENUMERATION
+ OK  Redelmeier enumeration of fixed polyominoes, kept if trace() finds one cycle through all
+     boundary unit edges (no hole, no pinch) and the cell set is least among its 8 dihedral
+     images: complete up to translation, rotation and reflection.  Per-n counts of free curves
+     (1, 1, 2, 5, 12, 35, 107, 363, 1248, 4460, 16094, 58937, 217117, 805475, 3001127; total
+     4 104 984) agree with gridall (results/gridall/n01..n15.txt) and with refcheck's independent
+     enumeration (canonical-form growth + flood fill + 2x2 pinch test) for n <= 12
+     (results/verify2/refcheck_enum.txt); free polyomino counts n <= 12 match A000105.
+ CONCERN (notes, not code)  drafts/pending-for-paper.md item 18 says "15 335 987 curves" for
+     n <= 16; 4 104 984 + 11 230 003 = 15 334 987.  Also the refined grid run 1..16 was stopped
+     by signal 15 during n = 16 (grid_run.time): refined has NO n = 16 result; the n = 16 figure
+     belongs to gridall only.
+RHO (rho2)
+ OK  lower end = exact depth^2 at sub-cell corners/centres inside the polyomino; a sub-cell is
+     dropped if all four corners are within the current best of ONE side (distance to a segment
+     is convex, so the whole cell is); upper end (sqrt(depth(centre)) + w)^2 with w >= half
+     diagonal; isqrt_up uses f64 only as a start and corrects exactly.  Integer, scale 2^20.
+G (gmid2)
+ OK  reach over an arc = max over the arc's lattice points and a, b (convexity); doubled
+     coordinates make |2x - (a+b)|^2 and |a-b|^2 both equal to 4 reach^2 terms, integers.
+ OK  admissibility is the CLOSED condition reach >= rho throughout (open disc): witness test
+     r >= 4 rho_hi^2 (valid for every rho in the enclosure); exclusion test < 4 rho_lo^2 (strict).
+ OK  upper end: u starts at 4 rho_hi^2 (G <= 2 rho: a pair at distance exactly 2 rho exists and
+     qualifies since |a - m| = rho); explicit witnesses at s, t in {0, 1/2, 1} of every unit-edge
+     pair and at every cell centre.
+ OK  lower end: FAR (box distance >= u), SHORT (corner-of-box maxima of |2x - M| with M = a+b
+     ranging over an exact rectangle; max of a convex function over a box at a corner), DISC
+     (bilinear in (s,t), so the four corner pairs decide it; then reach = |a-b|/2 and the cell
+     contributes max(box distance, 4 rho_lo^2)), leaves contribute box distance; min with
+     4 rho_lo^2 covers pairs on one unit edge (|a-b| <= 1 <= 2 rho, reach |a-b|/2).
+ OK  "exact (lo = hi)": there is NO finite candidate list in refined: lo = hi simply means the
+     rigorous lower end of the branch and bound met the explicit witness (or 4 rho^2 when rho^2
+     is exact and nothing below qualifies).  This is sound; it does not depend on any claim
+     about where minimisers lie.  When the minimiser has reach exactly rho with rho irrational,
+     the witness test fails and the enclosure stays open (correctly not "exact").
+ CONCERN (wording)  The header comment says "exact (lo = hi)"; the paper says "the two ends of
+     the enclosure coincide" - consistent; no derivation of a candidate list is needed or given.
+ OK  integer ranges: coordinates <= 16 * 2^21 in doubled form, squares < 2^53, i64 safe;
+     verdicts in i128.
+VERDICTS
+ OK  (R) holds iff S^2 >= 2 rho_hi^2 or S^2 >= G_hi^2; fails iff below both lower ends.
+     (W) holds iff 2 S^2 >= G_hi^2 or S^2 >= 2 rho_hi^2 (G <= 2 rho).  (T) holds iff (R) holds
+     or 5 G_hi^2 <= 4 rho_lo^2.  (O) G_lo^2 >= g_hi^2.  Comparisons with sqrt2, 2/sqrt5 by squares.
+S
+ OK (by citation)  S = largest LATTICE square on boundary lattice points; that this is the
+     largest inscribed square rests on the sliding-family lemma in gridall.rs's header (PTO
+     Theorem 2), checked by gridall2 `lemma` on all curves n <= 10 and ~2000 per n for 11..15.
+     refcheck recomputes the lattice maximum independently (agrees on every compared curve) but
+     does not re-prove the lemma.
+ CONCERN (minor)  (Q) only tests lattice cyclic squares (stated in output and paper).
+VALIDATION
+ OK  18 cases incl. negatives; "crosscheck" compares with copies of midattack/gapmid code, so
+     it is NOT independent of gapmid - hence refcheck.
+
+INDEPENDENT CHECK (refcheck; results/verify2/refcheck_*.txt)
+ Compared per curve: rho^2, G^2, g^2 enclosures must intersect, S^2 must be equal; refcheck's
+ own three-state verdicts for (R), (W), (T), (O).  See REPRODUCE.md, section "verify2".

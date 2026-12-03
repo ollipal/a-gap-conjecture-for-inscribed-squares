@@ -1,0 +1,117 @@
+refvscale: referee's exact recheck of moonshot-variable-scale.md; validation first
+validation: ptseg2 (3,4) to (0,0)-(10,0) = 16: PASS
+validation: ptseg2 (-3,4) to (0,0)-(10,0) = 25 (end point): PASS
+validation: ptseg2 (1,1) to (0,0)-(4,3) = 1/25 (oblique): PASS
+validation: segseg2 opposite sides of the unit square = 1: PASS
+validation: segseg2 (0,0)-(1,0) and (3,4)-(3,9) = 20: PASS
+validation: NEGATIVE segseg2 of crossing segments = 0: PASS
+validation: NEGATIVE segseg2 of touching segments (T) = 0: PASS
+validation: width^2 of the 3-4-5 triangle = 144/25: PASS
+validation: width^2 of the 2x2 square with an interior point = 4: PASS
+validation: NEGATIVE width^2 of collinear points = 0: PASS
+validation: pos01 (4,-4,2) > 0: PASS
+validation: NEGATIVE pos01 (4,-4,1) has the zero 1/2: PASS
+validation: NEGATIVE pos01 (1,-3,1): g(1) = -1: PASS
+validation: pos01 concave (-1,1,1/10) > 0: PASS
+validation: NEGATIVE pos01 concave (-1,0,1): g(1) = 0: PASS
+validation: pos01 (1,1,1): stationary point outside: PASS
+validation: pointed: steps (1,0),(0,1) (quarter turn): PASS
+validation: NEGATIVE pointed: steps (1,0),(0,1),(-1,0) (half turn): PASS
+validation: NEGATIVE pointed: steps (1,0),(-2,0): PASS
+validation: three sides of the unit square: d^2 = 1, F^2 = 5/4, E^2 = 2, w^2 = 1: PASS
+validation: NEGATIVE three sides of a square are not fat (equality in all three): PASS
+validation: special trapezoid (13,13,13,3): sides and diagonals (e^2 = 208): PASS
+validation: the arc x1 x2 x3 x4 of that trapezoid IS fat (jt:trap): PASS
+validation: NEGATIVE frontier certificate refuses the family that ends in the fat trapezoid arc: PASS
+validation: frontier certificate accepts a two-side family (monotone): PASS
+validation: simple: the trapezoid polygon: PASS
+validation: NEGATIVE simple: bow-tie 0,0;1,1;1,0;0,1: PASS
+validation: inside: (1,1) in the 2x2 square: PASS
+validation: NEGATIVE inside: (3,1) outside the 2x2 square: PASS
+validation: NEGATIVE inside: (2,1) on the boundary is reported as undecided: PASS
+validation: triangle 13-14-15: 3 squares, all cyclic, no family: PASS
+validation: box classes: inside, frontier, outside, wrong order: PASS
+validation: all PASS
+
+== A. common21b: the polygon and the quoted data
+A1 n = 21, simple (exact, own test): true, positively oriented as stored: true
+A2 |v5 v10|^2 = 40009/250000 (the note: 40009/250000): true
+A3 exact square list: 15 squares, 0 sliding families; cyclic 15, not cyclic 0; corners at a vertex: 0
+A4 S^2 = 3480690298185805256297/8783945709097395380 (= the value in common21b.barrier.txt: true); S = 19.906177 (display)
+
+== B. Theorem B for common21b: tau = 39/10, one box I^L = v4..v7 (sides 4,5,6), I^R = v8..v11 (sides 8,9,10)
+B0 c = (10,10): inside (exact): true; r_c^2 = dist(c, J)^2 = 4913/50 (98.260000 display)
+B0 tau < (2/sqrt5) r_c, i.e. 5 tau^2 < 4 r_c^2: true;  sqrt2 tau < r_c (so min(sqrt2 tau, r_c) = sqrt2 tau): true
+B0 (the author's choice c = c0) min y over J = -71/10 and rho^2 >= r_c^2 > (71/10 + 1/9)^2: true; so every incentre has y > 1/9
+B1 H = v4..v11 lies in y <= 1/9 (= 1/9), c has y = 10: H is an h_c-set: true
+B2 frontier p = v4, q on side 8: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 170.4668 (display)
+B2 frontier p = v4, q on side 9: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 90.2716 (display)
+B2 frontier p = v4, q on side 10: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 90.2716 (display)
+B2 frontier p = v7, q on side 8: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 37.1281 (display)
+B2 frontier p = v7, q on side 9: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 44.9245 (display)
+B2 frontier p = v7, q on side 10: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 44.9245 (display)
+B2 frontier q = v8, p on side 4: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 66.7949 (display)
+B2 frontier q = v8, p on side 5: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 66.7949 (display)
+B2 frontier q = v8, p on side 6: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 37.2200 (display)
+B2 frontier q = v11, p on side 4: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 121.0289 (display)
+B2 frontier q = v11, p on side 5: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 121.0289 (display)
+B2 frontier q = v11, p on side 6: certificate (whole family, exact): NOT FAT; 257 exact samples: 0 fat; least 2 d^2 - E^2 on the samples 172.2500 (display)
+B2 all 12 frontier families certified not fat: true   (BoxS::frontier_ok: true)
+B3 pairs of sides without a common vertex at distance < 1/2 (exact):
+   (4,9) distance 0.400045 (display)
+   (4,10) distance 0.400045 (display)
+   (5,9) distance 0.400045 (display)
+   (5,10) distance 0.400045 (display)
+   total 4
+B3 pairs of sides without a common vertex at distance < 39/10 (exact):
+   (4,6) distance 1.002444 (display): arc along the sides i..j is monotone in a direction: width <= |p - q| < tau
+   (4,9) distance 0.400045 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (4,10) distance 0.400045 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (5,9) distance 0.400045 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (5,10) distance 0.400045 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (6,9) distance 2.679421 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (6,10) distance 2.679421 (display): every pair closer than tau is a pair of the open box (the end points of I^L, I^R on these sides are at distance >= tau from the other side)
+   (8,10) distance 1.009728 (display): arc along the sides i..j is monotone in a direction: width <= |p - q| < tau
+   (17,19) distance 0.997204 (display): arc along the sides i..j is monotone in a direction: width <= |p - q| < tau
+   (17,20) distance 1.004988 (display): arc along the sides i..j is monotone in a direction: width <= |p - q| < tau
+   (18,20) distance 1.004988 (display): arc along the sides i..j is monotone in a direction: width <= |p - q| < tau
+   total 11
+B3 the list at 39/10 equals the author's list of 11 pairs: true
+B3 (pairs on one side: width 0; on two sides with a common vertex: width <= |p - q|, jt:width(4)) holds: true
+B  RESULT: hypotheses (B1), (B2), (B3) of Theorem B at tau = 39/10 with c = (10,10): ALL VERIFIED (exact)
+
+== C. the exact squares of common21b against W = W_a(39/10) u Om   (a test of the theorem, not a proof)
+C  square  0: side 19.906177 (display), sides of the polygon [0, 4, 12, 16], corner at a vertex false: no marking in W
+C  square  1: side 19.861860 (display), sides of the polygon [0, 16, 17, 20], corner at a vertex false: no marking in W
+C  square  2: side 19.861805 (display), sides of the polygon [0, 0, 16, 17], corner at a vertex false: no marking in W
+C  square  3: side 19.798242 (display), sides of the polygon [4, 11, 11, 12], corner at a vertex false: no marking in W
+C  square  4: side 19.798238 (display), sides of the polygon [4, 10, 11, 12], corner at a vertex false: no marking in W
+C  square  5: side 19.794525 (display), sides of the polygon [4, 11, 12, 12], corner at a vertex false: no marking in W
+C  square  6: side 17.712522 (display), sides of the polygon [2, 6, 11, 12], corner at a vertex false: no marking in W
+C  square  7: side 15.409564 (display), sides of the polygon [6, 11, 12, 14], corner at a vertex false: no marking in W
+C  square  8: side 15.097468 (display), sides of the polygon [5, 11, 12, 14], corner at a vertex false: no marking in W
+C  square  9: side 14.724344 (display), sides of the polygon [2, 9, 11, 12], corner at a vertex false: no marking in W
+C  square 10: side 14.475522 (display), sides of the polygon [0, 14, 16, 20], corner at a vertex false: no marking in W
+C  square 11: side 12.193249 (display), sides of the polygon [0, 4, 13, 15], corner at a vertex false: no marking in W
+C  square 12: side 6.085273 (display), sides of the polygon [4, 6, 8, 10], corner at a vertex false: a marking IN W [marking 1: W_a false dW_a false Om true dOm false]
+C  square 13: side 5.289579 (display), sides of the polygon [6, 7, 8, 9], corner at a vertex false: a marking IN W [marking 1: W_a false dW_a false Om true dOm false]
+C  square 14: side 3.966543 (display), sides of the polygon [2, 3, 14, 14], corner at a vertex false: no marking in W
+C  RESULT: cyclic squares 15; with a marking in W: 2 (even: true); on the boundary only: 0; with no marking in W: 13 (odd: true)
+C  least side^2 among the squares with no marking in W: 123370290233070018112/7841267846701359845 ; >= (39/10)^2: true ; side 3.966543 (display)
+
+== D. attack on the box theorem: for every box of whole sides whose frontier is certified not fat,
+   the region W = Om alone satisfies (S1), (S2), (c) of el:PW, so by el:PWodd the number of cyclic squares
+   with a marking in Om must be EVEN when the polygon is in general position and no marking is on the frontier.
+   An odd count would refute el:PW, or Theorem B, or the square list.  (General position is quoted from summary.txt.)
+D  common21b: n = 21, squares 15 (cyclic 15, not cyclic 0); boxes 28350, frontier certified not fat 4958, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 4880, 1 in 0, 2 in 78, 3 in 0, 4 in 0, more in 0; boxes with a square inside 78; ODD COUNTS: 0; example with most squares: BoxS { h0: 0, a: 0, b: 0, len: 11, equal: true } (2 squares)
+D  common21: n = 21, squares 15 (cyclic 15, not cyclic 0); boxes 28350, frontier certified not fat 6412, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 6328, 1 in 0, 2 in 84, 3 in 0, 4 in 0, more in 0; boxes with a square inside 84; ODD COUNTS: 0; example with most squares: BoxS { h0: 0, a: 0, b: 0, len: 11, equal: true } (2 squares)
+D  spike_dumbbell: n = 15, squares 9 (cyclic 9, not cyclic 0); boxes 7035, frontier certified not fat 1622, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 1622, 1 in 0, 2 in 0, 3 in 0, 4 in 0, more in 0; boxes with a square inside 0; ODD COUNTS: 0
+D  m4pos12: n = 12, squares 11 (cyclic 11, not cyclic 0); boxes 2772, frontier certified not fat 374, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 358, 1 in 0, 2 in 16, 3 in 0, 4 in 0, more in 0; boxes with a square inside 16; ODD COUNTS: 0; example with most squares: BoxS { h0: 5, a: 0, b: 0, len: 6, equal: true } (2 squares)
+D  P100: n = 13, squares 1 (cyclic 1, not cyclic 0); boxes 3874, frontier certified not fat 496, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 496, 1 in 0, 2 in 0, 3 in 0, 4 in 0, more in 0; boxes with a square inside 0; ODD COUNTS: 0
+D  H100: n = 16, squares 9 (cyclic 9, not cyclic 0); boxes 9200, frontier certified not fat 637, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 610, 1 in 0, 2 in 26, 3 in 0, 4 in 0, more in 1; boxes with a square inside 27; ODD COUNTS: 0; example with most squares: BoxS { h0: 14, a: 0, b: 0, len: 11, equal: true } (6 squares)
+D  doorway_rec_push_fwd_s3_round6: n = 39, squares 29 (cyclic 21, not cyclic 8); boxes 357903, frontier certified not fat 93251, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 90399, 1 in 0, 2 in 0, 3 in 0, 4 in 837, more in 2015; boxes with a square inside 2852; ODD COUNTS: 0; example with most squares: BoxS { h0: 24, a: 0, b: 0, len: 23, equal: true } (16 squares)
+D  gon41: n = 41, squares 7 (cyclic 3, not cyclic 4); boxes 438700, frontier certified not fat 75255, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 74966, 1 in 0, 2 in 289, 3 in 0, 4 in 0, more in 0; boxes with a square inside 289; ODD COUNTS: 0; example with most squares: BoxS { h0: 0, a: 5, b: 6, len: 8, equal: false } (2 squares)
+D  arm_family_G100: n = 16, squares 5 (cyclic 5, not cyclic 0); boxes 9200, frontier certified not fat 935, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 899, 1 in 0, 2 in 33, 3 in 0, 4 in 3, more in 0; boxes with a square inside 36; ODD COUNTS: 0; example with most squares: BoxS { h0: 0, a: 0, b: 0, len: 9, equal: true } (4 squares)
+D  best_gap_40: n = 40, squares 3 (cyclic 3, not cyclic 0); boxes 396760, frontier certified not fat 59229, of these with a marking on the frontier 0 (skipped); squares inside: 0 in 59229, 1 in 0, 2 in 0, 3 in 0, 4 in 0, more in 0; boxes with a square inside 0; ODD COUNTS: 0
+
+refvscale: done

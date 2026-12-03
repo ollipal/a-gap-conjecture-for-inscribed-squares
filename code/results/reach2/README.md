@@ -1,7 +1,7 @@
 # The reach-2rho question (T2): results
 
 Question: does every simple polygon have an inscribed square two corners of which (any two)
-have reach >= 2 rho, i.e. is tau >= 2?  **No.**  See `drafts/reach2.md` in the notes repository.
+have reach >= 2 rho, i.e. is tau >= 2?  **No.**  See `drafts/reach2.md` (the author's working notes, not part of this repository).
 
 - `counterexample_69.poly`: 69-gon, 29 inscribed squares (exact program, no sliding family),
   inradius proved in [16.373099552, 16.373263283] (`best.gapx`), largest reach over all pairs of

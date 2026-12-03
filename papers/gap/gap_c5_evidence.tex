@@ -1,0 +1,292 @@
+% gap_c5_evidence.tex -- paper C, Section 5: evidence.
+\section{Evidence}\label{sec:evidence}
+
+This section reports the attempts to refute Conjecture~\ref{conj:mid}.
+Every number in a table of this section is exact or a certified enclosure,
+obtained by the programs \file{gapmid} or \file{midattack}
+(Appendix~\ref{sec:comp}); numbers that are only floating point are marked
+where they stand. The searches were made with the objective $S/\gm$, before
+the bound of the conjecture was put in the form
+$M=\min(\sqrt2\,\rho,\gm)$. For a polygon with $\gm\le\sqrt2\,\rho$ the two
+ratios $S/\gm$ and $S/M$ are the same, and for $\gm>\sqrt2\,\rho$ we have
+$S/M=S/(\sqrt2\,\rho)$; the tables give $S/M$ in a separate column,
+recomputed for every certified row from the certified enclosures of $S$,
+$\rho$ and $\gm$ with outward rounding (Appendix~\ref{sec:comp}). The
+summary: every certified polygon has $S/M\ge1$. For $S/\gm$ nothing was
+found below $1/\sqrt2=0.707106\ldots$, certified or in floating point; the
+polygons that come close to it are close to a circle, and there
+$S/M=S/(\sqrt2\,\rho)$ is just above $1$; polygons with narrow midpoint
+necks stay at $S/\gm\ge1$, and some come within $0.002$ per cent of $1$. The descents
+examined more than $840\,000$ polygons in all.
+
+\subsection{The descent}
+
+The program \file{midsearch} changes the vertices of a polygon at random and
+keeps a change when it lowers an objective evaluated in floating point; that
+a candidate is a simple polygon is decided exactly, on the rational vertices
+that are written out. Three objectives were used: the ratio $S/\gm$; the
+ratio $S/\rho$ with a penalty when $\gm<1.99\,\rho$, aimed at the case
+$\gm=2\rho$ of Theorem~\ref{c:M}(1); and the ratio of $\gm$ to the endpoint gap $\gE$
+(Appendix~\ref{sec:earlier}). The starts were regular polygons, polygons
+inscribed in ellipses, superellipses and Reuleaux polygons, random polygons,
+stars, combs, gears, spirals, polygons shaped like the letters C, L, T, U and
+like a plus sign, dumbbells, discs with a notch, polygons with an arm, the
+hub polygons $H(300)$ and $P(300)$, and polygons from the searches against
+the earlier form (among them the $41$-gon of
+Proposition~\ref{prop:constant} and the $26$-gon of
+Appendix~\ref{sec:earlier}). The logs of the finished runs
+(\file{results/midsearch/run1/log.txt}, \file{run2/log.txt},
+\file{round2/log.txt}, \file{round2/log_gg.txt}) record $268$ descents and
+$841\,691$ evaluated polygons.
+
+What the logs show (floating point, unconfirmed): the lowest final value of
+$S/\gm$ over all descents is $0.707108$; the descents from the $41$-gon, the
+$26$-gon, the dumbbells and the polygons with an arm end at values between
+$1.0000$ and $1.03$; those from $H(300)$ and $P(300)$ end at $1.41$ or above.
+The descents on $S/\rho$ with the penalty end at $1.414217$ or above.
+The lowest candidates were then certified; Table~\ref{tab:midcert} lists
+them.\footnote{The ratio lines printed by \file{gapmid} are rounded to
+nearest, and those printed by \file{midattack} are truncated; in several
+rows they are not enclosures in the last digit (for example
+\file{cert/run2_ngon12_2.txt} prints ``$S/\gm\ge0.708136$ PROVED'', while
+the certified enclosures give $S/\gm\ge0.7081357\ldots$ only). The ratio
+columns of Tables~\ref{tab:midcert} and~\ref{tab:midattack}, and every ratio
+quoted in this paper from these programs, are recomputed from the certified
+enclosures of $S$, $\rho$ and $\gm$ with outward rounding, and may differ
+from the printed ratio lines in the last digit.}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}rllll@{}}
+\toprule
+Polygon (file) & sides & $S$ & $\gm/\rho\in$ & $S/\gm\in$ & $S/M\in$\\
+\midrule
+\file{cert/run2_sup3_2.txt} & 32 & $1.392337256$ & $[1.999335,\,1.999438]$ & $[0.707307,\,0.707343]$ & $[1.000001,\,1.000003]$\\
+\file{cert/run2_ell1.3_2.txt} & 32 & $1.514292789$ & $[1.998557,\,1.998660]$ & $[0.707622,\,0.707658]$ & $[1.000056,\,1.000058]$\\
+\file{round2/cert/ratio_L_0_1.5_2.gapmid.txt} & 30 & $1.387982246$ & $[1.998730,\,1.998833]$ & $[0.707869,\,0.707906]$ & $[1.000493,\,1.000495]$\\
+\file{round2/cert/srho_best_sup3_3.gapmid.txt} & 34 & $1.392337092$ & $[1.997554,\,1.997657]$ & $[0.707937,\,0.707974]$ & $[1.000001,\,1.000003]$\\
+\file{round2/cert/ratio_ngon8_2.gapmid.txt} & 26 & $1.306228057$ & $[1.997802,\,1.997905]$ & $[0.707966,\,0.708003]$ & $[1.000166,\,1.000168]$\\
+\file{cert/run2_ngon12_2.txt} & 12 & $1.348355304$ & $[1.997048,\,1.997151]$ & $[0.708135,\,0.708172]$ & $[1.000027,\,1.000029]$\\
+\file{cert/ngon8_2.txt} & 8 & $1.304785275$ & $[1.992729,\,1.994745]$ & $[0.708986,\,0.709697]$ & $[1.000014,\,1.000025]$\\
+\file{round2/cert/srho_ngon20_3.gapmid.txt} & 31 & $1.394561708$ & $[1.993734,\,1.993837]$ & $[0.709431,\,0.709468]$ & $[1.000194,\,1.000196]$\\
+\file{round2/cert/srho_notch_30_0.1_3.gapmid.txt} & 25 & $1.323244380$ & $[1.990200,\,1.990302]$ & $[0.711553,\,0.711589]$ & $[1.001407,\,1.001409]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified values for the lowest candidates of the descent
+(program \file{gapmid}; the files are in \file{results/midsearch/}). In every
+row the list of inscribed squares is complete, with exactly one square, and
+there is no one-parameter family of squares, so $S$ is exact (shown to nine
+decimals); the columns $\gm/\rho$ and $S/\gm$ are computed by the program
+\file{refratio} from the certified enclosures of $\rho$ and $\gm$ printed by
+\file{gapmid} and from $S$, with outward rounding (Appendix~\ref{sec:comp}). All nine polygons have $\gm>1.99\,\rho$, so
+$M=\min(\sqrt2\,\rho,\gm)=\sqrt2\,\rho$ for them; the last column is
+$S/(\sqrt2\,\rho)$, computed from $S$ and the printed enclosure of $\rho$
+and rounded outwards.}\label{tab:midcert}
+\end{table}
+
+For two further candidates the enclosure of $\gm$ was not obtained: the
+program stopped on a pair whose midpoint reach equals $\rho$ within the
+enclosure of $\rho$, and reported the polygon as undecided
+(\file{cert/run2_ngon8_1.txt}, \file{round2/cert/srho_L_0_1.5_3.gapmid.txt};
+the files \file{round2/cert/ratio_best_sup3_1.gapmid.txt} and
+\file{ratio_ngon60_2.gapmid.txt} are empty, the runs having been stopped).
+Nothing is claimed for these.
+
+The first and the fourth row have the lowest certified values of
+$S/(\sqrt2\,\rho)$ among the polygons with $\gm>1.99\,\rho$ that we
+examined; for the fourth, $\gm\ge1.997554\,\rho$ and
+$S/\rho\in[1.4142151,\,1.4142166]$, just above
+$\sqrt2=1.4142135\ldots$ All nine rows are in the range of
+Theorem~\ref{c:M}(1), which gives $S\ge\sqrt2\,\rho$ for them; so in this
+table the last column tests the theorem and the programs against each other,
+and not the conjecture.
+
+\subsection{Designed attacks}
+
+The program \file{midattack} evaluates families of polygons built to
+separate $\gm$ from the squares, and encloses $S$, $\rho$, $\gm$ and the
+endpoint gap $\gE$ for the members that a floating-point scan proposes.
+Table~\ref{tab:midattack} lists the certified values.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}rrllll@{}}
+\toprule
+Construction (name in the result file) & sides & sq. & $S/\rho\ge$ & $\gm/\rho\in$ & $S/\gm\in$ & $S/M\in$\\
+\midrule
+descent from $H(30)$ (\file{paloviita_H30_t5}) & 20 & 1 & $1.4168$ & $[1.9745,\,1.9766]$ & $[0.716831,\,0.717550]$ & $[1.0018,\,1.0019]$\\
+search from random polygons (\file{search_A1}) & 11 & 1 & $1.4184$ & $[1.9736,\,1.9757]$ & $[0.717973,\,0.718692]$ & $[1.0029,\,1.0030]$\\
+the same (\file{search_A3}) & 14 & 1 & $1.4212$ & $[1.9674,\,1.9694]$ & $[0.721697,\,0.722421]$ & $[1.0050,\,1.0051]$\\
+the same (\file{search_A2}) & 14 & 1 & $1.4304$ & $[1.9767,\,1.9788]$ & $[0.722899,\,0.723623]$ & $[1.0114,\,1.0115]$\\
+the same (\file{search_A4}) & 14 & 1 & $1.4206$ & $[1.9574,\,1.9595]$ & $[0.725056,\,0.725782]$ & $[1.0045,\,1.0046]$\\
+near-circle with a slit of length $100$ (\file{slit_k1_L100})$^{\dagger}$ & 67 & 17 & $1.4915$ & $[1.8074,\,1.8093]$ & $\ge0.824391$ & $\ge1.0546$\\
+descent from an arm polygon $G(300)$ (\file{arm_family_G300_t2}) & 20 & 3 & $1.8035$ & $[1.7776,\,1.7795]$ & $[1.013570,\,1.014586]$ & $[1.2753,\,1.2754]$\\
+near-circle with a slit of length $600$ (\file{slit_k1_L600})$^{\dagger}$ & 67 & 17 & $2.0234$ & $[1.2452,\,1.2465]$ & $\ge1.623326$ & $\ge1.6233$\\
+$P(100)$ with rooms shrunk (\file{lobes_s_20}) & 13 & 11 & $1.6070$ & $[0.8995,\,0.9005]$ & $[1.784715,\,1.786502]$ & $[1.7847,\,1.7866]$\\
+descent from $H(100)$ (\file{paloviita_H100_t3}) & 24 & 7 & $0.1624$ & $[0.0898,\,0.0900]$ & $[1.806549,\,1.808359]$ & $[1.8065,\,1.8084]$\\
+descent from $H(1000)$ (\file{paloviita_H1000_t13}) & 24 & 7 & $0.0131$ & $[0.0056,\,0.0057]$ & $[2.319743,\,2.322066]$ & $[2.3197,\,2.3221]$\\
+$P(100)$ with rooms shrunk (\file{lobes_s_25}) & 13 & 11 & $1.5348$ & $[0.4949,\,0.4955]$ & $[3.098201,\,3.101303]$ & $[3.0982,\,3.1014]$\\
+$P(100)$ (\file{lobes_s_100}) & 13 & 1 & $0.1045$ & $[0.0041,\,0.0042]$ & $[25.306751,\,25.332084]$ & $[25.306,\,25.333]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified values for the designed attacks (program
+\file{midattack}; result files \file{results/midattack/out_lobes.txt},
+\file{out_search.txt}, \file{round2/out_desc.txt} and
+\file{round2/out_slit.txt}), in increasing order of $S/\gm$; ``sq.'' is the
+number of inscribed squares. All columns,
+$S/\rho$, $\gm/\rho$, $S/\gm$ and $S/M$, with $M=\min(\sqrt2\,\rho,\gm)$, are
+computed by the program \file{refratio} from the printed enclosures of
+$\rho$ and $\gm$ and from $S$, printed to nine decimals and taken with an
+error of at most $10^{-9}$, and rounded outwards (Appendix~\ref{sec:comp}). $^{\dagger}$These polygons have one-parameter families of inscribed
+squares, so $S$ and the ratios with $S$ are lower bounds only. Six further
+polygons of these files have $S/\gm>26$ and are not listed, and two are
+undecided there.}\label{tab:midattack}
+\end{table}
+
+What the constructions show.
+\begin{itemize}
+\item \emph{Lobes.} In $P(100)$ one or more of the three rooms were shrunk, to see whether $\gm$ can be made large while the squares stay at
+the size of the hub. When the rooms shrink to the size of the hub, $\gm$
+does become larger than the endpoint gap $\gE$ by a factor of more than two
+(in \file{lobes_s_25}, $\gE\le71.88$ and $\gm\ge148.09$), but the squares grow
+to the scale of $\rho$ at the same time, and $S/\gm\ge1.78$.
+\item \emph{Descents from the hub and arm polygons}, with the exact
+constraint that the polygon stays simple. In the two certified
+end points whose squares are still of the size of the hub, $S/\gm\ge1.80$
+and $S/\gm\ge2.31$. The end point with the lowest value,
+$S/\gm\ge0.716831$, has no midpoint neck to speak of ($\gm\ge1.9745\,\rho$) and
+$S\ge1.4168\,\rho$, so that $S/M\ge1.0018$; the end point of the descent
+from the arm polygon $G(300)$ has $S\ge1.80\,\rho$ and $S/\gm\ge1.0135$.
+\item \emph{Slits.} A slit of length $L$ cut into a polygon close to a circle
+of radius $1000$ lowers $\rho$ and keeps the squares of the circle, of side
+about $1414.87$: $S/\gm\ge0.824$ for $L=100$ and $S/\gm\ge1.623$ for $L=600$.
+\end{itemize}
+For the arm polygons $G(m)$ of Devigili, which refute the bottleneck
+conjecture \cite{devigili}, the midpoint gap is enclosed for two members:
+$\gm(G(1000))\in[10.3739,\,10.3844]$ with $S/\gm\ge6.6415$, and
+$\gm(G(100))\in[6.4923,\,6.5250]$ with $S/\gm\ge10.574$ (program
+\file{gapmid}; result files \file{results/verify/gapmid_arm_family_G1000.txt}
+and \file{gapmid_arm_family_G100_eps200.txt}).
+
+\subsection{The term \texorpdfstring{$\gm$}{g}: polygons with a midpoint neck}
+
+In the range $\gm\le\sqrt2\,\rho$ the bound of the conjecture is $\gm$. The
+descents on $S/\gm$ that started from polygons with a midpoint neck (the
+$41$-gon, the $26$-gon, dumbbells, polygons with an arm) stopped at values
+between $1.0000$ and $1.03$ (floating point, unconfirmed; see above). The
+certified values closest to $1$ are those of
+Proposition~\ref{mid:sharp2}: the integer $41$-gon, with
+$\gm/\rho\in[0.763788,\,0.763804]$ and $S/\gm\in[1,\,1.00002)$, which is in
+the range $\gm\le\frac2{\sqrt5}\rho$ not covered by
+Theorem~\ref{c:M}\textup{(1)}; and four polygons with
+$\frac2{\sqrt5}\rho<\gm<\sqrt2\,\rho$, where the conjecture is proved, with $S/\gm$
+between $1.000448$ and $1.002011$. Further certified polygons in the range
+$\gm<\sqrt2\,\rho$ are the rows of Table~\ref{tab:midattack} from
+\file{slit_k1_L600} on, the two members of the family $G(m)$ above, the hub
+polygons $H(1000)$ and $P(1000)$ (Section~\ref{sec:hubs}) and the $26$-gon of
+Appendix~\ref{sec:earlier} ($\gm/\rho\in[1.032837,\,1.033882]$,
+$S/\gm\in[1.050680,\,1.051733]$). Of these, the ones with
+$\gm\le\frac2{\sqrt5}\rho$, the range not covered by
+Theorem~\ref{c:M}\textup{(1)}, are the $41$-gon, $G(100)$,
+$G(1000)$, $H(1000)$, $P(1000)$ and the last four rows of
+Table~\ref{tab:midattack}; among them only the
+$41$-gon has $S/\gm$ below $1.8$.
+
+\subsection{An exhaustive test on grid curves}\label{sec:gridtest}
+
+The program \file{refined} (computer-assisted; result file
+\file{results/refined/grid_total.txt}, and \file{grid_n01.txt} to
+\file{grid_n15.txt} in the same directory for each number of cells) tests
+four statements on every grid curve with at most $15$ cells, that is, on
+the boundary of every polyomino without holes whose boundary is a simple
+curve, counted up to rotation and reflection: $4\,104\,984$ curves,
+enumerated by Redelmeier's algorithm as in
+Proposition~\ref{grid:small}. The statements are
+Conjecture~\ref{conj:mid}, $S\ge\min(\sqrt2\,\rho,\gm)$; the weaker
+$S\ge\gm/\sqrt2$ of Proposition~\ref{mid:cons}; Theorem~\ref{c:M}(1), that
+$S\ge\min(\sqrt2\,\rho,\gm)$ when $\gm>\frac2{\sqrt5}\rho$; and
+$\gm\ge \gE$ \cite[Lemma~\extB{mid:ge}]{pB}. Each of the four holds on every
+one of the $4\,104\,984$ curves, and no comparison is undecided. Of these
+curves, $101\,691$ have $\gm\le\frac2{\sqrt5}\rho$, the range that
+Theorem~\ref{c:M}\textup{(1)} does not cover (which of them have a marginal
+pair was not computed); on them the smallest lower end of $S/\gm$ is
+$1.920146$. Over all curves the smallest lower end of $S/M$, with
+$M=\min(\sqrt2\,\rho,\gm)$, is $1.131370$ (a curve of $14$ cells with
+$S=2$, $\rho=\frac54$ and $\gm=2$), and the smallest lower end of $S/\gm$
+is $1$, for the boundary of a single cell, where $S=\gm=1$; so
+$S\ge\gm$ on every curve of the test.
+
+The arithmetic is integer. The vertices are lattice points; $\rho^2$ and
+$\gE^2$ are enclosed between rational numbers as in
+Proposition~\ref{grid:small}; $\gm^2$ is enclosed by a branch and bound in
+integer arithmetic of the kind described in Appendix~\ref{sec:comp}: the
+upper end is $4\rho_+^2$ or the squared distance of an explicit pair whose
+midpoint reach is compared exactly with $\rho_+$, and the lower end comes
+from a covering of the pairs by cells. For $4\,100\,253$ curves the two
+ends of the enclosure of $\gm$ coincide; no curve exhausted the budget of
+cells. $S$ is the side of the largest square with its corners at lattice
+points of the curve, which is the largest inscribed square by
+\cite[Theorem~2]{pto}; so the one-parameter families of inscribed squares
+that grid curves have do not affect $S$. The program also looked, on each
+curve, for a cyclic square with its corners at lattice points that is
+m-large at $\rho$ in the sense of Problem~\ref{open:mlarge}, and found one
+on every curve; squares of a one-parameter family other than lattice
+squares were not examined for this.
+
+Before its results the program prints a validation block of $18$ cases with
+answers known independently, among them a polygon that is not simple and
+must be refused, an invented row on which the statements must fail, and an
+enclosure of $\gm$ that must exclude two wrong values; all pass
+(\file{results/refined/validation_grid.txt}). Its integer routines were
+compared with the rational routines of \file{gapmid}, of the enclosure of
+$\rho$ and of the exact enumeration of squares on $262$ grid curves with
+$4$ to $12$ cells, with no disagreement
+(\file{results/refined/crosscheck.txt}). The curves with $16$ cells were not
+completed. 
+
+The same program was run on the polygon files of the repository
+(\file{results/refined/library.txt}; $5352$ files, of which $395$ repeat
+another file, $440$ have more than $40$ vertices and were not evaluated, one
+is not simple, and for five the enclosure of $\gm$ was not obtained), with
+rational enclosures in place of integer ones. For each of the remaining
+$4511$ polygons, among them $3522$ with $\gm\le\frac2{\sqrt5}\rho$ and $985$ with $\gm>\frac2{\sqrt5}\rho$ (for four the comparison is undecided): the weaker
+bound $S\ge\gm/\sqrt2$ holds; Conjecture~\ref{conj:mid} holds for $4503$ and
+was undecided for eight in the first run, all with $S$ within $10^{-5}$ of
+$\sqrt2\,\rho$, and holds for these eight as well with a finer enclosure of
+the inradius (\file{results/refined/library_R_undecided_tight.txt}); and
+there is a cyclic inscribed square that is m-large at $\rho$. For $91$ of
+them the list of squares contains one-parameter families, so that $S$ is
+bounded from below only, which is the safe direction. The comparison
+$\gm\ge \gE$, a theorem, is confirmed by the enclosures for $3159$ polygons and
+undecided for $1352$, nearly all of them polygons in which the two gaps are
+attained by the same pair and enclosures cannot separate them; it fails for
+none. Among the polygons with $\gm\le\frac2{\sqrt5}\rho$ the smallest proved
+lower bound for $S/\gm$ is $1.00139$ (the $40$-gon
+\file{results/gap/best_gap_40.poly}, $\gm/\rho\approx0.79$).
+
+\subsection{The midpoint gap and the endpoint gap}
+
+For eighteen polygons \file{midattack} enclosed both quantities: the
+enclosures give $\gm\ge \gE$ for twelve of them and overlap for six; in no
+case do they give $\gm<\gE$. The descents on $\gm/\gE$ of \file{midsearch} stop
+at $1.0000$ (floating point, unconfirmed; \file{round2/log_gg.txt}), and for
+two of their end points the two programs \file{gapmid} and \file{gapx} give
+the same enclosure for $\gm$ and for $\gE$
+(\file{round2/cert/gg_dumbbell_0_1.9_4.gapmid.txt} and \file{.gapx.txt};
+the same for \file{gg_random_6_2_4}). For three polygons the comparison is
+undecided, one of the two enclosures not having been obtained
+(\file{search_B4} and \file{search_B4gon} in \file{round2/out_b4.txt},
+\file{paloviita_H30_t5} in \file{round2/out_desc.txt}).
+That $\gm\ge \gE$ holds for every Jordan curve is now a theorem
+(\cite[Lemma~\extB{mid:ge}]{pB}; \eqref{mid:geq}); these computations were
+made before it was proved, and agree with it.
+
+\subsection{What the evidence does not cover}
+
+The polygons examined have at most $67$ sides, and the descents at most a few
+dozen. The descent finds polygons by small changes from its starts, and a
+counterexample that is far from all the starts would not be found. The descents minimised $S/\gm$ and not $S/M$; in the range
+$\sqrt2\,\rho<\gm<1.99\,\rho$, where the two differ and no penalty was
+applied, the ratio $S/M$ was not an objective, but this range is covered by
+Theorem~\ref{c:M}. The
+exhaustive test of Section~\ref{sec:gridtest} covers the grid curves with at
+most $15$ cells, all of which have $S\ge\gm$; these curves are small, and
+their squares and gaps are of the size of a few cells.

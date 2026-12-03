@@ -1,0 +1,1144 @@
+% Paper E: Inscribed rectangles in curves of finite 2-variation.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\hypersetup{pdftitle={Inscribed rectangles in curves of finite 2-variation},pdfauthor={Olli Paloviita}}
+\title{Inscribed rectangles in curves of finite $2$-variation}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784981}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mesh}{\operatorname{mesh}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Jordan curve has finite $p$-variation if the sums of the $p$-th powers of
+the steps between consecutive points, over all finite sequences of points in
+order along the curve, are bounded. Asano and Ike call an arc Liouville
+regular if smooth arcs converging uniformly to it can be chosen so that the
+integrals of $y\,dx$, with $x$ and $y$ the coordinates, along their initial pieces also converge uniformly, and
+they proved that a Liouville regular Jordan curve inscribes a rectangle of
+every shape; they, and independently Li and Pan, showed that this holds for
+Jordan curves of finite $p$-variation for some $p<2$. We prove that a Jordan
+arc of finite $2$-variation is Liouville regular, and more generally one
+whose two coordinates have finite $p$- and $q$-variation with $1/p+1/q=1$.
+Given the theorem of Asano and Ike, every Jordan curve of finite
+$2$-variation, in particular every Jordan curve with a H\"older-$1/2$
+parametrisation, inscribes a rectangle of every shape, and so a square. The
+new step is an elementary inequality for embedded polygonal arcs, which fails
+for paths that cross themselves. The exponent $2$ is sharp for Liouville
+regularity: for every larger exponent some spiral of finite variation of that
+exponent is not Liouville regular; whether such curves inscribe squares is
+open.
+
+A second criterion uses winding instead of variation: a Jordan arc whose
+sub-arcs wind a bounded number of times around every point is Liouville
+regular; so a non-regular arc of zero area has sub-arcs of diameter tending
+to zero that wind around nearby points a number of times at least of the
+order of the inverse square of their diameter. Among further criteria,
+self-similar Jordan arcs of similarity dimension at most $2$ are Liouville
+regular, and an arc made of small piecewise smooth arcs strung along a line,
+each in the disc on one gap of a nowhere dense set, is Liouville regular
+exactly when the largest deviations of their area integrals from those of
+their chords tend to zero.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\section{Introduction}\label{nv:intro}
+
+A Jordan curve in the plane \emph{inscribes} a rectangle $R$ if four points of
+the curve are the vertices of a rectangle similar to $R$. Whether every Jordan
+curve inscribes a square (Toeplitz \cite{toeplitz}) is open; see
+\cite{matschke-survey} for a survey. Greene and Lobb proved that every smooth
+Jordan curve inscribes every rectangle \cite{gl-rect}.
+
+\emph{Known before.} Asano and Ike \cite{ai-rect} introduced a class of Jordan
+curves, called \emph{Liouville regular} in \cite{ai-liouville}
+(Definition~\ref{nv:def-reg} below), and proved that every Liouville regular
+Jordan curve inscribes a rectangle of every similarity class
+\cite[Theorem~1.3]{ai-rect}; rectifiable curves belong to the class. In
+\cite[Theorem~1.6]{ai-liouville} they gave a variation criterion: a Jordan
+curve that is a cyclic concatenation of finitely many arcs whose coordinates
+$x$ and $\xi$ (we write $(x,\xi)$ for the coordinates of the plane, as in
+\cite{ai-liouville}; the abstract writes $y$ for $\xi$) have finite $q$- and $p$-variation with
+\[
+\frac1p+\frac1q>1
+\]
+is Liouville regular; in particular a Jordan curve of finite $p$-variation for
+some $p<2$ is. Li and Pan \cite[Theorem~1.1 and Corollary~4.3]{li-pan} proved
+that a Jordan curve with a parametrisation of finite $p$-variation for some
+$1\le p<2$ inscribes a rectangle of every similarity class, and that the same
+holds for an $\alpha$-H\"older Jordan parametrisation with $1/2<\alpha\le1$.
+Both proofs use Young integration, which needs the strict inequality; the
+constant of the Young--Lo\`eve estimate, as stated in
+\cite[Section~3.1]{ai-liouville}, tends to infinity as $1/p+1/q\to1$. For
+general paths this is not a weakness of the method: Yang
+\cite[Example~38]{yang-area} gives a path of vanishing $2$-variation along
+which the Riemann sums of the area converge to any prescribed value in
+$[-\infty,\infty]$ along suitable partitions. At the exponent $2$ itself,
+\cite[Remark~3.6]{ai-liouville} states that a Jordan arc that can be enhanced
+to a geometric $2$-rough path is Liouville regular; this is an additional
+hypothesis on the arc. By \cite[Remark~7.1]{ai-liouville} the first level of such a path has vanishing $2$-variation, which implies finite $2$-variation.
+
+\emph{Added here.} The critical case for Jordan arcs, with no additional
+hypothesis (Theorem~\ref{nv:thm}): a Jordan arc of finite $2$-variation, and
+more generally one whose coordinates have finite $p$- and $q$-variation with
+$1/p+1/q=1$, is Liouville regular. Consequently every Jordan curve of finite
+$2$-variation, in particular every Jordan curve with a H\"older-$1/2$
+parametrisation, inscribes a rectangle of every similarity class
+(Corollary~\ref{nv:cor}). Embeddedness replaces the Young--Lo\`eve estimate:
+Lemma~\ref{nv:arches} bounds the area between an embedded polygonal arc and
+its chord by the sum over its ``arches'' of width times height, with
+constant~$1$. The proof gives compactness, that is, a convergent subsequence
+of the primitives of polygonal approximations. It does not give convergence of
+Riemann sums. Compactness is all that the definition of Liouville regularity
+asks for. Section~\ref{nv:sharp} shows that $2$ cannot be replaced by any
+$p>2$ in Theorem~\ref{nv:thm} (Proposition~\ref{nv:spiral},
+Corollary~\ref{nv:sharp-cor}). This sharpness concerns Liouville regularity;
+we do not know whether every Jordan curve of finite $p$-variation with $p>2$
+inscribes every rectangle. A second theorem (Theorem~\ref{nv:wind},
+Section~\ref{nv:winding}) replaces variation by winding: an arc whose
+sub-arcs wind boundedly around every point is Liouville regular, so a
+non-regular arc of zero area has sub-arcs of diameter $d_k\to0$ winding at
+least of the order of $d_k^{-2}$ times around nearby points. Section~\ref{nv:further} adds four short criteria: bounded radial tails of
+a conformal map from either side give regularity locally
+(Proposition~\ref{nv:tails}); a bad point (one that lies in no Liouville
+regular sub-arc) that is a two-sided limit of bad points has no radially monotone arm (Proposition~\ref{nv:twosided});
+self-similar Jordan arcs of similarity dimension at most $2$ are Liouville
+regular (Proposition~\ref{nv:selfsim}); and an arc of beads on a line is
+Liouville regular, if the beads are piecewise smooth, exactly when the largest
+anomalies of sub-arcs of the beads tend to $0$ (Proposition~\ref{nv:beads}; the
+anomaly is defined at the start of Section~\ref{nv:further}).
+
+We did not find the critical case in \cite{ai-rect,ai-liouville,li-pan} or in
+a search of arXiv. The inequality of Lemma~\ref{nv:arches} is elementary and
+may be known. The conclusion about rectangles rests entirely on the theorem
+of Asano and Ike \cite[Theorem~1.3]{ai-rect}, whose proof is not reproduced
+here, and on the lemmas of \cite{ai-liouville} quoted in
+Section~\ref{nv:main}.
+
+Statements of other papers are cited by their numbers in the arXiv versions
+named in the references. Quotations are taken from the \TeX\ sources of those
+versions, with the notation of the source.
+
+\section{Definitions}\label{nv:defs}
+
+A \emph{Jordan arc} is a continuous injective map from a compact interval to
+$\mathbb R^2$. For a continuous $u:[a,b]\to\mathbb R^d$, $p\ge1$ and
+$a\le s<t\le b$ let
+\[
+\omega_{u,p}(s,t)=\sup\Big\{\sum_{i}|u(t_{i+1})-u(t_i)|^p:\ s=t_0<t_1<\dots<t_m=t\Big\},
+\]
+and say that $u$ has \emph{finite $p$-variation} if $\omega_{u,p}(a,b)<\infty$.
+The function $\omega=\omega_{u,p}$ is superadditive,
+$\omega(s,r)+\omega(r,t)\le\omega(s,t)$ for $s<r<t$, and monotone in the
+interval. It does not change under an increasing reparametrisation. An arc
+$\gamma=(x,\xi)$ has finite $p$-variation if and only if both coordinates
+have. A Jordan curve \emph{has finite $p$-variation} if it is the image of a
+continuous map $c:[0,T]\to\mathbb R^2$ of finite $p$-variation that is
+injective on $[0,T)$ with $c(0)=c(T)$. For an interval $I$ we write
+$\osc(u;I)=\sup_I u-\inf_I u$. For a partition $\Delta$ of $[a,b]$, $u^\Delta$
+is the function that agrees with $u$ at the points of $\Delta$ and is affine
+between them, and $\mesh\Delta$ is the length of the longest interval of
+$\Delta$.
+
+The coordinates of $\mathbb R^2$ are $(x,\xi)$ and $\lambda=\xi\,dx$ is the
+Liouville form, as in \cite{ai-liouville}. The following is
+\cite[Definition~1.5]{ai-liouville}, quoted.
+
+\begin{definition}\label{nv:def-reg}
+``A Jordan arc $\gamma:[a,b]\to\mathbb R^2$ is said to be \emph{Liouville
+regular} if there exists a sequence of $C^1$-embeddings
+$\gamma_n:[a,b]\to\mathbb R^2$ such that (1) $\gamma_n\to\gamma$ uniformly;
+(2) for the functions $f_n:[a,b]\to\mathbb R$ defined by
+$f_n(t):=\int_a^t\gamma_n^*\lambda$, there exists a continuous function
+$f:[a,b]\to\mathbb R$ such that $f_n\to f$ uniformly.'' The function $f$ is
+called a \emph{Liouville primitive} for $\gamma$.
+\end{definition}
+
+The definition asks for one sequence. It says nothing about Riemann sums or
+about uniqueness of $f$. Definition~1.2 of \cite{ai-liouville} is the analogue
+for closed curves. By \cite[Lemma~2.3]{ai-liouville}, ``Liouville regularity
+is invariant under reparametrization by a homeomorphism of compact
+intervals.''
+
+\section{The inequality for embedded polygonal arcs}\label{nv:lemma}
+
+An \emph{embedded polygonal arc} is an injective map $P:[u,v]\to\mathbb R^2$,
+$u<v$, that is affine and non-constant on each of finitely many intervals
+covering $[u,v]$. Write $P=(x_P,\xi_P)$ and let
+\[
+\ell(u,v)=\tfrac12\big(\xi_P(u)+\xi_P(v)\big)\big(x_P(v)-x_P(u)\big)
+\]
+be the integral of $\lambda$ over the segment from $P(u)$ to $P(v)$.
+
+\begin{lemma}[arches]\label{nv:arches}
+Let $P:[u,v]\to\mathbb R^2$ be an embedded polygonal arc, $L$ the line through
+$P(u)$ and $P(v)$, and $I_1,\dots,I_m$ the connected components of
+$\{s\in[u,v]:P(s)\notin L\}$. Then
+\begin{equation}\label{nv:A1}
+\Big|\int_u^vP^*\lambda-\ell(u,v)\Big|\ \le\ \sum_{i=1}^m\osc(x_P;I_i)\,\osc(\xi_P;I_i).
+\end{equation}
+Consequently, for $1<p,q<\infty$ with $1/p+1/q=1$,
+\begin{equation}\label{nv:A2}
+\Big|\int_u^vP^*\lambda-\ell(u,v)\Big|\ \le\ \omega_{x_P,q}(u,v)^{1/q}\,\omega_{\xi_P,p}(u,v)^{1/p},
+\end{equation}
+and in particular the left side is at most $\omega_{P,2}(u,v)$.
+\end{lemma}
+
+\begin{proof}
+$P(u)\ne P(v)$ by injectivity, so $L$ is defined. Every edge of $P$ either
+lies in $L$ or meets it in at most one point. So $P^{-1}(L)$ is a finite union
+of points and closed intervals, and it contains $u$ and $v$. Hence the $I_i$
+are finitely many open intervals $(s_i,t_i)$ with $P(s_i),P(t_i)\in L$, and
+$P(s_i)\ne P(t_i)$ by injectivity. Let $a_i=P|_{[s_i,t_i]}$ (an \emph{arch})
+and let $K_i$ be the closed polygon formed by $a_i$ followed by the segment
+from $P(t_i)$ back to $P(s_i)$. The arch is injective, its points other than
+the two ends lie off $L$, and the segment lies in $L$. So $K_i$ is a Jordan
+polygon. This is the only use of injectivity. By Green's formula
+$\oint_{K_i}\lambda=\mp\operatorname{Area}(\operatorname{int}K_i)$, the sign
+depending on the orientation of $K_i$.
+
+Replace each arch $a_i$ by its base, the segment from $P(s_i)$ to $P(t_i)$.
+The result is a continuous piecewise linear path inside $L$ from $P(u)$ to
+$P(v)$; it may run back and forth in $L$. The restriction of $\lambda$ to a
+line is exact (it is $0$ on a vertical line), so the integral of $\lambda$
+along this path is equal to the integral over the segment from $P(u)$ to
+$P(v)$, which is $\ell(u,v)$. Hence
+\[
+\int_u^vP^*\lambda-\ell(u,v)=\sum_{i=1}^m\oint_{K_i}\lambda
+=\sum_{i=1}^m\mp\operatorname{Area}(\operatorname{int}K_i).
+\]
+The interior of $K_i$ lies in the convex hull of $K_i$. This is the convex
+hull of the arch $a_i$, since the base joins two points of the arch. It lies
+in the smallest rectangle with sides parallel to the axes that contains the
+arch, and the area of that rectangle is $\osc(x_P;I_i)\osc(\xi_P;I_i)$ (the
+oscillation over $I_i$ equals that over its closure). This proves
+\eqref{nv:A1}.
+
+By H\"older's inequality for sums the right side of \eqref{nv:A1} is at most
+\[
+\Big(\sum_i\osc(x_P;I_i)^q\Big)^{1/q}\Big(\sum_i\osc(\xi_P;I_i)^p\Big)^{1/p}.
+\]
+The closed intervals $[s_i,t_i]$ have disjoint interiors. Choose in each of
+them two points at which $x_P$ takes its maximum and its minimum over
+$[s_i,t_i]$. These points, together with $u$ and $v$, form a partition of
+$[u,v]$ whose sum of $q$-th powers is at least $\sum_i\osc(x_P;I_i)^q$. So this
+sum is at most $\omega_{x_P,q}(u,v)$, and likewise for $\xi_P$ with $p$. This
+is \eqref{nv:A2}. For $p=q=2$, $|\Delta x_P|\le|\Delta P|$ and
+$|\Delta\xi_P|\le|\Delta P|$ give
+$\omega_{x_P,2}^{1/2}\omega_{\xi_P,2}^{1/2}\le\omega_{P,2}$.
+\end{proof}
+
+The constant $1$ in \eqref{nv:A1} cannot be lowered. Let $P$ run along three
+sides of a rectangle with sides parallel to the axes, from one end of the
+fourth side to the other. Then there is one arch and equality holds. Without
+injectivity \eqref{nv:A1} is false: if an arch winds $k$ times around a
+region, that region is counted $k$ times in $\int P^*\lambda-\ell$ and once
+on the right side. Section~\ref{nv:verify} gives such paths.
+
+\section{The critical exponent}\label{nv:main}
+
+\subsection{Inputs}
+
+The variation function of a continuous function vanishes uniformly on the
+diagonal.
+
+\begin{lemma}\label{nv:diag}
+Let $u:[a,b]\to\mathbb R$ be continuous, $p\ge1$, $\omega=\omega_{u,p}$ and
+$\omega(a,b)<\infty$. Then
+$\sup\{\omega(s,t):a\le s<t\le b,\ t-s\le\delta\}\to0$ as $\delta\to0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Right limit at $s\in[a,b)$.} Let $c=\lim_{\delta\to0}\omega(s,s+\delta)$,
+a monotone limit, and suppose $c>0$. Then $\omega(s,t)\ge c$ for all $t>s$.
+Choose $\delta_0$ with $\osc(u;[s,s+\delta_0])^p<c/4$. For
+$0<\delta\le\delta_0$ take a partition $s=t_0<\dots<t_m=s+\delta$ with sum
+$>\omega(s,s+\delta)-c/4\ge3c/4$. A single increment contributes less than
+$c/4$, so $m\ge2$, and dropping the first term gives
+$\omega(t_1,s+\delta)>c/2$. By superadditivity
+$\omega(s,s+\delta)\ge\omega(s,t_1)+c/2$ with $s<t_1<s+\delta$. Applying this
+again to $t_1$ in place of $s+\delta$, and so on, gives
+$\omega(s,s+\delta_0)\ge kc/2$ for every $k$, a contradiction. So $c=0$. The
+left limit, $\omega(s-\delta,s)\to0$ for $s\in(a,b]$, is proved in the same
+way.
+
+\emph{Uniformity.} Let $a<r<b$ and $\rho>0$ be small. Inserting $r$ into a
+partition of $[r-\rho,r+\rho]$ and using $|A+B|^p\le2^{p-1}(|A|^p+|B|^p)$ for
+the increment across $r$ gives
+$\omega(r-\rho,r+\rho)\le2^{p-1}(\omega(r-\rho,r)+\omega(r,r+\rho))$, which
+tends to $0$ with $\rho$ by the first part. Now suppose that
+$\omega(s_k,t_k)\ge c>0$ with $t_k-s_k\to0$. Pass to a subsequence with
+$s_k\to r$. For every $\rho>0$ eventually $[s_k,t_k]\subset[r-\rho,r+\rho]$,
+so $\omega$ of $[r-\rho,r+\rho]\cap[a,b]$ is at least $c$ by monotonicity.
+This contradicts the preceding sentence (at $r=a$ or $r=b$ only one side is
+needed).
+\end{proof}
+
+Three statements of \cite{ai-liouville} are used. They are quoted.
+
+\begin{itemize}
+\item[(BG)] \cite[Lemma~3.2]{ai-liouville}, attributed there to Boedihardjo
+and Geng \cite{bg-interp}: ``Let $\gamma:[a,b]\to\mathbb R^2$ be a Jordan arc,
+and let $a<a_1<\dots<a_k<b$ be finitely many prescribed parameter values. For
+every $\varepsilon>0$ there exists a finite partition $\Delta$ of $[a,b]$ such
+that (1) $a_1,\dots,a_k\in\Delta$; (2) $\mesh\Delta<\varepsilon$; (3)
+$\gamma^\Delta$ is an embedded polygonal arc.'' No regularity of $\gamma$
+beyond continuity and injectivity is assumed. We use only (2) and (3), which
+for the plane is \cite[Theorem~2.1]{bg-interp}.
+\item[(PV)] \cite[Lemma~3.3]{ai-liouville}: ``Let $p\ge1$ and
+$u:[a,b]\to\mathbb R$ be continuous and of finite $p$-variation. Then for
+every finite partition $\Delta$,
+$\|u^\Delta\|_{p\text{-var}}\le\|u\|_{p\text{-var}}$.'' Here
+$\|u\|_{p\text{-var}}=\omega_{u,p}(a,b)^{1/p}$. The proof in
+\cite{ai-liouville} shows that for a piecewise affine real function the
+supremum may be taken over partitions consisting of vertices.
+\item[(RD)] \cite[Lemma~2.5]{ai-liouville}: ``Let $P:[a,b]\to\mathbb R^2$ be
+an embedded polygonal arc, parametrized linearly on each edge. For every
+$\varepsilon>0$ there exists a $C^1$-embedded arc
+$\widetilde P:[a,b]\to\mathbb R^2$ with the same endpoints such that
+$\|\widetilde P-P\|_\infty<\varepsilon$ and, after normalizing both primitives
+to vanish at $a$,
+$\sup_{t\in[a,b]}|\int_a^t\widetilde P^*\lambda-\int_a^tP^*\lambda|<\varepsilon$.''
+\end{itemize}
+
+\subsection{The theorem}
+
+\begin{theorem}\label{nv:thm}
+Let $\gamma=(x,\xi):[a,b]\to\mathbb R^2$ be a Jordan arc such that $\xi$ has
+finite $p$-variation and $x$ has finite $q$-variation, where $1<p,q<\infty$ and
+$1/p+1/q=1$. Then $\gamma$ is Liouville regular. In particular every Jordan
+arc of finite $2$-variation is Liouville regular.
+\end{theorem}
+
+\begin{proof}
+By (BG) there are partitions $\Delta_n$ of $[a,b]$ with
+$\mesh\Delta_n\to0$ such that $P_n=\gamma^{\Delta_n}=(x_n,\xi_n)$ is an
+embedded polygonal arc. By uniform continuity of $\gamma$, $P_n\to\gamma$
+uniformly. Let $M=\max|\xi|$; then $|\xi_n|\le M$ for all $n$. Put
+$f_n(t)=\int_a^tP_n^*\lambda$, $\omega_x=\omega_{x,q}$ and
+$\omega_\xi=\omega_{\xi,p}$.
+
+\emph{The uniform bound.} Let $a\le u<v\le b$, let $u^-$ be the largest point
+of $\Delta_n$ that is $\le u$ and $v^+$ the smallest that is $\ge v$. On
+$[u^-,v^+]$ the function $x_n$ is the interpolation of $x|_{[u^-,v^+]}$ on the
+partition $\Delta_n\cap[u^-,v^+]$, so by monotonicity and (PV)
+$\omega_{x_n,q}(u,v)\le\omega_{x_n,q}(u^-,v^+)\le\omega_x(u^-,v^+)$, and the
+same holds for $\xi_n$ with $p$. The restriction $P_n|_{[u,v]}$ is an embedded
+polygonal arc ($u$ and $v$ may lie inside edges), so \eqref{nv:A2} and
+$|\ell(u,v)|\le M|x_n(v)-x_n(u)|$ give
+\begin{equation}\label{nv:bound}
+|f_n(v)-f_n(u)|\ \le\ M\,|x_n(v)-x_n(u)|+\omega_x(u^-,v^+)^{1/q}\,\omega_\xi(u^-,v^+)^{1/p},
+\end{equation}
+with $v^+-u^-\le v-u+2\mesh\Delta_n$.
+
+\emph{Compactness.} Let $\varepsilon>0$. By Lemma~\ref{nv:diag}, applied to
+$x$ and to $\xi$, there is $\delta>0$ such that the second term of
+\eqref{nv:bound} is $<\varepsilon/2$ whenever $v^+-u^-<3\delta$. Since
+$x_n\to x$ uniformly and $x$ is uniformly continuous, we may shrink $\delta$
+and choose $n_0$ such that for $n\ge n_0$ also $\mesh\Delta_n<\delta$ and
+$M|x_n(v)-x_n(u)|<\varepsilon/2$ whenever $|v-u|<\delta$. Then
+$|f_n(v)-f_n(u)|<\varepsilon$ for $|v-u|<\delta$ and $n\ge n_0$. Each of the
+finitely many $f_n$ with $n<n_0$ is uniformly continuous, so after shrinking
+$\delta$ once more the same holds for all $n$. So the family $(f_n)$ is
+equicontinuous, and it is bounded because $f_n(a)=0$. By the Arzel\`a--Ascoli
+theorem a subsequence $f_{n_k}$ converges uniformly to a continuous
+$f:[a,b]\to\mathbb R$.
+
+\emph{Conclusion.} By (RD) there is a $C^1$-embedding
+$\gamma_k:[a,b]\to\mathbb R^2$ with $\|\gamma_k-P_{n_k}\|_\infty<1/k$ whose
+primitive is within $1/k$ of $f_{n_k}$. Then $\gamma_k\to\gamma$ uniformly and
+$\int_a^t\gamma_k^*\lambda\to f(t)$ uniformly in $t$, which is
+Definition~\ref{nv:def-reg}. For finite $2$-variation take $p=q=2$.
+\end{proof}
+
+\paragraph{Why a subsequence suffices.} The proof shows only that some
+subsequence of the primitives converges. It does not show that the whole
+sequence converges, that the limit is independent of the interpolations, or
+that Riemann sums over arbitrary partitions converge.
+Definition~\ref{nv:def-reg} asks for the existence of one sequence of
+$C^1$-embeddings, and the rounded subsequence is such a sequence. The theorem
+of Asano and Ike used below has Liouville regularity in this sense as its
+only hypothesis on the curve. In \cite[Proposition~7.3]{ai-liouville} an arc
+with two different Liouville primitives, both normalized to vanish at the
+initial point, is Liouville regular.
+
+\subsection{Rectangles}
+
+We use \cite[Corollary~2.8]{ai-liouville}, quoted: ``Let
+$c:S^1\to\mathbb R^2$ be a Jordan curve which is a finite union of Liouville
+regular Jordan arcs. Then $c$ inscribes a rectangle in every prescribed
+similarity class.'' It combines \cite[Proposition~2.7]{ai-liouville} (a Jordan
+curve cut at finitely many points into Liouville regular arcs is Liouville
+regular) with \cite[Theorem~1.3]{ai-rect}.
+
+\begin{corollary}\label{nv:cor}
+Let $c$ be a Jordan curve of finite $2$-variation, for example one with a
+parametrisation $c:[0,T]\to\mathbb R^2$, $c(0)=c(T)$, that is H\"older
+continuous of exponent $1/2$. Then $c$ inscribes a rectangle of every
+similarity class, in particular a square. The same holds if $c$ is a finite
+union of Jordan arcs each satisfying the hypothesis of Theorem~\ref{nv:thm}.
+\end{corollary}
+
+\begin{proof}
+Let $c:[0,T]\to\mathbb R^2$ be a parametrisation of finite $2$-variation. The
+restrictions of $c$ to $[0,T/2]$ and to $[T/2,T]$ are Jordan arcs. Each has
+finite $2$-variation, since $\omega_{c,2}$ is monotone in the interval. So
+each is Liouville regular by Theorem~\ref{nv:thm}, and
+\cite[Corollary~2.8]{ai-liouville} applies. The last sentence of the
+corollary follows in the same way. If $|c(t)-c(s)|\le H|t-s|^{1/2}$ for all
+$s,t$, then every partition sum of squares is at most
+$H^2\sum_i(t_{i+1}-t_i)=H^2T$.
+\end{proof}
+
+\section{Winding and regularity}\label{nv:winding}
+
+Theorem~\ref{nv:thm} uses the variation of the coordinates. The second
+theorem uses instead how often sub-arcs of $\gamma$ wind around points. Let
+$\gamma:[a,b]\to\mathbb R^2$ be a Jordan arc. For $a\le s<t\le b$ and $p$ not
+on $\gamma([s,t])$ let $\theta_p(s,t)$ be the total change of the argument of
+$\gamma-p$ along $\gamma|_{[s,t]}$ (with $\theta_p(t,s)=-\theta_p(s,t)$), and
+for $p\notin\gamma$
+\[
+W(p)=\sup_{a\le s<t\le b}|\theta_p(s,t)|.
+\]
+Let $w^{s,t}(p)$ be the winding number about $p$ of the closed curve formed by
+$\gamma|_{[s,t]}$ and the segment from $\gamma(t)$ back to $\gamma(s)$,
+defined for $p$ off this closed curve. It vanishes outside the convex hull of
+$\gamma([s,t])$, and $|2\pi w^{s,t}(p)-\theta_p(s,t)|<\pi$ because the segment
+is seen from $p$ under an angle less than $\pi$. If $\gamma$ has zero area
+let
+\[
+I(s,t)=\int_{\mathbb R^2}|w^{s,t}(p)|\,dp,\qquad
+m(\delta)=\sup\{I(s,t):\ t-s\le\delta\},
+\]
+with $I(t,s)=I(s,t)$ and $I(s,s)=0$.
+
+\begin{theorem}\label{nv:wind}
+Let $\gamma$ be a Jordan arc.
+\begin{enumerate}
+\item[(A)] If $W$ is bounded on $\mathbb R^2\setminus\gamma$, then $\gamma$ is
+Liouville regular. More generally, $\gamma$ is Liouville regular if every
+point of $\gamma$ lies in the relative interior of a sub-arc $\beta$ (or is
+an end point of $\beta$, if it is an end point of $\gamma$) such that $W$,
+computed for $\beta$, is bounded on $\mathbb R^2\setminus\beta$.
+\item[(B)] If $\gamma$ has zero area and $m(\delta)\to0$ as $\delta\to0$, then
+$\gamma$ is Liouville regular.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{nv:thm} gives regularity from bounds on oscillations, which hold
+for curves that may wind; (A) gives it for curves of arbitrary variation that
+do not wind much. The approximants in the proof are the level curves of a
+conformal map, as in \cite[Section~4]{ai-liouville}, where they are used for
+Jordan domains under a hypothesis on lengths.
+
+\begin{corollary}\label{nv:windcor}
+Let $\gamma$ be a Jordan arc that is not Liouville regular.
+\begin{enumerate}
+\item There is a point $x=\gamma(t^*)$ such that for every $\rho>0$ the
+windings $|\theta_p(s,t)|$ with $s,t\in(t^*-\rho,t^*+\rho)\cap[a,b]$ and $p$
+off $\gamma([s,t])$ are unbounded.
+\item If $\gamma$ has zero area, there are $c>0$, a point $x'=\gamma(t')$ and
+$s_k<t_k$ with $t_k-s_k\to0$ and $s_k\to t'$, such that, with
+$d_k=\operatorname{diam}\gamma([s_k,t_k])\to0$, the sub-arc
+$\gamma|_{[s_k,t_k]}$ winds at least $c/(\pi d_k^2)-\frac12$ times around a
+point $p_k$ of the convex hull of $\gamma([s_k,t_k])$; in particular
+$p_k\to x'$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Otherwise every point has a sub-arc neighbourhood with bounded $W$, and
+$\gamma$ is regular by (A). (2) By (B) there are $c>0$ and $s_k<t_k$ with
+$t_k-s_k\to0$ and $I(s_k,t_k)\ge c$; pass to a subsequence with $s_k\to t'$.
+$w^{s_k,t_k}$ vanishes outside the convex hull of $\gamma([s_k,t_k])$, whose
+area is at most $\pi d_k^2/4$, so on a set of positive measure in the hull
+$|w^{s_k,t_k}|\ge c/(\pi d_k^2)$; at such a point $p_k$ off $\gamma$,
+$|\theta_{p_k}(s_k,t_k)|\ge2\pi|w^{s_k,t_k}(p_k)|-\pi$.
+\end{proof}
+
+So a non-regular arc of zero area contains sub-arcs of diameter $d_k\to0$
+that wind around nearby points a number of times of order $d_k^{-2}$. The
+centres $p_k$ need not be the same point, and $x'$ itself need not be wound
+around.
+
+\begin{corollary}\label{nv:windex}
+A Jordan arc whose first coordinate is monotone along the arc (for instance
+the graph of a continuous function, a zigzag, or a comb whose teeth are
+parallel to the second axis) satisfies $W<2\pi$, so it is Liouville
+regular by Theorem~\ref{nv:wind}(A). The same holds for any Jordan arc with
+$\sup W<\infty$, whatever its $p$-variation.
+\end{corollary}
+
+\begin{proof}
+If $x$ is monotone along $\gamma$, the set of parameters with $x(t)=x(p)$ is
+an interval on which $\gamma$ runs along the vertical line through $p$, hence
+covers a segment that does not contain $p$ (or is empty). So $\gamma$ misses
+one of the two vertical half-lines from $p$, and the argument of $\gamma-p$
+stays in an open interval of length $2\pi$.
+\end{proof}
+
+Arcs with a monotone coordinate have a coordinate of bounded variation and are
+also covered by a criterion of \cite{ai-liouville}; the point of
+Corollary~\ref{nv:windex} is that only the winding enters.
+
+\subsection{Proof of Theorem~\ref{nv:wind}}
+
+\emph{The conformal map.} Let $T$ be a M\"obius transformation with
+$T(\gamma(a))=0$ and $T(\gamma(b))=\infty$. Then $T(\gamma)$ is an arc in the
+Riemann sphere from $0$ to $\infty$, and its preimage under $z\mapsto z^2$ is
+the union of two arcs $\beta$ and $-\beta$ that meet only at $0$ and
+$\infty$: a Jordan curve $J$ on the sphere, invariant under $z\mapsto-z$. The
+complement of $T(\gamma)$ is simply connected and omits $0$ and $\infty$, so
+it carries a branch of the square root, which maps it conformally onto one of
+the two components $G'$ of the complement of $J$. $G'$ is a Jordan domain, so
+a conformal map $\psi$ of $\Delta=\{|z|>1\}\cup\{\infty\}$ onto $G'$ extends to
+a homeomorphism of the closures (Carath\'eodory's theorem, see
+\cite[Theorem~2.6]{pommerenke}). Hence
+$\Phi=T^{-1}\circ(z\mapsto z^2)\circ\psi$, normalised by a rotation and
+$\Phi(\infty)=\infty$, is a conformal map of $\Delta$ onto the complement of
+$\gamma$ in the sphere that extends continuously to $|z|\ge1$; the circle is
+mapped onto $\gamma$, each end point of $\gamma$ has exactly one preimage, each
+other point exactly two, one on each of the two arcs of the circle between the
+preimages of the end points, and $\Phi$ maps each of these closed arcs
+homeomorphically onto $\gamma$. Let $[\theta_a,\theta_b]$ be one of them. By
+\cite[Lemma~2.3]{ai-liouville} we may parametrise $\gamma$ by
+$\gamma(\theta)=\Phi(e^{i\theta})$, $\theta\in[\theta_a,\theta_b]$. For
+$\theta$ anywhere on the circle let $t(\theta)\in[\theta_a,\theta_b]$ be the
+parameter of the point $\Phi(e^{i\theta})$; $t$ is continuous. For $r>1$ let
+$\gamma_r(\theta)=\Phi(re^{i\theta})$, $\theta\in[\theta_a,\theta_b]$. Each
+$\gamma_r$ is a real analytic embedding disjoint from $\gamma$, and
+$\eta_r=\sup|\gamma_r-\gamma|\to0$ as $r\to1$, by uniform continuity of $\Phi$
+on $1\le|z|\le2$.
+
+\begin{lemma}\label{nv:maxp}
+Let $p\notin\gamma$, $z_p=\Phi^{-1}(p)$, and $u<v$ in $[\theta_a,\theta_b]$.
+\begin{enumerate}
+\item If $r>1$ and $p\notin\gamma_r([u,v])$, the change of the argument of
+$\gamma_r-p$ along $\gamma_r|_{[u,v]}$ is at most $W(p)+3\pi$ in modulus.
+\item For the radial stub $\sigma_u=\Phi([1,r]e^{iu})$, if $p\notin\sigma_u$,
+the change $\theta_p(\sigma_u)$ of the argument of $\Phi-p$ along it satisfies
+$|\theta_p(\sigma_u)|\le\int|\theta_p(u,t(\theta))|\,d\omega_u(\theta)+2\pi$,
+where $\omega_u$ is the harmonic measure of $\Delta$ at $re^{iu}$.
+\end{enumerate}
+(In this lemma and in the proof below, $\omega_u$ with a point as subscript is a
+harmonic measure; $\omega_{u,p}$ with a function and an exponent is the
+$p$-variation of Section~\ref{nv:defs}.)
+\end{lemma}
+
+\begin{proof}
+$F(z)=(\Phi(z)-p)/(z-z_p)$ is analytic on $\Delta$ (with the value
+$\Phi'(z_p)\ne0$ at $z_p$ and a non-zero limit at $\infty$), has no zero
+because $\Phi$ is injective, and is continuous and non-zero on $|z|\ge1$. As
+$\Delta$ is simply connected, $H=\operatorname{Im}\log F$ is a bounded
+harmonic function on $\Delta$, continuous up to the circle; let $h$ be its
+boundary values. On the circle $\arg(e^{i\theta}-z_p)$ varies by less than
+$\pi$, as $|z_p|>1$; and along an arc of the circle the change of
+$\arg(\Phi(e^{i\theta})-p)$ is the change of $\arg(q-p)$ as $q$ moves inside
+$\gamma$ from $\gamma(t(\theta'))$ to $\gamma(t(\theta))$, which is
+$\theta_p(t(\theta'),t(\theta))$ because $\gamma$ is an arc and misses $p$.
+So $|h(\theta)-h(\theta')|\le|\theta_p(t(\theta'),t(\theta))|+\pi$ and
+$\operatorname{osc}h\le W(p)+\pi$. (1) Along the arc of $|z|=r$ from $re^{iu}$
+to $re^{iv}$ the argument of $\Phi-p$ changes by the change of $H$, at most
+$\operatorname{osc}h$ by the maximum principle, plus the change of
+$\arg(z-z_p)$, at most $2\pi$ in modulus for an arc of a circle shorter than
+the circle. (2) Along the radial segment $\arg(z-z_p)$ changes by less than
+$\pi$, and $H(e^{iu})-H(re^{iu})=\int(h(u)-h(\theta))\,d\omega_u(\theta)$ by
+the Poisson formula for $\Delta$ (the Poisson formula for the disc
+\cite[Chapter~11]{rudin-rca}, transported by $z\mapsto1/z$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nv:wind}]
+Let $f_r(\theta)=\int_{\theta_a}^\theta\gamma_r^*\lambda$ and $M$ a bound of
+$|\xi|$ on $1\le|z|\le2$ under $\Phi$. Green's formula for the closed curve
+formed by $\gamma_r|_{[u,v]}$ and the segment back gives
+\[
+f_r(v)-f_r(u)=\ell_r(u,v)-\int_{\mathbb R^2}w_r^{u,v}(p)\,dp,
+\]
+where $\ell_r(u,v)$ is the integral of $\lambda$ over the segment from
+$\gamma_r(u)$ to $\gamma_r(v)$, $|\ell_r(u,v)|\le M|x_r(v)-x_r(u)|$, and
+$w_r^{u,v}$ is the winding number of that closed curve. It vanishes outside
+the convex hull $D_r$ of $\gamma_r([u,v])$, whose diameter is at most
+$d(u,v)+2\eta_r$, $d(u,v)=\operatorname{diam}\gamma([u,v])$, and whose area is
+at most $\pi(d(u,v)+2\eta_r)^2/4$.
+
+(A) For $p$ off $\gamma$, off $\gamma_r([u,v])$ and off the segment,
+Lemma~\ref{nv:maxp}(1) gives $|w_r^{u,v}(p)|\le(W(p)+4\pi)/(2\pi)\le K:=\sup
+W/(2\pi)+2$. A point $p\in\gamma$ off $\gamma_r([u,v])$ and off the segment
+has a neighbourhood on which $w_r^{u,v}$ is constant, and this neighbourhood
+contains points off $\gamma$, since an arc has empty interior. So $|w_r^{u,v}|\le
+K$ almost everywhere, and
+\[
+|f_r(v)-f_r(u)|\le M|x_r(v)-x_r(u)|+K\tfrac\pi4\big(d(u,v)+2\eta_r\big)^2 .
+\]
+Given $\varepsilon>0$ there are $\delta>0$ and $r_0>1$ such that the right side
+is below $\varepsilon$ for $|v-u|<\delta$ and $1<r<r_0$ (uniform continuity of
+$\gamma$, and $x_r\to x$ uniformly). For a sequence $r_n\downarrow1$ the
+finitely many $f_{r_n}$ with $r_n\ge r_0$ are uniformly continuous, so the
+family is equicontinuous; $f_{r_n}(\theta_a)=0$, and the Arzel\`a--Ascoli
+theorem gives a uniformly convergent subsequence. The $\gamma_{r_n}$ are
+$C^1$-embeddings converging uniformly to $\gamma$: this is
+Definition~\ref{nv:def-reg}. For the local form, compactness gives finitely
+many sub-arcs with bounded $W$ that cover $\gamma$; cutting at finitely many
+points, $\gamma$ is a concatenation of finitely many arcs, each a sub-arc of
+one of these and hence Liouville regular by the first part and
+\cite[Lemma~2.2]{ai-liouville} (sub-arcs of regular arcs are regular), and a concatenation of two Liouville
+regular Jordan arcs that is injective is Liouville regular
+\cite[Proposition~2.6]{ai-liouville}.
+
+(B) $\Phi$ is injective on the closed region $\{\varrho e^{i\theta}:1\le
+\varrho\le r,\ u\le\theta\le v\}$, so its boundary curve, formed by
+$\gamma_r|_{[u,v]}$, the stubs $\sigma_u,\sigma_v$ and $\gamma|_{[u,v]}$, is a
+Jordan curve, and for $p$ off it
+\[
+\theta_p(\gamma_r;u,v)=\theta_p(u,v)\pm\theta_p(\sigma_u)\mp\theta_p(\sigma_v)+2\pi j(p),\qquad|j(p)|\le1 .
+\]
+With $|\theta_p(s,t)|\le2\pi|w^{s,t}(p)|+\pi$, Lemma~\ref{nv:maxp}(2) and
+$|w_r^{u,v}|\le(|\theta_p(\gamma_r;u,v)|+\pi)/(2\pi)$,
+\[
+|w_r^{u,v}(p)|\le|w^{u,v}(p)|+\int|w^{u,t(\theta)}(p)|\,d\omega_u(\theta)
++\int|w^{v,t(\theta)}(p)|\,d\omega_v(\theta)+5
+\]
+(the constants add up to $\pi+3\pi+3\pi+2\pi+\pi=10\pi$). Almost every $p$ is
+off $\gamma$, as $\gamma$ has zero area, and off the stubs and segments; by
+Tonelli's theorem \cite[Chapter~8]{rudin-rca},
+\[
+\int|w_r^{u,v}|\,dp\le I(u,v)+\int I(u,t(\theta))\,d\omega_u(\theta)+\int
+I(v,t(\theta))\,d\omega_v(\theta)+5\cdot\tfrac\pi4\big(d(u,v)+2\eta_r\big)^2 .
+\]
+Winding numbers add: $w^{s,t}=w^{s,m}+w^{m,t}\pm\mathbf 1_\Delta$ almost
+everywhere, $\Delta$ the triangle with vertices $\gamma(s),\gamma(m),\gamma(t)$;
+so $I(s,t)\le I(s,m)+I(m,t)+|\Delta|$, and $m(\delta_0)<\infty$ for one
+$\delta_0$ gives $I_{\max}=\sup I<\infty$. The harmonic measure $\omega_u$
+gives mass at most $C(r-1)/\tau$ to $\{|\theta-u|>\tau\}$, with $C$
+independent of $u$ (its density is the Poisson kernel
+$\frac{r^2-1}{2\pi|re^{iu}-e^{i\theta}|^2}$ \cite[Chapter~11]{rudin-rca}), and $t$ is uniformly continuous on the circle with
+$t(u)=u$; with $\nu(\tau)=\sup\{|t(\theta)-u|:|\theta-u|\le\tau\}\to0$,
+\[
+\int I(u,t(\theta))\,d\omega_u(\theta)\le m(\nu(\tau))+CI_{\max}(r-1)/\tau ,
+\]
+and likewise for $v$. Choosing first $\tau$, then $\delta$, then $r_0$, the
+family $(f_r)$ is asymptotically equicontinuous as $r\to1$, and we conclude
+as in (A).
+\end{proof}
+
+\section{Sharpness}\label{nv:sharp}
+
+Let $r:[\theta_0,\infty)\to(0,\infty)$ be $C^1$ and strictly decreasing with
+$r(\theta)\to0$ as $\theta\to\infty$. The \emph{monotone spiral} is
+$\gamma(\theta)=r(\theta)e^{i\theta}$, completed by $\gamma(\infty)=0$. It is
+continuous and injective on $[\theta_0,\infty]$; strict decrease gives
+injectivity. Fix an increasing homeomorphism $h:[\theta_0,\infty]\to[0,1]$
+that is a $C^1$-diffeomorphism of $[\theta_0,\infty)$ onto $[0,1)$. Then
+$\gamma\circ h^{-1}$ is a Jordan arc, and statements about $\gamma$ are meant
+for this arc. Partition sums do not depend on $h$. Liouville regularity does
+not depend on $h$ by \cite[Lemma~2.3]{ai-liouville}. On $(\theta_0,\infty)$
+the spiral is a $C^1$-embedding, because $\gamma'=(r'+ir)e^{i\theta}\ne0$.
+Write $\theta_k=\theta_0+2\pi k$ and $r_k=r(\theta_k)$.
+
+\begin{proposition}\label{nv:spiral}
+For a monotone spiral $\gamma$ and $p\ge1$:
+\begin{enumerate}
+\item if $\sum_kr_k^p<\infty$ then $\gamma$ has finite $p$-variation, with
+$\omega_{\gamma,p}(\theta_0,\infty)\le(8^p+2^p)\sum_{k\ge0}r_k^p$;
+\item the following are equivalent: (a) $\gamma$ is Liouville regular;
+(b) $\int_{\theta_0}^\infty r^2\,d\theta<\infty$; (c) $\gamma$ has finite
+$2$-variation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Call $\gamma([\theta_k,\theta_{k+1}))$ the $k$-th turn. Its length is at
+most $\int_{\theta_k}^{\theta_{k+1}}(r+|r'|)\,d\theta\le2\pi
+r_k+(r_k-r_{k+1})\le8r_k$. Take a partition of $[\theta_0,\infty]$. The
+increments with both end points in the $k$-th turn contribute at most the
+$p$-th power of its length, since $p\ge1$. Of the remaining increments at
+most one starts in each turn, and it has size at most
+$|\gamma(s)|+|\gamma(t)|\le2r_k$; this includes an increment that ends at the
+centre. This is the computation of Li and Pan in
+\cite[Example~5.1]{li-pan}. They state it for $r=\theta^{-\alpha}$ and
+$1<p<2$, but it uses only $p\ge1$ and that $r$ decreases.
+
+(2) (c)$\Rightarrow$(a) is Theorem~\ref{nv:thm}. (b)$\Rightarrow$(c): by
+monotonicity $r_k^2\le\frac1{2\pi}\int_{\theta_{k-1}}^{\theta_k}r^2\,d\theta$
+for $k\ge1$, so
+$\sum_kr_k^2\le r_0^2+\frac1{2\pi}\int_{\theta_0}^\infty r^2\,d\theta<\infty$,
+and (1) applies. (c)$\Rightarrow$(b): on the points $\theta_0+\pi j$,
+$0\le j\le J$, consecutive points of the spiral lie on opposite rays from the
+centre, so the $j$-th increment is
+$r(\theta_0+\pi j)+r(\theta_0+\pi(j+1))\ge r(\theta_0+\pi j)$. By
+monotonicity $\sum_{j<J}r(\theta_0+\pi j)^2\ge\frac1\pi
+\int_{\theta_0}^{\theta_0+\pi J}r^2\,d\theta$. So if the integral diverges,
+the $2$-variation is infinite.
+
+(a)$\Rightarrow$(b): this is the argument of the second half of the proof of
+\cite[Theorem~6.3]{ai-liouville}, which treats
+$r=\theta^{-\alpha}(\log\theta)^{-\beta}$. We use
+\cite[Lemma~6.2]{ai-liouville}, quoted: ``Let $\gamma:[a,b]\to\mathbb R^2$ be
+a Liouville regular Jordan arc and suppose that $\gamma|_J$ is a
+$C^1$-embedding on an open subinterval $J\subset(a,b)$. If $f$ is a Liouville
+primitive for $\gamma$, then for $s,t\in J$,
+$f(t)-f(s)=\int_s^t\gamma^*\lambda$.'' Apply it to the arc
+$\gamma\circ h^{-1}:[0,1]\to\mathbb R^2$ with $J=(0,1)$. The lemma allows
+$J=(a,b)$, and its conclusion concerns one compact interval
+$[s,t]\subset J$ at a time. In the parameter $\theta$ it says that
+$f(h(\theta))-f(h(\theta_1))=\int_{\theta_1}^{\theta}\gamma^*\lambda$ for
+$\theta_0<\theta_1<\theta<\infty$. As $f$ is continuous at $1=h(\infty)$,
+the integral $\int_{\theta_1}^{\theta}\gamma^*\lambda$ has a finite limit as
+$\theta\to\infty$. Now $\xi\,dx=\frac12d(x\xi)-\frac12(x\,d\xi-\xi\,dx)$,
+along the spiral $x\,d\xi-\xi\,dx=r^2d\theta$, and $x\xi\to0$. So
+$\int_{\theta_1}^\infty r^2\,d\theta<\infty$.
+\end{proof}
+
+\begin{corollary}\label{nv:sharp-cor}
+For every $p>2$ there is a Jordan arc of finite $p$-variation that is not
+Liouville regular.
+\end{corollary}
+
+\begin{proof}
+Take $1/p<\alpha<1/2$ and $r(\theta)=\theta^{-\alpha}$, $\theta\ge1$. Then
+$\sum_kr_k^p<\infty$ because $\alpha p>1$, so $\gamma$ has finite
+$p$-variation by Proposition~\ref{nv:spiral}(1). And
+$\int r^2d\theta=\infty$ because $2\alpha<1$, so $\gamma$ is not Liouville
+regular by Proposition~\ref{nv:spiral}(2).
+\end{proof}
+
+That the spirals with $r=\theta^{-\alpha}$, $\alpha<1/2$, are not Liouville
+regular is contained in \cite[Theorem~6.3]{ai-liouville}: ``The spiral
+$\gamma_{\alpha,\beta}$ is Liouville regular if and only if $2\alpha>1$, or
+$2\alpha=1$ and $2\beta>1$'', where
+$r=\theta^{-\alpha}(\log\theta)^{-\beta}$. What Corollary~\ref{nv:sharp-cor}
+adds is their finite $p$-variation. Proposition~\ref{nv:spiral} also explains
+the logarithm in that theorem: the spiral with
+$r=\theta^{-1/2}(\log\theta)^{-\beta}$ has finite $2$-variation exactly when
+$2\beta>1$. So among monotone spirals ``Liouville regular'' and ``finite
+$2$-variation'' coincide.
+
+\paragraph{Why embeddedness matters.} For general paths the critical case
+fails. Yang \cite[Example~38]{yang-area} gives a path
+$f=x+iy:[0,1]\to\mathbb C$ that ``is of vanishing $2$-variation, and for any
+$a\in[-\infty,\infty]$, there exists a sequence of finite partition
+$\{D^a_n\}$ of $[0,1]$'' with mesh tending to $0$ along which the sums
+$\sum_l(x(t_l)y(t_{l+1})-y(t_l)x(t_{l+1}))$ converge to $a$. So no estimate
+of Young--Lo\`eve type holds for all paths at $1/p+1/q=1$.
+Lemma~\ref{nv:arches} is such an estimate, with constant~$1$, for embedded
+polygonal arcs, and the interpolations used in the proof of
+Theorem~\ref{nv:thm} are embedded by (BG).
+
+\section{Further criteria}\label{nv:further}
+
+This section collects four short statements of the same kind: a
+non-variational sufficient condition from either side of the curve, a
+property of points where non-regular points accumulate, self-similar arcs,
+and arcs of beads on a line. For an arc $\alpha$ from $u$ to $v$ on which the
+integral of $\lambda$ is defined, its \emph{anomaly} is
+\[
+\Lambda(\alpha)=\int_\alpha\lambda-\int_{[u,v]}\lambda ,
+\]
+where $[u,v]$ is the segment from $u$ to $v$. A point $z$ of a Jordan arc or
+Jordan curve $J$ is \emph{bad} (or \emph{non-regular}) if no sub-arc of $J$
+that contains $z$ in its relative interior (or as an end point, if $z$ is an
+end point of the arc $J$) is Liouville regular. The set $L(J)$ of bad points is
+closed, since a sub-arc that works for one point works for all points of its
+relative interior.
+
+\subsection{Bounded radial tails}
+
+We use the setting of \cite[Section~4]{ai-liouville}: $\Omega$ is a bounded
+Jordan domain and $\varphi$ a homeomorphism of the closed unit disc onto
+$\overline\Omega$ that is a $C^1$-diffeomorphism of the open disc onto
+$\Omega$ (for instance the Riemann map), $c(\theta)=\varphi(e^{i\theta})$,
+and for an interval $I$ of angles and $0<r<1$
+\[
+\tau_I(r)=\sup_{\theta\in I}\ \operatorname{length}\varphi([r,1)e^{i\theta})\ \in[0,\infty].
+\]
+The radial-tail criterion \cite[Theorem~4.1]{ai-liouville} assumes
+$\tau_{\mathbb R}(r)\to0$ as $r\to1$. Boundedness suffices, locally and from
+either side.
+
+\begin{proposition}\label{nv:tails}
+\begin{enumerate}
+\item[(a)] If $\tau_I(r_0)<\infty$ for some $r_0<1$ and a closed interval
+$I=[\theta_1,\theta_2]$, then the arc $c|_I$ is Liouville regular. If
+$\tau_{\mathbb R}(r_0)<\infty$, the Jordan curve $c$ is Liouville regular.
+\item[(b)] The same holds for the exterior: $\psi$ a homeomorphism of
+$\{|z|\ge1\}$ onto the closure of the exterior domain $\Omega^+$ in the plane
+that is a $C^1$-diffeomorphism of $\{|z|>1\}$ onto $\Omega^+$, with the tails
+$\psi((1,r]e^{i\theta})$ in place of $\varphi([r,1)e^{i\theta})$.
+\item[(c)] More precisely, in (a) it suffices that
+\[
+\sup_{\theta\in I}\ \sup_{r\le u<s<1}\Big|\int_{\varphi([u,s]e^{i\theta})}\big(\xi-\xi(c(\theta))\big)\,dx\Big|\to0
+\quad\text{as }r\to1,
+\]
+and likewise in (b).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $c_r(\theta)=\varphi(re^{i\theta})$ on $I$ and let $f_r(t)$ be the
+integral of $\lambda$ along $c_r$ from $\theta_1$ to $t$. The $c_r$ are
+$C^1$-embeddings of $I$ and converge uniformly to $c|_I$. For $r<s<1$ and
+$t\in I$, Green's formula on the image of
+$\{ue^{i\theta}:r\le u\le s,\ \theta_1\le\theta\le t\}$ gives, exactly as in
+the proof of \cite[Theorem~4.1]{ai-liouville},
+\[
+|f_s(t)-f_r(t)|\le E(r)+\Big|\int_{\eta_{\theta_1}}\lambda\Big|+\Big|\int_{\eta_t}\lambda\Big|,
+\]
+where $D$ is the open unit disc, $E(r)=\operatorname{Area}(\Omega\setminus\varphi(rD))\to0$ and
+$\eta_\theta$ is the radial side $\varphi([r,s]e^{i\theta})$. Only tails with
+angle in $I$ enter. On $\eta_\theta$ write
+$\xi=(\xi-\xi(c(\theta)))+\xi(c(\theta))$. Let $m$ be the modulus of
+continuity of $\varphi$ on the closed disc and $M=\max|\xi|$ on
+$\overline\Omega$. Every point of $\eta_\theta$ is within $m(1-r)$ of
+$c(\theta)$, and the end points of $\eta_\theta$ are within $m(1-r)$ of each
+other, so
+\[
+\Big|\int_{\eta_\theta}\lambda\Big|\le m(1-r)\,\tau_I(r)+M\,m(1-r)\le m(1-r)\big(\tau_I(r_0)+M\big)
+\]
+for $r\ge r_0$ ($\tau_I$ is non-increasing in $r$). Hence
+$\sup_t|f_s(t)-f_r(t)|\to0$ as $r\to1$, the $f_r$ are uniformly Cauchy, and
+any sequence $r_n\to1$ gives an approximating sequence as in
+Definition~\ref{nv:def-reg}. For the closed curve take $I=[0,2\pi]$ and use
+$f_r(t+2\pi)=f_r(t)+f_r(2\pi)$, as in \cite[Definition~1.2]{ai-liouville}.
+(c) is the same estimate with the first radial term kept as it is.
+
+(b) The same computation on the image of
+$\{ue^{i\theta}:s\le u\le r,\ \theta_1\le\theta\le t\}$, $1<s<r$, with $M$ and
+$m$ taken on the compact annulus $\{1\le|z|\le r_0\}$. The area term is at most
+$\operatorname{Area}\psi(\{1<|z|\le r\})$. These sets have finite area and
+decrease to the empty set as $r\to1$, so their areas tend to $0$; no
+hypothesis on the area of the curve is needed, since the curve
+$\psi(\{|z|=1\})$ is not in these sets.
+\end{proof}
+
+The only change against \cite[Theorem~4.1]{ai-liouville} is the subtraction
+of the constant $\xi(c(\theta))$: the radial term becomes oscillation times
+length, and the oscillation tends to $0$ by itself.
+
+\subsection{Accumulation points of bad points}
+
+\begin{lemma}\label{nv:radial}
+Let $\beta$ be a compact Jordan arc and $o$ a point not on $\beta$ such that
+$|z-o|$ is monotone (not necessarily strictly) along $\beta$. Then $\beta$ is
+Liouville regular.
+\end{lemma}
+
+\begin{proof}
+Put $o=0$, parametrise $\beta$ by any parameter, and let $V$ be the
+oscillation of a continuous argument of $\beta$ about $0$. Let $p$ be off
+$\beta$ and $r_p=|p|$. By monotonicity the parameters with $|\beta|\le r_p$
+form an interval, and so do those with $|\beta|>r_p$. On the first part the
+arc lies in the closed disc $\{|z|\le r_p\}$ minus the point $p$, which lies
+in an open half-plane bounded by the line through $p$ perpendicular to $p$
+(for $p\ne0$); so the argument of $\beta-p$ changes by less than $\pi$ there,
+also along stretches on the circle through $p$. On the second part
+$(\beta-p)/\beta=1-p/\beta$ has positive real part, so the change of
+$\arg(\beta-p)$ differs from the change of $\arg\beta$ by less than $\pi$, and
+the latter is at most $V$. Hence $W(p)\le V+2\pi$ for all $p$ off $\beta$
+(for $p=0$ the bound is $V$), with $W$ computed for $\beta$, and
+Theorem~\ref{nv:wind}(A) applies.
+\end{proof}
+
+\begin{proposition}\label{nv:twosided}
+Let $J$ be a Jordan curve with parametrisation $\gamma$, and let $x=\gamma(t^*)$
+be a bad point that is a two-sided limit of bad points: there are bad points
+$x_k\to x$, $x_k\ne x$, on each of the two sub-arcs of $J$ at $x$. Then for no
+point $o$ of the plane ($o=x$ included) and no one-sided parameter
+neighbourhood $[t^*,t^*+\varepsilon]$ or $[t^*-\varepsilon,t^*]$ is
+$|\gamma-o|$ monotone on it; and for no direction is a linear function
+monotone along $\gamma$ on it. If $L(J)$ is uncountable, all its points except
+countably many are two-sided limits of $L(J)$.
+\end{proposition}
+
+\begin{proof}
+Suppose $|\gamma-o|$ is monotone on $[t^*,t^*+\varepsilon]$ (the other side
+is the same). There is a bad point $x_k=\gamma(t_k)$ with
+$t^*<t_k<t^*+\varepsilon$ and $x_k\ne o$. A compact sub-arc of
+$\gamma|_{[t^*,t^*+\varepsilon]}$ that contains $x_k$ in its relative interior
+and avoids $o$ is Liouville regular by Lemma~\ref{nv:radial}, so $x_k$ is not
+bad, a contradiction. For a linear function the same argument uses
+Corollary~\ref{nv:windex} in rotated coordinates ($W$ does not depend on the
+choice of coordinates). The points of a closed subset of the circle that are
+not two-sided limits are isolated from one side, hence end points of
+complementary intervals; there are countably many.
+\end{proof}
+
+So at all but countably many points of an uncountable bad set, no one-sided
+arm of the curve is radially monotone about any point. Asano and Ike prove
+directly that a Jordan arc with one coordinate of bounded variation is
+Liouville regular \cite[Proposition~3.7]{ai-liouville}. Lemma~\ref{nv:radial}
+can also be derived from that proposition alone, by lifting the arc to the
+coordinates $(|z-o|^2/2,\arg(z-o))$, in which the map back to the plane is a
+local area-preserving diffeomorphism and the first coordinate of the lifted
+arc is monotone; we do not write out this route.
+
+\subsection{Self-similar arcs}
+
+Let $f_1,\dots,f_m$ be similarities with ratios $r_i\in(0,1)$, $d$ the
+similarity dimension, $\sum_ir_i^d=1$, and $\gamma:[0,1]\to\mathbb R^2$ a
+continuous map with $0=t_0<\dots<t_m=1$ and
+$\gamma(t_{i-1}+p_is)=f_i(\gamma(s))$ for all $s\in[0,1]$, or with $1-s$ in
+place of $s$ (reversed pieces are allowed), where
+$p_i=t_i-t_{i-1}=r_i^d$. Curves of von Koch type are of this form.
+
+\begin{proposition}\label{nv:selfsim}
+$\gamma$ is H\"older continuous of exponent $1/d$:
+\[
+|\gamma(s)-\gamma(t)|\le3D\,p_{\min}^{-1/d}|s-t|^{1/d},\qquad D=\operatorname{diam}\gamma([0,1]),\ p_{\min}=\min_ip_i .
+\]
+Hence $\gamma$ has finite $d$-variation. If $\gamma$ is a Jordan arc and
+$d\le2$, then $\gamma$ is Liouville regular: for $d<2$ by
+\cite[Corollary~3.5]{ai-liouville}, for $d=2$ by Theorem~\ref{nv:thm}.
+\end{proposition}
+
+\begin{proof}
+For a word $w$ let $I_w$ be the parameter interval of level $|w|$; then
+$|I_w|=p_w=r_w^d$ and $\operatorname{diam}\gamma(I_w)=r_wD=p_w^{1/d}D$.
+\emph{Claim:} if $s\in I_u$ and $e$ is the right end point of $I_u$, then
+$|\gamma(s)-\gamma(e)|\le Dp_{\min}^{-1/d}(e-s)^{1/d}$. For $s\ne e$ let $u'$
+be the longest word extending $u$ by last letters (last in the order of the
+parameter) such that $s\in I_{u'}$; $e$ is the right end point of each of
+these intervals. Then $s$ is not in the last child of $I_{u'}$, so
+$e-s\ge p_{u'}p_{\min}$, while $|\gamma(s)-\gamma(e)|\le p_{u'}^{1/d}D$. The
+same holds for left end points. Now let $s<t$ and let $w$ be the longest word
+with $[s,t]\subset I_w$; $s$ and $t$ lie in different children, with end
+points $s\le e\le b\le t$ between them. If $e<b$ then $b-e\ge p_wp_{\min}$ and
+$|\gamma(e)-\gamma(b)|\le p_w^{1/d}D$. Adding the three estimates gives the
+H\"older bound. A H\"older-$1/d$ map has finite $d$-variation, since every
+partition sum of $d$-th powers is at most $(3Dp_{\min}^{-1/d})^d$. The last
+sentence follows; Liouville regularity and $p$-variation do not depend on the
+parametrisation \cite[Lemma~2.3]{ai-liouville}.
+\end{proof}
+
+A Jordan curve that is a finite union of such arcs, such as the von Koch
+snowflake, then inscribes every rectangle by \cite[Corollary~2.8]{ai-liouville}.
+We have not checked whether a self-similar Jordan arc with $d\ge2$ exists; if
+none exists, the case $d=2$ is empty and Theorem~\ref{nv:thm} is not needed
+for this family.
+
+\subsection{Beads on a string}
+
+\begin{lemma}\label{nv:sweep}
+Let $G$ be a rectifiable Jordan arc from $a$ to $b$ inside a closed disc $D$,
+meeting the circle of $D$ only in $a$ and $b$. Then
+$|\Lambda(G)|\le\operatorname{Area}(D)$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be one of the two arcs of the circle from $b$ to $a$. Then $G$
+followed by $C$ is a rectifiable Jordan curve inside $D$, and so is the
+segment from $a$ to $b$ followed by $C$. Their interiors lie in $D$, on the
+same side of $C$, so the two curves have the same orientation. By Green's
+formula for rectifiable Jordan curves \cite[Chapter~10]{apostol} the integrals of $\lambda$ over the two curves are signed areas with
+the same sign, each of modulus at most $\operatorname{Area}(D)$. Their
+difference is $\Lambda(G)$, so $|\Lambda(G)|\le\operatorname{Area}(D)$.
+\end{proof}
+
+So an embedded arc that enters and leaves a disc has small anomaly however
+often it coils inside it. Let $K$ be a compact nowhere dense subset of the
+first axis with at least two points, $I$ the segment from $\min K$ to $\max K$,
+$(a_n,b_n)$ the components of $I\setminus K$ (the \emph{gaps}),
+$l_n=b_n-a_n$, $D_n$ the closed disc with diameter $[a_n,b_n]$, and $G_n$ a
+rectifiable Jordan arc from $a_n$ to $b_n$ inside $D_n$ that meets the circle
+of $D_n$ only in $a_n$ and $b_n$. Let $J_K$ be the union of $K$ and all $G_n$,
+parametrised along $I$: by the identity on $K$ and by a parametrisation of
+$G_n$ on $[a_n,b_n]$. It is a Jordan arc, since the open discs are disjoint
+and $\operatorname{diam}D_n\to0$. Put
+\[
+\omega_n=\sup\{|\Lambda(\alpha)|:\ \alpha\text{ a sub-arc of }G_n\}.
+\]
+(Here $\omega_n$, with the index of a bead, is this largest anomaly; it is
+neither a $p$-variation nor a harmonic measure.)
+
+\begin{proposition}\label{nv:beads}
+If $\omega_n\to0$, then $J_K$ is Liouville regular. Conversely, if each $G_n$
+is a finite concatenation of $C^1$-embedded arcs and $J_K$ is Liouville
+regular, then $\omega_n\to0$.
+\end{proposition}
+
+\begin{proof}
+If there are finitely many gaps, $J_K$ is rectifiable and both statements are
+trivial; let there be infinitely many. \emph{If.} Let $J_N$ be $J_K$ with $G_n$
+replaced by the segment $[a_n,b_n]$ for $n>N$. It is a rectifiable Jordan
+arc, Liouville regular with the classical primitive $f_N$
+\cite[Proposition~3.4 and Corollary~3.5]{ai-liouville}. As $\lambda$ vanishes
+on the axis, for $M>N$ the difference $f_M(t)-f_N(t)$ is the sum of
+$\Lambda(G_n)$ over the gaps with $N<n\le M$ that lie before $t$, plus, if $t$
+lies in such a gap, the integral of $\lambda$ over the part of $G_n$ up to
+$t$. By Lemma~\ref{nv:sweep}, $|\Lambda(G_n)|\le\frac\pi4l_n^2$, and the
+partial term is at most $\omega_n+l_n^2$ (anomaly plus segment term). So
+\[
+\sup_t|f_M(t)-f_N(t)|\le\tfrac\pi4\sum_{n>N}l_n^2+\sup_{n>N}(\omega_n+l_n^2)\to0,
+\]
+since $\sum_nl_n^2\le|I|\max_nl_n$. Also $J_N\to J_K$ uniformly. By
+\cite[Lemma~2.1]{ai-liouville} (a uniform limit of Liouville regular arcs
+whose primitives converge uniformly is Liouville regular) $J_K$ is Liouville
+regular. \emph{Only if.} Let $f$ be a Liouville primitive of $J_K$. On each
+open interval of parameters on which $G_n$ is a $C^1$-embedding the
+increments of $f$ are the classical integrals \cite[Lemma~6.2]{ai-liouville},
+hence, by continuity of $f$ and of the classical primitive across the
+finitely many junctions, on all of $G_n$. So $\omega_n$ is at most the
+oscillation of $f$ over $[a_n,b_n]$ plus $l_n^2$, which tends to $0$ by
+uniform continuity of $f$.
+\end{proof}
+
+Proposition~\ref{nv:beads} concerns only the whole arc $J_K$. What matters is
+$\omega_n$, the largest anomaly of a sub-arc of a gap arc, and not the sum of
+the anomalies of the whole gap arcs, which is always finite by
+Lemma~\ref{nv:sweep}.
+
+\section{Remarks}\label{nv:remarks}
+
+\paragraph{What the theorem does not give.} Theorem~\ref{nv:thm} extends the
+variation criteria of \cite{ai-liouville,li-pan} to the end point of their
+range. It gives no criterion of a new kind. We know of no curve with a name
+that Theorem~\ref{nv:thm} covers and that no published criterion covers. The
+class of Li and Pan is strictly enlarged. An example is the Jordan curve of
+\cite[Example~5.1]{li-pan}, two rotated copies of a spiral joined at the
+centre and closed by an arc of a circle, built with
+$r=\theta^{-1/2}(\log\theta)^{-\beta}$, $\beta>1/2$, for $\theta$ so large
+that $r$ is strictly decreasing. It has finite $2$-variation by
+Proposition~\ref{nv:spiral}. It has infinite $p$-variation for every $p<2$,
+by the points $\theta_0+\pi j$ and $\int r^pd\theta=\infty$. But each of its
+two spirals is Liouville regular already by \cite[Theorem~5.2]{ai-liouville} (invariance under rotations, which are area-preserving and bi-Lipschitz) and
+\cite[Theorem~6.3]{ai-liouville}, so the curve inscribes every rectangle by
+\cite[Corollary~2.8]{ai-liouville}. The other criteria of \cite{ai-liouville}
+(one coordinate of bounded variation, quasicircles, boundaries of H\"older
+domains, images under area-preserving bi-Lipschitz maps, arcs that can be
+enhanced to geometric $2$-rough paths) were not compared with
+Theorem~\ref{nv:thm} curve by curve.
+
+\paragraph{Random curves.} The following uses only $p<2$ and not
+Theorem~\ref{nv:thm}. We did not find it written elsewhere; our search was
+limited.
+
+\begin{remark}\label{nv:sle}
+Let $0\le\kappa\le4$. Almost surely the Jordan curve formed by a chordal
+SLE$_\kappa$ in the unit disc $D$ from $1$ to $-1$ together with either arc of
+the unit circle between $-1$ and $1$ inscribes a rectangle of every similarity
+class.
+\end{remark}
+
+The inputs, quoted:
+\begin{itemize}
+\item Werness \cite[Theorem~1.1]{werness}: ``Fix $0\le\kappa\le4$ and let
+$\gamma:[0,\infty]\to D$ be a chordal SLE$_\kappa$ from $1$ to $-1$ in $D$ and
+$d=1+\kappa/8$ [\dots]. Then, with probability one the following holds: for
+any $\alpha<1/d$, $\gamma$ can be reparametrized as a curve
+$\tilde\gamma:[0,1]\to D$ which is be [\emph{sic}] H\"older continuous of
+order $\alpha$ [\dots]''; and in \cite[Section~4]{werness}: ``Thus for
+SLE$_\kappa$ in $D$ from $1$ to $-1$, the main regularity result implies that
+a sample path $\gamma$ has finite $p$ variation for all $p>1+\kappa/8$ with
+probability one.'' The $p$-variation there is the supremum over all
+partitions, as here. The SLE in $D$ is defined there as the image of the SLE
+in the upper half-plane $\mathbb H$ under a conformal map.
+\item Rohde and Schramm \cite[Theorem~6.1]{rohde-schramm}: ``In the range
+$\kappa\in[0,4]$, the SLE$_\kappa$ trace $\gamma$ is a.s.\ a simple path and
+$\gamma[0,\infty)\subset\mathbb H\cup\{0\}$.''
+\item Rohde and Schramm \cite[Theorem~7.1]{rohde-schramm}: ``For all
+$\kappa\ne8$ the SLE$_\kappa$ trace $\gamma(t)$ is transient a.s. That is,
+$\mathbf P[\liminf_{t\to\infty}|\gamma(t)|=\infty]=1$.''
+\end{itemize}
+A M\"obius map from $\mathbb H$ onto $D$ extends to a homeomorphism of the
+closures (with the point $\infty$ added to $\mathbb H$); take the one with
+$0\mapsto1$ and $\infty\mapsto-1$. So almost surely the trace in $D$, with its
+end point $-1$, is a Jordan arc in the closed disc that meets the circle
+exactly at $1$ and $-1$. With an arc of the circle it forms a Jordan curve.
+The trace has finite $p$-variation for some $p<2$, since
+$1+\kappa/8\le3/2$, and the circular arc is rectifiable. By
+\cite[Corollary~3.5]{ai-liouville} (``If a Jordan arc is of finite
+$p$-variation for some $p<2$, then it is Liouville regular'') both arcs are
+Liouville regular, and \cite[Corollary~2.8]{ai-liouville} applies.
+
+\paragraph{An open question.} For a partition
+$\Delta=\{a=t_0<\dots<t_m=b\}$ put
+\[
+S_\Delta(t_j)=\sum_{i<j}\big(x(t_i)\xi(t_{i+1})-\xi(t_i)x(t_{i+1})\big),
+\]
+a \emph{L\'evy sum} of $\gamma=(x,\xi)$. The polygonal interpolation
+$P=\gamma^\Delta$ satisfies
+\[
+\int_{a}^{t_j}P^*\lambda=\tfrac12\big(x(t_j)\xi(t_j)-x(a)\xi(a)\big)-\tfrac12S_\Delta(t_j).
+\]
+Suppose that there is a continuous $F:[a,b]\to\mathbb R$ such that
+$\max_j|S_\Delta(t_j)-F(t_j)|\to0$ as $\mesh\Delta\to0$. Then $\gamma$
+is Liouville regular. Indeed, take the embedded interpolations $P_n$ of (BG)
+and let $f=\frac12(x\xi-x(a)\xi(a))-\frac12F$. The primitives $f_n$ of $P_n$
+converge to $f$ uniformly on the points of $\Delta_n$. On an edge
+$[t_j,t_{j+1}]$ of $P_n$, $|f_n(t)-f_n(t_j)|\le\max|\xi|\cdot
+|x(t_{j+1})-x(t_j)|$, which tends to $0$ uniformly as $\mesh\Delta_n\to0$, and $f$ is uniformly continuous. So $f_n\to f$
+uniformly, and (RD) gives $C^1$-embeddings. We do not know whether a
+converse holds: \emph{if a Jordan arc whose image has zero area is Liouville
+regular, do its L\'evy sums converge in this sense?} Theorem~\ref{nv:thm}
+does not answer this for arcs of finite $2$-variation, since it says nothing
+about interpolations that are not embedded and gives only a subsequence. The
+question is put for zero area because an arc of positive area can have two
+Liouville primitives \cite[Proposition~7.3]{ai-liouville}. An example
+suggesting a negative answer, an arc built from scaled ``annular combs''
+whose L\'evy sums along two families of partitions differ by a fixed amount,
+is described in the notes of the repository; its proof has not been
+completed.
+
+\section{A computer test of Lemma~\ref{nv:arches}}\label{nv:verify}
+
+Lemma~\ref{nv:arches} was tested by an exact computer search. The search is a
+test and not part of the proof. The program
+\file{code/rust/src/bin/archcheck.rs} works with lattice polygons and
+rational arithmetic and decides embeddedness exactly. For every sub-arc
+between two vertices it checks the identity
+$\int P^*\lambda-\ell=\sum\mp\operatorname{Area}(\operatorname{int}K_i)$, the
+inequality~\eqref{nv:A1}, and $(\int P^*\lambda-\ell)^2\le
+\omega_{x_P,2}\,\omega_{\xi_P,2}$ with the exact $2$-variation, computed over
+the vertices (see (PV)). It first validates itself on known answers. A
+U-shaped arc gives equality in \eqref{nv:A1}. A staircase has two arches.
+Paths with $k=1,2,3$ loops inside one arch are recognised as not embedded and
+violate \eqref{nv:A1}, so the test can fail. The test set consists of square
+spirals of $1$, $2$, $5$, $12$ and $30$ turns, double spirals of $2$, $6$ and
+$15$ turns, combs of $3$, $10$ and $40$ teeth, a sheared copy of each, and
+$3000$ random self-avoiding lattice walks of $5$ to $44$ edges. Over
+$1\,037\,728$ sub-arcs there were no failures of the identity or of either
+inequality, and $1248$ cases of equality in \eqref{nv:A1}. The output is
+\file{code/results/variation/archcheck.txt}.
+
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057}
+(2024; version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598}
+(2026; version~3).
+\bibitem{apostol} T.~M.~Apostol, \emph{Mathematical Analysis}, 2nd ed.,
+Addison-Wesley, Reading, Mass., 1974.
+\bibitem{bg-interp} H.~Boedihardjo and X.~Geng, \emph{Simple piecewise geodesic
+interpolation of simple and Jordan curves with applications}, preprint,
+\href{https://arxiv.org/abs/1309.1576}{arXiv:1309.1576} (2013).
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{li-pan} X.~Li and Y.~Pan, \emph{Rectangular pegs on Jordan curves of
+finite $p$-variation}, preprint,
+\href{https://arxiv.org/abs/2609.04918}{arXiv:2609.04918} (2026; version~1).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{pommerenke} Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal
+Maps}, Grundlehren der mathematischen Wissenschaften 299, Springer, Berlin,
+1992.
+\bibitem{rohde-schramm} S.~Rohde and O.~Schramm, \emph{Basic properties of SLE},
+\href{https://arxiv.org/abs/math/0106036}{arXiv:math/0106036} (2001;
+version~4).
+\bibitem{rudin-rca} W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed.,
+McGraw-Hill, New York, 1987.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke-survey}).
+\bibitem{werness} B.~M.~Werness, \emph{Regularity of Schramm--Loewner evolutions,
+annular crossings, and rough path theory}, preprint,
+\href{https://arxiv.org/abs/1107.3524}{arXiv:1107.3524} (2011; version~2).
+\bibitem{yang-area} D.~Yang, \emph{Notes on area operator, geometric $2$-rough paths
+and Young integral when $p^{-1}+q^{-1}=1$}, preprint,
+\href{https://arxiv.org/abs/1204.0112}{arXiv:1204.0112} (2012; version~2).
+\end{thebibliography}}
+\end{document}

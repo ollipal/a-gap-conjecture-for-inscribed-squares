@@ -1,0 +1,71 @@
+validation: margcert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: qi encloses 1/3 exactly (checked by rationals): expected lo <= 1/3 <= hi, lo < hi, got [3.333333333333333e-1, 3.3333333333333337e-1]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: finger_dumbbell, a = (20, 15/2), b = (21, 15/2): reachm^2 = 17/4 (the wall corners): expected 17/4, got 17/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (26, 0): reachm^2 = 1/4 (1 + 5)^2 + 361/4 = 397/4: expected 397/4, got 397/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (27, 0): reachm^2 = 49/4 + 361/4 = 205/2: expected 205/2, got 205/2: PASS
+validation: verify_cert accepts the referee's certificate on finger_dumbbell ((20,0),(26,0)) / ((20,0),(27,0)), rho = 10: expected Ok, got Some(Ok(())): PASS
+validation: NEGATIVE verify_cert, both pairs below rho ((20,0),(25,0)) / ((20,0),(26,0)): expected Err(high pair not above rho_hi), got Some(Err("high pair not above rho_hi")): PASS
+validation: NEGATIVE verify_cert, high pair (20,0),(30,0) has d = 10 > 8.94: expected Err(high pair too long), got Some(Err("high pair too long")): PASS
+validation: chord (20,15/2)-(21,15/2) of finger_dumbbell lies in the exterior (the wall): expected Outside, got Outside: PASS
+validation: chord (1,0)-(1,2) of the 2 x 2 square lies inside: expected Inside, got Inside: PASS
+validation: NEGATIVE chord (20,0)-(26,0) of finger_dumbbell: over the wall, then along the edge y = 0 (not plainly outside): expected OutsideTouching, got OutsideTouching: PASS
+validation: NEGATIVE chord (10,5)-(30,5) of finger_dumbbell crosses the wall: partly inside, partly outside: expected Mixed, got Mixed: PASS
+validation: NEGATIVE branch and bound alone on finger_dumbbell (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (7, 10): PASS
+validation: NEGATIVE branch and bound alone on the 8-gon (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (1, 4): PASS
+validation: CERT on finger_dumbbell P_2 (marginal pair by hand, referee section 2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the 8-gon ...;41,11;1,12 (even number of m-large squares, so a marginal pair by B2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the variant ...;41,37;1,40 (G/rho >= 1.383 > 2/sqrt5): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on 2 x 2 square perturbed 0,0;2,1/50;2,2;-1/50,2 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on circle-like 20-gon of radius about 100 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: census, 3-4-5 triangle, square in the right angle (side 12/7): FT^2 by hand (the triangle has sliding families, the FT of this square is still defined): expected the multiset ["369/49", "484/49", "628/49", "820/49"], got square side 1.714286 edges [0, 0, 1, 2]: mu = 2.744196, FT^2 = ["820/49", "484/49", "369/49", "628/49"]: m-large: PASS
+validation: NEGATIVE census of the unit square (sliding families: must be refused): expected INCOMPLETE, got Some("INCOMPLETE (sliding families)"): PASS
+validation: margcert: 27 of 27 cases PASS
+CENSUS results/marginal/octagon.poly: 0,0;18,0;177/10,-7;213/10,-36/5;21,0;40,0;41,11;1,12
+  rho in [5.930999774, 5.931005705]
+  square side 11.868222 edges [0, 1, 6, 6]: mu = 18.991058, FT^2 = ["14706562490794/11939277289", "11486730985064/11939277289", "4306023074984/11939277289", "10765660466834/11939277289"]: m-large
+  square side 11.790684 edges [0, 3, 6, 6]: mu = 21.887809, FT^2 = ["57625473425/56145049", "44584828913/56145049", "26897755705/56145049", "41546218185/56145049"]: m-large
+  square side 11.707911 edges [0, 0, 6, 7]: mu = 13.969314, FT^2 = ["395788193/243049", "313196645/243049", "47429005/243049", "300736593/243049"]: m-large
+  square side 3.310528 edges [1, 2, 3, 3]: mu = 3.992436, FT^2 = ["994668633311301/62402574220900", "12493808359073921/15600643555225", "24294560787955153/31201287110450", "11004923179871953/15600643555225"]: CONFINED
+  square side 3.276983 edges [0, 1, 3, 4]: mu = 7.422063, FT^2 = ["3257631873/59136100", "411120986/591361", "393944666/591361", "349783369/591361"]: m-large
+CENSUS results/marginal/octagon.poly: squares 5, cyclic 5, m-large 4, confined 1, undecided 0 (exact)
+CENSUS results/marginal/octagon_perturbed_a.poly: 0,0;18,1/10;177/10,-7;213/10,-36/5;21,-1/10;40,0;41,11;1,12
+  rho in [5.913301214, 5.913307128]
+  square side 11.833227 edges [0, 1, 6, 6]: mu = 18.993416, FT^2 = ["83643096327476893/68036229150050", "32673074908988474/34018114575025", "24544059188832713/68036229150050", "30647465917665029/34018114575025"]: m-large
+  square side 11.738033 edges [0, 3, 6, 6]: mu = 21.887895, FT^2 = ["20141268361313156737/19684143016112450", "7793975112823361186/9842071508056225", "9430278392687497517/19684143016112450", "7273774727004603041/9842071508056225"]: m-large
+  square side 11.639522 edges [0, 0, 6, 7]: mu = 13.946890, FT^2 = ["1678079457972946645/1031676541357284", "1326799127429328325/1031676541357284", "200677331349829685/1031676541357284", "1278515461612476533/1031676541357284"]: m-large
+  square side 3.310402 edges [1, 2, 3, 3]: mu = 3.994065, FT^2 = ["21453741785/1344846464", "350054734647689/437075100800", "68062387171621/87415020160", "308269750792117/437075100800"]: CONFINED
+  square side 3.282550 edges [1, 1, 3, 4]: mu = 7.360995, FT^2 = ["65919108668950706/1216573342556045", "16814584992061567729/24331466851120900", "16230299382829732093/24331466851120900", "2905652129925643621/4866293370224180"]: m-large
+CENSUS results/marginal/octagon_perturbed_a.poly: squares 5, cyclic 5, m-large 4, confined 1, undecided 0 (exact)
+CENSUS results/marginal/octagon_perturbed_b.poly: 0,0;18,1/97;177/10,-7;213/10,-36/5;21,-1/89;40,1/53;41,11;1,12
+  rho in [5.929175810, 5.929181740]
+  square side 11.864632 edges [0, 1, 6, 6]: mu = 18.991294, FT^2 = ["1689906228431874607407965/1372194989038085933956", "1319953379890347293311877/1372194989038085933956", "494908531772619835719085/1372194989038085933956", "3473591172414955395220869605/3854495724207983388482404"]: m-large
+  square side 11.785281 edges [0, 3, 6, 6]: mu = 21.887786, FT^2 = ["1246651199026219430993525/1215004163175605907556", "964563472789583807172125/1215004163175605907556", "582078355103688684988357/1215004163175605907556", "2523693871302196025594393213/3412946694360276994324804"]: m-large
+  square side 11.700839 edges [0, 0, 6, 7]: mu = 13.967004, FT^2 = ["14727582537931780204057/9045118360996626276", "11653277962556571301057/9045118360996626276", "1764496472766499447625/9045118360996626276", "31432037993078974713359321/25407737476039523209284"]: m-large
+  square side 3.310502 edges [1, 2, 3, 3]: mu = 3.992602, FT^2 = ["5267794435362704952935015281/330458319840451118151160900", "66162498030540054022978119346/82614579960112779537790225", "128653438534281813084937283513/165229159920225559075580450", "58276522781928124924016173178/82614579960112779537790225"]: CONFINED
+  square side 3.277051 edges [0, 1, 3, 4]: mu = 7.416528, FT^2 = ["214113034727975322974048394233150677/3892617988136777597161069734832900", "27032373480168846285808572547169681/38926179881367775971610697348329", "25931375117939031921392019492448601/38926179881367775971610697348329", "23053026682234891215060070607087306/38926179881367775971610697348329"]: m-large
+CENSUS results/marginal/octagon_perturbed_b.poly: squares 5, cyclic 5, m-large 4, confined 1, undecided 0 (exact)
+CENSUS results/marginal/octagon_top7.poly: 0,0;18,0;177/10,-7;213/10,-36/5;21,0;40,0;41,7;1,8
+  rho in [3.955866599, 3.955870555]
+  square side 7.805471 edges [0, 0, 6, 7]: mu = 9.609372, FT^2 = ["174434585/108241", "146533265/108241", "9994977/108241", "141299681/108241"]: m-large
+  square side 7.766893 edges [0, 1, 6, 6]: mu = 18.460895, FT^2 = ["11350920271586/11939277289", "9234672987176/11939277289", "4068961096104/11939277289", "8585489681554/11939277289"]: m-large
+  square side 7.689577 edges [0, 3, 6, 6]: mu = 21.417649, FT^2 = ["43275992201/56145049", "34725115241/56145049", "25754615289/56145049", "32022225289/56145049"]: m-large
+  square side 3.310528 edges [1, 2, 3, 3]: mu = 3.992436, FT^2 = ["994668633311301/62402574220900", "10701398492861201/15600643555225", "20314128832953433/31201287110450", "9104908696633793/15600643555225"]: m-large
+  square side 3.276983 edges [0, 1, 3, 4]: mu = 7.422063, FT^2 = ["3257631873/59136100", "360791474/591361", "335863634/591361", "294722969/591361"]: m-large
+CENSUS results/marginal/octagon_top7.poly: squares 5, cyclic 5, m-large 5, confined 0, undecided 0 (exact)
+CENSUS results/marginal/octagon_top37.poly: 0,0;18,0;177/10,-7;213/10,-36/5;21,0;40,0;41,37;1,40
+  rho in [19.288283263, 19.288302552]
+  square side 37.224169 edges [4, 6, 7, 7]: mu = 42.481194, FT^2 = ["8901281426000/4750379929", "54603706000/30257197", "958168711273297/475037992900", "9244996736561/4750379929"]: m-large
+  square side 37.214161 edges [0, 4, 6, 7]: mu = 42.864578, FT^2 = ["5770841081/2968729", "5770130000/2968729", "5454659600/2968729", "586539021697/296872900"]: m-large
+  square side 37.184337 edges [4, 6, 6, 7]: mu = 42.435737, FT^2 = ["8615618978000/4784350561", "8945760034000/4784350561", "997930008653273/478435056100", "9281252082041/4784350561"]: m-large
+  square side 28.445298 edges [1, 5, 6, 7]: mu = 40.934356, FT^2 = ["121600476175840565/69279853196304", "129787654979265985/69279853196304", "120605768762153041/69279853196304", "116086811048481533/69279853196304"]: m-large
+  square side 28.343972 edges [3, 5, 6, 7]: mu = 41.096825, FT^2 = ["14239077270159505/8175161882176", "15202142483932885/8175161882176", "14267885188850437/8175161882176", "13807431633791569/8175161882176"]: m-large
+  square side 3.310528 edges [1, 2, 3, 3]: mu = 3.992436, FT^2 = ["994668633311301/62402574220900", "36562119481048466/15600643555225", "79599504499672273/31201287110450", "38283201188020673/15600643555225"]: CONFINED
+  square side 3.276983 edges [0, 1, 3, 4]: mu = 7.422063, FT^2 = ["3257631873/59136100", "1199524394/591361", "1309909025/591361", "1265065625/591361"]: CONFINED
+CENSUS results/marginal/octagon_top37.poly: squares 7, cyclic 7, m-large 5, confined 2, undecided 0 (exact)

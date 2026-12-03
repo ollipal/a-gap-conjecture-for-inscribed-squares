@@ -1,0 +1,71 @@
+% Paper H: A non-regular arc with no inscribed square.
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\theoremstyle{plain}
+\newtheorem{thmR}{Theorem}\renewcommand{\thethmR}{R}
+\newtheorem{thmE}{Theorem}\renewcommand{\thethmE}{E}
+\newtheorem{thmT}{Theorem}\renewcommand{\thethmT}{T}
+\hypersetup{pdftitle={A non-regular arc with no inscribed square},pdfauthor={Olli Paloviita}}
+\title{A non-regular arc with no inscribed square}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785004}}
+\begin{document}
+\maketitle
+\begin{abstract}
+By a theorem of Asano and Ike, a closed curve without self-intersections can
+fail to have an inscribed square, four of its points forming a square, only
+if it has a point near which it is not Liouville regular, a condition of
+theirs on the convergence of the areas swept by smooth approximating curves.
+Do squares appear near every such point? They need not. We construct an arc
+without self-intersections, a string of coils converging to circles,
+continuously differentiable except at one end point and not Liouville
+regular there, whose part from some point on to that end point contains no
+four corners of a square, nor of a rectangle whose diagonals meet at an
+angle within $0.55$ radians of a right angle. Both are computer-assisted
+theorems: part of each proof is a computation in interval arithmetic.
+
+This is not a counterexample to the inscribed square problem, which is about
+closed curves: a closed curve that continues the arc through its end point
+along the line on which the coils are strung has an inscribed square, away
+from that point, given a second theorem of Asano and Ike, on curves of
+finite length, and a result of a companion paper on near-square rectangles.
+For a single coil converging to a circle we prove squares arbitrarily near
+the circle when the rate at which the coil approaches the circle decreases
+at most geometrically from one turn to the next, and none near the circle
+when each turn lies closer to the circle than the drop of the coil along a
+side of the square, a hypothesis checked by computer for a list of laws of
+approach; between these regimes nothing is proved. A companion paper on
+spirals proves that a spiral whose distance from its centre decreases
+monotonically and which is not Liouville regular has inscribed squares
+arbitrarily near its centre; whether every closed curve through a point like
+the end point of our arc has an inscribed square remains open.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{beads_intro}
+\input{sp_beads}
+\input{beads_rect}
+\input{beads_coils}
+\input{beads_data}
+\input{beads_open}
+
+{\small\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057}
+(2024; version~4).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598}
+(2026; version~3).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{pF} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, this collection, \href{https://doi.org/10.5281/zenodo.24784987}{doi:10.5281/zenodo.24784987}.
+\bibitem{pL} O.~Paloviita, \emph{Spirals without inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24785035}{doi:10.5281/zenodo.24785035}.
+\bibitem{pI} O.~Paloviita, \emph{Inscribed squares on curves with one singular point}, this collection, \href{https://doi.org/10.5281/zenodo.24785010}{doi:10.5281/zenodo.24785010}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs,
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft in Solothurn
+94 (1911), p.~197 (cited after \cite{matschke-survey}).
+\end{thebibliography}}
+\end{document}

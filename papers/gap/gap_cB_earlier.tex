@@ -1,0 +1,517 @@
+% gap_cB_earlier.tex -- paper C, Appendix B: proofs and tables for the earlier form (the endpoint gap g_end).
+\section{The earlier form: proofs and tables}\label{app:earlier}
+
+This appendix contains the proofs for Appendix~\ref{sec:earlier} that are not
+in the companion papers, and the tables of certified values for the endpoint gap $\gE$.
+Everything in it concerns $\gE$, the endpoint gap, with the disc centred at the first
+point of the pair, and not the midpoint gap. The notions of \cite{pB} that
+are used are: the reach and $\gE$, with $0<\gE\le\rho$ and the infimum attained
+(\cite[Lemma~\extB{lem:basic}]{pB}, quoted as ``the basic
+lemma''); cyclic squares, the arcs $T_i$ and $G_i$ of a cyclic square with
+corners $p_1,\dots,p_4$, and $r$-large squares
+(\cite[Definition~\extB{def:large}]{pB}); and the lemma that an $r$-large
+cyclic square with $r\le\rho$ has side at least $\gEr{r}$ and is non-local for
+$r=\rho$ (\cite[Lemma~\extB{nb:S}]{pB}, quoted as ``the lemma on $r$-large
+squares''). An ordered pair $(a,b)$ is endpoint-admissible if $\reach(a,b)\ge\rho$.
+
+\subsection{Semicontinuity, reduction, and non-local squares}
+
+\begin{lemma}\label{lem:semi}
+Let $J_n\to J$ uniformly. Then $\liminf_n \gE(J_n)\ge \gE(J)$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma_n\to\gamma$ be the parametrisations. Let $\lambda=\liminf \gE(J_n)$
+and pass to a subsequence along which $\gE(J_n)\to\lambda$. By the basic lemma
+there are $s_n\ne t_n$ with $a_n=\gamma_n(s_n)$, $b_n=\gamma_n(t_n)$,
+$|a_n-b_n|=\gE(J_n)$ and $\reach_{J_n}(a_n,b_n)\ge\rho(J_n)$. Pass to a further
+subsequence with $s_n\to s$ and $t_n\to t$.
+
+Suppose $s=t$. The maps $\gamma_n$ converge uniformly, so they are
+equicontinuous; hence the image under $\gamma_n$ of the shorter parameter arc
+from $s_n$ to $t_n$, which is one of the two arcs of $J_n$ from $a_n$ to $b_n$,
+has diameter tending to $0$. Then $\reach_{J_n}(a_n,b_n)\to0$, while
+$\rho(J_n)\to\rho(J)>0$ by Lemma~\ref{mid:semi}(1): a contradiction.
+
+So $s\ne t$. Put $a=\gamma(s)$, $b=\gamma(t)$; then $|a-b|=\lambda$. As in
+the proof of Lemma~\ref{mid:cont}, with the distances measured from
+$\gamma_n(s_n)$ and $\gamma(s)$ in the place of the midpoints,
+$\reach_{J_n}(a_n,b_n)\to\reach_J(a,b)$. With Lemma~\ref{mid:semi}(1) this
+gives $\reach_J(a,b)\ge\rho(J)$, hence $\lambda=|a-b|\ge \gE(J)$.
+\end{proof}
+
+\begin{theorem}\label{thm:reduction}
+Suppose that there is a constant $c>0$ such that every simple polygon $P$ has
+an inscribed square of side at least $c\,\gE(P)$. Then every Jordan curve $J$
+has an inscribed square, of side at least $c\,\gE(J)$.
+\end{theorem}
+
+\begin{proof}
+Let $P_n$ be simple polygons converging uniformly to $J$ (\cite[Lemma~\extB{lem:polyapprox}]{pB}). By hypothesis $S(P_n)\ge c\,\gE(P_n)$,
+and by Lemma~\ref{lem:semi} and the basic lemma $\liminf \gE(P_n)\ge \gE(J)>0$.
+So $\limsup S(P_n)\ge c\,\gE(J)>0$, and Lemma~\ref{mid:usc} gives a square of
+side at least $c\,\gE(J)$ inscribed in $J$.
+\end{proof}
+
+\begin{theorem}\label{str:limit}
+Let Jordan curves $J_n$ converge uniformly to a Jordan curve $J$. If every
+$J_n$ has a non-local inscribed square, then $J$ has a non-local inscribed
+square; its side is at least $\gE(J)$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma_n\to\gamma$ be the parametrisations. Let $Q_n$ be a non-local
+square inscribed in $J_n$, with corners $\gamma_n(u_n^1),\dots,\gamma_n(u_n^4)$
+in the cyclic order of the square, numbered so that
+$a_n=\gamma_n(u_n^1)$ and $b_n=\gamma_n(u_n^2)$ satisfy
+$\reach_{J_n}(a_n,b_n)\ge\rho(J_n)$. The side of $Q_n$ is
+$s_n=|a_n-b_n|\ge \gE(J_n)$ by the definition of the endpoint gap, and
+$s_n\le\diam J_n$. By Lemma~\ref{lem:semi} and the basic lemma, $\liminf \gE(J_n)\ge \gE(J)>0$, and
+the diameters are bounded. Pass to a subsequence along which $u_n^i\to u^i$
+for each $i$ and $s_n\to s$; then $s\ge \gE(J)>0$. The points $\gamma(u^i)$ are
+the limits of the corners, so they are the corners of a square of side $s$
+inscribed in $J$, and $a=\gamma(u^1)$, $b=\gamma(u^2)$ are neighbouring
+corners. Since $|a-b|=s>0$ we have $u^1\ne u^2$, so the two parameter arcs
+from $u_n^1$ to $u_n^2$ converge to the two parameter arcs from $u^1$ to
+$u^2$; with the uniform convergence of $\gamma_n$ this gives
+$\reach_{J_n}(a_n,b_n)\to\reach_J(a,b)$, exactly as in the proof of
+Lemma~\ref{lem:semi}. Finally $\rho(J_n)\to\rho(J)$ by
+Lemma~\ref{mid:semi}(1). Hence $\reach_J(a,b)\ge\rho(J)$.
+\end{proof}
+
+The condition $\reach(a,b)\ge\rho$ is a non-strict inequality (each arc is
+asked to leave the open disc, not the closed one), and this is what makes the
+property pass to the limit. The same proof works with
+any radius $\lambda\rho$, $0<\lambda\le1$, in place of $\rho$.
+
+\begin{proposition}[Equivalent forms of the sharp conjecture]\label{str:dense}
+The following are equivalent.
+\begin{enumerate}
+\item Every simple polygon has a non-local inscribed square.
+\item Every Jordan curve has a non-local inscribed square.
+\item Every curve of some class $\mathcal C$ of Jordan curves that is dense for
+uniform convergence has a non-local inscribed square.
+\end{enumerate}
+Each of them implies $S(J)\ge \gE(J)$ for every Jordan curve $J$. Moreover the set
+of Jordan curves that have no non-local inscribed square is open for uniform
+convergence.
+\end{proposition}
+
+\begin{proof}
+(2) implies (1) and (3). Simple polygons are dense by
+\cite[Lemma~\extB{lem:polyapprox}]{pB}, so (1) is an instance of (3). If (3)
+holds and $J$ is a Jordan curve, take
+$J_n\in\mathcal C$ converging uniformly to $J$ and apply
+Theorem~\ref{str:limit}; this gives (2). A non-local square has side at least
+$\gE$. Uniform convergence of Jordan curves is convergence for the Fr\'echet
+distance (Section~\ref{sec:semi}), so a set
+is closed as soon as it contains the limits of its convergent sequences; by
+Theorem~\ref{str:limit} the set of curves with a non-local inscribed square is
+closed, and its complement is open.
+\end{proof}
+
+\begin{remark}
+So the sharp form may be attacked on whatever dense class is convenient: simple
+polygons with rational vertices, smooth or real-analytic curves, curves made of
+finitely many circular arcs, curves with finite three-point constant. And a
+counterexample, if there is one, is not an isolated object: every curve
+uniformly close to it is a counterexample, among them simple polygons with
+rational vertices, for which the absence of a non-local square can in principle
+be certified by exact enumeration. This is the sense in which the searches of
+this appendix are meaningful attempts at refutation. Whether such a
+polygon can also be taken without one-parameter families of inscribed squares we have not
+proved, although a small rational perturbation should achieve it.
+\end{remark}
+
+
+\subsection{Centrally symmetric curves: the earlier form}
+
+\begin{lemma}[Two discs]\label{cls:twodiscs}
+A Jordan curve $J$ with inradius $\rho$ is not contained in the union of two
+open discs of radius at most $\rho$ centred at two of its points.
+\end{lemma}
+
+\begin{proof}
+Let $J\subset U=B(p,r)\cup B(q,r')$ with $p,q\in J$ and $r,r'\le\rho$. The
+connected set $J$ meets both discs, so they are not disjoint; let $z$ be a
+common point. Then $U$ is star-shaped about $z$, and the complement of $U$ is
+connected and unbounded: for $y\notin U$ the ray from $y$ away from $z$ stays
+outside $U$, since a point of $U$ on it would be joined to $z$ by a segment
+inside one of the two discs, and $y$ lies on that segment. The centre $c_0$ of
+a maximal inscribed disc (an incentre) has
+distance at least $\rho$ from $p$ and from $q$, so $c_0\notin U$. So $c_0$ is
+joined to infinity in the complement of $U$, hence in the complement of $J$,
+and $c_0$ is not in the interior of $J$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Centrally symmetric curves, sharp form]\label{cls:symsharp}
+Let $J$ be a Jordan curve symmetric about a point $o$, and let $Q$ be the
+inscribed square with centre $o$ of Theorem~\ref{c:sym}(3). Then the
+corners of $Q$ are met in cyclic order along $J$, and $Q$ is $r$-large
+(in the sense of \cite{pB}) for every $0<r\le\rho$ and for both
+directions along $J$. Hence $Q$ is non-local, and
+\[
+S(J)\ \ge\ \gE(J):
+\]
+Conjecture~\ref{conj:sharp} holds for centrally symmetric Jordan curves.
+\end{theorem}
+
+\begin{proof}
+(The first paragraph of this proof is Lemma~\ref{c:symcyc}; it is kept
+here in the notation of version~1.)
+Let $o=0$, let $\sigma(x)=-x$ and let $R$ be the quarter turn about $0$
+(the maps $\varsigma$ and $R_0$ of the proof of Theorem~\ref{c:sym}), and let $x,Rx,-x,-Rx$ be the corners of $Q$. By the
+proof of Theorem~\ref{c:sym}(1) the restriction of $\sigma$ to $J$ is
+conjugate to the half turn of a circle: it preserves the direction along $J$,
+and the two arcs from $x$ to $-x$ are exchanged by $\sigma$. The corner $Rx$
+lies on one of them and $-Rx=\sigma(Rx)$ on the other. So the corners are met
+along $J$ in the order $x,Rx,-x,-Rx$ or in the reverse order, which is the
+cyclic order of the square. Name them $p_1,\dots,p_4$ in the order along $J$;
+then $p_{i+2}=-p_i$, and $\sigma$, preserving the direction, maps the arc $T_i$
+of the definition in \cite{pB}, from $p_i$ through $p_{i+1},p_{i+2}$ to $p_{i+3}$, onto the arc from $p_{i+2}$
+through $p_{i+3},p_i$ to $p_{i+1}$, which is $T_{i+2}$. The arc $T_i$ misses
+only the short arc $G_i$ from $p_{i-1}$ to $p_i$, which lies in $T_{i+2}$; so
+$T_i\cup T_{i+2}=J$.
+
+Suppose that $T_i\subset B(p_i,r)$ for some $i$ and some $r\le\rho$. Then
+$T_{i+2}=\sigma(T_i)\subset B(p_{i+2},r)$, and $J$ lies in the union of two
+open discs of radius $r\le\rho$ centred at points of $J$, against
+Lemma~\ref{cls:twodiscs}. So no $T_i$ lies in $B(p_i,r)$: $Q$ is $r$-large.
+The argument does not use the direction along $J$, so the same holds for the
+other direction. By the lemma on $r$-large squares with $r=\rho$, $Q$ is non-local and its
+side is at least $\gE$.
+\end{proof}
+
+
+\subsection{Certified values of \texorpdfstring{$S/\gE$}{S/g\_end}}
+
+Table~\ref{tab:gap} gives certified values for seventeen polygons. The endpoint gap is
+enclosed as in the proof of Proposition~\ref{prop:constant}: an explicit endpoint-admissible pair
+gives the upper bound, and a covering of all pairs by cells, each closed by an
+exact distance or by an exact bound on the reach, gives the lower bound. The
+same was done for $52$ polygons in all: those collected for \cite{conj} with at
+most $60$ sides, $H(135)$ and $H(1000)$, and two polygons from the searches
+below. Over these $52$, $S/\gE$ lies between $1.0055$ and $28.7$.
+\begin{itemize}
+\item Three of the $52$ have $S/\gE<\sqrt2$ certified: the decimal $41$-gon,
+the $40$-gon and the $29$-gon of Table~\ref{tab:gap}.
+\item The table has a fourth row below $\sqrt2$, its first: the integer
+$41$-gon of Proposition~\ref{prop:constant}, with $S/\gE\in[1,\,1.00002)$ in
+the table, by the proposition. It comes from the descent
+described in the next subsection and is listed in addition to the $52$.
+\item Some of the $52$, and four more polygons from searches against
+Conjecture~2 of \cite{conj}, have an enclosure of $S/\gE$ that contains
+$\sqrt2$. Two further polygons from those searches have $S/\gE>\sqrt2$
+certified, by less than $0.12$ per cent.
+\item Each of the $70$ polygons collected for the designed attacks on the earlier form of the conjecture
+(a collection of its own, not the polygons counted above; log
+\path{results/gapattack/NOTES.md}) has an inscribed square two of whose corners
+form an endpoint-admissible pair; this is floating point, unconfirmed.
+\end{itemize}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrcc}
+\toprule
+Polygon & sides & $S$ & $\rho\ge$ & $\gE\in$ & $S/\gE\in$\\
+\midrule
+integer $41$-gon (Proposition~\ref{prop:constant}) & 41 & $13587$ & $17788$ & $[13586.97,\,13587.12]$ & $[1,\,1.00002)$\\
+decimal $41$-gon from the search & 41 & $13.638$ & $17.804$ & $[13.548,\,13.563]$ & $[1.005,\,1.007]$\\
+$40$-gon from the search & 40 & $12.402$ & $15.469$ & $[10.966,\,10.978]$ & $[1.129,\,1.131]$\\
+$29$-gon from a search & 29 & $11.757$ & $14.653$ & $[8.5477,\,8.5564]$ & $[1.374,\,1.376]$\\
+$30$-gon near a circle & 30 & $10.049$ & $7.1058$ & $[7.0987,\,7.1066]$ & $[1.414,\,1.416]$\\
+regular $24$-gon$^{\dagger}$ & 24 & $1.4142$ & $0.99144$ & $[0.99045,\,0.99155]$ & $[1.426,\,1.428]$\\
+regular pentagon & 5 & $1.2466$ & $0.80901$ & $[0.80820,\,0.80910]$ & $[1.540,\,1.543]$\\
+ring octagon of \cite{nAnnulus} & 8 & $7.2801$ & $5.2564$ & $[3.8332,\,3.8371]$ & $[1.897,\,1.900]$\\
+rectangle $10\times1^{\dagger}$ & 4 & $1.0000$ & $0.50000$ & $[0.49950,\,0.50006]$ & $[1.999,\,2.003]$\\
+Pochuev's $10$-gon & 10 & $1692.4$ & $1201.2$ & $[834.75,\,835.60]$ & $[2.025,\,2.028]$\\
+a pentagon of Schwartz and Szab\'o \cite{ss}$^{\dagger}$ & 5 & $0.33396$ & $0.29297$ & $[0.13115,\,0.13129]$ & $[2.543,\,2.547]$\\
+long-arm $21$-gon & 21 & $68749$ & $226464$ & $[24940,\,24966]$ & $[2.753,\,2.757]$\\
+$H(1000)$ & 16 & $40.716$ & $2997.5$ & $[13.963,\,13.978]$ & $[2.913,\,2.916]$\\
+$H(135)$ & 16 & $40.716$ & $402.63$ & $[13.814,\,13.829]$ & $[2.944,\,2.948]$\\
+long-arm $16$-gon & 16 & $1.4566$ & $122.17$ & $[0.47351,\,0.47400]$ & $[3.073,\,3.077]$\\
+$P(5000)$ & 13 & $30.498$ & $15000$ & $[1.2137,\,1.2150]$ & $[25.10,\,25.13]$\\
+$P(40)$ & 13 & $33.058$ & $120.88$ & $[1.2534,\,1.2548]$ & $[26.34,\,26.38]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified values for seventeen polygons, in increasing order of $S/\gE$. $S$ is exact; its decimals are truncated. $\rho$ is a certified lower bound (the enclosure has relative width at most $10^{-4}$, for the long-arm $16$-gon $10^{-3}$). $\gE$ and $S/\gE$ are certified enclosures. $^{\dagger}$These polygons have one-parameter families of inscribed squares, so $S$ and $S/\gE$ are lower bounds only.}\label{tab:gap}
+\end{table}
+
+\subsection{The counterexamples to the bottleneck conjecture}\label{ev:bottle}
+
+This subsection records $S/\gE$ on the polygons of the retracted bottleneck
+conjecture \cite{devigili} (Section~\ref{sec:intro}) and on polygons built
+to attack $S\ge \gE$ by the same mechanism, a long arm. Program
+\file{armtest}, result files \file{results/armtest/}. The inscribed squares
+are listed exactly, so $S$ is exact; $\rho$, $\gE$ and $\nu$ are enclosed as in
+Table~\ref{tab:gap} (cells of size $\varepsilon=1/1000$ for $G(100)$ to
+$G(10^4)$ and $\varepsilon=1/100$ for the others). Every polygon below
+also has a $\rho$-large cyclic square in each direction.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Polygon & squares & $S$ & $\gE$ & $S/\gE\ge$ & $\nu$\\
+\midrule
+$G(100)$ & 5 & $68.9956$ & $[6.493,\,6.500]$ & $10.61$ & $[141.08,\,141.23]$\\
+$G(300)$ & 5 & $68.9750$ & $[10.360,\,10.371]$ & $6.65$ & $[691.9,\,692.7]$\\
+$G(1000)$ & 5 & $68.9683$ & $[10.368,\,10.379]$ & $6.645$ & $[2619.1,\,2621.8]$\\
+$G(10^4)$ & 5 & $68.9657$ & $[10.371,\,10.382]$ & $6.643$ & $[27397,\,27425]$\\
+$G(10^6)$ & 5 & $68.9654$ & $[10.277,\,10.382]$ & $6.642$ & $[2.728,\,2.756]\cdot10^6$\\
+$21$-gon \file{hub3} & 1 & $68749.59$ & $[24713,\,24964]$ & $2.75$ & $[444643,\,449135]$\\
+Pochuev's $10$-gon \cite{pochuev} & 1 & $1692.471$ & $[827.16,\,835.52]$ & $2.025$ & \\
+$H(m)$, $m=30,100,1000,10^4$ & 7--15 & & & $2.90$ & \\
+$P(m)$, $m=30,100,1000,10^4$ & 1 & & & $25.10$ & \\
+\bottomrule
+\end{tabular}
+\caption{$S/\gE$ on the polygons of the bottleneck conjecture; for $H(m)$ and
+$P(m)$ the smallest value over the four parameters is given. $S$ is exact and its
+decimals are truncated; the other decimals are rounded outward from the
+printed enclosures. The $16$-gon \file{arm16}, with
+$S/\nu<0.0066$, is missing: its computation did not finish.}\label{tab:bottle}
+\end{table}
+
+\emph{A designed attack.} An arm longer than $\rho$ attached to a polygon
+through a cross section of width $w<\rho$ makes $\gE\le w$ when the rest of the
+polygon contains a disc of radius $\rho$, so it can lower $S/\gE$ only if every
+square is smaller than the arm. An arm shorter than $\rho$ does not count
+through its own cross sections, but it can destroy a square at the corner
+where it is attached. We built $515$ polygons of this kind: arms of length
+$0.1\rho$ to $3\rho$, width $0.02\rho$ to $0.3\rho$ and several tapers, at
+the corners of the only inscribed square and elsewhere on two one-square
+polygons, dumbbells, and $52$ simple variants of a third one-square polygon
+whose square corners lie just after sharp reflex vertices. On all $515$,
+$S\ge \gE$ is proved in exact arithmetic (here only the upper bound of $\gE$ is
+computed, so $S/\gE$ below is a lower bound); the smallest certified bound is
+$S/\gE\ge1.1998$, for an arm of length $0.3\rho$ and width $0.02\rho$ on the
+third polygon.
+
+
+\subsection{Searches and constructions for \texorpdfstring{$S/\gE$}{S/g\_end}}\label{ev:constr}
+
+The method is simulated annealing over polygons with at most $80$ sides,
+minimising $S/\gE$, with $S$ from a floating-point enumeration of all inscribed
+squares and $\gE$ evaluated at $24$ points per side. Every polygon reported was
+re-evaluated at $200$ points per side, and the two in Table~\ref{tab:gap}
+exactly. A coarser evaluation of $\gE$ overestimates it and reports ratios that
+are too small; such values are not reported. Table~\ref{tab:searches} lists
+the searches.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{p{7.3cm}rp{4.6cm}}
+\toprule
+Starts & chains & final $S/\gE$ (floating point, unconfirmed)\\
+\midrule
+random polygons, stars, hubs with three to five rooms; at most $60$ sides & $16$ & $1.4143$ to $1.44$\\
+the $29$-gon of Table~\ref{tab:gap} and other collected polygons with small $S/\gE$ & $14$ & $1.0056$ to $1.11$\\
+the decimal $41$-gon, random polygons and hubs; at most $80$ sides & $20$ & from the decimal $41$-gon: $1.0056$ to $1.008$\\
+the three lowest polygons of the rows above; at most $70$ sides & $9$ & $1.004$ to $1.008$\\
+random polygons, stars, hubs, spirals; at most $20$ and at most $40$ sides (log \path{results/gap/campaign_six_hour.txt}) & $72$ & round shapes, $S/(\sqrt2\,\gE)$ from $1.00001$ to $1.0007$ with the coarse sampling of $\gE$\\
+\bottomrule
+\end{tabular}
+\caption{Searches minimising $S/\gE$ by simulated annealing. All values are
+floating point, unconfirmed; the certified values of the two polygons kept
+from these searches are in Table~\ref{tab:gap}.}\label{tab:searches}
+\end{table}
+
+\begin{itemize}
+\item In the first row, the final polygons have $\gE=\rho$ and their largest
+square is that of the inscribed circle.
+\item The lowest polygon of the second row is the decimal $41$-gon of
+Table~\ref{tab:gap}. In the final polygons of that row the largest square is
+non-local and its side exceeds the distance of the closest endpoint-admissible pair by
+less than one per cent.
+\item In the third row the chains from the decimal $41$-gon returned to it or
+ended within one per cent of it; none went lower.
+\item In the fourth row no polygon was kept or certified, and the low end
+$1.004$ is below the certified value $1.0055$ of the decimal $41$-gon.
+\item The fifth row says nothing about the conjecture: at the temperature
+used the chains drift to round shapes and could not have found a polygon with
+small $S/\gE$. One final polygon re-evaluated finely has
+$S/(\sqrt2\,\gE)=1.015$.
+\end{itemize}
+
+A counterexample to Conjecture~\ref{conj:sharp} needs a polygon all of whose
+inscribed squares are local, that is, not non-local
+(Appendix~\ref{sec:earlier}). Table~\ref{tab:attacks} summarises $53$
+parametrised families built with that aim, $5928$ polygons in all, each
+evaluated in floating point with all its squares; for the best member of each
+family $S/\gE$ was then enclosed exactly. Here $\vartheta$ is the largest value
+of $\reach(a,b)/\rho$ over pairs of corners of inscribed squares, so that
+every square is local when $\vartheta<1$; the square of an inscribed circle
+has $\vartheta=2$. Among these constructions no polygon had $\vartheta<2$
+(floating point, unconfirmed), and none had $S/\gE<1$.
+
+The failures have a common pattern. A part of the polygon that carries the
+inradius keeps a square of about its own size, which is non-local. A hub
+removes the squares of its rooms only when the rooms are balanced, and then
+the necks between the hub and the rooms are endpoint-admissible pairs. Acute vertices,
+slits and wedges lower $\gE$ but not $S$.
+
+A greedy descent of $S/\gE$ from the decimal $41$-gon ended at the integer
+$41$-gon of Proposition~\ref{prop:constant}. Two neighbouring corners of its
+largest square are vertices of the polygon and form an endpoint-admissible pair, so
+that $\gE\le S$ holds there, with $S/\gE\in[1,\,1.00002]$. They are not the
+closest endpoint-admissible pair: a point of the side from $(-3134,-11741)$ to
+$(7122,-28338)$ and the vertex $(10409,-18194)$ are at a distance smaller by
+about $0.016$, one part in a million, and have reach at least $\rho_+$ for
+the enclosure $\rho\le\rho_+=17788.805740733$ that \file{gapx} certifies
+with a finer tolerance. So $S>\gE$ there, with $S/\gE\ge1.000001140$, and the
+endpoint gap is not attained at the pair of neighbouring corners of the largest square. The comparison of that distance and reach is
+made in rational arithmetic by \file{gapx --pair}; its result file is
+\path{results/gap/descent_41_closer_pair_repro.txt}.
+
+% generated from results/attack2 (attack2.rs, gapx): designed attacks on the earlier form S >= g_end of the gap conjecture
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{6.6cm}rrcc}
+\toprule
+Construction & families & polygons & smallest $S/\gE$ (certified) & smallest $\vartheta$\\
+\midrule
+hub polygons $H(m)$, $P(m)$ with rooms rescaled, reshaped or perturbed & 9 & 822 & $[1.542,\,1.544]$ & $2.29$\\
+hubs with rooms replaced by wedges or long arms & 4 & 214 & $[1.768,\,1.771]$ & $2.83$\\
+pinwheel hubs with $3$ to $8$ rooms, equal, unequal, random & 8 & 1088 & $[1.414,\,1.416]$ & $2.25$\\
+large chamber with small hubs or pockets attached & 5 & 197 & $[1.528,\,1.531]$ & $2.07$\\
+hubs joined by a corridor; dumbbells & 2 & 26 & $[2.667,\,2.671]$ & $2.53$\\
+tapered bands, kites, triangles, lenses, crescents & 6 & 355 & $[1.414,\,1.416]$ & $2.04$\\
+zigzag and spiral bands, open rings, keyholes & 4 & 99 & $[1.939,\,1.942]$ & $2.06$\\
+combs, stars, sawtooth discs & 5 & 1955 & $[1.416,\,1.418]$ & $2.01$\\
+discs with exterior slits or wedges; random blobs & 3 & 456 & $[1.414,\,1.416]$ & $2.08$\\
+convex and orthogonal shapes (controls) & 3 & 393 & $[1.610,\,1.613]$ & $2.44$\\
+the decimal $41$-gon deformed, perturbed, and descended from & 4 & 323 & $[1.000,\,1.002]$ & $2.24$\\
+\midrule
+all & 53 & 5928 & $[1.000,\,1.002]$ & $2.01$\\
+\bottomrule
+\end{tabular}
+\caption{Constructions designed to make every inscribed square local. For each group: the number of parametrised families, the number of polygons evaluated in floating point, the smallest $S/\gE$ among the best members of the families and the end points of greedy descents from them (certified enclosures), and the smallest value of $\vartheta$ (floating point, unconfirmed), the largest of $\reach(a,b)/\rho$ over pairs of corners of inscribed squares. A polygon all of whose squares are local would have $\vartheta<1$; the square of an inscribed circle has $\vartheta=2$. Among the polygons of these constructions none had $\vartheta<2$ (floating point, unconfirmed) or $S/\gE<1$; a $69$-gon found by a descent, not in this table, has $\vartheta\le1.744465$, certified in rational arithmetic (the report \cite{rStructure}).}\label{tab:attacks}
+\end{table}
+
+No search or construction gave $S/\gE<1$. Further searches, on objectives
+other than $S/\gE$ (the number of $\rho$-large squares and related
+quantities), are described in the report \cite{rStructure}.
+
+% gap_grid_proofs.tex -- grid curves: approximation lemma and chords
+\subsection{Grid curves: the approximation lemma and chords}\label{grid:proofs}
+
+This subsection proves Lemma~\ref{grid:approx} and gives the example
+mentioned at the end of Section~\ref{grid:sec}.
+
+\begin{lemma}\label{grid:G1}
+Let $P$ be a simple polygon with vertices in $\frac1M\mathbb Z^2$, with
+longest side $L$, shortest side $l$, least distance $d$ between disjoint
+sides ($d=\infty$ for a triangle) and
+$\kappa=\min_v\min(1,\sin\vartheta_v)$, where $\vartheta_v\in(0,\pi]$ is the
+angle between the two sides at the vertex $v$. Then for every even
+$K>\max(2L/d,\ 4L/(\kappa l))$ there are a scaled grid curve $P_K$ in the
+grid $\frac1{MK}\mathbb Z^2$ and parametrisations $\gamma_K$ of $P_K$ and
+$\gamma$ of $P$ with $\sup|\gamma_K-\gamma|\le L/K$.
+\end{lemma}
+
+\begin{proof}
+At a vertex $v$ with rays $R,R'$ along its two sides and a point $x$ on one
+side, the distance from $x$ to the other side is at least $\kappa\,|x-v|$,
+by homogeneity. Name the rays so that $R'$ is $R$ turned counterclockwise by
+$\vartheta_v$. The \emph{side dictated by $v$} is the right-hand side of $R$
+for the side of $P$ on $R$ and the left-hand side of $R'$ for the side of
+$P$ on $R'$.
+
+Let $K$ be even, $N=MK$, $\eta=L/K$. On the side $[v_i,v_{i+1}]$ put
+$s=(v_{i+1}-v_i)/K$ and $u_j=v_i+js$, $j=0,\dots,K$; then
+$u_j\in\frac1N\mathbb Z^2$ and both coordinates of $s$ lie in
+$\frac1N\mathbb Z$. The \emph{L-path} of $[u_j,u_{j+1}]$ is
+$u_j\to u_j+c\to u_{j+1}$ with $c=(s_x,0)$ or $c=(0,s_y)$. If $s_xs_y\ne0$
+the two possible corners are on opposite sides of the line of the side; take
+the one on the side dictated by $v_i$ if $j<K/2$ and by $v_{i+1}$ if
+$j\ge K/2$. If $s_xs_y=0$ the L-path is the segment. Let $\Sigma_i$ be the
+union of the L-paths of the $i$-th side, $P_K$ the union of the $\Sigma_i$,
+and let $\gamma_K$ run through each L-path injectively on the parameter
+interval that $\gamma$ maps to its segment.
+
+\emph{(i)} $P_K$ is a union of edges of length $1/N$ of the grid
+$\frac1N\mathbb Z^2$. \emph{(ii)} Each L-path lies in the right triangle on
+its segment, of diameter $|s|\le\eta$; so $\sup|\gamma_K-\gamma|\le\eta$, and
+each point of an L-path is within $\eta$ of each point of its segment.
+\emph{(iii)} The function
+$z\mapsto\operatorname{sign}(s_x)z_x+\operatorname{sign}(s_y)z_y$ increases
+strictly along $\Sigma_i$, so $\Sigma_i$ is a simple arc from $v_i$ to
+$v_{i+1}$. \emph{(iv)} Let $v$ be an end of a side, $t=\pm s$ the step of
+that side pointing away from $v$, and let the L-path on $[v+jt,v+(j+1)t]$
+have its corner on the side dictated by $v$. Run from $v+jt$ it is
+$v+jt\to v+jt+c'\to v+(j+1)t$, where $c'$ is a coordinate component of $t$.
+Its points are $v+jt+\lambda c'$ and $v+(j+\lambda)t+(1-\lambda)c'$,
+$0\le\lambda\le1$, all in the cone
+$v+\{\lambda t+\mu c':\lambda,\mu\ge0\}$, whose opening angle $\alpha$ is the
+angle between $t$ and $c'$; and $\alpha<\pi/2$, because $c'\ne0$ is the
+projection of $t$ on an axis (if $s_xs_y=0$ the cone is the ray). In the
+polar angle about $v$ measured from $R$, these paths lie in $[-\alpha,0]$
+for the side on $R$ and in $[\vartheta_v,\vartheta_v+\alpha']$ for the side
+on $R'$. As $\vartheta_v>0$ and
+$\vartheta_v+\alpha'<3\pi/2<2\pi-\alpha$, the two sectors meet only in $v$.
+
+Now let $K>\max(2L/d,4L/(\kappa l))$, that is, $2\eta<d$ and
+$2\eta/\kappa<l/2$. If two sides are disjoint, a common point of their
+staircases would be within $\eta$ of both by (ii), so $d\le2\eta$, which is
+false. If two sides share the vertex $v$ and $y$ lies on both staircases, let
+$\sigma,\sigma'$ be segments whose L-paths contain $y$. For $x\in\sigma$,
+$x'\in\sigma'$ we have $|x-x'|\le2\eta$, so
+$|x-v|\le2\eta/\kappa<l/2$. The midpoint of a side is a division point,
+$K$ being even; so $\sigma$ is in the half of its side at $v$ and its corner
+is on the side dictated by $v$, and the same holds for $\sigma'$. By (iv),
+$y=v$. With (iii): the $\Sigma_i$ are simple arcs, consecutive ones meet in
+their common end only, and the others are disjoint. So $P_K$ is a Jordan
+curve, $\gamma_K$ is an injective parametrisation, and $NP_K$ is a grid
+curve by (i).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{grid:approx}]
+The Fr\'echet distance of Section~\ref{sec:semi} obeys the triangle
+inequality: if $\gamma_1,\gamma_2$ and $\gamma_2',\gamma_3$ are
+parametrisations of $J_1,J_2$ and of $J_2,J_3$, then with
+$\varphi=\gamma_2^{-1}\circ\gamma_2'$ the maps $\gamma_1\circ\varphi$ and
+$\gamma_3$ parametrise $J_1$ and $J_3$ and
+$\sup|\gamma_1\circ\varphi-\gamma_3|\le\sup|\gamma_1-\gamma_2|+\sup|\gamma_2'-\gamma_3|$.
+So it suffices to approximate in three steps. Every Jordan curve is a uniform
+limit of simple polygons (\cite[Lemma~\extB{lem:polyapprox}]{pB}). Every simple polygon
+$P$, with vertices $v_i$, is a uniform limit of simple polygons with rational
+vertices: let $l$ and $d$ be as in Lemma~\ref{grid:G1} and take $v_i'$
+rational with $|v_i'-v_i|<\delta$, where $\delta<\min(l/2,d/2)$ is so small
+that at each vertex the directions of the two new sides are different, as
+those of the old ones are. The piecewise linear map through the $v_i'$ on the
+same parameter intervals is within $\delta$ of that of $P$; sides whose
+originals are disjoint are disjoint, because $2\delta<d$; and two segments
+with a common end point and different directions from it meet only there. So
+the new polygon is simple. Finally a simple polygon with rational vertices is
+a uniform limit of scaled grid curves, by Lemma~\ref{grid:G1}.
+\end{proof}
+
+\paragraph{Chords.} A grid curve $J$ with a unit chord $[A,B]$ in its closed
+region ($A$, $B$ lattice points of $J$ at distance $1$, the segment not an
+edge of $J$) is cut by the chord into two shorter grid curves $J_1$, $J_2$.
+In \cite[Theorem~3]{pto} a counterexample of minimal length to Conjecture~C
+is shown to have no such chord, because $S(J_i)\le S(J)$ and
+$i(J_1)\ge i(J)$ for a suitable piece. The same argument for the endpoint gap would
+need $\gE(J_i)\ge \gE(J)$ for one of the pieces. For the common arc the reach
+does not increase, since the distance from a point is convex on $[A,B]$; but
+$\rho(J_i)\le\rho(J)$, and a smaller radius admits more pairs. The inequality
+fails for both pieces in the following example. Let $J$ be the boundary of
+$[0,10]\times[0,11]\cup[-4,0]\times[0,3]\cup[10,11]\times[5,6]$, with the
+chord from $A=(10,5)$ to $B=(10,6)$, so that $J_1$ is the boundary of
+$[0,10]\times[0,11]\cup[-4,0]\times[0,3]$ and $J_2$ a unit square. Then
+\[
+\gE(J_2)\le\tfrac12,\qquad \gE(J_1)\le3,\qquad \gE(J)>3 .
+\]
+Indeed $\gE(J_2)\le\rho(J_2)=\frac12$. Let an open disc of centre $c$ and
+radius $r>5$ lie in the interior of $J_1$. The interior lies in the strip
+$0<y<11$, so $c_y>r>5$; and it lies in the half-plane $x<10$, so $c_x<10-r<5$.
+The point $(c_x-5,c_y)$ is in the disc, but it has $x$-coordinate $c_x-5<0$
+and $y$-coordinate $c_y>3$, so it is not in the interior. Hence
+$\rho(J_1)\le5$. The pair $a=(0,3)$, $b=(0,0)$ is then endpoint-admissible for
+$J_1$: one arc of $J_1$ between them passes through $(-4,0)$, at distance $5$
+from $a$, and the other through $(0,11)$, at distance $8$ from $a$, so both
+leave the open disc of radius $\rho(J_1)$ about $a$. For
+$J$, the point $(\frac{401}{80},\frac{11}2)$ is at distance $\frac{401}{80}$
+from the line $x=0$ and from $A$ and $B$ ($399^2+40^2=401^2$) and farther
+from the rest of $J$, so $\rho(J)\ge\frac{401}{80}>5$; and a check of the
+$45$ pairs of sides of the decagon $J$ shows that every pair of points of $J$
+at distance at most $3$ has reach at most $5$. Since $\gE$ is attained,
+$\gE(J)>3$. The curve $J$ is not a counterexample to anything; whether the
+inequality holds for a curve with $S<c\,\gE$ is not known.
+

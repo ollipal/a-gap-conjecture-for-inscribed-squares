@@ -1,0 +1,146 @@
+% oddcount_count.tex -- paper K, Section 3: the odd count (moved from paper B,
+% gap_elementary.tex, subsection el:oddsec).
+\section{The number of cyclic squares is odd}\label{el:oddsec}
+
+\begin{lemma}[No small squares]\label{el:nosmall}
+Two rays from a point, at any angle, carry no four points that are the corners
+of a square, even if the common point is allowed as a corner. Consequently, for
+$n\ge4$ and a compact subset $K$ of $\cP_n$, the sides of all inscribed squares
+of all polygons in $K$ are bounded below by a positive constant.
+\end{lemma}
+
+\begin{proof}
+Suppose there are four such points. No three corners of a square are
+collinear, so each ray carries at most two of them, apart from the common
+point; hence the rays are not on one line, the common point is not a corner
+(there would be at most three corners), and each ray carries exactly two. If
+the two corners on a ray are
+neighbours in the square, a side of the square lies on each ray, and these two
+sides are opposite, hence parallel; but two rays from a point that are not on
+one line are not parallel. If they are opposite corners, each ray contains a
+diagonal; the two lines meet only in the common point $v$, so $v$ is the
+centre of the square; but the ends of a diagonal lie on opposite sides of the
+centre, and a ray from $v$ contains points on one side of $v$ only. (The first
+statement is formalised in Lean; see the formalisation report in \cite{rComp}.) On $K$ the distance
+between two sides that have no common vertex is bounded below by some
+$\kappa>0$. The corners of a square of diameter less than $\kappa$ inscribed
+in a polygon of $K$
+lie on sides any two of which are equal or adjacent; for $n\ge4$ these are at
+most two sides, with a common vertex, and they lie on two rays from it.
+\end{proof}
+
+It follows that along a continuous family of inscribed squares of polygons in
+$K$ two corners never come together. So the order of the corners along the
+curve, cyclic or not, is constant along such a family, and a limit of inscribed
+squares of polygons in $K$ is an inscribed square of the limit polygon, of the
+same order type.
+
+\begin{lemma}[Local invariance]\label{el:local}
+Let $n\ge5$ and let $P_0,P_1\in \cP_n\setminus B_n$ lie in a convex open subset
+of $\cP_n$. Then the numbers of cyclic squares of $P_0$ and $P_1$
+have the same parity.
+\end{lemma}
+
+The proof joins $P_0$ to $P_1$ by a path in general position, along which
+the cyclic squares form a compact $1$-manifold whose boundary consists of the
+cyclic squares of $P_0$ and of $P_1$; it is a transversality argument of the
+same kind as that for Theorem~\ref{el:generic}, and is given with it in
+Appendix~\ref{el:genpos-proofs}. It uses
+Lemmas~\ref{el:T} and~\ref{el:nosmall} only.
+
+\begin{lemma}[Triangles]\label{el:tri}
+A triangle without a right angle has exactly three inscribed squares if it is
+acute and exactly one if it is obtuse. Each has two corners on one side of the
+triangle and one on each of the others, all in the open sides; its corners are
+in cyclic order; and the $4\times4$ matrix of the derivatives of $\tilde F$ in the
+side parameters is invertible.
+\end{lemma}
+
+\begin{proof}
+Two of the four corners lie on one side. If they were opposite corners of the
+square, the other two corners would lie on opposite sides of the line of that
+side, one of them outside the triangle. So they are neighbours, and a side of
+the square lies on a side of the triangle, the \emph{base}, of length $w$ say,
+with the triangle of height $h$ over it. The other two corners are at height
+$s$, the side of the square, on the boundary of the triangle, so they are the
+end points of its section at that height, which has length $w(1-s/h)$; hence
+$s=wh/(w+h)$. Their feet lie on the base exactly when neither angle at the base
+is obtuse, and then, there being no right angle, all four corners are in open
+sides. So there is one square for each side whose two adjacent angles are
+acute: three for an acute triangle, one for an obtuse one; they are different,
+because a square with a side on each of two sides of the triangle would force
+a right angle. Along the boundary the corners are met in the order: the two on
+the base, the one on the next side, the one on the last; this is the order
+round the square. The last statement, on the matrix, is proved in
+Appendix~\ref{el:genpos-proofs}; it uses
+Lemma~\ref{el:rank} only.
+\end{proof}
+
+The next theorem is not new as a statement. That the number of
+inscribed squares of a generic curve is odd is Schnirelman's theorem
+\cite{schnirelman}; for smooth curves a modern proof, which counts the squares
+lying in cyclic order on the curve, is in \cite[Section~2.2 and
+Corollary~2.2]{matschke}. For polygons, that every generic simple polygon has
+an odd number of inscribed squares is a theorem of Pak \cite[Theorem~23.11]{pak-book},
+\cite[Theorem~2.1]{pak-peg}, proved there in outline by collapsing the
+triangles of a triangulation one after another; Pak credits the deformation
+idea to Schnirelman.
+
+The proof given here follows the same plan, and the
+collapse of an ear is Pak's move. It is included for completeness and because
+it counts the squares inscribed in cyclic order. It differs from Pak's in
+these points: the local invariance is proved by transversality and a compact
+$1$-manifold (Lemma~\ref{el:local}) and not event by event; general position
+is an explicit condition (Theorem~\ref{el:generic}); two corners of a square
+on one side are allowed; the deformation ends at a triangle, which has three
+squares or one, with proof (Lemma~\ref{el:tri}); and the squares counted are
+those in cyclic order, where Pak counts all inscribed squares. The parities
+by the order of the corners along the curve are taken up in
+\cite[Section~\extD{law:typesec}]{pD}.
+
+\begin{theorem}[Parity of the number of squares]\label{el:odd}
+Let $n\ge5$. Every simple $n$-gon that satisfies \textup{(Z3)}, in particular
+every one outside $B_n$, has an odd number of cyclic squares.
+\end{theorem}
+
+\begin{proof}
+Every point of the open set $\cP_n$ has a convex open neighbourhood in
+$\cP_n$. So by Lemma~\ref{el:local}, and because $\cP_n\setminus B_n$ is
+dense, there is a locally constant function $p_n\colon \cP_n\to\mathbb Z/2$ such that $p_n(P)$ is
+the parity of the number of cyclic squares of every polygon of
+$\cP_n\setminus B_n$ near $P$. If $P$ satisfies (Z3), then $p_n(P)$ is the parity
+of the number $N(P)$ of its own cyclic squares: each of them persists, as
+exactly one square, in the polygons near $P$, by the implicit function theorem
+in the vertices, and no others appear, by Lemma~\ref{el:nosmall}. So it
+suffices to join $P$ inside $\cP_n$ to a polygon with $p_n=1$; $p_n$ is constant
+along a path in $\cP_n$.
+
+Call a vertex of $P$ \emph{proper} if the angle there is not straight; there
+are at least three proper vertices. If there are at least four, the polygon of the proper vertices has
+an ear \cite{meisters}: a proper vertex $w$, with neighbouring proper vertices $w^-,w^+$, such
+that the closed triangle $w^-ww^+$ meets $P$ only in the two sides $w^-w$ and
+$ww^+$. Move $w$ along the straight segment to the midpoint of $w^-w^+$, and
+move the vertices that lie in the open segments $w^-w$ and $ww^+$ so as to keep
+their barycentric positions on them. At every moment the two moving sides lie
+in that triangle and meet the rest of the polygon only in $w^-$ and $w^+$, and
+the vertices stay distinct; so this is a path in $\cP_n$, the end of the motion
+included, where $w$ has become a straight vertex on the segment $w^-w^+$. At
+its end the number of proper vertices is smaller, by one or more, and still at least
+three. Repeating, we reach a triangle that carries $n-3$ straight vertices.
+Moving its proper vertices slightly and its straight vertices along the sides, which
+is again a path in $\cP_n$, we reach a triangle $\Delta$ without a right angle whose
+straight vertices are not corners of its inscribed squares. As an $n$-gon, $\Delta$
+satisfies (Z3) by Lemma~\ref{el:tri}, the side parameters of the $n$-gon being
+affine functions of those of the triangle; and $N(\Delta)$ is $3$ or $1$. So
+$p_n(P)=p_n(\Delta)=1$.
+\end{proof}
+
+The same proof shows that the inscribed squares whose corners are not in
+cyclic order are even in number, for each of the possible orders: a triangle
+has none (for generic smooth curves this is type~II of
+\cite[Proposition~1]{hugelmeyer-paths}). We do not use this.
+
+A simple polygon with fewer than five vertices that satisfies (Z3) is
+covered as well: declare further points of its sides, away from the corners
+of its squares, to be vertices.
+

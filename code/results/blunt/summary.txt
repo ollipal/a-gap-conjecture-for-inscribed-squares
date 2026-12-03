@@ -1,0 +1,89 @@
+bluntloop: blunt loops in the cylinder of pairs (hypothesis of Theorem G')
+Date 2026-12-02.  Program code/rust/src/bin/bluntloop.rs (validation block: validation.txt, 21 of 21 PASS).
+
+STATUS OF THE THEOREM.  Theorem G' (and Theorem G, regions) are in the UNREFEREED note
+drafts/midpoint-other-figures.md.  This computation only decides whether its HYPOTHESIS holds.
+Every bound "S >= ..." below is CONDITIONAL on the unrefereed Theorem G'.
+
+Definitions (positively oriented polygon; F = midpoint radius of the FORWARD arc):
+  pair BLUNT iff 5 d^2 > 4 F^2 (strict: Lemma mid:A gives F >= (sqrt5/2) b, equality at a square).
+  Grid: every edge cut into equal pieces (all corners are nodes); cell = (piece of a) x (piece of b).
+  Cell CERTIFIED BLUNT iff 5 d_min^2 > 4 F_max^2, exact rationals: d_min = distance of the two
+  pieces; F_max^2 = max over arc corners and the 4 corners of the midpoint parallelogram, and
+  |a-b|^2/4 at the 4 corner pairs (the exact sup of F^2 over the cell, by convexity).
+  QUESTION A.  CERTIFIED GRAPH LOOP = a loop of certified cells that is the graph of a continuous
+    function of t (what Theorem G' needs); implemented: graphs only.  CERTIFIED BAND = no graph,
+    but certified cells separate bottom from top (would need Theorem G).  NO LOOP ON THE GRID =
+    an 8-connected path of node pairs, each SHARP exactly (5 d^2 <= 4 F^2), from the bottom to the
+    top of the node grid at the finest N reached: the blunt NODES contain no 4-connected loop
+    going once round.  This is exact for the DISCRETE question only; it does not exclude a
+    continuous loop between the nodes.  UNDECIDED = neither at the N reached (refine).
+  QUESTION B.  Among graph loops with forward arc < L/2 on every cell (arclength; exact), the
+    largest c such that every cell at or above the loop in its column has d_min >= c or
+    F_low >= rho_hi (F_low^2 = max(max_v dist(v, midpoint parallelogram)^2, d_min^2/4));
+    so every pair with d < c and F < rho lies strictly below the loop.  Exact.  c is capped at
+    G_lo (Theorem G' has c <= 1 relative to G).  Conditional statement: S >= min(sqrt2 rho, c).
+Floating point only proposes cells and loops; every loop cell, every c, every blocking node is
+re-checked in rational arithmetic.  rho: exact enclosure (enclose_rho, eps 1e-5).
+G: named polygons from gapmid --eps 1/1000 (printout, 9 decimals; arm_family_G100: gapmid
+failed, no G); library polygons from code/results/refined/library.txt (9-decimal printout,
+widened by 1e-8 relative).
+
+== Named polygons (code/results/blunt/named/, rows.txt; status exact/certified unless noted)
+polygon            A                     G (certified)              certified c        cond. bound S >=   N
+tri345             NO LOOP ON THE GRID   [0.666007, 0.666673]       -                  -                  1025
+thin20 (20.0 deg)  NO LOOP ON THE GRID   [0.528167, 0.528696]       -                  -                  1025
+square2            CERTIFIED GRAPH LOOP  [1.998, 2.000]             1.998 (= G_lo)     1.414214 (sqrt2 rho) 64
+circle12           CERTIFIED GRAPH LOOP  [1.895469, 1.897367]       1.885714           1.341641 (sqrt2 rho) 68
+paloviita_P30      CERTIFIED GRAPH LOOP  [1.254718, 1.255974]       1.254718 (= G_lo)  1.254718           70
+paloviita_P100     CERTIFIED GRAPH LOOP  [1.242274, 1.243518]       1.242274 (= G_lo)  1.242274           68
+paloviita_H30      CERTIFIED GRAPH LOOP  [13.138215, 13.151367]     13.138215 (= G_lo) 13.138215          72
+paloviita_H100     CERTIFIED GRAPH LOOP  [13.752356, 13.766123]     13.752356 (= G_lo) 13.752356          71
+arm_family_G100    NO LOOP ON THE GRID   not certified (gapmid)     -                  -                  1033
+finger_square      CERTIFIED GRAPH LOOP  [2.480841, 2.483325]       2.480841 (= G_lo)  2.480841           70
+finger_dumbbell    CERTIFIED GRAPH LOOP  [0.999, 1.000]             0.999 (= G_lo)     0.999              71
+dovetail_finger    CERTIFIED GRAPH LOOP  [27.946352, 27.974326]     27.946352 (= G_lo) 27.946352          67
+narrowing_finger   CERTIFIED GRAPH LOOP  [28.279171, 28.307479]     28.279171 (= G_lo) 27.949104 (sqrt2 rho) 67
+sharp_43           CERTIFIED GRAPH LOOP  [13.603261, 13.616878]     13.427822 (0.986 G) 13.427822         1046
+sharp_47           CERTIFIED GRAPH LOOP  [13.602816, 13.616432]     13.565383 (0.996 G) 13.565383         89
+sharp_48           CERTIFIED GRAPH LOOP  [1.350305, 1.351657]       1.350305 (= G_lo)  1.350305           152
+sharp_51           CERTIFIED GRAPH LOOP  [1.349026, 1.350377]       1.349026 (= G_lo)  1.349026           94
+gon41, descent_41  CERTIFIED GRAPH LOOP  [13573.53, 13587.12]       13573.53 (= G_lo)  13573.53           85
+best_gap_40        NO LOOP ON THE GRID   [12.372988, 12.385373]     -                  -                  1044
+best_gap_41        CERTIFIED GRAPH LOOP  [13.598546, 13.612158]     13.598546 (= G_lo) 13.598546          84
+nonarrow_25        CERTIFIED GRAPH LOOP  [1.227093, 1.228321]       1.227093 (= G_lo)  1.227093           76
+nonarrow_26b       CERTIFIED GRAPH LOOP  [1.282329, 1.283613]       1.282329 (= G_lo)  1.282329           79
+dovetail_finger, narrowing_finger: the two finger polygons of the note (section 8); their G is
+not small (G/rho = 1.41), so they test the method, not the small-G case.
+Blocking features (NO LOOP): in all four the sharp node chain has F attained at ONE corner,
+the sharp corner of the polygon: tri345 v1 (36.9 deg), thin20 v0 (20.0 deg), best_gap_40 v37
+(45.2 deg; the polygon also has corners of 16.4 and 41.8 deg), arm_family_G100 v15 (1.3 deg,
+the tip of the long arm).  The chain runs from the tip pairs (bottom) through the chords that
+jump over the corner, up to the top: no chord jumping over the corner is blunt.
+
+== Library: polygons with G_hi <= (2/sqrt5) rho_lo (column "small" = 1)
+library.txt has 3522 such rows (not 985).  Sorted hardest first by S / min(sqrt2 rho, G)
+ascending; 2133 of 3522 run (3 processes, about 55 minutes, 3 s per polygon budget, N <= 600).
+1389 NOT run.  Per-polygon files in library/, rows in library/rows.txt.
+  certified graph loop, c >= G_lo (cap reached; conjecture would follow from Theorem G')  1070
+  certified graph loop, c < G_lo (all c/G_hi < 0.9; min 0.025, median 0.833)              34
+  certified graph loop, but none with forward arc < L/2 at the N reached (no c)              33
+  certified non-graph band only (would need Theorem G)                                        6
+  NO LOOP ON THE GRID (discrete, exact at the nodes)                                        644
+  UNDECIDED at the N reached (time budget)                                                   346
+  (c >= 0.99 G_hi without reaching G_lo: 0; between 0.9 and 0.99: 0.)
+Blocking features of the 644 NO LOOP polygons (corners at which F is attained along the
+blocking path): 482 include a corner with interior angle < 48.19 deg (sharp tip, as in the
+triangles); 162 only corners >= 48.19 deg.  Example of the second kind:
+roombreak2/r13a/r13a_sq0_c0_w10_L4ch (21 corners, rho 1.60, G 0.104): F at v1 (reflex base of a
+thin arm, 319.5 deg) and v5 (86.5 deg, the far end of the arm); the arm (corners 1..8, width
+about 0.1, length about 7 = 4.4 rho) is longer than (sqrt5/2) times every chord that jumps over
+it, so the sharp chain climbs along the arm to the top.  The other 161 were not inspected one
+by one; their F-corners are listed in their files.
+
+== What was not done
+- Theorem G (non-graph loops) is not used for any bound; the 6 band-only polygons get none.
+- NO LOOP is for the node grid at the finest N reached; no continuous impossibility proof.
+- UNDECIDED (346) and the 33 loop-without-c cases were not refined beyond the time budget.
+- 1389 small-G library polygons (the easiest by S / min(sqrt2 rho, G)) were not run.
+- The conditional bounds are not compared with S beyond the library's S column.

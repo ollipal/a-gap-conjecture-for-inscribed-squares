@@ -1,0 +1,87 @@
+validation: twolevel: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: P(100) (known: one square, side 31.469394, edges 1,5,8,10): expected 1 square, 31.469394, got 1 squares, 31.469394: PASS
+validation: P(100) rho (known [300.8816, 300.8846]): proved [lo, lo(1+1e-5)] meets it: expected overlap, got [300.88159, 300.88460]: PASS
+validation: P(100) G float proposal (known certified [1.2423, 1.2435]): expected inside (+-1e-3), got 1.24352: PASS
+validation: H(1000) (known: seven squares, largest 40.7165): expected 7, 40.7165, got 7, 40.7165: PASS
+validation: door jambs lie exactly on the edge: expected true, got true: PASS
+validation: NEGATIVE unit square: a sliding family must be reported: expected families > 0, got 9: PASS
+validation: NEGATIVE bow-tie refused by analyse: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: twolevel: 13 of 13 cases PASS
+P100_two_c0e1_P2_s0.02: NOT SIMPLE
+P100_two_c0e1_P2_s0.05: NOT SIMPLE
+P100_two_c0e1_P2_s0.1: NOT SIMPLE
+P100_two_c0e1_P4_s0.02: NOT SIMPLE
+P100_two_c0e1_P4_s0.05: NOT SIMPLE
+P100_two_c0e1_P4_s0.1: NOT SIMPLE
+P100_two_c0e1_P8_s0.02: NOT SIMPLE
+P100_two_c0e1_P8_s0.05: NOT SIMPLE
+P100_two_c0e1_P8_s0.1: NOT SIMPLE
+P100_two_c1e5_P2_s0.02: NOT SIMPLE
+P100_two_c1e5_P2_s0.05: NOT SIMPLE
+P100_two_c1e5_P2_s0.1: NOT SIMPLE
+P100_two_c1e5_P4_s0.02: NOT SIMPLE
+P100_two_c1e5_P4_s0.05: NOT SIMPLE
+P100_two_c1e5_P4_s0.1: NOT SIMPLE
+P100_two_c1e5_P8_s0.02: NOT SIMPLE
+P100_two_c1e5_P8_s0.05: NOT SIMPLE
+P100_two_c1e5_P8_s0.1: NOT SIMPLE
+P100_two_c2e8_P2_s0.02: n 23 squares 11 fam 0 S 31.634861 S/G0~25.4378 top 31.6349[0, 5, 9, 20] 31.6293[0, 4, 9, 20] 31.5738[1, 5, 9, 20] 31.4316[0, 4, 17, 20] 31.3679[0, 5, 17, 20]
+P100_two_c2e8_P2_s0.05: n 23 squares 11 fam 0 S 31.792372 S/G0~25.5644 top 31.7924[0, 5, 9, 20] 31.7868[0, 4, 9, 20] 31.7309[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3677[0, 5, 17, 20]
+P100_two_c2e8_P2_s0.1: n 23 squares 11 fam 2 S 32.054832 S/G0~25.7755 top 32.0548[0, 5, 9, 20] 32.0490[0, 4, 9, 20] 31.9926[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3678[0, 5, 17, 20]
+P100_two_c2e8_P4_s0.02: n 23 squares 15 fam 0 S 31.759376 S/G0~25.5379 top 31.7594[0, 5, 9, 20] 31.6996[0, 4, 9, 20] 31.5738[1, 5, 9, 20] 31.4316[0, 4, 17, 20] 31.3679[0, 5, 17, 20]
+P100_two_c2e8_P4_s0.05: n 23 squares 15 fam 0 S 31.917380 S/G0~25.6649 top 31.9174[0, 5, 9, 20] 31.8570[0, 4, 9, 20] 31.7312[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3677[0, 5, 17, 20]
+P100_two_c2e8_P4_s0.1: n 23 squares 15 fam 0 S 32.181159 S/G0~25.8770 top 32.1812[0, 5, 9, 20] 32.1194[0, 4, 9, 20] 31.9931[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3678[0, 5, 17, 20]
+P100_two_c2e8_P8_s0.02: n 23 squares 19 fam 0 S 32.012100 S/G0~25.7411 top 32.0121[0, 5, 9, 20] 31.8403[0, 4, 9, 20] 31.5740[1, 5, 9, 20] 31.4316[0, 4, 17, 20] 31.3679[0, 5, 17, 20]
+P100_two_c2e8_P8_s0.05: n 23 squares 19 fam 0 S 32.171743 S/G0~25.8695 top 32.1717[0, 5, 9, 20] 31.9978[0, 4, 9, 20] 31.7316[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3677[0, 5, 17, 20]
+P100_two_c2e8_P8_s0.1: n 23 squares 19 fam 0 S 32.438374 S/G0~26.0839 top 32.4384[0, 5, 9, 20] 32.2606[0, 4, 9, 20] 31.9940[1, 5, 9, 20] 31.4315[0, 4, 17, 20] 31.3678[0, 5, 17, 20]
+P100_two_c3e10_P2_s0.02: n 23 squares 11 fam 0 S 31.515745 S/G0~25.3420 top 31.5157[0, 5, 8, 19] 31.4719[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 31.2743[0, 4, 8, 11] 31.2484[0, 5, 8, 11]
+P100_two_c3e10_P2_s0.05: n 23 squares 11 fam 2 S 31.515928 S/G0~25.3421 top 31.5159[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 31.1172[0, 4, 8, 11] 31.0916[0, 5, 8, 11]
+P100_two_c3e10_P2_s0.1: n 23 squares 11 fam 2 S 31.515958 S/G0~25.3421 top 31.5160[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 30.8554[0, 4, 8, 11] 30.8305[0, 5, 8, 11]
+P100_two_c3e10_P4_s0.02: n 23 squares 15 fam 0 S 31.515745 S/G0~25.3420 top 31.5157[0, 5, 8, 19] 31.4719[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 31.2050[0, 4, 8, 11] 31.1287[0, 5, 8, 11]
+P100_two_c3e10_P4_s0.05: n 23 squares 15 fam 0 S 31.515928 S/G0~25.3421 top 31.5159[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 31.0478[0, 4, 8, 11] 30.9724[0, 5, 8, 11]
+P100_two_c3e10_P4_s0.1: n 23 squares 15 fam 0 S 31.515958 S/G0~25.3421 top 31.5160[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 30.7863[0, 4, 8, 11] 30.7128[0, 5, 8, 11]
+P100_two_c3e10_P8_s0.02: n 23 squares 19 fam 0 S 31.515745 S/G0~25.3420 top 31.5157[0, 5, 8, 19] 31.4719[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 31.0666[0, 4, 8, 11] 30.8930[0, 5, 8, 11]
+P100_two_c3e10_P8_s0.05: n 23 squares 19 fam 0 S 31.515928 S/G0~25.3421 top 31.5159[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 30.9094[0, 4, 8, 11] 30.7380[0, 5, 8, 11]
+P100_two_c3e10_P8_s0.1: n 23 squares 19 fam 0 S 31.515958 S/G0~25.3421 top 31.5160[0, 5, 8, 19] 31.4720[0, 4, 8, 19] 31.4694[1, 5, 8, 20] 30.6483[0, 4, 8, 11] 30.4813[0, 5, 8, 11]
+H1000_two_c0e0_P2_s0.02: NOT SIMPLE
+H1000_two_c0e0_P2_s0.05: NOT SIMPLE
+H1000_two_c0e0_P2_s0.1: NOT SIMPLE
+H1000_two_c0e0_P4_s0.02: NOT SIMPLE
+H1000_two_c0e0_P4_s0.05: NOT SIMPLE
+H1000_two_c0e0_P4_s0.1: NOT SIMPLE
+H1000_two_c0e0_P8_s0.02: NOT SIMPLE
+H1000_two_c0e0_P8_s0.05: NOT SIMPLE
+H1000_two_c0e0_P8_s0.1: NOT SIMPLE
+H1000_two_c1e6_P2_s0.02: NOT SIMPLE
+H1000_two_c1e6_P2_s0.05: NOT SIMPLE
+H1000_two_c1e6_P2_s0.1: NOT SIMPLE
+H1000_two_c1e6_P4_s0.02: NOT SIMPLE
+H1000_two_c1e6_P4_s0.05: NOT SIMPLE
+H1000_two_c1e6_P4_s0.1: NOT SIMPLE
+H1000_two_c1e6_P8_s0.02: NOT SIMPLE
+H1000_two_c1e6_P8_s0.05: NOT SIMPLE
+H1000_two_c1e6_P8_s0.1: NOT SIMPLE
+H1000_two_c2e11_P2_s0.02: n 26 squares 21 fam 0 S 51.398035 S/G0~3.6772 top 51.3980[1, 7, 16, 21] 48.8979[0, 6, 18, 21] 45.9982[0, 7, 18, 21] 40.7475[0, 7, 20, 21] 40.7170[0, 6, 20, 21]
+H1000_two_c2e11_P2_s0.05: NOT SIMPLE
+H1000_two_c2e11_P2_s0.1: NOT SIMPLE
+H1000_two_c2e11_P4_s0.02: NOT SIMPLE
+H1000_two_c2e11_P4_s0.05: NOT SIMPLE
+H1000_two_c2e11_P4_s0.1: NOT SIMPLE
+H1000_two_c2e11_P8_s0.02: NOT SIMPLE
+H1000_two_c2e11_P8_s0.05: NOT SIMPLE
+H1000_two_c2e11_P8_s0.1: NOT SIMPLE
+H1000_two_c3e11_P2_s0.02: n 26 squares 19 fam 0 S 52.324539 S/G0~3.7435 top 52.3245[1, 7, 10, 18] 51.9088[0, 7, 10, 17] 49.0467[0, 6, 10, 18] 47.8531[0, 6, 10, 19] 43.6671[0, 6, 10, 20]
+H1000_two_c3e11_P2_s0.05: n 26 squares 17 fam 0 S 70.453857 S/G0~5.0406 top 70.4539[0, 7, 10, 18] 64.4069[1, 7, 10, 18] 59.7630[1, 7, 10, 19] 59.2307[0, 6, 10, 18] 59.1382[0, 6, 10, 19]
+H1000_two_c3e11_P2_s0.1: n 26 squares 19 fam 0 S 95.453742 S/G0~6.8292 top 95.4537[0, 7, 10, 18] 84.6267[1, 7, 10, 18] 81.3832[1, 7, 10, 19] 80.9380[0, 6, 14, 21] 76.2814[0, 6, 13, 21]
+H1000_two_c3e11_P4_s0.02: n 26 squares 23 fam 0 S 61.085181 S/G0~4.3703 top 61.0852[0, 7, 10, 17] 57.9764[1, 7, 10, 18] 54.0304[0, 6, 10, 18] 48.2001[0, 6, 10, 19] 43.6671[0, 6, 10, 20]
+H1000_two_c3e11_P4_s0.05: n 26 squares 21 fam 0 S 85.845477 S/G0~6.1418 top 85.8455[0, 7, 10, 18] 79.1416[1, 7, 10, 18] 71.8615[0, 6, 10, 18] 60.6002[1, 7, 10, 19] 60.4184[0, 6, 10, 19]
+H1000_two_c3e11_P4_s0.1: n 26 squares 31 fam 0 S 127.674814 S/G0~9.1344 top 127.6748[0, 6, 14, 22] 126.9990[0, 7, 10, 18] 124.8807[1, 7, 13, 22] 114.5542[1, 7, 10, 18] 105.8845[1, 7, 13, 21]
+H1000_two_c3e11_P8_s0.02: n 26 squares 27 fam 0 S 73.652811 S/G0~5.2694 top 73.6528[0, 7, 10, 18] 69.4236[1, 7, 10, 18] 63.7881[0, 6, 10, 18] 48.3553[0, 6, 10, 19] 43.6671[0, 6, 10, 20]
+H1000_two_c3e11_P8_s0.05: n 26 squares 35 fam 0 S 117.546858 S/G0~8.4098 top 117.5469[0, 7, 10, 18] 113.9640[1, 7, 14, 21] 108.1356[1, 7, 10, 18] 105.3520[0, 6, 14, 22] 103.5314[1, 7, 13, 21]
+H1000_two_c3e11_P8_s0.1: NOT SIMPLE

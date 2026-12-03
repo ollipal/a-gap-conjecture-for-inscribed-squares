@@ -1,0 +1,283 @@
+== VALIDATION
+  [ok] k = 1 on 3-4-5 triangle: 2 squares, side^2 = [144/49 (side 1.714286), 3600/1369 (side 1.621622)], identical to exact::inscribed_squares (2 squares; its 'families' list: [[0, 2, 0, 2]])
+  [ok] k = 1 on P(100): 1 squares, side^2 = [40003041854348309/40393943718129 (side 31.469394)], identical to exact::inscribed_squares (1 squares; its 'families' list: [])
+  [ok] 3-4-5 triangle squares have side^2 144/49 and 3600/1369 (hand)
+  [ok] k = 2 on the 3-4-5 triangle: 4 rectangles, short sides [0.967741935483871, 1.0909090909090908, 1.2, 1.2244897959183674] = hand values 6/5, 12/11, 60/49, 30/31
+  [ok] sweep on the 3-4-5 triangle (R = 0): some quadruple is valid on all of [1, 3]
+  [ok] sweep with R = 120/49: aspect 2 is covered (the hypotenuse rectangle has long side exactly R)
+  [ok] NEGATIVE: sweep with R^2 = (120/49)^2 (1 + 10^-6): aspect 2 is NOT covered
+  [ok] unit square, k = 2: 2 sliding families 1 x 1/2, 6 isolated rectangles = 4 family ends + 2 tilted 45-degree rectangles with sides^2 2/9, 8/9 (hand)
+  [ok] NEGATIVE: a rectangle with one corner moved by 1/1000 is rejected by the exact verifier
+  [ok] NEGATIVE: the same rectangle is rejected as an aspect-3 rectangle
+VALIDATION PASSED
+
+== SWEEP data/rooms13.txt m = 40: 13 vertices; rho in [120.891334534, 120.892543447] (proved); aspects s in [1, 10]
+squares (exact::inscribed_squares): 1, largest side 33.058980, families 0
+-- threshold R = 1 rho_hi = 120.892543447: 212 runs (quadruple x maximal interval of s with a valid rectangle of long side >= R), 5968 poles inside runs' neighbourhood candidates, 0 anomalies, 13 quadruples with D == 0 identically
+  k0 = least aspect with a large rectangle = root of (1) s^4 + (-4593413462250272759495359980292545270476194232106403416575655173374258710091/2425978844353943997939224777602431858426736575217924695003888196921412479413512) s^3 + (-155481919468121073930413567736015090150947135552425622058816524103129518183251143/77631323019326207934055192883277819469655570406973590240124422301485199341232384) s^2 + (168072403909474296504349518589990902620556761708660801873322501001570004526299/38815661509663103967027596441638909734827785203486795120062211150742599670616192) s^1 + (77661661098525308331366507841357576433558218144521923877915223154379731496211969/77631323019326207934055192883277819469655570406973590240124422301485199341232384) s^0 in (10147658879304480507807565251731/10141204801825835211973625643008, 2536914719826120126951891312935/2535301200456458802993406410752) ~ 1.000636421175271  (exact; enclosure (1.0006364211752714, 1.0006364211752714))
+  attained on edges [5, 8, 10, 1]; active at k0: long side = R; that run ends at s ~ 1.000790343 (corner 1 at the START vertex v8 of edge 8)
+  runs starting below s = 1.1 (edges, start, end, active constraint at the start):
+    [5, 8, 10, 1]  [1.000636421, 1.000790343]  start: long side = R  end: corner 1 at the START vertex v8 of edge 8
+    [10, 1, 5, 8]  [1.000636421, 1.000790343]  start: long side = R  end: corner 3 at the START vertex v8 of edge 8
+    [5, 7, 10, 1]  [1.000790343, 1.172915515]  start: corner 1 at the END vertex v8 of edge 7  end: corner 0 at the END vertex v6 of edge 5
+    [10, 1, 5, 7]  [1.000790343, 1.172915515]  start: corner 3 at the END vertex v8 of edge 7  end: corner 2 at the END vertex v6 of edge 5
+    [11, 0, 4, 8]  [1.000827090, 1.361256662]  start: corner 0 at the START vertex v11 of edge 11  end: corner 1 at the START vertex v0 of edge 0
+    [10, 0, 4, 8]  [1.000827090, 1.001082016]  start: corner 0 at the END vertex v11 of edge 10  end: long side = R
+    [4, 8, 10, 0]  [1.000827090, 1.001082016]  start: corner 2 at the END vertex v11 of edge 10  end: long side = R
+    [4, 8, 11, 0]  [1.000827090, 1.361256662]  start: corner 2 at the START vertex v11 of edge 11  end: corner 3 at the START vertex v0 of edge 0
+    [1, 4, 8, 10]  [1.003739721, 1.004167200]  start: long side = R  end: corner 0 at the END vertex v2 of edge 1
+    [8, 10, 1, 4]  [1.003739721, 1.004167200]  start: long side = R  end: corner 2 at the END vertex v2 of edge 1
+    [8, 10, 2, 4]  [1.004167200, 1.004774214]  start: corner 2 at the START vertex v2 of edge 2  end: corner 0 at the START vertex v8 of edge 8
+    [2, 4, 8, 10]  [1.004167200, 1.004774214]  start: corner 0 at the START vertex v2 of edge 2  end: corner 2 at the START vertex v8 of edge 8
+    [7, 10, 2, 4]  [1.004774214, 1.004836847]  start: corner 0 at the END vertex v8 of edge 7  end: corner 3 at the START vertex v4 of edge 4
+    [2, 4, 7, 10]  [1.004774214, 1.004836847]  start: corner 2 at the END vertex v8 of edge 7  end: corner 1 at the START vertex v4 of edge 4
+    [7, 10, 2, 3]  [1.004836847, 1.008229511]  start: corner 3 at the END vertex v4 of edge 3  end: corner 0 at the END vertex v8 of edge 7
+    [2, 3, 7, 10]  [1.004836847, 1.008229511]  start: corner 1 at the END vertex v4 of edge 3  end: corner 2 at the END vertex v8 of edge 7
+    [5, 8, 10, 0]  [1.005416654, 1.005738577]  start: long side = R  end: corner 2 at the END vertex v11 of edge 10
+    [10, 0, 5, 8]  [1.005416654, 1.005738577]  start: long side = R  end: corner 0 at the END vertex v11 of edge 10
+    [5, 8, 11, 0]  [1.005738577, 1.371176076]  start: corner 2 at the START vertex v11 of edge 11  end: corner 3 at the START vertex v0 of edge 0
+    [11, 0, 5, 8]  [1.005738577, 1.371176076]  start: corner 0 at the START vertex v11 of edge 11  end: corner 1 at the START vertex v0 of edge 0
+    [5, 7, 10, 0]  [1.005778092, 1.182937125]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the END vertex v6 of edge 5
+    [5, 7, 11, 0]  [1.005778092, 1.187804878]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the END vertex v6 of edge 5
+    [11, 0, 5, 7]  [1.005778092, 1.187804878]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the END vertex v6 of edge 5
+    [10, 0, 5, 7]  [1.005778092, 1.182937125]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the END vertex v6 of edge 5
+    [11, 0, 4, 7]  [1.006064833, 1.010017897]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the START vertex v4 of edge 4
+    [10, 0, 4, 7]  [1.006064833, 1.009913432]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the START vertex v4 of edge 4
+    [4, 7, 10, 0]  [1.006064833, 1.009913432]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the START vertex v4 of edge 4
+    [4, 7, 11, 0]  [1.006064833, 1.010017897]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the START vertex v4 of edge 4
+    [11, 0, 3, 7]  [1.006174663, 1.010017897]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the END vertex v4 of edge 3
+    [10, 0, 3, 7]  [1.006174663, 1.009913432]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the END vertex v4 of edge 3
+    [3, 7, 10, 0]  [1.006174663, 1.009913432]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the END vertex v4 of edge 3
+    [3, 7, 11, 0]  [1.006174663, 1.010017897]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the END vertex v4 of edge 3
+    [8, 10, 2, 3]  [1.008229511, 10.000000000]  start: corner 0 at the START vertex v8 of edge 8  end: none (interior)
+    [2, 3, 8, 10]  [1.008229511, 10.000000000]  start: corner 2 at the START vertex v8 of edge 8  end: none (interior)
+    [0, 2, 3, 4]  [1.008251043, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [0, 2, 3, 5]  [1.008251043, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+    [3, 4, 0, 2]  [1.008251043, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 0, 2]  [1.008251043, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [7, 9, 3, 6]  [1.018662910, 1.019477921]  start: corner 1 at the END vertex v10 of edge 9  end: corner 1 at the START vertex v9 of edge 9
+    [7, 10, 3, 6]  [1.018662910, 1.254652480]  start: corner 1 at the START vertex v10 of edge 10  end: corner 0 at the END vertex v8 of edge 7
+    [3, 6, 7, 9]  [1.018662910, 1.019477921]  start: corner 3 at the END vertex v10 of edge 9  end: corner 3 at the START vertex v9 of edge 9
+    [3, 6, 7, 10]  [1.018662910, 1.254652480]  start: corner 3 at the START vertex v10 of edge 10  end: corner 2 at the END vertex v8 of edge 7
+    [0, 0, 2, 3]  [1.018825884, 10.000000000]  start: corner 0 at the END vertex v1 of edge 0  end: none (interior)
+    [1, 0, 2, 3]  [1.018825884, 10.000000000]  start: corner 0 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 0, 0]  [1.018825884, 10.000000000]  start: corner 2 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 1, 0]  [1.018825884, 10.000000000]  start: corner 2 at the START vertex v1 of edge 1  end: none (interior)
+    [1, 2, 3, 4]  [1.019040830, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [1, 2, 3, 5]  [1.019040830, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+    [3, 4, 1, 2]  [1.019040830, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 1, 2]  [1.019040830, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [7, 8, 3, 6]  [1.019477921, 1.792083024]  start: corner 1 at the END vertex v9 of edge 8  end: corner 2 at the END vertex v4 of edge 3
+    [3, 6, 7, 8]  [1.019477921, 1.792083024]  start: corner 3 at the END vertex v9 of edge 8  end: corner 0 at the END vertex v4 of edge 3
+    [4, 0, 2, 3]  [1.022532308, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [4, 1, 2, 3]  [1.022532308, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 4, 0]  [1.022532308, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 4, 1]  [1.022532308, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [12, 2, 8, 11]  [1.025823041, 1.254456497]  start: corner 2 at the END vertex v9 of edge 8  end: corner 3 at the START vertex v11 of edge 11
+    [12, 2, 9, 11]  [1.025823041, 1.026030927]  start: corner 2 at the START vertex v9 of edge 9  end: corner 2 at the END vertex v10 of edge 9
+    [8, 11, 12, 2]  [1.025823041, 1.254456497]  start: corner 0 at the END vertex v9 of edge 8  end: corner 1 at the START vertex v11 of edge 11
+    [9, 11, 12, 2]  [1.025823041, 1.026030927]  start: corner 0 at the START vertex v9 of edge 9  end: corner 0 at the END vertex v10 of edge 9
+    [12, 2, 10, 11]  [1.026030927, 2.925565534]  start: corner 2 at the START vertex v10 of edge 10  end: corner 0 at the END vertex v13 of edge 12
+    [10, 11, 12, 2]  [1.026030927, 2.925565534]  start: corner 0 at the START vertex v10 of edge 10  end: corner 2 at the END vertex v13 of edge 12
+    [0, 3, 7, 8]  [1.031019661, 1.282132586]  start: corner 0 at the END vertex v1 of edge 0  end: corner 3 at the START vertex v8 of edge 8
+    [1, 3, 7, 8]  [1.031019661, 1.428738837]  start: corner 0 at the START vertex v1 of edge 1  end: corner 3 at the START vertex v8 of edge 8
+    [7, 8, 0, 3]  [1.031019661, 1.282132586]  start: corner 2 at the END vertex v1 of edge 0  end: corner 1 at the START vertex v8 of edge 8
+    [7, 8, 1, 3]  [1.031019661, 1.428738837]  start: corner 2 at the START vertex v1 of edge 1  end: corner 1 at the START vertex v8 of edge 8
+    [5, 0, 2, 3]  [1.033560767, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [5, 1, 2, 3]  [1.033560767, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 5, 0]  [1.033560767, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 5, 1]  [1.033560767, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [11, 12, 2, 0]  [1.037412064, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [11, 12, 2, 1]  [1.037412064, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 0, 11, 12]  [1.037412064, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 1, 11, 12]  [1.037412064, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [0, 3, 7, 7]  [1.037974250, 1.282132586]  start: corner 0 at the END vertex v1 of edge 0  end: corner 3 at the END vertex v8 of edge 7
+    [1, 3, 7, 7]  [1.037974250, 1.428738837]  start: corner 0 at the START vertex v1 of edge 1  end: corner 3 at the END vertex v8 of edge 7
+    [7, 7, 0, 3]  [1.037974250, 1.282132586]  start: corner 2 at the END vertex v1 of edge 0  end: corner 1 at the END vertex v8 of edge 7
+    [7, 7, 1, 3]  [1.037974250, 1.428738837]  start: corner 2 at the START vertex v1 of edge 1  end: corner 1 at the END vertex v8 of edge 7
+    [11, 11, 2, 0]  [1.042547844, 1.885714286]  start: corner 3 at the END vertex v1 of edge 0  end: corner 2 at the START vertex v2 of edge 2
+    [11, 11, 2, 1]  [1.042547844, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 0, 11, 11]  [1.042547844, 1.885714286]  start: corner 1 at the END vertex v1 of edge 0  end: corner 0 at the START vertex v2 of edge 2
+    [2, 1, 11, 11]  [1.042547844, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [0, 3, 6, 7]  [1.044215187, 1.871883361]  start: corner 0 at the END vertex v1 of edge 0  end: corner 1 at the START vertex v3 of edge 3
+    [1, 3, 6, 7]  [1.044215187, 1.889727244]  start: corner 0 at the START vertex v1 of edge 1  end: corner 1 at the START vertex v3 of edge 3
+    [6, 7, 0, 3]  [1.044215187, 1.871883361]  start: corner 2 at the END vertex v1 of edge 0  end: corner 3 at the START vertex v3 of edge 3
+    [6, 7, 1, 3]  [1.044215187, 1.889727244]  start: corner 2 at the START vertex v1 of edge 1  end: corner 3 at the START vertex v3 of edge 3
+    [3, 4, 2, 2]  [1.063201843, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 2, 2]  [1.063201843, 3.682476123]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v4 of edge 3
+    [2, 2, 3, 4]  [1.063201843, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 2, 3, 5]  [1.063201843, 3.682476123]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v4 of edge 3
+    [3, 4, 2, 3]  [1.063284384, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 2, 3]  [1.063284384, 2.775226535]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v4 of edge 3
+    [2, 3, 3, 4]  [1.063284384, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 3, 5]  [1.063284384, 2.775226535]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v4 of edge 3
+    [11, 12, 2, 4]  [1.064469713, 1.842750463]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [11, 12, 2, 5]  [1.064469713, 1.826168258]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v3 of edge 2
+    [2, 4, 11, 12]  [1.064469713, 1.842750463]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 11, 12]  [1.064469713, 1.826168258]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v3 of edge 2
+    [10, 11, 2, 4]  [1.065672576, 1.951324571]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [10, 11, 2, 5]  [1.065672576, 1.331853179]  start: corner 3 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v11 of edge 10
+    [2, 4, 10, 11]  [1.065672576, 1.951324571]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 10, 11]  [1.065672576, 1.331853179]  start: corner 1 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v11 of edge 10
+    [11, 11, 2, 4]  [1.069429146, 1.951324807]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [11, 11, 2, 5]  [1.069429146, 1.331853179]  start: corner 3 at the START vertex v5 of edge 5  end: corner 0 at the START vertex v11 of edge 11
+    [2, 4, 11, 11]  [1.069429146, 1.951324807]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 11, 11]  [1.069429146, 1.331853179]  start: corner 1 at the START vertex v5 of edge 5  end: corner 2 at the START vertex v11 of edge 11
+    [5, 3, 6, 7]  [1.077955995, 10.000000000]  start: corner 0 at the START vertex v5 of edge 5  end: none (interior)
+    [4, 3, 6, 7]  [1.077955995, 10.000000000]  start: corner 0 at the END vertex v5 of edge 4  end: none (interior)
+    [6, 7, 4, 3]  [1.077955995, 10.000000000]  start: corner 2 at the END vertex v5 of edge 4  end: none (interior)
+    [6, 7, 5, 3]  [1.077955995, 10.000000000]  start: corner 2 at the START vertex v5 of edge 5  end: none (interior)
+    [4, 4, 2, 3]  [1.082574873, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [4, 5, 2, 3]  [1.082574873, 2.775226535]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the START vertex v4 of edge 4
+    [2, 3, 4, 4]  [1.082574873, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 4, 5]  [1.082574873, 2.775226535]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the START vertex v4 of edge 4
+    [5, 4, 2, 3]  [1.095336439, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [5, 5, 2, 3]  [1.095336439, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [2, 3, 5, 4]  [1.095336439, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 5, 5]  [1.095336439, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+  union of the runs from k0: gaps []; covered up to s ~ 10.000000000 (smax = 10)
+  poles (D(s0) = 0, D not identically 0) at s0 < k0: 23; of these with a singular neighbour swap: 0 -> k0 is the exact infimum (PROVED)
+  quadruples with D == 0 identically: 13; neighbour swaps (one corner moved to an adjacent edge) that are again identically degenerate: 0
+  distinct edges used by the degenerate quadruples: {"1"}
+  RATIONAL RECTANGLE at s = 10007/10000 (just above k0) on edges [5, 8, 10, 1]: verified exactly: true
+    corners (8431713084903/1862377706216, -873005864255399/7449510824864) (222700405207403/1862377706216, 3490491624601/7449510824864) (855732343781/465594426554, 927979754798/8027490113) (-26355720343422/232797213277, -479098232108/232797213277)
+    short^2 = 5870402424426198075994140625/216778170038148100314916
+    long^2 = 1504927709265301176867222952705/55495211529765913680618496
+    short ~ 164.560714364, long ~ 164.675906864, long/rho_hi ~ 1.362168
+  RECTANGLE AT k0 (certified enclosure): corners ([4.063201160, 4.063201160], [-86.437076831, -86.437076831]) ([88.128523960, 88.128523960], [0.335290356, 0.335290356]) ([1.300933002, 1.300933002], [84.454114108, 84.454114108]) ([-82.764389799, -82.764389799], [-2.318253079, -2.318253079])
+    short side in [120.815653807, 120.815653807], long side = k0 * short in [120.892543447, 120.892543447]
+ROWS	40	R = 1 rho_hi	1.000636421175271	[5, 8, 10, 1]	long side = R
+-- threshold R = 1 rho_lo = 120.891334534: 212 runs (quadruple x maximal interval of s with a valid rectangle of long side >= R), 5968 poles inside runs' neighbourhood candidates, 0 anomalies, 13 quadruples with D == 0 identically
+  k0 = least aspect with a large rectangle = root of (1) s^4 + (-2673596194963471155100258339/1412077263461765101031459621192) s^3 + (-90500579548026130124807086547071/45186472430776483233006707878144) s^2 + (97829058365789914916996844339/22593236215388241616503353939072) s^1 + (45204132264830128704195443203209/45186472430776483233006707878144) s^0 in (10147658855052706723872100444007/10141204801825835211973625643008, 634228678440794170242006277751/633825300114114700748351602688) ~ 1.000636418783862  (exact; enclosure (1.000636418783862, 1.000636418783862))
+  attained on edges [5, 8, 10, 1]; active at k0: long side = R; that run ends at s ~ 1.000790343 (corner 1 at the START vertex v8 of edge 8)
+  runs starting below s = 1.1 (edges, start, end, active constraint at the start):
+    [5, 8, 10, 1]  [1.000636419, 1.000790343]  start: long side = R  end: corner 1 at the START vertex v8 of edge 8
+    [10, 1, 5, 8]  [1.000636419, 1.000790343]  start: long side = R  end: corner 3 at the START vertex v8 of edge 8
+    [5, 7, 10, 1]  [1.000790343, 1.172915515]  start: corner 1 at the END vertex v8 of edge 7  end: corner 0 at the END vertex v6 of edge 5
+    [10, 1, 5, 7]  [1.000790343, 1.172915515]  start: corner 3 at the END vertex v8 of edge 7  end: corner 2 at the END vertex v6 of edge 5
+    [11, 0, 4, 8]  [1.000827090, 1.361256662]  start: corner 0 at the START vertex v11 of edge 11  end: corner 1 at the START vertex v0 of edge 0
+    [4, 8, 10, 0]  [1.000827090, 1.001082020]  start: corner 2 at the END vertex v11 of edge 10  end: long side = R
+    [4, 8, 11, 0]  [1.000827090, 1.361256662]  start: corner 2 at the START vertex v11 of edge 11  end: corner 3 at the START vertex v0 of edge 0
+    [10, 0, 4, 8]  [1.000827090, 1.001082020]  start: corner 0 at the END vertex v11 of edge 10  end: long side = R
+    [8, 10, 1, 4]  [1.003739714, 1.004167200]  start: long side = R  end: corner 2 at the END vertex v2 of edge 1
+    [1, 4, 8, 10]  [1.003739714, 1.004167200]  start: long side = R  end: corner 0 at the END vertex v2 of edge 1
+    [8, 10, 2, 4]  [1.004167200, 1.004774214]  start: corner 2 at the START vertex v2 of edge 2  end: corner 0 at the START vertex v8 of edge 8
+    [2, 4, 8, 10]  [1.004167200, 1.004774214]  start: corner 0 at the START vertex v2 of edge 2  end: corner 2 at the START vertex v8 of edge 8
+    [7, 10, 2, 4]  [1.004774214, 1.004836847]  start: corner 0 at the END vertex v8 of edge 7  end: corner 3 at the START vertex v4 of edge 4
+    [2, 4, 7, 10]  [1.004774214, 1.004836847]  start: corner 2 at the END vertex v8 of edge 7  end: corner 1 at the START vertex v4 of edge 4
+    [7, 10, 2, 3]  [1.004836847, 1.008229511]  start: corner 3 at the END vertex v4 of edge 3  end: corner 0 at the END vertex v8 of edge 7
+    [2, 3, 7, 10]  [1.004836847, 1.008229511]  start: corner 1 at the END vertex v4 of edge 3  end: corner 2 at the END vertex v8 of edge 7
+    [5, 8, 10, 0]  [1.005416649, 1.005738577]  start: long side = R  end: corner 2 at the END vertex v11 of edge 10
+    [10, 0, 5, 8]  [1.005416649, 1.005738577]  start: long side = R  end: corner 0 at the END vertex v11 of edge 10
+    [5, 8, 11, 0]  [1.005738577, 1.371176076]  start: corner 2 at the START vertex v11 of edge 11  end: corner 3 at the START vertex v0 of edge 0
+    [11, 0, 5, 8]  [1.005738577, 1.371176076]  start: corner 0 at the START vertex v11 of edge 11  end: corner 1 at the START vertex v0 of edge 0
+    [5, 7, 10, 0]  [1.005778092, 1.182937125]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the END vertex v6 of edge 5
+    [5, 7, 11, 0]  [1.005778092, 1.187804878]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the END vertex v6 of edge 5
+    [11, 0, 5, 7]  [1.005778092, 1.187804878]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the END vertex v6 of edge 5
+    [10, 0, 5, 7]  [1.005778092, 1.182937125]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the END vertex v6 of edge 5
+    [11, 0, 4, 7]  [1.006064833, 1.010017897]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the START vertex v4 of edge 4
+    [4, 7, 10, 0]  [1.006064833, 1.009913432]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the START vertex v4 of edge 4
+    [4, 7, 11, 0]  [1.006064833, 1.010017897]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the START vertex v4 of edge 4
+    [10, 0, 4, 7]  [1.006064833, 1.009913432]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the START vertex v4 of edge 4
+    [11, 0, 3, 7]  [1.006174663, 1.010017897]  start: corner 0 at the START vertex v11 of edge 11  end: corner 2 at the END vertex v4 of edge 3
+    [3, 7, 10, 0]  [1.006174663, 1.009913432]  start: corner 2 at the END vertex v11 of edge 10  end: corner 0 at the END vertex v4 of edge 3
+    [3, 7, 11, 0]  [1.006174663, 1.010017897]  start: corner 2 at the START vertex v11 of edge 11  end: corner 0 at the END vertex v4 of edge 3
+    [10, 0, 3, 7]  [1.006174663, 1.009913432]  start: corner 0 at the END vertex v11 of edge 10  end: corner 2 at the END vertex v4 of edge 3
+    [8, 10, 2, 3]  [1.008229511, 10.000000000]  start: corner 0 at the START vertex v8 of edge 8  end: none (interior)
+    [2, 3, 8, 10]  [1.008229511, 10.000000000]  start: corner 2 at the START vertex v8 of edge 8  end: none (interior)
+    [0, 2, 3, 4]  [1.008251043, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [0, 2, 3, 5]  [1.008251043, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+    [3, 4, 0, 2]  [1.008251043, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 0, 2]  [1.008251043, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [3, 6, 7, 9]  [1.018662910, 1.019477921]  start: corner 3 at the END vertex v10 of edge 9  end: corner 3 at the START vertex v9 of edge 9
+    [3, 6, 7, 10]  [1.018662910, 1.254652480]  start: corner 3 at the START vertex v10 of edge 10  end: corner 2 at the END vertex v8 of edge 7
+    [7, 9, 3, 6]  [1.018662910, 1.019477921]  start: corner 1 at the END vertex v10 of edge 9  end: corner 1 at the START vertex v9 of edge 9
+    [7, 10, 3, 6]  [1.018662910, 1.254652480]  start: corner 1 at the START vertex v10 of edge 10  end: corner 0 at the END vertex v8 of edge 7
+    [0, 0, 2, 3]  [1.018825884, 10.000000000]  start: corner 0 at the END vertex v1 of edge 0  end: none (interior)
+    [1, 0, 2, 3]  [1.018825884, 10.000000000]  start: corner 0 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 0, 0]  [1.018825884, 10.000000000]  start: corner 2 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 1, 0]  [1.018825884, 10.000000000]  start: corner 2 at the START vertex v1 of edge 1  end: none (interior)
+    [3, 4, 1, 2]  [1.019040830, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 1, 2]  [1.019040830, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [1, 2, 3, 4]  [1.019040830, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [1, 2, 3, 5]  [1.019040830, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+    [3, 6, 7, 8]  [1.019477921, 1.792083024]  start: corner 3 at the END vertex v9 of edge 8  end: corner 0 at the END vertex v4 of edge 3
+    [7, 8, 3, 6]  [1.019477921, 1.792083024]  start: corner 1 at the END vertex v9 of edge 8  end: corner 2 at the END vertex v4 of edge 3
+    [4, 0, 2, 3]  [1.022532308, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [4, 1, 2, 3]  [1.022532308, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 4, 0]  [1.022532308, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 4, 1]  [1.022532308, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [12, 2, 8, 11]  [1.025823041, 1.254456497]  start: corner 2 at the END vertex v9 of edge 8  end: corner 3 at the START vertex v11 of edge 11
+    [12, 2, 9, 11]  [1.025823041, 1.026030927]  start: corner 2 at the START vertex v9 of edge 9  end: corner 2 at the END vertex v10 of edge 9
+    [8, 11, 12, 2]  [1.025823041, 1.254456497]  start: corner 0 at the END vertex v9 of edge 8  end: corner 1 at the START vertex v11 of edge 11
+    [9, 11, 12, 2]  [1.025823041, 1.026030927]  start: corner 0 at the START vertex v9 of edge 9  end: corner 0 at the END vertex v10 of edge 9
+    [12, 2, 10, 11]  [1.026030927, 2.925565534]  start: corner 2 at the START vertex v10 of edge 10  end: corner 0 at the END vertex v13 of edge 12
+    [10, 11, 12, 2]  [1.026030927, 2.925565534]  start: corner 0 at the START vertex v10 of edge 10  end: corner 2 at the END vertex v13 of edge 12
+    [0, 3, 7, 8]  [1.031019661, 1.282132586]  start: corner 0 at the END vertex v1 of edge 0  end: corner 3 at the START vertex v8 of edge 8
+    [7, 8, 0, 3]  [1.031019661, 1.282132586]  start: corner 2 at the END vertex v1 of edge 0  end: corner 1 at the START vertex v8 of edge 8
+    [7, 8, 1, 3]  [1.031019661, 1.428738837]  start: corner 2 at the START vertex v1 of edge 1  end: corner 1 at the START vertex v8 of edge 8
+    [1, 3, 7, 8]  [1.031019661, 1.428738837]  start: corner 0 at the START vertex v1 of edge 1  end: corner 3 at the START vertex v8 of edge 8
+    [5, 0, 2, 3]  [1.033560767, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [5, 1, 2, 3]  [1.033560767, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 3, 5, 0]  [1.033560767, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 3, 5, 1]  [1.033560767, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [11, 12, 2, 0]  [1.037412064, 10.000000000]  start: corner 3 at the END vertex v1 of edge 0  end: none (interior)
+    [11, 12, 2, 1]  [1.037412064, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 0, 11, 12]  [1.037412064, 10.000000000]  start: corner 1 at the END vertex v1 of edge 0  end: none (interior)
+    [2, 1, 11, 12]  [1.037412064, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [0, 3, 7, 7]  [1.037974250, 1.282132586]  start: corner 0 at the END vertex v1 of edge 0  end: corner 3 at the END vertex v8 of edge 7
+    [7, 7, 0, 3]  [1.037974250, 1.282132586]  start: corner 2 at the END vertex v1 of edge 0  end: corner 1 at the END vertex v8 of edge 7
+    [7, 7, 1, 3]  [1.037974250, 1.428738837]  start: corner 2 at the START vertex v1 of edge 1  end: corner 1 at the END vertex v8 of edge 7
+    [1, 3, 7, 7]  [1.037974250, 1.428738837]  start: corner 0 at the START vertex v1 of edge 1  end: corner 3 at the END vertex v8 of edge 7
+    [11, 11, 2, 0]  [1.042547844, 1.885714286]  start: corner 3 at the END vertex v1 of edge 0  end: corner 2 at the START vertex v2 of edge 2
+    [11, 11, 2, 1]  [1.042547844, 10.000000000]  start: corner 3 at the START vertex v1 of edge 1  end: none (interior)
+    [2, 0, 11, 11]  [1.042547844, 1.885714286]  start: corner 1 at the END vertex v1 of edge 0  end: corner 0 at the START vertex v2 of edge 2
+    [2, 1, 11, 11]  [1.042547844, 10.000000000]  start: corner 1 at the START vertex v1 of edge 1  end: none (interior)
+    [0, 3, 6, 7]  [1.044215187, 1.871883361]  start: corner 0 at the END vertex v1 of edge 0  end: corner 1 at the START vertex v3 of edge 3
+    [1, 3, 6, 7]  [1.044215187, 1.889727244]  start: corner 0 at the START vertex v1 of edge 1  end: corner 1 at the START vertex v3 of edge 3
+    [6, 7, 0, 3]  [1.044215187, 1.871883361]  start: corner 2 at the END vertex v1 of edge 0  end: corner 3 at the START vertex v3 of edge 3
+    [6, 7, 1, 3]  [1.044215187, 1.889727244]  start: corner 2 at the START vertex v1 of edge 1  end: corner 3 at the START vertex v3 of edge 3
+    [3, 4, 2, 2]  [1.063201843, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 2, 2]  [1.063201843, 3.682476123]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v4 of edge 3
+    [2, 2, 3, 4]  [1.063201843, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 2, 3, 5]  [1.063201843, 3.682476123]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v4 of edge 3
+    [3, 4, 2, 3]  [1.063284384, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [3, 5, 2, 3]  [1.063284384, 2.775226535]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v4 of edge 3
+    [2, 3, 3, 4]  [1.063284384, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 3, 5]  [1.063284384, 2.775226535]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v4 of edge 3
+    [11, 12, 2, 4]  [1.064469713, 1.842750463]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [11, 12, 2, 5]  [1.064469713, 1.826168258]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v3 of edge 2
+    [2, 4, 11, 12]  [1.064469713, 1.842750463]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 11, 12]  [1.064469713, 1.826168258]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v3 of edge 2
+    [2, 4, 10, 11]  [1.065672576, 1.951324571]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 10, 11]  [1.065672576, 1.331853179]  start: corner 1 at the START vertex v5 of edge 5  end: corner 2 at the END vertex v11 of edge 10
+    [10, 11, 2, 4]  [1.065672576, 1.951324571]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [10, 11, 2, 5]  [1.065672576, 1.331853179]  start: corner 3 at the START vertex v5 of edge 5  end: corner 0 at the END vertex v11 of edge 10
+    [11, 11, 2, 4]  [1.069429146, 1.951324807]  start: corner 3 at the END vertex v5 of edge 4  end: corner 2 at the END vertex v3 of edge 2
+    [11, 11, 2, 5]  [1.069429146, 1.331853179]  start: corner 3 at the START vertex v5 of edge 5  end: corner 0 at the START vertex v11 of edge 11
+    [2, 4, 11, 11]  [1.069429146, 1.951324807]  start: corner 1 at the END vertex v5 of edge 4  end: corner 0 at the END vertex v3 of edge 2
+    [2, 5, 11, 11]  [1.069429146, 1.331853179]  start: corner 1 at the START vertex v5 of edge 5  end: corner 2 at the START vertex v11 of edge 11
+    [5, 3, 6, 7]  [1.077955995, 10.000000000]  start: corner 0 at the START vertex v5 of edge 5  end: none (interior)
+    [4, 3, 6, 7]  [1.077955995, 10.000000000]  start: corner 0 at the END vertex v5 of edge 4  end: none (interior)
+    [6, 7, 4, 3]  [1.077955995, 10.000000000]  start: corner 2 at the END vertex v5 of edge 4  end: none (interior)
+    [6, 7, 5, 3]  [1.077955995, 10.000000000]  start: corner 2 at the START vertex v5 of edge 5  end: none (interior)
+    [4, 4, 2, 3]  [1.082574873, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [4, 5, 2, 3]  [1.082574873, 2.775226535]  start: corner 1 at the START vertex v5 of edge 5  end: corner 0 at the START vertex v4 of edge 4
+    [2, 3, 4, 4]  [1.082574873, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 4, 5]  [1.082574873, 2.775226535]  start: corner 3 at the START vertex v5 of edge 5  end: corner 2 at the START vertex v4 of edge 4
+    [5, 4, 2, 3]  [1.095336439, 10.000000000]  start: corner 1 at the END vertex v5 of edge 4  end: none (interior)
+    [5, 5, 2, 3]  [1.095336439, 10.000000000]  start: corner 1 at the START vertex v5 of edge 5  end: none (interior)
+    [2, 3, 5, 4]  [1.095336439, 10.000000000]  start: corner 3 at the END vertex v5 of edge 4  end: none (interior)
+    [2, 3, 5, 5]  [1.095336439, 10.000000000]  start: corner 3 at the START vertex v5 of edge 5  end: none (interior)
+  union of the runs from k0: gaps []; covered up to s ~ 10.000000000 (smax = 10)
+  poles (D(s0) = 0, D not identically 0) at s0 < k0: 23; of these with a singular neighbour swap: 0 -> k0 is the exact infimum (PROVED)
+  quadruples with D == 0 identically: 13; neighbour swaps (one corner moved to an adjacent edge) that are again identically degenerate: 0
+  distinct edges used by the degenerate quadruples: {"1"}
+  RATIONAL RECTANGLE at s = 10007/10000 (just above k0) on edges [5, 8, 10, 1]: verified exactly: true
+    corners (8431713084903/1862377706216, -873005864255399/7449510824864) (222700405207403/1862377706216, 3490491624601/7449510824864) (855732343781/465594426554, 927979754798/8027490113) (-26355720343422/232797213277, -479098232108/232797213277)
+    short^2 = 5870402424426198075994140625/216778170038148100314916
+    long^2 = 1504927709265301176867222952705/55495211529765913680618496
+    short ~ 164.560714364, long ~ 164.675906864, long/rho_hi ~ 1.362168
+  RECTANGLE AT k0 (certified enclosure): corners ([4.063188342, 4.063188342], [-86.436227679, -86.436227679]) ([88.127655550, 88.127655550], [0.335286676, 0.335286676]) ([1.300918174, 1.300918174], [84.453254090, 84.453254090]) ([-82.763549034, -82.763549034], [-2.318260265, -2.318260265])
+    short side in [120.814445951, 120.814445951], long side = k0 * short in [120.891334534, 120.891334534]
+ROWS	40	R = 1 rho_lo	1.000636418783862	[5, 8, 10, 1]	long side = R

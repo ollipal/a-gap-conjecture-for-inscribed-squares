@@ -1,0 +1,32 @@
+validation: margcert: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: qi encloses 1/3 exactly (checked by rationals): expected lo <= 1/3 <= hi, lo < hi, got [3.333333333333333e-1, 3.3333333333333337e-1]: PASS
+validation: reachm^2 of a = (1,0), b = (1,2) on the 2 x 2 square (m = (1,1), corners at distance sqrt 2): expected 2, got 2: PASS
+validation: finger_dumbbell, a = (20, 15/2), b = (21, 15/2): reachm^2 = 17/4 (the wall corners): expected 17/4, got 17/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (26, 0): reachm^2 = 1/4 (1 + 5)^2 + 361/4 = 397/4: expected 397/4, got 397/4: PASS
+validation: finger_dumbbell, a = (20, 0), b = (27, 0): reachm^2 = 49/4 + 361/4 = 205/2: expected 205/2, got 205/2: PASS
+validation: verify_cert accepts the referee's certificate on finger_dumbbell ((20,0),(26,0)) / ((20,0),(27,0)), rho = 10: expected Ok, got Some(Ok(())): PASS
+validation: NEGATIVE verify_cert, both pairs below rho ((20,0),(25,0)) / ((20,0),(26,0)): expected Err(high pair not above rho_hi), got Some(Err("high pair not above rho_hi")): PASS
+validation: NEGATIVE verify_cert, high pair (20,0),(30,0) has d = 10 > 8.94: expected Err(high pair too long), got Some(Err("high pair too long")): PASS
+validation: chord (20,15/2)-(21,15/2) of finger_dumbbell lies in the exterior (the wall): expected Outside, got Outside: PASS
+validation: chord (1,0)-(1,2) of the 2 x 2 square lies inside: expected Inside, got Inside: PASS
+validation: NEGATIVE chord (20,0)-(26,0) of finger_dumbbell: over the wall, then along the edge y = 0 (not plainly outside): expected OutsideTouching, got OutsideTouching: PASS
+validation: NEGATIVE chord (10,5)-(30,5) of finger_dumbbell crosses the wall: partly inside, partly outside: expected Mixed, got Mixed: PASS
+validation: NEGATIVE branch and bound alone on finger_dumbbell (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (7, 10): PASS
+validation: NEGATIVE branch and bound alone on the 8-gon (has a marginal pair: must not be proved): expected not Proved, got open cell on edges (1, 4): PASS
+validation: CERT on finger_dumbbell P_2 (marginal pair by hand, referee section 2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the 8-gon ...;41,11;1,12 (even number of m-large squares, so a marginal pair by B2): expected MARGINAL, got MARGINAL: PASS
+validation: CERT on the variant ...;41,37;1,40 (G/rho >= 1.383 > 2/sqrt5): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on 2 x 2 square perturbed 0,0;2,1/50;2,2;-1/50,2 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: CERT on circle-like 20-gon of radius about 100 (G > (2/sqrt5) rho): expected CERTIFIED, got CERTIFIED: PASS
+validation: census, 3-4-5 triangle, square in the right angle (side 12/7): FT^2 by hand (the triangle has sliding families, the FT of this square is still defined): expected the multiset ["369/49", "484/49", "628/49", "820/49"], got square side 1.714286 edges [0, 0, 1, 2]: mu = 2.744196, FT^2 = ["820/49", "484/49", "369/49", "628/49"]: m-large: PASS
+validation: NEGATIVE census of the unit square (sliding families: must be refused): expected INCOMPLETE, got Some("INCOMPLETE (sliding families)"): PASS
+validation: margcert: 27 of 27 cases PASS
+# ROW name n status seconds
+results/barriers/spike_dumbbell.poly: CERTIFIED: no marginal pair; rho in [10.011092794, 10.011192905] (eps 1/100000); 249 cells, depth 5
+ROW	results/barriers/spike_dumbbell.poly	15	CERTIFIED	0.5

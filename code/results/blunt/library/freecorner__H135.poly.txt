@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon freecorner__H135.poly: 16 corners
+rho in [402.643728823, 402.647755260] PROVED
+G = g_mid in [13.828354364, 13.828354640] (certified by gapmid / refined)   G/rho <= 0.034344
+corners with interior angle < 48.19 deg (tip pairs sharp): []
+levels: N = 70: certified graph loop; also with arc < L/2; c = 13.828354 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 70): height: d >= 158.422484 (exact lower bound), F >= 79.268720 (exact lower bound), forward arc length in [0.0150, 0.3162] L (float)
+graph loop with forward arc < L/2 on every cell (N = 70): height: d >= 158.422484 (exact lower bound), F >= 79.268720 (exact lower bound), forward arc length in [0.0150, 0.3162] L (float)
+QUESTION B: certified c = 13.828354364 (N = 70; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 1.000000
+  loop: height: d >= 158.422484 (exact lower bound), F >= 79.268720 (exact lower bound), forward arc length in [0.0150, 0.3162] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 13.828354364  (min(sqrt2 rho_lo, G_lo) = 13.828354364)   (S = 40.716512751 known)
+ROW	freecorner__H135.poly	16	402.643728823	13.828354364	13.828354640	CERTIFIED GRAPH LOOP	c>=0.99G	13.828354364	13.828354364	70	33.7s

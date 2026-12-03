@@ -1,0 +1,84 @@
+validation: barrier: cases with answers known independently, run before anything else
+validation: width^2 of the 3-4-5 triangle (least height 12/5): expected 144/25, got 144/25: PASS
+validation: NEGATIVE width^2 of three collinear points (0): expected 0, got 0: PASS
+validation: reachm^2 of (1,0),(1,2) on the 2x2 square: expected 2, got 2: PASS
+validation: reach^2 (from a) of (1,0),(1,2) on the 2x2 square (corner (2,2) or (0,2): 1 + 4): expected 5, got 5: PASS
+validation: cover (0,1] u (1,2] reaches 2: expected 2, got 2: PASS
+validation: NEGATIVE cover (0,1] u (3/2,2] stops at 1: expected 1, got 1: PASS
+validation: corner of 36.87 deg (tan(alpha/2) = 1/3 < 1/sqrt5) is midpoint-sharp: expected true, got true: PASS
+validation: NEGATIVE corner of 53.13 deg (tan(alpha/2) = 1/2 > 1/sqrt5) is not midpoint-sharp: expected false, got false: PASS
+validation: NEGATIVE right angle is neither midpoint- nor reach-sharp: expected false false, got false false: PASS
+== val_thin: n = 3, simple: yes (exact)
+val_thin: general position (exact): parallel side pairs 0 []; right angles 0 []
+val_thin: rho in [0.904987562, 0.905892550] PROVED (exact::enclose_rho, eps 1/1000)
+val_thin: corner 0 family u1 = (10, 1), u2 = (10, -1): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 25.000000000] (M2), r^2 in (0, 25.250000000] (M4)
+val_thin: G-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: G <= d = 0.199007034 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 0.219900
+val_thin: M1 (mid:B(2), needs G > (2/sqrt5) rho): FAILS, PROVED (5 d^2 <= 4 rho_lo^2)
+val_thin: M2-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: M2-witness pair edge 0 s = 6521/262144, edge 2 t = 255623/262144: a = (0.248756409, -0.024875641), b = (0.248756409, 0.024875641), d^2 = 0.002475190, reachm^2 = 0.061879751, reach^2 = 0.062498548, T^2 = 0.002450683
+val_thin: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): FAILS AT EVERY sigma in (0, rho], PROVED (exact covering of (0, rho_hi^2])
+val_thin: M4-witness pair edge 0 s = 104337/1048576, edge 2 t = 944239/1048576: a = (0.995035172, -0.099503517), b = (0.995035172, 0.099503517), d^2 = 0.039603800, reachm^2 = 0.990094993, reach^2 = 0.999995942, T^2 = 0.039211683
+val_thin: M4-witness pair edge 0 s = 52169/1048576, edge 2 t = 996407/1048576: a = (0.497522354, -0.049752235), b = (0.497522354, 0.049752235), d^2 = 0.009901140, reachm^2 = 0.247528493, reach^2 = 0.250003778, T^2 = 0.009803109
+val_thin: M4-witness pair edge 0 s = 6521/262144, edge 2 t = 255623/262144: a = (0.248756409, -0.024875641), b = (0.248756409, 0.024875641), d^2 = 0.002475190, reachm^2 = 0.061879751, reach^2 = 0.062498548, T^2 = 0.002450683
+val_thin: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): FAILS AT EVERY r in (0, rho], PROVED (exact covering)
+val_thin: M5: no bad scale near (2/sqrt5) rho found (undecided; GOOD scales need a branch and bound, not done here)
+validation: thin triangle 0,0;10,-1;10,1 (apex 11.4 deg): M2 and M4 fail at every radius: expected true true, got true true: PASS
+== val_square: n = 4, simple: yes (exact)
+val_square: general position (exact): parallel side pairs 2 ["0||2", "1||3"]; right angles 4 [0, 1, 2, 3]
+val_square: rho in [1.000000000, 1.001000000] PROVED (exact::enclose_rho, eps 1/1000)
+val_square: G-witness pair edge 0 s = 1/8, edge 2 t = 7/8: a = (0.250000000, 0.000000000), b = (0.250000000, 2.000000000), d^2 = 4.000000000, reachm^2 = 1.062500000, reach^2 = 4.062500000, T^2 = 0.062500000
+val_square: G <= d = 2.000000000 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 2.000000
+val_square: M1 (mid:B(2), needs G > (2/sqrt5) rho): not decided by this pair
+val_square: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): covering reaches sigma <= 0.000000000 only: NOT DECIDED
+val_square: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): covering reaches r <= 0.000000000 only: NOT DECIDED
+val_square: M5: no bad scale near (2/sqrt5) rho found (undecided; GOOD scales need a branch and bound, not done here)
+validation: NEGATIVE 2x2 square (G_sigma = 2 sigma): M2 must NOT be shown to fail, no bad scale: expected false none, got false false: PASS
+validation: dumbbell with finger: corridor pair (41/2,19/2),(41/2,21/2): d^2 = 1 and T^2 >= 80 (bad for tau in (1, 0.894 rho]): expected d^2 = 1, T^2 >= 80, got d^2 = 1, T^2 = 400.000000000: PASS
+validation: NEGATIVE dumbbell with finger: finger pair (-3/2, 10.01), (-3/2, 9.99): arc round the tip has width 1/50, no bad scale (T^2 <= d^2): expected T^2 <= d^2 = 1/2500, got d^2 = 1/2500, T^2 = 1/2500: PASS
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: barrier: 19 of 19 cases PASS
+== H100: n = 16, simple: yes (exact)
+H100: general position (exact): parallel side pairs 0 []; right angles 0 []
+H100: rho in [297.673440114, 297.676416849] PROVED (exact::enclose_rho, eps 1/100000)
+H100: inscribed squares (exact): 9 squares, sliding families 0 -> list COMPLETE; S^2 = 23636970731103362154325/71336035533796489 ; S = 575.627354213
+H100:   square 0: side^2 = 23636970731103362154325/71336035533796489 (side 575.627354213), edges [1, 3, 4, 5]
+H100:   square 1: side^2 = 473606538901841725/1847514348289 (side 506.308169513), edges [0, 3, 4, 6]
+H100:   square 2: side^2 = 3988088116/2405601 (side 40.716512751), edges [0, 6, 11, 11]
+H100:   square 3: side^2 = 29484356280525/19401982681 (side 38.982776587), edges [1, 7, 11, 11]
+H100:   square 4: side^2 = 384479461701/253159921 (side 38.970779882), edges [0, 7, 11, 11]
+H100:   square 5: side^2 = 434254640400/360582121 (side 34.703249250), edges [0, 0, 2, 1]
+H100:   square 6: side^2 = 390597096889030525117/441142523202700881 (side 29.756033850), edges [5, 7, 7, 6]
+H100:   square 7: side^2 = 2049441338569/6484275625 (side 17.778168271), edges [0, 0, 3, 2]
+H100:   ... 1 more (smaller)
+H100: corner 1 family u1 = (-154624743/1048576, 0), u2 = (-143, -36): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 21415.991960878] (M2), r^2 in (0, 21744.937064628] (M4)
+H100: corner 7 family u1 = (-29, -83), u2 = (471639/262144, -11521467/131072): midpoint-sharp true reach-sharp true; covers sigma^2 in (0, 7486.829215098] (M2), r^2 in (0, 7730.000000000] (M4)
+H100: G-witness pair edge 4 s = 1, edge 7 t = 98318/117013: a = (39.000000000, -587.000000000), b = (52.763239982, -586.718296258), d^2 = 189.506131797, reachm^2 = 330486.870401152, reach^2 = 330629.000000000, T^2 = 942.023544393
+H100: G <= d = 13.766122613 PROVED (reachm^2 >= rho_hi^2 exactly); G/rho <= 0.046246
+H100: M1 (mid:B(2), needs G > (2/sqrt5) rho): FAILS, PROVED (5 d^2 <= 4 rho_lo^2)
+H100: CONJECTURE S >= min(sqrt2 rho, G): HOLDS, PROVED (S^2 >= d^2 >= G^2, exact)
+H100: M2-witness pair edge 4 s = 1, edge 7 t = 98318/117013: a = (39.000000000, -587.000000000), b = (52.763239982, -586.718296258), d^2 = 189.506131797, reachm^2 = 330486.870401152, reach^2 = 330629.000000000, T^2 = 942.023544393
+H100: M2-witness pair edge 0 s = 1026811/1048576, edge 1 t = 1/8: a = (-1.999754906, 15.000000000), b = (-2.875000000, 10.500000000), d^2 = 21.016053975, reachm^2 = 309.124632433, reach^2 = 288.991666854, T^2 = 17.223876764
+H100: M2-witness pair edge 0 s = 519807/524288, edge 1 t = 51541/1048576: a = (8.000146866, 15.000000000), b = (7.971074104, 13.230480194), d^2 = 3.132045569, reachm^2 = 49.984460353, reach^2 = 48.997943900, T^2 = 2.920272950
+H100: M2-witness pair edge 0 s = 1046015/1048576, edge 1 t = 7111/524288: a = (12.999707222, 15.000000000), b = (13.060468674, 14.511726379), d^2 = 0.242103083, reachm^2 = 3.940156275, reach^2 = 4.001171198, T^2 = 0.238411129
+H100: M2-witness pair edge 0 s = 4091/4096, edge 1 t = 7111/1048576: a = (14.000244141, 15.000000000), b = (14.030234337, 14.755863190), d^2 = 0.060502194, reachm^2 = 0.984654452, reach^2 = 0.999511778, T^2 = 0.059570810
+H100: M2-witness pair edge 0 s = 8187/8192, edge 1 t = 3555/1048576: a = (14.500122070, 15.000000000), b = (14.515185356, 14.877948761), d^2 = 0.015123408, reachm^2 = 0.246128992, reach^2 = 0.249877945, T^2 = 0.014892703
+H100: M2-witness pair edge 0 s = 16379/16384, edge 1 t = 889/524288: a = (14.750061035, 15.000000000), b = (14.757524490, 14.938957214), d^2 = 0.003781925, reachm^2 = 0.061549559, reach^2 = 0.062469486, T^2 = 0.003723176
+H100: M2 (scale version: G_sigma >= (2/sqrt5) sigma for some sigma <= rho): FAILS AT EVERY sigma in (0, rho], PROVED (exact covering of (0, rho_hi^2])
+H100: M4-witness pair edge 4 s = 1, edge 7 t = 98318/117013: a = (39.000000000, -587.000000000), b = (52.763239982, -586.718296258), d^2 = 189.506131797, reachm^2 = 330486.870401152, reach^2 = 330629.000000000, T^2 = 942.023544393
+H100: M4-witness pair edge 0 s = 1021689/1048576, edge 1 t = 154757/1048576: a = (-6.105051994, 9.686840057), b = (-6.000340462, 15.000000000), d^2 = 28.240633081, reachm^2 = 450.273435614, reach^2 = 473.652888259, T^2 = 26.284411688
+H100: M4-witness pair edge 0 s = 1038333/1048576, edge 1 t = 56887/1048576: a = (6.999609947, 15.000000000), b = (7.242011070, 13.046939850), d^2 = 3.873202255, reachm^2 = 63.035238027, reach^2 = 64.006240997, T^2 = 3.814443950
+H100: M4-witness pair edge 0 s = 272/273, edge 1 t = 2665/131072: a = (12.000000000, 15.000000000), b = (12.092475891, 14.268035889), d^2 = 0.544323251, reachm^2 = 8.858653139, reach^2 = 9.000000000, T^2 = 0.535771460
+H100: M4-witness pair edge 0 s = 4091/4096, edge 1 t = 2219/262144: a = (13.789531708, 14.695266724), b = (14.000244141, 15.000000000), d^2 = 0.137262099, reachm^2 = 1.244488293, reach^2 = 1.558095856, T^2 = 0.059570810
+H100: M4-witness pair edge 0 s = 4091/4096, edge 1 t = 7111/1048576: a = (14.030234337, 14.755863190), b = (14.000244141, 15.000000000), d^2 = 0.060502194, reachm^2 = 0.984654452, reach^2 = 1.000048224, T^2 = 0.059570810
+H100: M4-witness pair edge 0 s = 8187/8192, edge 1 t = 3555/1048576: a = (14.515185356, 14.877948761), b = (14.500122070, 15.000000000), d^2 = 0.015123408, reachm^2 = 0.246128992, reach^2 = 0.249941744, T^2 = 0.014892703
+H100: M4-witness pair edge 0 s = 16379/16384, edge 1 t = 889/524288: a = (14.757524490, 14.938957214), b = (14.750061035, 15.000000000), d^2 = 0.003781925, reachm^2 = 0.061549559, reach^2 = 0.062520594, T^2 = 0.003723176
+H100: M4 (endpoint gap g_r >= r/sqrt2 for some r <= rho): FAILS AT EVERY r in (0, rho], PROVED (exact covering)
+H100: M5-bad pair edge 0 s = 1, edge 6 t = 1: a = (15.000000000, 15.000000000), b = (41.000000000, -12.000000000), d^2 = 1405.000000000, reachm^2 = 729694.250000000, reach^2 = 729682.000000000, T^2 = 362258.928260186
+H100: M5 (joint theorem, scale form): every tau in (37.483329628, (2/sqrt5) rho) is BAD, PROVED (exact chain); tau0^2 = 1405
+ROW	H100	16	M1fail=Some(true)	M2failall=true	M4failall=true	M5tau0=37.483329628	conj=Some(true)	complete=true

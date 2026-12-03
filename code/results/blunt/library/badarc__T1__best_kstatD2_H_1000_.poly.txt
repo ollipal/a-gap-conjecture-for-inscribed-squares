@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon badarc__T1__best_kstatD2_H_1000_.poly: 33 corners
+rho in [3455.205627403, 3455.240179459] PROVED
+G = g_mid in [141.819276697, 141.819279533] (certified by gapmid / refined)   G/rho <= 0.041045
+corners with interior angle < 48.19 deg (tip pairs sharp): [10:31.8, 20:41.6]
+levels: N = 81: certified graph loop; also with arc < L/2; c = 141.819277 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 81): height: d >= 635.482107 (exact lower bound), F >= 317.741054 (exact lower bound), forward arc length in [0.0097, 0.4433] L (float)
+graph loop with forward arc < L/2 on every cell (N = 81): height: d >= 635.482107 (exact lower bound), F >= 317.741054 (exact lower bound), forward arc length in [0.0097, 0.4433] L (float)
+QUESTION B: certified c = 141.819276697 (N = 81; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 1.000000
+  loop: height: d >= 635.482107 (exact lower bound), F >= 317.741054 (exact lower bound), forward arc length in [0.0097, 0.4433] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 141.819276697  (min(sqrt2 rho_lo, G_lo) = 141.819276697)   (S = 7227.358205128 known)
+ROW	badarc__T1__best_kstatD2_H_1000_.poly	33	3455.205627403	141.819276697	141.819279533	CERTIFIED GRAPH LOOP	c>=0.99G	141.819276697	141.819276697	81	1.5s

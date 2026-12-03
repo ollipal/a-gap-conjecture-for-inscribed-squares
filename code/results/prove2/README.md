@@ -1,6 +1,6 @@
 # Test of the law T(r) = B(r) (mod 2)
 
-See `/home/olli/projects/2026-inscribed-square-solution/drafts/proof-attempt-gap-2.md`, Section 2.
+See the author's working notes (`proof-attempt-gap-2.md`, Section 2; not part of this repository).
 Program: `src/bin/prove2.rs` (floating point). Run: `SAMPLES=4000 prove2 FILE 0.02,0.05,0.1,0.15,0.22,0.3,0.38,0.45`
 (radii as fractions of the diameter). Per radius: J = jump points of first exit, T = special
 trapezoids on the bridges, B = r-small labelings, L = squares with no small labeling, M = squares

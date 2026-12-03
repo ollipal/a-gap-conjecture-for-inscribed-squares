@@ -1,0 +1,27 @@
+% gap_prelim_approx.tex -- Lemma lem:polyapprox (moved from gap_m03_reduction.tex)
+\begin{lemma}[Approximation by polygons]\label{lem:polyapprox}
+Every Jordan curve is a uniform limit of simple polygons.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a conformal map of the unit disc onto $D$. By Carath\'eodory's
+theorem $f$ extends to a homeomorphism of the closed disc onto $\overline D$,
+so the maps $f_r(\theta)=f(re^{i\theta})$ are regular analytic embeddings of
+$S^1$ that converge uniformly to a parametrisation of $J$ as $r\to1$. It
+remains to approximate a regular $C^1$ embedding
+$\beta\colon S^1\to\mathbb R^2$ by simple polygons. Let $P_N$ be the polygon
+through the points $\beta(k/N)$, parametrised linearly on each interval
+$[k/N,(k+1)/N]$. Then $\sup|P_N-\beta|$ is at most the oscillation of $\beta$
+on intervals of length $1/N$, which tends to $0$.
+
+The map $P_N$ is injective for large $N$. By regularity there is $\delta>0$
+such that on every parameter interval of length $2\delta$ the tangent of
+$\beta$ stays within $30^\circ$ of a fixed direction, so that $\beta$ and
+$P_N$ restricted to it are graphs over that direction and $P_N$ is injective
+there; two parameters at distance less than $\delta$ lie, for $N>2/\delta$,
+in one such interval together with the break points next to them. Since
+$\beta$ is injective, points at parameter distance at least $\delta$ are at
+distance at least some $\kappa>0$, so they are not identified by $P_N$ once
+$\sup|P_N-\beta|<\kappa/2$. Choosing $r_n\to1$ and then $N_n$ large gives
+simple polygons converging uniformly to $J$.
+\end{proof}

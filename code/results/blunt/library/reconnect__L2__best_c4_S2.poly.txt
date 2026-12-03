@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon reconnect__L2__best_c4_S2.poly: 30 corners
+rho in [358.538819142, 358.542404530] PROVED
+G = g_mid in [32.812248841, 32.812249497] (certified by gapmid / refined)   G/rho <= 0.091517
+corners with interior angle < 48.19 deg (tip pairs sharp): [11:11.6, 24:11.7]
+levels: N = 81: certified graph loop; also with arc < L/2; c = 32.812249 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 81): height: d >= 88.018151 (exact lower bound), F >= 44.009076 (exact lower bound), forward arc length in [0.0138, 0.2375] L (float)
+graph loop with forward arc < L/2 on every cell (N = 81): height: d >= 88.018151 (exact lower bound), F >= 44.009076 (exact lower bound), forward arc length in [0.0138, 0.2375] L (float)
+QUESTION B: certified c = 32.812248841 (N = 81; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 1.000000
+  loop: height: d >= 88.018151 (exact lower bound), F >= 44.009076 (exact lower bound), forward arc length in [0.0138, 0.2375] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 32.812248841  (min(sqrt2 rho_lo, G_lo) = 32.812248841)   (S = 507.109897067 known)
+ROW	reconnect__L2__best_c4_S2.poly	30	358.538819142	32.812248841	32.812249497	CERTIFIED GRAPH LOOP	c>=0.99G	32.812248841	32.812248841	81	0.9s

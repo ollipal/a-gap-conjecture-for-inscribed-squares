@@ -1,0 +1,27 @@
+validation: qsearch (exact F: copy of results/sharp/mlarge; float F: proposals only)
+validation: 3-4-5 triangle: expected mu^2 369/49, 2 cyclic; got Some("369/49"), 2: PASS
+validation: perturbed 2x2 square: expected m-large, F ~ sqrt5 = 2.2361 (tol 0.1); got squares 1 cyclic 1 m-large 1 F in [2.158816,2.159032], float F 2.159032: PASS
+validation: P(100): expected 1 square, m-large; got squares 1 m-large 1 F in [3.145660,3.145974] (side/rho 0.104592 FT/rho [3.378582, 3.317263, 3.145974, 3.33818]), float F 3.145943: PASS
+validation: NEGATIVE pocket square: expected >= 1 pocket square with mu/rho < 0.2 (not m-large); got pocket squares mu/rho [0.1388506991960245, 0.10521250487163947], families 0, rho 49.8027: PASS
+validation: all PASS
+FAM	hub big s small/big 1.00	jitter 0	n 13	squares 1	cyclic 1	m-large 1	undecided 0	F in [3.145660, 3.145974]	S/rho 0.1046	HAS m-large square (certified)
+FAM	hub big s small/big 0.70	jitter 0	n 13	squares 13	cyclic 11	m-large 11	undecided 0	F in [2.978056, 2.978354]	S/rho 2.4543	HAS m-large square (certified)
+FAM	hub big s small/big 0.50	jitter 0	n 13	squares 13	cyclic 11	m-large 11	undecided 0	F in [2.710897, 2.711168]	S/rho 2.2507	HAS m-large square (certified)
+FAM	hub big s small/big 0.35	jitter 0	n 13	squares 11	cyclic 9	m-large 9	undecided 0	F in [2.392694, 2.392934]	S/rho 1.9571	HAS m-large square (certified)
+FAM	hub big s small/big 0.25	jitter 0	n 13	squares 11	cyclic 7	m-large 1	undecided 0	F in [2.159626, 2.159842]	S/rho 1.5349	HAS m-large square (certified)
+FAM	hub big s small/big 0.15	jitter 0	n 13	squares 11	cyclic 7	m-large 1	undecided 0	F in [2.188313, 2.188531]	S/rho 1.6916	HAS m-large square (certified)
+FAM	hub big s small/big 0.10	jitter 0	n 13	squares 9	cyclic 7	m-large 1	undecided 0	F in [2.206791, 2.207012]	S/rho 1.7857	HAS m-large square (certified)
+FAM	hub big e small/big 1.00	jitter 0	n 13	squares 1	cyclic 1	m-large 1	undecided 0	F in [3.145660, 3.145974]	S/rho 0.1046	HAS m-large square (certified)
+FAM	hub big e small/big 0.70	jitter 0	n 13	squares 5	cyclic 5	m-large 5	undecided 0	F in [3.168077, 3.168394]	S/rho 2.4493	HAS m-large square (certified)
+FAM	hub big e small/big 0.50	jitter 0	n 13	squares 3	cyclic 3	m-large 3	undecided 0	F in [2.755117, 2.755393]	S/rho 1.7403	HAS m-large square (certified)
+FAM	hub big e small/big 0.35	jitter 0	n 13	squares 3	cyclic 3	m-large 3	undecided 0	F in [2.547321, 2.547576]	S/rho 1.8224	HAS m-large square (certified)
+FAM	hub big e small/big 0.25	no general-position jitter found (or not simple)
+FAM	hub big e small/big 0.15	no general-position jitter found (or not simple)
+FAM	hub big e small/big 0.10	no general-position jitter found (or not simple)
+FAM	hub big n small/big 1.00	jitter 0	n 13	squares 1	cyclic 1	m-large 1	undecided 0	F in [3.145660, 3.145974]	S/rho 0.1046	HAS m-large square (certified)
+FAM	hub big n small/big 0.70	jitter 0	n 13	squares 5	cyclic 5	m-large 5	undecided 0	F in [3.173901, 3.174219]	S/rho 2.4355	HAS m-large square (certified)
+FAM	hub big n small/big 0.50	jitter 0	n 13	squares 3	cyclic 3	m-large 3	undecided 0	F in [2.589894, 2.590153]	S/rho 1.8908	HAS m-large square (certified)
+FAM	hub big n small/big 0.35	no general-position jitter found (or not simple)
+FAM	hub big n small/big 0.25	no general-position jitter found (or not simple)
+FAM	hub big n small/big 0.15	no general-position jitter found (or not simple)
+FAM	hub big n small/big 0.10	no general-position jitter found (or not simple)

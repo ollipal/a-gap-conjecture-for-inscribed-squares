@@ -1,0 +1,80 @@
+%======================================================================
+\section{Bridge trapezoids of approximating polygons}\label{pf:parity}
+
+Paper \cite{pD} counts, for a simple polygon $P$ and a radius $r$, the
+\emph{bridge trapezoids} at radius $r$: special trapezoids whose first corner
+is a jump point of the first exit at radius $r$ and whose last corner lies
+in its dip strictly between its ends. Let $T^+(r)$ be their number for the
+positive direction and $T^-(r)$ for the negative one (that is, for a mirror
+image of $P$), and $T_{\rm I}(r)$, $T_{\rm III}(r)$ the numbers of type~I and
+of type~III, in either direction. All counts are of trapezoids of convex
+type; by \cite[Parity law; Parity law by type]{pD} the numbers of crossed
+type are even, so the parities do not change if they are included. $R_0(P)$
+is the number of \cite[Section~2]{pD}; $R_0(P)\ge2\rho(P)$.
+
+\begin{lemma}\label{pf:inradius}
+If a Jordan curve $J'$ has a parametrisation within $\epsilon$ of a
+parametrisation of $J$ in the supremum norm, then $\rho(J')\ge\rho(J)-\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Let the open disc $B(c,\rho)$, $\rho=\rho(J)$, lie in the inner domain of
+$J$. A point $z$ with $|z-c|<\rho-\epsilon$ has $\dist(z,J)>\epsilon$, so the
+straight-line homotopy between the two parametrisations does not pass
+through $z$, and the winding numbers of $J$ and $J'$ about $z$ agree. So
+$B(c,\rho-\epsilon)$ lies in the inner domain of $J'$.
+\end{proof}
+
+\begin{lemma}\label{pf:shrink}
+Let $J$ be square-free and $P_n\to J$ uniformly. For every $r>0$ there is
+$n_0$ such that for $n\ge n_0$ no cyclic square of $P_n$ is $r$-large, in
+either direction.
+\end{lemma}
+
+\begin{proof}
+Suppose not: along a subsequence there are cyclic squares $Q_n$ of $P_n$
+with least height $\mu(Q_n)\ge r$ in one direction, which we may take to be
+the positive one (otherwise pass to mirror images). Their sides tend to $0$
+\cite[Lemma~10]{pC}. Let $\gamma_n\to\gamma$ be the parametrisations and
+$t_1^n,\dots,t_4^n$ the parameters of the corners, in the positive order.
+After passing to a subsequence, $t_i^n\to t_i$, and
+$\gamma(t_i)=\lim\gamma_n(t_i^n)$; the four limits coincide because the sides
+tend to $0$, so $t_1=\dots=t_4=t$ by injectivity. The four parameter arcs
+between consecutive corners have lengths with sum $1$ and end points tending
+to $t$; so one length tends to $1$ and the other three to $0$. Let $G_i$ be
+the short arc of $P_n$ (\cite[Definition~7]{pB}) whose parameter arc is the
+long one. Then $T_i$ is the union of the other three short arcs; its
+parameter length tends to $0$, and since the $\gamma_n$ are equicontinuous
+(they converge uniformly to a uniformly continuous map), $\diam T_i\to0$.
+So $h_i(Q_n)=\max_{x\in T_i}|x-p_i|\to0$, against $\mu(Q_n)\ge r$.
+\end{proof}
+
+\begin{theorem}\label{pf:bridge}
+Let $J$ be a square-free Jordan curve and $\rho=\rho(J)$. Let $P_n$ be
+simple polygons with at least five vertices, converging uniformly to $J$,
+each outside the exceptional set of \cite[General position in the
+radius]{pD}, so that the conclusions of the parity law hold for $P_n$, in
+both directions, at all radii in $(0,R_0(P_n))$ outside a finite set
+$\mathcal E(P_n)$; such polygons are dense. Let
+$\mathcal E=\bigcup_n\mathcal E(P_n)$, a countable set. Then for every
+$r\in(0,2\rho)\setminus\mathcal E$ there is $n_0$ such that for all
+$n\ge n_0$, at the radius $r$:
+\[
+T^+(r)\ \text{and}\ T^-(r)\ \text{are odd},\qquad T_{\rm I}(r)\ \text{is odd},\qquad T_{\rm III}(r)\ \text{is even}
+\]
+(the last two in either direction).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{pf:inradius}, $\rho(P_n)>r/2$ for large $n$, so
+$r<2\rho(P_n)\le R_0(P_n)$. As $r\notin\mathcal E(P_n)$, \cite[Parity
+law]{pD} gives $T(r)+N_{\rm large}(r)\equiv1\pmod2$ in each direction, and
+\cite[Parity law by type (4)]{pD} gives $N^{\rm I}_{\rm large}(r)\equiv
+1+T_{\rm I}(r)$ and $N^{\rm III}_{\rm large}(r)\equiv T_{\rm III}(r)$. By
+Lemma~\ref{pf:shrink} all the numbers $N_{\rm large}$ are $0$ for large $n$.
+\end{proof}
+
+A fixed radius can be exceptional for infinitely many $P_n$; this is why a
+countable set is removed. The theorem is the trapezoid side of the fact that
+the approximants of a square-free curve have an odd number of squares, all
+small (row~19 of Table~\ref{pf:tab}). It excludes nothing.

@@ -1,0 +1,42 @@
+% gap_prelim_large.tex -- Definition def:large (moved from gap_m03_reduction.tex)
+\begin{definition}[Cyclic squares, heights, $r$-large and non-local squares]\label{def:large}
+Let $J$ be a Jordan curve with its positive (counterclockwise) orientation.
+\begin{enumerate}
+\item An inscribed square of $J$ is \emph{inscribed in cyclic order}, for
+short a \emph{cyclic square}, if its corners, taken in their order around the
+square in one of the two senses, follow one another in the positive direction
+along $J$.
+\item Let $Q$ be a cyclic square with corners $p_1,\dots,p_4$ in the positive
+order along $J$, indices modulo $4$. The \emph{short arc} $G_i$ is the closed
+arc of $J$ from $p_{i-1}$ in the positive direction to $p_i$; it contains no
+other corner. The arc $T_i$ is the closed arc from $p_i$ in the positive
+direction through the other three corners to $p_{i-1}$. So $T_i\cup G_i=J$ and
+$G_1\cup\dots\cup G_4=J$.
+\item A \emph{marking} of $Q$ is the choice of a first corner $p_i$, and the
+pair $(Q,i)$ is a \emph{marked square}. Its \emph{height} is
+\[
+h_i(Q)=\max_{x\in T_i}|x-p_i| ,
+\]
+and the \emph{least height} of $Q$ is $\mu(Q)=\min_i h_i(Q)$.
+\item For $r>0$ the square $Q$ is \emph{$r$-large} if $\mu(Q)\ge r$: no arc
+$T_i$ lies in the open disc $B(p_i,r)$.
+\item An inscribed square of $J$, cyclic or not, is \emph{non-local} if it has
+two neighbouring corners which, in one of the two orders, form an endpoint-admissible
+pair $(a,b)$: both arcs of $J$ between them leave the open disc of radius
+$\rho(J)$ about $a$.
+\end{enumerate}
+The heights, and with them ``$r$-large'', refer to the positive direction
+along $J$; the same definitions with the negative direction are obtained by
+applying them to a mirror image of $J$.
+\end{definition}
+
+The notions ``$\rho$-large'' and ``non-local'' are related as follows: a $\rho$-large cyclic square is
+non-local, and more generally an $r$-large cyclic square with $r\le\rho$ has
+side at least $\gEr{r}$ (Lemma~\ref{nb:S}). The converse is not claimed: a
+non-local square is not required to be cyclic, and the definition asks for one
+endpoint-admissible pair only. In Hugelmeyer's classification of inscribed squares by
+the order of their corners along the curve \cite{hugelmeyer-paths}, the
+cyclic squares are those of types~I and~III (\cite[Section~\extD{law:typesec}]{pD});
+those of type~I are the gracefully inscribed squares of Schwartz
+\cite{schwartz-tri}. The word is not used here in the sense of ``cyclic
+quadrilateral''.

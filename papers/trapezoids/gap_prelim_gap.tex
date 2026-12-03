@@ -1,0 +1,95 @@
+% gap_prelim_gap.tex -- reach, the endpoint gap g_end (\gE), endpoint-admissible pairs, necks, g_{end,r} (\gEr); Lemma lem:basic (moved from gap_m03_reduction.tex)
+Throughout, a \emph{Jordan curve} is the image $J=\gamma(S^1)$ of an injective
+continuous map $\gamma\colon S^1\to\mathbb R^2$; $D$ is the bounded component of
+$\mathbb R^2\setminus J$, and
+\[
+\rho(J)=\max_{x\in\overline D}\operatorname{dist}(x,J)
+\]
+is the inradius. We call $D$ the \emph{interior} of $J$, and write $B(p,r)$
+for the open disc of radius $r$ about $p$. A point $c_0\in D$ with
+$\operatorname{dist}(c_0,J)=\rho(J)$, the centre of a maximal inscribed disc,
+is called an \emph{incentre}; it need not be unique. Two points $a\ne b$ of
+$J$ divide $J$ into two closed arcs $A_1,A_2$ with endpoints $a$ and $b$.
+
+\begin{definition}[Reach and endpoint gap]\label{def:reach}
+For $a\ne b$ in $J$ put
+\[
+\reach(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-a| .
+\]
+The \emph{endpoint gap} of $J$ is
+\[
+\gE(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reach(a,b)\ge\rho(J)\,\bigr\}.
+\]
+\end{definition}
+
+So $\reach(a,b)\ge r$ means that each of the two arcs from $a$ to $b$ contains a
+point at distance at least $r$ from $a$: neither arc stays in the open disc
+$B(a,r)$. The quantity $\reach(a,b)$ is measured from its first argument $a$
+and is not symmetric in $a$ and $b$; pairs are ordered pairs throughout. The
+word \emph{reach} is used in this paper in this sense only; it is unrelated to
+Federer's reach of a set.
+
+For $r>0$ an ordered pair $(a,b)$ of distinct points of $J$ is an
+\emph{endpoint-admissible pair at radius $r$} if $\reach(a,b)\ge r$; without mention of
+a radius, $r=\rho(J)$ is meant. So $\gE(J)$ is the least distance $|a-b|$ over
+the endpoint-admissible pairs. An endpoint-admissible pair with $|a-b|<\rho(J)$ is a \emph{neck}
+of $J$, of width $|a-b|$, and an endpoint-admissible pair at radius $r$ with
+$|a-b|<r$ is a \emph{neck at radius $r$}. By Lemma~\ref{lem:basic}(2) below, $J$ has no neck
+exactly when $\gE(J)=\rho(J)$, and otherwise $\gE(J)$ is the least width of a
+neck.
+
+The three-point constant of \cite{conj}, written $T$ there, is
+\[
+\Theta(J)=\sup_{a\ne b}\reach(a,b)/|a-b| ;
+\]
+it is a variant of the bounded turning constant of Ahlfors, with the distance
+from $a$ in place of the diameter of the arc.
+
+More generally, for a radius $r>0$ put
+\[
+\gEr{r}(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reach(a,b)\ge r\,\bigr\}
+\qquad(\inf\emptyset=+\infty),
+\]
+the \emph{endpoint gap at radius $r$}, so that $\gE=\gEr{\rho}$, and $\gEr{r}$ is nondecreasing in $r$.
+
+\begin{lemma}\label{lem:basic}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item $\diam J\ge2\rho$.
+\item $0<\gE(J)\le\rho$, and the infimum is attained.
+\item $\gE(\lambda J)=\lambda\,\gE(J)$ for every similarity of ratio $\lambda$.
+\item $\gE(J)\ge\rho/\Theta(J)$.
+\item For a circle, $\gE=\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $c_0$ be an incentre. A line through $c_0$ meets
+$J$ on both sides of $c_0$, since $D$ is bounded, in points $p,q$ with
+$|p-c_0|\ge\rho$ and $|q-c_0|\ge\rho$; so $|p-q|\ge2\rho$.
+
+(2) \emph{Upper bound.} Let $a\in J$. By (1) there is a point of $J$ at distance
+at least $\rho$ from $a$ (one of $p,q$), and $J$ is connected, so there is
+$b\in J$ with $|a-b|=\rho$. Both arcs from $a$ to $b$ contain $b$, hence
+$\reach(a,b)\ge\rho$ and $\gE(J)\le\rho$.
+
+\emph{Positivity.} Suppose $a_n\ne b_n$ in $J$ with $\reach(a_n,b_n)\ge\rho$ and
+$|a_n-b_n|\to0$. Write $a_n=\gamma(s_n)$, $b_n=\gamma(t_n)$. Since $\gamma$ is a
+homeomorphism onto $J$, its inverse is uniformly continuous, so the distance
+between $s_n$ and $t_n$ on $S^1$ tends to $0$. The image of the shorter
+parameter arc from $s_n$ to $t_n$ is one of the two arcs from $a_n$ to $b_n$,
+and by uniform continuity of $\gamma$ its diameter tends to $0$. So
+$\reach(a_n,b_n)\to0$, a contradiction.
+
+\emph{Attained.} Take $a_n\ne b_n$ with $\reach(a_n,b_n)\ge\rho$ and
+$|a_n-b_n|\to \gE(J)>0$. Pass to a subsequence with $s_n\to s$, $t_n\to t$; then
+$s\ne t$, because $|\gamma(s)-\gamma(t)|=\gE(J)>0$. The two parameter arcs from $s_n$ to $t_n$ converge to those from $s$
+to $t$, so $\reach(\gamma(s_n),\gamma(t_n))\to\reach(\gamma(s),\gamma(t))$, which
+is therefore at least $\rho$.
+
+(3) is clear. (4) If $\Theta(J)=\infty$ the right-hand side is interpreted as $0$ and
+there is nothing to prove. Otherwise, if $\reach(a,b)\ge\rho$ then
+$\rho\le\reach(a,b)\le\Theta\,|a-b|$. (5) On a circle of radius $\rho$, if
+$|a-b|=d$ then the shorter arc lies in the closed disc of radius $d$ about $a$ and contains
+$b$, so $\reach(a,b)=d$; thus $\reach(a,b)\ge\rho$ exactly when $d\ge\rho$.
+\end{proof}

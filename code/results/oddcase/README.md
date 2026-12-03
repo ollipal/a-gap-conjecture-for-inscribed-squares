@@ -1,6 +1,6 @@
 # Loops above first exit: the case left open by Theorem U
 
-Note: `/home/olli/projects/2026-inscribed-square-solution/drafts/odd-case.md`.
+Note: the author's working notes (`odd-case.md`, not part of this repository).
 Program: `src/bin/oddcase.rs` (floating point; an experiment, not a proof).
 
 - `<polygon>.txt`: `oddcase FILE NAME 0.999 MTOT S`, both orientations. For each: the cyclic

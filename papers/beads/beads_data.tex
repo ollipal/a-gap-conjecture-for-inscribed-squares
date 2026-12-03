@@ -1,0 +1,301 @@
+\section{The certified computation}\label{sp:data-beads}
+
+The numbers in this section are enclosures proved by interval arithmetic
+(outward rounding after every operation, Taylor series with explicit
+remainders), together with the Krawczyk test for the squares of the
+validation. Each program prints a validation block first and aborts if it
+fails. The result files are in \file{code/results/} of the repository.
+Printed enclosures were rounded outwards to the number of digits shown here.
+Counts are counts of boxes. Theorem~\ref{sp:Bd} depends on the computation of
+this section through Lemma~\ref{sp:Bouter}; Theorem~\ref{sp:BR} depends on
+it through Lemma~\ref{sp:Brouter} and through the certified hypotheses of
+Proposition~\ref{sp:Bone} (Table~\ref{sp:tab-rthin}).
+
+Lemma~\ref{sp:Bouter} rests on a computation, done twice by programs that
+share no code: \file{beads_cert.rs} (output \file{beads/beads_cert.txt}) and
+\file{refbeads.rs} (output \file{beads/refbeads.txt}), written from the
+definitions by a second reader. Both use interval arithmetic with outward
+rounding, and both run a branch and bound over the parameters $(p_a,p_b)$
+of the corners $a=A(p_a)$, $-0.82\le p_a\le1.097$ (this covers $h(a)\ge0.01$,
+as $h(1.097)<0.01$), and $b$ on $A$ or on $B$ with $p_a\le p_b\le3$, for the
+three relations ``$ab$ a side, the other corners on the left'', ``on the
+right'', and ``$ab$ a diagonal''. A box is discarded only if one of the two
+remaining corners is certainly not in $E_0\cup F$, or certainly above $a$;
+or, near $p_a=p_b$ on one arm, if the cone lemma applies to the piece of the
+arm that can carry all corners. Boxes that cannot be decided are reported as
+undecided. The two programs differ in every component: the first uses
+arctangents and polar angles, the second decides membership in an arm from
+the radius, by bisection, and a sector test, without any arctangent.
+
+\emph{Validation} (printed first; each program aborts if it fails). Known
+values of the elementary functions. On the control bead with $c=k=\frac12$
+(Remark~\ref{sp:Brate}) a square with corners $A(-0.2421817279\ldots)$,
+$A(0.0405783655\ldots)$, $B(2.7985733248\ldots)$, $A(6.3296708425\ldots)$ is
+certified by the Krawczyk test in both programs (the second program finds
+and certifies four squares there, this one among them); the discard tests
+keep every box containing it, of widths down to $10^{-10}$, and a branch and
+bound on a window around it ends with undecided boxes, one of which meets
+the square. The second program also keeps the $26$ squares it certifies on
+$r=\theta^{-1/2}$ and $r=1/\theta$, and discards all boxes, none undecided, on
+a logarithmic spiral of one turn that has no square by
+\cite[the proposition on logarithmic spirals of few turns]{pL}.
+
+\emph{Result.} Table~\ref{sp:tab-bead}. In both programs all boxes are
+discarded and none is undecided. A second run with the threshold
+$h(a)\ge0.001$ ($p_a\le1.58$) also discards all boxes in both programs; it
+is not needed. The second program also certifies the constants used in
+Section~\ref{sp:beads}: $r(-0.82)\ge5.4914$, $h(1.0956)\ge0.01$, the cone of
+Lemma~\ref{sp:Bout}, and the constants $0.15020$, $0.04616$, $3.5059$,
+$2.4993$ of Lemmas~\ref{sp:BN} and~\ref{sp:BD}. The remaining decimal
+constants of Section~\ref{sp:beads} (those of the cap, of
+Lemma~\ref{sp:Bdisc}, of the two kinds of thin squares and of
+Lemma~\ref{sp:Bhair}) are checked in interval arithmetic by
+\file{refbeadconst.rs} (output \file{beads/refbeadconst.txt}; $84$
+inequalities, validation and two negative controls first); most of them are
+also formalised in Lean (\file{code/lean/Gap/BeadsNum.lean},
+\file{BeadsCore.lean}). The decimal constants written in the proofs of
+Sections~\ref{sp:Brect} and~\ref{sp:Bcoil}, and the bounds quoted there
+from the result files for the bead, are checked in the same way by
+\file{refbeadconst2.rs} (output \file{beads/refbeadconst2.txt}; $147$
+inequalities, validation and four negative controls first). That program
+also evaluates the hypotheses of Proposition~\ref{sp:Bone} for the bead
+again, with its own enclosures of $\kappa$, $\mu$ and $\vartheta$; these are
+narrower than those of \file{refbeadrect.rs}, so its products in (L$'$) are
+larger than the certified lower bounds of Table~\ref{sp:tab-rthin}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{\file{beads_cert.txt}} & \multicolumn{3}{c}{\file{refbeads.txt}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$b$ on & relation & general & cone & undec. & general & cone & undec.\\
+\midrule
+$A$ & side, left & 29925 & 492 & 0 & 30910 & 1005 & 0\\
+$A$ & side, right & 925 & 465 & 0 & 1861 & 993 & 0\\
+$A$ & diagonal & 1837 & 651 & 0 & 3735 & 1285 & 0\\
+$B$ & side, left & 61 & 0 & 0 & 57 & 0 & 0\\
+$B$ & side, right & 1216 & 0 & 0 & 1200 & 0 & 0\\
+$B$ & diagonal & 490 & 0 & 0 & 470 & 0 & 0\\
+\midrule
+total & & 34454 & 1608 & 0 & 38233 & 3283 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The certified exclusion of Lemma~\ref{sp:Bouter}: numbers of boxes
+discarded by the general test and by the cone test near $p_a=p_b$, and
+undecided boxes, for the two independent programs
+(\file{beads/beads_cert.txt}, \file{beads/refbeads.txt}). Boxes with
+$p_b<p_a$, not counted here, are dropped without a test.}
+\label{sp:tab-bead}
+\end{table}
+
+\subsection*{Rectangles (Section~\ref{sp:Brect})}
+
+Lemma~\ref{sp:Brouter} and the thin-zone hypotheses of
+Lemma~\ref{sp:Brthin} rest on \file{refbeadrect.rs} (outputs
+\file{beads/refbeadrect.txt}, shapes $\phi_s\in[\frac\pi2-0.55,\frac\pi2]$,
+and \file{beads/refbeadrect_wide.txt}, $\phi_s\in[\frac\pi2-1.1782,
+\frac\pi2]$). It runs a branch and bound in three variables $(p_a,p_b,\phi)$
+over the region described after Lemma~\ref{sp:Brouter}, for the twelve
+relations ($b$ on $A$ or $B$; $ab$ the long side or the short side, the other
+corners on the left or on the right; or $ab$ a diagonal, the other diagonal
+turned by $+\phi$ or $-\phi$). The relation handed to the tests is built from
+the current interval of $\phi$, and the cone test is called with the
+supremum of $1/\kappa$ over it; a box is split in $\phi$ when the width in
+$\phi$ moves the other corners more than the widths in $p_a,p_b$ do (a
+floating-point rule that orders the splitting and decides nothing). The
+program reuses the discard tests and the interval arithmetic of
+\file{coilline.rs}, the first program for these computations; it is
+therefore not an independent implementation of them. Its own parts are the
+three-variable branch and bound, the interval relations and the validation.
+
+\emph{Validation} (printed first; the program aborts if it fails). Known
+values of the elementary functions; every relation of every shape is checked
+to be a rectangle with the stated diagonal angle. The control square of the
+control bead is certified again by the Krawczyk test (the same ten digits as
+above), and $40$ boxes of widths $10^{-1}$ to $10^{-10}$ containing it are
+kept by both tests. On the control bead, for the three shapes
+$\phi=\frac\pi2$, $\frac\pi2-0.275$, $\frac\pi2-0.5335$ inside the interval, a
+floating-point search proposes rectangles and the Krawczyk test certifies
+them ($3$, $6$, $8$ distinct rectangles); $1056$, $1056$, $1386$ boxes in
+$(p_a,p_b,\phi)$ containing a certified rectangle, the interval of $\phi$
+ranging up to the whole interval, are kept by the tests; and the
+three-variable branch and bound on windows around two certified rectangles
+per shape, over the whole interval of $\phi$, never discards a box
+containing the certified rectangle and ends with undecided boxes, one of
+which contains it. The wider run is validated in the same way, with control
+rectangles of the shapes $\phi=\frac\pi2$, $\frac\pi2-0.5891$,
+$\frac\pi2-1.1429$.
+
+\emph{Result.} Table~\ref{sp:tab-rect}: all boxes are discarded and none is
+undecided, in both runs. The thin-zone hypotheses are in
+Table~\ref{sp:tab-rthin}. The same file certifies $\sqrt2(1+2/\kappa)\le7.2040$
+over the interval and $r(-0.95)\ge7.2561$ (Lemma~\ref{sp:Brdisc}); the wider
+run reports that the comparison fails there. The first program also has
+single-shape runs, \file{beadrect.rs} (outputs \file{beads/beadrect_1_8.txt},
+\file{beadrect_1_6.txt}, \file{beadrect_1_4.txt}, \file{beadrect_1_3.txt},
+\file{beadrect_3_8.txt}, for $\phi=\pi/8$, $\pi/6$, $\pi/4$, $\pi/3$,
+$3\pi/8$), with the same result for those shapes; they are contained in the
+runs above.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{\file{refbeadrect.txt}} & \multicolumn{3}{c}{\file{refbeadrect_wide.txt}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$b$ on & relation & general & cone & undec. & general & cone & undec.\\
+\midrule
+$A$ & long side, left & 1651706 & 1414 & 0 & 2256838 & 9310 & 0\\
+$A$ & long side, right & 5290 & 1349 & 0 & 62466 & 8916 & 0\\
+$A$ & short side, left & 5707828 & 1655 & 0 & 95425132 & 9256 & 0\\
+$A$ & short side, right & 3367 & 1046 & 0 & 14593 & 4122 & 0\\
+$A$ & diagonal, $+\phi$ & 20833 & 2851 & 0 & 328041 & 26092 & 0\\
+$A$ & diagonal, $-\phi$ & 20772 & 2859 & 0 & 335597 & 26581 & 0\\
+$B$ & long side, left & 333 & 0 & 0 & 1606 & 0 & 0\\
+$B$ & long side, right & 295544 & 0 & 0 & 571706 & 0 & 0\\
+$B$ & short side, left & 197 & 0 & 0 & 319 & 0 & 0\\
+$B$ & short side, right & 387343 & 0 & 0 & 410969 & 0 & 0\\
+$B$ & diagonal, $+\phi$ & 115725 & 0 & 0 & 271616 & 0 & 0\\
+$B$ & diagonal, $-\phi$ & 82090 & 0 & 0 & 245097 & 0 & 0\\
+\midrule
+total & & 8291028 & 11174 & 0 & 99923980 & 84277 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The certified exclusion of Lemma~\ref{sp:Brouter}, in three
+variables $(p_a,p_b,\phi)$: numbers of boxes discarded by the general test
+and by the cone test, and undecided boxes, for
+$|\phi-\frac\pi2|\le0.55$ (\file{beads/refbeadrect.txt}) and
+$|\phi-\frac\pi2|\le1.1782$ (\file{beads/refbeadrect_wide.txt}). Boxes with
+$p_b<p_a$ are dropped without a test and not counted.}
+\label{sp:tab-rect}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+shapes $\phi_s$ & $\bar\vartheta\le$ & $\omega\le$ & (Q$'$) $\ge$ & (S$'$) $\le$ & (L$'$) product $\ge$ & file\\
+\midrule
+$[\frac\pi2-0.55,\frac\pi2]$ & $0.010788$ & $=\bar\vartheta$ & $4.6615$ & $0.0339$ & $1.627\cdot10^{10}$ & \file{refbeadrect.txt}\\
+ & & $0.012088$ & $4.6615$ & $0.0339$ & $1.592\cdot10^{10}$ & \\
+$[\frac\pi2-1.1782,\frac\pi2]$ & $0.028686$ & $=\bar\vartheta$ & $1.6795$ & $0.0518$ & $4.279\cdot10^{9}$ & \file{refbeadrect_wide.txt}\\
+ & & $0.029986$ & $1.6795$ & $0.0518$ & $4.188\cdot10^{9}$ & \\
+\bottomrule
+\end{tabular}
+\caption{The hypotheses of Proposition~\ref{sp:Bone} for the bead
+($\Delta=\pi$, $p_{\rm lo}=1.095659790$, $h(p_{\rm lo})\ge0.01$,
+$\ell(p_{\rm lo})\in[4.6153,4.6154]$), with $\omega=\bar\vartheta$ (arms only)
+and $\omega=\bar\vartheta+0.13X$ (with the cap, Lemma~\ref{sp:Brthin});
+$\bar\vartheta$ is the program's upper bound of $\vartheta$ over the shapes
+of the row. (Q$'$)
+must exceed $\ln2$, (S$'$) must be below $\pi/2$, the product in (L$'$) must
+exceed $1$.}
+\label{sp:tab-rthin}
+\end{table}
+
+\subsection*{Coils (Section~\ref{sp:Bcoil})}
+
+The program \file{coilline.rs} (validation in
+\file{beads/coilline_validate.txt}) checks, for the laws of
+Section~\ref{sp:Bcoil}, the hypotheses of Theorem~\ref{sp:BE} at two points
+(Table~\ref{sp:tab-E}, \file{beads/coilline_thin.txt}), the hypotheses of
+Proposition~\ref{sp:Bone} at one point (Table~\ref{sp:tab-T}), and, for the
+family $h=\exp(-2k\sinh(p/2))$, an exclusion of squares in the outer zone
+by a branch and bound of the kind described above (Table~\ref{sp:tab-kfam},
+\file{beads/coilline_kfam.txt}). Its validation block, printed first in each
+output, includes the control square to ten digits, the box tests around it,
+and a rerun of the exclusion of Lemma~\ref{sp:Bouter} for $k=4$ (all boxes
+discarded, none undecided). Krawczyk squares are certified with the corners
+distinct. In Theorem~\ref{sp:BE} only $h(p_1)\le0.01$ and
+$\ell(p_1)h(p_1)\le0.01$ are evaluated at $p_1$; that $|h'|=\ell h$ is
+non-increasing beyond $p_1$ is a property of each law (it holds for the
+laws of Table~\ref{sp:tab-E}). The parameters of the laws are the
+double-precision numbers nearest to the values shown; the statements are
+about those laws.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrl}
+\toprule
+law $h$ & coil & strands $(k,k')$ & number & outermost height in\\
+\midrule
+$e^{-ap}$, $a=\ln2/(2\pi)$ & single & $(10,11),(12,13),\dots,(40,41)$ & 16 & $(8.11\cdot10^{-12},\,9.01\cdot10^{-3})$\\
+$e^{-ap}$, $a=\ln400/(2\pi)$ & single & $(1,2),(1,3),(2,3),(3,4),(6,7)$ & 5 & $(5.01\cdot10^{-16},\,5.36\cdot10^{-3})$\\
+$e^{-ap}$, $a=\ln2/(2\pi)$ & double & $(20,21),(24,25),\dots,(40,41)$ & 6 & $(4.98\cdot10^{-6},\,5.28\cdot10^{-3})$\\
+$\exp(-p^{1.1})$ & single & $(1,2),(2,3),(3,4)$ & 3 & $(2.85\cdot10^{-13},\,2.59\cdot10^{-4})$\\
+$\exp(-p^{1.1})$ & double & $(2,3),(3,4)$ & 2 & $(1.75\cdot10^{-6},\,2.56\cdot10^{-4})$\\
+$\exp(-p^{1.25})$ & single & $(1,2),(2,3),(3,4)$ & 3 & $(1.02\cdot10^{-25},\,4.92\cdot10^{-7})$\\
+$\exp(-p^{1.25})$ & double & $(1,2),(2,3),(3,4)$ & 3 & $(2.99\cdot10^{-11},\,2.68\cdot10^{-3})$\\
+$\exp(-p^{1.5})$ & single & $(1,2),(2,3),(3,4)$ & 3 & $(1.56\cdot10^{-80},\,1.94\cdot10^{-16})$\\
+$\exp(-p^{1.5})$ & double & $(1,2),(2,3),(3,4)$ & 3 & $(2.68\cdot10^{-29},\,2.04\cdot10^{-6})$\\
+$\exp(-p^{2})$ & single & $(1,2)$ & 1 & $(1.09\cdot10^{-102},\,1.18\cdot10^{-102})$\\
+$\exp(-p^{2})$ & double & $(1,2),(2,3)$ & 2 & $(1.09\cdot10^{-102},\,3.32\cdot10^{-27})$\\
+$\exp(-e^{0.109p})$ & single & $(1,2)$ twice & 2 & Example~\ref{sp:Bres}\\
+\midrule
+total & & & 49 & \\
+\bottomrule
+\end{tabular}
+\caption{Instances of Theorem~\ref{sp:BE} whose hypotheses are certified
+(\file{beads/coilline_thin.txt}, Part~1): for each, a square exists with
+its top side between the two certified points; the last column bounds its
+outermost height. The same file certifies $11$ squares directly by the
+Krawczyk test; three of them have outermost height below $0.01$, are also
+instances above, and lie inside the certified bracket of
+Theorem~\ref{sp:BE}, a check of its constants.}
+\label{sp:tab-E}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+law $h$ & coil & (Q$'$) $\ge$ & (L$'$) product $\ge$\\
+\midrule
+$\exp(-e^{0.2p})$ & single & $1.440$ & $472.1$\\
+$\exp(-e^{0.5p})$ & single & $3.600$ & $1.286\cdot10^{26}$\\
+$\exp(-e^{p})$ & single & $7.201$ & $2.543\cdot10^{26}$\\
+$\exp(-e^{0.25p})$ & double & $1.800$ & $1.344$\\
+$\exp(-e^{0.5p})$ & double & $3.600$ & $4.352\cdot10^{5}$\\
+$\exp(-1.5\sinh(p/2))$ & double & $3.786$ & $7.896\cdot10^{5}$\\
+$\exp(-4\sinh(0.45p))$ & double & $4.292$ & $3.751\cdot10^{5}$\\
+\bottomrule
+\end{tabular}
+\caption{Laws of Corollary~\ref{sp:BTlaws} besides the family of
+Table~\ref{sp:tab-kfam}: hypotheses of Proposition~\ref{sp:Bone} for
+squares, $X_*=0.01$, $\omega\le0.0071$ an upper bound of $\vartheta$
+(\file{beads/coilline_thin.txt}, Part~2). The row
+$\exp(-1.5\sinh(p/2))$ is $k=0.75$ of the family. Not applicable (the
+monotonicity condition fails): $\exp(-e^{cp})$, $c=0.1,0.2$, double coil;
+$\exp(-4\sinh(cp))$, $c=0.25,0.3$, double coil.}
+\label{sp:tab-T}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll@{\qquad}lll}
+\toprule
+$k$ & outer zone & (L$'$) product $\ge$ & $k$ & outer zone & (L$'$) product $\ge$\\
+\midrule
+$0.25$ & $8$ squares & $4.657\cdot10^{5}$ & $0.7$ & excluded & $7.325\cdot10^{5}$\\
+$0.35$ & $6$ squares & $4.969\cdot10^{5}$ & $0.8$ & excluded & $8.550\cdot10^{5}$\\
+$0.5$ & $3$ squares & $5.694\cdot10^{5}$ & $0.9$ & excluded & $1.016\cdot10^{6}$\\
+$0.505$ & $3$ squares & $5.724\cdot10^{5}$ & $1$ & excluded & $1.228\cdot10^{6}$\\
+$0.51$ & $2$ squares & $5.755\cdot10^{5}$ & $1.5$ & excluded & $3.995\cdot10^{6}$\\
+$0.515$ & $2$ squares & $5.787\cdot10^{5}$ & $2$ & excluded & $1.766\cdot10^{7}$\\
+$0.52$ & excluded & $5.819\cdot10^{5}$ & $2.5$ & excluded & $9.731\cdot10^{7}$\\
+$0.54$ & excluded & $5.951\cdot10^{5}$ & $3$ & excluded & $6.255\cdot10^{8}$\\
+$0.56$ & excluded & $6.091\cdot10^{5}$ & $4$ & excluded & $3.473\cdot10^{10}$\\
+$0.58$ & excluded & $6.239\cdot10^{5}$ & $8$ & excluded & $1.494\cdot10^{18}$\\
+$0.6$ & excluded & $6.396\cdot10^{5}$ & & & \\
+\bottomrule
+\end{tabular}
+\caption{The family $h=\exp(-2k\sinh(p/2))$, double coil, in the disc
+$|z|\le5.4143$ (\file{beads/coilline_kfam.txt}; Proposition~\ref{sp:Bkfam}).
+``$n$ squares'': at least $n$ distinct squares certified by the Krawczyk test,
+outermost corner at height at least $0.01$; the exclusion was not run.
+``Excluded'': all boxes discarded, none undecided. Last column: the product
+in (L$'$) for squares, $X_*=0.01$, which certifies the thin zone for every
+$k$ listed.}
+\label{sp:tab-kfam}
+\end{table}

@@ -1,0 +1,66 @@
+Inscribed squares on spirals: certification (program rust/src/bin/spiralcert.rs, full output
+spiralcert_2000.txt; run from code/: ./rust/target/release/spiralcert 2000, about 4 minutes)
+
+Method. Unknowns t0..t3; corners P_j = gamma(t_j) in cyclic order around the square (diagonals
+P0P2, P1P3). Equations: P0 + P2 = P1 + P3 (2 eqs) and P3 - P1 = s*i*(P2 - P0), s = +-1 (2 eqs).
+Krawczyk test K(X) in int(X) => exactly one zero in X and J non-singular on X. Interval arithmetic
+written in the program: every operation rounded to nearest then widened by next_down/next_up;
+sin/cos by Taylor series (degree 61) with Lagrange remainder after reduction x - 2 pi k using the
+enclosure pi in [PI, next_up(PI)]; interval arguments by the mean value theorem; exp by halving,
+Taylor with remainder, squaring. The determinant of J is also enclosed over the whole box.
+Validation (printed first, aborts on failure): sin(1), cos(1), sin(100), exp(1), exp(-10) against
+known values; sin(pi) contains 0; sin^2+cos^2 contains 1; ellipse (2cos t, sin t): certified
+square has side^2 enclosure containing 16/5 and 5cos^2(t0) containing 1 (exact corners
+(+-2/sqrt5, +-2/sqrt5)); NEGATIVE cases: box around a non-square (t0 moved by 0.01) is rejected
+and F over that box excludes 0; an unpolished start is rejected; wrong orientation is rejected.
+
+C1. certified (interval Newton/Krawczyk, proved enclosure). Spiral gamma(t) = t^(-1/2)(cos t, sin t):
+  t0 in [125.75406189956254, 125.75406191440537]
+  t1 in [139.95438416472592, 139.95438417956214]
+  t2 in [122.72513275990971, 122.72513277474057]
+  t3 in [111.66778234142195, 111.66778235625836]
+  orientation s = +1. Along the spiral: t3 < t2 < t0 < t1, i.e. the order along the spiral is
+  P3 P2 P0 P1 (not the cyclic order of the square). Turns floor(t/2pi): 17, 19, 20, 22.
+  side in [0.12668341749931525, 0.12668342111311598]; all four sides and both diagonals enclosed
+  consistently; det J over the box in [1.2923e-8, 1.2995e-8] (non-zero: transversal square).
+
+Task 2. certified (Krawczyk, proved enclosure), 10 squares with smallest largest parameter among
+those found (the float search is pattern-seeded, not exhaustive: "first ten found", not "first ten
+on the spiral"). t sorted (enclosures of width <= 1e-7 in the full output), side:
+   1  6.904665  8.207559 11.768443 16.133643  side 0.443104883
+   2  2.955607  3.476913  8.883814 16.171872  side 0.291429019
+   3  5.340954  5.864232 17.587299 24.905322  side 0.219570428
+   4  4.402505  5.016234 16.498466 30.468282  side 0.280310489
+   5  7.672098  8.195904 26.217120 33.542706  side 0.184266967
+   6 14.237366 19.196661 21.885421 36.301327  side 0.304569967
+   7  4.073635  4.750561 16.054968 36.621299  side 0.318732459
+   8 12.543765 18.560939 19.084929 37.660430  side 0.084462155
+   9 18.832028 24.942833 25.282808 37.674404  side 0.047750940
+  10  6.154341  6.770810 24.544340 38.537897  side 0.239550161
+  Scan up to max parameter 2000: 3577 distinct float candidates (floating point); 2769 certified
+  boxes, 808 failed certification. Every candidate with largest parameter < 498.46 was certified;
+  all failures have largest parameter >= 498.46 (cause presumably ill-conditioning, det J small
+  against the enclosure widths of f64 interval arithmetic: not investigated). Pairwise
+  distinctness of the 2769 certified boxes was not separately proved (float de-duplication).
+  Pattern: the (1, be, -1) family (be = 3, 5, ..., 17) certified, square nearly centred at the
+  origin: side * sqrt(mean t) = 1.453, 1.4225, 1.4182, 1.4165, 1.4157, 1.4153, 1.4150, 1.4148
+  -> sqrt2 (side ~ sqrt(2/t)); corners on 4 different turns spread over about be/2 turns, mean t
+  near the prediction pi(be^2-1)/2 of note 5.2 (e.g. be = 9: predicted 125.66, mean 125.03).
+  Other families: side*sqrt(t) clusters near 1.04, 0.80, 1.55 and between 0.2 and 0.6 (floating
+  point, unconfirmed: these ratios are computed from midpoints; the boxes themselves certified).
+
+Task 3. certified (Krawczyk, proved enclosure). Coil r = 1/2 - t/(8 pi N), N = 20, 0 <= t <= 40 pi,
+as defined in synthesis-barriers 5.4 (fidelity to AI2 Lemma 6.5 not checked here). 33 float
+candidates, 33 certified, 0 failed; domain and distinct parameters proved. Example (= note's row):
+  t in [99.72768937, 99.72768939], [76.31207619, 76.31207621], [52.62379972, 52.62379975],
+  [72.90310406, 72.90310409], s = +1, side in [0.49276300, 0.49276302], det J ~ 2.96e-6.
+
+Task 4. Logarithmic spirals r = e^(-a t). t -> t + c is a spiral similarity of the curve, so
+squares come in continuous one-parameter families (not "one per period") and for fixed a the
+square system is degenerate; generically (in a) there is none. Fixing t0 = 0 and solving for
+(t1, t2, t3, a): certified (Krawczyk, proved enclosure) 21 distinct resonant values a* in
+(0.0102, 0.1003), e.g. a* in [0.10027465611792803, 0.10027465611802865] and
+a* in [0.05241184736629919, 0.052411847366309494]; each carries a one-parameter family of squares.
+22 boxes certified, 67 float candidates failed. For a = 0.05, 0.1, 0.2 exactly: no certified a*
+equals them (the certified boxes exclude them). NON-RESULT: non-existence of squares for a = 0.05,
+0.1, 0.2 is NOT proved (the search is not exhaustive). The list of a* is not exhaustive.

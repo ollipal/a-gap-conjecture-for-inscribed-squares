@@ -1,0 +1,82 @@
+=== VALIDATION (aborts on failure) ===
+  sin(0.4) in [3.894183423086e-1, 3.894183423087e-1]  contains 0.3894183423086505: true
+  cos(0.2) in [9.800665778412e-1, 9.800665778412e-1]  contains 0.9800665778412416: true
+  sin(1) in [8.414709848079e-1, 8.414709848079e-1]  contains 0.8414709848078965: true
+  cos(1) in [5.403023058681e-1, 5.403023058681e-1]  contains 0.5403023058681398: true
+  exp(1) in [2.718281828459e0, 2.718281828459e0]  contains 2.718281828459045: true
+  exp(-1/2) in [6.065306597126e-1, 6.065306597126e-1]  contains 0.6065306597126334: true
+  sinh(1/2) in [5.210953054937e-1, 5.210953054938e-1]  contains 0.5210953054937474: true
+  sqrt(2) in [1.414213562373e0, 1.414213562373e0]  contains 1.4142135623730951: true
+  sin^2(0.7)+cos^2(0.7) in [1.000000000000e0, 1.000000000000e0] contains 1: true
+  arctan(0.1) in [9.966666666667e-2, 1.000000000000e-1] contains 0.09966865249116203: true
+  sin([0.3,0.4]) in [2.955202066613e-1, 3.894183423087e-1]: ok
+  C1: m in [1.242395973297e2, 1.242395973446e2], eta in [-1.126635287679e-1, -1.126634990941e-1]
+  C1: Psi_S in [-7.227333315152e-12, 8.320247268934e-12], Psi_D in [-2.391683927728e-10, 2.488891944104e-10] (both must contain 0)
+  negative: m shifted by 0.01: Psi_S in [1.618295506281e-8, 1.619849780699e-8] excludes 0: true
+  negative: eta shifted by 0.01: Psi_D in [1.600608804470e-4, 1.600613689926e-4] excludes 0: true
+=== VALIDATION PASSED ===
+
+=== A. Theorem A: C1 against the rectangle Q_2 (CERTIFIED, interval arithmetic) ===
+  m in [1.242395973297e2, 1.242395973446e2] inside [24 pi, 48 pi] = [75.398224, 150.796447]: true
+  eta in [-1.126635287679e-1, -1.126634990941e-1] inside [-0.4, 0]: true
+  t1 - m - 5 pi in [6.823552203882e-3, 6.823581877136e-3]; omega_1 of Lemma 3.1 at C1 in [6.823566896032e-3, 6.823673088209e-3]; intersect: true
+  m - 4 pi - t3 in [5.444359118513e-3, 5.444388791943e-3]; omega_3 of Lemma 3.1 at C1 in [5.444373841336e-3, 5.444427861383e-3]; intersect: true
+  psi_1 in [1.399543841646e2, 1.399543842856e2] vs t1 in [1.399543841647e2, 1.399543841796e2]; psi_3 in [1.116677822875e2, 1.116677823564e2] vs t3 in [1.116677823414e2, 1.116677823563e2]
+  => C1 is a zero of (Psi_S, Psi_D) in the interior of Q_2 with j_1 = 2, j_3 = -2.
+  j = 3: (m, eta) in Q_j: true; Psi_S, Psi_D contain 0: true true; psi_1, psi_3 of the lemma meet the printed parameters: true true
+  j = 4: (m, eta) in Q_j: true; Psi_S, Psi_D contain 0: true true; psi_1, psi_3 of the lemma meet the printed parameters: true true
+
+=== B. Theorem A: boundary signs of Q_j by subdivision (CERTIFIED, independent of the note's inequalities) ===
+  Q_j = [6 pi j^2, 12 pi j^2] x [-0.8/j, 0]; claims: Psi_S < 0 on m = 6 pi j^2, Psi_S > 0 on m = 12 pi j^2,
+  Psi_D < 0 on eta = -0.8/j, Psi_D > 0 on eta = 0.
+  j = 2..=60: all four signs certified: true (at most 64 pieces per side)
+  j = 1 (not claimed by the note): all four signs certified with 64 pieces (remark only)
+
+=== C. Theorem A: the constants of the proof for all j >= 2 (CERTIFIED) ===
+  (1+tan 0.2)/(1-tan 0.2) in [1.508497647121e0, 1.508497647121e0] <= 1.51: true
+  pi/(4 * 23.5 pi) = 1/94 in [1.063829787234e-2, 1.063829787234e-2] <= 0.0107: true; 1.51/94 in [1.606382978723e-2, 1.606382978723e-2] <= 0.0162: true
+  0.8 * sin(0.4)/0.4 = 2 sin 0.4 in [7.788366846173e-1, 7.788366846173e-1] >= 0.7788: true
+  (b): 3.788 pi * 2 in [2.380070594360e1, 2.380070594360e1] > pi + 0.04 in [3.181592653590e0, 3.181592653590e0]: true
+  (c) NOTE'S DISPLAYED STEP at j = 2: 78.96 j^2 + 39.9 j + 0.07 in [3.957100000000e2, 3.957100000000e2] <= 98.9 j^2 in [3.956000000000e2, 3.956000000000e2]: false  <-- the slip
+  (c) actual quantity at j = 2: 2 (4 pi + 0.0107)(5 pi + 0.0162) in [3.955278235454e2, 3.955278235454e2] < pi * 12 pi j^2 in [4.737410112523e2, 4.737410112523e2]: true
+  (c) repaired, upper side, value at j = 2: 8 pi (pi - 0.0269) - 0.0214 (pi + 0.0162) in [7.821318770688e1, 7.821318770688e1] > 0: true
+  (c) repaired, lower side: pi^3 (12 - 0.5832/pi) - (pi + 0.0162) pi^2/4 in [3.585278258090e2, 3.585278258090e2] > 0: true (and 24 j^3 >= 3 j^2)
+
+=== D. Logarithmic spirals: the certified resonant squares of Task 4 against Proposition LS (CERTIFIED) ===
+  theta_0 = 0, theta_1..3 = t1..t3, kappa = a*.  A = th0 - th2, B = th1 - th3, Delta = th0 + th2 - th1 - th3.
+  T_min = (max theta - min theta)/(2 pi) is the least T such that the four parameters lie in an interval of length 2 pi T.
+  1/(4 pi) in [7.957747154595e-2, 7.957747154595e-2]
+  kappa 0.0102532172  T_min in [6.954398, 6.954398]  kappa*T in [0.071305, 0.071305]  kappa*T^2 in [0.495883, 0.495883]  Delta/pi in [-1.960785, -1.960785]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0114167587  T_min in [4.529307, 4.529307]  kappa*T in [0.051710, 0.051710]  kappa*T^2 in [0.234210, 0.234210]  Delta/pi in [1.018591, 1.018591]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0130874369  T_min in [4.999095, 4.999095]  kappa*T in [0.065425, 0.065425]  kappa*T^2 in [0.327068, 0.327068]  Delta/pi in [-1.999296, -1.999296]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0160363823  T_min in [3.524557, 3.524557]  kappa*T in [0.056521, 0.056521]  kappa*T^2 in [0.199212, 0.199212]  Delta/pi in [1.016863, 1.016863]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0226950002  T_min in [3.971346, 3.971346]  kappa*T in [0.090130, 0.090130]  kappa*T^2 in [0.357936, 0.357936]  Delta/pi in [-1.970386, -1.970386]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0242634990  T_min in [7.992924, 7.992924]  kappa*T in [0.193936, 0.193936]  kappa*T^2 in [1.550118, 1.550118]  Delta/pi in [-7.988121, -7.988121]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0266086670  T_min in [10.982863, 10.982863]  kappa*T in [0.292239, 0.292239]  kappa*T^2 in [3.209625, 3.209625]  Delta/pi in [-13.967412, -13.967412]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0270571660  T_min in [2.512815, 2.512815]  kappa*T in [0.067990, 0.067990]  kappa*T^2 in [0.170845, 0.170845]  Delta/pi in [1.010347, 1.010347]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0309781178  T_min in [4.946958, 4.946958]  kappa*T in [0.153247, 0.153247]  kappa*T^2 in [0.758109, 0.758109]  Delta/pi in [-3.919598, -3.919598]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0347542139  T_min in [5.918271, 5.918271]  kappa*T in [0.205685, 0.205685]  kappa*T^2 in [1.217299, 1.217299]  Delta/pi in [-5.856290, -5.856290]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0353084710  T_min in [7.073400, 7.073400]  kappa*T in [0.249751, 0.249751]  kappa*T^2 in [1.766588, 1.766588]  Delta/pi in [-8.136086, -8.136086]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0377478894  T_min in [7.810984, 7.810984]  kappa*T in [0.294848, 0.294848]  kappa*T^2 in [2.303054, 2.303054]  Delta/pi in [-9.627494, -9.627494]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0383544665  T_min in [2.994826, 2.994826]  kappa*T in [0.114865, 0.114865]  kappa*T^2 in [0.344001, 0.344001]  Delta/pi in [-1.993604, -1.993604]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0454889246  T_min in [3.525465, 3.525465]  kappa*T in [0.160370, 0.160370]  kappa*T^2 in [0.565378, 0.565378]  Delta/pi in [-3.039089, -3.039089]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0486304030  T_min in [3.985805, 3.985805]  kappa*T in [0.193831, 0.193831]  kappa*T^2 in [0.772574, 0.772574]  Delta/pi in [-3.976162, -3.976162]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0524118474  T_min in [4.973379, 4.973379]  kappa*T in [0.260664, 0.260664]  kappa*T^2 in [1.296381, 1.296381]  Delta/pi in [-5.950572, -5.950572]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0540146893  T_min in [5.956035, 5.956035]  kappa*T in [0.321713, 0.321713]  kappa*T^2 in [1.916136, 1.916136]  Delta/pi in [-7.914959, -7.914959]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0547486881  T_min in [6.931076, 6.931076]  kappa*T in [0.379467, 0.379467]  kappa*T^2 in [2.630117, 2.630117]  Delta/pi in [-9.864200, -9.864200]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0551013610  T_min in [7.892867, 7.892867]  kappa*T in [0.434908, 0.434908]  kappa*T^2 in [3.432669, 3.432669]  Delta/pi in [-11.787046, -11.787046]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.0552751194  T_min in [8.681251, 8.681251]  kappa*T in [0.479857, 0.479857]  kappa*T^2 in [4.165761, 4.165761]  Delta/pi in [-13.361919, -13.361919]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  kappa 0.1002746561  T_min in [1.408604, 1.408604]  kappa*T in [0.141247, 0.141247]  kappa*T^2 in [0.198962, 0.198962]  Delta/pi in [-0.862907, -0.862907]  kT^2 > 1/(4pi): true  |Delta| > pi/2: true
+  rows: 21 (22 boxes, 21 distinct a*)
+  all have kappa T_min^2 > 1/(4 pi): true; least lower bound of kappa T_min^2: 0.170845
+  all have |Delta| > pi/2: true; least lower bound of |Delta|: 2.710901
+
+=== E. Proposition LS with c_0 = 1/(4 pi): the constants of the referee's proof (CERTIFIED) ===
+  sinh(1/2) in [5.210953054937e-1, 5.210953054938e-1]; S^2 <= 0.271540; Delta < (pi/2) S^2 <= 0.426535
+  c = Delta/sin Delta <= 1.030978; E^2 <= 1.070242; c (E^2 + S^2) <= 1.383349 < 2: true
+  n = 0 case: 0.4 cosh(0.2 pi) in [4.815888357353e-1, 4.815888357353e-1] < 2/pi in [6.366197723676e-1, 6.366197723676e-1]: true
+  Lemma R: sinh^2(pi/5) in [4.495487919054e-1, 4.495487919054e-1] <= 1/2: true; (pi/3)(exp(pi/30) + 1/2) in [1.686406290332e0, 1.686406290332e0] < 2: true
+
+=== F. Sanity checks in plain f64 (floating point, unconfirmed; not used in any proof) ===
+  F1 (floating point, unconfirmed): largest residual of the two Step 1 identities over the certified squares: 3.730e-14
+  F2 (floating point, unconfirmed): 86795 grid points with kappa <= 0.1, x <= 0.63: max of (x-y)/(kappa(a+b)) = 0.569970 (the proof needs < 1; the expansion predicts about 1/2); largest identity residual 8.882e-16

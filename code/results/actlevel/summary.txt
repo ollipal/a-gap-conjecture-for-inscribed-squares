@@ -1,0 +1,80 @@
+Local action of inscribed squares on power spirals: certified enclosures
+(program rust/src/bin/actlevel.rs, full output actlevel_2000.txt; run from code/:
+ ./rust/target/release/actlevel 2000 > results/actlevel/actlevel_2000.txt, about 4 minutes, one thread)
+Note: 2026-inscribed-square-solution/drafts/moonshot-action-levels.md (definitions, proofs, statuses).
+
+Quantity. For corners P0 P1 P2 P3 (cyclic order around the square) at parameters t0..t3 on r^2 = g(theta):
+U = (1/2) int_{t0}^{t1} g + (1/2) int_{t2}^{t3} g (sum of two signed swept areas; independent of the base
+point; the other labelling of the same square has -U). Greene-Lobb's action of the square equals U modulo
+the area of any closed curve containing the arc (note, section 1; given the formula of their paper).
+  theta^(-1/2): U = (1/2) log(t1 t3/(t0 t2)); for true squares also = (1/2) log((t1+t3)/(t0+t2))
+               = log|sigma^2 - 1|/|sigma^2 + 1|, sigma = centre / half-diagonal.
+  theta^(-1):  U = (1/2)(1/t0 - 1/t1 + 1/t2 - 1/t3).     theta^(-1/4): U = sqrt t1 - sqrt t0 + sqrt t3 - sqrt t2.
+
+Method. Interval arithmetic, square system and Krawczyk test copied from spiralcert.rs. Changed: the range
+reduction of sin/cos uses pi = PI + PI_LO and an exact product splitting by fused multiply-add (enclosures
+at parameter 1e6 have width about 4e-15 instead of 1e-10). Added: interval log (atanh series with
+remainder), complex interval division, the curves theta^(-1), theta^(-1/4), a shape-seeded float search.
+Validation (printed first, aborts on failure): sin, cos at 1, 100, 1e6 (1e6: against remembered values that
+agree with libm; sin^2+cos^2 contains 1 at four large arguments), log 2, log 10, log(1/3), log 1e6, log 1,
+exp(log x); the three action formulas at exact arguments (values 0, log 2, 5/16, 3, log(3/5)); the ellipse
+(2 cos t, sin t): side^2 contains 16/5 and shape sigma contains 0; on the certified square C1 the three
+expressions of U meet; NEGATIVE: a non-square (t0 moved by 0.01) is rejected by Krawczyk and its two action
+expressions are disjoint; the wrong orientation is rejected. On EVERY certified square of theta^(-1/2) the
+program asserts that the three expressions of U meet (they agree only for true squares).
+
+A. The pattern-seeded search of spiralcert.rs repeated on theta^(-1/2), parameters <= 2000.
+   3577 float candidates (floating point); 3473 certified (Krawczyk; 2769 in spiralcert.rs, the gain is the
+   sharper sin/cos), 104 not certified (undecided). Distinctness of the 3473 boxes not separately proved.
+   CERTIFIED: all 3473 have U != 0 and |U| <= 0.335444. |U| < 0.1: 3458; < 0.05: 3393; < 0.02: 1986;
+   < 0.01: 412. All parameters >= 100: 3367 squares, max |U| <= 0.062499; >= 500: 2479, max <= 0.029037;
+   >= 1000: 1088, max <= 0.021433.
+   Family (1, be, -1), be = 3..17 (be = 4j + 1: Theorem A, pattern (j, -j)), U certified to 9 decimals:
+     0.071313360 0.021197732 0.010553137 0.006284752 0.004186515 0.002984317 0.002237619 0.001738927
+   Seed family (al, al+2, -3) (side*sqrt(tmean) near 0.80): U = 0.218300868 0.127218651 0.090181204
+   Seed family (al, al+4, -5) (near 1.04): U = 0.241456511 0.177848926 0.141136227 0.117108118 0.100120550
+   Seed family (al, al+6, -7) (near 1.55): 16 members, U from 0.335442431 (al = 5) and 0.080263404
+     (al = 15) down to 0.031282148 (al = 43); shapes sigma from -0.359992 + 0.416310 i (al = 15) to
+     -0.378250 + 0.400183 i (al = 43) (certified to 6 decimals), i.e. approaching the cross |Re| = |Im|.
+   So every square found by the pattern seeds has a small action, decreasing along each seed family.
+   That these seed families are infinite, and the limit 0 along them, is NOT proved (trend only), except
+   for be = 4j + 1 (Theorem A; limit 0 proved in the note).
+
+B. Theorem A squares, pattern (j, -j), seeded directly: j = 1..6 certified, j = 7..14 float candidates
+   NOT certified (undecided; cause not investigated). For j = 1..6 the certified U lies in the
+   proved bracket [(1/2) log(1 + (pi - 0.0162)/(2m)), (1/2) log(1 + (pi + 0.0162)/(2m))], m = (t0+t2)/2 in
+   [6 pi j^2, 12 pi j^2] (certified). U in [0.021197732340, 0.021197732345], [0.006284752386,
+   0.006284752402], [0.002984317409, 0.002984317444], [0.001738927181, 0.001738927253],
+   [0.001137584509, 0.001137584619], [0.000801894123, 0.000801894280]; U*m = 0.770962, 0.780815, 0.783170,
+   0.784084, 0.784532, 0.784784 (limit pi/4 = 0.785398 proved in the note).
+
+C. theta^(-1/2), squares of prescribed shape sigma_0 at scale R_0 (side about sqrt(2/R_0)); certified for
+   R_0 = 3e1 .. 3e5 (R_0 = 3e6: float candidates NOT certified, undecided; three seeds at R_0 = 3e1 gave
+   no candidate). Proved limit of U (note, Theorem S and 3.3): u(sigma_0) = log|sigma_0^2-1|/|sigma_0^2+1|.
+     sigma_0        u(sigma_0)     certified U at R_0 = 3e5 (12 decimals: both ends of the enclosure)
+     0.5 + 0.2 i   -0.408758626   [-0.408762529660, -0.408762529659]
+     0.2 + 0.6 i    0.620856566   [ 0.620859004994,  0.620859004994]
+     0.85 + 0.05 i -1.772432893   [-1.772447133136, -1.772447133136]
+     0.05 + 0.81 i  1.537696260   [ 1.537702754140,  1.537702754141]
+     1.6 + 0.3 i   -0.718159809   [-0.718144071078, -0.718144071077]
+     0.3 + 1.7 i    0.642764122   [ 0.642713005668,  0.642713005669]
+     0.1 + 0.35 i   0.224831274   [ 0.224834911765,  0.224834911766]
+     2.5 + 1 i     -0.198603310   [-0.198572321458, -0.198572321456]
+   (u(sigma_0) is an f64 evaluation of an exact expression; the differences U - u(sigma_0), between 2e-6
+   and 5e-5 in absolute value at R_0 = 3e5, are floating point.) 37 squares certified in this part (11 seeds
+   undecided), largest parameter between 89 and 1.2e7, det J non-zero over the box.
+
+D. theta^(-1) (Liouville regular), the same eight shapes, R_0 = 1e2 .. 1e10 (parameters up to 6.3e5):
+   32 squares certified (8 seeds gave no candidate: undecided); U certified between 5.4e-7 and 9.5e-3 in absolute value, decreasing by a factor
+   about 10 per factor 100 in R_0 (e.g. sigma_0 = 0.5 + 0.2 i: -0.009455583770, -0.000686895114,
+   -0.000095516289, -0.000009611666, -0.000000957487), within the proved bound |U| <= 1/t_min.
+
+E. theta^(-1/4) (not Liouville regular), the same shapes, R_0 = 10 .. 1000: 32 squares certified (8 seeds undecided); |U| between 10.5 and 11738.6; U grows
+   linearly in R (e.g. sigma_0 = 0.2 + 0.6 i: U in [37.885769278970, 37.885769278973], [114.888649516419,
+   114.888649516423], [382.902681259176, 382.902681259205], [1148.719948552519, 1148.719948552584]).
+
+Display: interval end points are printed rounded to nearest at the number of decimals shown, so the last
+printed decimal is not guaranteed (read 12 decimals as certified to 11, 9 as certified to 8).
+
+Not done: no exhaustive enumeration of squares in any parameter range; no proof that the seed families of
+part A are infinite; Theorem A squares for j >= 7 not certified here.

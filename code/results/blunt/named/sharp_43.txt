@@ -1,0 +1,14 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon sharp_43: 43 corners
+rho in [15.072173537, 15.072324258] PROVED
+G = g_mid in [13.603260996, 13.616877874] (certified by gapmid / refined)   G/rho <= 0.903445
+corners with interior angle < 48.19 deg (tip pairs sharp): [19:29.9, 25:25.5, 27:1.6, 38:15.8, 41:14.9]
+levels: N = 87: cells: no loop, nodes: loop (refine);  |  N = 152: certified graph loop; also with arc < L/2; c = 12.792390 (exact);  |  N = 277: certified graph loop; also with arc < L/2; c = 12.911080 (exact);  |  N = 532: certified graph loop; also with arc < L/2; c = 13.152082 (exact);  |  N = 1046: certified graph loop; also with arc < L/2; c = 13.427822 (exact);
+QUESTION A: CERTIFIED GRAPH LOOP
+graph loop (N = 1046): height: d >= 0.434373 (exact lower bound), F >= 0.228511 (exact lower bound), forward arc length in [0.0017, 0.0705] L (float)
+graph loop with forward arc < L/2 on every cell (N = 1046): height: d >= 0.434373 (exact lower bound), F >= 0.228511 (exact lower bound), forward arc length in [0.0017, 0.0705] L (float)
+QUESTION B: certified c = 13.427822210 (N = 1046; exact: every cell at or above the loop has d_min >= c or F_low >= rho_hi; loop cells certified blunt, forward arc < L/2)   c/G_hi >= 0.986116
+  loop: height: d >= 13.427822 (exact lower bound), F >= 6.714535 (exact lower bound), forward arc length in [0.0402, 0.1131] L (float)
+  CONDITIONAL on the UNREFEREED Theorem G': S >= min(sqrt2 rho, c, G) >= 13.427822210  (min(sqrt2 rho_lo, G_lo) = 13.603260996)
+ROW	sharp_43	43	15.072173537	13.603260996	13.616877874	CERTIFIED GRAPH LOOP	c<0.99G	13.427822210	13.427822210	1046	349.2s

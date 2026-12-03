@@ -1,0 +1,672 @@
+% gap_c2_midgap.tex -- paper C, Section 2: the midpoint gap and the reduction.
+\section{The midpoint gap and the reduction}\label{sec:mid}
+
+\subsection{Definitions}
+
+Throughout, a \emph{Jordan curve} is the image $J=\gamma(S^1)$ of an injective
+continuous map $\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$, a
+\emph{parametrisation} of $J$; $D$ is the bounded component of
+$\mathbb R^2\setminus J$, the \emph{interior} of $J$, and
+\[
+\rho(J)=\max_{x\in\cl D}\operatorname{dist}(x,J)
+\]
+is the \emph{inradius}. We write $B(p,r)$ for the open disc of radius $r$
+about $p$. A point $c_0\in D$ with $\operatorname{dist}(c_0,J)=\rho(J)$ is an
+\emph{incentre}; then $B(c_0,\rho)\subset D$, because this disc is connected,
+contains $c_0$ and does not meet $J$. Two points $a\ne b$ of $J$ divide $J$
+into two closed arcs $A_1,A_2$ with end points $a$ and $b$. For
+$s,u\in S^1$, $[s,u]$ is the closed parameter arc from $s$ in the positive
+direction to $u$, and $u-s\in[0,1)$ its length. $S(J)$ is the supremum of the
+sides of the squares inscribed in $J$ (four corners on $J$, in any order),
+and $S(J)=0$ if there is none.
+
+\begin{definition}[Midpoint reach, midpoint-admissible pairs, midpoint gap]\label{def:mid}
+For $a\ne b$ in $J$ let $m=\frac12(a+b)$ and
+\[
+\reachm(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-m| .
+\]
+The pair $\{a,b\}$ is \emph{midpoint-admissible} if $\reachm(a,b)\ge\rho(J)$, and the
+\emph{midpoint gap} of $J$ is
+\[
+\gm(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reachm(a,b)\ge\rho(J)\,\bigr\}.
+\]
+A midpoint-admissible pair with $|a-b|<2\rho(J)$ is a \emph{midpoint neck} of $J$, of width
+$|a-b|$.
+\end{definition}
+
+So a pair is midpoint-admissible when neither of the two arcs from $a$ to $b$ lies in
+the open disc $B(m,\rho)$. The midpoint reach is symmetric in $a$ and $b$.
+The same definitions with the disc centred at $a$ and not at $m$ give the
+reach $\reach(a,b)$ and the endpoint gap $\gE$ of version~1 of this paper
+\cite{v1}, which are treated in Appendix~\ref{sec:earlier}. The definition is
+in the companion paper \cite{pB} as well, where it is used also with a radius
+$0<\sigma\le\rho$ in the place of $\rho$: the pair is
+\emph{midpoint-admissible at radius $\sigma$} if $\reachm(a,b)\ge\sigma$,
+and
+\[
+\gms{\sigma}(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reachm(a,b)\ge\sigma\,\bigr\}
+\]
+is the \emph{midpoint gap at radius $\sigma$}; so $\gm=\gms{\rho}$, and
+$\gms{\sigma}$ is nondecreasing in $\sigma$, with
+$0<\gms{\sigma}\le2\sigma$
+\cite[Lemma~\extB{mid:radius}]{pB}. We use $\gms{\sigma}$ in
+Theorem~\ref{c:M} and in Section~\ref{sec:open} only.
+
+\paragraph{Notation and terms.} The papers of this collection use the
+following names. The \emph{midpoint gap} $\gm$ measures from the midpoint $m$
+of a chord, with the disc $B(m,\rho)$; an unordered pair $\{a,b\}$ with
+$\reachm(a,b)\ge\rho$ is \emph{midpoint-admissible}, and a midpoint-admissible
+pair closer than $2\rho$ is a \emph{midpoint neck}. The \emph{endpoint gap}
+$\gE$ (Appendix~\ref{sec:earlier}) measures from the first point $a$ of an
+ordered pair, with the disc $B(a,\rho)$; a pair $(a,b)$ with
+$\reach(a,b)\ge\rho$ is \emph{endpoint-admissible}, and an
+endpoint-admissible pair closer than $\rho$ is a \emph{neck}; \cite{pB} uses
+the same notions also at other radii ($\gEr{r}$ at a radius $r$). \emph{The gap conjecture}
+(Conjecture~\ref{conj:mid}) is the conjecture
+$S\ge M=\min(\sqrt2\,\rho,\gm)$ for the midpoint gap; \emph{the
+earlier form} (Conjecture~\ref{conj:sharp}) is the conjecture $S\ge \gE$ for
+the endpoint gap, which follows from it (Proposition~\ref{mid:cons}).
+
+\begin{lemma}[Admissible pairs and components]\label{mid:comp}
+Let $a\ne b$ be points of $J$, $m$ their midpoint and $r>0$.
+\begin{enumerate}
+\item $\reachm(a,b)\ge\frac12|a-b|$. So if $|a-b|\ge2r$ then
+$\reachm(a,b)\ge r$.
+\item If $|a-b|<2r$, then $a$ and $b$ lie in $J\cap B(m,r)$, and
+$\reachm(a,b)\ge r$ if and only if $a$ and $b$ lie in different connected
+components of $J\cap B(m,r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The point $a$ lies on both arcs, at distance $\frac12|a-b|$ from $m$.
+
+(2) Both points are at distance $\frac12|a-b|<r$ from $m$. By the
+definition, $\reachm(a,b)<r$ says that one of the two arcs $A_i$ lies in
+$B(m,r)$. If so, $A_i$ is a connected subset of $J\cap B(m,r)$ that contains
+$a$ and $b$, and they are in one component. Conversely let $C$ be a connected
+subset of $J\cap B(m,r)$ that contains $a$ and $b$. If $C=J$, both arcs lie
+in $B(m,r)$. Otherwise take $p\in J\setminus C$. The set $J\setminus\{p\}$ is
+homeomorphic to an open interval, in which a connected set that contains two
+points contains the interval between them; so $C$ contains the arc from $a$
+to $b$ that avoids $p$, and this arc lies in $B(m,r)$.
+\end{proof}
+
+\begin{lemma}[Comparison with the reach]\label{mid:reach}
+For $a\ne b$ in $J$, with $\reach(a,b)=\min_i\max_{x\in A_i}|x-a|$,
+\[
+\reach(a,b)-\tfrac12|a-b|\ \le\ \reachm(a,b)\ \le\ \reach(a,b)+\tfrac12|a-b| ,
+\]
+and the same with $\reach(b,a)$.
+\end{lemma}
+
+\begin{proof}
+For every point $x$, $\bigl||x-m|-|x-a|\bigr|\le|a-m|=\frac12|a-b|$. So on each
+arc the largest distance from $m$ and the largest distance from $a$ differ by
+at most $\frac12|a-b|$, and so do the smaller ones of the two maxima.
+\end{proof}
+
+\begin{proposition}[The midpoint gap of an ellipse]\label{mid:ellipsegap}
+Let $J$ be the ellipse $x^2/A^2+y^2/B^2=1$ with $A>B>0$. Then $\rho(J)=B$ and
+\[
+\gm(J)=\frac{2B}{A}\sqrt{B\,(2A-B)}\ <\ 2\rho(J) .
+\]
+The midpoint-admissible pairs of this width are the two pairs of points of
+$J$ with $x=A-B$ and with $x=-(A-B)$, and no others. The ellipse has
+exactly one inscribed square; its sides are parallel to the axes, and
+$S(J)=2AB/\sqrt{A^2+B^2}>\sqrt2\,\rho(J)$.
+\end{proposition}
+
+So every ellipse that is not a circle has a midpoint neck, across the long
+axis at the distance $\rho$ from an end of it, and $\gm\to2\rho$ as
+$A/B\to1$; the formula holds for all $A>B$. We have
+$\gm<\sqrt2\,\rho$ exactly when $A/B>2+\sqrt2$, so that
+$\min(\sqrt2\,\rho,\gm)$ is $\sqrt2\,\rho$ for $A/B\le2+\sqrt2$ and
+$\gm$ beyond; in both cases $S>\sqrt2\,\rho\ge\min(\sqrt2\,\rho,\gm)$, in
+agreement with Theorem~\ref{c:convex}.
+
+\begin{proof}
+A similarity multiplies $\rho$, $\gm$ and $S$ by its ratio, so we may take
+$B=1$ and write $A=k>1$. The disc of radius $1$ about the origin lies in the
+ellipse and no larger disc does, the ellipse having width $2$ in the
+direction of the $y$-axis; so $\rho=1$. Put $w_0^2=(2k-1)/k^2=1-(1-1/k)^2$;
+then $0<w_0<1$, and the claim is $\gm=2w_0$.
+
+\emph{Chords and midpoints.} The linear map $T(x,y)=(x/k,y)$ takes $J$ to
+the unit circle and midpoints to midpoints. A chord of the unit circle with
+midpoint $m'\ne0$ is perpendicular to $m'$ and has half-length
+$\sqrt{1-|m'|^2}$; a chord with midpoint $0$ is a diameter. So for a pair
+$a\ne b$ of points of $J$ with midpoint $m$ and $m'=Tm=(u',v')$: if $m'=0$
+then $\{a,b\}=\{q,-q\}$ and $|a-b|=2|q|\ge2$; if $m'\ne0$ the pair is
+determined by $m$, the vector $T(a-b)$ is $\pm2\sqrt{1-|m'|^2}\,(-v',u')/|m'|$,
+and
+\begin{equation}\label{eq:ellchord}
+\tfrac14|a-b|^2=\bigl(1-|m'|^2\bigr)\,\frac{u'^2+k^2v'^2}{|m'|^2} .
+\end{equation}
+
+\emph{The square.} The diagonals of a square inscribed in $J$ are two
+different chords with the same midpoint, which is therefore the origin. So
+the corners are $\pm q$ and $\pm q^\perp$ with $q=r(\cos\alpha,\sin\alpha)$
+and $q^\perp=r(-\sin\alpha,\cos\alpha)$, and the two equations
+$r^2(\cos^2\alpha/k^2+\sin^2\alpha)=1=r^2(\sin^2\alpha/k^2+\cos^2\alpha)$
+give $\cos^2\alpha=\sin^2\alpha$ since $k\ne1$. This is the square with
+corners $(\pm r/\sqrt2,\pm r/\sqrt2)$, of side $s=\sqrt2\,r$ with
+$(s^2/4)(1/k^2+1)=1$; so $S=2k/\sqrt{k^2+1}>\sqrt2$.
+
+\emph{The upper bound.} Let $a,b$ be the points of $J$ with $x=k-1$, and
+$m=(k-1,0)$; by \eqref{eq:ellchord}, $|a-b|=2w_0<2$. A point
+$(k\cos t,\sin t)$ of $J$ has squared distance
+$(k\cos t-k+1)^2+1-\cos^2t$ from $m$, a convex function of $\cos t$. On the
+arc from $a$ to $b$ through $(k,0)$, where $1-1/k\le\cos t\le1$, its largest
+value is taken at an end of this interval, and it is $1$, at $\cos t=1$
+(the value at the other end is $w_0^2<1$). The other arc contains $(-k,0)$,
+at distance $2k-1>1$ from $m$. So $\reachm(a,b)=1=\rho$, the pair is
+midpoint-admissible, and $\gm\le2w_0$. The same holds for the mirror pair
+with $x=-(k-1)$.
+
+\emph{The lower bound.} Let $\{a,b\}$ be a midpoint-admissible pair with
+$|a-b|<2$, with midpoint $m$ and $m'=Tm$; we show $|a-b|\ge2w_0$, with
+equality only for the two pairs above. By the first step $m'\ne0$, and the
+line through $a$ and $b$ does not contain the origin. Let $A_1$ be the arc
+from $a$ to $b$ on the side of this line away from the origin; then
+\begin{equation}\label{eq:ellcap}
+p\in A_1\quad\Longleftrightarrow\quad Tp\cdot m'\ \ge\ |m'|^2
+\qquad(p\in J).
+\end{equation}
+The largest distance from $m$ on $A_1$ is at least $1$, the pair being
+midpoint-admissible, and the end points are at distance $\frac12|a-b|<1$
+from $m$. So it is attained at a point $p$ of $A_1$ other than $a$ and $b$;
+there the distance from $m$ has a local maximum on $J$, so $p-m$ is normal
+to $J$ at $p$. The reflections in the two axes map $J$ to itself, so we may
+assume $p=(k\cos\tau,\sin\tau)$ with $0\le\tau\le\pi/2$. Write
+$c=\cos^2\tau$, $\sigma=\sin^2\tau$ and
+\[
+N=\sqrt{c+k^2\sigma}\in[1,k],\qquad\text{so that}\qquad
+c=\frac{k^2-N^2}{k^2-1},\quad \sigma=\frac{N^2-1}{k^2-1} .
+\]
+The vector $(\cos\tau,k\sin\tau)$ is an outward normal to $J$ at $p$, of
+length $N$, and $m$ lies inside $J$; so
+\[
+m=p-\nu\,(\cos\tau,\,k\sin\tau)\quad\text{with }\nu>0,\qquad
+|p-m|=\nu N\ \ge\ 1 .
+\]
+Hence $m'=(\alpha\cos\tau,\,-\beta\sin\tau)$ with $\alpha=1-\nu/k$ and
+$\beta=k\nu-1$; here $\beta\ge k/N-1\ge0$. Put
+\[
+X=|m'|^2=c\,\alpha^2+\sigma\beta^2,\qquad Y=\sigma\beta^2 ,
+\]
+so that \eqref{eq:ellchord} reads
+\begin{equation}\label{eq:ellF}
+\tfrac14|a-b|^2=(1-X)\Bigl(1+(k^2-1)\,\frac{Y}{X}\Bigr) .
+\end{equation}
+As functions of $\nu$, with $\tau$ fixed,
+\[
+X-Tp\cdot m'=c\,\alpha(\alpha-1)+\sigma\beta(\beta+1)
+=\nu\bigl(\nu M-N^2/k\bigr),\qquad
+\frac{dX}{d\nu}=2\bigl(\nu M-N^2/k\bigr),
+\]
+where $M=c/k^2+k^2\sigma=\bigl(N^2(k^2+1)-k^2\bigr)/k^2$. By
+\eqref{eq:ellcap}, $p\in A_1$ says $\nu\le\nu_0=N^2/(kM)$. Since also
+$\nu\ge1/N$, we get $kM\le N^3$, which is
+\begin{equation}\label{eq:ellrange}
+(k-N)\,(k+N-kN^2)\ \ge\ 0 .
+\end{equation}
+If $N=k$, then $c=0$, $\nu_0=1/k=1/N$, so $\nu=1/k$, $\beta=0$ and $m'=0$,
+which is excluded. So $N<k$ and $kN^2\le k+N$.
+
+\emph{Reduction to $\nu=1/N$.} On the interval $1/N\le\nu'\le\nu$, which
+lies in $[1/N,\nu_0]$, the function $X$ is nonincreasing, so $X\ge X(\nu)>0$
+there and $1-X$ is nondecreasing. Moreover $\nu_0\le k$, because
+$N^2\le k^2M$; so on this interval $\alpha\ge0$ is nonincreasing and
+$\beta\ge0$ is nondecreasing, and $Y/X=Y/(c\,\alpha^2+Y)$ is nondecreasing.
+At $\nu'=1/N$ a computation with the expressions for $c$ and $\sigma$ gives
+\[
+k^2N^2X=(k-N)\,V,\qquad k^2N^2(1-X)=U,\qquad
+k^2N^2\bigl(X+(k^2-1)Y\bigr)=(k-N)(V+W),
+\]
+with
+\[
+V=2kN^2-N-k,\qquad U=2kN^3-N^2-k^2(N^2-1),\qquad W=k^2(N^2-1)(k-N) .
+\]
+Here $V=k(N^2-1)+N(kN-1)>0$, $W\ge0$, and
+$U-NV=k\,(k+N-kN^2)\ge0$ by \eqref{eq:ellrange}; so $U\ge NV>0$. Both
+factors of \eqref{eq:ellF} are therefore positive at $\nu'=1/N$ and
+nondecreasing up to $\nu'=\nu$, and
+\begin{equation}\label{eq:ellred}
+\tfrac14|a-b|^2\ \ge\ \frac{U\,(V+W)}{k^2N^2\,V} .
+\end{equation}
+
+\emph{The inequality in $N$.} We have
+\[
+U(V+W)-(2k-1)N^2V=V\bigl(U-(2k-1)N^2\bigr)+UW=k\,(N-1)\,E,
+\]
+\[
+E=V\,(2N^2-kN-k)+U\,k\,(N+1)(k-N),
+\]
+because $U-(2k-1)N^2=k(N-1)(2N^2-kN-k)$ and $W=k^2(N-1)(N+1)(k-N)$. Since
+$U\ge NV$ and $k(N+1)(k-N)>0$,
+\[
+E\ \ge\ V\,\bigl(2N^2-kN-k+kN(N+1)(k-N)\bigr)=V\,h,\qquad
+h=k^2N(N+1)-k(N+1)(N^2+1)+2N^2 .
+\]
+For $k\ge N\ge1$ we have
+$\partial h/\partial k=(N+1)\bigl(2kN-N^2-1\bigr)\ge(N+1)(N^2-1)\ge0$, and
+$h=N(N-1)$ at $k=N$; so $h\ge N(N-1)>0$ if $N>1$, and $h=2(k-1)^2>0$ if
+$N=1$. Hence $E>0$, and by \eqref{eq:ellred}
+\[
+\tfrac14|a-b|^2-w_0^2\ \ge\ \frac{k\,(N-1)\,E}{k^2N^2\,V}\ \ge\ 0 .
+\]
+This proves $\gm\ge2w_0$. If $|a-b|=2w_0$ then $N=1$, so $\tau=0$,
+$p=(k,0)$, $Y=0$, and \eqref{eq:ellF} is $\frac14|a-b|^2=1-(1-\nu/k)^2$
+with $1\le\nu\le k$, which equals $w_0^2$ only for $\nu=1$: then
+$m=(k-1,0)$. With the reflections, the pairs of width $2w_0$ are the two
+pairs named.
+\end{proof}
+
+\begin{example}[An ellipse]\label{mid:ellipse}
+Let $J$ be the ellipse $x^2/9+y^2/4=1$. The disc of radius $2$ about the
+origin lies in it and no larger disc does, the ellipse having width $4$ in
+the direction of the $y$-axis; so $\rho=2$. Let
+$a,b=(1,\pm\frac43\sqrt2)$, points of $J$ with midpoint $m=(1,0)$ and
+$|a-b|=\frac83\sqrt2<4$. A point $(3\cos t,2\sin t)$ of $J$ has squared
+distance $5\cos^2t-6\cos t+5$ from $m$. On the arc from $a$ to $b$ through
+$(3,0)$, where $\cos t\ge\frac13$, this convex function of $\cos t$ takes its
+largest value at an end of the interval $[\frac13,1]$, namely $4$ at
+$\cos t=1$. The other arc contains $(-3,0)$, at distance $4$ from $m$. So
+$\reachm(a,b)=2=\rho$: the pair is midpoint-admissible, it is a midpoint neck, and
+$\gm(J)\le\frac83\sqrt2=3.771\ldots<2\rho$. By
+Proposition~\ref{mid:ellipsegap} no midpoint-admissible pair is closer:
+$\gm(J)=\frac83\sqrt2$, attained by this pair and by its mirror image
+$(-1,\pm\frac43\sqrt2)$ only. The inscribed square has side
+$S=12/\sqrt{13}=3.328\ldots$, and
+$\min(\sqrt2\,\rho,\gm)=\sqrt2\,\rho=2.828\ldots<S<\gm$.
+\end{example}
+
+\subsection{Basic properties}
+
+The next lemma is used for the limits in this section. For
+$s\ne u$ in $S^1$ and a parametrisation $\gamma$ the two arcs between
+$\gamma(s)$ and $\gamma(u)$ are $\gamma([s,u])$ and $\gamma([u,s])$.
+
+\begin{lemma}[Continuity of the midpoint reach]\label{mid:cont}
+Let $\gamma_n,\gamma\colon S^1\to\mathbb R^2$ be injective and continuous
+with $\gamma_n\to\gamma$ uniformly, with images $J_n$ and $J$, and let
+$s_n\to s$ and $u_n\to u$ in $S^1$ with $s\ne u$. Then
+\[
+\reachm_{J_n}\bigl(\gamma_n(s_n),\gamma_n(u_n)\bigr)\ \longrightarrow\
+\reachm_J\bigl(\gamma(s),\gamma(u)\bigr).
+\]
+In particular, for a fixed parametrisation $\gamma$ the function
+$(s,u)\mapsto\reachm(\gamma(s),\gamma(u))$ is continuous on $\{s\ne u\}$.
+\end{lemma}
+
+\begin{proof}
+For large $n$ we have $s_n\ne u_n$. Put $\mu_n=u_n-s_n$ and
+$\mu=u-s\in(0,1)$, the lengths of the parameter arcs $[s_n,u_n]$ and $[s,u]$;
+then $\mu_n\to\mu$. Let $m_n$ and $m$ be the midpoints of the two pairs;
+$m_n\to m$, because $\gamma_n(s_n)\to\gamma(s)$ and
+$\gamma_n(u_n)\to\gamma(u)$ by uniform convergence and the continuity of
+$\gamma$. The largest distance from the midpoint on the arc
+$\gamma_n([s_n,u_n])$ is
+\[
+F_n=\max_{0\le\theta\le1}\bigl|\gamma_n(s_n+\theta\mu_n)-m_n\bigr| .
+\]
+As $n\to\infty$, $s_n+\theta\mu_n\to s+\theta\mu$ uniformly in
+$\theta\in[0,1]$; $\gamma$ is uniformly continuous and
+$\gamma_n\to\gamma$ uniformly; so
+$\gamma_n(s_n+\theta\mu_n)\to\gamma(s+\theta\mu)$ uniformly in $\theta$, and
+$F_n\to\max_\theta|\gamma(s+\theta\mu)-m|$, the largest distance from $m$ on
+$\gamma([s,u])$. The same holds for the other arc, with $s$ and $u$
+exchanged. The midpoint reach is the smaller of the two maxima. The last
+statement is the case $\gamma_n=\gamma$.
+\end{proof}
+
+\begin{lemma}[Basic properties]\label{mid:basic}
+Let $J$ be a Jordan curve with inradius $\rho$.
+\begin{enumerate}
+\item $\diam J\ge2\rho$.
+\item $0<\gm(J)\le2\rho$, and the infimum in the definition of $\gm$ is
+attained.
+\item $\gm(\lambda J)=\lambda\,\gm(J)$ for every similarity of ratio
+$\lambda$.
+\item For a circle, $\gm=2\rho$ and $S=\sqrt2\,\rho$.
+\item A square inscribed in $J$ two of whose corners form a midpoint-admissible pair
+has side at least $\gm(J)/\sqrt2$, and side at least $\gm(J)$ if the two
+corners are neighbours.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $c_0$ be an incentre. A line through $c_0$ meets $J$ on both sides of
+$c_0$, since $D$ is bounded, in points $p,q$ with $|p-c_0|\ge\rho$ and
+$|q-c_0|\ge\rho$; and $|p-q|=|p-c_0|+|c_0-q|\ge2\rho$.
+
+(2) \emph{Upper bound.} Take $p,q$ as in (1). The function $x\mapsto|x-p|$ is
+continuous on the connected set $J$ and takes the values $0$ and
+$|p-q|\ge2\rho$, so there is $b\in J$ with $|p-b|=2\rho$. By
+Lemma~\ref{mid:comp}(1) the pair $\{p,b\}$ is midpoint-admissible, so
+$\gm(J)\le2\rho$.
+
+\emph{Positivity.} Let $\gamma$ be a parametrisation of $J$, and suppose that
+$a_n=\gamma(s_n)$, $b_n=\gamma(u_n)$ are midpoint-admissible pairs with
+$|a_n-b_n|\to0$. Since $\gamma$ is a homeomorphism onto $J$, its inverse is
+uniformly continuous, so the distance between $s_n$ and $u_n$ on $S^1$ tends
+to $0$. The image of the shorter parameter arc between $s_n$ and $u_n$ is one
+of the two arcs from $a_n$ to $b_n$, and by the uniform continuity of
+$\gamma$ its diameter $\delta_n$ tends to $0$. Every point of this arc is
+within $\delta_n$ of $a_n$, hence within $\delta_n+\frac12|a_n-b_n|$ of the
+midpoint. So $\reachm(a_n,b_n)\le\delta_n+\frac12|a_n-b_n|\to0$, which
+contradicts $\reachm(a_n,b_n)\ge\rho>0$.
+
+\emph{Attained.} Take midpoint-admissible pairs $a_n=\gamma(s_n)$, $b_n=\gamma(u_n)$
+with $|a_n-b_n|\to\gm(J)$, and pass to a subsequence with $s_n\to s$,
+$u_n\to u$. Then $|\gamma(s)-\gamma(u)|=\gm(J)>0$, so $s\ne u$, and by
+Lemma~\ref{mid:cont}
+$\reachm(\gamma(s),\gamma(u))=\lim\reachm(a_n,b_n)\ge\rho$.
+
+(3) A similarity of ratio $\lambda$ multiplies all distances, the inradius
+and the midpoint reach by $\lambda$ and maps midpoints to midpoints.
+
+(4) Let the circle have radius $\rho$ and let $a\ne b$ be points of it with
+$d=|a-b|<2\rho$. A point $x$ of the shorter of the two arcs sees the chord
+under an angle of at least $90^\circ$, because the inscribed angle over the
+longer arc is half of a central angle of more than $180^\circ$; so $x$ lies in
+the closed disc with diameter $ab$, that is, $|x-m|\le\frac d2$. Hence
+$\reachm(a,b)=\frac d2<\rho$, the pair is not midpoint-admissible, and
+$\gm\ge2\rho$; equality holds by (2). The diagonals of a square inscribed in
+a circle are diameters, so every inscribed square has side $\sqrt2\,\rho$.
+
+(5) The two corners are at distance at least $\gm(J)$ by the definition of
+the midpoint gap, and their distance is the side of the square or $\sqrt2$
+times the side.
+\end{proof}
+
+\begin{remark}\label{mid:position}
+By (5), a square two of whose neighbouring corners form a
+midpoint-admissible pair has side at least $\gm$, and one with two opposite
+corners of this kind has side at least $\gm/\sqrt2$. For the hub polygons of
+Section~\ref{sec:hubs} there is a square with two such neighbouring corners.
+For a circle the opposite corners of an inscribed square form such pairs and
+the neighbouring ones do not. The statement that every simple polygon has an
+inscribed square with a midpoint-admissible pair of neighbouring corners,
+which would give $S\ge\gm$, is false: there are polygons with
+$S<0.7074\,\gm$ (Proposition~\ref{mid:sharp}). A statement on the position
+of a square that would imply Conjecture~\ref{conj:mid}, and that holds
+whenever $\gm>\frac2{\sqrt5}\rho$ and, more generally, whenever the curve
+has no marginal pair (Definition~\ref{c:marginal}), is Problem~\ref{open:mlarge} in
+Section~\ref{sec:open}.
+\end{remark}
+
+\subsection{Semicontinuity}\label{sec:semi}
+
+Jordan curves $J_n$ \emph{converge uniformly} to a Jordan curve $J$ if there
+are parametrisations $\gamma_n$ of $J_n$ and $\gamma$ of $J$ with
+$\gamma_n\to\gamma$ uniformly. This is convergence in the Fr\'echet distance
+of closed curves.
+
+\begin{lemma}\label{mid:semi}
+Let $J_n\to J$ uniformly. Then
+\begin{enumerate}
+\item $\rho(J_n)\to\rho(J)$;
+\item $\liminf_n\gm(J_n)\ge\gm(J)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon_n=\sup|\gamma_n-\gamma|\to0$; every point of $J_n$ is within
+$\varepsilon_n$ of $J$ and conversely.
+
+(1) Let $c_0$ be an incentre of $J$ and $\rho=\rho(J)$. Then
+$\operatorname{dist}(c_0,J_n)\ge\rho-\varepsilon_n$, and for $\varepsilon_n<\rho$
+the straight-line homotopy from $\gamma$ to $\gamma_n$ avoids $c_0$, so $\gamma_n$
+has the same winding number around $c_0$ as $\gamma$. By the Jordan curve
+theorem a point in the interior of a Jordan curve has winding number $\pm1$,
+and a point with non-zero winding number is not in the unbounded component of
+the complement. So $c_0$ lies in the interior of $J_n$, and
+$\rho(J_n)\ge\rho-\varepsilon_n$. Conversely let $c_n$ lie in the interior of
+$J_n$ with $\operatorname{dist}(c_n,J_n)=\rho(J_n)$. Then
+$\operatorname{dist}(c_n,J)\ge\rho(J_n)-\varepsilon_n$, and if
+$\varepsilon_n<\rho(J_n)$ the same homotopy, between $\gamma_n$ and $\gamma$,
+shows that $c_n$ lies in the interior of $J$, so
+$\rho(J)\ge\rho(J_n)-\varepsilon_n$. If $\varepsilon_n\ge\rho(J_n)$ this
+inequality is trivial.
+
+(2) Let $\lambda=\liminf\gm(J_n)$; it is finite, because
+$\gm(J_n)\le2\rho(J_n)$ and $\rho(J_n)$ converges. Pass to a subsequence along
+which $\gm(J_n)\to\lambda$. By Lemma~\ref{mid:basic}(2) there are
+$s_n\ne u_n$ such that $a_n=\gamma_n(s_n)$ and $b_n=\gamma_n(u_n)$ satisfy
+$|a_n-b_n|=\gm(J_n)$ and $\reachm_{J_n}(a_n,b_n)\ge\rho(J_n)$. Pass to a
+further subsequence with $s_n\to s$ and $u_n\to u$.
+
+Suppose $s=u$. The maps $\gamma_n$ converge uniformly, so they are
+equicontinuous; hence the image under $\gamma_n$ of the shorter parameter arc
+between $s_n$ and $u_n$, which is one of the two arcs of $J_n$ from $a_n$ to
+$b_n$, has diameter $\delta_n\to0$. It contains $a_n$ and $b_n$, so
+$|a_n-b_n|\le\delta_n$, and each of its points is within $\delta_n$ of $a_n$
+and within $\frac32\delta_n$ of the midpoint of $a_n$ and $b_n$. Then
+$\reachm_{J_n}(a_n,b_n)\le\frac32\delta_n\to0$, while
+$\rho(J_n)\to\rho(J)>0$ by (1): a contradiction.
+
+So $s\ne u$. Put $a=\gamma(s)$, $b=\gamma(u)$; then $a\ne b$ and
+$|a-b|=\lim|a_n-b_n|=\lambda$. By Lemma~\ref{mid:cont} and (1),
+\[
+\reachm_J(a,b)=\lim\reachm_{J_n}(a_n,b_n)\ \ge\ \lim\rho(J_n)=\rho(J).
+\]
+So $\{a,b\}$ is midpoint-admissible for $J$, and $\lambda=|a-b|\ge\gm(J)$.
+\end{proof}
+
+The condition $\reachm(a,b)\ge\rho$ is a non-strict inequality: each arc is
+asked to leave the open disc, not the closed one. This is what makes the
+midpoint-admissible pairs a closed set and the midpoint gap lower semicontinuous.
+
+\subsection{The reduction}\label{sec:reduction}
+
+\begin{lemma}\label{mid:usc}
+If $J_n\to J$ uniformly and $\limsup S(J_n)=s>0$, then $J$ has an inscribed
+square of side $s$. In particular $S(J)\ge\limsup S(J_n)$.
+\end{lemma}
+
+\begin{proof}
+Since $S(J_n)$ is a supremum, take for each $n$ a square inscribed in $J_n$
+of side at least $S(J_n)-1/n$. Along a subsequence their sides tend to $s$.
+Let them have corners $\gamma_n(u^1_n),\dots,\gamma_n(u^4_n)$, and pass to a
+subsequence with $u^i_n\to u^i$. The corners converge to the points
+$\gamma(u^i)$ of $J$, and a limit of squares of sides tending to $s>0$ is a
+square of side $s$.
+\end{proof}
+
+\begin{lemma}[The bound is positive and lower semicontinuous]\label{mid:Msemi}
+For a Jordan curve $J$ let $\Phi(J)$ be one of
+\[
+\gm(J),\qquad\min\bigl(\rho(J),\gm(J)\bigr),\qquad
+M(J)=\min\bigl(\sqrt2\,\rho(J),\gm(J)\bigr).
+\]
+Then $\Phi(J)>0$, $\Phi(\lambda J)=\lambda\,\Phi(J)$ for every similarity of
+ratio $\lambda$, and $\liminf_n\Phi(J_n)\ge\Phi(J)$ whenever $J_n\to J$
+uniformly.
+\end{lemma}
+
+\begin{proof}
+Positivity and homogeneity are Lemma~\ref{mid:basic}(2),(3) and $\rho>0$. Let
+$J_n\to J$ uniformly. By Lemma~\ref{mid:semi}, $\rho(J_n)\to\rho(J)$ and
+$\liminf\gm(J_n)\ge\gm(J)$; this is the claim for $\Phi=\gm$. For the other two let $k>0$ (namely $k=1$ or $k=\sqrt2$) and $\varepsilon>0$. For large $n$ we
+have $k\,\rho(J_n)>k\,\rho(J)-\varepsilon$ and
+$\gm(J_n)>\gm(J)-\varepsilon$, hence
+$\min(k\rho(J_n),\gm(J_n))>\min(k\rho(J),\gm(J))-\varepsilon$.
+\end{proof}
+
+\begin{theorem}[Reduction]\label{mid:reduction}
+Let $c>0$, and let $\Phi$ be one of the three quantities of
+Lemma~\ref{mid:Msemi}. Suppose that every simple polygon $P$ has an inscribed
+square of side at least $c\,\Phi(P)$. Then every Jordan curve $J$ has an
+inscribed square, of side at least $c\,\Phi(J)>0$. In particular:
+\begin{enumerate}
+\item Conjecture~\ref{conj:mid} implies that every Jordan curve $J$ has an
+inscribed square of side at least $\min(\sqrt2\,\rho(J),\gm(J))$;
+\item Conjecture~\ref{conj:midweak}, with the constant $c$, implies that
+every Jordan curve $J$ has an inscribed square of side at least
+$c\,\gm(J)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every Jordan curve is a uniform limit of simple polygons; a proof, from
+Carath\'eodory's theorem on the boundary behaviour of conformal maps, is in
+\cite[Lemma~\extB{lem:polyapprox}]{pB}, which carries the proof of this
+lemma for the collection. Let
+$P_n$ be simple polygons converging uniformly to $J$. By hypothesis
+$S(P_n)\ge c\,\Phi(P_n)$, and by Lemma~\ref{mid:Msemi},
+$\liminf\Phi(P_n)\ge\Phi(J)>0$. So
+$\limsup S(P_n)\ge c\,\Phi(J)>0$, and Lemma~\ref{mid:usc} gives a square
+inscribed in $J$ of side $\limsup S(P_n)\ge c\,\Phi(J)$. (1) is the case
+$c=1$, $\Phi=M$, and (2) the case $\Phi=\gm$.
+\end{proof}
+
+The argument uses three properties of the bound: it is positive on every
+Jordan curve, it is lower semicontinuous under uniform convergence, and it
+is defined by the curve alone. The inradius has the three properties, but the
+hypothesis of the theorem is false for it \cite{pA}. The form of the argument
+is known: in \cite[Theorem~1]{pto} it is given for grid curves, in
+\cite[p.~346]{matschke-survey} for the inradius, and in \cite{devigili} for
+the bottleneck width.
+
+\subsection{Consequences of the conjecture}
+
+Here $\gE$ is the endpoint gap of version~1 \cite{v1}, defined like $\gm$ with
+the disc $B(a,\rho)$ centred at the first point of the pair; it is treated
+in Appendix~\ref{sec:earlier}, where $0<\gE\le\rho$ is quoted. The companion
+paper proves \cite[Lemma~\extB{mid:ge}]{pB}
+\begin{equation}\label{mid:geq}
+\gm(J)\ \ge\ \gE(J)\qquad\text{for every Jordan curve }J .
+\end{equation}
+The proof there is elementary and uses no result of the present paper.
+
+\begin{proposition}[What the conjecture implies]\label{mid:cons}
+\begin{enumerate}
+\item For every Jordan curve,
+\[
+M=\min\bigl(\sqrt2\,\rho,\gm\bigr)\ \ge\ \max\Bigl(\frac{\gm}{\sqrt2},\ \gE\Bigr)
+\qquad\text{and}\qquad
+\min(\rho,\gm)\ \ge\ \max\Bigl(\frac{\gm}2,\ \gE\Bigr).
+\]
+\item If Conjecture~\ref{conj:mid} holds, then every Jordan curve $J$ has
+$S(J)\ge\gm(J)/\sqrt2$ and $S(J)\ge \gE(J)$. In particular
+Conjecture~\ref{conj:mid} implies the earlier form of the conjecture,
+Conjecture~\ref{conj:sharp}.
+\item If Conjecture~\ref{conj:midweak} holds with the constant $c$, then
+every Jordan curve $J$ has $S(J)\ge c\,\gm(J)$ and $S(J)\ge c\,\gE(J)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\gm\le2\rho$ (Lemma~\ref{mid:basic}(2)) gives
+$\sqrt2\,\rho\ge\gm/\sqrt2$ and $\rho\ge\gm/2$. By \eqref{mid:geq} and
+$\gE\le\rho<\sqrt2\,\rho$, both terms of each minimum are at least $\gE$.
+(2) follows from (1) and Theorem~\ref{mid:reduction}, and (3) from
+Theorem~\ref{mid:reduction} and \eqref{mid:geq}.
+\end{proof}
+
+So the conjecture of version~1 is now a consequence of
+Conjecture~\ref{conj:mid}. The converse is not known:
+Conjecture~\ref{conj:sharp} gives $S\ge \gE$, and $\gE$ can be much smaller than
+$\gm$ (Appendix~\ref{sec:earlier}).
+
+\subsection{Sharpness}
+
+\begin{proposition}[The term $\sqrt2\,\rho$]\label{mid:sharp}
+For every $c>1/\sqrt2$ there is a simple polygon $P$ with
+$S(P)<c\,\gm(P)$, and for every $C>1$ one with
+$S(P)<C\,\sqrt2\,\rho(P)$, $\gm(P)>\sqrt2\,\rho(P)$ and $\gm(P)>S(P)$. So the term
+$\sqrt2\,\rho$ in Conjecture~\ref{conj:mid} cannot be omitted, and its
+constant cannot be raised. A simple $32$-gon with
+\[
+0.707307\ \le\ \frac{S(P)}{\gm(P)}\ \le\ 0.707343,\qquad
+1.000001\ \le\ \frac{S(P)}{\sqrt2\,\rho(P)}\ \le\ 1.000003
+\]
+is certified by computation.
+\end{proposition}
+
+\begin{proof}
+Let $P_n$ be the regular $n$-gon inscribed in the unit circle $C$. With the
+parametrisation of $P_n$ by the central angle and that of $C$ by the same
+angle, corresponding points are at distance at most $1-\cos(\pi/n)$, so
+$P_n\to C$ uniformly. By Lemma~\ref{mid:usc} and
+Lemma~\ref{mid:basic}(4), $\limsup S(P_n)\le S(C)=\sqrt2$; by
+Lemma~\ref{mid:semi} and Lemma~\ref{mid:basic}(4), $\rho(P_n)\to1$ and
+$\liminf\gm(P_n)\ge\gm(C)=2$. So $\limsup S(P_n)/\gm(P_n)\le1/\sqrt2$,
+$\limsup S(P_n)/(\sqrt2\,\rho(P_n))\le1$, and $\gm(P_n)>\sqrt2\,\rho(P_n)$
+and $\gm(P_n)>S(P_n)$ for large $n$, since $\liminf\gm(P_n)\ge2>\sqrt2\ge\limsup S(P_n)$.
+
+The second statement is computer-assisted (program \file{gapmid}, result
+file \file{results/midsearch/cert/run2_sup3_2.txt}\footnote{Paths of
+programs, result files and data files, such as \file{results/\dots} and
+\file{data/\dots}, are relative to the directory \file{code/} of the
+repository of this collection, whose version~1 is archived as \cite{v1};
+see Appendix~\ref{sec:comp}.}): for a $32$-gon with
+rational vertices found by the search of Section~\ref{sec:evidence}, the
+list of inscribed squares is complete, with one square, of side
+$S=1.392337256\ldots$; $\rho\in[0.984528938,\,0.984529923]$; and
+$\gm\in[1.968405920,\,1.968504345]$. The method of the enclosure of $\gm$ is
+described in Appendix~\ref{sec:comp}. The second pair of bounds follows from
+the enclosure of $\rho$ and $1.414213562<\sqrt2<1.414213563$.
+\end{proof}
+
+\begin{proposition}[The term $\gm$; computer-assisted]\label{mid:sharp2}
+\begin{enumerate}
+\item The integer $41$-gon $P$ of Proposition~\ref{prop:constant} has
+\[
+\frac{\gm(P)}{\rho(P)}\in[0.763788,\,0.763804],\qquad
+1\ \le\ \frac{S(P)}{\gm(P)}\ <\ 1.00002 .
+\]
+So $M(P)=\gm(P)$, the polygon lies in the range
+$\gm\le\frac2{\sqrt5}\rho$ that Theorem~\ref{c:M}\textup{(1)} does not
+cover (it has a marginal pair, so Theorem~\ref{c:M}\textup{(5)} does not
+apply to it either; Proposition~\ref{lim:pos}\textup{(4)}), the
+conjecture holds for it, and the constant $1$ in front of $\gm$ in
+Conjecture~\ref{conj:mid} cannot be raised above $1.00002$.
+\item There are simple polygons with
+$\frac2{\sqrt5}\rho<\gm<\sqrt2\,\rho$, the range in which
+$S\ge\gm$ is proved (Theorem~\ref{c:M}), and with $S/\gm$ close to $1$:
+\begin{center}\small
+\begin{tabular}{lrrll}
+\toprule
+polygon & sides & squares & $\gm/\rho\in$ & $S/\gm\in$\\
+\midrule
+$51$-gon & 51 & 1 & $[1.086339,\,1.086460]$ & $[1.000448,\,1.000549]$\\
+$47$-gon & 47 & 11 & $[0.912292,\,0.912394]$ & $[1.000644,\,1.000745]$\\
+$48$-gon & 48 & 1 & $[1.049497,\,1.049613]$ & $[1.001617,\,1.001718]$\\
+$43$-gon & 43 & 9 & $[0.902532,\,0.903445]$ & $[1.001008,\,1.002011]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:constant} (program \file{gapx}, result file
+\file{results/gap/descent_41_fine.txt}), $S=13587.1157\ldots$,
+$\gE\ge13586.9798$ and $\rho\in[17788.755,\,17788.934]$. The program
+\file{gapmid} certifies $\gm\le13587.115735137$, with an explicit
+midpoint-admissible pair, and that this number is at most $S$ (result file
+\file{results/verify/gapmid_gon41.txt}; its own lower bound,
+$\gm\ge13573.52$, is weaker than the next one). By \eqref{mid:geq},
+$\gm\ge \gE\ge13586.9798$. So $1\le S/\gm\le S/\gE<1.00002$, and
+$\gm/\rho$ lies between $13586.9798/17788.934$ and
+$13587.1158/17788.755$.
+
+(2) Program \file{gapmid}, certified enclosures of $\rho$ and $\gm$ and the
+complete list of inscribed squares, with no one-parameter family of
+squares, so that $S$ is exact; the ratios are computed from the printed
+enclosures with outward rounding (Appendix~\ref{sec:comp}). The $43$-gon is
+the end point \file{ratio_best_gap_41_1} of a descent of
+Section~\ref{sec:evidence}; the other three are end points of further
+descents on $S/\gm$ from polygons of that section. The polygons are the files
+\file{results/sharp/sharp_51.poly}, \file{sharp_47.poly},
+\file{sharp_48.poly} and \file{sharp_43.poly}, and the certificates the files
+\file{results/sharp/sharp_*.gapmid.txt} (computed with the option
+\texttt{--eps 1/10000} for the first three).
+\end{proof}
+
+We do not know whether $S=M$ occurs for a polygon with $\gm<\sqrt2\,\rho$.
+The polygons of Proposition~\ref{mid:sharp2} come from descents on $S/\gm$,
+all of which stop at $1$ from above.

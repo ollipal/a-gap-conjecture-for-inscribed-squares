@@ -1,0 +1,287 @@
+% routes_dec2026.tex -- routes tried in December 2026 (input by routes.tex).
+\section{Routes tried in December 2026}\label{sec:dec}
+
+This section records routes tried on 1 to 3 December 2026, after the papers
+of this collection had been split. They concern two statements: the
+conjecture of \cite{pC} in its midpoint form,
+$S\ge\min(\sqrt2\,\rho,\,\gm)$, where $S$ is the side of the
+largest inscribed square, $\rho$ the inradius and $\gm$ the
+midpoint gap; and the existence of inscribed squares near a point at which a
+Jordan curve is not Liouville regular in the sense of Asano and Ike
+\cite{ai-rect,ai-liouville}, the class left open by \cite{nVariation} and
+\cite{pF}. Each entry says what was tried, where it fails, the example or the
+false estimate, and the working note that holds the details (in the private
+directory \file{drafts/} of the working notes; the notes are not part of this
+collection). A statement is called established below only when an
+independent referee report on the note confirms it; otherwise it is marked
+``according to the note, not refereed''. Decimal values quoted from the notes
+are, unless said otherwise, enclosures computed in exact arithmetic by the
+programs named there.
+
+\subsection{The action of Greene and Lobb}\label{dec:floer}
+
+\emph{Tried.} To bound the side of a square through the action of the Floer
+theory of Greene and Lobb \cite{gl-floer,gl-graphs}: a spectral square of
+action near $A/2$ ($A$ the enclosed area) cannot be confined in a small disc,
+hence has a large side. \emph{Why it fails} (according to the note, not
+refereed). The spectral square is not balanced: duality exchanges the two
+homology classes, and for the class used only $A/2\le\ell(\pi/2)<A$ holds
+(for a smooth curve; for a limit of spectral values along approximating
+curves the strict inequality $<A$ is in no source we know and does not follow
+from the published properties, which $\min(R^2\theta,A)$ satisfies);
+for an ellipse $\ell(\pi/2)=2ab\arctan(a/b)$. What is needed is a lower bound
+for $\lambda=A-\ell(\pi/2)$, and no multiple of $A$ bounds it (thin ellipses:
+$\lambda<2\rho^2$); any universal bound $\lambda\ge c\rho^2$ has $c\le\pi/2$,
+so the dichotomy at radius $\rho$ can never give a contradiction. A square
+confined at radius $0.32\rho$ can have action $A/2$ modulo $A$ (a twisted
+corner). Three further rounds reduced the route to two statements, an
+inradius bound for $\lambda$ and a length-free control of where the spectral
+invariant is carried; the second is the local vanishing statement that Asano
+and Ike name in the remark after their Theorem~4.1 \cite{ai-rect}, and a
+proposed localisation by energy separation is false (strips of arbitrarily
+small energy join confined and unconfined squares along a narrow corridor).
+\emph{Established} (checked against Hofer and Zehnder's book and
+\cite{gl-graphs}): a Hamiltonian change of the curve supported in a disc of
+radius $R$ moves the spectral invariants by at most $64\pi R^2$, whatever the
+number of turns inside the disc (the constant $8\pi R^2$ is available). It
+concerns the value, not the carrier, and gives no square. \emph{Files:}
+\file{moonshot-floer.md}, \file{moonshot-floer-G1-G3.md},
+\file{moonshot-floer-conditional.md}, \file{moonshot-floer-localisation.md},
+\file{check-sikorav-proposition-S.md}.
+
+\subsection{Twist maps on a coil}\label{dec:twist}
+
+\emph{Tried.} To treat the squares on a coil as fixed points of an
+area-preserving twist map, so that a Poincar\'e--Birkhoff or Aubry--Mather
+argument forces a square once a window of $N$ turns, across which $r^2$
+drops by a factor $D$, is long enough. \emph{Why it fails.} Squares are not
+periodic points of an annulus map but the points that an area-preserving
+involution (the opposite-corner map) returns to the curve; on a logarithmic
+spiral the scaling symmetry rescales the action, so area preservation forces
+nothing (according to the note, not refereed). \emph{The example}
+(established by the referee): the complete logarithmic spiral
+$r=e^{-\kappa\theta}$ with $\kappa\ge1$ has no inscribed square at all,
+while it has windows with $N$ and $D$ as large as one likes; so no condition
+on $N$ and $D$ alone forces a square. (Paper \cite{pL} now proves this, and,
+computer-assisted, the same for $\kappa\ge1/4$ and for steep symmetric
+double coils: the section on logarithmic spirals there.) What survives, also confirmed by the
+referee: the squares of an arc are the critical points of an explicit
+function of the four corner parameters, and a slow change of pitch across a
+certified resonance of the logarithmic spirals carries a square (with
+non-explicit constants). \emph{Files:} \file{moonshot-twist-maps.md},
+\file{referee-action-levels-twist.md}.
+
+\subsection{Squares across two scales of a coil}\label{dec:twoscale}
+
+\emph{Tried.} To force a square in a coil from many turns at two different
+scales, with corners on both. \emph{Why it fails} (according to the note, not
+refereed). Squares with corners on two concentric circles of ratio $q<1$
+exist if and only if $q\ge\sqrt2-1$, and then only with two adjacent corners
+on each circle; this survives thickening, so fine logarithmic pieces at
+scales whose consecutive ratios are below $\sqrt2-1$ form a square-free set,
+however many turns they have. In a coil made of such pieces every square has
+a corner on a transition arc: if squares are forced, it is by the way the
+scales are joined. Certified computations show that a single moderate kink
+between two logarithmic pieces of two turns each (pitch ratios $1.1$ and
+$1.3$) carries no square. Positive by-product: one and a half turns of a
+logarithmic spiral of pitch at most $1/100$ together with an arc that
+arrives steeply at its outer end contain a square. \emph{File:}
+\file{moonshot-two-scale-coils.md}.
+
+\subsection{A core lemma: cut off the pockets, then transfer}\label{dec:core}
+
+\emph{Tried.} To cut off, by chords shorter than $\gm$, every
+pocket that is bad for the joint criterion of \cite{pG}, prove the bound for
+the remaining core, and transfer the square back. \emph{Why it fails}
+(according to the note, not refereed). The core is not canonical (on the
+$42$-gon \file{horn_m4_G2_T5} a door and a notch, both shorter than
+$\gm$, have interlaced cut-off arcs), but the first two steps
+work better than the box theorem of \cite{pG}: an iterated core is good for
+$101$ of the $115$ residual polygons of the census, $48$ of them not covered
+by boxes. The transfer fails: the square of the core may have a corner on a
+door. Exact examples: an obtuse triangle with a room behind a short door at
+a corner of its only square; and the $39$-gon
+\file{rec_push_fwd_s3_round6}, whose core is a $27$-gon with exactly one
+inscribed square, of side $883.87$, with a corner on an inserted chord,
+while the polygon's own largest square, of side $878.83$, is a different
+one. The conjecture is reduced, for $\gm\le\frac23\rho$, to two
+open statements, a good core and a transfer. \emph{File:}
+\file{moonshot-core-lemma.md}.
+
+\subsection{Transfer by continuation through one door}\label{dec:transfer}
+
+\emph{Tried.} To follow the square of the core with a corner on a door,
+three corners fixed on the common part and the fourth moving, as the chord
+is pushed out into the pocket. \emph{Why it fails} (according to the note,
+not refereed). The family can lose the square in three ways, each with an
+exact example: two door squares meet and annihilate; the family ends inside
+the pocket region when a fixed corner reaches an end of the door (hexagon
+\file{pent3}: a door square of side $5.0137$ ends at side $0.4853$); and the
+side has no lower bound along the family. Every bound in terms of the side
+$s$ of the core's square is false: $S(J)\ge s-C\delta$ ($\delta$ the door
+length) fails for every $C$ (an obtuse triangle with a channel behind a door
+of length $10^{-6}$ loses $26732\,\delta$), and $S(J)\ge c\,s$ fails for
+$c\ge0.0232$ on the census $29$-gon \file{srho_best_H300_3}, where the core's
+square of side $74.9\,\tau$ shrinks along a slit to the polygon's largest
+square, of side $1.73\,\tau$. What holds is a parity law for door squares,
+now proved in refereed form as the transfer law of \cite{pD} (the section on
+squares through a door), and bounds with constants of the individual door
+square. The transfer itself
+remains open; in the census no excursion falls below $1.011\,\tau$.
+\emph{File:} \file{moonshot-transfer-continuation.md}.
+
+\subsection{The midpoint threshold \texorpdfstring{$1/\sqrt2$}{1/sqrt2}}\label{dec:midpoint}
+
+\emph{Tried.} To lower the threshold $\frac2{\sqrt5}\rho$ of the midpoint
+theorem of \cite{pB} to $\rho/\sqrt2$, the threshold of the endpoint
+theorem, by regions that combine the midpoint disc with the end discs, or by
+a radius that depends on the chord. \emph{Why it fails} (according to the
+note, not refereed). The constants enter the region theorem only through the
+exclusion of special trapezoids. In the window
+$\sigma/\sqrt2\le b<\frac2{\sqrt5}\sigma$ a trapezoid with short base $b$ can
+sit on the level set of the midpoint radius $\sigma$, and then Ptolemy's
+inequality puts its arc outside both end discs: the endpoint ingredient does
+not exclude it. Every hybrid either inherits the endpoint hypothesis or
+keeps the midpoint threshold. The obstruction is a room (door $b$ in the
+window, three walls longer than $b$); the exact polygons $P_X$, $P_{XS}$,
+$P_Z$ realise it, $P_{XS}$ with midpoint gap about $0.716\rho$ and such a room on every
+relevant level. What survives: only rooms block, so the bound
+$S\ge\min(\sqrt2\rho,\gm)$ holds when no ``blocking marginal
+pair'' exists, which covers the near-extremal $41$-gon of \cite{pC}.
+\emph{File:} \file{midpoint-threshold-attempt.md}.
+
+\subsection{Where an induction on scale breaks}\label{dec:ladders}
+
+\emph{Tried.} To close a room behind a door of length $d<\gm$
+by its chord, apply the size bound to the smaller curve, and transfer the
+square back. \emph{Established} (referee report): in a counterexample with
+$S<\tau\le \gm$, $\tau<\frac2{\sqrt5}\rho$ and
+$S<\rho/\sqrt2$, a fat room behind a door narrower than $\tau$ can be
+widened continuously up to a door of length nearly $\gm$, every
+rung inside the $\rho$-disc about the middle of its door. The induction
+fails twice, both established. First, the closed-up room may have its only
+squares on the door: an obtuse triangle has exactly one inscribed square, and
+a short door round one of its corners gives a room whose closure has no
+square that is a square of the curve. Second, the closed-up room may be a
+bent corridor of width $\varepsilon\ll\tau$, which is fat at scale $\tau$
+but has squares only of size about $\varepsilon$, so one step loses every
+constant. Also established: on the $42$-gon \file{horn_m4_G2_T5} every form
+of the box theorem that tests its boundary against the fat set gives at most
+$35.56$, less than $0.62\,\gm$, although the polygon satisfies
+the conjecture. \emph{Files:} \file{moonshot-ladders-size.md},
+\file{referee-moonshot-ladders-size.md}.
+
+\subsection{Our size theorems at a coil}\label{dec:coilsize}
+
+\emph{Tried.} To obtain squares near a non-regular point from the size
+theorems of \cite{pB,pG} applied to regular approximations, or to the curve
+itself. \emph{Why it fails} (established, referee report). A coil is a neck
+at every scale below its own diameter. For the double spiral
+$r=\theta^{-1/2}$ closed up through its centre, every scale $c$ below the
+inradius has a pair at distance less than $c$ whose two arcs have width at
+least $6c$: the width gap of \cite{pG} is $0$, and no scale is good for the
+joint criterion. The theorems apply only when the rest of the curve supplies
+a good scale above the diameter of the coil, and then they give a large
+square away from the singular point without using non-regularity. That a
+limit through regular surgeries adds nothing is a sketch in the note,
+which the referee accepts as a judgement and not as a theorem. \emph{Files:}
+\file{long-shot-nonregular-arcs-2.md},
+\file{referee-long-shot-nonregular-arcs-2.md}.
+
+\subsection{Coils as counterexamples to the size conjecture}\label{dec:coilcex}
+
+\emph{Tried.} To make $S$ small relative to $\min(\sqrt2\rho,\gm)$
+by coiling a corridor of fixed width $w$ (logarithmic, Archimedean and
+$\theta^{-1/2}$ spirals, double spirals, rooms behind coils; $191$ polygons
+with rational vertices, simplicity decided exactly). \emph{Why it fails.} The
+ratio $F=S/\min(\sqrt2\rho,\gm)$ of the conjecture, certified
+(exact list of squares, proved enclosures of $\rho$ and $\gm$,
+validated program, not refereed), is at least $5.79$ on the coils certified
+as built, the two best of each family in a floating-point scan (least values: Archimedean $5.7990$, logarithmic $7.8647$, room
+behind a coil $9.4771$, $\theta^{-1/2}$ $17.890$, double $24.398$). The
+largest square has its corners on different turns and is $4$ to $25$ times
+the width: coiling makes $S$ large. A descent lowered $F$ to $2.1657$ only by
+widening the corridor into a blob, so that the result is no longer a coil.
+Below $\sqrt2$ only the straight controls come near, where $F\to\sqrt2$ is
+the trivial value of a long corridor. \emph{File:}
+\file{code/results/coil/summary.txt} (program \file{coilattack}).
+
+\subsection{Forcing squares at a general non-regular point}\label{dec:forcing}
+
+\emph{Tried.} To show that every Jordan arc that is not Liouville regular
+has inscribed squares near its singular point, in three steps: find stacks
+of strands in the arc, prove a window criterion for strands, force a window.
+\emph{Status} (according to the notes, not refereed). The first two steps
+work: a non-regular arc of zero area itself winds about points near the
+singular point, by unbounded amounts at small scales; combs have bounded
+winding and are regular; and a window criterion for three strands needs no
+smoothness or monotonicity, and holds without polar graphs or turn numbers
+about any centre. The third step fails as designed: a stack of co-oriented
+strands with constant gap ratios (a piece of a fine logarithmic spiral) has
+no square for any number of strands, and in general the divergence is spread
+over infinitely many finite coils (``knots'') with different centres, so no
+single coil yields a window. The question is reduced to a compact,
+scale-free knot problem: if there are square-free $C^1$ arcs that are a
+segment outside the unit disc and have arbitrarily large unsigned winding
+area inside, then some non-regular arc has no square near its singular
+point; conversely a positive answer bounds that area. Polar graphs with small
+ripple are covered. \emph{Outcome.} The candidate counterexample, ``beads on a string'' (an
+arc along a segment winding super-lacunary double coils round circles
+centred on it), stands: it is the arc of \cite{pH}, which has no inscribed
+square near its singular point. It is a local statement only: the arc closed
+along its axis has a square, given the theorem of Asano and Ike
+\cite{ai-rect} (\cite[the remark on closing the arc]{pH}).
+What the results of the collection together say about a possible
+counterexample is collected in \cite{pJ}.
+\emph{Files:} \file{moonshot-arch-stacks.md}, \file{long-shot-wild-coils.md}.
+
+\subsection{The one-singular-point programme}\label{dec:onepoint}
+
+\emph{Tried.} To prove that a Jordan curve that is rectifiable off one point
+inscribes a square, by an area criterion corrected by the oscillation of the
+swept area; by the value pinned by the invariant of Asano and Ike; by hung
+squares on arcs that close off the point (plugs); by playing plugs against
+each other; and by following the fourth corners of rectangles with three
+corners on the curve. \emph{What holds} (refereed): the oscillation criteria
+and the pinned value (\cite[the theorem on pinned hung rectangles]{pI}, given
+Asano--Ike), and, at discs where the curve sweeps little area, hung rectangles
+with exactly one corner on every plug of small swept area
+(\cite[the theorem on slow discs]{pI}). \emph{Why it stops.} The pinned value
+is compatible with every branch of the fourth-corner locus and obstructs
+none; what is missing is a sign statement, an inequality between the pitches
+of the coil at four places along a branch of $\theta$-rectangles, which
+appears provable for convex pitch laws, where existence is already known
+\cite{pF}, and is open for pitch laws without such a sign and for coils that
+are not radially monotone. It is a statement about rectangles, of the nature
+of thin rectangles and non-monotone coils in \cite{pF}; squares themselves
+are not open there for oscillating pitch with monotone radius: a monotone
+spiral with divergent area integral has squares near its centre for every
+pitch law (\cite[Theorem~M]{pF}, which has no hypothesis on the pitch); arms that
+reverse are treated, for thin and gentle hairpin pairs, in the section on
+hairpins of \cite{pF}. The logarithmic
+double spiral is exactly resonant (the pitch terms cancel), so radial
+monotonicity, a branch and the value alone cannot suffice (a claim of the
+referee report, not checked independently). Curves whose bad points form a
+closed nowhere dense set, not only one point, are treated in the section on
+closed sets of bad points of \cite{pI}; that material is not repeated here. Valerio's theorem on four curves
+(\href{https://arxiv.org/abs/2610.21076}{arXiv:2610.21076}) was examined;
+according to an unrefereed note, we found no way to use it for planar
+curves. \emph{Files:} \file{plug-problem.md}, \file{referee-plug-problem.md},
+\file{attack-synthesis-2.md}, \file{fourth-corner-locus.md},
+\file{valerio-transfer.md}.
+
+\subsection{Which squares the spectral selection picks on a coil}\label{dec:slope}
+
+\emph{Tried.} To see, by exact computation, whether the square selected by
+the spectral invariants of Greene and Lobb on a polygon with a spiral corridor
+can be a square of the coil, which would tie the spectral value to the coil.
+\emph{Outcome} (according to an unrefereed computation note; the program
+prints its validation). For spiral polygons with $2$, $4$ and $8$ turns and
+three radius laws, in eight of the nine cases no spectral selection passes
+through a square of the coil (exact). One case is undecided: for the slowest
+law with $8$ turns, two coil squares have an action just inside the admissible
+band, and the crossing stage was not run. Selections were counted only for
+$2$ turns, as a lower bound; there the selected square is a square of the
+body. So on these examples the spectral square does not see the coil.
+\emph{Files:} \file{slope-selections-coils.md}; code on the branch
+\file{slope-selections} of a separate worktree, not merged.

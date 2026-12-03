@@ -1,0 +1,263 @@
+\section{Square equations and the variational principle}\label{sp:equations}
+
+\subsection{Polar curves and monotone spirals}
+
+Throughout, $g$ is a positive continuous function on an interval $I$ and
+\[
+Z(u)=\sqrt{g(u)}\,e^{iu}\qquad(u\in I),
+\]
+so that $|Z(u)|^2=g(u)$: the curve $r^2=g(\theta)$ in polar coordinates. If
+$g$ is non-increasing, $Z$ is injective if and only if
+\begin{equation}\label{sp:INJ}
+g(u+2\pi)<g(u)\qquad\text{whenever both are defined}:
+\end{equation}
+$Z(u)=Z(v)$ with $u>v$ forces $u=v+2\pi k$, $k\ge1$, and $g(u)=g(v)$, while
+$g(v+2\pi k)\le g(v+2\pi)<g(v)$; conversely $g(u+2\pi)=g(u)$ gives
+$Z(u+2\pi)=Z(u)$. A strictly decreasing $g$ satisfies \eqref{sp:INJ}; a $g$
+with \eqref{sp:INJ} may be constant on intervals shorter than $2\pi$
+(circular arcs). If $I=[\theta_0,\infty)$, $g$ is non-increasing with
+\eqref{sp:INJ} and $g\to0$, then $Z$ together with the point $0$ is a
+Jordan arc (after an increasing reparametrisation of $[\theta_0,\infty]$ by a
+compact interval), the \emph{monotone spiral} of $g$, with \emph{centre} $0$.
+It has \emph{squares near its centre} if for every $\Theta$ there are four
+parameters $\ge\Theta$ whose points are the corners of a square. Where $g$ is
+$C^1$ we write $\varpi=-g'$ and call $\kappa=\varpi/(2g)=-r'/r$ the
+\emph{pitch}; the logarithmic spiral $g=e^{-2\kappa\theta}$ has constant
+pitch $\kappa$.
+
+For $g$ of class $C^1$, strictly decreasing and tending to $0$, the monotone
+spiral of $g$ is Liouville regular if and only if
+$\int_{\theta_0}^\infty g\,d\theta<\infty$
+\cite[the proposition on monotone spirals]{nVariation}.
+
+\subsection{Two forms of the square equations}
+
+The square with diagonal $z_0z_2$ has the other two corners $c\pm ih$, where
+$c=(z_0+z_2)/2$ and $h=(z_0-z_2)/2$. We label squares counter-clockwise,
+$z_k=c+i^kh$ ($k=0,1,2,3$, $h\ne0$).
+
+\begin{lemma}[form I]\label{sp:formI}
+Let $m,\eta$ be real with $|\eta|<\pi/2$, let $j_1,j_3$ be integers, and put
+\[
+u_0=m+\tfrac{\pi+\eta}2,\quad u_2=m-\tfrac{\pi+\eta}2,\quad r_i=\sqrt{g(u_i)},\quad
+\Sigma=\tfrac{r_0+r_2}2,\quad\delta=\tfrac{r_2-r_0}2,
+\]
+$s_\eta=\sin\frac\eta2$, $c_\eta=\cos\frac\eta2$ (so $c_\eta>|s_\eta|$),
+\[
+\omega_1=\arctan\frac{\delta(c_\eta-s_\eta)}{\Sigma(c_\eta+s_\eta)},\qquad
+\omega_3=\arctan\frac{\delta(c_\eta+s_\eta)}{\Sigma(c_\eta-s_\eta)},
+\]
+$\psi_1=m+\pi+2\pi j_1+\omega_1$ and $\psi_3=m+2\pi j_3-\omega_3$, all
+parameters in $I$. If
+\begin{align*}
+&(\mathrm S)\qquad g(u_0)+g(u_2)=g(\psi_1)+g(\psi_3),\\
+&(\mathrm D)\qquad 2r_0r_2\sin\eta=g(\psi_1)-g(\psi_3),
+\end{align*}
+then $Z(u_0),Z(\psi_1),Z(u_2),Z(\psi_3)$ are, in this order, the corners
+$c+i^kh$ of a square with $|h|>0$. Conversely, if these four points are the
+corners of a square in this order, then (S) and (D) hold.
+\end{lemma}
+
+\begin{proof}
+Rotate by $e^{-im}$. Then $Z(u_0)$ becomes $z_0=r_0e^{i(\pi+\eta)/2}=
+r_0(-s_\eta+ic_\eta)$ and $Z(u_2)$ becomes $z_2=r_2(-s_\eta-ic_\eta)$. So
+$c=-\Sigma s_\eta-i\delta c_\eta$, $h=\delta s_\eta+i\Sigma c_\eta$,
+$ih=-\Sigma c_\eta+i\delta s_\eta$, and
+\[
+c+ih=-\Sigma(c_\eta+s_\eta)-i\delta(c_\eta-s_\eta),\qquad
+c-ih=\Sigma(c_\eta-s_\eta)-i\delta(c_\eta+s_\eta).
+\]
+Since $c_\eta\pm s_\eta>0$ and $|\delta|<\Sigma$, the argument of $c+ih$ is
+$\pi+\omega_1$ and that of $c-ih$ is $-\omega_3$, modulo $2\pi$. From
+$(c_\eta\pm s_\eta)^2=1\pm\sin\eta$,
+\[
+|c+ih|^2=\Sigma^2(1+\sin\eta)+\delta^2(1-\sin\eta),\qquad
+|c-ih|^2=\Sigma^2(1-\sin\eta)+\delta^2(1+\sin\eta);
+\]
+their sum is $2(\Sigma^2+\delta^2)=r_0^2+r_2^2$ and their difference is
+$2(\Sigma^2-\delta^2)\sin\eta=2r_0r_2\sin\eta$. The point $Z(\psi_1)$, rotated,
+has argument $\pi+\omega_1$, so it equals $c+ih$ if and only if
+$g(\psi_1)=|c+ih|^2$; likewise $Z(\psi_3)$ equals $c-ih$ if and only if
+$g(\psi_3)=|c-ih|^2$. These two equations are equivalent to their sum (S) and
+difference (D). Finally $|h|^2=\delta^2s_\eta^2+\Sigma^2c_\eta^2>0$.
+\end{proof}
+
+(S) is the British flag identity $|z_0|^2+|z_2|^2=|z_1|^2+|z_3|^2$ of a
+rectangle. Form~I describes squares whose centre is close to the origin
+compared with their size. Form~II describes squares with one diagonal nearly
+along one turn.
+
+\begin{lemma}[form II]\label{sp:formII}
+Let $g$ be strictly decreasing, $m$ real, $0<\varphi\le\pi/4$, $a,b\ge1$
+integers, $u_0=m+\varphi$, $u_2=m-\varphi$, $r_i,\Sigma,\delta$ as in
+Lemma~\ref{sp:formI} (now $\delta>0$), $X=\sin2\varphi$,
+$\vartheta=\tan\varphi$,
+\[
+\alpha_{\rm out}=\arctan\frac{\delta(1-\vartheta)}{\Sigma(1+\vartheta)}\in[0,\tfrac\pi4),\qquad
+\alpha_{\rm in}=\arctan\frac{\delta(1+\vartheta)}{\Sigma(1-\vartheta)}\in(0,\tfrac\pi2]
+\]
+($\alpha_{\rm in}=\pi/2$ if $\varphi=\pi/4$), $\psi_{\rm
+out}=m+\alpha_{\rm out}-2\pi a$, $\psi_{\rm in}=m-\alpha_{\rm in}+2\pi b$, all
+in $I$. If
+\[
+g(\psi_{\rm out})=\Sigma^2(1+X)+\delta^2(1-X)\quad\text{and}\quad
+g(\psi_{\rm in})=\Sigma^2(1-X)+\delta^2(1+X),
+\]
+then $Z(u_0),Z(\psi_{\rm in}),Z(u_2),Z(\psi_{\rm out})$ are, in this order,
+the corners of a square, and $\psi_{\rm out}<u_2<u_0<\psi_{\rm in}$.
+\end{lemma}
+
+\begin{proof}
+Rotated by $e^{-im}$: $z_0=r_0e^{i\varphi}$, $z_2=r_2e^{-i\varphi}$,
+$c=\Sigma\cos\varphi-i\delta\sin\varphi$,
+$h=-\delta\cos\varphi+i\Sigma\sin\varphi$, so
+\[
+c+ih=\Sigma(\cos\varphi-\sin\varphi)-i\delta(\cos\varphi+\sin\varphi),\qquad
+c-ih=\Sigma(\cos\varphi+\sin\varphi)+i\delta(\cos\varphi-\sin\varphi).
+\]
+$c-ih$ has positive real part and argument $\alpha_{\rm out}$; $c+ih$ has
+non-negative real part, negative imaginary part and argument
+$-\alpha_{\rm in}$. Since $(\cos\varphi\mp\sin\varphi)^2=1\mp X$, the squared
+moduli are $|c+ih|^2=\Sigma^2(1-X)+\delta^2(1+X)$ and
+$|c-ih|^2=\Sigma^2(1+X)+\delta^2(1-X)$. The point of parameter $\psi_{\rm
+out}$ has argument $m+\alpha_{\rm out}$ modulo $2\pi$, so it equals
+$e^{im}(c-ih)$ if and only if its squared modulus is $|c-ih|^2$; likewise for
+$\psi_{\rm in}$ and $c+ih$. The four points are $c+i^kh$, rotated back, with
+$h\ne0$. Order: $\psi_{\rm out}\le m+\pi/4-2\pi<m-\varphi$ and
+$\psi_{\rm in}\ge m-\pi/2+2\pi>m+\varphi$.
+\end{proof}
+
+\subsection{The variational principle}
+
+For a $C^1$ curve $z:I\to\mathbb C$ let $f(u)=\frac12\int^u[z,z']\,du$ be the
+area swept about the origin, with any fixed lower limit; for a polar curve
+$Z=\sqrt g\,e^{iu}$, $f=\frac12\int g$. For $u=(u_0,u_1,u_2,u_3)\in I^4$ and
+$z_k=z(u_k)$ put
+\[
+\mathcal F(u)=f(u_1)+f(u_3)-f(u_0)-f(u_2)-\tfrac12\big([z_0,z_1]+[z_2,z_3]\big)
++\tfrac18|z_0+z_1-z_2-z_3|^2 .
+\]
+
+\begin{proposition}[variational principle]\label{sp:V}
+Let $z:I\to\mathbb C$ be a $C^1$ immersion, and write
+$m_a=\frac{z_0+z_2}2$, $d_a=\frac{z_0-z_2}2$, $m_b=\frac{z_1+z_3}2$,
+$d_b=\frac{z_1-z_3}2$.
+\begin{enumerate}
+\item For every variation (primes),
+$d\mathcal F=[m_b-m_a,\,m_a'+m_b']+[(1-i)(d_b-id_a),\,d_a'+d_b']$.
+\item Every square $z_k=c+i^kh$ with $z_k=z(u_k)$ is a critical point of
+$\mathcal F$, with critical value $f(u_1)-f(u_0)+f(u_3)-f(u_2)$.
+\item At a critical point at which $z'(u_0),z'(u_1)$ are not parallel and
+$z'(u_2),z'(u_3)$ are not parallel, $z_0+z_2=z_1+z_3$ and
+$z_1-z_3=i(z_0-z_2)$. If $z$ is injective, these four points are the corners
+$c+i^kh$ of a square with $h\ne0$.
+\end{enumerate}
+The critical points of $\mathcal F$ given by squares are the
+counter-clockwise labellings: each square gives four critical points (its
+cyclic relabellings), with values $U,-U,U,-U$ in the notation of
+Lemma~\ref{sp:U1}; a clockwise labelling is in general not critical. The
+diagonal $u_0=u_1=u_2=u_3$ consists of critical points with value $0$ (the
+degenerate squares); there the tangents of (3) are parallel.
+\end{proposition}
+
+\begin{proof}
+(1) We have $df(u)=\frac12[z,z']$. With $z_1=m_b+d_b$, $z_3=m_b-d_b$,
+$\frac12([z_1,z_1']+[z_3,z_3'])=[m_b,m_b']+[d_b,d_b']$, and likewise for
+$z_0,z_2$. Further $\frac12([z_0,z_1]+[z_2,z_3])=[m_a,m_b]+[d_a,d_b]$ and
+$\frac18|z_0+z_1-z_2-z_3|^2=\frac12|d_a+d_b|^2$. Using $[x,y]=-[y,x]$, the
+terms with $m$ give
+$[m_b,m_b']-[m_a,m_a']-[m_a',m_b]-[m_a,m_b']=[m_b-m_a,m_a'+m_b']$; the same
+computation gives $[d_b-d_a,d_a'+d_b']$ for the terms with $d$ coming from $f$
+and from $[d_a,d_b]$, and $d\frac12|d_a+d_b|^2=\Real(\overline{(d_a+d_b)}(d_a'+d_b'))
+=[-i(d_a+d_b),d_a'+d_b']$. Since $d_b-d_a-i(d_a+d_b)=(1-i)(d_b-id_a)$, (1)
+follows.
+
+(2) At a square $m_b=m_a=c$ and $d_b=ih=id_a$, so both brackets in (1)
+vanish. At the square $[m_a,m_b]=0$, $[d_a,d_b]=[h,ih]=|h|^2$ and
+$\frac12|d_a+d_b|^2=\frac12|h+ih|^2=|h|^2$, so the correction terms of
+$\mathcal F$ cancel.
+
+(3) $m_a'+m_b'=\frac12\big((z_0'+z_1')+(z_2'+z_3')\big)$ and
+$d_a'+d_b'=\frac12\big((z_0'+z_1')-(z_2'+z_3')\big)$, where $z_0'+z_1'$
+ranges over $\mathbb Rz'(u_0)+\mathbb Rz'(u_1)=\mathbb C$ and $z_2'+z_3'$ over
+$\mathbb C$, independently. The pairing
+$((v_1,v_2),(w_1,w_2))\mapsto[v_1,w_1]+[v_2,w_2]$ on $\mathbb C^2$ is
+non-degenerate, so $m_b=m_a$ and $d_b=id_a$. If $d_a=0$ then all four points
+coincide; for injective $z$ this means $u_0=u_1$, so the tangents at $u_0$
+and $u_1$ are equal, which is excluded.
+
+The remaining sentences: a cyclic relabelling of a counter-clockwise square
+is counter-clockwise, and its value follows from Lemma~\ref{sp:U1}(3) below;
+for a clockwise labelling $d_b=-id_a$, which does not satisfy $d_b=id_a$
+unless $d_a=0$; on the diagonal $m_a=m_b$ and $d_a=d_b=0$.
+\end{proof}
+
+On a polar curve the same principle takes a two-variable form. Let $g$ be
+$C^1$, $G'=g$, and use the notation of Lemma~\ref{sp:formI}, with
+$p_1=c+ih$ and $p_3=c-ih$ the other two corners of the square on the
+diagonal $Z(u_0)Z(u_2)$ (so that $\psi_1,\psi_3$ are continuous lifts of
+their arguments). Put
+\[
+\Bt(m,\eta)=G(u_0)+G(u_2)-G(\psi_1)-G(\psi_3),\qquad
+E_1=|p_1|^2-g(\psi_1),\quad E_3=|p_3|^2-g(\psi_3).
+\]
+
+\begin{proposition}\label{sp:B}
+On the open set of $(m,\eta)$ with $|\eta|<\pi/2$ and all four parameters in
+$I$, $\Bt$ is $C^1$ and
+\[
+d\Bt=E_1\,d\psi_1+E_3\,d\psi_3 .
+\]
+Moreover $E_1+E_3=g(u_0)+g(u_2)-g(\psi_1)-g(\psi_3)$ and
+$E_1-E_3=2r_0r_2\sin\eta-g(\psi_1)+g(\psi_3)$, the two sides of (S) and (D).
+So the squares of Lemma~\ref{sp:formI} are critical points of $\Bt$, and a
+critical point at which $d\psi_1,d\psi_3$ are linearly independent is such a
+square.
+\end{proposition}
+
+\begin{proof}
+With $c=(z_0+z_2)/2$ and $h=(z_0-z_2)/2$,
+$\bar p_1dp_1+\bar p_3dp_3=2\bar c\,dc+2\bar h\,dh=\bar z_0dz_0+\bar z_2dz_2$
+(the cross terms cancel). For a $C^1$ non-vanishing $w$ with a $C^1$ lift
+$\theta$ of its argument, $\Imag(\bar w\,dw)=|w|^2d\theta$; here $p_1,p_3\ne0$
+by the moduli computed in Lemma~\ref{sp:formI}, and $\arg Z(u)=u$. So
+$g(u_0)du_0+g(u_2)du_2=|p_1|^2d\psi_1+|p_3|^2d\psi_3$, and $d\Bt$ is this
+minus $g(\psi_1)d\psi_1+g(\psi_3)d\psi_3$. The sum and difference of $E_1,E_3$
+were computed in the proof of Lemma~\ref{sp:formI}.
+\end{proof}
+
+At a square, $\Bt=-2U$, where $U$ is the action (Lemma~\ref{sp:U1}) of the
+square labelled $Z(u_0)$, $Z(\psi_1)$, $Z(u_2)$, $Z(\psi_3)$.
+
+\subsection{The local action}
+
+Let $\Gamma:I\to\mathbb R^2=\mathbb C$ be a $C^1$ embedding of an interval,
+$t_0,\dots,t_3\in I$, and $P_k=\Gamma(t_k)$ the corners of a parallelogram in
+cyclic order ($P_1-P_0=P_2-P_3$). For a point $o$ let
+$S(o;a\to b)=\frac12\int_a^b[\Gamma-o,\Gamma']\,dt$ be the signed area swept
+about $o$ ($a>b$ allowed), and define the \emph{local action}
+\[
+U=S(o;t_0\to t_1)+S(o;t_2\to t_3).
+\]
+
+\begin{lemma}\label{sp:U1}
+\begin{enumerate}
+\item $U$ does not depend on $o$.
+\item With $F(t)=S(o;t_*\to t)$ for any fixed $o,t_*$:
+$U=[F(t_1)+F(t_3)]-[F(t_0)+F(t_2)]$.
+\item The cyclic relabellings starting at $P_1$ or at $P_3$ give $-U$, the one
+starting at $P_2$ gives $U$, and reversing the cyclic order does not change
+these values.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$S(o';a\to b)=S(o;a\to b)-\frac12[o'-o,\Gamma(b)-\Gamma(a)]$, and the two
+corrections add up to $-\frac12[o'-o,P_1-P_0+P_3-P_2]=0$. (2) is additivity of
+the integral, and (3) follows from (2).
+\end{proof}
+
+So a square on an arc has exactly two local actions, $U$ and $-U$. On a polar
+arc $r^2=g(\theta)$, with $o$ the pole, $S(o;a\to b)=\frac12\int_a^bg$. By
+Proposition~\ref{sp:V}(2) the local action of a counter-clockwise square is the
+critical value of $\mathcal F$.

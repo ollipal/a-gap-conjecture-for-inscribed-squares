@@ -1,0 +1,85 @@
+% Paper C: A gap conjecture for inscribed squares (midpoint form).
+\documentclass[11pt,a4paper]{article}
+% References to the numbers of papers B (trapezoids.tex), D (parity.tex) and G
+% (scales.tex) are taken from their .aux files: \extB{label} prints the number of
+% the label in paper B, \extD{label} that in paper D, \extG{label} that in paper G.
+% The files ../build/trapezoids.aux, ../build/parity.aux and ../build/scales.aux are
+% written by papers/build.sh (tectonic --keep-intermediates), which builds B, G, D, C
+% twice so that the numbers converge.
+% xr-hyper must be loaded before hyperref (in the preamble).
+\usepackage{xr-hyper}
+\input{../common/preamble}
+% midpoint reach and midpoint gap (Definition def:mid)
+\newcommand{\reachm}{\operatorname{reach_m}}
+% (after the macros above: the titles stored in the .aux file of paper B use them)
+\providecommand{\mrad}{\operatorname{mr}}
+\externaldocument[B-]{../build/trapezoids}
+\newcommand{\extB}[1]{\ref*{B-#1}}
+\externaldocument[D-]{../build/parity}
+\newcommand{\extD}[1]{\ref*{D-#1}}
+\externaldocument[G-]{../build/scales}
+\newcommand{\extG}[1]{\ref*{G-#1}}
+% a figure that is included if its file exists (the figures are prepared separately)
+\newcommand{\figorbox}[2][0.7\textwidth]{\IfFileExists{#2}{\includegraphics[width=#1]{#2}}%
+{\fbox{\parbox{#1}{\centering\vspace{1.6cm}figure \texttt{#2}: in preparation\vspace{1.6cm}}}}}
+\hypersetup{pdftitle={A gap conjecture for inscribed squares},pdfauthor={Olli Paloviita}}
+\title{A gap conjecture for inscribed squares}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24784965}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\rho$ be the inradius of a Jordan curve, the radius of the largest disc
+inside it. The
+midpoint gap $\gm$ is the length of the shortest chord neither of whose arcs
+stays within distance $\rho$ of the chord's midpoint; it is small when the
+curve has a narrow neck. We conjecture that every simple polygon has an
+inscribed square of side at least the smaller of $\sqrt2\,\rho$ and $\gm$:
+$S\ge\min(\sqrt2\,\rho,\ \gm)$, where $S$ is the side of the largest
+inscribed square. If even the weak
+form $S\ge c\,\gm$, for some constant $c>0$, holds for polygons, then every
+Jordan curve has an inscribed square, of side at least $c\,\gm$. The
+bound cannot be improved: the circle has $S=\sqrt2\,\rho$, and there is
+a polygon with $\gm<\sqrt2\,\rho$ and $S<1.00002\,\gm$. No bound in terms of
+$\rho$ alone is possible: there are polygons containing arbitrarily large
+discs whose inscribed squares all stay below one fixed size.
+
+We prove the conjecture for convex curves, for centrally symmetric curves,
+for curves with $\gm>\frac2{\sqrt5}\rho$, and for curves in which every two
+points closer than $\gm$ are joined by an arc that is confined in one of
+three explicit ways (a condition that may be relaxed for parts of the curve
+behind a door). We also prove it for the two families of polygons that
+defeat every bound in terms of $\rho$: there the inradius grows without limit
+while the largest square stays bounded, and the midpoint gap, which registers
+the narrow necks of these polygons, stays below the side of that square. The
+conjecture remains open for curves in which a wide room
+lies behind a narrower door at every scale between $\gm$ and
+$\frac2{\sqrt5}\rho$. We show that a counterexample with
+$S<\rho/\sqrt2$ must contain a continuous family of such rooms, growing from
+one behind a door narrower than any prescribed width above $S$ up to the size of $\gm$, and we
+give examples on which each of our methods fails although the conjecture
+holds. Exact computations confirm the conjecture on every grid curve of at
+most $15$ cells and on several thousand polygons. What is new in these
+results is the lower bound for the side length
+of the square; whether it gives a square on a curve where none was known is
+not settled. The proofs use two companion papers, on the position and size of inscribed
+squares and on confined arcs.
+\end{abstract}
+\clearpage
+{\footnotesize\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\input{gap_c1_intro}
+\input{gap_c2_midgap}
+\input{gap_c3_proved}
+\input{gap_c4_cutoff}
+\input{gap_c5_evidence}
+\input{gap_c6_open}
+\clearpage
+\appendix
+\input{gap_c7_earlier}
+\input{gap_cB_earlier}
+\input{gap_cA_hubs}
+\input{gap_c8_comp}
+\def\thisdoc{pC}
+\input{../common/refs}
+\end{document}

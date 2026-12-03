@@ -1,0 +1,543 @@
+% gap_winding.tex -- \input from gap.tex after gap_nobottle.tex.
+% A winding number of a pair of points; arcs from small markings; the point law.
+
+\subsection{A winding number, and the arcs from small squares}\label{sec:wind}
+
+Problem~\ref{nb:K} (Section~\ref{sec:loops}) asks for a loop above the first exit. This subsection replaces the loop by the
+finitely many arcs of special trapezoids that start at certain marked
+squares, describes exactly when a polygon has no $\rho$-large square in terms
+of those arcs, and then shows by examples that the arcs do not decide the
+matter. A pair of points of the curve has a winding number about an incentre; it is
+$0$ at the marked squares that prevent a square from being $\rho$-large and
+$1$ where the families of special trapezoids leave every compact set, and it can change
+along a family only where the short base of a special trapezoid passes through
+the incentre. With the structure of the curve of special trapezoids
+(the structure theorem for special trapezoids of \cite{pB}) and the parity of the number of squares
+(the parity theorem for the number of squares of \cite{pK}) this gives a $\rho$-large square under a condition on
+finitely many arcs of that curve (Theorem~\ref{wind:arc},
+Corollary~\ref{wind:Kmin}). That condition is not a law
+(Section~\ref{ctr:sec}): there are polygons in which it fails, one of them
+with an arc of the kind that the open case would require; all of them have
+$\rho$-large squares. What remains open is whether a polygon without a
+$\rho$-large square exists (Problem~\ref{wind:prob}).
+The same winding number, about an arbitrary point, gives a parity law at every
+point of the plane (the point law of \cite{pD}) and a statement without any
+hypothesis for every Jordan curve (the dichotomy at an interior point of \cite{pD}).
+
+The notation is that of the section on a dichotomy at every interior point of \cite{pD}: $P$ is a simple $n$-gon, $n\ge5$,
+satisfying \textup{(Z1)--(Z3)}, $c_0$ an incentre, and pairs, their arcs, chords,
+winding numbers $W_c$, $\rho$-small marked squares and heights are as defined there.
+
+\begin{lemma}[First exit and small markings]\label{wind:zero}
+\begin{enumerate}
+\item If $A(x,y)\subset\cl B(x,\rho)$, then $(x,y)\notin\Delta_{c_0}$ and
+$W_{c_0}(x,y)=0$. This holds for every pair on or below the bridged first exit
+at radius $\rho$, that is, with $y\in I^*(x)$.
+\item If $(Q,i)$ is a $\rho$-small marked square, then $W_{c_0}(Q,i)=0$ and
+$W_{c_0}(Q,j)=1$ for the three other markings $j\ne i$, and none of the four
+pairs is in $\Delta_{c_0}$. In particular a cyclic square has at most one
+$\rho$-small marking.
+\item The number of $\rho$-large cyclic squares of $P$ is $N-|\Sigma|$,
+where $N$ is the number of cyclic squares and $\Sigma$ the set of
+$\rho$-small marked squares.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $x\in P$, $|c_0-x|\ge\rho$: the point $c_0$ is outside the open disc
+$B(x,\rho)$, and if it is on the circle it is an extreme point of the closed
+disc. The chord has length at most $\rho<2\rho$, so the pair is not in
+$\Delta_{c_0}$ by part~(2) of the basic lemma on winding numbers of \cite{pD}; then part~(4) of the basic lemma on winding numbers of \cite{pD}.
+By part~(2) of the lemma on bridges of \cite{pB}, $I^*(x)\subset\cl B(x,\rho)$. (2) The arc $T_i$
+and its chord lie in the open disc $B(p_i,\rho)$, which is convex and does not
+contain $c_0$; so $W_{c_0}(Q,i)=0$. For $j\ne i$ the short arc $G_j$, from
+$p_{j-1}$ to $p_j$, is one of the three arcs between consecutive corners that
+make up $T_i$; it lies in $B(p_i,\rho)$, and so does its chord. By
+part~(5) of the basic lemma on winding numbers of \cite{pD}, $W_{c_0}(Q,j)=1$. A second $\rho$-small marking
+would have $W_{c_0}=0$. (3) follows from (2) and the definition of
+$\rho$-large.
+\end{proof}
+
+The last statement of (2) is the lemma of \cite{pB} that a cyclic square has at most one index $i$ with $T_i\subset B(p_i,r)$ for $r=\rho$ again. The
+order in which the corners of $Q$ are met on its own boundary plays no role;
+only their order along $P$ is used.
+
+\subsubsection*{Arcs from small markings}
+
+By the structure theorem for special trapezoids of \cite{pB} every marked square is the end point of
+exactly one arc of the curve $Z^{\mathrm{conv}}\cup\mathit{Sq}$ of special
+trapezoids of convex type, and the other end of that arc is another marked
+square, or the arc leaves every compact set of cyclic quadruples, with
+$t_4\to0$.
+
+\begin{theorem}[Arcs from small markings]\label{wind:arc}
+Let $P$ be a simple $n$-gon, $n\ge5$, satisfying \textup{(Z1)--(Z3)}, $\rho$
+its inradius and $c_0$ an incentre. Let $(Q,i)$ be a $\rho$-small marked
+square and $K$ the arc of special trapezoids of convex type that ends at it.
+Suppose that no special trapezoid of $K$ has $c_0$ on its short base
+$[x_4,x_1]$. Then $K$ does not leave every compact set; its other end is a marked
+square $(Q',j)$ of a square $Q'\ne Q$; and either $(Q',j)$ is the $\rho$-small
+marking of $Q'$, or $Q'$ is $\rho$-large.
+
+The hypothesis holds if $b<2\rho$ for every special trapezoid of $K$, and also
+if every special trapezoid of $K$ has height less than $2\rho$.
+\end{theorem}
+
+\begin{proof}
+The map that takes a point of $K\cup\{(Q,i)\}$ to its pair is continuous. By
+hypothesis, and by Lemma~\ref{wind:zero}(2) for the end point, the image does
+not meet $\Delta_{c_0}$; it is connected, and $W_{c_0}(Q,i)=0$. So
+$W_{c_0}=0$ on $K$, by part~(1) of the basic lemma on winding numbers of \cite{pD}. If $K$ left every compact set, the
+pairs $(t,u)$ of its special trapezoids would have $u=1-t_4\to1$, and $W_{c_0}=1$
+for $u>1-\eta$ by part~(5) of the basic lemma on winding numbers of \cite{pD}. So the other end of $K$ is a
+marked square $(Q',j)$, and it is different from $(Q,i)$ because an arc has
+two distinct end points. If the side of $(Q',j)$ contains $c_0$, then $Q'$ has
+side at least $2\rho$ and is $\rho$-large (the lemma of \cite{pB} that squares of side at least $r/\sqrt2$ are $r$-large), so $Q'\ne Q$
+and the second alternative holds. Otherwise the pair of $(Q',j)$ is outside
+$\Delta_{c_0}$, and by continuity $W_{c_0}(Q',j)=0$. By
+Lemma~\ref{wind:zero}(2) the other markings of $Q$ have $W_{c_0}=1$, so
+$Q'\ne Q$; and if $Q'$ has a $\rho$-small marking, that is its only marking
+with $W_{c_0}=0$, so it is $(Q',j)$. If $Q'$ has none, it is $\rho$-large.
+
+For the last statement: a chord through $c_0$ has length at least $2\rho$
+(part~(2) of the basic lemma on winding numbers of \cite{pD}); and $b<a=|x_1-x_2|$, which is at most the height
+because $x_2$ lies on the arc from $x_1$ to $x_4$.
+\end{proof}
+
+\begin{corollary}\label{wind:Kmin}
+Let $P$, $\rho$, $c_0$ be as in Theorem~\ref{wind:arc}. If for every
+$\rho$-small marked square the arc of special trapezoids of convex type that
+ends at it contains no special trapezoid with $c_0$ on its short base, then
+$P$ has a $\rho$-large inscribed square with corners in cyclic order. It is
+non-local, and $S(P)\ge \gE(P)$.
+\end{corollary}
+
+\begin{proof}
+Suppose $P$ has no $\rho$-large square. Then every cyclic square has a
+$\rho$-small marking, and exactly one (Lemma~\ref{wind:zero}(2)); so there
+are $N$ of them. Each is the end point of exactly one arc, and by
+Theorem~\ref{wind:arc} the other end of that arc is again a $\rho$-small
+marked square, a different one. So the arcs divide the $N$ $\rho$-small
+marked squares into pairs, and $N$ is even. This contradicts
+the parity theorem for the number of squares of \cite{pK}. The rest is the lemma of \cite{pB} that an $r$-large square has side at least $\gEr{r}$.
+\end{proof}
+
+The proof uses no loop above the first exit, no saturation, no condition on
+the lengths of loop arcs, and nothing about families of special trapezoids
+other than the at most $N$ arcs that end at $\rho$-small marked squares. It
+runs in the space of cyclic quadruples, where these arcs are disjoint; that the
+pairs of two different arcs may coincide in the cylinder does not matter. The
+weight is carried by one observation: by the winding number, the far end of
+such an arc is itself a $\rho$-small marking or belongs to a $\rho$-large
+square, and $N$ is odd. What is proved is the existence of a $\rho$-large
+square under a hypothesis on finitely many arcs. It is not proved that the
+hypothesis always holds.
+
+\begin{theorem}[Exact form]\label{wind:exact}
+Let $P$, $\rho$, $c_0$ be as in Theorem~\ref{wind:arc}, and $\Sigma$ the
+set of $\rho$-small marked squares. Call the arc of special trapezoids of
+convex type that ends at an element $(Q,i)$ of $\Sigma$ \emph{bad} if it
+leaves every compact set ($t_4\to0$), or if its other end is a marking $(Q',j)$ of a square $Q'$
+that has a $\rho$-small marking $(Q',i')$ with $i'\ne j$.
+\begin{enumerate}
+\item $P$ has no $\rho$-large cyclic square if and only if every cyclic square
+has a $\rho$-small marking, that is, $|\Sigma|=N$.
+\item $|\Sigma|$ has the parity of the number of bad arcs plus the number
+of arcs from $\Sigma$ that end at a marking of a $\rho$-large square. If
+$P$ has no $\rho$-large cyclic square, the number of bad arcs is odd.
+\item A bad arc contains a special trapezoid with $c_0$ on its short base; for
+it $a>b\ge2\rho$. More generally, for every point $c\in D$ at distance at least
+$\rho$ from the first corner of every $\rho$-small marked square, a bad arc
+contains a special trapezoid whose short base passes through $c$.
+\item If the answer to Problem~\ref{nb:K} is positive for $P$ with the
+parametrisation $\gamma$ (that is, by Proposition~\ref{nb:sat}, no two arcs of
+the saturated loop cover $P$), then there is no bad arc.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is Lemma~\ref{wind:zero}(3). (2) An arc from an element of $\Sigma$
+ends at another element of $\Sigma$, or at a marked square not in
+$\Sigma$, or leaves every compact set. The arcs of the first kind pair up their end
+points. A marked square not in $\Sigma$ belongs to a $\rho$-large square
+or to a square that has a $\rho$-small marking; in the second case the arc is
+bad. So $|\Sigma|$ is twice the number of arcs with both ends in
+$\Sigma$, plus the number of bad arcs, plus the number of arcs from
+$\Sigma$ to markings of $\rho$-large squares. If there is no $\rho$-large
+square, the last number is $0$ and $|\Sigma|=N$ is odd. (3) For $c=c_0$
+this is Theorem~\ref{wind:arc}: neither kind of bad end is among the ends it
+allows. For a point $c$ as stated the same proof applies, with $W_c$: at the
+start the arc $T_i$ and its chord lie in $B(p_i,\rho)$, which does not contain
+$c$, so $W_c=0$; for $t_4$ near $0$, $W_c=1$; and at a marking $(Q',j)$, $j\ne i'$,
+the short arc and its chord lie in $B(p'_{i'},\rho)$, which does not contain $c$,
+so $W_c=1$ by part~(5) of the basic lemma on winding numbers of \cite{pD} and the pair is not in $\Delta_c$. So
+$W_c$ is not constant along the arc, and some pair on it is in $\Delta_c$.
+(4) Let $K$ be the arc from $(Q,i)\in\Sigma$. The point $(p_i,a_i)$ of the
+marked square, $a_i$ the length of $T_i$, lies in $\overline H_{L_0}$,
+because $T_i\subset B(p_i,\rho)$ ends before the first exit from $p_i$. The
+pairs of $K$, with their limit points, form a connected subset of
+$\overline Z$ containing $(p_i,a_i)$; so the component of $\overline Z$ that
+contains them is absorbed and lies in $\overline H_{L^{\mathrm{sat}}}$. If $K$
+leaves every compact set, that component has a point with $u=1$, so
+$L^{\mathrm{sat}}=1$ somewhere and one arc of the saturated loop is all of
+$P$. If $K$ ends at $(Q',j)$ with $(Q',i')\in\Sigma$, $i'\ne j$, both
+$(p'_j,a'_j)$ and $(p'_{i'},a'_{i'})$ lie in $\overline H_{L^{\mathrm{sat}}}$,
+so the arcs of the saturated loop at $p'_j$ and $p'_{i'}$ contain $T_j$ and
+$T_{i'}$ of $Q'$, which cover $P$ by the lemma $T_i\cup T_j=J$ of \cite{pB}.
+\end{proof}
+
+One might hope that there is no bad arc at all. That is false: the $15$-gon
+of Proposition~\ref{ctr:fifteen} has one, although it has $\rho$-large
+squares. What Theorem~\ref{wind:exact} leaves open is narrower.
+
+\begin{problem}[Polygons without a $\rho$-large square]\label{wind:prob}
+Is there a simple $n$-gon, $n\ge5$, satisfying \textup{(Z1)--(Z3)}, with
+inradius $\rho$, every cyclic square of which has a $\rho$-small
+marking? Equivalently, by Theorem~\ref{wind:exact}(1): one without a
+$\rho$-large cyclic square.
+\end{problem}
+
+\begin{sloppypar}
+If there is none, every such polygon has a $\rho$-large cyclic square, which
+is non-local (the lemma of \cite{pB} that an $r$-large square has side at least $\gEr{r}$); this is the open statement of
+Section~\ref{nb:missing}, and it would give the gap conjecture in its earlier form ($S\ge \gE$, \cite{pC})
+for a dense set of polygons, hence, by the proposition on equivalent forms of the sharp conjecture of \cite{pC}, a
+non-local inscribed square on every Jordan curve. It must therefore be
+presumed hard, and it may be false. Theorem~\ref{wind:exact} describes the
+polygons in question: all their squares are small, of side less than
+$\rho/\sqrt2$ (the lemma of \cite{pB} that squares of side at least $r/\sqrt2$ are $r$-large), each lying with three of its short arcs in a
+disc of radius $\rho$ about one corner; and an odd number of the arcs of
+special trapezoids from their marked squares are bad, with a short base
+that passes through the incentre, $b\ge2\rho$, and through every interior point
+away from the small squares.
+
+The arcs alone do not decide the problem.
+Each sufficient condition formulated in terms of the arcs from small marked
+squares fails in some polygon that has $\rho$-large squares all the same:
+that the short base stays below $2\rho$, and that it never passes through the
+incentre, in the $59$-gon of Remark~\ref{ctr:59}; that no arc is bad, and
+Problem~\ref{nb:K}, in the $15$-gon of Proposition~\ref{ctr:fifteen}. That the
+number of bad arcs is even is, in a polygon without $\rho$-large square, the
+negation of the count in Theorem~\ref{wind:exact}(2), that is, the statement
+itself (Remark~\ref{bad:even}); and as a law for all polygons it is false,
+the $15$-gon having exactly one bad arc. So the reduction to arcs is correct
+but has not produced a sufficient condition that can be proved; what remains
+is the problem above, with this description of its failure case.
+\end{sloppypar}
+
+The searches bear on it directly. A polygon without a $\rho$-large square has
+$\phi<1$ (the definition of cyclic squares, heights, $r$-large and non-local squares of \cite{pB}). Nearly greedy
+descents reached $\phi^+=1.430718$ for an $89$-gon and $1.430740$ for an
+$85$-gon whose single cyclic square is $\rho$-large, and annealing reached
+$1.447$ (all three confirmed by exact checks: complete lists of squares and
+heights in rational arithmetic and a certified enclosure of the inradius;
+version~1 \cite{v1} of \cite{pC} quotes these values to the digits shown,
+without an enclosure of $\phi$). Later searches of version~1 went lower: the
+lowest certified value there is $\phi^+\in[1.4220274,\,1.4220275]$, for a
+$140$-gon, certified in the same way, $0.55$ per cent above $\sqrt2$. Inside
+the searches everything is floating point, unconfirmed, and no polygon of these searches has
+$\phi<\sqrt2$ (version~1); exact rows of deformation scans of the $89$-gon reach
+$1.4306919$ (the section on the last $\rho$-large square of \cite{rRoutes}). A search on the number of $\rho$-large
+cyclic squares brings that number down to exactly one and in no run to zero
+(the section on searches and data of version~1 \cite{v1} of \cite{pC}); the section on the last $\rho$-large square of \cite{rRoutes} proves what can be proved
+about that, and describes three approaches to a proof.
+By the dichotomy at an interior point of \cite{pD}, a polygon with $S<\sqrt2\,\rho$ always has
+special trapezoids with the incentre on the short base; the question is on
+which arcs they lie.
+
+\begin{remark}[Squares over deep points, and an obstruction to lowering $\phi$]\label{wind:trap}
+If the closed region of a cyclic square contains a point at
+distance $d$ from the curve, the square has side at least $\sqrt2\,d$, and it
+is $r$-large in both directions for every $r\le2d$; in particular it is
+$\rho$-large if $d\ge\rho/2$. Indeed every point of a closed square of side
+$s$ is within $s/\sqrt2$ of a corner, and the corners are on the curve; then
+the lemma of \cite{pB} that squares of side at least $r/\sqrt2$ are $r$-large. The converse fails: the single square of $P(40)$ is
+$\rho$-large and every point of it is within $0.194\,\rho$ of the polygon
+(the remark on what the tools that see only sizes cannot do of \cite{rRoutes}), so one cannot ask for a square over a deep point in
+place of a $\rho$-large square.
+
+A consequence for the searches is that $\phi\ge2$
+whenever some cyclic square contains an incentre, since each of its arcs
+$T_i$ then reaches distance $2\rho$; and a square can cease to contain the
+incentre, without disappearing, only when the incentre is on a side, which
+then has length at least $2\rho$. So a descent of $\phi$ from a polygon with a
+square around an incentre is held at $\phi\ge2$ for a reason that has nothing to
+do with the problem. Two searches that minimised $\phi$ while keeping a bad arc
+present ended at $\phi=2.003$ and $\phi=2.07$ (floating point, unconfirmed; about $3\cdot10^5$ and
+$4\cdot10^5$ polygons from the $15$-gon of Proposition~\ref{ctr:fifteen}); in
+every record the square that attains $\phi$ is the square inscribed in
+the inscribed circle. These two figures are an effect of the objective and
+are no evidence.
+\end{remark}
+
+A search with another objective, the number of $\rho$-large cyclic squares,
+with a term that drives the incentre out of any square around it
+(program \file{repel}, floating point, sixteen nearly greedy runs from the
+$15$-gon), ended in every continued run at a polygon with exactly one
+$\rho$-large cyclic square, of side about $2.2\,\rho$, with the incentre
+at the middle of one side, each of the other cyclic squares ($4$ to $14$)
+having a $\rho$-small marking.
+One of these end polygons was certified in exact rational arithmetic with the
+inradius enclosed: five cyclic squares, four of them with a $\rho$-small
+marking in each direction, and one of side $2.2079\,\rho$ with both heights
+$3.1225\,\rho$, its diagonal. So all cyclic squares but one can be given a
+$\rho$-small marking, at least from this start.
+
+\paragraph{Constructions.} Besides the searches, polygons were built by design
+with the aim that every cyclic square should lie in a pocket (program
+\file{pockets}; in the screens the squares are exact and polygons with
+one-parameter families of inscribed squares are rejected, while heights and the inradius are floating
+point; one representative of each design was then checked with exact heights
+and a certified enclosure of the inradius). Several hundred usable
+polygons were made, in the following designs:
+\begin{itemize}
+\item a round chamber with a spiral corridor as one long pocket;
+\item $P(m)$ with one room $3$ to $200$ times the others, so that the hub and the
+two small rooms form a pocket at the neck of the large one;
+\item discs with irregular teeth;
+\item round bodies with thin teeth;
+\item the repeated replacement of the
+wall under a corner of a $\rho$-large square by a notch of depth
+$0.05\,\rho$;
+\item a channel built around the special trapezoid of
+Proposition~\ref{ctr:model}.
+\end{itemize}
+In every design a $\rho$-large square
+survives; the smallest value of $\phi$ reached by design is $2.085$ (exact check of
+that polygon), further from $1$ than the values of the searches.
+
+The
+pattern is the same throughout: the last $\rho$-large square has its four
+corners on four different parts of the boundary, any two of them separated by
+something of size at least $\rho$; it surrounds the incentre (side $1.3$ to
+$1.8\,\rho$ in the round designs) or spans a hub. In several of these
+polygons it is the only $\rho$-large square: for instance among $303$ cyclic
+squares of one spiral polygon, and among $7$ of $P(m)$ with one room five
+times the others (exact). The single square of $P(m)$ is not robust: with one
+room enlarged by one per cent the polygon has $5$ to $17$ squares, some of side
+$2.8\,\rho$ on walls of different rooms, and the square at the hub acquires a
+$\rho$-small marking only when one room is $3.4$ to $5$ times the others, by which time the
+large room has a square of its own around the incentre (screens, floating
+point for the heights, unconfirmed).
+
+A further design was aimed at the last square itself: starting from polygons
+with a single $\rho$-large square with corners on four parts of the boundary
+(records of the searches, and the end polygons of the search just described),
+the wall under a corner of that square was replaced by a pocket of depth
+$0.4$ to $3\,\rho$ behind a narrow opening, in several shapes, at one corner,
+at several in turn, and at all corners at once; about $4500$ polygons were
+ranked in floating point and about $600$ evaluated with exact squares.
+Every one keeps a $\rho$-large cyclic square in each direction, and no
+pocket lowered $\phi$ below its value at the start. Three records were checked
+with exact heights and enclosed inradius: a $39$-gon with $21$ cyclic squares
+and a $44$-gon with $37$, each with exactly one $\rho$-large cyclic square
+(sides $2.184\,\rho$ and $2.201\,\rho$), and a $58$-gon whose only cyclic
+square is $\rho$-large with $\phi=1.4545$ (files \file{check_*.txt} in
+\file{results/pockets2}).
+
+What is seen in these polygons: with three
+corners of the square kept on their walls the fourth moves on a straight line
+(the lemma on three corners on three lines of \cite{rRoutes}), and the square exists where that line meets the
+boundary; an opening cut at that point moves the square to the next piece of
+boundary on the line, an edge of the opening, by $0.001$ to $0.1\,\rho$ (floating point, unconfirmed),
+so that the pocket behind is never reached, while an opening wide enough to miss
+its own edges has the size of the square and brings new squares
+across it. The first half of this is a theorem for non-degenerate squares
+and narrow openings (the theorem on persistence of a non-degenerate square of \cite{rRoutes},
+the corollary on pockets of \cite{rRoutes}); the second half remains an observation.
+
+\begin{remark}[Other radii and other points]\label{wind:other}
+The same proofs give: let $0<r\le\rho$ and let $c\in D$ with
+$\operatorname{dist}(c,P)\ge r$. If no arc of special trapezoids of convex type
+that ends at a marked square with $T_i\subset B(p_i,r)$ contains a special
+trapezoid with $c$ on its short base, then $P$ has an $r$-large cyclic square,
+of side at least $\gEr{r}$ (the lemma of \cite{pB} that an $r$-large square has side at least $\gEr{r}$). For $r<\rho$ this is weaker, since
+$\gEr{r}\le \gE$. The definitions and the curve of special trapezoids are the same
+for the two directions along $P$ (a special trapezoid $(x_1,x_2,x_3,x_4)$ for
+one direction is $(x_4,x_3,x_2,x_1)$ for the other, with the same arc and the
+same chord); only the meaning of ``small'' depends on the direction, and both
+kinds of small marking have $W_{c_0}=0$. So the statements hold with
+``small in either direction'', and then give a square that is $\rho$-large in
+both directions.
+\end{remark}
+
+\subsection{The saturated loop}\label{wind:sat}
+
+The statements of this subsection concern Problem~\ref{nb:K} and the saturated
+loop $L^{\mathrm{sat}}$ of Proposition~\ref{nb:sat}; they are not needed for
+Corollary~\ref{wind:Kmin}. Recall that the saturation absorbs whole connected
+components of the closure $\overline Z$ of the set of pairs of special
+trapezoids in the cylinder of pairs $(t,u)$. The pairs of two different arcs of special
+trapezoids can coincide (two special trapezoids with the same first and last
+corner), and such arcs then lie in one component.
+
+\begin{proposition}\label{wind:O}
+Let $K$ be a component of $\overline Z$ that is absorbed, and suppose that $K$
+has a point with $u=1$, or contains the pair of a marked square $(Q,j)$
+that is not $\rho$-small while $Q$ has a $\rho$-small marking. Then
+\begin{enumerate}
+\item $K$ contains the pair of a special trapezoid or of a marked square
+whose base passes through $c_0$, so that $b\ge2\rho$; or
+\item $K$ contains no pair with $W_{c_0}=0$, and then $K$ was absorbed at a
+pair $(t,u)\in K$ with $u\le L_j(t)$ for some $j\ge1$ such that the arc
+$\gamma([t,t+u])$, which is contained in an arc of the saturated loop, meets
+the open ray from $c_0$ opposite to $\gamma(t)$.
+\end{enumerate}
+A component absorbed at the first step, that is, one that meets
+$\overline H_{L_0}$, is in case~\textup{(1)}.
+\end{proposition}
+
+\begin{proof}
+The points of $K$ with $u<1$ are pairs of special trapezoids or of marked
+squares (Section~\ref{nb:missing}: $\overline Z$ consists of these and of
+points with $u=1$), so if $K$ contains a pair in $\Delta_{c_0}$, then
+\textup{(1)} holds, by part~(2) of the basic lemma on winding numbers of \cite{pD}. Suppose then that $K$
+contains no pair in $\Delta_{c_0}$ but contains a pair with
+$W_{c_0}=0$. The set of points of $K$ with $u<1$ and $W_{c_0}=0$ is open in
+$K$, by part~(1) of the basic lemma on winding numbers of \cite{pD}, and closed in $K$: a limit of such points
+has $u<1$, because $W_{c_0}=1$ near $u=1$ (part~(5) of the basic lemma on winding numbers of \cite{pD}), and
+it is not in $\Delta_{c_0}$, so it has $W_{c_0}=0$. As $K$ is connected,
+$W_{c_0}=0$ on all of $K$ and $K$ has no point with $u=1$. And
+$W_{c_0}(Q,j)=1$ by Lemma~\ref{wind:zero}(2). This contradicts both
+assumptions. So (1) holds or $K$ has no pair with $W_{c_0}=0$. In the latter
+case let $j$ be the least index with $K\cap\overline H_{L_j}\ne\emptyset$
+and $(t,u)$ a point of that set, a point at which $K$ was absorbed. If $u=1$ the arc $\gamma([t,t+u])$ is all of $P$ and meets every ray
+from $c_0$. If $u<1$ and the arc missed the open ray from $c_0$ opposite to
+$\gamma(t)$, then $W_{c_0}(t,u)=0$ by part~(6) of the basic lemma on winding numbers of \cite{pD}, which is
+excluded. For $j=0$
+the arc lies in $\cl B(\gamma(t),\rho)$ and $W_{c_0}(t,u)=0$ by
+Lemma~\ref{wind:zero}(1); so $j\ge1$ in case~(2).
+\end{proof}
+
+So the two ways in which the saturation fails through a single family, a
+family that leaves every compact set and a second marking of a square that has a small
+one, need a base through the incentre, or a component caught under an arc of
+the loop that already goes half-way round the incentre. The second possibility
+is not excluded for components absorbed at later steps.
+
+\begin{lemma}\label{wind:FT}
+Let $A(x,y)\subset\cl B(x,\rho)$, and let $(x',y')$ be a pair outside
+$\Delta_{c_0}$ with $W_{c_0}(x',y')=0$. Then $A(x,y)$ and $A(x',y')$ do not
+cover $P$.
+\end{lemma}
+
+\begin{proof}
+If they did, $G(x',y')$ would lie in $A(x,y)$, hence in $\cl B(x,\rho)$,
+together with its chord. As in the proof of Lemma~\ref{wind:zero}(1), the
+closed curve of $G(x',y')$ and its chord has winding number $0$ about $c_0$,
+and $W_{c_0}(x',y')=1$ by part~(3) of the basic lemma on winding numbers of \cite{pD}.
+\end{proof}
+
+\begin{proposition}\label{wind:TT}
+Let $c\in D$ and let $(x,y)$, $(x',y')$ be pairs outside $\Delta_c$ with
+$W_c=0$ whose open chords are both contained in $D$, or both contained in the
+outside of $P$. Then $A(x,y)$ and $A(x',y')$ do not cover $P$.
+\end{proposition}
+
+\begin{proof}
+Write $A,G,s$ and $A',G',s'$ for the arcs, short arcs and open chords, and
+suppose $A\cup A'=P$. Then $G\subset A'$ and $G'\subset A$, and
+$G\cap G'\subset\{x,y\}$ because $G\cap A=\{x,y\}$.
+
+\emph{Both chords inside.} The chord $s$ divides $D$ into two Jordan domains,
+$D_G$ bounded by $G\cup s$ and $D_A$ bounded by $A\cup s$. By
+part~(3) of the basic lemma on winding numbers of \cite{pD} the closed curve of $G$ and $s$ has winding number
+$1$ about $c$, so $c\in D_G$; likewise $c\in D'_{G'}$, the domain bounded by
+$G'\cup s'$. Two open segments with end points on $P$ and contained in $D$
+cannot overlap along a line unless they are equal, since an end point of one
+would lie in the other. If $s'=s$, then $A'=G$ and $D'_{G'}=D_A$, which is
+disjoint from $D_G$: a contradiction. Otherwise $s$ and $s'$ have at most one
+common point. If they are disjoint, $s'$ lies in $D_G$ or in $D_A$. In $D_G$:
+both end points of $s'$ are in $\cl{D_G}\cap P=G$ and in $G'$, so they are $x$
+and $y$, and $s'=s$; excluded. So $s'$ is a cross-cut of $D_A$ with end points
+on $A$, and the part of the boundary of $D_A$ between them that avoids $s$ is
+$G'$. Hence $D'_{G'}\subset D_A$; but $c\in D_G$. If they cross at one point,
+the two pieces of $s'$ lie on different sides of $s$, one of them in $D_G$; its
+end point is in $G\cap G'$, so it is $x$ or $y$, an end point of $s$, and $s$,
+$s'$ have two common points without lying on one line. Contradiction.
+
+\emph{Both chords outside.} On the sphere the outside $X$ of $P$ with the point
+at infinity is a Jordan domain bounded by $P$, and $s$ is a cross-cut of it,
+with the two sides $X_G$, bounded by $G\cup s$, and $X_A$, bounded by
+$A\cup s$. The closed curve $G\cup s$ is a Jordan curve with winding number $1$
+about $c$; so $c$, and with it all of $D$, lies in its bounded domain, $X_G$ is
+the domain that contains infinity, and $X_A$ is bounded. The argument above,
+with $X\cup\{\infty\}$, $X_G$, $X_A$ in place of $D$, $D_G$, $D_A$, shows that
+$s'$ is a cross-cut of $X_A$ with end points on $A$ and that the domain cut off
+by $s'$ and bounded by $G'\cup s'$ lies in $X_A$. It is a bounded complementary
+domain of the Jordan curve $G'\cup s'$, hence the one that contains $c$. But it
+lies in $X$. Contradiction.
+\end{proof}
+
+\begin{theorem}[A class for which Problem~\ref{nb:K} has a positive answer]\label{wind:class}
+Let $P$ and $\gamma$ be as in Proposition~\ref{nb:sat} and $c_0$ an incentre.
+Suppose that
+\begin{enumerate}
+\item[\textup{(W0)}] no component of $\overline Z$ that is absorbed has a
+point with $u=1$ or a pair in $\Delta_{c_0}$, and $W_{c_0}=0$ on each of
+them; and
+\item[\textup{(IE)}] the chords of the pairs $(t,u)$ of absorbed components
+with $u=L^{\mathrm{sat}}(t)>\ell^*(t)$ are open segments disjoint from $P$,
+and they are all inside $P$ or all outside $P$.
+\end{enumerate}
+Then no two arcs of $L^{\mathrm{sat}}$ cover $P$. So Problem~\ref{nb:K} has a
+positive answer for this direction, and by Corollary~\ref{nb:satpar} $P$ has
+an odd number of cyclic squares above $L^{\mathrm{sat}}$, each
+$\rho$-large and non-local.
+\end{theorem}
+
+\begin{proof}
+$L^{\mathrm{sat}}$ is the maximum of $\ell^*$ and of finitely many functions
+$\mathrm{up}_K$, each attained on the compact set $K$. So every arc
+$\gamma([t,t+L^{\mathrm{sat}}(t)])$ is of one of two kinds: it is
+$I^*(\gamma(t))$, inside $\cl B(\gamma(t),\rho)$; or it is the arc of a pair
+$(t,u)$ of an absorbed component with $u>\ell^*(t)$, for which
+$W_{c_0}=0$ by (W0). Two arcs of the first kind do not cover $P$, by
+part~(1) of the corollary on arcs within $2\rho$ of their starting points of \cite{pB}; one of each kind do not, by Lemma~\ref{wind:FT}; two
+of the second kind do not, by Proposition~\ref{wind:TT} and (IE). Then
+Proposition~\ref{nb:sat}.
+\end{proof}
+
+This theorem is conditional, and its hypotheses concern the whole saturation.
+It has not been verified for any polygon. Proposition~\ref{wind:TT} needs both
+chords on the same side of $P$: in a C-shaped region whose bay contains a bulb
+attached by a neck, with $c$ in the bulb, the pair of the two ends of the neck
+(chord inside) and the pair of the two tips of the C (chord across the opening
+of the bay, outside) both have $W_c=0$, and their arcs cover the boundary. This
+is a topological picture, not a polygon with coordinates, and we do not know
+whether such pairs can belong to special trapezoids that are absorbed.
+
+\begin{remark}[The certified loops are lower bounds]\label{wind:glue}
+The loops computed with certified arithmetic in Section~\ref{wind:data} are
+raised only over the arcs of special trapezoids that start at $r$-small
+marked squares. Because the saturation absorbs components of $\overline Z$
+in the cylinder, which may contain further arcs (from marked squares that are
+not $r$-small, from families that leave every compact set at both ends, closed families, families
+of crossed type) wherever the pairs of two arcs coincide or a further arc meets
+the raised region, such a loop is a lower bound for $L^{\mathrm{sat}}$ and its
+admissibility says nothing about Problem~\ref{nb:K}. For
+Theorems~\ref{wind:arc} and~\ref{wind:exact} this does not matter: they
+concern exactly the arcs that the program follows.
+\end{remark}
+
+\begin{remark}[A parity law for the side]\label{wind:side}
+In the same way, for a polygon as above and $0<r\le\sqrt2\,\rho$ different from
+the sides of the squares and a regular value of $b$ on the curve of special
+trapezoids, the number of cyclic squares of side at least $r$ plus the number
+of special trapezoids of convex type with $b=r$ and $W_{c_0}$ even
+is odd: apply part~(2) of the proposition on parity for regions of \cite{pD} to the set of pairs with
+$|x_1-x_4|<r$ and $W_{c_0}$ even, which is open with boundary in
+$\{|x_1-x_4|=r\}$ because no chord shorter than $2\rho$ passes through $c_0$;
+a square of side less than $r\le\sqrt2\,\rho$ does not surround $c_0$ and has
+an odd number of markings in the set. For $r<\gE$ the special trapezoids
+in this count are those whose arc from $x_1$ to $x_4$ lies in $B(x_1,\rho)$: a pair
+at distance less than $\gE$ has reach less than $\rho$, so one of its two arcs
+lies in $B(x_1,\rho)$ (not both, or $P$ would lie in a disc of radius $\rho$),
+and $W_{c_0}=0$ exactly when it is the arc through $x_2$ and $x_3$. So if
+$S<\gE$, then for every such $r$ between $S$ and $\gE$ there is a special
+trapezoid with short base $r$ whose loop arc stays within $\rho$ of its first
+corner. This involves no first exit and no jump. It is a reformulation: the
+parity of the number of these trapezoids can be read off from the list of
+squares, and we found no way to bound it.
+\end{remark}
+

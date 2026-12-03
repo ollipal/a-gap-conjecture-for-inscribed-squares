@@ -1,0 +1,16 @@
+validation: gapj: cases with answers known independently, run before anything else
+validation: gapj 4x4 square (rho 2), tau = 1 (pairs closer than 1 lie on one side or on adjacent sides: two-segment arcs, width < 1): expected GOOD, got GOOD: PASS
+validation: gapj dumbbell with finger (note 4.1), tau = 1 (gap_w(1) >= 1 by hand): expected GOOD, got GOOD: PASS
+validation: gapj NEGATIVE dumbbell with finger, tau = 101/100 (corridor pair at distance 1: both arcs contain a 20 x 20 square): expected BAD, got BAD: PASS
+validation: gapj Example A (note 4.2: door 1/50, triangular room diam < sqrt2), tau = 1 (Claim A1 by hand): expected GOOD, got GOOD: PASS
+validation: gapj NEGATIVE Example A, tau = 11/10 (corridor pair at distance 1): expected BAD, got BAD: PASS
+validation: gapj 3-4-5 triangle 0,0;4,0;4,3, tau = 1/2 (convex; pairs closer than 1/2 near a corner: two-segment arcs): expected GOOD, got GOOD: PASS
+validation: NEGATIVE 3-4-5 triangle (rho = 1), tau = 1 > (2/sqrt5) rho: refused: expected OUT, got OUT: PASS
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: gapj: 13 of 13 cases PASS
+ROW	spike_dumbbell	tau^2 = 22648081/1488500 (tau = 3.900688638)	GOOD	rho in [10.011092794, 10.011192905]; all 335 cells closed: every pair closer than tau has a confined arc, S >= tau PROVED (Corollary J1)

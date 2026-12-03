@@ -1,0 +1,309 @@
+\section{Coils converging to a circle: which carry squares}\label{sp:Bcoil}
+
+The bead has no squares near its limit circle because its arms approach the
+circle fast; the control bead of Remark~\ref{sp:Brate} has squares. This
+section gives a criterion for existence (Theorem~\ref{sp:BE}), recalls the
+criterion for non-existence (Theorem~\ref{sp:BT}) with the laws for which its
+hypotheses are certified, and records what was computed for the family
+between the control bead and the bead. The notation is that of the thin zone
+in Section~\ref{sp:Brect}: $h$ is $C^1$ on $[p_s,\infty)$, $h>0$, $h'<0$,
+$L=-\ln h$, $\ell=-h'/h$, the coil is single ($\Delta=2\pi$) or double
+($\Delta=\pi$), and the outermost corner of a square is a corner of largest
+height. The decimal constants of the proofs are checked in interval
+arithmetic in \file{beads/refbeadconst2.txt}.
+
+\subsection{Existence}
+
+\begin{lemma}[a square on a side of the arm]\label{sp:Bside}
+Let $z=A(p)$, $z'=A(p+w)$, $w>0$, $h_0=h(p)$, $h_1=h(p+w)$, $r_k=\sqrt{1+h_k}$,
+and $P_3=z+i(z'-z)$, $P_2=z'+i(z'-z)$, so that $z,z',P_2,P_3$ is a square on
+the inner side of $zz'$. Then
+\begin{gather*}
+h(P_3)=2(1+h_0)+h_1-2r_0r_1(\sin w+\cos w),\qquad
+h(P_2)=h(P_3)-(h_0-h_1),\\
+\arg P_3=p-\arctan\frac{r_0-r_1\cos w}{r_0-r_1\sin w},\qquad
+\arg P_2=p+\arctan\frac{r_1(\sin w+\cos w)-r_0}{r_1(\cos w-\sin w)} .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+$P_3e^{-ip}=(r_0-r_1\sin w)+i(r_1\cos w-r_0)$ and
+$P_2e^{-ip}=r_1(\cos w-\sin w)+i\big(r_1(\sin w+\cos w)-r_0\big)$. The second
+identity is (\ref{sp:Bflag}) in the order $z,z',P_2,P_3$.
+\end{proof}
+
+\begin{thmE}\label{sp:BE}
+Let $\Delta\in\{2\pi,\pi\}$, $1\le k<k'$ integers, and $p_1<p_2$ with
+$h(p_1)\le0.01$ and $|h'|\le0.01$ on $[p_1,\infty)$. For $p\in[p_1,p_2]$ write
+$h_0=h(p)$ and
+\[
+W^-:=\frac{h_0-h(p+k\Delta-0.01h_0)}{2(1+h_0)},\qquad
+W^+:=0.5077\,\big(h_0-h(p+k\Delta)\big).
+\]
+Suppose that at one of the two points $p\in\{p_1,p_2\}$
+\[
+\text{(E$-$)}\qquad h(p)-h(p+W^-)>h(p+k\Delta-0.01h_0)-h(p+k'\Delta+0.52h_0),
+\]
+and at the other
+\[
+\text{(E$+$)}\qquad h(p)-h(p+W^+)<h(p+k\Delta)-h(p+k'\Delta).
+\]
+Then there are $p\in(p_1,p_2)$ and $w\in(0,0.51h(p))$ such that
+$A(p),A(p+w),P_2,P_3$ is a square inscribed in the coil: $P_3$ is the point
+of the strand $k$ steps further in, $P_2$ that of the strand $k'$ steps
+further in. Its outermost corner is $A(p)$.
+\end{thmE}
+
+\begin{proof}
+Fix $p\in[p_1,p_2]$, put $\sigma=0.01$, and let $0\le w\le h_0\le0.01$. Then
+$1\le r_1\le r_0<1.005$; $\mathrm{Drop}:=h_0-h_1\in[0,\sigma w]$;
+$r_0-r_1\le\mathrm{Drop}/2$; with $c(w)=\sin w+\cos w$,
+$1+w-w^2\le c(w)\le1+w$; and $1+h_1\le r_0r_1\le1+(h_0+h_1)/2$. By
+Lemma~\ref{sp:Bside}, $X_3:=h(P_3)$ satisfies
+\begin{equation}\label{sp:BX3}
+h_0-2w(1+h_0)\le X_3\le h_0+\mathrm{Drop}-2w+2w^2\le h_0-2w(1-w-\sigma/2).
+\end{equation}
+The polar angle $\theta_3$ of $P_3$ lies in $[p-\delta,p]$: the numerator
+$r_0-r_1\cos w$ lies in $[0,\sigma w/2+0.5025w^2]$ and the denominator is at
+least $0.98995$, so $\delta\le0.0102w$. The polar angle $\theta_2$ of $P_2$
+satisfies $0<\tan(\theta_2-p)\le1.005w/0.98995$ (the numerator lies in
+$[w(1-w-\sigma/2),1.005w]$, the denominator in $[0.98995,1.005]$), so
+$p<\theta_2\le p+1.0153w$.
+
+Put $f(w):=X_3-h(\theta_3+k\Delta)$. Then $f(0)=h_0-h(p+k\Delta)>0$ and $f(h_0)\le
+h_0-1.97h_0<0$. Further $dX_3/dw=h'(p+w)\big[1-(r_0/r_1)c(w)\big]-2r_0r_1
+(\cos w-\sin w)$, where the bracket lies in $[-0.01505,0]$, so
+$dX_3/dw\le0.0151\sigma-1.9799$; and $|d\theta_3/dw|\le0.0156$ (quotient rule;
+the derivative of the numerator is at most $0.01505$, that of the denominator
+at most $1.0051$, the numerator at most $1.0025\cdot10^{-4}$, the denominator
+in $[0.98995,1.005]$). As $\theta_3+k\Delta\ge p_1$, $|h'|\le\sigma$ there, and
+$df/dw\le-1.9795$. So $f$ has exactly one zero $W(p)\in(0,h_0)$, and $W$ is
+continuous in $p$.
+
+At $w=W$: $X_3=\xi_3:=h(\theta_3+k\Delta)\ge h(p+k\Delta)$, so by (\ref{sp:BX3})
+$W\le(h_0-\xi_3)/1.97\le W^+\le0.5077h_0$. Then $\delta\le0.0052h_0$, so
+$\xi_3\le h(p+k\Delta-0.01h_0)$ and, by (\ref{sp:BX3}) again, $W\ge W^-$; also
+$\theta_2\le p+0.52h_0$. Put $G(p):=h(P_2)-h(\theta_2+k'\Delta)$ at $w=W(p)$; it is
+continuous, and by Lemma~\ref{sp:Bside}
+\[
+G(p)=\xi_3-\big(h(p)-h(p+W)\big)-\xi_2,\qquad
+\xi_2:=h(\theta_2+k'\Delta)\in\big[h(p+k'\Delta+0.52h_0),\,h(p+k'\Delta)\big).
+\]
+Since $h(p)-h(p+W)\ge h(p)-h(p+W^-)$ and $\xi_3-\xi_2\le
+h(p+k\Delta-0.01h_0)-h(p+k'\Delta+0.52h_0)$, (E$-$) implies $G(p)<0$. Since
+$h(p)-h(p+W)\le h(p)-h(p+W^+)$ and $\xi_3-\xi_2>h(p+k\Delta)-h(p+k'\Delta)$, (E$+$)
+implies $G(p)>0$. So $G$ has a zero in
+$(p_1,p_2)$. There $P_3$ has polar angle $\theta_3$ and modulus
+$\sqrt{1+h(\theta_3+k\Delta)}$, so it is the coil point of parameter
+$\theta_3+k\Delta$ (on $B$ if $\Delta=\pi$ and $k$ is odd, as $B(q)$ has polar angle
+$q+\pi$); likewise $P_2$. The four points are distinct ($W>0$), and
+$h(P_2)<h(P_3)<h_0$, $h_1<h_0$.
+\end{proof}
+
+To first order the square sits where
+$\ell(p)h(p)\big(h(p)-h(p+k\Delta)\big)/2$, the drop along its outer side, equals
+$h(p+k\Delta)-h(p+k'\Delta)$, the difference of the heights of the two inner strands.
+
+\begin{corollary}[at most geometric decay of the derivative]\label{sp:BEc1}
+Let $h\to0$ and $h'\to0$, and suppose there are $\lambda\in(0,1)$ and $P$
+with $|h'(p+d)|\ge\lambda|h'(p)|$ for all $p\ge P$ and $0\le d\le\Delta$. Then for
+every $\varepsilon>0$ the coil (single or double) has an inscribed square whose
+outermost corner has height less than $\varepsilon$. This applies to
+$h=Ce^{-ap}$, to $h=p^{-b}$, to $h=\exp(-p^s)$ with $0<s\le1$, and to every
+law with $0<a_1\le\ell\le a_2$ (with $\lambda=(a_1/a_2)e^{-a_2\Delta}$).
+\end{corollary}
+
+\begin{proof}
+Take $p_1\ge P$ with $h(p_1)<\min(\varepsilon,0.01)$ and $|h'|\le0.01$ on
+$[p_1,\infty)$, and $k'=k+1$. As $k\to\infty$, the left side of (E$-$) at
+$p_1$ tends to $h(p_1)-h\big(p_1+h_0/(2(1+h_0))\big)>0$ and the right side to
+$0$; fix such a $k$. For $p>p_1$ let $M$ be the maximum of $|h'|$ on
+$[p,p+0.5077h(p)]$, attained at $p^*$. The left side of (E$+$) is at most
+$0.5077h(p)M$. The right side is the integral of $|h'|$ over
+$[p+k\Delta,p+(k+1)\Delta]$, whose points lie between $0$ and $(k+1)\Delta$ beyond $p^*$; so
+it is at least $\Delta\lambda^{k+1}M$. Hence (E$+$) holds at every $p_2$ with
+$0.5077h(p_2)<\Delta\lambda^{k+1}$, and Theorem~\ref{sp:BE} gives a square with
+outermost height $h(p)<h(p_1)<\varepsilon$.
+\end{proof}
+
+The hypothesis is on $|h'|$, not on $h$: the proof does not work under
+the hypothesis $h(p+\Delta)\ge\lambda h(p)$ alone, and we do not know whether
+the conclusion holds then.
+
+\begin{corollary}[faster decay]\label{sp:BEc2}
+Let $h=e^{-L}$ with $h'\to0$, and suppose (i) $L(p+\Delta)-L(p)\ge\ln2$ for large
+$p$, and (ii) for every $k\ge1$,
+\[
+\limsup_{p\to\infty}\Big[2L(p)-L(p+k\Delta)-\ln\sup_{[p,p+1]}\ell\Big]=+\infty .
+\]
+Then the conclusion of Corollary~\ref{sp:BEc1} holds. This applies to
+$h=\exp(-p^s)$ for every $s>1$.
+\end{corollary}
+
+\begin{proof}
+(E$-$) at $p_1$ for a large $k$, with $k'=k+1$, as before. The left side of
+(E$+$) is at most $0.5077h(p)^2\sup_{[p,p+1]}\ell$ (as $W^+\le0.0051$), and
+by (i) the right side is at least $h(p+k\Delta)/2$; so (E$+$) holds wherever the
+bracket in (ii) exceeds $\ln1.0154$. For $L=p^s$, $s>1$: (i) holds, and
+$2p^s-(p+k\Delta)^s-\ln\big(s(p+1)^{s-1}\big)\to\infty$.
+\end{proof}
+
+For $h=\exp(-p^s)$, $s>1$, the ratio $h(p+\frac\pi2)/h(p)$ tends to $0$, and
+yet there are squares arbitrarily close to the limit circle. Instances of
+Theorem~\ref{sp:BE} with certified hypotheses are listed in
+Table~\ref{sp:tab-E}.
+
+\begin{example}[two squares in a resonance window]\label{sp:Bres}
+For $h=\exp(-e^{0.109p})$, single coil, $e^{2\pi c}<2$ since
+$0.218\pi<0.685<\ln2$, so the monotonicity condition used with
+Theorem~\ref{sp:BT} below fails.
+\file{beads/coilline_thin.txt} certifies the hypotheses of
+Theorem~\ref{sp:BE} with $(k,k')=(1,2)$ at $p_1=30.927672$, $p_2=31.592723$
+and at $p_1=42.632358$, $p_2=43.075726$. So this coil has a square with outermost
+corner $A(p)$ for some $p\in(30.927672,31.592723)$, outermost height between
+$2.55\cdot10^{-14}$ and $2.28\cdot10^{-13}$, and another with
+$p\in(42.632358,43.075726)$, outermost height between $2.99\cdot10^{-48}$ and
+$5.24\cdot10^{-46}$. These are two squares; nothing is claimed about others.
+\end{example}
+
+\subsection{Non-existence}
+
+Theorem~\ref{sp:BT} (with $\phi_s=\frac\pi2$ for squares) gives non-existence
+in the thin zone under (Q), (S), (L*), and Proposition~\ref{sp:Bone} reduces
+these to one evaluation at $p_{\rm lo}$, given the monotonicity hypotheses.
+These hold for the laws used here, by a computation of derivatives:
+\begin{itemize}
+\item $L=2k\sinh(cp)$, $p\ge0$: $L$ is convex; $(\ln\ell h)'=c\tanh(cp)-2kc
+\cosh(cp)\le0$ if $k\ge\frac14$ (the maximum of $\sinh y/\cosh^2y$ is
+$\frac12$); and $M'\ge2kc\cosh(cp)\big(\cosh(c(\Delta-\omega))-2\big)\ge0$ if
+$\cosh(c(\Delta-\omega))\ge2$.
+\item $L=e^{cp}$, $p\ge0$: $L$ is convex; $(\ln\ell h)'=c-ce^{cp}\le0$; and
+$M'=ce^{cp}\big(e^{c(\Delta-\omega)}-2\big)+c\ge0$ if $e^{c(\Delta-\omega)}\ge2$.
+\end{itemize}
+The program checks these sufficient conditions for the parameters and
+otherwise reports the law as not applicable.
+
+\begin{corollary}[certified laws]\label{sp:BTlaws}
+For each of the following coils, no square with corners on the arms or on
+the unit circle, not all four on the circle, has its outermost corner at
+height at most $0.01$: $h=\exp(-e^{cp})$, single coil, $c=0.2$, $0.5$, $1$,
+and double coil, $c=0.25$, $0.5$; $h=\exp(-2k\sinh(p/2))$, double coil, for
+the $22$ values of $k$ in Tables~\ref{sp:tab-T} and~\ref{sp:tab-kfam}; and
+$h=\exp(-4\sinh(0.45p))$, double coil.
+\end{corollary}
+
+\begin{proof}
+For each law, \file{beads/coilline_thin.txt} or
+\file{beads/coilline_kfam.txt} certifies one point $p_{\rm lo}\ge0$ with
+$h(p_{\rm lo})\ge0.01$ and the inequalities (Q$'$), (S$'$), (L$'$) at
+$p_{\rm lo}$, with $X_*=0.01$, $\phi_s=\frac\pi2$ and, as the last sentence
+of Proposition~\ref{sp:Bone} allows, an upper bound of $h(p_{\rm lo})$ in
+place of $X$ and an upper bound $\omega\le0.0071$ of $\vartheta$ in place of
+$\vartheta$; the monotonicity conditions above hold with this $\omega$. So
+Proposition~\ref{sp:Bone} gives (Q), (S), (L*) for all $p\ge p_{\rm lo}$,
+hence for all $p\ge p_*$, where $h(p_*)=0.01$, and Theorem~\ref{sp:BT}
+applies. This is one certified evaluation plus a monotonicity argument per
+law, not a check at sample points.
+\end{proof}
+
+For the laws $\exp(-e^{cp})$ with $c=0.1$, $0.2$ on the double coil and
+$\exp(-4\sinh(cp))$ with $c=0.25$, $0.3$ the monotonicity condition fails
+and nothing is claimed. For the two families as a whole:
+
+\begin{corollary}\label{sp:BTfam}
+Let $L=e^{cp}$ with $e^{c\Delta}>2$, or $L=2k\sinh(cp)$ with $k\ge\frac14$ and
+$\cosh(c\Delta)>2$, and fix a shape $\phi_s$. There is $X_*>0$, depending on the
+law and the shape, such that no rectangle of shape $\phi_s$ with corners on
+the arms or on the unit circle, not all four on the circle, has its
+outermost corner at height at most $X_*$.
+\end{corollary}
+
+\begin{proof}
+Fix $\omega>0$ with $e^{c(\Delta-\omega)}>2$, resp.\ $\cosh(c(\Delta-\omega))>2$, and
+let $X_*\to0$, so that $\vartheta\to0$ and $p_{\rm lo}:=p_*\to\infty$. Then
+$\ell(p_{\rm lo})\to\infty$, $\ell h\to0$, $\rho\to0$, $c_w\to1/(2\mu)$ and
+$M(p_{\rm lo})\to\infty$; so (Q$'$), (S$'$), (L$'$) hold for small $X_*$, and
+Proposition~\ref{sp:Bone} and Theorem~\ref{sp:BT} apply.
+\end{proof}
+
+The value $X_*=0.01$ is certified only for the parameters of
+Corollary~\ref{sp:BTlaws}.
+
+\subsection{The family between the control bead and the bead}
+
+\begin{proposition}\label{sp:Bkfam}
+For the infinite double coil $r^2=1+\exp(-2k\sinh(p/2))$, arms $A$ and $-A$,
+and each of the fifteen values $k=0.52$, $0.54$, $0.56$, $0.58$, $0.6$,
+$0.7$, $0.8$, $0.9$, $1$, $1.5$, $2$, $2.5$, $3$, $4$, $8$, no four points of
+the coil in the disc $|z|\le5.4143$ are the corners of a square (certified
+computation for squares whose largest height $|z|^2-1$ is at least $0.01$,
+Theorem~\ref{sp:BT} below it). For each of the six values $k=0.25$, $0.35$,
+$0.5$, $0.505$, $0.51$, $0.515$ the coil has inscribed squares in that disc
+(certified by the Krawczyk test: at least $8$, $6$, $3$, $3$, $2$, $2$ of
+them). Only these twenty-one values were tested; nothing is claimed for
+other values of $k$, in particular not for $0.515<k<0.52$, and not that the
+set of $k$ with squares is an interval. Squares with a corner outside the
+disc were not looked for.
+\end{proposition}
+
+\begin{proof}
+Outer zone: \file{beads/coilline_kfam.txt} certifies for each of the fifteen
+values that there is no square with outermost corner $a=A(p_a)$,
+$|a|\le5.4143$, $h(a)\ge0.01$, a second corner on the explicit arms up to a
+parameter $P_E$ with $h(P_E)<3.95\cdot10^{-8}$, and the other corners on the
+explicit arms or in $\{0\le h\le h(P_E)\}$; all boxes are discarded and none
+is undecided. This covers every square in the disc with largest height at
+least $0.01$, by the argument of Lemma~\ref{sp:Bouter}. Thin zone:
+Corollary~\ref{sp:BTlaws}, certified for all twenty-one values. Existence:
+the Krawczyk test in the same file.
+\end{proof}
+
+For each of the six values with squares, the certified squares have their
+outermost corner in the outer zone, at height at least $0.01$; by
+Corollary~\ref{sp:BTlaws} no square of these coils has its outermost corner
+at height at most $0.01$. For $k=\frac12$ one of the certified squares is the
+control square of Section~\ref{sp:data-beads}. The radius $5.4143$ is the
+radius of Lemma~\ref{sp:Bdisc} for the bead, with $k=4$; for other $k$ it is
+a convention, not the conclusion of a reduction lemma: no bead arc is built
+for $k$ other than $4$.
+
+\subsection{Squares nearly inscribed in the circle}
+
+\begin{proposition}\label{sp:BN2}
+Let $h=Ce^{-ap}$, single coil, $t:=e^{-a\pi/2}$, and let $\mathrm{Exc}$ be the
+countable set of roots in $(0,1)$ of the polynomials
+$1-d_1t^{e_1}+d_2t^{e_2}-d_3t^{e_3}$ with $d_j\in\{0,1\}$ and integers
+$e_j\ge1$, $e_j\equiv j\pmod4$. If $t\notin\mathrm{Exc}$, there is $\bar h>0$
+such that no square of Case~N (Lemma~\ref{sp:Brdich}) has its outermost
+corner at height below $\bar h$.
+\end{proposition}
+
+\begin{proof}
+Label the corners counterclockwise from the outermost $z_0$. They are at
+parameters $p_j\ge p_0$, and by Lemma~\ref{sp:Brdich} their polar angles are
+$\chi+j\pi/2+\varepsilon_j$ with $|\varepsilon_j|\le\vartheta(h_0)/2$. So
+$p_j-p_0=e_j\pi/2+(\varepsilon_j-\varepsilon_0)$ with integers $e_j\ge0$,
+$e_j\equiv j\pmod4$, hence $e_j\ge j$. Dividing (\ref{sp:Bflag}) by $h_0$:
+\[
+1+t^{e_2}e^{-a(\varepsilon_2-\varepsilon_0)}=t^{e_1}e^{-a(\varepsilon_1-\varepsilon_0)}
++t^{e_3}e^{-a(\varepsilon_3-\varepsilon_0)} .
+\]
+For a sequence of such squares with $h_0\to0$ pass to a subsequence along
+which each $e_j$ is constant or tends to $\infty$; as $\varepsilon_j\to0$, the
+limit is a polynomial of the family vanishing at $t$.
+\end{proof}
+
+$\mathrm{Exc}$ is not empty: $1-t-t^3+t^6=(t-1)(t^2+1)(t^3+t^2-1)$, so the
+real root of $t^3+t^2=1$ is in $\mathrm{Exc}$.
+
+\subsection{Between the two regimes}
+
+\begin{remark}\label{sp:Bregimes}
+Two regimes are proved. (E) If $|h'|$ decays at most geometrically from one
+strand to the next (Corollary~\ref{sp:BEc1}), or under the hypotheses of
+Corollary~\ref{sp:BEc2}, the coil has inscribed squares with outermost
+corner arbitrarily close to the limit circle. (T) If the next strand lies
+below the drop along the forced side (hypotheses (Q), (S), (L*)), no square
+has its outermost corner in the thin zone. Between the two regimes nothing
+is proved (Section~\ref{sp:Bopen}).
+\end{remark}

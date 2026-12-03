@@ -1,0 +1,131 @@
+validation: coilattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: dumbbell (rho 2, g_mid 1, the corridor): expected rho and g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2 = 2 rho): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: NEGATIVE 2x2 square: S = 2 found, sliding families => F upper end must be undecided: expected S^2 = 4, families > 0, F_hi none, F_lo <= sqrt2 <= ..., got S^2 4, families 9, F_hi None: PASS
+validation: triangle 3-4-5: S = 12/7 (legs ab/(a+b)), F = (12/7)/(2/3) = 18/7 (the library reports a family at the right angle, so only F_lo is claimed): expected S^2 = 144/49; 18/7 in F enclosure, or F_lo within 0.01 below 18/7 when families are reported, got S^2 144/49 families 1 F [2.571403,None]: PASS
+validation: hub P(100) (stored: S 31.469394, rho ~300.88, g_mid [1.2423,1.2435]): expected within 1e-4, got 1 sq S 31.469394 rho 300.8816 g_mid [1.242274,1.243518]: PASS
+validation: barriers/dart4 (stored: 3 squares, S 4.151164613, rho 1.787058, g_mid [0.528002,0.528530]): expected within 1e-4, got 3 sq S 4.151164613 rho 1.787058 g_mid [0.528002,0.528530]: PASS
+validation: NEGATIVE bow-tie must be refused: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: generator: straight strip 600 x 200 (one collinear vertex per wall) (rho 100, g_mid 200, S 200 with families): expected rho 100 and g_mid 200 inside (g_mid width < 0.4 = 2 eps g_mid), got rho [100.0000,100.0010] g_mid [199.8000,200.0000] S 200.0000 fam 39: PASS
+validation: coilattack: 15 of 15 cases PASS
+validation: coilattack: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: triangle 3-4-5 (rho 1, g_mid = 2 tan(A/2) = 2/3): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [0.666007,0.666673]: PASS
+validation: dumbbell (rho 2, g_mid 1, the corridor): expected rho and g_mid inside the enclosures (width < 0.004), got rho [2.000000,2.000020] g_mid [0.999000,1.000000]: PASS
+validation: square 2x2 (rho 1, g_mid 2 = 2 rho): expected rho and g_mid inside the enclosures (width < 0.004), got rho [1.000000,1.000010] g_mid [1.998000,2.000000]: PASS
+validation: NEGATIVE 2x2 square: S = 2 found, sliding families => F upper end must be undecided: expected S^2 = 4, families > 0, F_hi none, F_lo <= sqrt2 <= ..., got S^2 4, families 9, F_hi None: PASS
+validation: triangle 3-4-5: S = 12/7 (legs ab/(a+b)), F = (12/7)/(2/3) = 18/7 (the library reports a family at the right angle, so only F_lo is claimed): expected S^2 = 144/49; 18/7 in F enclosure, or F_lo within 0.01 below 18/7 when families are reported, got S^2 144/49 families 1 F [2.571403,None]: PASS
+validation: hub P(100) (stored: S 31.469394, rho ~300.88, g_mid [1.2423,1.2435]): expected within 1e-4, got 1 sq S 31.469394 rho 300.8816 g_mid [1.242274,1.243518]: PASS
+validation: barriers/dart4 (stored: 3 squares, S 4.151164613, rho 1.787058, g_mid [0.528002,0.528530]): expected within 1e-4, got 3 sq S 4.151164613 rho 1.787058 g_mid [0.528002,0.528530]: PASS
+validation: NEGATIVE bow-tie must be refused: expected NOT SIMPLE, got NOT SIMPLE: PASS
+validation: generator: straight strip 600 x 200 (one collinear vertex per wall) (rho 100, g_mid 200, S 200 with families): expected rho 100 and g_mid 200 inside (g_mid width < 0.4 = 2 eps g_mid), got rho [100.0000,100.0010] g_mid [199.8000,200.0000] S 200.0000 fam 39: PASS
+validation: coilattack: 15 of 15 cases PASS
+eval: rho-eps 1/100000, g_mid eps 1/1000
+log_T1_p1.8_R0: n 22  squares 39  families 0  S 1107.081517
+  rho in [99.535227, 99.536222] PROVED   g_mid in [152.025826, 152.178004] PROVED   sqrt2 rho binds (PROVED)
+  F in [7.864723, 7.864802] PROVED (outward rounded)
+  largest square: corners on edges [5, 13, 10, 18] = [L@0.50, R@0.80, L@1.00, R@0.30]
+  g_mid pair a=(789.5,-34.0) [L@0.90]  b=(648.3,22.8) [R@0.10]  -> between DIFFERENT TURNS (0.90 vs 0.10)
+ROW	log_T1_p1.8_R0	22	39	0	1107.081517	99.535227	152.025826	152.178004	7.864723	7.864802	7.864802
+log_T1.5_p1.8_R0: n 32  squares 123  families 0  S 1392.098934
+  rho in [99.560783, 99.561778] PROVED   g_mid in [154.863185, 155.018204] PROVED   sqrt2 rho binds (PROVED)
+  F in [9.886953, 9.887052] PROVED (outward rounded)
+  largest square: corners on edges [10, 18, 15, 23] = [L@1.00, R@1.30, L@1.50, R@0.80]
+  g_mid pair a=(798.6,59.4) [L@1.00]  b=(647.9,23.1) [R@0.10]  -> between DIFFERENT TURNS (1.00 vs 0.10)
+ROW	log_T1.5_p1.8_R0	32	123	0	1392.098934	99.560783	154.863185	155.018204	9.886953	9.887052	9.887052
+arch_T1_p1.8_R0: n 22  squares 33  families 0  S 810.907473
+  rho in [98.877005, 98.877994] PROVED   g_mid in [146.727587, 146.874462] PROVED   sqrt2 rho binds (PROVED)
+  F in [5.799047, 5.799105] PROVED (outward rounded)
+  largest square: corners on edges [10, 18, 15, 13] = [L@1.00, R@0.30, R@0.60, R@0.80]
+  g_mid pair a=(532.2,-41.1) [L@0.90]  b=(396.0,14.0) [R@0.10]  -> between DIFFERENT TURNS (0.90 vs 0.10)
+ROW	arch_T1_p1.8_R0	22	33	0	810.907473	98.877005	146.727587	146.874462	5.799047	5.799105	5.799105
+arch_T1_p3_R0: n 22  squares 33  families 0  S 996.078875
+  rho in [99.153238, 99.154229] PROVED   g_mid in [188.433324, 188.621945] PROVED   sqrt2 rho binds (PROVED)
+  F in [7.103420, 7.103491] PROVED (outward rounded)
+  largest square: corners on edges [5, 12, 10, 18] = [L@0.50, R@0.90, L@1.00, R@0.30]
+  g_mid pair a=(231.3,-678.0) [L@0.70]  b=(209.9,-865.4) [R@0.80]  -> ACROSS the corridor
+ROW	arch_T1_p3_R0	22	33	0	996.078875	99.153238	188.433324	188.621945	7.103420	7.103491	7.103491
+isqrt_T1_p1.8_R0: n 22  squares 51  families 0  S 2521.371257
+  rho in [99.654755, 99.655752] PROVED   g_mid in [157.836482, 157.994477] PROVED   sqrt2 rho binds (PROVED)
+  F in [17.890374, 17.890553] PROVED (outward rounded)
+  largest square: corners on edges [2, 9, 7, 16] = [L@0.20, L@0.90, L@0.70, R@0.50]
+  g_mid pair a=(1697.9,-28.2) [L@0.00]  b=(1846.4,25.7) [R@1.00]  -> between DIFFERENT TURNS (0.00 vs 1.00)
+ROW	isqrt_T1_p1.8_R0	22	51	0	2521.371257	99.654755	157.836482	157.994477	17.890374	17.890553	17.890553
+isqrt_T1.5_p1.8_R0: n 32  squares 193  families 0  S 3315.634700
+  rho in [99.767765, 99.768763] PROVED   g_mid in [150.313915, 150.464379] PROVED   sqrt2 rho binds (PROVED)
+  F in [23.499417, 23.499652] PROVED (outward rounded)
+  largest square: corners on edges [7, 14, 12, 21] = [L@0.70, L@1.40, L@1.20, R@1.00]
+  g_mid pair a=(-2061.1,28.6) [L@0.00]  b=(-2205.6,70.6) [R@1.10]  -> between DIFFERENT TURNS (0.00 vs 1.10)
+ROW	isqrt_T1.5_p1.8_R0	32	193	0	3315.634700	99.767765	150.313915	150.464379	23.499417	23.499652	23.499652
+double_T0.75_p5: n 42  squares 293  families 0  S 2861.639250
+  rho in [100.373816, 100.374820] PROVED   g_mid in [117.170097, 117.287384] PROVED   g_mid binds (PROVED)
+  F in [24.398526, 24.422949] PROVED (outward rounded)
+  largest square: corners on edges [2, 40, 23, 19] = [L@-0.56, R@-0.66, R@0.56, L@0.66]
+  g_mid pair a=(-1447.5,-54.2) [L@0.00]  b=(-1453.8,62.9) [R@0.00]  -> ACROSS the corridor
+ROW	double_T0.75_p5	42	293	0	2861.639250	100.373816	117.170097	117.287384	24.398526	24.422949	24.422949
+double_T1_p3.5: n 50  squares 591  families 0  S 2242.973816
+  rho in [99.975442, 99.976442] PROVED   g_mid in [88.168405, 88.256661] PROVED   g_mid binds (PROVED)
+  F in [25.414216, 25.439655] PROVED (outward rounded)
+  largest square: corners on edges [2, 30, 27, 25] = [L@-0.80, R@0.50, R@0.80, R@1.00]
+  g_mid pair a=(-1159.5,48.8) [R@0.10]  b=(-1241.0,82.5) [R@-0.40]  -> corridor walls, not straight across
+ROW	double_T1_p3.5	50	591	0	2242.973816	99.975442	88.168405	88.256661	25.414216	25.439655	25.439655
+room_T0.5_R2_chain0: n 37  squares 37  families 0  S 838.533865
+  rho in [395.583985, 395.587941] PROVED   g_mid in [88.390800, 88.479280] PROVED   g_mid binds (PROVED)
+  F in [9.477178, 9.486664] PROVED (outward rounded)
+  largest square: corners on edges [4, 10, 8, 21] = [L@0.10, R@0.40, L@0.50, room_start]
+  g_mid pair a=(540.7,11.8) [L@0.00]  b=(570.4,-71.6) [R@0.00]  -> ACROSS the corridor
+ROW	room_T0.5_R2_chain0	37	37	0	838.533865	395.583985	88.390800	88.479280	9.477178	9.486664	9.486664
+room_T0.5_R2_chain1.5: n 50  squares 49  families 0  S 868.864428
+  rho in [395.542491, 395.546447] PROVED   g_mid in [88.938052, 89.027079] PROVED   g_mid binds (PROVED)
+  F in [9.759552, 9.769322] PROVED (outward rounded)
+  largest square: corners on edges [5, 22, 11, 32] = [L@0.20, R@0.50, room_end, room_start]
+  g_mid pair a=(540.7,12.2) [L@0.00]  b=(570.3,-71.8) [R@0.00]  -> ACROSS the corridor
+ROW	room_T0.5_R2_chain1.5	50	49	0	868.864428	395.542491	88.938052	89.027079	9.759552	9.769322	9.769322
+straight_L3_R0_chain0: n 14  squares 5  families 0  S 199.893537
+  rho in [100.209991, 100.210993] PROVED   g_mid in [198.879691, 199.078769] PROVED   sqrt2 rho binds (PROVED)
+  F in [1.410485, 1.410499] PROVED (outward rounded)
+  largest square: corners on edges [3, 9, 7, 5] = [L@3.00, R@4.00, R@6.00, L@5.00]
+  g_mid pair a=(199.5,99.5) [L@1.00]  b=(199.7,-99.6) [R@3.00]  -> between DIFFERENT TURNS (1.00 vs 3.00)
+ROW	straight_L3_R0_chain0	14	5	0	199.893537	100.209991	198.879691	199.078769	1.410485	1.410499	1.410499
+straight_L12_R0_chain0: n 50  squares 11  families 0  S 200.503362
+  rho in [100.421166, 100.422170] PROVED   g_mid in [199.238786, 199.438224] PROVED   sqrt2 rho binds (PROVED)
+  F in [1.411813, 1.411827] PROVED (outward rounded)
+  largest square: corners on edges [6, 42, 40, 8] = [L@6.00, R@7.00, R@9.00, L@8.00]
+  g_mid pair a=(599.9,99.5) [L@5.00]  b=(600.0,-99.9) [R@7.00]  -> between DIFFERENT TURNS (5.00 vs 7.00)
+ROW	straight_L12_R0_chain0	50	11	0	200.503362	100.421166	199.238786	199.438224	1.411813	1.411827	1.411827
+star_k3_L1.5: n 9  squares 3  families 0  S 231.360737
+  rho in [115.696887, 115.698044] PROVED   g_mid in [199.003056, 199.202258] PROVED   sqrt2 rho binds (PROVED)
+  F in [1.413998, 1.414012] PROVED (outward rounded)
+  largest square: corners on edges [0, 2, 6, 8] = [hub0, L0@0, hub1, L2@0]
+  g_mid pair a=(-62.8,308.5) [hub0]  b=(-235.3,208.9) [L1@0]  -> involves a room or cap
+ROW	star_k3_L1.5	9	3	0	231.360737	115.696887	199.003056	199.202258	1.413998	1.414012	1.414012
+star_k3_L3: n 9  squares 3  families 0  S 231.205765
+  rho in [115.552035, 115.553190] PROVED   g_mid in [199.516814, 199.716531] PROVED   sqrt2 rho binds (PROVED)
+  F in [1.414822, 1.414836] PROVED (outward rounded)
+  largest square: corners on edges [0, 2, 3, 5] = [hub0, L0@0, hub0, L1@0]
+  g_mid pair a=(-212.8,569.8) [hub0]  b=(-385.8,470.0) [L1@0]  -> involves a room or cap
+ROW	star_k3_L3	9	3	0	231.205765	115.552035	199.516814	199.716531	1.414822	1.414836	1.414836
+comb_k5_L1.5: n 22  squares 37  families 0  S 501.581112
+  rho in [125.400493, 125.401747] PROVED   g_mid in [198.982851, 199.182033] PROVED   sqrt2 rho binds (PROVED)
+  F in [2.828281, 2.828310] PROVED (outward rounded)
+  largest square: corners on edges [0, 15, 19, 21] = [spine, R1@0, R0@0, L0@0]
+  g_mid pair a=(1599.6,500.0) [L4@0]  b=(1400.4,499.5) [R3@0]  -> corridor walls, not straight across
+ROW	comb_k5_L1.5	22	37	0	501.581112	125.400493	198.982851	199.182033	2.828281	2.828310	2.828310
+comb_k3_L1.5: n 14  squares 25  families 0  S 501.347685
+  rho in [125.027226, 125.028477] PROVED   g_mid in [198.982851, 199.182033] PROVED   sqrt2 rho binds (PROVED)
+  F in [2.835405, 2.835433] PROVED (outward rounded)
+  largest square: corners on edges [0, 0, 3, 8] = [spine, spine, R2@0, L1@0]
+  g_mid pair a=(799.6,500.0) [L2@0]  b=(600.4,499.5) [R1@0]  -> corridor walls, not straight across
+ROW	comb_k3_L1.5	14	25	0	501.347685	125.027226	198.982851	199.182033	2.835405	2.835433	2.835433

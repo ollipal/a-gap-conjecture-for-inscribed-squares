@@ -1,0 +1,278 @@
+%======================================================================
+\section{Open problems}\label{pf:open}
+
+\subsection{Lemma W}
+
+\begin{problem}[Lemma W]\label{pf:W}
+Is there an absolute constant $C$ such that for every Jordan arc $A$ of zero
+area all of whose sub-arcs are thin or blunt,
+$I(s,t)\le C\diam(A([s,t]))^2$ for all $s<t$, with $I$ as in
+Section~\ref{pf:windsec}?
+\end{problem}
+
+Each of the following weaker statements would serve as well: (W-loc) the
+same with a constant that depends on the arc; (W-0) $m(\delta)\to0$ for
+every TB arc of zero area; (W-NF) any of these for NF arcs only.
+
+\begin{proposition}\label{pf:Wcond}
+If Lemma~W, or one of \textup{(W-loc)}, \textup{(W-0)}, \textup{(W-NF)},
+holds, then $L(J)\subset X(J)$ for every Jordan curve $J$ of zero area. Given
+Asano--Ike, every square-free curve then has necks in every neighbourhood of
+each of its bad points, at scales accumulating at $0$.
+\end{proposition}
+
+\begin{proof}
+Let $y\notin X(J)$ and $A_0$ the NF sub-arc of Corollary~\ref{pf:outsideX}.
+Each of the statements gives $m(\delta)\to0$ for $A_0$ (for Lemma~W by
+uniform continuity), and \cite[Theorem~6(B)]{nVariation} makes $A_0$
+Liouville regular. The second sentence: Lemma~\ref{pf:area},
+Lemma~\ref{pf:Lnonempty}, and Proposition~\ref{pf:PhiX} as in
+Corollary~\ref{pf:Cconseq}.
+\end{proof}
+
+Even with Lemma~W, bad points would not be shown to be ladder points, and
+the statements on boxes, regions and variable scales would not be
+localised (see the remarks after Corollary~\ref{pf:Cconseq}).
+Proposition~\ref{pf:G} does not give Lemma~W: graphs are TB and can have,
+in the notation of Theorem~\ref{pf:A}, $\int_H\ln(D/\dist(p,B))\,dp$ as large as one likes compared with $D^2$
+(a sawtooth with $N$ teeth of height $1$ over $[0,1]$ gives at least $\ln N$
+minus a constant), but they do not wind. A proof must use that winding $k$
+about a point needs turns at $k$ different scales around it, and, as the
+double logarithmic spiral through its centre shows (it winds in and out
+infinitely often), it must use cancellation.
+
+\paragraph{A reduction.} The following reduces Lemma~W, for sub-arcs that
+meet their chord in finitely many points, to one packing statement.
+
+\begin{lemma}[the laminar family]\label{pf:laminar}
+Let $B=A([s,t])$ be a Jordan arc that meets its closed chord
+$\sigma=[A(s),A(t)]$ in finitely many points, at parameters
+$s=\tau_0<\tau_1<\dots<\tau_N=t$, and put $y_i=A(\tau_i)$,
+$B_i=A([\tau_{i-1},\tau_i])$, $\sigma_i=[y_{i-1},y_i]\subset\sigma$,
+$\Gamma_i=B_i\cup\sigma_i$. Then:
+\textup{(a)} $\Gamma_i$ is a Jordan curve; let $V_i$ be its interior and
+$\varepsilon_i=\pm1$ its winding number about the points of $V_i$ when
+$B_i$ is followed by the segment from $y_i$ to $y_{i-1}$;
+\textup{(b)} $w^{s,t}=\sum_i\varepsilon_i\mathbf 1_{V_i}$ almost everywhere;
+\textup{(c)} for $i\ne j$, $V_i$ and $V_j$ are disjoint or one is strictly
+contained in the other.
+\end{lemma}
+
+\begin{proof}
+(a) The open arc $B_i^\circ$ misses $\sigma$. (b) For $p$ off $B$ and off the
+line of $\sigma$ the signed angles under which the segments from $y_i$ to
+$y_{i-1}$ are seen from $p$ add up to the angle of the segment from $A(t)$
+to $A(s)$ (points of one line not through $p$); so the closed curve formed
+by $B$ and the chord has, about $p$, the sum of the winding numbers of the
+$\Gamma_i$. (c) $B_j^\circ$ is connected and misses $\Gamma_i$, so it lies
+in $V_i$ or in the exterior of $\Gamma_i$. The closure of $V_i$ meets
+$\sigma$ in an interval: $\sigma_i$ together with each of the two
+components of $\sigma\setminus\sigma_i$ that is not exterior (each is
+connected and misses $\Gamma_i$). If $B_j^\circ\subset V_i$, then
+$\sigma_j\subset\cl V_i$ and $\Gamma_j\subset\cl V_i$, and $V_j\subset V_i$
+strictly, as in Lemma~\ref{pf:loops}(c). If each of $B_i^\circ,B_j^\circ$
+lies in the exterior of the other curve, then $V_i\cap V_j$ has its
+boundary in the line of $\sigma$, so it is empty, as in
+Lemma~\ref{pf:loops}(c).
+\end{proof}
+
+Call $V_j$ a \emph{child} of $V_i$ if $V_j\subsetneq V_i$ and no $V_k$ lies
+strictly between them.
+
+\begin{proposition}[reduction to a packing statement]\label{pf:reduction}
+In the situation of Lemma~\ref{pf:laminar}, suppose there is $q<1$ such
+that
+\begin{enumerate}
+\item[(K)] for every $i$: the area of the union of the children of $V_i$ with
+sign $\varepsilon_i$ is at most $q$ times the area of $V_i$ minus the
+union of its children with sign $-\varepsilon_i$.
+\end{enumerate}
+Then $I(s,t)\le\frac{\pi}{2(1-q)}D^2$, $D=\diam B$.
+\end{proposition}
+
+\begin{proof}
+For $p$ on no boundary list the domains containing $p$ from the outside
+inwards (they are totally ordered by (c)) and let the partial sums of their
+signs be $\Sigma_1(p),\Sigma_2(p),\dots$; $w^{s,t}(p)$ is the last partial
+sum. The partial sum at a domain depends only on the domain. For $k\ge1$ let
+$\mathcal V^+_k$ be the set of domains at which the partial sum reaches $k$
+for the first time, and $F_k$ their union. Members of $\mathcal V^+_k$ are
+pairwise not nested, hence disjoint; $\{w^{s,t}\ge k\}\subset F_k$; and
+every member of $\mathcal V^+_{k+1}$ lies in a unique member of
+$\mathcal V^+_k$. Let $\mathcal P_k$ be the set of domains $U$ with sign
+$+1$, partial sum $k$ at $U$, and all partial sums $\le k$ at the domains
+containing $U$; $\mathcal V^+_k\subset\mathcal P_k$. For $U\in\mathcal P_k$
+put $\varrho(U)=\Area(F_{k+1}\cap U)$. A member $V$ of $\mathcal V^+_{k+1}$
+inside $U$ is either a child of $U$ with sign $+1$ (and every such child is
+in $\mathcal V^+_{k+1}$), or lies in a child $W$ of $U$ with sign $-1$, and
+then in a member $U'$ of $\mathcal P_k$ that is maximal inside $W$: the
+first domain below $W$ on the chain of $V$ at which the partial sum is $k$
+again, which has sign $+1$. Hence
+\[
+\varrho(U)\ \le\ \Area(\text{children of $U$ with sign $+$})+\sum_{W}\ \sum_{U'}\varrho(U'),
+\]
+the sums over the children $W$ of $U$ with sign $-$ and the maximal members
+$U'$ of $\mathcal P_k$ inside $W$. By induction over the finite tree,
+$\varrho(U')\le q\Area U'$; the $U'$ inside one $W$ are disjoint and lie in
+$W$; so with (K), $\varrho(U)\le q(\Area U-\Area(\text{negative children}))
++q\Area(\text{negative children})=q\Area U$. Summing over the disjoint
+members of $\mathcal V^+_k$: $\Area F_{k+1}\le q\Area F_k$, and $\Area
+F_1\le\pi D^2/4$ because all domains lie in the convex hull of $B$. The
+same holds for negative values, and
+$I(s,t)=\sum_{k\ge1}\bigl(\Area\{w^{s,t}\ge k\}+\Area\{w^{s,t}\le-k\}\bigr)
+\le2\cdot\frac\pi4D^2/(1-q)$.
+\end{proof}
+
+Two things are open: (K) itself, for TB or NF arcs; and the passage from
+sub-arcs that meet their chord in finitely many points to all sub-arcs (a
+sub-arc can meet its chord in a Cantor set). A child with the sign of its
+parent is a turn of spiral type; children of the opposite sign can cover
+almost all of a flat parent, which is why (K) subtracts them before taking
+the fraction.
+
+\subsection{The end-point conjecture, and evidence for it}
+
+\begin{conjecture}[end points]\label{pf:endpoint}
+There are constants $C$ and $q<1$ such that for every NF (or every TB)
+Jordan arc $A$, all $s<t$, every integer $k\ge1$ and every point $p$ with
+$|w^{s,t}(p)|\ge k$,
+\[
+\min\bigl(|p-A(s)|,\ |p-A(t)|\bigr)\ \le\ C\,q^k\,\diam A([s,t]).
+\]
+\end{conjecture}
+
+The conjecture gives Lemma~W at once: $\{|w^{s,t}|\ge k\}$ lies in two discs
+of radius $Cq^kD$, $D=\diam A([s,t])$, about the end points, so its area is at most
+$2\pi C^2q^{2k}D^2$, and $I(s,t)=\sum_{k\ge1}\Area\{|w^{s,t}|\ge k\}\le C'D^2$, with no packing argument and
+no approximation step. An unrefereed attempt at the conjecture, which we
+have not checked independently, makes this explicit: with the constants
+$C$ and $q$ of the conjecture, every arc of zero area without fat sub-arcs has
+$I(s,t)\le\frac{2\pi C^2q^2}{1-q^2}D^2$, so the
+conjecture gives Lemma~W directly; and the same derivation needs only the
+weaker bound $\Area\{p:|w^{s,t}(p)|\ge k\}\le Cq^kD^2$ for all $k\ge1$.
+Proposition~\ref{pf:G} gives the corresponding bound
+for the distance of $p$ to the arc, not to its end points; the difficulty is
+that the loops of the proof of Proposition~\ref{pf:G} for a point $p$ can be
+turns of a cancelled double spiral that contain neither end point.
+
+\paragraph{Evidence from exact computation.} We tested the conjecture and
+Lemma~W on polygonal arcs with integer vertices. Every property of the
+polygons used below was decided exactly: simplicity; the absence of fat
+sub-arcs over \emph{all} sub-arcs, end points inside edges included (a
+certificate by exact bounds over pairs of edges, with subdivision where
+needed); winding numbers, through the laminar family of
+Lemma~\ref{pf:laminar}, and the integral $I$, as exact rationals; and, for
+each sub-arc with vertex end points, the exact supremum over
+$\{|w^{s,t}|\ge k\}$ of $\min(|p-A(s)|,|p-A(t)|)/D$, which we call the
+level-$k$ ratio. The program checks itself against known answers before
+every run. Each decimal below is an exact value rounded to the digits
+shown, so it is correct to about its last digit. What was found:
+\begin{itemize}
+\item \emph{Which spirals are NF.} A single logarithmic spiral with growth
+factor $g$ per turn (in this list $g$ is this factor, not the midpoint gap) (24 vertices per turn) has an exact fat sub-arc for
+$g=3.15$ (with one end inside an edge; it has none with vertex end points)
+and is certified NF for $g=3.5$, $4$ and $6$. Double spirals made of two
+opposite arms and a straight connector through the centre have a fat
+sub-arc for every growth factor tried up to $7$ per turn and are certified NF for $g=8$, $10$,
+$12$, $16$, $20$ and $30$. Power-law spirals $r=\theta^{-\alpha}$ have fat
+sub-arcs from the first turn for $\alpha=\frac12,1,2$; for $\alpha=3$ and
+$5$ they are NF for two, respectively three, turns only.
+\item \emph{Geometric decay.} On every certified family the level-$k$
+ratio decreases, from level $2$ on, by a factor from level to level that
+agrees with $1/g$ to the digits computed: for the logarithmic spiral with $g=4$ the ratios at levels
+$1,\dots,8$ are $0.736$, $0.2471$, $0.0618$, $0.01544$, $0.00386$,
+$0.000965$, $0.000241$, $0.0000603$; for the double spiral with $g=8$ the
+factor is $1/8$ from level $2$ on. Configurations designed to break the
+conjecture (turns outwards from near the centre followed by turns inwards)
+were fat for every pitch tried, or behaved like a double spiral with the
+same outer arm.
+\item \emph{Lemma~W.} The largest value of $I/D^2$ over the sub-arcs with
+vertex end points lies between $0.42$ and $0.58$ on every certified family,
+independently of the number of turns (up to $8$ for single and $6$ for
+double spirals) and of the pitch.
+\item \emph{A search.} A local search (simulated annealing with $250$ steps
+per run, starting from these spirals, $31$ to $113$ vertices) accepted only
+polygons that were exactly simple and certified NF; its objective, the
+level-$k$ ratio, was compared in floating point, and the best states were
+re-certified and re-evaluated exactly. The best level-$k$ ratios found, for
+$k=2,3,4,5$, are $0.2923$, $0.0807$, $0.0223$ and $0.00618$, all from a
+single logarithmic spiral near its NF threshold, a gain of a few per cent
+over the start; consecutive quotients are about $0.28$, with no sign of
+flattening.
+\end{itemize}
+The ratios and $I$ were computed for sub-arcs with vertex end points only;
+that the values for all sub-arcs are the same is floating point,
+unconfirmed (they agree to four or five digits across resolutions and
+shifts of the start vertex). Only NF arcs were tested, the search was short
+and weak, and nothing is proved: the data are consistent with the
+conjecture with $q$ near $1/3.2$ to $1/3.5$, the realised threshold of
+single spirals, which is better than the factor $1/(1+\sqrt2)$ that
+Proposition~\ref{pf:G} allows.
+
+\subsection{Other open problems}
+
+\begin{problem}[bad sets beyond one point]\label{pf:missingK}
+Extend \cite[a missing value]{pI} beyond one bad point: for a curve whose
+bad set is finite, is there one sequence of plug systems along which the
+hung squares miss the pinned value at every bad point? For countably
+infinite or perfect nowhere dense bad sets, find any reduction.
+\end{problem}
+
+\begin{problem}[hairpin arms]\label{pf:hairpin}
+Does every radially monotone arm that is $C^1$ off its centre and whose
+swept area about the centre does not converge contain the four corners of a
+square in every neighbourhood of the centre? This is the open problem
+``Arms that reverse'' of \cite{pF}. That paper treats monotone spirals
+(Theorem~M there) and, in its section ``Arms that reverse: hairpins''
+(Theorem~C and the proposition ``short middle stretch'' there), hairpin
+pairs whose stretches are thin and gentle; what remains are the arms all of
+whose hairpin pairs, beyond some index, violate the hypotheses of those two
+statements.
+\end{problem}
+
+\begin{problem}[case (S2)]\label{pf:S2}
+Prove any theorem that gives a square, or restricts the squares, on a
+Jordan curve whose bad set contains an arc and which is not covered by the
+statements for all Jordan curves. Is there a Jordan curve with every point
+bad all of whose inscribed squares can be listed?
+\end{problem}
+
+\paragraph{A remark from computation.} Exact experiments on polygons
+(complete lists of squares in rational arithmetic, proved enclosures of the
+inradius and of $\gm$) planted the lattice beads of
+Section~\ref{pf:rough} (with their vertices moved slightly, to reach general
+position) on corners of the largest square of a polygon, and
+iterated this greedily. A small bead displaced the square by an amount of
+the order of its size, as Theorem~\ref{pf:P} predicts; the old square
+reappeared as a run of squares with one corner on the bead. Whether the
+largest square grew or shrank was decided by the side of the curve on which
+the bead lay, not by its winding: on two of the three test polygons, in
+every insertion, a bead dented into the corner region of the square shrank
+it and a bead on the other side enlarged it; more turns only added small
+squares. The greedy iteration stalled after one or two
+stages, and the ratio $S/M$, where $M=\min(\sqrt2\,\rho,\gm)$ is the
+bound of the size conjecture, stayed above $1$ in every polygon built. So on
+polygons what moves squares is an inward dent, not winding; in every
+construction we tried, what makes a curve non-regular (winding) and what
+makes its squares smaller (inward dents) were unrelated features; no
+construction came near the absence of squares.
+
+A second experiment, again a proposal from computation and not a
+conclusion, dented in one stage every corner of every square whose side is
+at least a fixed fraction of the largest side (a V-shaped dent towards the
+centre of that square, with the same exact checks: simplicity, general
+position, complete lists of squares). This shrinks the largest square
+faster than single beads, but it does not settle into a steady fall. Of
+the three test polygons, one fell steadily over three stages; on one the
+largest side went down, up, down; on the third every dent set tried at the
+second stage raised the largest side. After every completed dent stage the
+ratio $S/M$ stayed above $2$ (the smallest proved lower end is $2.234$),
+so every stage is consistent with the size conjecture: the square shrank
+only together with the inradius and the midpoint gap. In every completed
+stage the new largest square has corners on the new dents, and each dent
+creates new squares of size comparable to the one it targeted, so the
+number of squares to be dented grows quickly. The limits are narrow: three
+polygons, at most three stages, and candidate polygons with more than $150$
+vertices were not enumerated; some runs of this experiment had not
+finished when this was written, and the statements above concern the
+completed stages only.

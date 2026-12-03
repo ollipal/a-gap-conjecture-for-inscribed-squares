@@ -1,0 +1,655 @@
+% gap_boxes.tex -- paper G, Section 3: the fat set, a scale that varies
+% along the curve, boxes (excision of a sub-arc behind a door), the example common21b,
+% excision of an arbitrary arc on a side of a convex polygon, fat ladders.
+
+\section{Variable scales, boxes, excision and ladders}\label{sec:boxes}
+
+\subsection{A scale that varies along the curve, and boxes}\label{jt:varsec}
+
+The proof of Theorem~\ref{jt:J} uses the hypothesis at one pair at a time:
+in step \textup{(c)} at the closing pair of a trapezoid, and for the side
+at the four pairs of neighbouring corners of the square. \cite[Theorem~\extB{el:E}]{pB}
+asks nothing of the boundary of the region except that it carries no
+closing pair. So the scale may vary from pair to pair
+(Theorem~\ref{jt:VS}), and pairs whose arcs are not confined at any useful
+scale may be put into the region by hand, as long as the region does not
+end at a closing pair (Theorem~\ref{jt:box}). This subsection proves both
+statements, applies the second to the polygon on which the constant-scale methods
+of \cite[Section~\extC{sec:limits}]{pC} fail and which one box covers
+(Proposition~\ref{jt:c21}),
+and uses it to cut an arbitrary arc out of the hypothesis
+(Theorem~\ref{jt:exc}).
+
+\paragraph{An interior point in the place of the incentre.} Let $o$ be a
+point of the interior $D$ of $J$ and $r_o=\operatorname{dist}(o,J)>0$; for
+an incentre, $r_{c_0}=\rho$. A subset of $J$ is an \emph{h-set for $o$} if
+it lies in an open half-plane that does not contain $o$. The proofs of
+Lemmas~\ref{jt:H}, \ref{jt:C} and~\ref{jt:Z} use of $c_0$ and $\rho$ only
+that $c_0$ is a point of $D$ and that $|x-c_0|\ge\rho$ for $x\in J$
+\eqref{jt:far}, together with \textup{(T1)} and \textup{(T2)} for a point
+of $D$. Both properties hold for $o$ and $r_o$. So the three lemmas hold
+with $o$, $r_o$ and ``h-set for $o$'' in the place of $c_0$, $\rho$ and
+``h-set''; and so does Lemma~\ref{jt:weak}, whose proof uses only
+Lemma~\ref{jt:H}, for parameters that are admissible with $r_o$ in the
+place of $\rho$ in \eqref{jt:P}. For $0<\tau<\frac2{\sqrt5}r_o$ put
+\[
+\mathbf p^o_\tau=\Bigl(\frac{\sqrt5}2\,\tau,\ \min(\sqrt2\,\tau,r_o),\ \tau,\ 0\Bigr);
+\]
+these parameters are admissible in this sense, so \emph{an arc that is
+weakly confined at $\mathbf p^o_\tau$ is an h-set for $o$}. We say that an
+arc is confined \emph{at the scale $\tau$} if it is confined at
+$\mathbf p^o_\tau$ (Definition~\ref{jt:conf}); the point $o$ will be clear
+from the context. For $o=c_0$ this is the notion of
+Corollary~\ref{jt:scale}. Finally, \emph{two closed arcs of $J$ of
+diameter less than $\frac12\diam J$ do not cover $J$}: if they did, they
+would meet, $J$ being connected, and $\diam J$ would be at most the sum of
+their diameters.
+
+For $x=(t,\lambda)\in\mathcal A$ we write $d(x)=|\gamma(t)-\gamma(t+\lambda)|$
+for the length of its chord, as in the proof of Lemma~\ref{jt:cont}.
+
+\begin{definition}[The fat set]\label{jt:fat}
+A pair $x\in\mathcal A$ is \emph{fat} if its forward arc is wider than its
+chord and reaches farther than $\sqrt2$ chords from both end points and
+$\frac{\sqrt5}2$ chords from the midpoint of the chord:
+\[
+w^+(x)>d(x),\qquad E^+(x)>\sqrt2\,d(x),\qquad F^+(x)>\frac{\sqrt5}2\,d(x).
+\]
+The \emph{fat set} $\mathcal F\subset\mathcal A$ is the set of fat pairs.
+\end{definition}
+
+\begin{lemma}[Closing pairs are fat]\label{jt:fatlem}
+\textup{(1)} $\mathcal F$ is open in $\mathcal A$, and it contains the
+closing pair of every special trapezoid of convex type of $\gamma$.
+
+\textup{(2)} Let $W\subset\mathcal A$ be open with
+$\partial W\cap\mathcal F=\emptyset$. Then every connected component of
+$\mathcal F$ lies in $W$ or does not meet $W$.
+\end{lemma}
+
+\begin{proof}
+(1) $F^+$, $E^+$, $w^+$ and $d$ are continuous on $\mathcal A$
+(Lemma~\ref{jt:cont}), so $\mathcal F$ is open. Let
+$(x_1,x_2,x_3,x_4)$ be a special trapezoid of convex type with closing side
+$b$. The forward arc $A=\gamma([x_1,x_4])$ of its closing pair
+$(x_1,x_4-x_1)$ contains $\gamma(x_2)$ and $\gamma(x_3)$, and the chord of
+the pair has length $b$. Lemma~\ref{jt:trap} gives $\mrad(A)>\frac{\sqrt5}2b$,
+$E(A)>\sqrt2\,b$ and $w(A)>b$.
+
+(2) A component $C$ of the open subset $\mathcal F$ of the surface
+$\mathcal A$ is open. As $C$ does not meet $\partial W=\cl W\setminus W$,
+it is the union of the disjoint open sets $C\cap W$ and $C\setminus\cl W$;
+$C$ is connected, so one of them is empty.
+\end{proof}
+
+A pair is \emph{not fat} if one of the three inequalities fails; by (1) a
+pair that is not fat is not a closing pair. By (2) the only freedom in the
+choice of a region whose boundary misses $\mathcal F$ is which components
+of $\mathcal F$ are put into it.
+
+The next statement is \cite[Theorem~\extB{el:E}]{pB} with its hypotheses \textup{(S2)}
+and \textup{(c)} in a form that can be checked on the curve, and with a
+bound for the side. Hypothesis \textup{(S1)} is not needed, by the remark
+after \cite[Theorem~\extB{el:E}]{pB}.
+
+\begin{proposition}[Regions: a criterion and the side]\label{jt:reg}
+Let $o\in D$, and let $W\subset\mathcal A$ be open with
+\begin{enumerate}
+\item[\textup{(R1)}] $S^1\times(0,\varepsilon]\subset W$ for some
+$\varepsilon>0$;
+\item[\textup{(R2)}] the forward arc of every pair of $\cl W$ is an h-set
+for $o$; or the forward arc of every pair of $\cl W$ has diameter at most
+$r'$, for some $r'<\frac12\diam J$;
+\item[\textup{(R3)}] no special trapezoid of convex type of $\gamma$ has its
+closing pair on $\partial W$; for instance, $\partial W\cap\mathcal F=\emptyset$.
+\end{enumerate}
+Then $J$ has a cyclic square none of whose four markings has its closing
+pair in $W$. Every cyclic square with no marking in $W$ has side at least
+\[
+\min\bigl(\sqrt2\,r_o,\ \Gamma_W\bigr),
+\]
+where $\Gamma_W$ is the infimum of $d(x)$ over the pairs
+$x\in\mathcal A\setminus W$ whose backward arc is not an h-set for $o$
+\textup{(}$\inf\emptyset=+\infty$\textup{)}.
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} of \cite[Theorem~\extB{el:E}]{pB} is \textup{(R1)}, and \textup{(c)} is
+\textup{(R3)}, by Lemma~\ref{jt:fatlem}\textup{(1)} in the second form.
+\textup{(S2)}: if the parameter arcs of $(t,\lambda)\in\cl W$ and
+$(t',\lambda')\in W$ covered $S^1$, their forward arcs would cover $J$; in
+the first form of \textup{(R2)} both would be h-sets for $o$, against
+Lemma~\ref{jt:C} for $o$, and in the second form both would have diameter
+less than $\frac12\diam J$, which is impossible. \textup{(S1)} follows from
+\textup{(a)} and \textup{(S2)} (the remark after \cite[Theorem~\extB{el:E}]{pB}).
+\cite[Theorem~\extB{el:E}]{pB} gives the square.
+
+Let $Q$ be a cyclic square with no marking in $W$, of side $s<\Gamma_W$.
+The marking at $p_i$ has the closing pair $x_i=(y_i,a_i)\notin W$, with
+forward arc $T_i$, backward arc $G_i$ and $d(x_i)=|p_i-p_{i-1}|=s$. By the
+definition of $\Gamma_W$, every $G_i$ is an h-set for $o$, and
+$s\ge\sqrt2\,r_o$ by Lemma~\ref{jt:Z} for $o$.
+\end{proof}
+
+Theorem~\ref{jt:J} is the case of the set $W$ of pairs whose forward arc is
+confined, and Remark~\ref{jt:Jrem}\textup{(3)} is \textup{(R3)} for it.
+
+\begin{theorem}[A scale that varies along the curve]\label{jt:VS}
+Let $o\in D$ and let $\tau\colon\mathcal A\to(0,\frac2{\sqrt5}r_o)$ be
+continuous: a scale for each oriented pair. Call the forward arc of
+$x\in\mathcal A$ \emph{confined} if it is confined at the scale $\tau(x)$,
+and let $W_\tau$ be the set of these $x$. Suppose that
+\begin{enumerate}
+\item[\textup{(a)}] $S^1\times(0,\varepsilon]\subset W_\tau$ for some
+$\varepsilon>0$, and
+\item[\textup{(C)}] there is no $x\in\mathcal A$ with $d(x)<\tau(x)$ whose
+forward arc is weakly confined and not confined at the scale $\tau(x)$.
+\end{enumerate}
+Then $J$ has a cyclic square none of whose arcs $T_i$ is confined at the
+scale $\tau(y_i,a_i)$. Hypothesis \textup{(C)} holds in particular if
+\begin{enumerate}
+\item[\textup{(C$'$)}] for every $x$ with $d(x)<\tau(x)$ one of the two
+arcs of $x$ is confined at the scale $\tau(x)$;
+\end{enumerate}
+and under \textup{(C$'$)} the side $s$ of every cyclic square none of whose
+arcs $T_i$ is confined at the scale $\tau(y_i,a_i)$ satisfies
+\[
+s\ \ge\ \min_{1\le i\le4}\tau(y_i,a_i).
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+$\psi(x)=\min\bigl(F^+(x)-\frac{\sqrt5}2\tau(x),\ E^+(x)-\min(\sqrt2\,\tau(x),r_o),\ w^+(x)-\tau(x)\bigr)$.
+It is continuous (Lemma~\ref{jt:cont}), $W_\tau=\{\psi<0\}$ is open,
+$\cl W_\tau\subset\{\psi\le0\}$ and $\partial W_\tau\subset\{\psi=0\}$. We
+verify the hypotheses of Proposition~\ref{jt:reg}. \textup{(R1)} is
+\textup{(a)}. \textup{(R2)}, first form: a pair of $\cl W_\tau$ has
+$\psi\le0$, so its forward arc is weakly confined at
+$\mathbf p^o_{\tau(x)}$, and $\tau(x)<\frac2{\sqrt5}r_o$; it is an h-set
+for $o$. \textup{(R3)}: let a special trapezoid of convex type, with closing
+side $b$, have its closing pair $x$ on $\partial W_\tau$. Then $\psi(x)=0$:
+the forward arc $A$ is weakly confined and not confined at the scale
+$\tau(x)$, and $\mrad(A)=\frac{\sqrt5}2\tau(x)$, or
+$E(A)=\min(\sqrt2\,\tau(x),r_o)\le\sqrt2\,\tau(x)$, or $w(A)=\tau(x)$.
+By Lemma~\ref{jt:trap}, $b<\tau(x)$ in each case. As $d(x)=b$, this is
+excluded by \textup{(C)}. Proposition~\ref{jt:reg} gives the square.
+
+\textup{(C$'$)} implies \textup{(C)}: if $d(x)<\tau(x)$ and the forward arc
+of $x$ is weakly confined and not confined at the scale $\tau(x)$, then by
+\textup{(C$'$)} the backward arc is confined; both arcs are h-sets for $o$,
+and they cover $J$, against Lemma~\ref{jt:C} for $o$.
+
+The side: let $Q$ be such a square and suppose $s<\tau(x_i)$ for every
+$i$, where $x_i=(y_i,a_i)$. The two arcs of $x_i$ are $T_i$ and $G_i$, and
+$d(x_i)=s$. By \textup{(C$'$)} one of them is confined at the scale
+$\tau(x_i)$, and it is not $T_i$; so $G_i$ is confined, and it is an h-set
+for $o$. Lemma~\ref{jt:Z} for $o$ gives $s\ge\sqrt2\,r_o>\tau(x_i)$, a
+contradiction.
+\end{proof}
+
+\begin{remark}[On the variable scale]\label{jt:VSrem}
+(1) The scale need not be bounded below, Lipschitz or symmetric in the two
+points; continuity is used only for $\partial W_\tau\subset\{\psi=0\}$.
+Hypothesis \textup{(a)} asks that short arcs be confined at their own scale.
+For a constant scale $\tau$, \textup{(C$'$)} is the hypothesis of
+Corollary~\ref{jt:scale} with $o=c_0$, and \textup{(C)} is that of
+Remark~\ref{jt:Jrem}\textup{(3)}.
+
+(2) \emph{The side is not at least $\sup\tau$.} The bound of
+Theorem~\ref{jt:VS} is the scale at one of the four pairs of neighbouring
+corners of the square, and it cannot be replaced by the supremum of
+$\tau$. Let $P=P(100)$ be the hub polygon of Proposition~\ref{jt:hubs},
+$o=c_0$, and $\tau_0=\frac54$, a scale that is good for the joint criterion
+(Proposition~\ref{jt:hubs}\textup{(1)}). Let $v$ be a vertex of $P$, and
+$x_0$ a pair whose points lie inside the two sides at $v$ and whose forward
+arc runs through $v$. Every pair $x$ in a small neighbourhood $U$ of $x_0$
+has its two points on these two sides, and its forward arc consists of at
+most two segments, so $w^+(x)\le d(x)$ (Lemma~\ref{jt:width}\textup{(4)}).
+Let $\varphi\ge0$ be continuous on $\mathcal A$, zero outside $U$, with
+$\tau=\tau_0+\varphi<\frac2{\sqrt5}\rho$, and with $\sup\tau$ as close to
+$\frac2{\sqrt5}\rho$ as we like. Confinement at the scale $\tau$ is
+monotone in $\tau$, so $W_\tau\supset W_{\tau_0}$ and \textup{(a)} holds.
+\textup{(C$'$)} holds: outside $U$ because $\tau_0$ is good, and at a pair
+$x\in U$ with $d(x)<\tau(x)$ because $w^+(x)\le d(x)<\tau(x)$. So
+Theorem~\ref{jt:VS} applies, with $\sup\tau$ above $269$, since
+$\rho(P)\ge300.8815$; but $S(P)=31.4693\ldots$, by the exact list of
+squares of $P$, which has one square (Proposition~\ref{jt:hubs}; result
+files \file{results/barriers/P100.gapj.txt} and \file{P100.barrier.txt}).
+\end{remark}
+
+\begin{theorem}[Boxes]\label{jt:box}
+Let $o\in D$ and $0<\tau<\frac2{\sqrt5}r_o$. For $j=1,\dots,k$ let
+$h_0^j<l^j\le r^j<h_1^j<h_0^j+1$, or $h_0^j<h_1^j<h_0^j+1$ with
+$l^j=h_1^j$ and $r^j=h_0^j$, and put
+\[
+I^L_j=\gamma([h_0^j,l^j]),\qquad I^R_j=\gamma([r^j,h_1^j]),\qquad H_j=\gamma([h_0^j,h_1^j]):
+\]
+two closed arcs of $J$ with disjoint interiors, $I^L_j$ before $I^R_j$ in
+the positive direction, and the arc $H_j$ from the first point of $I^L_j$
+to the last point of $I^R_j$; or, in the second case, $I^L_j=I^R_j=H_j$. The
+\emph{box} $\Omega_j$ is the set of pairs $(t,\lambda)\in\mathcal A$ with
+$h_0^j<t<l^j$ and $r^j<t+\lambda<h_1^j$: the oriented pairs $(p,q)$ with $p$
+in the interior of $I^L_j$, $q$ in the interior of $I^R_j$, and the forward
+arc from $p$ to $q$ in $H_j$. Its \emph{frontier} is
+$\cl{\Omega_j}\setminus\Omega_j$: the pairs $(t,\lambda)\in\mathcal A$ with
+$h_0^j\le t\le l^j$ and $r^j\le t+\lambda\le h_1^j$ for which $t$ or
+$t+\lambda$ is an end point of its interval. Suppose
+\begin{enumerate}
+\item[\textup{(B1)}] every $H_j$ is an h-set for $o$;
+\item[\textup{(B2)}] no pair of the frontier of a box is fat;
+\item[\textup{(B3)}] every two points $p\ne q$ of $J$ with $|p-q|<\tau$ are
+joined by an arc of $J$ that is confined at the scale $\tau$, or, in one of
+the two orders, form a pair of some box $\Omega_j$.
+\end{enumerate}
+Then $J$ has a cyclic square of side at least $\tau$ none of whose arcs
+$T_i$ is confined at the scale $\tau$ or is the forward arc of a pair of a
+box.
+\end{theorem}
+
+\begin{proof}
+Let $W_a$ be the set of pairs whose forward arc is confined at the scale
+$\tau$, and $W=W_a\cup\Omega_1\cup\dots\cup\Omega_k$. As
+$h_1^j-h_0^j<1$, the map $(t,u)\mapsto(t,u-t)$ is a homeomorphism from the
+open set $\{h_0^j<t<l^j,\ r^j<u<h_1^j,\ t<u\}$ of the plane onto
+$\Omega_j$; so $\Omega_j$ is open, and its closure in $\mathcal A$ is as
+stated. $W_a$ is open, as in the proof of Theorem~\ref{jt:J}, and so is
+$W$. We verify the hypotheses of Proposition~\ref{jt:reg}.
+
+\textup{(R1)}: the constant $\tau$ is positive, so $W_a$ contains a strip
+$S^1\times(0,\varepsilon]$ (step \textup{(a)} of the proof of
+Theorem~\ref{jt:J}). \textup{(R2)}, first form:
+$\cl W=\cl W_a\cup\cl{\Omega_1}\cup\dots\cup\cl{\Omega_k}$. A pair of
+$\cl W_a$ has a weakly confined forward arc, an h-set for $o$; a pair of
+$\cl{\Omega_j}$ has its forward arc in $H_j$, an h-set for $o$ by
+\textup{(B1)}.
+
+\textup{(R3)}: $\partial W$ lies in the union of the sets
+$\cl X\setminus W$ over the pieces $X$ of $W$. A point of
+$\cl{\Omega_j}\setminus\Omega_j$ is a frontier pair, not fat by
+\textup{(B2)}, so it is no closing pair (Lemma~\ref{jt:fatlem}). Let a
+special trapezoid of convex type, with closing side $b$, have its closing
+pair $x$ in $\cl W_a\setminus W$. As in step \textup{(c)} of the proof of
+Theorem~\ref{jt:J}, $x$ lies on $\partial W_a$, $b<\tau$, the forward arc $A$
+is weakly confined and not confined, so it is an h-set for $o$; the
+backward arc $A'$ is therefore not an h-set for $o$ (Lemma~\ref{jt:C}), and
+not confined. So the two end points of the closing side are closer than
+$\tau$ and are joined by no confined arc; by \textup{(B3)} they form a pair
+of some box in one of the two orders. If $x\in\Omega_j$, then $x\in W$,
+against the choice of $x$. If the reversed pair, whose forward arc is $A'$,
+lies in $\Omega_j$, then $A'\subset H_j$ is an h-set for $o$, against what
+was just shown.
+
+Proposition~\ref{jt:reg} gives a cyclic square with no marking in $W$; so
+no $T_i$ is confined or the forward arc of a pair of a box. Let its side
+$s$ be less than $\tau$. For each $i$ the points $p_{i-1},p_i$ are closer
+than $\tau$, and their two arcs are $T_i$ and $G_i$. By \textup{(B3)} one
+of three things holds. An arc between them is confined; it is not $T_i$,
+because $(y_i,a_i)\notin W_a$, so it is $G_i$, an h-set for $o$. Or the
+marking $(y_i,a_i)$, whose forward arc is $T_i$, lies in a box; this is
+excluded, because it is not in $W$. Or the reversed pair, whose forward arc
+is $G_i$, lies in a box $\Omega_j$; then $G_i\subset H_j$ is an h-set for
+$o$. So every $G_i$ is an h-set for $o$, and $s\ge\sqrt2\,r_o>\tau$ by
+Lemma~\ref{jt:Z} for $o$, a contradiction.
+\end{proof}
+
+\begin{remark}[What the boxes leave out of the hypothesis]\label{jt:boxrem}
+Pairs across a box need no confined arc: a pair of $\Omega_j$ closer than
+$\tau$ may have two arcs that are not confined at any scale, and the curve
+inside $H_j$ is otherwise restricted only by \textup{(B1)}. Hypotheses
+\textup{(B2)} and \textup{(B3)} still constrain it: \textup{(B2)} concerns
+every arc from an end point of $I^L_j$ or of $I^R_j$ into the other one (in
+the case $I^L_j=I^R_j$, every initial and every final sub-arc of $H_j$),
+and \textup{(B3)} demands a confined arc for the pairs closer than $\tau$
+with both points in $I^L_j$, or both in $I^R_j$, or one of them on the part
+of $H_j$ between $I^L_j$ and $I^R_j$, and for the frontier pairs, which are
+not in the open box. The proof uses this last point: a marking on the
+frontier of a box is not in $W$.
+\end{remark}
+
+\begin{proposition}[A $21$-gon on which all constant scales fail, by one box; computer-assisted]\label{jt:c21}
+Let $P$ be the $21$-gon of \cite[Proposition~\extC{lim:barrier}]{pC}, with
+vertices $v_0,\dots,v_{20}$ in the order of the display there, and let side
+$k$ be the segment $v_kv_{k+1}$. Let $o=(10,10)$, $\tau=\frac{39}{10}$, and
+take one box with $I^L=v_4v_5v_6v_7$ \textup{(}sides $4$, $5$, $6$\textup{)}
+and $I^R=v_8v_9v_{10}v_{11}$ \textup{(}sides $8$, $9$, $10$\textup{)}, so
+that $H=v_4\cdots v_{11}$. Then $o$ lies inside $P$,
+$r_o^2=\frac{4913}{50}$, $\tau<\frac2{\sqrt5}r_o$, and the hypotheses
+\textup{(B1)}, \textup{(B2)} and \textup{(B3)} of Theorem~\ref{jt:box} hold.
+So $P$ has a cyclic square of side at least $\frac{39}{10}$, and
+\[
+S(P)\ \ge\ \frac{39}{10}\ >\ 7.8\,\gm(P).
+\]
+\end{proposition}
+
+The box is the room of about $6$ by $6$ behind the door $v_5v_{10}$ of
+width $|v_5-v_{10}|=\sqrt{40009}/500=0.4000\ldots$ in the bottom wall of
+the right room. The door pair is bad for the joint criterion at every scale
+from $0.400045$ on (\cite[Proposition~\extC{lim:barrier}]{pC}, item 5); by
+Theorem~\ref{jt:box} it needs no confined arc. The polygon has
+$\rho(P)\in[10.011084,\,10.011185]$ and $\gm(P)\in[0.498814,\,0.499315]$,
+and the bound $S\ge\min(\sqrt2\,\rho,\gm)$ of \cite{pC} holds for $P$ by
+Theorem~\ref{jt:box}, and not only by the list of its squares, which gives
+$S(P)=19.9061\ldots$ (\cite[Proposition~\extC{lim:barrier}]{pC}).
+
+\begin{proof}
+We use the result file \file{results/barriers/refvscale.txt} of the
+program \file{refvscale}, which works in exact rational arithmetic and
+prints a validation block of
+$32$ cases with known answers, $13$ of them cases that must be refused or
+answered negatively, all passed. The polygon is \file{common21b.poly}; the
+program checks that it is simple and positively oriented, and that
+$|v_5-v_{10}|^2=\frac{40009}{250000}$.
+
+\emph{The point $o$.} The program decides exactly that $o$ is inside $P$,
+computes $r_o^2=\frac{4913}{50}$ exactly, and checks $5\tau^2<4r_o^2$ and
+$2\tau^2<r_o^2$; so $\min(\sqrt2\,\tau,r_o)=\sqrt2\,\tau$.
+
+\textup{(B1)}. The vertices $v_4,\dots,v_{11}$ have the second coordinates
+$\frac19$, $-\frac3{100}$, $-1$, $-7$, $-\frac{71}{10}$, $-\frac{11}{10}$,
+$-\frac9{250}$, $-\frac15$; so $H$ lies in the half-plane $\{y\le\frac19\}$,
+inside the open half-plane $\{y<10\}$, which does not contain $o$.
+
+\textup{(B2)}. The frontier consists of the twelve families of pairs with
+$p=v_4$ or $p=v_7$ and $q$ on side $8$, $9$ or $10$, and with $q=v_8$ or
+$q=v_{11}$ and $p$ on side $4$, $5$ or $6$. For each family the program
+certifies on the whole side that no pair of the family is fat, by one of
+three sufficient tests: the arc is a part of one side (width $0$); the side
+vectors along the arc lie in an open half-plane, so that the arc is
+monotone in a direction and has width at most $|p-q|$
+(Lemma~\ref{jt:width}\textup{(4)}); or the arc lies in the open disc of
+radius $\sqrt2\,|p-q|$ about its moving end point, or about its fixed end
+point, so that $E<\sqrt2\,|p-q|$. The largest distance of a point of a
+polygonal arc from a given point is attained at a vertex of the arc or at
+an end; so the last test is a finite set of inequalities between quadratic
+polynomials in the position of the moving point on its side, each verified
+to be positive on $[0,1]$ in exact arithmetic. As an independent check the
+program evaluates the definition of a fat pair exactly at $257$ rational
+positions on each family; none is fat.
+
+\textup{(B3)}. Two points on one side are joined by a segment, of width
+$0$; two points on two sides with a common vertex are joined by an arc of
+two segments, of width at most their distance
+(Lemma~\ref{jt:width}\textup{(4)}); in both cases the arc is confined at
+the scale $\tau$ when the points are closer than $\tau$. The program lists
+exactly the pairs of sides without a common vertex at distance less than
+$\tau$: they are $(4,6)$, $(8,10)$, $(17,19)$, $(17,20)$, $(18,20)$, $(4,9)$,
+$(4,10)$, $(5,9)$, $(5,10)$, $(6,9)$ and $(6,10)$. For each of the first five
+it checks that the side vectors of the sides from the first to the second
+lie in an open half-plane; then a linear function $u\cdot x$ is strictly
+monotone along the arc of $P$ through these sides, the arc between two
+points $p$, $q$ of the two sides lies between the lines through $p$ and $q$
+orthogonal to $u$, and its width is at most $|p-q|<\tau$
+(Lemma~\ref{jt:width}\textup{(4)}). For the last six it checks that the end
+points $v_4$, $v_7$ of $I^L$ and $v_{11}$ of $I^R$ that lie on these sides
+are at distance at least $\tau$ from the other side; so two points of such
+a pair of sides closer than $\tau$ lie in the interiors of $I^L$ and $I^R$,
+and in the order along $H$ they form a pair of the box.
+
+Finally $\frac{39}{10}>7.8\cdot0.499315\ge7.8\,\gm(P)$, with the enclosure
+of $\gm$ of \cite[Proposition~\extC{lim:barrier}]{pC}.
+\end{proof}
+
+\begin{remark}[A test against the list of squares]\label{jt:c21rem}
+The same program takes the exact list of the $15$ inscribed squares of $P$
+(all cyclic, no corner at a vertex) and decides exactly, for each marking,
+whether its closing pair lies in $W_a$, in the box, or on the boundary of
+either. Two squares, of sides $6.0852\ldots$ and $5.2895\ldots$, inside the
+small room, have one marking each in the box; no marking is in $W_a$ or on
+a boundary; the other $13$ squares have no marking in $W$, and the least of
+them has side $s$ with
+$s^2=\frac{123370290233070018112}{7841267846701359845}\ge\bigl(\frac{39}{10}\bigr)^2$,
+$s=3.9665\ldots$: the square across the corridor, of width about $3.9$.
+So the bound $\frac{39}{10}$ cannot be raised much with this box. An even
+number of squares with a marking in $W$ and an odd number without is what
+\cite[Corollary~\extB{el:PWodd}]{pB} predicts for a polygon in general position; that
+$P$ is in general position in the sense of \cite[Definition~\extK{el:gp}]{pK} has not
+been verified; it is known only that no two of its sides are parallel and
+no two adjacent sides are perpendicular. This is a test of Theorem~\ref{jt:box}, not a proof of
+anything; an odd count would have refuted it.
+\end{remark}
+
+\subsection{Excision of an arbitrary arc}\label{jt:excsec}
+
+\begin{theorem}[Excision]\label{jt:exc}
+Let $K$ be a convex polygon with inradius $\rho_K$ and an incentre $o$, let
+$[v_1,v_2]$ be a side of $K$ with unit direction $u=(v_2-v_1)/|v_2-v_1|$,
+let $a$ be a point of this side with $\ell_1=|a-v_1|$ and
+$\ell_2=|a-v_2|$, let $\delta_a$ be the distance from $a$ to the union of
+the other sides of $K$, and let $\lambda_0$ be the least distance between
+two sides of $K$ without a common vertex \textup{(}$+\infty$ for a
+triangle\textup{)}. Let $R>0$ and $\tau>0$ with
+\[
+6R\le\min(\ell_1,\ell_2),\qquad 3R<\rho_K,\qquad R<\delta_a,
+\]
+\[
+\tau\le\delta_a-R,\qquad\tau<\lambda_0,\qquad\tau<\frac2{\sqrt5}(\rho_K-R).
+\]
+Let $A$ be any Jordan arc from $a-Ru$ to $a+Ru$ that lies in the closed
+disc $\cl B(a,R)$ and meets $K$ only in its end points, and let $J$ be the
+curve obtained from $K$ by replacing the segment $[a-Ru,a+Ru]$ by $A$. Then
+$J$ is a Jordan curve and has an inscribed square of side at least $\tau$.
+\end{theorem}
+
+\begin{proof}
+$J$ is the union of two arcs, $K$ without the open segment
+$(a-Ru,a+Ru)$ and $A$, which meet only in their end points; so it is a
+Jordan curve. Every point of $K$ is at distance at least $\rho_K$ from $o$,
+and every point of $A$ at distance at least $\rho_K-R$, as $a\in K$; so
+$r_o\ge\rho_K-R>2R$. The straight-line homotopy between $A$ and the segment
+$[a-Ru,a+Ru]$, both parametrised by $[0,1]$ with the same end points, stays
+in the convex set $\cl B(a,R)$, which does not contain $o$ because
+$|o-a|\ge\rho_K>R$. So $J$ and $K$ have the same winding number about $o$,
+which is not $0$ \textup{(T2)}, and $o$ lies in the interior of $J$.
+Orient $J$ positively and name the ends of the side so that the arc $I$ of
+$J$ from $v_1$ to $v_2$ that contains $A$ runs in the positive direction:
+$I=[v_1,a-Ru]\cup A\cup[a+Ru,v_2]$. We apply Theorem~\ref{jt:box} with $o$,
+$\tau$ and one box with $I^L=I^R=H=I$. Then $\tau<\frac2{\sqrt5}r_o$.
+
+\textup{(B1)}. $I$ is connected and lies in the closed strip of width $2R$
+about the line through $v_1$ and $v_2$, and $2R<\rho_K-R\le r_o$; it is an
+h-set for $o$ by Lemma~\ref{jt:H}\textup{(2)} for $o$.
+
+\textup{(B2)}. The frontier pairs are $(v_1,z)$ with forward arc $I[v_1,z]$
+and $(z,v_2)$ with forward arc $I[z,v_2]$, for $z\in I$. Consider
+$(v_1,z)$, with $d=|v_1-z|$. If $z\in[v_1,a-Ru]$, the arc is a segment, of
+width $0$. If $z\in A$, then $d\ge\ell_1-R$, and every point of the arc is
+within $\ell_1+R$ of $v_1$; and $\ell_1+R\le\sqrt2\,(\ell_1-R)$, because
+$\ell_1\ge6R>(3+2\sqrt2)R$; so $E\le\sqrt2\,d$. If $z\in[a+Ru,v_2]$, then
+$d\ge\ell_1+R$, and every point of the arc is within $\max(d,\ell_1+R)=d$
+of $v_1$, so $E\le d$. In no case is the pair fat. The pairs $(z,v_2)$ are
+treated in the same way, with $\ell_2$.
+
+\textup{(B3)}. Let $p\ne q$ be points of $J$ with $|p-q|<\tau$.
+
+\emph{Both in $I$.} In their order along $I$ they form a pair of the box
+unless one of them is $v_1$ or $v_2$; then they form a frontier pair, say
+$(v_1,z)$ (the case of $v_2$ is the same). If $z\in[v_1,a-Ru]$, the arc
+$I[v_1,z]$ is a segment, of width $0<\tau$. Otherwise
+$\tau>|v_1-z|\ge\ell_1-R\ge5R>2R$, and $I[v_1,z]$ lies in the strip of
+width $2R$, so its width is less than $\tau$. In both cases it is confined.
+
+\emph{Not both in $I$;} say $p\notin I$. Then $p$ is a point of $K$ on
+another side. If $q$ were in $A$, then $|p-q|\ge|p-a|-R\ge\delta_a-R\ge\tau$;
+so $q\in K$. As $|p-q|<\lambda_0$, the points $p$, $q$ lie on one side of
+$K$, or on two sides with a common vertex $v$, and the arc of $K$ between
+them of at most two segments has width at most $|p-q|<\tau$
+(Lemma~\ref{jt:width}\textup{(4)}). If this arc does not contain the
+segment $(a-Ru,a+Ru)$, it is an arc of $J$, and it is confined. If it does,
+then $q$ lies on $[v_1,v_2]$ and $p$ on the other side $\Sigma$ at a common
+vertex, say $v=v_1$, and $q=v_1+s\,u$ with $s\ge\ell_1+R$. The function
+$s\mapsto\operatorname{dist}(v_1+s\,u,\Sigma)$ is convex, non-negative and
+$0$ at $s=0$, hence nondecreasing for $s\ge0$; so
+$|p-q|\ge\operatorname{dist}(q,\Sigma)\ge\operatorname{dist}(a,\Sigma)\ge\delta_a>\tau$,
+a contradiction.
+
+Theorem~\ref{jt:box} gives a cyclic square of side at least $\tau$.
+\end{proof}
+
+\begin{remark}[On the excision theorem]\label{jt:excrem}
+(1) The arc $A$ is arbitrary: it need not be rectifiable or locally
+monotone, and it may have positive area. Hypothesis \textup{(B3)} is
+verified for it through the box alone, and \textup{(B2)} uses of $A$ only
+that it lies in $\cl B(a,R)$. We have not compared the class of these curves
+with the classes covered by earlier existence theorems
+(Remark~\ref{jt:exist}); no new existence is claimed.
+
+(2) ``Small'' means: $R$ at most a sixth of the distance from $a$ to either
+end of the side, less than a third of the inradius, and less than the
+distance from $a$ to the other sides. The bound $\tau$ can be taken up to
+$\min(\delta_a-R,\lambda_0,\frac2{\sqrt5}(\rho_K-R))$, strictly below the
+last two. As $\delta_a$ can be much smaller than $\rho_K$ (for $a$ near a
+sharp corner of $K$), the square has a size comparable to that of $K$ only
+when $a$ lies in the middle part of a side.
+
+(3) The statement is trivial when $K$ has an inscribed square of side at
+least $\tau$ with no corner in $\cl B(a,R)$; its corners are then on $J$.
+It is not trivial when every such square has a corner there.
+\end{remark}
+
+\subsection{Fat ladders}\label{jt:laddersec}
+
+For $0<\varepsilon<1$ let $B_\varepsilon=S^1\times(0,\varepsilon)$, let
+$U_\varepsilon$ be the union of the components of $\mathcal F$ that meet
+$B_\varepsilon$, and $W_\varepsilon=B_\varepsilon\cup U_\varepsilon$. For a
+pair $x=(t,\lambda)$ let $D^+(x)$ be the diameter of its forward arc; as in
+the proof of Lemma~\ref{jt:cont}, $D^+$ is continuous on $\mathcal A$, since
+the diameter is Lipschitz for the Hausdorff distance.
+
+\begin{lemma}\label{jt:Weps}
+$W_\varepsilon$ is open, contains $S^1\times(0,\frac\varepsilon2]$, and
+$\partial W_\varepsilon\cap\mathcal F=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+The first two statements are clear. Let $x\in\mathcal F\cap\cl W_\varepsilon$
+and let $C$ be its component in $\mathcal F$, an open neighbourhood of $x$.
+So $C$ meets $B_\varepsilon$ or one of the components that make up
+$U_\varepsilon$; in the second case it is that component. In both cases
+$C\subset U_\varepsilon$, and $x\in W_\varepsilon$.
+\end{proof}
+
+\begin{theorem}[A square unless there is a fat ladder]\label{jt:E}
+Let $J$ be a Jordan curve.
+\begin{enumerate}
+\item Suppose that for some $\delta>0$ and some $r'<\frac12\diam J$ every
+component of $\mathcal F$ that contains a pair whose forward arc has
+diameter less than $\delta$ consists of pairs whose forward arcs have
+diameter at most $r'$. Then $J$ has an inscribed square.
+\item Suppose that for some $o\in D$ and some $\varepsilon\in(0,1)$ the
+forward arc of every pair of $\cl W_\varepsilon$ is an h-set for $o$. Then
+$J$ has a cyclic square of side at least
+$\min(\sqrt2\,r_o,\Gamma_{W_\varepsilon})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Choose $\varepsilon$ so small that every parameter arc of length less
+than $\varepsilon$ has an image of diameter less than $\min(\delta,r')$.
+A pair of $B_\varepsilon$ has $D^+<r'$; a component of $\mathcal F$ that
+meets $B_\varepsilon$ contains a pair with $D^+<\delta$, so $D^+\le r'$ on
+it. So $D^+\le r'$ on $W_\varepsilon$, and by continuity on
+$\cl W_\varepsilon$. By Lemma~\ref{jt:Weps}, Proposition~\ref{jt:reg}
+applies to $W_\varepsilon$, with \textup{(R2)} in its second form.
+(2) Proposition~\ref{jt:reg} with \textup{(R2)} in its first form and
+Lemma~\ref{jt:Weps}.
+\end{proof}
+
+A \emph{fat ladder} is a path in $\mathcal F$: a continuous family of
+oriented sub-arcs of $J$, each wider than its chord and reaching farther
+than $\sqrt2$ chords from both its end points and $\frac{\sqrt5}2$ chords
+from the midpoint of its chord.
+
+\begin{corollary}[Fat ladders]\label{jt:ladder}
+Let $J$ be a Jordan curve without an inscribed square. Then for every
+$\delta>0$ and every $r'<\frac12\diam J$ there is a fat ladder from a pair
+whose forward arc has diameter less than $\delta$ to a pair whose forward
+arc has diameter more than $r'$. The ladder may depend on $\delta$ and $r'$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{jt:E}\textup{(1)} some component $C$ of $\mathcal F$
+contains a pair with $D^+<\delta$ and a pair with $D^+>r'$. $C$ is a
+connected open subset of a surface, hence path-connected.
+\end{proof}
+
+For $r'<\frac12\diam J$ let $\mathcal H_{r'}$ be the union of the
+components of $\mathcal F$ that contain a pair $x$ with $D^+(x)>r'$, and
+$\Lambda_{r'}$ the set of $t\in S^1$ such that $(t,0)$ lies in the closure
+of $\mathcal H_{r'}$ in $S^1\times[0,1)$.
+
+\begin{proposition}[The ladder set]\label{jt:lset}
+\textup{(1)} The sets $\Lambda_{r'}$ are closed and decrease as $r'$
+grows. If $\Lambda_{r'}=\emptyset$ for some $r'$, then $J$ has an inscribed
+square. So if $J$ has no inscribed square, there is a point $x=\gamma(t)$
+of $J$, with $t$ in the intersection of all $\Lambda_{r'}$, such that for
+every $\delta>0$ and every $r'<\frac12\diam J$ a fat ladder leads from a
+pair whose forward arc lies in $B(x,\delta)$ to a pair whose forward arc
+has diameter more than $r'$.
+
+\textup{(2)} Let $W\subset\mathcal A$ be open, with
+$\partial W\cap\mathcal F=\emptyset$ and $D^+\le r'$ on $\cl W$ for some
+$r'<\frac12\diam J$, and let $E_W$ be the set of $t\in S^1$ such that
+$(t,0)$ lies in the closure of $\mathcal A\setminus W$ in
+$S^1\times[0,1)$. Then $E_W\supset\Lambda_{r'}$; and equality holds for
+$W=(B_\varepsilon\setminus\cl{\mathcal H_{r'}})\cup V_\varepsilon$, where
+$V_\varepsilon$ is the union of the components of $\mathcal F$ that meet
+$B_\varepsilon$ and are not in $\mathcal H_{r'}$, and $\varepsilon$ is so
+small that every parameter arc of length less than $\varepsilon$ has an
+image of diameter less than $r'$; this $W$ has the properties assumed.
+\end{proposition}
+
+\begin{proof}
+(1) $\Lambda_{r'}$ is the intersection of the closed set
+$S^1\times\{0\}$ with a closure, so it is closed, and $\mathcal H_{r'}$
+decreases as $r'$ grows. Suppose $\Lambda_{r'}=\emptyset$. Then
+$\mathcal H_{r'}\cap B_\varepsilon=\emptyset$ for some $\varepsilon>0$:
+otherwise there are $(t_k,\lambda_k)\in\mathcal H_{r'}$ with
+$\lambda_k\to0$, and a limit point $t$ of $(t_k)$ is in $\Lambda_{r'}$. The
+function $(t,\lambda)\mapsto D^+(t,\lambda)$, extended by $0$ at
+$\lambda=0$, is continuous on $S^1\times[0,1)$ and nondecreasing in
+$\lambda$; let $\delta=\min_tD^+(t,\varepsilon/2)>0$. A pair with
+$D^+<\delta$ has $\lambda<\varepsilon/2$, so it lies in $B_\varepsilon$,
+and its component in $\mathcal F$ is not in $\mathcal H_{r'}$: all its
+pairs have $D^+\le r'$. Theorem~\ref{jt:E}\textup{(1)} gives a square. If
+$J$ has no inscribed square, the sets $\Lambda_{r'}$ are compact, not
+empty and nested, so their intersection contains some $t$. Let $\delta>0$
+and $r'<\frac12\diam J$. There are pairs of $\mathcal H_{r'}$ arbitrarily
+close to $(t,0)$; by the uniform continuity of $\gamma$ the forward arc of
+such a pair lies in $B(\gamma(t),\delta)$ when the pair is close enough,
+and its component contains a pair with $D^+>r'$. A path in that component
+is the ladder.
+
+(2) A component $C$ of $\mathcal F$ in $\mathcal H_{r'}$ contains a pair
+with $D^+>r'$, so it is not contained in $W$; by
+Lemma~\ref{jt:fatlem}\textup{(2)} it does not meet $W$. So
+$\mathcal H_{r'}\subset\mathcal A\setminus W$, and
+$\Lambda_{r'}\subset E_W$.
+
+Now let $W$ be the set defined in the statement. It is open. Pairs of
+$B_\varepsilon$ have $D^+<r'$, and pairs of $V_\varepsilon$ have
+$D^+\le r'$; by continuity $D^+\le r'$ on $\cl W$. Let
+$x\in\mathcal F\cap\cl W$ and $C$ its component, an open neighbourhood of
+$x$, which therefore meets $W$. If $C\subset\mathcal H_{r'}$, then $C$ is
+disjoint from $B_\varepsilon\setminus\cl{\mathcal H_{r'}}$ and from the
+other components of $\mathcal F$, so from $W$; this is impossible. So $C$
+is not in $\mathcal H_{r'}$. If $C$ meets $B_\varepsilon$, then
+$C\subset V_\varepsilon\subset W$. If not, $C$ is disjoint from
+$B_\varepsilon$ and from the components that make up $V_\varepsilon$, so
+from $W$, again impossible. Hence $x\in W$, and
+$\partial W\cap\mathcal F=\emptyset$. Finally let $t\in E_W$. Points of
+$\mathcal A\setminus W$ near $(t,0)$ have $\lambda<\varepsilon$, so they are
+not in $B_\varepsilon\setminus\cl{\mathcal H_{r'}}$: they lie in the closure
+of $\mathcal H_{r'}$ in $\mathcal A$. So $(t,0)$ lies in the closure of
+$\mathcal H_{r'}$ in $S^1\times[0,1)$, and $t\in\Lambda_{r'}$.
+\end{proof}
+
+By (2), every region to which Proposition~\ref{jt:reg} could be applied
+with \textup{(R2)} in its second form at the diameter $r'$ and with
+$\partial W\cap\mathcal F=\emptyset$ must give up the bottom of the
+cylinder at least at the points of $\Lambda_{r'}$, and there is such a
+region that gives it up only there. Theorem~\ref{jt:E} is a conditional
+existence statement: we do not know a Jordan curve that satisfies its
+hypothesis and on which no inscribed square is known by other means, and
+Corollary~\ref{jt:ladder} does not reduce the inscribed square problem to a
+statement that we can prove.

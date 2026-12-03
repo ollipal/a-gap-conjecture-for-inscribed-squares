@@ -1,0 +1,1065 @@
+% gap_m05_inradius.tex -- main part, Section 5: squares at the scale of the inradius.
+\section{Squares at the scale of the inradius}\label{sec:nobottle}
+
+Theorem~\ref{el:main} is applied here to the loop of first exits from the
+discs of radius $r\le\rho$ about the points of the curve, with its jumps
+bridged. The result (Theorem~\ref{nb:U}) is that if no special trapezoid lies
+on a bridge of the first exit at radius $r$, the curve has an inscribed square
+of side at least $\gEr{r}$; for $r=\rho$ this is a non-local square, and $S\ge \gE$.
+Only the special trapezoids of convex type have to be excluded, and the
+square is $r$-large (Theorem~\ref{nb:R}, which rests on the theorem for
+regions of pairs, Theorem~\ref{el:E}). The hypothesis holds
+\begin{itemize}
+\item when $\gEr{r}\ge r/\sqrt2$, for the convex type
+(Corollary~\ref{nb:Rgap}): a special trapezoid of convex type on a bridge
+has a closing side shorter than $r/\sqrt2$, and its closing side is an
+endpoint-admissible pair at radius $r$. So $\gE\ge\rho/\sqrt2$ gives a
+$\rho$-large square, which is non-local, and $S\ge \gE$;
+\item in particular when $\gEr{r}=r$: then the curve, once it has left the open disc, does not
+return to it, and bridging is needed only
+where the curve runs along the circle of radius $r$ about one of its points
+(Theorem~\ref{nb:main}, which is proved directly from Theorem~\ref{nb:U});
+\item when the first exit does not jump at all: for $C^2$ curves with curvature
+less than $2/\rho$, and for polygons with sides at least $\rho$ and interior
+angles between $90^\circ$ and $270^\circ$ (Corollaries~\ref{nb:X}, \ref{nb:C2},
+\ref{nb:poly});
+\item for polygons all of whose sides are longer than $2\rho$
+(Corollary~\ref{nb:long}).
+\end{itemize}
+The last two classes contain curves with necks, with $\gE/\rho$ as small
+as one likes, and in them special trapezoids of both types are excluded. The hypothesis fails for the examples that make the problem
+hard, hubs with thin wedges between the rooms. Other loops (the first exit at
+a radius between $\rho$ and $2\rho$, constant or varying along the curve, or
+any loop above the first exit no two of whose loop arcs cover the curve) are
+treated in Appendix~\ref{app:deferred} (Section~\ref{nb:loops}); the facts on
+first exits at radii below $2\rho$ that later sections use are proved in
+Section~\ref{nb:below2rho}. A form of the
+results at radii far below the inradius is in the note \cite{nPolygons}.
+
+Throughout, $J=\gamma(S^1)$ is a Jordan curve with interior $D$ and inradius
+$\rho$, $\cl B(a,r)$ is the closed disc, and $\gEr{r}$ is the endpoint gap at radius $r$
+of Section~\ref{sec:prelim}. For an incentre $c_0$ the open disc $B(c_0,\rho)$
+lies in $D$, so every point of $J$ is at distance at least $\rho$ from $c_0$.
+Parametrisations are by $S^1=\mathbb R/\mathbb Z$ and positively oriented, and
+$[x,y]$, $(x,y)$ denote the closed and open parameter arcs from $x$ in the
+positive direction to $y$. The orientation is fixed: ``first exit'', ``jump
+point'', ``dip'' and ``bridge'' below refer to the positive direction.
+Every statement has a mirror form for the negative direction, obtained by
+applying it to a mirror image of $J$.
+
+For $0<r\le\rho$ and $t\in S^1$ let $\tau_r(t)$ be the first parameter after
+$t$ with $|\gamma(\tau_r(t))-\gamma(t)|=r$. It exists by
+Lemma~\ref{lem:basic}(1). The arc from $\gamma(t)$ to $\gamma(\tau_r(t))$ lies in $\cl B(\gamma(t),r)$. Consider the condition
+\begin{quote}
+$(X_r)$\quad for every $t$ and every $\delta>0$ there is
+$x\in(\tau_r(t),\tau_r(t)+\delta)$ with $|\gamma(x)-\gamma(t)|>r$:
+\end{quote}
+the curve leaves the closed disc immediately after it first reaches the
+circle.
+
+\begin{lemma}[First exit]\label{loc:exit}
+Let $0<r\le\rho$ and let $\gamma$ be a parametrisation of $J$.
+\begin{enumerate}
+\item $t\mapsto\tau_r(t)-t$ is lower semicontinuous, and continuous if $(X_r)$
+holds.
+\item If $\gamma$ is $C^2$ with curvature at most $\kappa$ in absolute value,
+then $(X_r)$ holds for every $r<2/\kappa$.
+\end{enumerate}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:deferred} (Section~\ref{nb:lemmaproofs}).
+
+\subsection{Discs that meet the curve in one arc}
+
+\begin{lemma}\label{nb:arc}
+Let $0<r\le\rho$.
+\begin{enumerate}
+\item For every $a\in J$ there is $x\in J$ with $|x-a|\ge2\rho$. In particular
+$J$ is not contained in the closed disc $\cl B(a,r)$.
+\item $0<\gEr{r}(J)\le r$.
+\item $\gEr{r}(J)=r$ if and only if for every $a\in J$ the set $J\cap B(a,r)$ is
+connected.
+\item Suppose $\gEr{r}(J)=r$, and let $a=\gamma(t)$. Then there are parameters
+$t^-\ne t^+$ with $t\in(t^-,t^+)$ such that
+\[
+J\cap B(a,r)=\gamma\bigl((t^-,t^+)\bigr),\qquad
+|\gamma(t^-)-a|=|\gamma(t^+)-a|=r,
+\]
+the first exit is $\tau_r(t)=t^+$, and
+\[
+|\gamma(x)-a|\ge r\qquad\text{for every }x\in[t^+,t^-].
+\]
+\end{enumerate}
+\end{lemma}
+
+In words, (3) says that $\gEr{r}=r$ exactly when every open disc of radius $r$
+centred on $J$ meets $J$ in a single arc, and (4) that the curve,
+once it has left such a disc, does not come back into it, on either side.
+
+The proof is in Appendix~\ref{app:deferred} (Section~\ref{nb:lemmaproofs}).
+
+\subsection{Directions seen from an incentre}
+
+\begin{lemma}\label{nb:angle}
+Let $c$ be a point of the plane and $x,p$ points with $|x-c|\ge\rho$ and
+$|p-c|\ge\rho$, and let $\alpha\in[0,\pi]$ be the angle at $c$ between $x$ and
+$p$.
+\begin{enumerate}
+\item If $|x-p|\le\rho$ then $\alpha\le60^\circ$, and if $|x-p|<\rho$ then
+$\alpha<60^\circ$.
+\item If $|x-p|<\sqrt2\,\rho$ then $\alpha<90^\circ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $u=|x-c|$ and $d=|p-c|$, so that $|x-p|^2=u^2+d^2-2ud\cos\alpha$.
+(1) We have $u^2+d^2-ud=(u-d)^2+ud\ge ud\ge\rho^2$. So if $|x-p|\le\rho$ then
+\[
+\cos\alpha=\frac{u^2+d^2-|x-p|^2}{2ud}\ \ge\ \frac{u^2+d^2-\rho^2}{2ud}\ \ge\
+\frac{ud}{2ud}=\frac12,
+\]
+and the first inequality is strict if $|x-p|<\rho$. (2) If $\alpha\ge90^\circ$
+then $|x-p|^2\ge u^2+d^2\ge2\rho^2$.
+\end{proof}
+
+The next lemma gives a parametrisation for all radii up to $\rho$ (the parametrisation lemma of the local form in \cite{nPolygons} is a simpler form, restricted to radii
+below $0.39\,\rho$).
+
+\begin{lemma}[Parametrisation up to the inradius]\label{nb:param}
+For every $p\in J$ let $I(p)\subset\cl B(p,\rho)$ be a closed arc of $J$, not
+all of $J$. Then $J$ has a positively oriented parametrisation by
+$S^1=\mathbb R/\mathbb Z$ in which every $I(p)$ has length at most
+$277/576<1/2$.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:deferred} (Section~\ref{nb:lemmaproofs}).
+
+\subsection{First exit, jump points and bridges}
+
+In this subsection $0<r<2\rho$; the theorems of this section use
+$r\le\rho$, and \cite[Section~\extD{sec:law}]{pD} uses radii up to
+$2\rho$. For $p\in J$ let $E(p)$ be the first point of $J$ after $p$,
+in the positive direction, at distance $r$ from $p$; it exists because $J$
+has a point at distance at least $2\rho>r$ from $p$
+(Lemma~\ref{nb:arc}(1)) and the distance from $p$ varies continuously along
+$J$. Let $I^E(p)$ be the
+closed arc of $J$ from $p$ in the positive direction to $E(p)$; so
+$I^E(p)\subset\cl B(p,r)$, and in a parametrisation $E(\gamma(t))=\gamma(\tau_r(t))$,
+where $\tau_r(t)$ is the first parameter after $t$ with
+$|\gamma(\tau_r(t))-\gamma(t)|=r$, as above but now for every $r<2\rho$.
+Let $I^*(p)$ be the set of all points $\lim x_n$, where $p_n\to p$ in $J$,
+$x_n\in I^E(p_n)$ and $(x_n)$ converges. This definition does not use a
+parametrisation. In a parametrisation $\gamma$ write
+\[
+\ell(t)=\tau_r(t)-t\in(0,1),\qquad
+\ell^*(t)=\inf_{\delta>0}\ \sup_{|s-t|<\delta}\ell(s)\ \ge\ \ell(t),
+\]
+the upper semicontinuous envelope of $\ell$.
+
+\begin{lemma}[First exit and bridges]\label{nb:bridge}
+Let $0<r<2\rho$, let $\gamma$ be a positively oriented parametrisation of $J$,
+and $p=\gamma(t)$.
+\begin{enumerate}
+\item $\ell^*(t)<1$ and $I^*(p)=\gamma\bigl([t,\,t+\ell^*(t)]\bigr)$. So $I^*(p)$
+is a closed arc of $J$ that starts at $p$ and contains $I^E(p)$, and it is not
+all of $J$.
+\item $I^*(p)\subset\cl B(p,r)$, and its end point
+$e^*(p)=\gamma(t+\ell^*(t))$ is at distance $r$ from $p$.
+\item $\ell^*$ is upper semicontinuous.
+\item If $q=\gamma(t+\lambda)$ with $\ell(t)\le\lambda\le\ell^*(t)$, then
+$\reach(p,q)\ge r$, and so $|p-q|\ge \gEr{r}(J)>0$.
+\end{enumerate}
+\end{lemma}
+
+The proof uses about the radius only that $J$ has a point at distance at
+least $2\rho>r$ from each of its points (Lemma~\ref{nb:arc}(1), which does
+not depend on $r$), and, in part~(4), that $\gEr{r}(J)>0$. Parts (1)--(3) use
+only that every point of $J$ has a point of $J$ at distance greater than
+$r$; \cite[Section~\extD{law:sec}]{pD} uses them in this form.
+
+\begin{proof}
+(1) By Lemma~\ref{nb:arc}(1) there is $u\ne t$ with
+$|\gamma(u)-\gamma(t)|\ge2\rho>r$. Choose $\delta>0$ smaller than the distance
+from $t$ to $u$ in $S^1$ and such that $|\gamma(u)-\gamma(s)|>r$ for
+$|s-t|<\delta$. For such $s$ the distance from $\gamma(s)$ along the arc from
+$s$ counterclockwise to $u$ starts at $0$ and ends above $r$, so
+$\tau_r(s)\in(s,u)$ and $\ell(s)<u-s$. Hence $\ell^*(t)\le u-t<1$. Let
+$p_n=\gamma(s_n)\to p$, so $s_n\to t$, and $x_n=\gamma(v_n)\to x$ with
+$v_n\in[s_n,s_n+\ell(s_n)]$. Then $v_n-s_n\le\ell(s_n)$, so every limit of
+$v_n-s_n$ lies in $[0,\ell^*(t)]$, and $x\in\gamma([t,t+\ell^*(t)])$.
+Conversely, let $0\le\lambda\le\ell^*(t)$. Choose $s_n\to t$ with
+$\ell(s_n)\to\ell^*(t)$ and put $v_n=s_n+\min(\lambda,\ell(s_n))$; then
+$\gamma(v_n)\in I^E(\gamma(s_n))$ and $\gamma(v_n)\to\gamma(t+\lambda)$. The
+constant sequence $p_n=p$ shows $I^E(p)\subset I^*(p)$.
+
+(2) With the notation just used, $|x_n-p_n|\le r$, so $|x-p|\le r$. For the end
+point take $s_n\to t$ with $\ell(s_n)\to\ell^*(t)$: then
+$|\gamma(s_n+\ell(s_n))-\gamma(s_n)|=r$ for all $n$, and in the limit
+$|\gamma(t+\ell^*(t))-\gamma(t)|=r$.
+
+(3) holds for every envelope of this form: if $\ell^*(t)<c$ then
+$\sup_{|s-t|<\delta}\ell(s)<c$ for some $\delta>0$, and then $\ell^*(t')<c$
+for $|t'-t|<\delta$.
+
+(4) Since $0<\ell(t)\le\lambda\le\ell^*(t)<1$, we have $q\ne p$. The arc from
+$p$ counterclockwise to $q$ contains $E(p)$, at distance $r$ from $p$. The
+other arc, from $q$ counterclockwise to $p$, contains
+$\gamma([t+\ell^*(t),t+1])$, hence every point of $J$ outside $I^*(p)$. By
+Lemma~\ref{nb:arc}(1), $J$ has a point at distance at least $2\rho>r$ from
+$p$, hence outside $\cl B(p,r)$, and by (2) it is not in $I^*(p)$. So both
+arcs contain a point at distance at least $r$ from $p$: $\reach(p,q)\ge r$,
+and $|p-q|\ge \gEr{r}$ by the definition of $\gEr{r}$. Finally $\gEr{r}>0$: for
+$r\le\rho$ by Lemma~\ref{nb:arc}(2), and for $\rho<r<2\rho$ because $\gEr{r}$ is
+nondecreasing in $r$, so that $\gEr{r}\ge \gEr{\rho}=\gE>0$
+(Lemma~\ref{lem:basic}(2)).
+\end{proof}
+
+A point $p\in J$ is a \emph{jump point} (at radius $r$) if $I^*(p)\ne I^E(p)$,
+that is, $\ell(t)<\ell^*(t)$: the curve reaches the circle of radius $r$ about
+$p$ at $E(p)$ from the open disc and continues in the closed disc. The arc of $J$
+from $E(p)$ to $e^*(p)$ is then the \emph{dip} of $p$, and the pairs $(p,q)$
+with $q$ in the dip form the \emph{bridge} at $p$. By
+Lemma~\ref{nb:bridge}(4) every pair on a bridge is endpoint-admissible at radius $r$.
+A \emph{bridge trapezoid} is a special trapezoid whose first corner is a jump
+point $p$ and whose last corner lies in the dip of $p$, strictly between its
+ends $E(p)$ and $e^*(p)$; it has sides $a>b\ge \gEr{r}$, and for $r=\rho$ all
+four of its sides are at least $\gE$. The converse of
+Lemma~\ref{nb:bridge}(4) is not claimed: an endpoint-admissible pair at radius $r$ need not
+lie on a bridge. In particular a neck between two walls produces no
+jump at all (the section on the open case as a problem on loops in the report \cite{rStructure}).
+
+\subsection{Squares outside the loop of first exits}
+
+In this subsection $p_1,\dots,p_4$ are the corners of a cyclic square $Q$,
+with the arcs $T_i$, $G_i$ and the heights $h_i(Q)$ of
+Definition~\ref{def:large}. The square $Q$ is $r$-large exactly when, for
+each $i$, the corner $p_{i-1}$ does not come before the first exit $E(p_i)$.
+
+\begin{lemma}[An $r$-large square has side at least $\gEr{r}$]\label{nb:S}
+Let $0<r\le\rho$ and let $p_1,\dots,p_4$ be the corners of an $r$-large cyclic
+square of side $s$. Then $s\ge r$, or
+$\reach(p_i,p_{i-1})\ge r$ for some $i$. In either case $s\ge \gEr{r}(J)$. For
+$r=\rho$ the square is non-local.
+\end{lemma}
+
+\begin{proof}
+Suppose $s<r$. The two arcs of $J$ between $p_i$ and $p_{i-1}$ are $T_i$ and
+$G_i$, and $T_i$ contains a point at distance at least $r$ from $p_i$. If, for
+some $i$, the arc $G_i$ also contains such a point, then
+$\reach(p_i,p_{i-1})\ge r$. Suppose not: $G_i\subset B(p_i,r)$ for all four
+$i$. Let $c_0$ be an incentre. Every $x\in J$ lies on some $G_i$, so
+$|x-p_i|<r\le\rho$, and by Lemma~\ref{nb:angle}(1) the direction of $x$ seen
+from $c_0$ makes an angle of less than $60^\circ$ with that of $p_i$. Any two
+corners are at distance at most $\sqrt2\,s<\sqrt2\,\rho$, so by
+Lemma~\ref{nb:angle}(2) the direction of $p_i$ makes an angle of less than
+$90^\circ$ with that of $p_1$. So the direction of every point of $J$ makes an
+angle of less than $150^\circ$ with that of $p_1$. But the ray from $c_0$ in the
+direction opposite to $p_1$ meets $J$, since $c_0\in D$ and $D$ is bounded. This
+contradiction proves the first statement. If $s\ge r$ then $s\ge \gEr{r}$ by
+Lemma~\ref{nb:arc}(2); if $\reach(p_i,p_{i-1})\ge r$ then
+$s=|p_i-p_{i-1}|\ge \gEr{r}$ by the definition of $\gEr{r}$. For $r=\rho$: a square of
+side at least $\rho$ is non-local by Lemma~\ref{cls:trivial}, and one with
+$\reach(p_i,p_{i-1})\ge\rho$ is non-local by definition.
+\end{proof}
+
+Lemma~\ref{nb:S} uses $r\le\rho$ through the incentre (the lemma ``a square outside the loop is not small'' in
+\cite{nPolygons} is a weaker form for small radii).
+
+\begin{lemma}\label{str:labels}
+For $i\ne j$, $T_i\cup T_j=J$. Hence if $r>0$ and $T_i\subset B(p_i,r)$,
+$T_j\subset B(p_j,r)$ for two indices $i\ne j$, the side $s$ of $Q$ satisfies
+$\sqrt2\,s\ge\diam J-2r$. In particular, for $r\le\rho/2$, a square of side less
+than $\rho/\sqrt2$ has at most one index $i$ with $T_i\subset B(p_i,r)$.
+\end{lemma}
+
+\begin{proof}
+$T_i$ and $T_j$ omit two different ones of the four open arcs between
+consecutive corners, so together they cover $J$. Then
+$J\subset B(p_i,r)\cup B(p_j,r)$ and $\diam J\le2r+|p_i-p_j|\le2r+\sqrt2\,s$.
+The last statement follows from $\diam J\ge2\rho$.
+\end{proof}
+
+For $r\le\rho$ the restriction on the side in the last statement can be
+removed; this is used in \cite[Section~\extD{sec:law}]{pD}, not for
+Theorem~\ref{nb:U}.
+
+\begin{lemma}\label{nb:Sprime}
+Let $0<r\le\rho$. A cyclic square has at most one index $i$ with
+$T_i\subset B(p_i,r)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $T_i\subset B(p_i,r)$ and $T_j\subset B(p_j,r)$ with $i\ne j$. By
+Lemma~\ref{str:labels}, $J=T_i\cup T_j$, and $p_j\in T_i$ gives
+$|p_i-p_j|<r$. Seen from an incentre, every point of $J$ is within less than
+$60^\circ$ of the direction of $p_i$ or of that of $p_j$, and these two are
+within less than $60^\circ$ of each other (Lemma~\ref{nb:angle}(1)). So every
+point of $J$ is seen within less than $120^\circ$ of the direction of $p_i$,
+and the ray opposite to $p_i$ does not meet $J$, which is impossible.
+\end{proof}
+
+\begin{lemma}[Squares of side at least $r/\sqrt2$ are $r$-large]\label{nb:half}
+A cyclic square of side at least $r/\sqrt2$ is $r$-large, in both
+directions along $J$. So a curve without an $r$-large square has only cyclic
+squares of side less than $r/\sqrt2$; for $r=\rho$, of side less than
+$0.7072\,\rho$.
+\end{lemma}
+
+\begin{proof}
+The arc $T_i$ contains the corner opposite to $p_i$, at distance $\sqrt2\,s\ge
+r$ from $p_i$; so $T_i\not\subset B(p_i,r)$. The same arc, traversed in the
+other direction, starts at $p_{i-1}$ and contains the corner opposite to
+$p_{i-1}$.
+\end{proof}
+
+So only curves all of whose cyclic squares are smaller than $\rho/\sqrt2$ need
+an argument; these include the hub polygons. By Corollary~\ref{nb:Rgap}
+below such a curve also has $\gE<\rho/\sqrt2$, if it has no $\rho$-large
+square.
+
+\subsection{The theorem}
+
+\begin{theorem}[No special trapezoid on a bridge]\label{nb:U}
+Let $J$ be a Jordan curve with inradius
+$\rho$ and let $0<r\le\rho$. Suppose that $J$ has no special trapezoid whose
+first corner is a jump point $p$ of the first exit at radius $r$ and whose last
+corner lies in the dip of $p$ strictly between its ends $E(p)$ and $e^*(p)$.
+Then $J$ has an inscribed square, with corners in cyclic order along $J$, of
+side at least $\gEr{r}(J)$. More precisely, it has side at least $r$, or two of its
+neighbouring corners $p,q$ satisfy $\reach(p,q)\ge r$.
+
+In particular, if the hypothesis holds for $r=\rho$, then $J$ has a non-local
+inscribed square, and $S(J)\ge \gE(J)$.
+\end{theorem}
+
+The hypothesis is vacuous if there is no jump point. The corners of a special
+trapezoid follow one another in the positive direction along $J$, so its second and third
+corners lie on the arc from the jump point to the point of the dip. Whether a quadruple of
+points of $J$ is a special trapezoid does not depend on the positively oriented
+parametrisation. No regularity of $J$ is assumed and no approximation by
+polygons is used.
+
+\begin{proof}
+The last statement is the case $r=\rho$, by the definition of a non-local
+square, Lemma~\ref{cls:trivial} and the definition of $\gE$.
+
+\emph{Parametrisation.} By Lemma~\ref{nb:bridge}(1),(2) the arcs $I^*(p)$,
+$p\in J$, are closed arcs in $\cl B(p,r)\subset\cl B(p,\rho)$, not all of $J$,
+and they are defined without a parametrisation. By Lemma~\ref{nb:param} we may
+take $\gamma$ to be a positively oriented parametrisation in which every $I^*(p)$
+has length at most $277/576$. With $\ell$ and $\ell^*$ formed in this
+parametrisation, Lemma~\ref{nb:bridge}(1) gives
+\[
+0<\ell(t)\le\ell^*(t)\le\tfrac{277}{576}\qquad\text{for all }t .
+\]
+
+\emph{Step 1: no special trapezoid between first exit and the end of the dip.}
+Let $t\in S^1$ and $\ell(t)\le\lambda\le\ell^*(t)$. We claim that no special
+trapezoid $(x_1,x_2,x_3,x_4)$ has $x_1=t$ and $x_4=t+\lambda$. If
+$\ell(t)<\lambda<\ell^*(t)$, then $\gamma(t)$ is a jump point and
+$\gamma(t+\lambda)$ lies in its dip strictly between the ends, and the claim is
+the hypothesis. If $\lambda=\ell(t)$ or $\lambda=\ell^*(t)$, then
+$|\gamma(x_4)-\gamma(x_1)|=r$, by the definition of $\tau_r$ and by
+Lemma~\ref{nb:bridge}(2). For a cyclic quadruple with distances
+$(a,a,a,b,e,e)$ this says $b=r$; and $x_2\in[x_1,x_4]\subset[t,t+\ell^*(t)]$, so
+$\gamma(x_2)\in I^*(\gamma(t))\subset\cl B(\gamma(t),r)$ and
+$a=|\gamma(x_2)-\gamma(x_1)|\le r=b$. So it is not a special trapezoid.
+
+\emph{Step 2: continuous functions above $\ell^*$.} The function $\ell$ is
+lower semicontinuous, by Lemma~\ref{loc:exit}(1). (In its proof, a limit
+$\lambda$ of values $\ell(t_n)$, $t_n\to t$, is neither $0$ nor $1$, because
+$|\gamma(t+\lambda)-\gamma(t)|=r\ne0$.) The function $\ell^*$ is upper
+semicontinuous (Lemma~\ref{nb:bridge}(3)). For $n\ge1$ put
+\[
+\ell_n(t)=\sup_{s\in S^1}\bigl(\ell^*(s)-n\,|s-t|\bigr),
+\]
+where $|s-t|\le1/2$ is the distance on $\mathbb R/\mathbb Z$. Each $\ell_n$ is
+Lipschitz with constant $n$, hence continuous; $\ell_n\ge\ell_{n+1}\ge\ell^*$;
+and $\ell_n\le\sup\ell^*\le277/576$. So
+\[
+0<\ell\le\ell^*\le\ell_n\le\tfrac{277}{576}<\tfrac12 .
+\]
+Moreover $\ell_n(t)\to\ell^*(t)$ for every $t$: given $\eta>0$ there is
+$\delta>0$ with $\ell^*(s)<\ell^*(t)+\eta$ for $|s-t|<\delta$, because $\ell^*$
+is upper semicontinuous, and for $n>1/\delta$ and $|s-t|\ge\delta$ we have
+$\ell^*(s)-n|s-t|<277/576-1<0<\ell^*(t)$; so $\ell_n(t)\le\ell^*(t)+\eta$ for
+$n>1/\delta$.
+
+\emph{Step 3.} Each $\ell_n$ is a continuous function from $S^1$ to $(0,1/2)$.
+There are two cases.
+
+\emph{Case (i):} for some $n$, no special trapezoid has $x_4=x_1+\ell_n(x_1)$.
+Then Theorem~\ref{el:main} gives a cyclic square
+$(y_1,\dots,y_4)$, with corners $p_i=\gamma(y_i)$, such that for each $i$ the
+arc from $y_i$ counterclockwise through the other three corners has length at
+least $\ell_n(y_i)\ge\ell(y_i)$. This arc is $T_i$, and it contains
+$\gamma(\tau_r(y_i))$, at distance $r$ from $p_i$. So the square is $r$-large,
+and Lemma~\ref{nb:S} gives the conclusion.
+
+\emph{Case (ii):} for every $n$ there is a special trapezoid
+$(x_1^n,x_2^n,x_3^n,x_4^n)$ with $x_4^n=x_1^n+\ell_n(x_1^n)$. Let its
+distances be $(a_n,a_n,a_n,b_n,e_n,e_n)$ with $a_n>b_n$. Pass to a subsequence
+along which $x_i^n\to x_i$ for $i=1,\dots,4$ and
+$\ell_n(x_1^n)\to\lambda\in[0,277/576]$; then $x_4=x_1+\lambda$, the limit
+points $x_1,x_2,x_3,x_4$ lie in this order on the arc $[x_1,x_1+\lambda]$,
+neighbours possibly coinciding, and their distances are $(a,a,a,b,e,e)$ with
+$a=\lim a_n\ge b=\lim b_n$. We claim
+\[
+\ell(x_1)\le\lambda\le\ell^*(x_1).
+\]
+Lower bound: $\ell_n(x_1^n)\ge\ell(x_1^n)$, and $\ell$ is lower
+semicontinuous. Upper bound: for fixed $k$ and $n\ge k$,
+$\ell_n(x_1^n)\le\ell_k(x_1^n)$, which tends to $\ell_k(x_1)$ as $n\to\infty$
+because $\ell_k$ is continuous; so $\lambda\le\ell_k(x_1)$ for every $k$, and
+$\ell_k(x_1)\to\ell^*(x_1)$. By Lemma~\ref{nb:bridge}(4), applied to
+$p=\gamma(x_1)$ and $q=\gamma(x_4)$,
+\[
+\reach\bigl(\gamma(x_1),\gamma(x_4)\bigr)\ge r\qquad\text{and}\qquad
+b=|\gamma(x_4)-\gamma(x_1)|\ge \gEr{r}>0 .
+\]
+So $a\ge b>0$: neighbouring points among $x_1,x_2,x_3,x_4$ are distinct, the
+four parameters are pairwise distinct and in positive order, and
+$(x_1,x_2,x_3,x_4)$ is a cyclic quadruple with distances $(a,a,a,b,e,e)$. If
+$a>b$ it is a special trapezoid with $x_4=x_1+\lambda$ and
+$\ell(x_1)\le\lambda\le\ell^*(x_1)$, which Step~1 excludes. So $a=b$. The four
+points $q_i=\gamma(x_i)$ are pairwise distinct, with
+\[
+|q_1-q_2|=|q_2-q_3|=|q_3-q_4|=|q_4-q_1|=b,\qquad |q_1-q_3|=|q_2-q_4| .
+\]
+The points $q_1$ and $q_3$ are two distinct points at distance $b$ from each of
+the distinct points $q_2,q_4$, so they are the two intersection points of the
+circles of radius $b$ about $q_2$ and $q_4$; hence $q_1q_2q_3q_4$ is a rhombus,
+and a rhombus with equal diagonals is a square. It is an inscribed square with
+corners in cyclic order, of side $b\ge \gEr{r}$, and its neighbouring corners
+$q_1,q_4$ satisfy $\reach(q_1,q_4)\ge r$.
+\end{proof}
+
+By Step~1 of the proof, no special trapezoid has its first corner at a jump
+point $p$ and its last corner at an end $E(p)$ or $e^*(p)$ of the dip; so
+the bridge trapezoids of the hypothesis are all the special trapezoids with
+first corner $p$ and last corner in the dip.
+
+\begin{theorem}[No neck at radius $r$]\label{nb:main}
+Let $J$ be a Jordan curve with inradius
+$\rho$, let $0<r\le\rho$, and suppose that $\gEr{r}(J)=r$; that is, every open
+disc of radius $r$ centred on $J$ meets $J$ in a single arc
+\textup{(Lemma~\ref{nb:arc}(3))}. Then $J$ has an inscribed square, with
+corners in cyclic order along $J$, of side at least $r$.
+
+In particular, if $\gE(J)=\rho(J)$ then $J$ has an inscribed square of side at
+least $\rho(J)$; this square is non-local, and $S(J)\ge\rho(J)=\gE(J)$.
+\end{theorem}
+
+\begin{proof}
+We verify the hypothesis of Theorem~\ref{nb:U}. Let $p=\gamma(t)$, and let
+$t^\pm$ be as in Lemma~\ref{nb:arc}(4), so that $\tau_r(t)=t^+$. The arc
+$I^*(p)=\gamma([t,t+\ell^*(t)])$ starts at $t\in(t^-,t^+)$ and contains $t^+$.
+It does not contain $t^-$: otherwise it would contain $\gamma([t^+,t^-])$, and
+then $J=\gamma((t^-,t^+))\cup\gamma([t^+,t^-])$ would lie in $\cl B(p,r)$ by
+Lemma~\ref{nb:bridge}(2), against Lemma~\ref{nb:arc}(1). So for
+$\ell(t)\le\lambda\le\ell^*(t)$ the parameter $t+\lambda$ lies in $[t^+,t^-]$,
+and $|\gamma(t+\lambda)-p|\ge r$ by Lemma~\ref{nb:arc}(4); as
+$\gamma(t+\lambda)\in I^*(p)\subset\cl B(p,r)$, the distance is $r$. Thus every
+pair on a bridge is at distance exactly $r$ (the curve runs along the circle
+of radius $r$ about $p$; for a polygon this does not happen, and there are no
+jump points). A cyclic quadruple with $x_1=t$ and $x_4=t+\lambda$ then has
+$b=r$ and, as in Step~1 of the proof of Theorem~\ref{nb:U},
+$a=|\gamma(x_2)-\gamma(x_1)|\le r$; it is not a special trapezoid. So
+Theorem~\ref{nb:U} applies: there is a cyclic square, of side $s$,
+with $s\ge r$ or with two neighbouring corners $p,q$ such that
+$\reach(p,q)\ge r$. In the second case $s=|p-q|\ge \gEr{r}=r$ as well. The last
+statement is the case $r=\rho$, with Lemma~\ref{cls:trivial}.
+\end{proof}
+
+\begin{remark}[What the theorems rest on]\label{nb:depends}
+Theorems~\ref{nb:U} and~\ref{nb:main} and Corollaries~\ref{nb:X},
+\ref{nb:C2}, \ref{nb:poly} and~\ref{nb:long} use Theorem~\ref{el:main}
+through its statement only, the lemmas of this section (three of which,
+Lemmas~\ref{loc:exit}, \ref{nb:arc} and~\ref{nb:param}, are
+proved in Appendix~\ref{app:deferred}, Section~\ref{nb:lemmaproofs}), and nothing
+from \cite[Section~\extD{sec:law}]{pD}. The same holds for Theorems~\ref{nb:Uprime},
+\ref{nb:XR} and~\ref{nb:V} of Appendix~\ref{app:deferred}. Where a proof applies
+Theorem~\ref{el:main} to a loop and passes to a limit of special trapezoids
+whose closing side stays away from $0$, the hypothesis ``no special
+trapezoid'' may be weakened to ``no special trapezoid of convex type'', since
+such a limit of trapezoids of convex type is of convex type or a square; we
+have not written this out for each statement. For Theorem~\ref{nb:U} it is
+written out in Theorem~\ref{nb:R} and Remark~\ref{nb:Rbridge}, by another
+route: through Theorem~\ref{el:E}, which excludes the convex type only.
+\end{remark}
+
+\subsection{The convex type only: the endpoint radius, and endpoint gaps of at least \texorpdfstring{$r/\sqrt2$}{r/sqrt2}}\label{nb:Rsec}
+
+Beyond the theorems on the midpoint gap (Section~\ref{sec:midgap}), what this
+subsection adds is the curves with $\rho/\sqrt2\le \gE$ and
+$\gm\le\frac2{\sqrt5}\rho$, for which it gives $S\ge \gE$, a bound that is at most
+$\gm$ (Lemma~\ref{mid:ge}).
+
+Theorem~\ref{nb:U} excludes special trapezoids of both types on the bridges.
+Applied to the set of pairs below the first exit, the theorem on regions of
+pairs (Theorem~\ref{el:E}) excludes the convex type only, needs no
+approximation of the first exit by continuous loops, and gives an $r$-large
+square. For the convex type the theorem of Ptolemy
+(Lemma~\ref{el:ptolemy}) then bounds the closing side, and the hypothesis
+becomes a condition on the endpoint gap: $\gEr{r}\ge r/\sqrt2$.
+
+For a parametrisation $\gamma$ of $J$ and a point $(t,\lambda)$ of the
+cylinder of pairs $\mathcal A=S^1\times(0,1)$ of
+Section~\ref{el:regions} put
+\[
+R^+(t,\lambda)=\max_{0\le u\le\lambda}\bigl|\gamma(t+u)-\gamma(t)\bigr| ,
+\]
+the \emph{endpoint radius} of the forward arc $\gamma([t,t+\lambda])$: the
+radius of the smallest closed disc about the first point of the arc that
+contains the arc. The endpoint radius is a property of the arc and of its
+first point. For a marked square, with the notation of
+Definition~\ref{def:large} and Section~\ref{el:regions},
+$h_i(Q)=R^+(y_i,a_i)$.
+
+\begin{theorem}[No special trapezoid of convex type of endpoint radius $r$]\label{nb:R}
+Let $J$ be a Jordan curve with inradius $\rho$, with its positive
+orientation, and let $0<r\le\rho$. Suppose that $J$ has no special trapezoid
+$(x_1,x_2,x_3,x_4)$ of convex type for which the arc of $J$ from $x_1$ in the
+positive direction through $x_2$ and $x_3$ to $x_4$ has endpoint radius
+exactly $r$, that is, lies in the closed disc $\cl B(x_1,r)$ and not in the
+open disc $B(x_1,r)$. Then $J$ has an $r$-large cyclic square. Its side is at
+least $\gEr{r}(J)$; more precisely, it has side at least $r$, or two of its
+neighbouring corners $p,q$ satisfy $\reach(p,q)\ge r$.
+
+In particular, if the hypothesis holds for $r=\rho$, then $J$ has a
+$\rho$-large cyclic square; it is non-local, and $S(J)\ge \gE(J)$.
+\end{theorem}
+
+Whether four points of $J$ form a special trapezoid of convex type, and the
+arc from its first corner to its last, do not depend on the positively
+oriented parametrisation; so the hypothesis is a condition on $J$ with its
+orientation. The square is $r$-large for the positive direction; the theorem
+for a mirror image of $J$ gives a square that is $r$-large for the negative
+direction, and the two squares need not be the same. Under the endpoint-gap
+hypothesis of Corollary~\ref{nb:Rgap} one square is $r$-large for both
+directions (\cite[Corollary~\extG{jt:R}]{pG}); for the hypothesis on trapezoids of the
+present theorem we do not know this.
+
+\begin{proof}
+\emph{Parametrisation.} For $p\in J$ the arc $I^E(p)$ from $p$ to its first
+exit $E(p)$ at radius $r$ is a closed arc in $\cl B(p,r)\subset\cl B(p,\rho)$,
+and it is not all of $J$, because $J$ is not contained in $\cl B(p,r)$
+(Lemma~\ref{nb:arc}(1)). By Lemma~\ref{nb:param}, applied with
+$I(p)=I^E(p)$, there is a positively oriented parametrisation $\gamma$ of
+$J$ in which every arc $I^E(p)$ has length at most $277/576$; that is,
+\[
+\ell(t)=\tau_r(t)-t\ \le\ \tfrac{277}{576}\qquad\text{for all }t .
+\]
+This is the first place where $r\le\rho$ is used.
+
+\emph{The region.} The function $R^+$ is continuous on $\mathcal A$: it is
+the maximum over $\theta\in[0,1]$ of
+$|\gamma(t+\theta\lambda)-\gamma(t)|$, which is continuous in
+$(t,\lambda,\theta)$. Put
+\[
+W=\{(t,\lambda)\in\mathcal A:\ R^+(t,\lambda)<r\},
+\]
+the set of pairs whose forward arc lies in the open disc of radius $r$ about
+its first point. It is open, its closure in $\mathcal A$ lies in
+$\{R^+\le r\}$, and so
+\begin{equation}\label{nb:Rlevel}
+\partial W\ \subset\ \{(t,\lambda)\in\mathcal A:\ R^+(t,\lambda)=r\}.
+\end{equation}
+We verify the hypotheses of Theorem~\ref{el:E} for $\gamma$ and $W$.
+
+\emph{\textup{(a)}.} By the uniform continuity of $\gamma$ there is
+$\varepsilon>0$ such that the image of every parameter arc of length at most
+$\varepsilon$ has diameter less than $r$. Then $R^+(t,\lambda)<r$ for
+$\lambda\le\varepsilon$, that is, $S^1\times(0,\varepsilon]\subset W$.
+
+\emph{\textup{(b)}.} Let $(t,\lambda)\in W$. No point of the arc
+$\gamma([t,t+\lambda])$ is at distance $r$ from $\gamma(t)$, so the first
+exit $\tau_r(t)$ comes after $t+\lambda$: $\lambda<\ell(t)\le277/576$. So
+$W\subset S^1\times(0,\frac{277}{576}]$, and $\frac{277}{576}<\frac12$.
+
+\emph{\textup{(c)}.} By \eqref{nb:Rlevel}, a special trapezoid of convex
+type with its closing pair $(x_1,x_4-x_1)$ on $\partial W$ has
+$R^+(x_1,x_4-x_1)=r$: the arc $\gamma([x_1,x_4])$ from its first corner
+through the second and third to the last has endpoint radius exactly $r$.
+There is none, by the hypothesis of the theorem.
+
+\emph{The square.} Theorem~\ref{el:E} gives a cyclic square with corners
+$p_i=\gamma(y_i)$ such that $(y_i,a_i)\notin W$ for $i=1,\dots,4$, that is,
+$R^+(y_i,a_i)\ge r$. The forward arc of the pair $(y_i,a_i)$ is the arc
+$T_i$ from $p_i$ through the other three corners to $p_{i-1}$, so
+$h_i=\max_{x\in T_i}|x-p_i|\ge r$ for all $i$: the square is $r$-large.
+Lemma~\ref{nb:S}, which uses $r\le\rho$ a second time, gives the statements
+on its side, and that it is non-local for $r=\rho$; then $S\ge \gE$ by the
+definition of $\gE$ and Lemma~\ref{cls:trivial}.
+\end{proof}
+
+\begin{remark}[The region is the set below the first exit; relation to Theorem~\ref{nb:U}]\label{nb:Rbridge}
+In the proof, and in any parametrisation,
+\[
+W=\{\lambda<\ell(t)\},\qquad
+\cl W=\{\lambda\le\ell^*(t)\},\qquad
+\partial W=\{(t,\lambda):\ \ell(t)\le\lambda\le\ell^*(t)\} ,
+\]
+with $\ell^*$ the upper semicontinuous envelope of $\ell$
+(Section~\ref{sec:nobottle}, before Lemma~\ref{nb:bridge}). So $W$ is the
+set below the loop of first exits, and its boundary consists of the graph of
+the first exit and, over the jump points, of the bridges with their two
+ends. Indeed, the distance from $\gamma(t)$ along the arc starts at $0$, so
+$R^+(t,\lambda)<r$ exactly when the arc $\gamma([t,t+\lambda])$ has no point
+at distance $r$ from $\gamma(t)$, that is, when $\lambda<\ell(t)$. If
+$(t_n,\lambda_n)\to(t,\lambda)$ in $\mathcal A$ with
+$\lambda_n<\ell(t_n)$, then $\lambda\le\limsup\ell(t_n)\le\ell^*(t)$.
+Conversely let $0<\lambda\le\ell^*(t)$ and choose $s_n\to t$ with
+$\ell(s_n)\to\ell^*(t)$: if $\lambda<\ell^*(t)$, the points $(s_n,\lambda)$
+are in $W$ for large $n$, and if $\lambda=\ell^*(t)$, the points
+$(s_n,\ell(s_n)-\frac1n)$ are in $W$ for large $n$; both sequences converge
+to $(t,\lambda)$.
+
+It follows that the proof of Theorem~\ref{nb:R} needs less than its
+hypothesis: it is enough that no special trapezoid of convex type has its
+closing pair on $\partial W$, that is, has $x_4=x_1+\lambda$ with
+$\ell(x_1)\le\lambda\le\ell^*(x_1)$. By Step~1 of the proof of
+Theorem~\ref{nb:U} no special trapezoid has $\lambda=\ell(x_1)$ or
+$\lambda=\ell^*(x_1)$. So \emph{Theorem~\ref{nb:U} holds with ``no bridge
+trapezoid of convex type'' as its hypothesis, and its square is $r$-large.}
+The set $\{R^+=r\}$ of the hypothesis of Theorem~\ref{nb:R} contains
+$\partial W$; we have not examined when it is larger. The hypothesis of
+Theorem~\ref{nb:R} is stated with it because it is a condition on arcs that
+does not mention first exits.
+\end{remark}
+
+\begin{corollary}[Endpoint gap at least $r/\sqrt2$]\label{nb:Rgap}
+Let $J$ be a Jordan curve with inradius $\rho$, let $0<r\le\rho$, and
+suppose that
+\[
+\gEr{r}(J)\ \ge\ \frac r{\sqrt2} .
+\]
+Then $J$ has an $r$-large cyclic square, and its side is at least $\gEr{r}(J)$.
+In particular, if
+\[
+\gE(J)\ \ge\ \frac{\rho}{\sqrt2}=0.7071\ldots\rho ,
+\]
+then $J$ has a $\rho$-large cyclic square, which is non-local, and
+$S(J)\ge \gE(J)$. Consequently a Jordan curve without a $\rho$-large cyclic
+square has $\gE<\rho/\sqrt2$.
+\end{corollary}
+
+\begin{proof}
+We verify the hypothesis of Theorem~\ref{nb:R}. Fix a positively oriented
+parametrisation, and suppose that a special trapezoid of convex type, with
+parameters $x_1,x_2,x_3,x_4$ and distances $(a,a,a,b,e,e)$, $a>b$, has an
+arc $\gamma([x_1,x_4])$ of endpoint radius exactly $r$.
+
+The parameters of a cyclic quadruple are in counterclockwise order, so $x_3$
+lies in $[x_1,x_4]$ and the third corner is a point of that arc. Hence
+\[
+e=|\gamma(x_3)-\gamma(x_1)|\ \le\ r .
+\]
+By Lemma~\ref{el:ptolemy}, with its strict inequality for a trapezoid,
+$e>\sqrt2\,b$. So $b<r/\sqrt2$.
+
+On the other hand the pair $(\gamma(x_1),\gamma(x_4))$ is
+endpoint-admissible at radius $r$. One of the two arcs between its points is
+$\gamma([x_1,x_4])$, whose largest distance from $\gamma(x_1)$ is $r$. The
+other contains every point of $J$ outside $\gamma([x_1,x_4])$; by
+Lemma~\ref{nb:arc}(1) there is a point $x$ of $J$ with
+$|x-\gamma(x_1)|\ge2\rho>r$, and it is not on the arc $\gamma([x_1,x_4])$,
+which lies in $\cl B(\gamma(x_1),r)$. So both arcs contain a point at
+distance at least $r$ from $\gamma(x_1)$:
+$\reach(\gamma(x_1),\gamma(x_4))\ge r$, and $b\ge \gEr{r}(J)$ by the definition
+of $\gEr{r}$. (This is the argument of Lemma~\ref{nb:bridge}(4); the reach is
+measured from the first corner, as the endpoint radius is.) Together
+\[
+\frac r{\sqrt2}\ \le\ \gEr{r}(J)\ \le\ b\ <\ \frac r{\sqrt2} ,
+\]
+a contradiction. So there is no such trapezoid, and Theorem~\ref{nb:R}
+applies. The case $r=\rho$ is the second statement, and the last statement
+is its contrapositive.
+\end{proof}
+
+The strict inequality comes from $a>b$, so equality $\gEr{r}=r/\sqrt2$ is
+allowed in the hypothesis.
+
+\begin{remark}[Scope and limits of Corollary~\ref{nb:Rgap}]\label{nb:Rrem}
+(1) \emph{The crossed type.} For a special trapezoid of crossed type
+$e^2=a^2-ab$ (Lemma~\ref{el:ptolemy}), so $e<a$, and $e\le r$ gives no bound
+for $b$. This is why the corollary is proved through Theorem~\ref{el:E},
+which excludes the convex type only, and not through Theorem~\ref{nb:U} as
+stated, whose hypothesis excludes both types.
+
+(2) \emph{Relation to Theorem~\ref{nb:main}.} If $\gEr{r}=r$ the hypothesis
+holds, and the corollary gives an $r$-large cyclic square of side at least
+$\gEr{r}=r$. So it contains Theorem~\ref{nb:main}.
+
+(3) \emph{Relation to the midpoint gap.} By Corollary~\ref{mid:endpoint} of
+the next section, $\gEr{r}\ge\frac2{\sqrt5}r$ for some $r<\rho$, or
+$\gE>\frac2{\sqrt5}\rho$, gives a cyclic square of side at least
+$\min(\sqrt2\,\rho,\gms{r})$, which is at least $\gEr{r}$. In that range,
+$\gEr{r}/r$ above $2/\sqrt5=0.8944\ldots$, the bound of
+Corollary~\ref{mid:endpoint} for the side is the better one. What
+Corollary~\ref{nb:Rgap} adds is the range
+\[
+\frac1{\sqrt2}=0.7071\ldots\ \le\ \frac{\gEr{r}}r\ <\ \frac2{\sqrt5}=0.8944\ldots
+\]
+(and $\gE=\frac2{\sqrt5}\rho$ at $r=\rho$),
+with the bound $\gEr{r}$ for the side, and, in the whole range
+$\gEr{r}\ge r/\sqrt2$, a square that is $r$-large, which for $r=\rho$ is a
+non-local square; Corollary~\ref{mid:endpoint} gives a square that is large
+for discs centred at midpoints (Definition~\ref{mid:mlarge}) and not an
+$r$-large one. The two proofs apply Theorem~\ref{el:E} to different
+regions: here to the pairs whose arc lies in the disc of radius $r$ about
+its first point, there to the pairs whose arc lies in the disc about the
+midpoint of its chord.
+
+(4) \emph{The constant.} The inequality $e\ge\sqrt2\,b$ of
+Lemma~\ref{el:ptolemy} is sharp, as $a\to b$. We do not know whether the
+constant $1/\sqrt2$ of the corollary can be lowered, that is, whether there
+is a Jordan curve with $\gE$ slightly below $\rho/\sqrt2$ and no $\rho$-large
+cyclic square, or with $S<\gE$. The constant agrees with that of
+Lemma~\ref{nb:half}: a curve without a $\rho$-large cyclic square has all
+its cyclic squares of side less than $\rho/\sqrt2$, and $\gE<\rho/\sqrt2$.
+For $\gE<\rho/\sqrt2$ the statement $S\ge \gE$ is the earlier form of the gap
+conjecture \cite[Conjecture~\extC{conj:sharp}]{pC}, restricted to that
+range, and it is open there.
+
+(5) \emph{A stronger form.} \cite[Corollary~\extG{jt:R}]{pG} has the hypothesis for the symmetric endpoint gap
+$\gEr{r}^{\mathrm{sym}}\ge \gEr{r}$, gives one square that is $r$-large for both
+directions along $J$, and bounds its side below by
+$\min(\sqrt2\,\rho,\gEr{r}^{\mathrm{sym}})$. Its proof does not use
+Lemma~\ref{nb:param} or the first exit.
+
+(6) \emph{The bound $S\ge \gE$ is nearly attained in the new range
+(computer-assisted).} The integer $41$-gon of
+\cite[Proposition~\extC{prop:constant}]{pC} has
+\[
+\gE\in[13586.9798,\,13587.1158],\qquad \rho\in[17788.755,\,17788.934]
+\]
+and largest inscribed square of side $S=13587.1157\ldots$ (program \file{gapx},
+exact rational arithmetic, result file
+\file{results/gap/descent_41_fine.txt}), so that
+\[
+\frac \gE\rho\in[0.763788,\,0.763804],\qquad 1\ \le\ \frac S\gE\ <\ 1.00002 .
+\]
+As $0.763788>1/\sqrt2$, this polygon satisfies the hypothesis of
+Corollary~\ref{nb:Rgap} with $r=\rho$ and not that of
+Corollary~\ref{mid:endpoint}\textup{(2)}; the inequality $S\ge \gE$, which the
+computation shows for it directly, is for it a case of the corollary, and
+the conclusion $S\ge \gE$ of the corollary cannot be improved to $S\ge C\,\gE$
+with a constant $C\ge1.00002$.
+\end{remark}
+
+\subsection{Curves whose first exit does not jump}
+
+\begin{corollary}\label{nb:X}
+Let $J$ be a Jordan curve and $0<r\le\rho$. If
+$(X_r)$ holds, then $J$ has an $r$-large cyclic square; its side is
+at least $\gEr{r}(J)$. If $(X_\rho)$ holds, $J$ has a non-local inscribed square,
+and $S(J)\ge \gE(J)$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{loc:exit}(1), $\ell$ is continuous in every parametrisation, so
+$\ell^*=\ell$ and there is no jump point. Take the parametrisation of the
+proof of Theorem~\ref{nb:U}. There $\ell=\ell^*$ is a continuous function with
+values in $(0,1/2)$, and by Step~1 of that proof no special trapezoid has
+$x_4=x_1+\ell(x_1)$. So Theorem~\ref{el:main} applies to $\ell$ itself, and
+as in Case~(i) it gives an $r$-large square; Lemma~\ref{nb:S} applies.
+\end{proof}
+
+\begin{corollary}[$C^2$ curves]\label{nb:C2}
+Let $J$ be a $C^2$ Jordan curve with curvature
+at most $\kappa_0$ in absolute value. For every $r\le\rho$ with $r<2/\kappa_0$,
+$J$ has an inscribed square of side at least $\gEr{r}(J)$. If
+$\kappa_0\,\rho<2$, then $J$ has a non-local inscribed square, and
+$S(J)\ge \gE(J)$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{loc:exit}(2) gives $(X_r)$ for every $r<2/\kappa_0$;
+Corollary~\ref{nb:X}.
+\end{proof}
+
+That a $C^2$ curve has an inscribed square is classical, and so the corollary
+adds no curve; it adds the size and the non-locality of the square. Nor is
+existence new for the non-smooth curves near such a curve: by
+\cite[Corollary~2.13]{matschke} (a theorem of the same kind, with another
+constant and another notion of closeness, is due to Chambers
+\cite{chambers}), if $\gamma_0$ is a
+$C^2$ embedding with curvature bounded above by $k$, every continuously
+embedded closed curve in the $\frac1{4k}$-neighbourhood of $\gamma_0$ in the
+$C^0$ metric has an inscribed square, with no bound for its size stated
+(Matschke remarks \cite[Remark~2.14]{matschke}, without a proof, that
+$\frac1{4k}$ could be replaced by $\frac1{3k}$).
+The note \cite{nStability} gives a bound for the size on
+such curves, and near base curves that are not smooth: the hypothesis of
+Theorem~\ref{nb:U} is stable under uniformly small changes of a base curve
+with an explicit property (the proposition on stability with a size bound there).
+
+Always $\kappa_0\,\rho\ge1$ (the theorem of Pestov and Ionin \cite{pestov}; a
+proof for $C^2$ curves is in \cite{nPolygons}), so
+the condition $\kappa_0\,\rho<2$ says that the curve is nowhere curved more
+than twice as tightly as its inscribed circle. This does not exclude necks:
+there are $C^2$ dumbbells with $\kappa_0\,\rho<2$ and $\gE/\rho$ as small as one
+likes (Appendix~\ref{app:deferred}, Section~\ref{nb:longproofs}).
+
+\begin{corollary}[Polygons with long sides and no acute turn]\label{nb:poly}
+Let $P$ be a simple polygon with inradius
+$\rho$ and let $0<r\le\rho$. Suppose that every side of $P$ has length at
+least $r$ and every interior angle of $P$ lies in $[90^\circ,270^\circ]$. Then
+$P$ has an inscribed square, with corners in cyclic order, of side at least
+$\gEr{r}(P)$. If every side has length at least $\rho$, then $P$ has a non-local
+inscribed square, and $S(P)\ge \gE(P)$.
+\end{corollary}
+
+
+The proof is a verification of $(X_r)$ by the law of cosines, followed by
+Corollary~\ref{nb:X}; it is in Appendix~\ref{app:deferred},
+Section~\ref{nb:longproofs}.
+
+The next two statements bring in polygons whose first exit does jump. Their
+proofs are in Appendix~\ref{app:deferred}, Section~\ref{nb:longproofs}; they use
+Lemma~\ref{el:shape}, Lemma~\ref{nb:bridge} and Theorem~\ref{nb:U} only.
+
+\begin{lemma}[Turning]\label{nb:turn}
+Let $(x_1,x_2,x_3,x_4)$ be a special trapezoid of either type on a simple
+polygon $P$, with its corners in this order on an arc $A$ of $P$ from $x_1$ to
+$x_4$. Then the sum of the absolute exterior angles of $A$ at the vertices of
+$P$ strictly between $x_1$ and $x_4$ is more than $180^\circ$.
+\end{lemma}
+
+\begin{corollary}[Bridged arcs that turn little; polygons with long sides]\label{nb:long}
+Let $P$ be a simple polygon with inradius $\rho$ and let $0<r\le\rho$.
+\begin{enumerate}
+\item If for every jump point $p$ of the first exit at radius $r$ the sum of
+the absolute exterior angles of $P$ at the vertices in the interior of the arc $I^*(p)$ is
+at most $180^\circ$, then no special trapezoid has its first corner at a jump
+point and its last corner in the dip, in either direction along $P$, and $P$
+has an inscribed square, with corners in cyclic order, of side at least
+$\gEr{r}(P)$.
+\item If every side of $P$ is longer than $2r$, the hypothesis of \textup{(1)}
+holds: an arc $I^*(p)$ contains at most one vertex of $P$ in its interior. So
+a simple polygon all of whose sides are longer than $2\rho$ has a non-local
+inscribed square, and $S(P)\ge \gE(P)$, whatever its angles.
+\end{enumerate}
+\end{corollary}
+
+
+Every triangle is in the class of part~(2): a side whose adjacent angles are
+$\beta$ and $\gamma$ has length $\rho\,(\cot\frac\beta2+\cot\frac\gamma2)$,
+which is more than $2\rho$ because $\frac\beta2+\frac\gamma2<90^\circ$. Compared with Corollary~\ref{nb:poly}, the sides are
+longer by a factor of two and there is no condition on the angles.
+
+\subsection{The constant for curves with \texorpdfstring{$\gE=\rho$}{g\_end = rho}}
+
+\begin{proposition}[The constant is not $\sqrt2$; computer-assisted]\label{nb:25}
+There is a simple $26$-gon $P$ with $\gE(P)=\rho(P)$ and
+\[
+1.0862779\ \le\ \frac{S(P)}{\rho(P)}\ \le\ 1.0862791 .
+\]
+So the constant $1$ of Theorem~\ref{nb:main} cannot be replaced by any
+constant above $1.0863$.
+\end{proposition}
+
+
+The proof is a computation in exact rational arithmetic (program
+\texttt{sqrt2n certify}; result file
+\file{results/gap/nonarrow_26b_certificate.txt}\footnote{Paths of
+programs, result files and data files, such as \file{results/\dots} and
+\file{data/\dots}, are relative to the directory \file{code/} of the
+repository of this collection, whose version~1 is archived as \cite{v1}; the
+result files cited belong to the present version of that repository.}): the
+polygon, whose vertices are listed in the proof in
+Appendix~\ref{app:deferred} (Section~\ref{nb:longproofs}), has three inscribed squares and no one-parameter
+family of inscribed squares, the largest of side $S=1.348666846\ldots$; its
+inradius is enclosed by $1.2415473101\le\rho\le1.2415485518$, which gives the
+displayed bounds, rounded outwards; and for every point
+$a$ of $P$ and every $r$ in that interval the circle of radius $r$ about $a$
+meets $P$ in exactly two points, which gives $\gE=\rho$ by
+Lemma~\ref{nb:arc}(3). The details are in Appendix~\ref{app:deferred},
+Section~\ref{nb:longproofs}.
+
+A certified enclosure by a second program (\file{gapx}; result file
+\file{results/gap/nonarrow_26b_gapx.txt}), which does not use the
+criterion, is consistent with this:
+$\gE/\rho$ lies in $[0.99899,\,1.00002]$ and
+$S/\gE\in[1.08626,\,1.08737]$. This enclosure does not by itself certify
+$\gE=\rho$; it is a check, not part of the proof. Which curves have $\gE=\rho$ and why searches that
+sample the constraint stop at $\sqrt2$ are described in the report \cite{rStructure}
+(section on curves with no neck); the fact that a curve with
+$\gEr{r}=r$ has no spiral (Proposition~\ref{nb:F}) is in
+Appendix~\ref{app:deferred}, Section~\ref{nb:scopesec}. We do not know whether the
+constant $1$ of Theorem~\ref{nb:main} is best possible.
+
+\subsection{First exits at radii below $2\rho$}\label{nb:below2rho}
+
+The parity law (\cite[Section~\extD{sec:law}]{pD}) and the theorems of
+Appendix~\ref{app:deferred} (Section~\ref{nb:loops}) use the first exit at
+radii $r$ with $\rho<r<2\rho$, and the theorem on curves with a large
+midpoint gap (Section~\ref{sec:midgap}) uses part~(4) of
+Corollary~\ref{nb:W1} below, for arcs that stay within a distance less than
+$2\rho$ of their starting points. Lemma~\ref{nb:bridge} holds for all
+$0<r<2\rho$. This
+subsection supplies the further facts that are needed at these radii:
+the function $\ell$ is lower semicontinuous (Lemma~\ref{nb:lsc}); there
+is a parametrisation in which all arcs $I^*(p)$ are shorter than half the
+curve (Corollary~\ref{nb:W1}(2)), which replaces Lemma~\ref{nb:param}; and a
+cyclic square has at most one index $i$ with $T_i\subset B(p_i,r)$
+(Corollary~\ref{nb:W1}(3)), which replaces Lemma~\ref{nb:Sprime}.
+
+\begin{lemma}\label{nb:lsc}
+Let $0<r<2\rho$ and let $\gamma$ be a parametrisation of $J$. Then
+$t\mapsto\ell(t)=\tau_r(t)-t$ is lower semicontinuous.
+\end{lemma}
+
+\begin{proof}
+This is the proof of Lemma~\ref{loc:exit}(1), which uses only the definition
+of the first exit. Let $t_n\to t$ and $\ell(t_n)\to\lambda\in[0,1]$. Since
+$|\gamma(t_n+\ell(t_n))-\gamma(t_n)|=r$ for all $n$, in the limit
+$|\gamma(t+\lambda)-\gamma(t)|=r>0$, so $\lambda\ne0,1$, and $t+\lambda$ is a
+parameter after $t$ at which the distance from $\gamma(t)$ is $r$. By the
+definition of $\tau_r(t)$ as the first such parameter, $\lambda\ge\ell(t)$.
+\end{proof}
+
+Theorem~\ref{loc:Mprime} needs a parametrisation in which every loop arc is
+shorter than half the curve. Whether there is one is decided by pairs of arcs.
+
+\begin{theorem}[Pair criterion]\label{nb:pair}
+Let $\gamma$ be a positively oriented parametrisation of $J$, let
+$L\colon S^1\to[0,1)$ be upper semicontinuous, and put
+$A(t)=\gamma([t,t+L(t)])$. The following are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] There are an atomless probability measure $\nu$ of full
+support on $J$ and a constant $c<1/2$ with $\nu(A(t))\le c$ for all $t$; that
+is, $J$ has a positively oriented parametrisation in which every arc $A(t)$ has
+length at most $c$.
+\item[\textup{(ii)}] No two of the arcs cover $J$: $A(s)\cup A(t)\ne J$ for
+all $s,t\in S^1$.
+\end{enumerate}
+\end{theorem}
+
+A change of parametrisation is an increasing homeomorphism, so upper
+semicontinuity of $L$ and both conditions do not depend on $\gamma$. Triples of
+arcs play no role. Upper semicontinuity is needed for the constant $c$ to be
+uniform.
+
+\begin{proof}
+(i)$\Rightarrow$(ii): if $A(s)\cup A(t)=J$ then $\nu(A(s))+\nu(A(t))\ge1$.
+
+(ii)$\Rightarrow$(i), \emph{for finitely many arcs.} Let $\Gamma_1,\dots,\Gamma_m$ be
+closed arcs of $S^1$, none of them all of $S^1$, no two of which cover $S^1$.
+Then the sets $C_k=S^1\setminus \Gamma_k$ are non-empty open arcs, and any two of
+them meet. The end points of the $\Gamma_k$ cut $S^1$ into finitely many points and
+finitely many open intervals, the \emph{cells}; each cell lies in $C_k$ or is
+disjoint from it. Consider the game in which one player chooses a cell $x$,
+the other an index $k$, and the pay-off is $1$ if $x\subset C_k$ and $0$
+otherwise. By the minimax theorem for finite games,
+\[
+\max_{\nu}\ \min_k\ \nu(C_k)\;=\;\min_{w}\ \max_x\ d_w(x),\qquad
+d_w(x)=\sum_{k:\ x\subset C_k}w_k ,
+\]
+where $\nu$ runs over the probability vectors on the cells, $\nu(C_k)$ is the
+total mass of the cells in $C_k$, and $w$ runs over the probability vectors on
+the indices. We claim that $\max_xd_w(x)>1/2$ for every $w$. Extend $d_w$ to
+all points $y$ of $S^1$ by $d_w(y)=\sum_{k:\,y\in C_k}w_k$, and suppose
+$d_w\le1/2$ on all cells. A cut point that lies in $C_k$ has both
+neighbouring cells in $C_k$, because $C_k$ is open; so $d_w\le1/2$ at every
+point. Fix a point $y$. The arcs $C_k$ with $w_k>0$ that do not contain $y$
+have total weight $1-d_w(y)\ge1/2$, so there is at least one; they are
+intervals of the line $S^1\setminus\{y\}$, and any two of them meet in it. By
+Helly's theorem on the line they have a common point $z$, and
+$d_w(z)\ge1-d_w(y)$; with $d_w(z)\le1/2$ this gives $d_w(y)\ge1/2$. So
+$d_w=1/2$ at every point of $S^1$. Now let $e$ be an end point of an arc $C_k$
+with $w_k>0$. Every arc $C_j$ that contains $e$ contains the points near $e$,
+and $C_k$ contains points $x$ arbitrarily near $e$ but not $e$; for such $x$,
+$d_w(x)\ge d_w(e)+w_k>1/2$, a contradiction. This proves the claim. The minimum
+over $w$ is attained, so there are $v>1/2$ and a probability vector $\nu$ on
+the cells with $\nu(C_k)\ge v$ for all $k$: the cells contained in $\Gamma_k$ have
+total mass at most $1-v$. The vector $\nu$ may put mass on a cell that is a
+cut point; move the mass of each such point $x$ to one of its two
+neighbouring cells, which are open intervals. This lowers no $\nu(C_k)$:
+if $x\in C_k$, then both neighbouring cells lie in $C_k$, because $C_k$ is
+open. So we may assume that $\nu$ is carried by the interval cells. Spread the mass of each cell uniformly over that
+cell and mix the result with a small multiple $\theta$ of Lebesgue measure,
+where $(1-\theta)(1-v)+\theta<1/2$: this is an atomless probability measure of
+full support on $S^1$ that gives every $\Gamma_k$ mass at most
+$c=(1-\theta)(1-v)+\theta$.
+
+(ii)$\Rightarrow$(i), \emph{in general.} For $s,t\in S^1$ let $u(s,t)$ be the
+Lebesgue measure of $S^1\setminus\bigl([s,s+L(s)]\cup[t,t+L(t)]\bigr)$. This
+set is open, and non-empty by (ii), so $u>0$. The function $u$ is lower
+semicontinuous: if $(s_n,t_n)\to(s,t)$ and $K$ is a compact subset of that
+open set, then, because $\limsup L(s_n)\le L(s)$ and $\limsup L(t_n)\le L(t)$,
+the arcs $[s_n,s_n+L(s_n)]$ and $[t_n,t_n+L(t_n)]$ are disjoint from $K$ for
+large $n$. Hence $u\ge u_0$ on the compact set $S^1\times S^1$ for some
+$u_0>0$. Let $\varepsilon=u_0/8$ and
+$A_\varepsilon(t)=[t-\varepsilon,\,t+L(t)+\varepsilon]$. Two such arcs leave
+uncovered a set of measure at least $u_0-4\varepsilon>0$; so no two of them
+cover $S^1$, and none is all of $S^1$. By upper semicontinuity every $t$ has a
+$\delta_t\in(0,\varepsilon/2]$ with $L(t')<L(t)+\varepsilon/2$, hence
+$[t',t'+L(t')]\subset A_\varepsilon(t)$, for $|t'-t|<\delta_t$. Finitely many
+of the intervals $(t_k-\delta_{t_k},t_k+\delta_{t_k})$ cover $S^1$; put
+$\Gamma_k=A_\varepsilon(t_k)$. The first part gives a measure with mass at most
+$c<1/2$ on every $\Gamma_k$, and every arc $[t,t+L(t)]$ lies in some $\Gamma_k$. Its
+image under $\gamma$ is the measure $\nu$.
+\end{proof}
+
+\begin{lemma}[Arcs that avoid the opposite ray]\label{nb:W}
+Let $c$ be a point of $D$. For every $p\in J$ let $A(p)$ be a closed arc of
+$J$ that starts at $p$, runs counterclockwise, and does not meet the open ray
+from $c$ in the direction of $c-p$ (the ray opposite to $p$ as seen from $c$).
+Then no two of the arcs $A(p)$, $A(q)$, $p,q\in J$, cover $J$.
+\end{lemma}
+
+\begin{proof}
+The ray from $c$ opposite to $p$ meets $J$, because $c\in D$ and $D$ is
+bounded; so $A(p)\ne J$. Let $p\ne q$ and suppose $A(p)\cup A(q)=J$. The points
+of $J$ just before $p$ are not in $A(p)$, which starts at $p$ and is not all
+of $J$; so they are in $A(q)$, and $A(q)$, a closed arc from $q$
+counterclockwise that contains them, contains the arc of $J$ from $q$
+counterclockwise to $p$. In the same way $A(p)$ contains the arc from $p$
+counterclockwise to $q$. Follow the direction of $x-c$ by a continuous angle
+as $x$ runs along $J$. Along the arc from $p$ to $q$ the direction is never
+opposite to that of $p-c$, so the angle stays within less than $\pi$ of its
+initial value, and its total change $a$ satisfies $|a|<\pi$. Along the arc
+from $q$ to $p$ the direction is never opposite to that of $q-c$, and the
+total change $a'$ satisfies $|a'|<\pi$. So $|a+a'|<2\pi$. But $a+a'$ is the
+total change of the angle once around $J$ counterclockwise, which is $2\pi$
+because $c$ lies in the interior of $J$.
+\end{proof}
+
+\begin{corollary}[Arcs within $2\rho$ of their starting points]\label{nb:W1}
+Let $0<r<2\rho$.
+\begin{enumerate}
+\item If for every $p\in J$ a closed arc $A(p)\subset\cl B(p,r)$ of $J$ is
+given that starts at $p$ and runs counterclockwise, then no two of these arcs
+cover $J$.
+\item $J$ has a positively oriented parametrisation in which every arc $I^*(p)$,
+$p\in J$, formed at the radius $r$, has length at most $c$, for some constant
+$c<1/2$ (which depends on $J$ and $r$).
+\item A cyclic square has at most one index $i$ with
+$T_i\subset B(p_i,r)$.
+\item If $L\colon S^1\to[0,1)$ is upper semicontinuous and
+$\gamma([t,t+L(t)])\subset\cl B(\gamma(t),r)$ for all $t$, then $J$ has a
+positively oriented parametrisation in which all these arcs have length at most
+some $c<1/2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Let $c_0$ be an incentre. A point $x$ of $J$ on the ray from $c_0$ opposite to
+$p$ has $|x-p|=|x-c_0|+|c_0-p|\ge2\rho>r$, so it is not in $A(p)$.
+Lemma~\ref{nb:W} applies with $c=c_0$. (4) follows from (1) and Theorem~\ref{nb:pair}.
+(2) The arcs $I^*(p)$ are closed arcs in $\cl B(p,r)$ that start at $p$, and
+$\ell^*$ is upper semicontinuous with values in $(0,1)$
+(Lemma~\ref{nb:bridge}); apply (4). (3) If $T_i\subset B(p_i,r)$ and
+$T_j\subset B(p_j,r)$ with $i\ne j$, then $T_i$ and $T_j$ are closed arcs that
+start at $p_i$ and $p_j$, run counterclockwise, lie in discs of radius $r$
+about these points, and cover $J$ by Lemma~\ref{str:labels}; this contradicts
+(1), applied with $A(p_i)=T_i$, $A(p_j)=T_j$ and $A(p)=\{p\}$ for the other
+points.
+\end{proof}
+
+For $r\le\rho$ part~(2) is Lemma~\ref{nb:param}, which gives the constant
+$277/576$ for every curve; here the constant depends on the curve, which is
+all that Theorem~\ref{loc:Mprime} needs. Part~(3) is Lemma~\ref{nb:Sprime}
+without the restriction $r\le\rho$.

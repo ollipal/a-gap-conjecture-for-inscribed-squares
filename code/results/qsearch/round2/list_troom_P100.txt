@@ -1,0 +1,22 @@
+validation: qsearch (exact F: copy of results/sharp/mlarge; float F: proposals only)
+validation: 3-4-5 triangle: expected mu^2 369/49, 2 cyclic; got Some("369/49"), 2: PASS
+validation: perturbed 2x2 square: expected m-large, F ~ sqrt5 = 2.2361 (tol 0.1); got squares 1 cyclic 1 m-large 1 F in [2.158816,2.159032], float F 2.159032: PASS
+validation: P(100): expected 1 square, m-large; got squares 1 m-large 1 F in [3.145660,3.145974] (side/rho 0.104592 FT/rho [3.378582, 3.317263, 3.145974, 3.33818]), float F 3.145943: PASS
+validation: NEGATIVE pocket square: expected >= 1 pocket square with mu/rho < 0.2 (not m-large); got pocket squares mu/rho [0.1388506991960245, 0.10521250487163947], families 0, rho 49.8027: PASS
+validation: all PASS
+LIST results/qsearch/round2/troom12.poly (jitter 0.001)
+  rho in [60.248319, 60.248922]  squares 11  families 0
+  #0 side/rho 1.959993 mu/rho 2.206072 m-LARGE  corners on edges [0, 0, 1, 10]  T0: edges 0..10 FT/rho 2.2205 at v1; T1: edges 0..0 FT/rho 2.4405 at v7; T2: edges 1..0 FT/rho 2.2195 at v11; T3: edges 10..1 FT/rho 2.2061 at v1
+  #1 side/rho 1.435254 mu/rho 2.103512 m-LARGE  corners on edges [0, 1, 10, 11]  T0: edges 0..11 FT/rho 2.1135 at v6; T1: edges 1..0 FT/rho 2.1035 at v11; T2: edges 10..1 FT/rho 2.1163 at v0; T3: edges 11..10 FT/rho 2.1355 at v1
+  #2 side/rho 1.420076 mu/rho 2.097957 m-LARGE  corners on edges [0, 1, 3, 11]  T0: edges 0..11 FT/rho 2.1042 at v2; T1: edges 1..0 FT/rho 2.0980 at v11; T2: edges 3..1 FT/rho 2.1179 at v0; T3: edges 11..3 FT/rho 2.1349 at v1
+  #3 side/rho 0.415012 mu/rho 0.482569 confined  corners on edges [2, 5, 7, 10]  T0: edges 2..10 FT/rho 0.4826 at v7; T1: edges 5..2 FT/rho 2.5056 at v0; T2: edges 7..5 FT/rho 2.6235 at v1; T3: edges 10..7 FT/rho 2.5254 at v1
+  #4 side/rho 0.333862 mu/rho 0.489807 confined  corners on edges [2, 4, 8, 10]  T0: edges 2..10 FT/rho 0.4898 at v7; T1: edges 4..2 FT/rho 2.4603 at v0; T2: edges 8..4 FT/rho 2.5419 at v1; T3: edges 10..8 FT/rho 2.4630 at v1
+  #5 side/rho 0.198889 mu/rho 0.304670 confined  corners on edges [3, 6, 8, 9]  T0: edges 3..9 FT/rho 0.3047 at v6; T1: edges 6..3 FT/rho 2.5546 at v0; T2: edges 8..6 FT/rho 2.6367 at v1; T3: edges 9..8 FT/rho 2.5304 at v1
+  #6 side/rho 0.198804 mu/rho 0.304670 confined  corners on edges [3, 4, 6, 9]  T0: edges 3..9 FT/rho 0.3047 at v7; T1: edges 4..3 FT/rho 2.5083 at v0; T2: edges 6..4 FT/rho 2.6148 at v0; T3: edges 9..6 FT/rho 2.5764 at v1
+  #7 side/rho 0.174754 mu/rho 0.344014 confined  corners on edges [3, 4, 8, 9]  T0: edges 3..9 FT/rho 0.3440 at v7; T1: edges 4..3 FT/rho 2.4850 at v0; T2: edges 8..4 FT/rho 2.5500 at v1; T3: edges 9..8 FT/rho 2.5071 at v1
+  #8 side/rho 0.169469 mu/rho 0.267943 confined  corners on edges [3, 6, 6, 9]  T0: edges 3..9 FT/rho 0.2679 at v7; T1: edges 6..3 FT/rho 2.5763 at v0; T2: edges 6..6 FT/rho 2.6416 at v1; T3: edges 9..6 FT/rho 2.5982 at v1
+  #9 side/rho 0.099699 mu/rho 0.134209 confined  corners on edges [6, 6, 8, 9]  T0: edges 6..9 FT/rho 0.1342 at v8; T1: edges 6..6 FT/rho 2.6954 at v1; T2: edges 8..6 FT/rho 2.6723 at v1; T3: edges 9..8 FT/rho 2.6055 at v1
+  #10 side/rho 0.099634 mu/rho 0.111513 confined  corners on edges [6, 7, 8, 8]  T0: edges 6..8 FT/rho 0.1115 at v8; T1: edges 7..6 FT/rho 2.7060 at v1; T2: edges 8..7 FT/rho 2.6834 at v1; T3: edges 8..8 FT/rho 2.6165 at v1
+LIST results/qsearch/seeds/P100.poly (jitter 0)
+  rho in [300.881592, 300.884601]  squares 1  families 0
+  #0 side/rho 0.104591 mu/rho 3.145946 m-LARGE  corners on edges [1, 5, 8, 10]  T0: edges 1..10 FT/rho 3.3786 at v7; T1: edges 5..1 FT/rho 3.3172 at v7; T2: edges 8..5 FT/rho 3.1459 at v12; T3: edges 10..8 FT/rho 3.3381 at v7

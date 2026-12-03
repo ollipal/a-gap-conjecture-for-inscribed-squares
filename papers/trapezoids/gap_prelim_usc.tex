@@ -1,0 +1,16 @@
+% gap_prelim_usc.tex -- S(J); Lemma lem:usc (moved from gap_m03_reduction.tex)
+Write $S(J)$ for the supremum of the sides of the squares inscribed in $J$
+(four corners on $J$, in any order), and $S(J)=0$ if there is none.
+
+\begin{lemma}\label{lem:usc}
+If $J_n\to J$ uniformly and $\limsup S(J_n)=s>0$, then $J$ has an inscribed
+square of side $s$. In particular $S(J)\ge\limsup S(J_n)$.
+\end{lemma}
+
+\begin{proof}
+Since $S(J_n)$ is a supremum, take for each $n$ a square inscribed in $J_n$ of
+side at least $S(J_n)-1/n$. Along a subsequence their sides tend to $s$.
+Let them have corners $\gamma_n(u^1_n),\dots,\gamma_n(u^4_n)$. Pass to a subsequence
+with $u^i_n\to u^i$. The corners converge to $\gamma(u^i)$, and a limit of
+squares of sides tending to $s>0$ is a square of side $s$.
+\end{proof}

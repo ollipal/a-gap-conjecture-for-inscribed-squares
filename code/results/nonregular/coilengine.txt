@@ -1,0 +1,53 @@
+coilengine: ALL OUTPUT IS FLOATING POINT (f64), UNCONFIRMED. Sanity checks only.
+
+[V] validation against the certified square C1 on r = t^(-1/2) (summary.txt)
+    C1 measured directly: side = 0.126683419, max relative defect = 4.49e-9 (certified side 0.1266834...)
+    pattern j = 2 at m = 124.23959733, eta = -0.11266351: psi1 = 139.95438416 (C1: 139.95438417), psi3 = 111.66778234 (C1: 111.66778235)
+    Psi_S = -1.13e-14, Psi_D = 5.56e-12 (both must vanish to the precision of the 8-digit input)
+    negative control (eta + 0.01): Psi_S = 7.61e-9, Psi_D = 1.60e-4: rejected, as it must be
+    eta(m) by bisection = -0.11266351 (C1: -0.11266351)
+    quadrature: int_1^e dx/x = 1.000000000000 (exact 1)
+    VALIDATION PASSED
+
+[E] g = 1/theta: pattern j = 200, b0 = 0.01, m in [253539.6687373499, 1500000]   (floating point, unconfirmed)
+    H2: sampled max of g(th)/g(th+W) - 1 = 0.010000  (needs <= b0 = 0.01) -> ok
+    int F = -1.362695045e-5   B(M') - B(M) = -1.362695033e-5   R' = -1.205e-13
+    |R'| / g_a(M) = 3.040e-8   bound of Proposition 3.3: 1.6 b0 = 1.600e-2 -> ok
+    B(M)/g_a(M) = 3.0869, B(M')/g_a(M') = -2.0845  (eps = 1.6 b0 = 0.0160)
+    zero of F: m = 1007821.354410, eta = -0.00124844; parameters psi3 < u2 < u0 < psi1 = 1006564.717348, 1007819.784238, 1007822.924582, 1009081.133065
+      Psi_S = -2.12e-22, Psi_D = 0.00e0; measured directly: side = 1.408714987e-3, max relative defect of 4 sides and 2 diagonals = 3.77e-11
+
+[E] g = 1/(theta + 6 sin(theta/7)): pattern j = 200, b0 = 0.01, m in [253589.6687373499, 1500000]   (floating point, unconfirmed)
+    H2: sampled max of g(th)/g(th+W) - 1 = 0.009996  (needs <= b0 = 0.01) -> ok
+    int F = -1.361953133e-5   B(M') - B(M) = -1.361953124e-5   R' = -9.384e-14
+    |R'| / g_a(M) = 2.368e-8   bound of Proposition 3.3: 1.6 b0 = 1.600e-2 -> ok
+    B(M)/g_a(M) = 3.0857, B(M')/g_a(M') = -2.0845  (eps = 1.6 b0 = 0.0160)
+    zero of F: m = 254301.746704, eta = -0.00493375; parameters psi3 < u2 < u0 < psi1 = 253045.109637, 254300.178374, 254303.315033, 255561.525363
+      Psi_S = -2.54e-21, Psi_D = 0.00e0; measured directly: side = 2.804410880e-3, max relative defect of 4 sides and 2 diagonals = 9.64e-12
+    zero of F: m = 256573.236319, eta = -0.00491601; parameters psi3 < u2 < u0 < psi1 = 255316.599257, 256571.667980, 256574.804657, 257833.014974
+      Psi_S = -2.54e-21, Psi_D = 0.00e0; measured directly: side = 2.791963553e-3, max relative defect of 4 sides and 2 diagonals = 1.12e-11
+    zero of F: m = 258084.291726, eta = -0.00486140; parameters psi3 < u2 < u0 < psi1 = 256827.654659, 258082.723360, 258085.860092, 259344.070385
+      Psi_S = 0.00e0, Psi_D = 0.00e0; measured directly: side = 2.783783705e-3, max relative defect of 4 sides and 2 diagonals = 1.51e-11
+
+[E'] g = exp(-sqrt(theta)), pattern j = 200, b0 = 0.01, rescaled locally   (floating point, unconfirmed)
+    Theta_j about 1.6069e10 (pitch there 1.972e-6; c0 = b0^2/40 = 2.5e-6)
+    F(M0)/g(M0) = -1.224e-5 (Theorem E predicts negative values near M0), F/g at 8 Theta_j = 1.302e-6
+    zero of F: m = 63482348522.112, eta = -0.00249687; psi3 - m, u2 - m, u0 - m, psi1 - m = -1256.637062, -1.569550, 1.569550, 1259.778656
+      Psi_S = -1.14e-11, Psi_D = 0.00e0 (g rescaled to g(m) = 1); side/r(m) = 1.414212e0, max relative defect = 1.29e-6
+      (differences of parameters near 6e10 carry an absolute rounding error of about 1e-5)
+
+[G] junction of logarithmic spirals: g = exp(-2 k1 th) (th <= 0), exp(-2 k2 th) (th >= 0),
+    k1 = 0.002, k2 = 0.001, a = 4, b = 6, x1 = 0.06, x2 = 0.09   (floating point, unconfirmed)
+    margins (G1) 0.00918 (G2, relative) 0.01729 (G3) 0.00794 (G4) 0.01044 -> all positive
+    sampled boundary signs of (E_out, E_in) as required by Poincare-Miranda: ok
+    square: m = 15.210574, phi = 0.036345; parameters psi_out, u2, u0, psi_in = -9.922133, 15.174229, 15.246919, 52.909647
+      E_out = -2.22e-16, E_in = 0.00e0; measured directly: side = 5.061244e-2, max relative defect = 2.18e-14
+      turns spanned: 10.000; corners on both sides of the junction th = 0: true
+
+[G] junction of logarithmic spirals: g = exp(-2 k1 th) (th <= 0), exp(-2 k2 th) (th >= 0),
+    k1 = 0.0002, k2 = 0.0001, a = 40, b = 60, x1 = 0.06, x2 = 0.09   (floating point, unconfirmed)
+    margins (G1) 0.01172 (G2, relative) 0.01737 (G3) 0.00803 (G4) 0.01522 -> all positive
+    sampled boundary signs of (E_out, E_in) as required by Poincare-Miranda: ok
+    square: m = 152.106099, phi = 0.036345; parameters psi_out, u2, u0, psi_in = -99.221310, 152.069754, 152.142444, 529.097213
+      E_out = 0.00e0, E_in = 0.00e0; measured directly: side = 5.061246e-2, max relative defect = 4.37e-13
+      turns spanned: 100.000; corners on both sides of the junction th = 0: true

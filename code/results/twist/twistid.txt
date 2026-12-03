@@ -1,0 +1,36 @@
+ALL NUMBERS BELOW: floating point, unconfirmed (f64, no enclosures). Illustration only.
+V1 ellipse known square: square defect 4.44e-16, |grad W_P| (analytic) 5.00e-16, W_P - (f1+f3-f0-f2) = -6.66e-16
+V1 ellipse generic point: analytic grad [-0.7956049280838824, -0.002884186077680928, -1.2124973993704522, 0.5728985267550275]
+                           finite-diff   [-0.7956049280943843, -0.0028841860899575518, -1.2124973993721255, 0.5728985267072773]
+V1 negative case (t0 moved by 0.01, not a square): |grad W_P| = 8.515e-3 (must be far from 0)
+V2 spiral t^-1/2 at certified square C1: square defect 1.33e-15, |grad W_P| 4.29e-17, critical value W_P = 0.006284752, (f1+f3-f0-f2) = 0.006284752
+V2 generic point: analytic grad [-0.057513146424126, 0.05286419052319182, -0.049304034466930186, 0.051053346068017466]
+                  finite-diff   [-0.05751314642588045, 0.05286419051744872, -0.04930403447248043, 0.05105334605973177]
+C3 m=130 eta=-0.2 j=2: dBt/dm 8.146417e-6 vs E1 psi1_m+E3 psi3_m 8.146430e-6; dBt/deta -1.156586e-6 vs -1.156588e-6
+C3 m=100 eta=0.3 j=2: dBt/dm -7.560930e-5 vs E1 psi1_m+E3 psi3_m -7.560928e-5; dBt/deta 4.780998e-5 vs 4.780996e-5
+C3 m=1000 eta=-0.05 j=5: dBt/dm 9.730883e-7 vs E1 psi1_m+E3 psi3_m 9.730699e-7; dBt/deta -7.904788e-9 vs -7.960727e-9
+C4 resonances: kappa*, s, A/pi, B/pi, Delta/pi, turns spanned, residuals of e^(w Delta)=cosh(wB), e^(-w Delta)=cosh(wA), lead-order kappa = 2 Delta/(A^2-B^2) [meaningful only if kappa*max(|A|,|B|) small]
+ 0.0102532172 s=+1 A/pi=+8.1432 B/pi=+13.9088 D/pi=-1.9608 turns=6.95 res 1.3e-15 1.4e-15 lead 0.009818 kA=0.26 kB=0.45
+ 0.0114167587 s=-1 A/pi=+9.0586 B/pi=-4.8967 D/pi=+1.0186 turns=4.53 res 2.6e-15 1.6e-15 lead 0.011165 kA=0.32 kB=0.18
+ 0.0130874369 s=+1 A/pi=+0.1273 B/pi=+9.9982 D/pi=-1.9993 turns=5.00 res 9.1e-16 1.0e-15 lead 0.012735 kA=0.01 kB=0.41
+ 0.0160363823 s=-1 A/pi=+7.0491 B/pi=-2.8880 D/pi=+1.0169 turns=3.52 res 3.1e-15 2.1e-15 lead 0.015656 kA=0.36 kB=0.15
+ 0.0226950002 s=+1 A/pi=+2.1736 B/pi=+7.9427 D/pi=-1.9704 turns=3.97 res 1.6e-15 1.1e-15 lead 0.021493 kA=0.15 kB=0.57
+ 0.0242634990 s=+1 A/pi=+0.3171 B/pi=+15.9858 D/pi=-7.9881 turns=7.99 res 4.2e-15 2.9e-16 lead 0.019908 kA=0.02 kB=1.22
+ 0.0266086670 s=+1 A/pi=+0.3999 B/pi=+21.9657 D/pi=-13.9674 turns=10.98 res 2.1e-14 5.3e-16 lead 0.018435 kA=0.03 kB=1.84
+ 0.0270571660 s=-1 A/pi=+5.0256 B/pi=-0.8676 D/pi=+1.0103 turns=2.51 res 2.2e-15 2.3e-15 lead 0.026249 kA=0.43 kB=0.07
+ 0.0309781178 s=+1 A/pi=+2.2767 B/pi=+9.8939 D/pi=-3.9196 turns=4.95 res 2.6e-15 2.9e-15 lead 0.026916 kA=0.22 kB=0.96
+ 0.0347542139 s=+1 A/pi=+2.3480 B/pi=+11.8365 D/pi=-5.8563 turns=5.92 res 3.0e-15 1.1e-15 lead 0.027701 kA=0.26 kB=1.29
+ 0.0353084710 s=-1 A/pi=+1.6183 B/pi=-14.1468 D/pi=-8.1361 turns=7.07 res 4.9e-15 2.6e-15 lead 0.026224 kA=0.18 kB=1.57
+ 0.0377478894 s=+1 A/pi=+2.4619 B/pi=+15.6220 D/pi=-9.6275 turns=7.81 res 1.4e-14 1.8e-15 lead 0.025754 kA=0.29 kB=1.85
+ 0.0383544665 s=+1 A/pi=+0.2121 B/pi=+5.9897 D/pi=-1.9936 turns=2.99 res 2.7e-15 1.6e-16 lead 0.035421 kA=0.03 kB=0.72
+ 0.0454889246 s=+1 A/pi=+0.7208 B/pi=+7.0509 D/pi=-3.0391 turns=3.53 res 6.8e-15 2.3e-15 lead 0.039327 kA=0.10 kB=1.01
+ 0.0486304030 s=+1 A/pi=+0.3175 B/pi=+7.9716 D/pi=-3.9762 turns=3.99 res 1.6e-15 4.9e-16 lead 0.039897 kA=0.05 kB=1.22
+ 0.0524118474 s=+1 A/pi=+0.3793 B/pi=+9.9468 D/pi=-5.9506 turns=4.97 res 1.1e-14 5.1e-16 lead 0.038345 kA=0.06 kB=1.64
+ 0.0540146893 s=+1 A/pi=+0.4192 B/pi=+11.9121 D/pi=-7.9150 turns=5.96 res 1.3e-14 8.4e-16 lead 0.035554 kA=0.07 kB=2.02
+ 0.0547486881 s=+1 A/pi=+0.4468 B/pi=+13.8622 D/pi=-9.8642 turns=6.93 res 3.3e-14 1.5e-15 lead 0.032714 kA=0.08 kB=2.38
+ 0.0551013610 s=+1 A/pi=+0.4676 B/pi=+15.7857 D/pi=-11.7870 turns=7.89 res 4.9e-14 9.9e-16 lead 0.030140 kA=0.08 kB=2.73
+ 0.0552751194 s=+1 A/pi=+0.5131 B/pi=+17.3625 D/pi=-13.3619 turns=8.68 res 8.6e-14 5.4e-16 lead 0.028243 kA=0.09 kB=3.02
+ 0.1002746561 s=-1 A/pi=+1.2790 B/pi=-2.8172 D/pi=-0.8629 turns=1.41 res 8.1e-16 5.1e-16 lead 0.087187 kA=0.40 kB=0.89
+C5 variable-pitch spiral (pitch from 0.02570 to 0.02841 through k*=0.02706), Newton from u=-200: u=27.080856, t=(-8.119325,-15.788728,-10.843694), residual 3.6e-15, local pitch at u 0.0271790
+C5 variable-pitch spiral (pitch from 0.02570 to 0.02841 through k*=0.02706), Newton from u=0: u=27.080856, t=(-8.119325,-15.788728,-10.843694), residual 8.1e-15, local pitch at u 0.0271790
+C5 variable-pitch spiral (pitch from 0.02570 to 0.02841 through k*=0.02706), Newton from u=150: u=27.080856, t=(-8.119325,-15.788728,-10.843694), residual 3.3e-15, local pitch at u 0.0271790

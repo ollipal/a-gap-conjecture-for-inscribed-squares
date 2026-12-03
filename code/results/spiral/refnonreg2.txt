@@ -1,0 +1,159 @@
+refnonreg2: referee checks for long-shot-nonregular-arcs-2.md
+Sections V, A, B: interval arithmetic, CERTIFIED.  Sections C, D: f64, floating point, unconfirmed.
+
+=== V. VALIDATION (aborts on failure) ===
+  log 2 in [6.931471805599e-1, 6.931471805600e-1]  contains 0.6931471805599453: true  width <= 1e-13: true
+  log 10 in [2.302585092994e0, 2.302585092994e0]  contains 2.302585092994046: true  width <= 1e-13: true
+  log 1e6 in [1.381551055796e1, 1.381551055796e1]  contains 13.815510557964274: true  width <= 1e-12: true
+  log 0.001 in [-6.907755278982e0, -6.907755278982e0]  contains -6.907755278982137: true  width <= 1e-12: true
+  log(1.01) via ratio in [9.950330853168e-3, 9.950330853168e-3]  contains 0.009950330853168083: true  width <= 1e-15: true
+  exp(log 2 / 2) in [1.414213562373e0, 1.414213562373e0]  contains 1.4142135623730951: true  width <= 1e-13: true
+  sin(1) in [8.414709848079e-1, 8.414709848079e-1]  contains 0.8414709848078965: true  width <= 1e-14: true
+  sin(100) in [-5.063656411098e-1, -5.063656411097e-1]  contains -0.5063656411097588: true  width <= 1e-12: true
+  cos(100) in [8.623188722876e-1, 8.623188722877e-1]  contains 0.8623188722876839: true  width <= 1e-12: true
+  sin(1e6) in [-3.499935027482e-1, -3.499935017668e-1]  contains -0.349993502171293: true  width <= 1e-8: true
+  log(f64 e) in [1.000000000000e0, 1.000000000000e0] contains 1: true
+  sin(pi) in [-1.776356839400e-15, 2.220446049250e-15] contains 0: true
+  Pow(1,1): g(125)/g(100) in [8.000000000000e-1, 8.000000000000e-1] contains 0.8: true
+  Pow(3,1): g(125)/g(100) in [5.120000000000e-1, 5.120000000000e-1] contains 0.512: true
+  Pow(1,2): g(121)/g(100) in [9.090909090909e-1, 9.090909090909e-1] contains 10/11: true
+  LogLog: g(1e6)/g(1e3) in [7.360235680753e-1, 7.360235680754e-1] meets loglog 1e3/(loglog 1e3 + log 2) in [7.360235680753e-1, 7.360235680754e-1]: true
+  Osc(6,7): g(1100)/g(1000) in [9.033448854710e-1, 9.033448854710e-1] contains f64 value 0.9033448854710049: true
+  sin(0.0602) in [6.016364538682e-2, 6.016364538682e-2] >= 0.06: true (so phi_1 <= 0.0301);  sin(0.0904) in [9.027692309031e-2, 9.027692309031e-2] >= 0.09: true (phi_2 <= 0.0452)
+  C1: float proposals of zeros of F_2 on [24 pi, 48 pi] with eta in [-0.4, 0]: [(124.23959733715239, -0.11266351393098792)] (floating point, unconfirmed)
+  C1 by the rectangle method: m in [1.242395922483e2, 1.242396024260e2], eta in [-1.126635204846e-1, -1.126635073774e-1]
+     (64 pieces on each eta-side, 16 on each m-side; sign of Psi_S at the left side -1)
+     psi_3 in [1.116677771877e2, 1.116677874562e2], u_2 in [1.227251276752e2, 1.227251378595e2]
+     u_0 in [1.257540568149e2, 1.257540669991e2], psi_1 in [1.399543790602e2, 1.399543893900e2]
+     all four parameter enclosures meet the certified enclosures of spiralcert (t3, t2, t0, t1): true
+     m meets refnonreg's [124.2395973297, 124.2395973446]: true; eta meets [-0.1126635287679, -0.1126634990941]: true
+     direct check with the points Z(u): P0+P2-P1-P3 and P1-P3-i(P0-P2) contain 0: true (widths <= 3.63e-6)
+  negative: the same rectangle moved by 0.01 in m is certified: false (must be false)
+  negative: the same rectangle moved by 0.01 in eta passes the eta-sides: false (must be false)
+  negative: at (m + 0.01, eta) Psi_S/g in [2.010925685081e-6, 2.012132980678e-6] excludes 0: true
+  negative: direct check with u_0 moved by 0.01 excludes 0: true
+  negative: pattern j = 3 on the C1 rectangle: Psi_D/g in [1.044748975678e-1, 1.044751169363e-1] excludes 0: true
+=== VALIDATION PASSED ===
+
+=== A. Squares of the type of Theorem E on seven spirals (CERTIFIED) ===
+  For each spiral and j >= 160: a rectangle R = [m-, m+] x [eta-, eta+] with eta+ <= 0 and eta- >= -0.01 >= -arcsin(1/100),
+  Psi_D < 0 on eta = eta-, Psi_D > 0 on eta = eta+, Psi_S of opposite strict signs on m = m-, m = m+ (all by interval arithmetic,
+  sides subdivided).  By Poincare-Miranda (Psi_S, Psi_D) has a zero in R; by form I of Lemma P it is a square with pattern (j, -j).
+  Also certified: with Theta = lower bound of m- - 2 pi j - pi, the pitch is <= 2.5e-6 on [Theta, oo) and
+  g(theta) <= 1.01 g(theta + W_j) on [Theta, oo), W_j = (4j+3) pi.  So the zero is a zero of F_j of the note for I = [Theta, oo).
+  The centre of R is a float proposal (first sign change of F_j found by sampling beyond the float estimate of M_0).
+  --- g = theta^(-1/1)  (r = theta^(-1/2)), j = 160
+      float: Theta about 202004.4, M_0 about 203013.9, F_j(M_0)/g = Some(-3.3721817081651916e-5), sign changes of F_j at m = [645407.2263080219] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [6.454072196991e5, 6.454072329170e5], eta in [-1.560067238001e-3, -1.560066418801e-3]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S < 0 at m-, > 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [644401.910, 644401.923], u_2 in [645405.650, 645405.663], u_0 in [645408.790, 645408.803], psi_1 in [646415.671, 646415.684]
+        eta-range inside [-0.01, 0]: true;  Theta = 644398.768 <= psi_3: true;  pitch on [Theta, oo) <= 7.759171e-7 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.003134773 <= 1.01: true
+        => a square with pattern (160, -160) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_160.
+  --- g = theta^(-2/5)  (r = theta^(-2/10)), j = 160
+      float: Theta about 80199.3, M_0 about 81208.7, F_j(M_0)/g = Some(-7.061801302866988e-5), sign changes of F_j at m = [451785.012952785] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [4.517850083265e5, 4.517850175791e5], eta in [-8.914670171512e-4, -8.914668123512e-4]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S < 0 at m-, > 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [450779.699, 450779.708], u_2 in [451783.438, 451783.447], u_0 in [451786.579, 451786.588], psi_1 in [452793.460, 452793.469]
+        eta-range inside [-0.01, 0]: true;  Theta = 450776.557 <= psi_3: true;  pitch on [Theta, oo) <= 4.436788e-7 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.001790097 <= 1.01: true
+        => a square with pattern (160, -160) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_160.
+  --- g = theta^(-1/50)  (r = theta^(-1/100)), j = 160
+      float: Theta about 4000.0, M_0 about 5009.5, F_j(M_0)/g = Some(-0.0008284627271374682), sign changes of F_j at m = [329157.6792503239] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [3.291576253211e5, 3.291577331795e5], eta in [-6.117921769335e-5, -6.117901289335e-5]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S < 0 at m-, > 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [328152.316, 328152.424], u_2 in [329156.055, 329156.162], u_0 in [329159.196, 329159.304], psi_1 in [330166.077, 330166.184]
+        eta-range inside [-0.01, 0]: true;  Theta = 328149.174 <= psi_3: true;  pitch on [Theta, oo) <= 3.047395e-8 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.000122748 <= 1.01: true
+        => a square with pattern (160, -160) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_160.
+  --- g = theta^(-3/1)  (r = theta^(-3/2)), j = 160
+      float: Theta about 608028.8, M_0 about 609038.3, F_j(M_0)/g = Some(-1.7322984680316622e-5), sign changes of F_j at m = [1290814.8464688207] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [1.290814833251e6, 1.290814859687e6], eta in [-2.340101405711e-3, -2.340098128911e-3]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S < 0 at m-, > 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [1289809.524, 1289809.550], u_2 in [1290813.264, 1290813.290], u_0 in [1290816.403, 1290816.429], psi_1 in [1291823.284, 1291823.311]
+        eta-range inside [-0.01, 0]: true;  Theta = 1289806.382 <= psi_3: true;  pitch on [Theta, oo) <= 1.162965e-6 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.004705845 <= 1.01: true
+        => a square with pattern (160, -160) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_160.
+  --- g = 1/log log theta, j = 160
+      float: Theta about 9809.6, M_0 about 10819.1, F_j(M_0)/g = Some(-0.000492230958001787), sign changes of F_j at m = [367631.55373712047] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [3.676313128061e5, 3.676317946681e5], eta in [-8.379351875760e-5, -8.379269955760e-5]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S < 0 at m-, > 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [366626.003, 366626.485], u_2 in [367629.742, 367630.224], u_0 in [367632.884, 367633.365], psi_1 in [368639.764, 368640.246]
+        eta-range inside [-0.01, 0]: true;  Theta = 366622.862 <= psi_3: true;  pitch on [Theta, oo) <= 4.173727e-8 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.000168123 <= 1.01: true
+        => a square with pattern (160, -160) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_160.
+  --- g = 1/(theta + 6 sin(theta/7)), j = 200
+      float: Theta about 371434.6, M_0 about 372695.4, F_j(M_0)/g = Some(4.1200187607602114e-5), sign changes of F_j at m = [372703.4958978768, 372729.10325877985, 372747.4785392736] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [3.727034958941e5, 3.727034959016e5], eta in [-3.365930737141e-3, -3.365930733941e-3]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S > 0 at m-, < 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [371446.859, 371446.859], u_2 in [372701.927, 372701.927], u_0 in [372705.065, 372705.065], psi_1 in [373963.275, 373963.275]
+        eta-range inside [-0.01, 0]: true;  Theta = 371443.717 <= psi_3: true;  pitch on [Theta, oo) <= 2.499938e-6 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.006824021 <= 1.01: true
+        => a square with pattern (200, -200) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_200.
+  --- g = 1/(theta + 390 sin(theta/400)), j = 200
+      float: Theta about 395390.0, M_0 about 396650.8, F_j(M_0)/g = Some(0.0035148790327296404), sign changes of F_j at m = [397095.29209009174, 398354.4004834889, 399608.5790398682] (floating point, unconfirmed)
+      CERTIFIED rectangle: m in [3.970952920861e5, 3.970952920941e5], eta in [-3.164661238988e-3, -3.164661238788e-3]
+        signs: Psi_D < 0 below, > 0 above (64 pieces per side); Psi_S > 0 at m-, < 0 at m+ (16 pieces per side)
+        parameters: psi_3 in [395838.655, 395838.655], u_2 in [397093.723, 397093.723], u_0 in [397096.861, 397096.861], psi_1 in [398355.071, 398355.071]
+        eta-range inside [-0.01, 0]: true;  Theta = 395835.513 <= psi_3: true;  pitch on [Theta, oo) <= 2.497183e-6 <= 2.5e-6: true;  sup g(th)/g(th+W_j) on [Theta, oo) <= 1.008351843 <= 1.01: true
+        => a square with pattern (200, -200) EXISTS on this spiral, with the four parameters in the ranges above, and it is a zero of F_200.
+  squares certified together with the hypotheses: 7 of 7
+
+=== B. Proposition J (CERTIFIED) ===
+  n = 1: (G1)-(G4) hold; lower bounds of the margins (rhs - lhs or lhs - rhs, (G1),(G2) relative to g(m)): 0.00956, 0.01720, 0.00794, 0.01044
+  n = 2: (G1)-(G4) hold; lower bounds of the margins (rhs - lhs or lhs - rhs, (G1),(G2) relative to g(m)): 0.01105, 0.01724, 0.00799, 0.01310
+  n = 200: (G1)-(G4) hold; lower bounds of the margins (rhs - lhs or lhs - rhs, (G1),(G2) relative to g(m)): 0.01252, 0.01728, 0.00804, 0.01573
+  n = 1..=200: all four hypotheses of Theorem G certified: true; least margins 0.00956, 0.01720, 0.00794, 0.01044
+  (the perturbation claim needs each margin ratio above e^0.004; see the report for the hand computation)
+  n = 1, float proposal: m = 15.210573967, phi = 0.036344908 (floating point, unconfirmed)
+  CERTIFIED rectangle (form II, a = 4, b = 6): m in [1.521057296696e1, 1.521057496696e1], phi in [3.634490788653e-2, 3.634490808653e-2]
+    E_in of opposite strict signs on the phi-sides (256 pieces), E_out of opposite strict signs on the m-sides (64 pieces)
+    parameters: psi_out in [-9.922134468117e0, -9.922132466257e0], u_2 in [1.517422805887e1, 1.517423005907e1]
+                u_0 in [1.524691787485e1, 1.524691987505e1], psi_in in [5.290964572125e1, 5.290964772341e1]
+    psi_out < 0 < u_2 (corners on both sides of the junction): true;  sin 2 phi in [7.262581949496e-2, 7.262581989390e-2] inside (0.06, 0.09): true;  m inside [pi/4, 8 pi]: true
+    direct check with the points Z(u) (necessary condition, independent of form II): defects contain 0: true (widths <= 6.93e-6)
+    negative: with u_0 moved by 0.01 the direct check excludes 0: true
+    side in [5.061109781886e-2, 5.061378864728e-2]
+    turns of the inner spiral used: (psi_in - 0)/(2 pi) <= 8.4208; kappa T^2 <= 0.07091 < 1/(4 pi) = 0.07957: true
+
+=== C. Sign changes of F_j beyond M_0 on further spirals (floating point, unconfirmed; proposals only) ===
+  Theorem E predicts at least one sign change beyond M_0 for every j >= 160.  Sampling can miss pairs of zeros.
+  g = 1/theta, j = 160: Theta ~ 2.0200e5, F_j(M_0)/g = -3.372e-5; sign changes up to 1000 M_0 at m = [645407.226]  (floating point, unconfirmed)
+  g = 1/theta, j = 400: Theta ~ 5.0360e5, F_j(M_0)/g = -4.317e-5; sign changes up to 1000 M_0 at m = [4026263.575]  (floating point, unconfirmed)
+  g = theta^(-1/50), j = 160: Theta ~ 4.0000e3, F_j(M_0)/g = -8.285e-4; sign changes up to 1000 M_0 at m = [329157.679]  (floating point, unconfirmed)
+  g = theta^(-1/50), j = 400: Theta ~ 7.8122e3, F_j(M_0)/g = -1.241e-3; sign changes up to 1000 M_0 at m = [2053394.418]  (floating point, unconfirmed)
+  g = theta^(-20), j = 160: Theta ~ 4.0592e6, F_j(M_0)/g = -1.035e-5; sign changes up to 1000 M_0 at m = [6776780.621]  (floating point, unconfirmed)
+  g = theta^(-20), j = 400: Theta ~ 1.0120e7, F_j(M_0)/g = -1.972e-5; sign changes up to 1000 M_0 at m = [42275772.316]  (floating point, unconfirmed)
+  g = 1/log log theta, j = 160: Theta ~ 9.8096e3, F_j(M_0)/g = -4.922e-4; sign changes up to 1000 M_0 at m = [367631.554]  (floating point, unconfirmed)
+  g = 1/log log theta, j = 400: Theta ~ 1.9572e4, F_j(M_0)/g = -6.667e-4; sign changes up to 1000 M_0 at m = [2253345.361]  (floating point, unconfirmed)
+  g = 1/log log log theta, j = 160: Theta ~ 1.1825e4, F_j(M_0)/g = -4.413e-4; sign changes up to 1000 M_0 at m = [378669.753]  (floating point, unconfirmed)
+  g = 1/log log log theta, j = 400: Theta ~ 2.3172e4, F_j(M_0)/g = -5.990e-4; sign changes up to 1000 M_0 at m = [2305393.984]  (floating point, unconfirmed)
+  g = exp(-sqrt theta) (regular), j = 160: Theta ~ 1.0304e10, F_j(M_0)/g = -9.124e-6; sign changes up to 1000 M_0 at m = [26034749876.34]  (floating point, unconfirmed)
+  g = exp(-sqrt theta) (regular), j = 400: Theta ~ 6.4037e10, F_j(M_0)/g = -1.848e-5; sign changes up to 1000 M_0 at m = [1013171511940.694]  (floating point, unconfirmed)
+  g = theta^(-1) exp(-0.9 sin log theta) (pitch times theta oscillates in [0.05, 0.95]), j = 160: Theta ~ 3.8472e5, F_j(M_0)/g = -2.291e-5; sign changes up to 1000 M_0 at m = [954606.508]  (floating point, unconfirmed)
+  g = theta^(-1) exp(-0.9 sin log theta) (pitch times theta oscillates in [0.05, 0.95]), j = 400: Theta ~ 9.5910e5, F_j(M_0)/g = -2.234e-5; sign changes up to 1000 M_0 at m = [5388673.391]  (floating point, unconfirmed)
+  g = theta^(-1) exp(-0.99 sin(40 log theta)/40) (pitch times theta oscillates in [0.005, 0.995], 40 times faster), j = 160: Theta ~ 4.0299e5, F_j(M_0)/g = -2.340e-4; sign changes up to 100 M_0 at m = [424669.668, 458467.067, 496900.403, 536609.314, 581416.572, 628103.159]  (floating point, unconfirmed)
+  g = theta^(-1) exp(-0.99 sin(40 log theta)/40) (pitch times theta oscillates in [0.005, 0.995], 40 times faster), j = 400: Theta ~ 1.0046e6, F_j(M_0)/g = -2.729e-5; sign changes up to 100 M_0 at m = [1089851.158, 1175353.061, 1275221.223, 1375436.652, 1492120.518, 1609615.41]  (floating point, unconfirmed)
+
+=== D. Stress test of the identity of Proposition 3.3 at small j (floating point, unconfirmed) ===
+  g = exp(-2 K), K' = kappa = c sin^2(pi x/w) on [k P, k P + w], 0 elsewhere (kappa is C^1, g is C^2, g' <= 0 with flat stretches;
+  a term 1e-7 is added to kappa to make g strictly decreasing).  (H1): kappa <= 0.0099 + 1e-7 <= 0.01.  (H2): the drop of log g over any window W_j is
+  at most (number of bumps meeting a window) * c w + 2e-7 W_j, chosen <= log 1.01.  R' = int_M^M' F_j - (B_j(M') - B_j(M)).
+  j = 1, period 22.431 = 1.02 W_j, bump width 0.9, c = 0.00990: sampled sup g(th)/g(th+W_j) = 1.008954 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 8.949e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 2.024e-5 at (M, M') = (23.92, 143.82);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 2.631e-7, q = 0.991125; by self-similarity sup over all M' <= 4.989e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 1, period 22.431 = 1.02 W_j, bump width 0.3, c = 0.00990: sampled sup g(th)/g(th+W_j) = 1.002979 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 2.974e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 2.223e-6 at (M, M') = (23.72, 144.52);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 9.818e-9, q = 0.997030; by self-similarity sup over all M' <= 5.528e-6 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 1, period 7.477 = 0.34 W_j, bump width 0.9, c = 0.00368: sampled sup g(th)/g(th+W_j) = 1.009990 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 3.307e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 7.074e-6 at (M, M') = (42.93, 44.03);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 2.316e-8, q = 0.996692; by self-similarity sup over all M' <= 1.408e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 2, period 35.249 = 1.02 W_j, bump width 0.9, c = 0.00990: sampled sup g(th)/g(th+W_j) = 1.008957 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 8.949e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 2.025e-5 at (M, M') = (36.71, 225.91);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 2.632e-7, q = 0.991123; by self-similarity sup over all M' <= 4.990e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 2, period 8.985 = 0.26 W_j, bump width 0.5, c = 0.00497: sampled sup g(th)/g(th+W_j) = 1.009990 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 2.498e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 4.643e-6 at (M, M') = (19.51, 65.01);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 1.717e-8, q = 0.997518; by self-similarity sup over all M' <= 1.156e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 3, period 48.066 = 1.02 W_j, bump width 0.9, c = 0.00990: sampled sup g(th)/g(th+W_j) = 1.008959 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 8.949e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 2.025e-5 at (M, M') = (49.39, 310.48);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 2.634e-7, q = 0.991120; by self-similarity sup over all M' <= 4.991e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 5, period 36.851 = 0.51 W_j, bump width 0.9, c = 0.00551: sampled sup g(th)/g(th+W_j) = 1.009990 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 4.951e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 6.242e-6 at (M, M') = (36.26, 256.05);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 4.578e-8, q = 0.995042; by self-similarity sup over all M' <= 1.548e-5 (bound 1.6e-2: consistent)  (floating point, unconfirmed)
+  j = 1, period 2.419 = 0.11 W_j, bump width 0.9, c = 0.00110: sampled sup g(th)/g(th+W_j) = 1.009454 (<= 1.01: true), eta_j defined everywhere: true, max |F_j|/g = 1.918e-3,
+      max |R'|/g(M - 2 pi j - pi) over sampled M < M' = 1.920e-6 at (M, M') = (13.72, 24.42);  bound of Proposition 3.3: 1.6e-2: consistent  (floating point, unconfirmed)
+      one-period remainder max |R'(M, M+P)|/g_a = 3.659e-9, q = 0.999006; by self-similarity sup over all M' <= 5.603e-6 (bound 1.6e-2: consistent)  (floating point, unconfirmed)

@@ -1,0 +1,263 @@
+VALIDATION (coilline thin)
+  V1 passed: exp, atan (pi two ways), sin, cos, sinh, cosh range, ln 2, ln 5, ln 10, angle range across the cut, AD derivative against a difference quotient, tan(pi/8), tan(pi/6), every pattern of every shape is a rectangle with the stated diagonal angle
+  V2 passed: Krawczyk re-certifies the refereed control square (c = k = 1/2): A(-0.2421817279), A(0.0405783655), B(2.7985733248), A(6.3296708425) (same ten digits as beads_cert.txt and refbeads.txt)
+  V2 passed: 40 boxes of widths 1e-1 .. 1e-10 containing it are not discarded by (G) or (D)
+  (the Krawczyk squares printed below are also a validation of Theorem E: the program aborts if a certified square lies outside a certified bracket)
+VALIDATION PASSED
+
+PART 1. EXISTENCE in the thin zone (squares with a side on the arm, the two other corners k and k' strands further in)
+
+LAW x = exp(-a p), a in [0.110317800076326, 0.110317800076326] (ratio per turn 0.500000) ; single arm (strands every T = 2 pi)
+  strands (4, 5): FLOAT: the first-order function D - 1 has no sign change for p in [5, 400] (sign of ln D at the ends: -4.793e-2, -4.362e1); nothing certified, nothing claimed
+  strands (6, 7): FLOAT first-order prediction p = 17.574179, x = 1.4388e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (8, 9): FLOAT first-order prediction p = 30.247825, x = 3.5548e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (10, 11): FLOAT first-order prediction p = 42.840818, x = 8.8609e-3. THEOREM E, hypotheses CERTIFIED at p1 = 42.693029, p2 = 42.988607 (x(p1) <= 9.0066e-3, x(p2) >= 8.7176e-3): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (12, 13): FLOAT first-order prediction p = 55.413832, x = 2.2136e-3. THEOREM E, hypotheses CERTIFIED at p1 = 55.266043, p2 = 55.561621 (x(p1) <= 2.2500e-3, x(p2) >= 2.1778e-3): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (14, 15): FLOAT first-order prediction p = 67.981862, x = 5.5330e-4. THEOREM E, hypotheses CERTIFIED at p1 = 67.834073, p2 = 68.129652 (x(p1) <= 5.6240e-4, x(p2) >= 5.4435e-4): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (16, 17): FLOAT first-order prediction p = 80.548648, x = 1.3832e-4. THEOREM E, hypotheses CERTIFIED at p1 = 80.400859, p2 = 80.696437 (x(p1) <= 1.4059e-4, x(p2) >= 1.3608e-4): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (18, 19): FLOAT first-order prediction p = 93.115122, x = 3.4579e-5. THEOREM E, hypotheses CERTIFIED at p1 = 92.967333, p2 = 93.262912 (x(p1) <= 3.5148e-5, x(p2) >= 3.4020e-5): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (20, 21): FLOAT first-order prediction p = 105.681519, x = 8.6448e-6. THEOREM E, hypotheses CERTIFIED at p1 = 105.533730, p2 = 105.829308 (x(p1) <= 8.7869e-6, x(p2) >= 8.5050e-6): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (22, 23): FLOAT first-order prediction p = 118.247896, x = 2.1612e-6. THEOREM E, hypotheses CERTIFIED at p1 = 118.100107, p2 = 118.395685 (x(p1) <= 2.1967e-6, x(p2) >= 2.1262e-6): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (24, 25): FLOAT first-order prediction p = 130.814268, x = 5.4030e-7. THEOREM E, hypotheses CERTIFIED at p1 = 130.666479, p2 = 130.962057 (x(p1) <= 5.4918e-7, x(p2) >= 5.3156e-7): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (26, 27): FLOAT first-order prediction p = 143.380639, x = 1.3507e-7. THEOREM E, hypotheses CERTIFIED at p1 = 143.232850, p2 = 143.528428 (x(p1) <= 1.3730e-7, x(p2) >= 1.3289e-7): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (28, 29): FLOAT first-order prediction p = 155.947010, x = 3.3769e-8. THEOREM E, hypotheses CERTIFIED at p1 = 155.799221, p2 = 156.094799 (x(p1) <= 3.4324e-8, x(p2) >= 3.3223e-8): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (30, 31): FLOAT first-order prediction p = 168.513381, x = 8.4422e-9. THEOREM E, hypotheses CERTIFIED at p1 = 168.365591, p2 = 168.661170 (x(p1) <= 8.5809e-9, x(p2) >= 8.3057e-9): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (32, 33): FLOAT first-order prediction p = 181.079751, x = 2.1105e-9. THEOREM E, hypotheses CERTIFIED at p1 = 180.931962, p2 = 181.227540 (x(p1) <= 2.1452e-9, x(p2) >= 2.0764e-9): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (34, 35): FLOAT first-order prediction p = 193.646122, x = 5.2764e-10. THEOREM E, hypotheses CERTIFIED at p1 = 193.498333, p2 = 193.793911 (x(p1) <= 5.3631e-10, x(p2) >= 5.1910e-10): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (36, 37): FLOAT first-order prediction p = 206.212492, x = 1.3191e-10. THEOREM E, hypotheses CERTIFIED at p1 = 206.064703, p2 = 206.360282 (x(p1) <= 1.3408e-10, x(p2) >= 1.2978e-10): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (38, 39): FLOAT first-order prediction p = 218.778863, x = 3.2977e-11. THEOREM E, hypotheses CERTIFIED at p1 = 218.631074, p2 = 218.926652 (x(p1) <= 3.3519e-11, x(p2) >= 3.2444e-11): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (40, 41): FLOAT first-order prediction p = 231.345234, x = 8.2443e-12. THEOREM E, hypotheses CERTIFIED at p1 = 231.197444, p2 = 231.493023 (x(p1) <= 8.3798e-12, x(p2) >= 8.1110e-12): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-a p), a in [0.953571199032079, 0.953571199032079] (ratio per turn 0.002500) ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 5.506433, x = 5.2434e-3. THEOREM E, hypotheses CERTIFIED at p1 = 5.486971, p2 = 5.525895 (x(p1) <= 5.3417e-3, x(p2) >= 5.1470e-3): a square exists with its top side on the arm between them. KRAWCZYK CERTIFIED square: parameters 5.5009767521, 5.5035952289, 11.7841520672, 18.0699627255 (box widths <= 6.6e-8), heights 5.270801e-3, 5.257656e-3, 1.317713e-5, 3.286045e-8; first corner outermost: true; inside the Theorem E bracket: true
+  strands (1, 3): FLOAT first-order prediction p = 5.503815, x = 5.2566e-3. THEOREM E, hypotheses CERTIFIED at p1 = 5.484353, p2 = 5.523277 (x(p1) <= 5.3550e-3, x(p2) >= 5.1599e-3): a square exists with its top side on the arm between them. KRAWCZYK CERTIFIED square: parameters 5.4983512274, 5.5009762423, 11.7815264925, 24.3505290306 (box widths <= 6.6e-8), heights 5.284013e-3, 5.270803e-3, 1.321016e-5, 8.235654e-11; first corner outermost: true; inside the Theorem E bracket: true
+  strands (2, 3): FLOAT first-order prediction p = 11.792237, x = 1.3076e-5. THEOREM E, hypotheses CERTIFIED at p1 = 11.772775, p2 = 11.811699 (x(p1) <= 1.3321e-5, x(p2) >= 1.2835e-5): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 18.075429, x = 3.2690e-8. THEOREM E, hypotheses CERTIFIED at p1 = 18.055967, p2 = 18.094891 (x(p1) <= 3.3302e-8, x(p2) >= 3.2089e-8): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (6, 7): FLOAT first-order prediction p = 36.924985, x = 5.1078e-16. THEOREM E, hypotheses CERTIFIED at p1 = 36.905523, p2 = 36.944447 (x(p1) <= 5.2034e-16, x(p2) >= 5.0138e-16): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-a p), a in [0.110317800076326, 0.110317800076326] (ratio per turn 0.500000) ; double arm A, B = -A (strands every T = pi)
+  strands (8, 9): FLOAT first-order prediction p = 9.413351, x = 3.5400e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (12, 13): FLOAT first-order prediction p = 22.421991, x = 8.4286e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 21.7000855187, 21.7421565691, 59.3980716819, 62.5835827546 (box widths <= 9.8e-8), heights 9.127250e-2, 9.084987e-2, 1.426310e-3, 1.003679e-3; first corner outermost: true
+  strands (16, 17): FLOAT first-order prediction p = 35.095638, x = 2.0823e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (20, 21): FLOAT first-order prediction p = 47.688630, x = 5.1906e-3. THEOREM E, hypotheses CERTIFIED at p1 = 47.540841, p2 = 47.836419 (x(p1) <= 5.2759e-3, x(p2) >= 5.1067e-3): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (24, 25): FLOAT first-order prediction p = 60.261644, x = 1.2967e-3. THEOREM E, hypotheses CERTIFIED at p1 = 60.113855, p2 = 60.409433 (x(p1) <= 1.3180e-3, x(p2) >= 1.2757e-3): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (28, 29): FLOAT first-order prediction p = 72.829675, x = 3.2412e-4. THEOREM E, hypotheses CERTIFIED at p1 = 72.681886, p2 = 72.977464 (x(p1) <= 3.2944e-4, x(p2) >= 3.1887e-4): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (32, 33): FLOAT first-order prediction p = 85.396460, x = 8.1025e-5. THEOREM E, hypotheses CERTIFIED at p1 = 85.248671, p2 = 85.544250 (x(p1) <= 8.2357e-5, x(p2) >= 7.9715e-5): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (36, 37): FLOAT first-order prediction p = 97.962935, x = 2.0256e-5. THEOREM E, hypotheses CERTIFIED at p1 = 97.815146, p2 = 98.110724 (x(p1) <= 2.0589e-5, x(p2) >= 1.9929e-5): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (40, 41): FLOAT first-order prediction p = 110.529331, x = 5.0640e-6. THEOREM E, hypotheses CERTIFIED at p1 = 110.381542, p2 = 110.677120 (x(p1) <= 5.1472e-6, x(p2) >= 4.9821e-6): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.1 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 6.832197, x = 2.5360e-4. THEOREM E, hypotheses CERTIFIED at p1 = 6.819223, p2 = 6.845172 (x(p1) <= 2.5803e-4, x(p2) >= 2.4926e-4): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 14.065986, x = 1.1030e-8. THEOREM E, hypotheses CERTIFIED at p1 = 14.053011, p2 = 14.078960 (x(p1) <= 1.1237e-8, x(p2) >= 1.0827e-8): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 21.262960, x = 2.9085e-13. THEOREM E, hypotheses CERTIFIED at p1 = 21.249986, p2 = 21.275935 (x(p1) <= 2.9654e-13, x(p2) >= 2.8527e-13): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.1 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT first-order prediction p = 3.158471, x = 2.8914e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 3.1302499088, 3.1446322614, 6.2714783804, 9.4276631852 (box widths <= 2.1e-9), heights 2.993806e-2, 2.941173e-2, 5.338420e-4, 7.512217e-6; first corner outermost: true
+  strands (2, 3): FLOAT first-order prediction p = 6.841015, x = 2.5064e-4. THEOREM E, hypotheses CERTIFIED at p1 = 6.828041, p2 = 6.853990 (x(p1) <= 2.5501e-4, x(p2) >= 2.4634e-4): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 10.464156, x = 1.7896e-6. THEOREM E, hypotheses CERTIFIED at p1 = 10.451181, p2 = 10.477131 (x(p1) <= 1.8222e-6, x(p2) >= 1.7576e-6): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.25 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 8.514178, x = 4.8273e-7. THEOREM E, hypotheses CERTIFIED at p1 = 8.505529, p2 = 8.522828 (x(p1) <= 4.9172e-7, x(p2) >= 4.7389e-7): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 17.067021, x = 8.6015e-16. THEOREM E, hypotheses CERTIFIED at p1 = 17.058371, p2 = 17.075670 (x(p1) <= 8.7926e-16, x(p2) >= 8.4145e-16): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 25.576820, x = 1.0471e-25. THEOREM E, hypotheses CERTIFIED at p1 = 25.568170, p2 = 25.585470 (x(p1) <= 1.0729e-25, x(p2) >= 1.0220e-25): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.25 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT first-order prediction p = 4.163780, x = 2.6115e-3. THEOREM E, hypotheses CERTIFIED at p1 = 4.150806, p2 = 4.176755 (x(p1) <= 2.6726e-3, x(p2) >= 2.5516e-3): a square exists with its top side on the arm between them. KRAWCZYK CERTIFIED square: parameters 4.1616513943, 4.1629564790, 7.3032401486, 10.4461395923 (box widths <= 1.4e-7), heights 2.621403e-3, 2.615302e-3, 6.108109e-6, 6.981757e-9; first corner outermost: true; inside the Theorem E bracket: true
+  strands (2, 3): FLOAT first-order prediction p = 8.514386, x = 4.8251e-7. THEOREM E, hypotheses CERTIFIED at p1 = 8.505737, p2 = 8.523036 (x(p1) <= 4.9150e-7, x(p2) >= 4.7368e-7): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 12.800529, x = 3.0532e-11. THEOREM E, hypotheses CERTIFIED at p1 = 12.791879, p2 = 12.809179 (x(p1) <= 3.1163e-11, x(p2) >= 2.9914e-11): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.5 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 10.944546, x = 1.8852e-16. THEOREM E, hypotheses CERTIFIED at p1 = 10.938779, p2 = 10.950312 (x(p1) <= 1.9399e-16, x(p2) >= 1.8320e-16): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 21.635401, x = 1.9721e-44. THEOREM E, hypotheses CERTIFIED at p1 = 21.631556, p2 = 21.639245 (x(p1) <= 2.0258e-44, x(p2) >= 1.9200e-44): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 32.319686, x = 1.5969e-80. THEOREM E, hypotheses CERTIFIED at p1 = 32.317123, p2 = 32.322249 (x(p1) <= 1.6322e-80, x(p2) >= 1.5624e-80): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 1.5 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT first-order prediction p = 5.566991, x = 1.9748e-6. THEOREM E, hypotheses CERTIFIED at p1 = 5.558341, p2 = 5.575641 (x(p1) <= 2.0362e-6, x(p2) >= 1.9153e-6): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 10.944546, x = 1.8852e-16. THEOREM E, hypotheses CERTIFIED at p1 = 10.938779, p2 = 10.950312 (x(p1) <= 1.9399e-16, x(p2) >= 1.8320e-16): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 16.292425, x = 2.7523e-29. THEOREM E, hypotheses CERTIFIED at p1 = 16.288581, p2 = 16.296270 (x(p1) <= 2.8171e-29, x(p2) >= 2.6889e-29): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 2 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 15.321220, x = 1.1319e-102. THEOREM E, hypotheses CERTIFIED at p1 = 15.320081, p2 = 15.322359 (x(p1) <= 1.1721e-102, x(p2) >= 1.0931e-102): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 30.433740, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 45.578397, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 2 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT first-order prediction p = 7.810064, x = 3.2307e-27. THEOREM E, hypotheses CERTIFIED at p1 = 7.808355, p2 = 7.811772 (x(p1) <= 3.3181e-27, x(p2) >= 3.1456e-27): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 15.321220, x = 1.1319e-102. THEOREM E, hypotheses CERTIFIED at p1 = 15.320081, p2 = 15.322359 (x(p1) <= 1.1721e-102, x(p2) >= 1.0931e-102): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 22.870324, x = 6.9425e-228. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 3 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 24.182800, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 48.349696, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 72.521691, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-p^s), s = 3 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT first-order prediction p = 12.116420, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 24.182800, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (3, 4): FLOAT first-order prediction p = 36.264817, x = 0.0000e0. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-exp(c p)), c = 0.02 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT: the first-order function D - 1 has no sign change for p in [0, 327.5540167521702] (sign of ln D at the ends: -5.588e0, -6.043e2); nothing certified, nothing claimed
+  strands (2, 3): FLOAT: the first-order function D - 1 has no sign change for p in [0, 327.5540167521702] (sign of ln D at the ends: -4.867e0, -4.980e2); nothing certified, nothing claimed
+  strands (3, 4): FLOAT: the first-order function D - 1 has no sign change for p in [0, 327.5540167521702] (sign of ln D at the ends: -4.419e0, -3.775e2); nothing certified, nothing claimed
+  strands (5, 6): FLOAT: the first-order function D - 1 has no sign change for p in [0, 327.5540167521702] (sign of ln D at the ends: -3.765e0, -8.593e1); nothing certified, nothing claimed
+  strands (10, 11): FLOAT first-order prediction p = 40.105483, x = 1.0750e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+
+LAW x = exp(-exp(c p)), c = 0.05 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT: the first-order function D - 1 has no sign change for p in [0, 131.0216067008681] (sign of ln D at the ends: -4.571e0, -4.388e2); nothing certified, nothing claimed
+  strands (2, 3): FLOAT: the first-order function D - 1 has no sign change for p in [0, 131.0216067008681] (sign of ln D at the ends: -3.660e0, -8.502e1); nothing certified, nothing claimed
+  strands (3, 4): FLOAT first-order prediction p = 27.827775, x = 1.7945e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (5, 6): FLOAT first-order prediction p = 3.733133, x = 2.9963e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 4.6574594441, 4.7739884882, 36.0648017452, 42.4798629649 (box widths <= 1.5e-9), heights 2.830247e-1, 2.809449e-1, 2.312836e-3, 2.330001e-4; first corner outermost: true
+  strands (10, 11): FLOAT: the first-order function D - 1 has no sign change for p in [0, 131.0216067008681] (sign of ln D at the ends: +1.745e1, +1.480e4); nothing certified, nothing claimed
+
+LAW x = exp(-exp(c p)), c = 0.1 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65.51080335043405] (sign of ln D at the ends: -3.445e0, -8.433e1); nothing certified, nothing claimed
+  strands (2, 3): FLOAT first-order prediction p = 5.028031, x = 1.9141e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 5.3895744610, 5.4680935183, 17.9514936814, 24.3198832409 (box widths <= 5.4e-10), heights 1.801044e-1, 1.776870e-1, 2.428761e-3, 1.140465e-5; first corner outermost: true
+  strands (3, 4): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65.51080335043405] (sign of ln D at the ends: +1.590e0, +3.214e3); nothing certified, nothing claimed
+  strands (5, 6): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65.51080335043405] (sign of ln D at the ends: +1.814e1, +1.480e4); nothing certified, nothing claimed
+  strands (10, 11): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65.51080335043405] (sign of ln D at the ends: +5.305e2, +3.734e5); nothing certified, nothing claimed
+
+LAW x = exp(-exp(c p)), c = 0.109 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 31.260198, x = 7.7733e-14. THEOREM E, hypotheses CERTIFIED at p1 = 30.927672, p2 = 31.592723 (x(p1) <= 2.2764e-13, x(p2) >= 2.5511e-14): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (1, 2): FLOAT first-order prediction p = 42.854042, x = 4.0850e-47. THEOREM E, hypotheses CERTIFIED at p1 = 42.632358, p2 = 43.075726 (x(p1) <= 5.2321e-46, x(p2) >= 2.9966e-48): a square exists with its top side on the arm between them. Krawczyk in double precision: NOT certified (too deep or ill-conditioned; nothing claimed by this route)
+  strands (2, 3): FLOAT first-order prediction p = 2.783193, x = 2.5810e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 3.1995096452, 3.3009884796, 15.7584670525, 22.1545768241 (box widths <= 1.3e-9), heights 2.423700e-1, 2.385792e-1, 3.804587e-3, 1.383818e-5; first corner outermost: true
+  strands (3, 4): FLOAT: the first-order function D - 1 has no sign change for p in [0, 60.10165444993949] (sign of ln D at the ends: +2.894e0, +4.066e3); nothing certified, nothing claimed
+  strands (5, 6): FLOAT: the first-order function D - 1 has no sign change for p in [0, 60.10165444993949] (sign of ln D at the ends: +2.579e1, +2.010e4); nothing certified, nothing claimed
+  strands (10, 11): FLOAT: the first-order function D - 1 has no sign change for p in [0, 60.10165444993949] (sign of ln D at the ends: +9.377e2, +6.584e5); nothing certified, nothing claimed
+
+LAW x = exp(-exp(c p)), c = 0.2 ; single arm (strands every T = 2 pi)
+  strands (1, 2): FLOAT first-order prediction p = 1.489930, x = 2.5998e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 1.7605211005, 1.8603527001, 8.0351388158, 14.4292056905 (box widths <= 7.5e-11), heights 2.412174e-1, 2.343979e-1, 6.819537e-3, 1.652100e-8; first corner outermost: true
+  strands (2, 3): FLOAT: the first-order function D - 1 has no sign change for p in [0, 32.75540167521702] (sign of ln D at the ends: +8.043e0, +7.246e3); nothing certified, nothing claimed
+  strands (3, 4): FLOAT: the first-order function D - 1 has no sign change for p in [0, 32.75540167521702] (sign of ln D at the ends: +3.907e1, +2.897e4); nothing certified, nothing claimed
+  strands (5, 6): FLOAT: the first-order function D - 1 has no sign change for p in [0, 32.75540167521702] (sign of ln D at the ends: +5.312e2, +3.734e5); nothing certified, nothing claimed
+  strands (10, 11): FLOAT: the first-order function D - 1 has no sign change for p in [0, 32.75540167521702] (sign of ln D at the ends: +2.867e5, +2.007e8); nothing certified, nothing claimed
+
+LAW x = exp(-exp(c p)), c = 0.1 ; double arm A, B = -A (strands every T = pi)
+  strands (1, 2): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65] (sign of ln D at the ends: -3.878e0, -4.161e2); nothing certified, nothing claimed
+  strands (2, 3): FLOAT: the first-order function D - 1 has no sign change for p in [0, 65] (sign of ln D at the ends: -2.967e0, -8.000e1); nothing certified, nothing claimed
+  strands (3, 4): FLOAT first-order prediction p = 11.547802, x = 4.1864e-2. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 11.6707270280, 11.6901403297, 21.0951900535, 24.2565803184 (box widths <= 1.1e-8), heights 4.025284e-2, 4.000234e-2, 2.627586e-4, 1.225387e-5; first corner outermost: true
+  strands (5, 6): FLOAT first-order prediction p = 0.062228, x = 3.6559e-1. Theorem E: hypotheses NOT certified near the prediction (nothing claimed by this route). KRAWCZYK CERTIFIED square: parameters 0.7287188608, 0.8634702646, 16.4241035582, 19.7213858653 (box widths <= 3.5e-10), heights 3.410955e-1, 3.361544e-1, 5.698170e-3, 7.570903e-4; first corner outermost: true
+
+PART 2. NON-EXISTENCE in the thin zone x <= 0.01: hypotheses of the thin-zone theorem (squares)
+  LAW x = exp(-exp(c p)), c = 0.2 ; single arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = 2 pi; arms only, om = eta): p_lo = 7.635898120, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [0.921034, 0.921034]
+      (Q') Lambda (phi_s - eta) >= 1.440221 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.011701 < pi/2: true
+      (L') rho <= 9.612e-6, cw >= 0.495040, u <= 0.009210, L(p_lo + T - om) - 2 L(p_lo) >= 6.947371, product >= 4.721896e2 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-exp(c p)), c = 0.5 ; single arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = 2 pi; arms only, om = eta): p_lo = 3.054359248, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.302585, 2.302585]
+      (Q') Lambda (phi_s - eta) >= 3.600553 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018609 < pi/2: true
+      (L') rho <= 7.630e-45, cw >= 0.495050, u <= 0.023026, L(p_lo + T - om) - 2 L(p_lo) >= 96.979047, product >= 1.286780e26 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-exp(c p)), c = 1 ; single arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = 2 pi; arms only, om = eta): p_lo = 1.527179623, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [4.605170, 4.605170]
+      (Q') Lambda (phi_s - eta) >= 7.201105 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.030118 < pi/2: true
+      (L') rho <= 1.000e-320, cw >= 0.495050, u <= 0.046052, L(p_lo + T - om) - 2 L(p_lo) >= 2439.382357, product >= 2.543585e26 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-exp(c p)), c = 0.1 ; double arm
+    thin check: the monotonicity conditions of the theorem are not available for this law (cosh(c(T-om)) >= 2 resp. exp(c(T-om)) >= 2 fails): NOT APPLICABLE
+  LAW x = exp(-exp(c p)), c = 0.2 ; double arm
+    thin check: the monotonicity conditions of the theorem are not available for this law (cosh(c(T-om)) >= 2 resp. exp(c(T-om)) >= 2 fails): NOT APPLICABLE
+  LAW x = exp(-exp(c p)), c = 0.25 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 6.108718496, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [1.151293, 1.151293]
+      (Q') Lambda (phi_s - eta) >= 1.800276 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.012853 < pi/2: true
+      (L') rho <= 4.180e-3, cw >= 0.490900, u <= 0.011513, L(p_lo + T - om) - 2 L(p_lo) >= 0.872185, product >= 1.344178e0 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-exp(c p)), c = 0.5 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.054359248, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.302585, 2.302585]
+      (Q') Lambda (phi_s - eta) >= 3.600553 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018609 < pi/2: true
+      (L') rho <= 2.589e-8, cw >= 0.495049, u <= 0.023026, L(p_lo + T - om) - 2 L(p_lo) >= 12.864265, product >= 4.352256e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 0.25 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 5.832816196, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.316117, 2.316117]
+      (Q') Lambda (phi_s - eta) >= 3.621712 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018676 < pi/2: true
+      (L') rho <= 2.433e-8, cw >= 0.495049, u <= 0.023161, L(p_lo + T - om) - 2 L(p_lo) >= 12.926306, product >= 4.657724e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 0.5 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 4.463823776, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.356247, 2.356247]
+      (Q') Lambda (phi_s - eta) >= 3.684463 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.018877 < pi/2: true
+      (L') rho <= 2.024e-8, cw >= 0.495049, u <= 0.023562, L(p_lo + T - om) - 2 L(p_lo) >= 13.110293, product >= 5.694432e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 0.75 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.680776286, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.421652, 2.421652]
+      (Q') Lambda (phi_s - eta) >= 3.786737 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019204 < pi/2: true
+      (L') rho <= 1.500e-8, cw >= 0.495049, u <= 0.024217, L(p_lo + T - om) - 2 L(p_lo) >= 13.410165, product >= 7.896420e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 1 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 3.142617597, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.510358, 2.510358]
+      (Q') Lambda (phi_s - eta) >= 3.925447 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.019647 < pi/2: true
+      (L') rho <= 9.986e-9, cw >= 0.495049, u <= 0.025104, L(p_lo + T - om) - 2 L(p_lo) >= 13.816867, product >= 1.228818e6 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 1.5 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 2.428106369, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.748072, 2.748072]
+      (Q') Lambda (phi_s - eta) >= 4.297160 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.020836 < pi/2: true
+      (L') rho <= 3.358e-9, cw >= 0.495050, u <= 0.027481, L(p_lo + T - om) - 2 L(p_lo) >= 14.906741, product >= 3.995612e6 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 2 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.968828045, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.049901, 3.049901]
+      (Q') Lambda (phi_s - eta) >= 4.769131 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.022345 < pi/2: true
+      (L') rho <= 8.416e-10, cw >= 0.495050, u <= 0.030499, L(p_lo + T - om) - 2 L(p_lo) >= 16.290576, product >= 1.766720e7 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 2.5 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.648839746, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.398808, 3.398808]
+      (Q') Lambda (phi_s - eta) >= 5.314717 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.024089 < pi/2: true
+      (L') rho <= 1.700e-10, cw >= 0.495050, u <= 0.033988, L(p_lo + T - om) - 2 L(p_lo) >= 17.890252, product >= 9.731263e7 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 3 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.414221841, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [3.781785, 3.781785]
+      (Q') Lambda (phi_s - eta) >= 5.913578 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.026003 < pi/2: true
+      (L') rho <= 2.936e-11, cw >= 0.495050, u <= 0.037818, L(p_lo + T - om) - 2 L(p_lo) >= 19.646132, product >= 6.255491e8 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 4 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 1.095659790, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [4.615398, 4.615398]
+      (Q') Lambda (phi_s - eta) >= 7.217098 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.030169 < pi/2: true
+      (L') rho <= 6.426e-13, cw >= 0.495050, u <= 0.046154, L(p_lo + T - om) - 2 L(p_lo) >= 23.468098, product >= 3.473629e10 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.5, k = 8 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 0.567980766, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [8.324776, 8.324776]
+      (Q') Lambda (phi_s - eta) >= 13.017454 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.048696 < pi/2: true
+      (L') rho <= 2.642e-20, cw >= 0.495050, u <= 0.083248, L(p_lo + T - om) - 2 L(p_lo) >= 40.474933, product >= 1.494849e18 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+  LAW x = exp(-2k sinh(c p)), c = 0.25, k = 2 ; double arm
+    thin check: the monotonicity conditions of the theorem are not available for this law (cosh(c(T-om)) >= 2 resp. exp(c(T-om)) >= 2 fails): NOT APPLICABLE
+  LAW x = exp(-2k sinh(c p)), c = 0.3, k = 2 ; double arm
+    thin check: the monotonicity conditions of the theorem are not available for this law (cosh(c(T-om)) >= 2 resp. exp(c(T-om)) >= 2 fails): NOT APPLICABLE
+  LAW x = exp(-2k sinh(c p)), c = 0.45, k = 2 ; double arm
+    thin zone x <= 0.01 (square (phi = pi/2); T = pi; arms only, om = eta): p_lo = 2.187586717, x(p_lo) in [1.000000e-2, 1.000000e-2], eta = 0.007096, om = 0.007096, Lambda(p_lo) in [2.744911, 2.744911]
+      (Q') Lambda (phi_s - eta) >= 4.292218 > ln 2: true
+      (S') eta + atan(Lambda X / 2) <= 0.020820 < pi/2: true
+      (L') rho <= 3.572e-8, cw >= 0.495049, u <= 0.027449, L(p_lo + T - om) - 2 L(p_lo) >= 12.542326, product >= 3.751788e5 > 1: true
+      => CERTIFIED: hypotheses (Q), (S), (L*) hold for all p >= p_lo
+
+PART 3. Squares NEARLY INSCRIBED in the limit circle (corners a quarter turn apart), single arm
+  LAW x = exp(-exp(c p)), c = 0.03
+  turns (n1, n2, n3) = (0, 1, 0): FLOAT first-order root beta = 60.778653, x = 2.0444e-3, quarter-turn ratio x(beta + pi/2)/x(beta) = 0.7417. KRAWCZYK CERTIFIED square nearly inscribed in the limit circle: parameters (corner 0, corner 2, corner 1, corner 3) = 60.7844722847, 70.2088918833, 62.3546470131, 65.4971248185 (box widths <= 1.3e-7); heights 2.042237e-3, 2.698873e-4, 1.514839e-3, 7.972859e-4; all heights <= 2.0422e-3
+  turns (n1, n2, n3) = (0, 2, 0): FLOAT first-order root beta = 67.490945, x = 5.1361e-4, quarter-turn ratio x(beta + pi/2)/x(beta) = 0.6939. Krawczyk: NOT certified (nothing claimed)
+  turns (n1, n2, n3) = (0, 1, 1): FLOAT: the first-order sum has no sign change for beta in [15.862833177570351, 99.8577424517997]
+  turns (n1, n2, n3) = (1, 1, 0): FLOAT: the first-order sum has no sign change for beta in [15.862833177570351, 99.8577424517997]
+  turns (n1, n2, n3) = (0, 0, 0): FLOAT: the first-order sum has no sign change for beta in [15.862833177570351, 99.8577424517997]
+  LAW x = exp(-exp(c p)), c = 0.05
+  turns (n1, n2, n3) = (0, 1, 0): FLOAT first-order root beta = 26.474149, x = 2.3346e-2, quarter-turn ratio x(beta + pi/2)/x(beta) = 0.7357. KRAWCZYK CERTIFIED square nearly inscribed in the limit circle: parameters (corner 0, corner 2, corner 1, corner 3) = 26.5122189659, 35.9327768124, 28.0757992136, 31.2276471889 (box widths <= 3.1e-9); heights 2.317956e-2, 2.407063e-3, 1.706718e-2, 8.519444e-3; all heights <= 2.3180e-2
+  turns (n1, n2, n3) = (0, 2, 0): FLOAT first-order root beta = 29.749153, x = 1.1964e-2, quarter-turn ratio x(beta + pi/2)/x(beta) = 0.6965. KRAWCZYK CERTIFIED square nearly inscribed in the limit circle: parameters (corner 0, corner 2, corner 1, corner 3) = 29.7668963530, 45.4725557636, 31.3336009157, 34.4810868173 (box widths <= 3.2e-9); heights 1.191738e-2, 6.039650e-5, 8.306501e-3, 3.671276e-3; all heights <= 1.1917e-2
+  turns (n1, n2, n3) = (0, 1, 1): FLOAT: the first-order sum has no sign change for beta in [9.51769990654221, 59.914645471079815]
+  turns (n1, n2, n3) = (1, 1, 0): FLOAT: the first-order sum has no sign change for beta in [9.51769990654221, 59.914645471079815]
+  turns (n1, n2, n3) = (0, 0, 0): FLOAT: the first-order sum has no sign change for beta in [9.51769990654221, 59.914645471079815]
+  LAW x = exp(-a p), a in [0.110317800076326, 0.110317800076326] (ratio per turn 0.500000) (scale invariant: the first-order sum has a constant sign)
+  turns (n1, n2, n3) = (0, 1, 0): FLOAT: the first-order sum has no sign change for beta in [10, 150]
+  turns (n1, n2, n3) = (0, 0, 0): FLOAT: the first-order sum has no sign change for beta in [10, 150]
+  turns (n1, n2, n3) = (0, 1, 1): FLOAT: the first-order sum has no sign change for beta in [10, 150]

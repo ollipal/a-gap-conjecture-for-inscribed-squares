@@ -1,0 +1,36 @@
+validation: 1.414213562^2 < 2 < 1.414213563^2: got compared exactly: PASS
+validation: 2x2 square (S 2, rho 1, g_mid 2): expected sqrt2 = 1.4142135... inside, width <= 3e-6, min = sqrt2rho: got [1.414213, 1.414214] min=sqrt2rho S>=M PROVED: PASS
+validation: 3-4-5 triangle (S 12/7, rho 1, g_mid 2/3): expected 18/7 = 2.571428... inside, min = gmid: got [2.571428, 2.571429] min=gmid S>=M PROVED: PASS
+validation: 3-4-5 triangle: S/g_mid contains 18/7, g_mid/rho contains 2/3: got S/G [2.571428, 2.571429], G/rho [0.666666, 0.666667]: PASS
+validation: NEGATIVE S 1, rho 1, g_mid 2 (S/M = 1/sqrt2 = 0.7071067...): expected S<M PROVED: got [0.707106, 0.707107] S<M PROVED: PASS
+validation: NEGATIVE S >= 1.414213562 only (families), rho 1, g_mid 2: expected no upper end, S>=M NOT DECIDED: got lo 0.999999 hi None S>=M NOT DECIDED: PASS
+validation: NEGATIVE rho_lo > rho_hi and a number with ten decimals: expected both refused: got Some("bad enclosure: need 0 < lo <= hi") / Some("more than nine decimals: 1.0000000001"): PASS
+validation: refratio: 7 of 7 cases PASS
+RATIO	sup3_2	32	1	exact	S/rho>=1.414215	G/rho [1.999335, 1.999438]	S/G [0.707307, 0.707343]	S/M [1.000001, 1.000003]	S/M(4) [1.0000, 1.0001]	min=sqrt2rho	S>=M PROVED
+RATIO	ell1.3_2	32	1	exact	S/rho>=1.414294	G/rho [1.998557, 1.998660]	S/G [0.707622, 0.707658]	S/M [1.000056, 1.000058]	S/M(4) [1.0000, 1.0001]	min=sqrt2rho	S>=M PROVED
+RATIO	ratio_L_0_1.5_2	30	1	exact	S/rho>=1.414911	G/rho [1.998730, 1.998833]	S/G [0.707869, 0.707906]	S/M [1.000493, 1.000495]	S/M(4) [1.0004, 1.0005]	min=sqrt2rho	S>=M PROVED
+RATIO	srho_best_sup3_3	34	1	exact	S/rho>=1.414215	G/rho [1.997554, 1.997657]	S/G [0.707937, 0.707974]	S/M [1.000001, 1.000003]	S/M(4) [1.0000, 1.0001]	min=sqrt2rho	S>=M PROVED
+RATIO	ratio_ngon8_2	26	1	exact	S/rho>=1.414448	G/rho [1.997802, 1.997905]	S/G [0.707966, 0.708003]	S/M [1.000166, 1.000168]	S/M(4) [1.0001, 1.0002]	min=sqrt2rho	S>=M PROVED
+RATIO	ngon12_2	12	1	exact	S/rho>=1.414252	G/rho [1.997048, 1.997151]	S/G [0.708135, 0.708172]	S/M [1.000027, 1.000029]	S/M(4) [1.0000, 1.0001]	min=sqrt2rho	S>=M PROVED
+RATIO	ngon8_2	8	1	exact	S/rho>=1.414233	G/rho [1.992729, 1.994745]	S/G [0.708986, 0.709697]	S/M [1.000014, 1.000025]	S/M(4) [1.0000, 1.0001]	min=sqrt2rho	S>=M PROVED
+RATIO	srho_ngon20_3	31	1	exact	S/rho>=1.414489	G/rho [1.993734, 1.993837]	S/G [0.709431, 0.709468]	S/M [1.000194, 1.000196]	S/M(4) [1.0001, 1.0002]	min=sqrt2rho	S>=M PROVED
+RATIO	srho_notch_30_0.1_3	25	1	exact	S/rho>=1.416204	G/rho [1.990200, 1.990302]	S/G [0.711553, 0.711589]	S/M [1.001407, 1.001409]	S/M(4) [1.0014, 1.0015]	min=sqrt2rho	S>=M PROVED
+RATIO	search_A1	11	1	exact	S/rho>=1.418430	G/rho [1.973627, 1.975623]	S/G [0.717973, 0.718692]	S/M [1.002981, 1.002992]	S/M(4) [1.0029, 1.0030]	min=sqrt2rho	S>=M PROVED
+RATIO	search_A2	14	1	exact	S/rho>=1.430418	G/rho [1.976746, 1.978746]	S/G [0.722899, 0.723623]	S/M [1.011458, 1.011470]	S/M(4) [1.0114, 1.0115]	min=sqrt2rho	S>=M PROVED
+RATIO	search_A3	14	1	exact	S/rho>=1.421292	G/rho [1.967404, 1.969394]	S/G [0.721697, 0.722421]	S/M [1.005005, 1.005016]	S/M(4) [1.0050, 1.0051]	min=sqrt2rho	S>=M PROVED
+RATIO	search_A4	14	1	exact	S/rho>=1.420665	G/rho [1.957427, 1.959407]	S/G [0.725056, 0.725782]	S/M [1.004562, 1.004573]	S/M(4) [1.0045, 1.0046]	min=sqrt2rho	S>=M PROVED
+RATIO	paloviita_H30_t5	20	1	exact	S/rho>=1.416853	G/rho [1.974573, 1.976571]	S/G [0.716831, 0.717550]	S/M [1.001866, 1.001877]	S/M(4) [1.0018, 1.0019]	min=sqrt2rho	S>=M PROVED
+RATIO	paloviita_H100_t3	24	7	exact	S/rho>=0.162454	G/rho [0.089835, 0.089926]	S/G [1.806549, 1.808359]	S/M [1.806549, 1.808359]	S/M(4) [1.8065, 1.8084]	min=gmid	S>=M PROVED
+RATIO	arm_family_G300_t2	20	3	exact	S/rho>=1.803560	G/rho [1.777633, 1.779431]	S/G [1.013570, 1.014586]	S/M [1.275309, 1.275323]	S/M(4) [1.2753, 1.2754]	min=sqrt2rho	S>=M PROVED
+RATIO	paloviita_H1000_t13	24	7	exact	S/rho>=0.013160	G/rho [0.005667, 0.005674]	S/G [2.319743, 2.322066]	S/M [2.319743, 2.322066]	S/M(4) [2.3197, 2.3221]	min=gmid	S>=M PROVED
+RATIO	slit_k1_L100	67	17	S_lower_bound	S/rho>=1.491502	G/rho [1.807406, 1.809234]	S/G [0.824391, -]	S/M [1.054651, -]	S/M(4) [1.0546, -]	min=sqrt2rho	S>=M PROVED
+RATIO	slit_k1_L600	67	17	S_lower_bound	S/rho>=2.023454	G/rho [1.245240, 1.246500]	S/G [1.623326, -]	S/M [1.623326, -]	S/M(4) [1.6233, -]	min=gmid	S>=M PROVED
+RATIO	lobes_s_100	13	1	exact	S/rho>=0.104589	G/rho [0.004128, 0.004133]	S/G [25.306751, 25.332084]	S/M [25.306751, 25.332084]	S/M(4) [25.3067, 25.3321]	min=gmid	S>=M PROVED
+RATIO	lobes_s_25	13	11	exact	S/rho>=1.534838	G/rho [0.494901, 0.495402]	S/G [3.098201, 3.101303]	S/M [3.098201, 3.101303]	S/M(4) [3.0982, 3.1014]	min=gmid	S>=M PROVED
+RATIO	lobes_s_20	13	11	exact	S/rho>=1.607053	G/rho [0.899553, 0.900463]	S/G [1.784715, 1.786502]	S/M [1.784715, 1.786502]	S/M(4) [1.7847, 1.7866]	min=gmid	S>=M PROVED
+RATIO	sharp_51	51	1	exact	S/rho>=1.086935	G/rho [1.086339, 1.086460]	S/G [1.000448, 1.000549]	S/M [1.000448, 1.000549]	S/M(4) [1.0004, 1.0006]	min=gmid	S>=M PROVED
+RATIO	sharp_47	47	11	exact	S/rho>=0.912972	G/rho [0.912292, 0.912394]	S/G [1.000644, 1.000745]	S/M [1.000644, 1.000745]	S/M(4) [1.0006, 1.0008]	min=gmid	S>=M PROVED
+RATIO	sharp_48	48	1	exact	S/rho>=1.051299	G/rho [1.049497, 1.049613]	S/G [1.001617, 1.001718]	S/M [1.001617, 1.001718]	S/M(4) [1.0016, 1.0018]	min=gmid	S>=M PROVED
+RATIO	sharp_43	43	9	exact	S/rho>=0.904347	G/rho [0.902532, 0.903445]	S/G [1.001008, 1.002011]	S/M [1.001008, 1.002011]	S/M(4) [1.0010, 1.0021]	min=gmid	S>=M PROVED
+RATIO	finger_square	8	5	S_lower_bound	S/rho>=1.999979	G/rho [1.240408, 1.241663]	S/G [1.610743, -]	S/M [1.610743, -]	S/M(4) [1.6107, -]	min=gmid	S>=M PROVED
+RATIO	finger_dumbbell	16	15	S_lower_bound	S/rho>=1.999980	G/rho [0.099899, 0.100000]	S/G [19.999999, -]	S/M [19.999999, -]	S/M(4) [19.9999, -]	min=gmid	S>=M PROVED

@@ -1,0 +1,52 @@
+% Report: Relations to the literature.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\dockind}{report}
+\input{../../common/preamble}
+\hypersetup{pdftitle={Relations to the literature},pdfauthor={Olli Paloviita}}
+\title{Relations to the literature}
+\author{Olli Paloviita}
+\date{\today\\[2pt]\docdoi{24785082}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report states what the cited papers on inscribed squares and rectangles
+prove, with theorem numbers, and how the results of the companion papers
+relate to them. It then compares the reach and heights used there with the
+inscribed rectangles of long diagonal, with the action of Greene and Lobb, an
+area identity on the curve of the free corner, and essential squares. It is a
+record, not a paper.
+\end{abstract}
+\clearpage
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+\section{Introduction}
+
+This is a report, not a paper. It is a record of partial results, of the
+structure of the open case and of routes that did not lead to a proof, kept so
+that they need not be repeated. In this report ``the gap'' without qualification means the endpoint gap $\gE$
+of the preliminaries of \cite{pB}, measured from the endpoints of an admissible
+pair ($\gEr{r}$ at a radius $r$); the midpoint gap of the companion papers is
+written $\gm$, and $\gm\ge \gE$. ``The gap conjecture in its earlier form'', or
+``the gap conjecture'' without qualification, is $S\ge \gE$ (the sharp form), or its
+weak form $S\ge c\,\gE$. The conjecture of \cite{pC} is now stated for the
+midpoint gap, as $S\ge\min(\sqrt2\,\rho,\gm)$ with the weak form $S\ge c\,\gm$,
+and it implies the earlier form. The text was
+written as part of a single manuscript, and where it says ``this paper'' it
+means that manuscript, whose parts are now the papers, notes and reports of
+this collection; where a statement belongs to one companion, the companion is
+named. General position, the conditions \textup{(Z1)--(Z3)}, is that of
+\cite{pK}.
+
+Section~\ref{sec:lit} gives the literature on existence and size of inscribed
+squares in detail, with what each cited paper proves. Section~\ref{sec:rect}
+compares the quantities of the companion papers with rectangles of long
+diagonal and with the action of Greene and Lobb, proves an area identity on
+the curve of the free corner, and compares $\rho$-large squares with
+essential squares.
+
+\section{The literature in detail}\label{sec:lit}
+\input{gap_literature}
+\section{Rectangles, action and essential squares}\label{sec:rect}
+\input{gap_rect}
+\input{../../common/refs}
+\end{document}

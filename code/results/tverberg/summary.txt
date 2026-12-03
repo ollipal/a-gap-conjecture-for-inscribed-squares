@@ -1,0 +1,56 @@
+Small counterexamples to Tverberg's grid conjecture  (program: rust/src/bin/tverberg.rs; 2026-12-02)
+
+STATEMENTS.  J a grid curve (boundary of a hole-free, pinch-free polyomino), i(J) = side of the largest
+open axis-parallel square in the interior = largest k x k block of cells, S = largest side of a square
+with its four corners at lattice points of J (any orientation).
+  (C)   PTO 2014 Conjecture C: S >= i/sqrt2, i.e. 2 S^2 >= i^2.
+  (C')  Tverberg 2011: S >= i/sqrt2 (i even), S >= sqrt(k^2+(k+1)^2) (i = 2k+1).
+  (C'') sup of ALL inscribed squares (corners anywhere on J) >= i/sqrt2.
+Equivalences used (exact): S^2 and i are integers, so (C) fails <=> (C') fails (for odd i both say
+S^2 <= 2k^2+2k; also checked for all i < 200, S^2 < 20000 in the validation).  For (C''), every
+inscribed square of a grid curve is a lattice square or an interior member of a unit sliding family
+whose end members are lattice squares and whose side^2 is convex (gridall.rs header; PTO Theorem 2),
+so sup = S and (C'') fails <=> (C) fails.  Cross-check on each reported curve: exact::inscribed_squares
+(rational, all edge quadruples) lists no isolated square that is non-lattice, missing from the lattice
+list, or larger than S^2.  So the three statements have the SAME counterexamples among grid curves.
+
+VALIDATION (printed at the head of every run, check_best.txt): unit square, 2x2, 3x3 (negative case:
+(C) holds), L-tromino, plus, 5x3; pinch, hole and non-unit-step inputs rejected; Devigili's curve:
+114 lattice points, 319 cells, box 22 x 23, i = 10, 8 lattice squares, S^2 = 41 -> (C) fails; i(J)
+computed twice (DP and brute force).  The enumeration counts of enum14.txt (hole-free fixed
+polyominoes 127560 at n = 11, 1732702 at n = 13) agree with gridall/grid-exhaustive.md.
+
+LOWER BOUNDS (exact, exhaustive)
+  - cells: no counterexample with <= 16 cells (gridall run2/n16.txt, version 1: all 15 334 987 curves,
+    Conjecture C holds; hence (C'), (C'') too).  Own reproduction enum14.txt: all fixed polyominoes
+    with n <= 14, 0 failures; least S^2 per i(J): i=1: 1, i=2: 4, i=3: 8 (i >= 4 needs >= 16 cells; for i = 2, 3 the
+    least S^2 is far above i^2/2 = 2, 4.5 in this range).
+  - box: none in a box of side <= 13 (PTO Theorem 4, their computation; NOT repeated here).
+    The cell bound (<= 16) is the only lower bound computed in this repository.  No extension or
+    re-check of PTO's box range was attempted (their run: about 30 core-years).
+  - boundary length: a grid curve with P edges lies in a w x h box with 2(w+h) <= P, w, h >= 1, so
+    max(w,h) <= P/2 - 1; hence P <= 28 gives box side <= 13 and, by PTO, no counterexample has
+    <= 28 boundary edges (rests on PTO's computation).  Nothing proved here for P >= 30.
+
+UPPER BOUNDS (search; every result re-verified from scratch by the exact routines; check_best.txt)
+  cells:      289 cells (120 lattice points, box 22 x 23, i = 10, S^2 = 41, 18 lattice squares)
+              best_cells289.txt                                     [Devigili: 319]
+  perimeter:  114 lattice points (292 cells, box 22 x 23, i = 10, S^2 = 41, 7 lattice squares)
+              best_perim114.txt                                     [Devigili: 114, not improved]
+  box:        22 x 23 (Devigili's; not improved; box-objective runs had not finished, see below)
+All found curves keep i = 10, S^2 = 41; the search never found a counterexample with i <= 9 or a
+smaller box.  Margin: 2 S^2 = 82 < 100.
+
+SEARCH (floats only in the Metropolis acceptance rule; feasibility "simple grid curve and
+2 S^2 < i^2" decided in integers).  Moves: toggle one cell at a boundary point; delete or duplicate
+a row/column.  Runs (sa/*.log): from Devigili, objectives cells / perimeter / box, feasible-only walk
+and penalty walks (lambda 0.3..2, T0 2..6), 1.5M-4M steps each; from a 10x10 and a 14x14 square
+with penalty (found nothing feasible).  The cell objective converges to 289 in every run (8 runs,
+different seeds and temperatures): a robust local optimum of this move set, not a proved minimum.
+Rasterised P(m) (data/rooms13.txt, m = 2..12, scales 1, 1/2, 2/3, 3/4, 1/3): rooms_seeds.txt;
+none is a counterexample (sqrt2 S / i stays near 1.8-1.9); the three-room polygons need m of order
+100+ before their square bound bites, far beyond grid sizes of interest.
+
+NOT DONE: hand designs of three-room-and-hub polyominoes at i = 4..9; an exhaustive search by box
+(PTO's 13 not extended or re-checked); cells 17+ exhaustively; a proof that 289 is minimal.
+The two box-objective runs (dev_box_*.log) were stopped unfinished if their log has no SA line.

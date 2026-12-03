@@ -1,7 +1,7 @@
-# Lean check of the elementary part of the gap draft
+# Lean check of elementary parts of the papers
 
-Machine-checked statements (Lean 4 with Mathlib) for the draft
-`paper/gap.tex` ("A gap that is positive for every Jordan curve ..."), and for
+Machine-checked statements (Lean 4 with Mathlib) for the papers
+the earlier single manuscript (version 1, in the git history and the Zenodo record) ("A gap that is positive for every Jordan curve ..."), and for
 the lemma of the annulus paper. Every theorem listed below is fully proved: no `sorry`, no extra
 axioms.
 
@@ -17,8 +17,8 @@ lake build                # builds the files of this project (the 81 cases of Th
 lake env lean Axioms.lean # prints the axioms of every main theorem
 ```
 
-Last run: `Build completed successfully (8950 jobs)`, and `Axioms.lean` printed for each of the
-156 theorems listed in it
+Last run: `Build completed successfully (8983 jobs)`, and `Axioms.lean` printed for each of the
+706 theorems listed in it
 
 ```
 depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,7 +39,7 @@ In the files `Defs` to `Squares` the threshold is an arbitrary number `r`. The i
 defined in `Gap/Inradius.lean` WITHOUT the Jordan curve theorem: `IsInside φ c` means that `c`
 is off the curve and its connected component in the complement of the curve is bounded, and
 `inradius φ` is the supremum of the distances from the inside points to the curve (`0` if there
-are none). For a Jordan curve this is the inradius `ρ(J)` of the draft; that identification
+are none). For a Jordan curve this is the inradius `ρ(J)` of the papers; that identification
 (inside points = the inner domain) is the Jordan curve theorem and is not formalised, and it is
 not used.
 
@@ -48,7 +48,7 @@ not used.
 | Draft (`gap.tex`) | Lean name | File | Hypotheses actually needed |
 |---|---|---|---|
 | Definition of reach; "reach(a,b) ≥ r" is the condition of a gap pair | `reach`, `isGapPair_iff_le_reach` | `Gap/Reach.lean` | `φ` continuous |
-| Lemma (basic) 2, upper bound: a pair at distance exactly `r` exists and `g ≤ r` | `exists_isGapPair_of_far`, `gap_le` | `Gap/Semicont.lean` | `φ` continuous, period 1; two points at distance ≥ `r` (in the draft this is part 1, `diam ≥ 2ρ`, NOT formalised) |
+| Lemma (basic) 2, upper bound: a pair at distance exactly `r` exists and `g ≤ r` | `exists_isGapPair_of_far`, `gap_le` | `Gap/Semicont.lean` | `φ` continuous, period 1; two points at distance ≥ `r` (in the papers this is part 1, `diam ≥ 2ρ`, NOT formalised) |
 | Lemma (basic) 2, attained | `exists_isGapPair_eq_gap` | `Gap/Semicont.lean` | `φ` continuous, period 1; a gap pair exists. Injectivity is not needed |
 | Lemma (basic) 2, positivity `g > 0` | `gap_pos` | `Gap/Semicont.lean` | `IsJordanParam φ`, `r > 0`, a gap pair exists |
 | Lemma (semicontinuity) 2, at the level of pairs | `key`, `gapPair_lowerSemicontinuous` | `Gap/Basic.lean`, `Gap/Semicont.lean` | `φ` continuous, period 1 (not injective); the nearby maps `γ` only of period 1 (not continuous, not injective); thresholds `r' ≥ r - η` |
@@ -85,7 +85,7 @@ Added in the second round (`Gap/Inradius.lean`, `Gap/Extras.lean`, end of `Gap/A
 ## Fourth round: the statements in the paper's own form
 
 A statement audit found three places where the formal statement was weaker than the wording of
-the draft. They are closed by `Gap/Strong.lean` and `Gap/AnnulusEq.lean` (21 further theorems;
+the papers. They are closed by `Gap/Strong.lean` and `Gap/AnnulusEq.lean` (21 further theorems;
 existing statements are unchanged).
 
 | Draft (`gap.tex`, annulus paper) | Lean name | Statement |
@@ -109,7 +109,7 @@ produces the pair of the limit curve; `gap_le_of_tendsto` recovers the inequalit
 
 ## The reduction theorem for the inradius and what it still assumes
 
-`reduction_inradius` is the draft's theorem with the inradius as defined here:
+`reduction_inradius` is the papers' theorem with the inradius as defined here:
 
 > Let `φ` be a continuous closed curve with `inradius φ > 0` and `InsideStable φ`. Let `Nice` be
 > a class of continuous closed curves such that `φ` is a uniform limit of nice curves, and
@@ -129,7 +129,7 @@ inradius, given `InsideStable`). What remains:
    closed curves (a circle traversed forwards and then backwards). Mathlib has neither a winding
    number for continuous curves nor the Jordan curve theorem, so this stays a hypothesis.
 2. **`inradius φ > 0`**: for a Jordan curve, the Jordan curve theorem (there is an inner domain).
-3. **Approximation**: `φ` is a uniform limit of nice curves. In the draft: Carathéodory's theorem
+3. **Approximation**: `φ` is a uniform limit of nice curves. In the papers: Carathéodory's theorem
    and the polygon argument. Not formalised (Carathéodory's theorem is not in Mathlib; the
    elementary half, that fine inscribed polygons of a regular `C¹` embedding are simple, was
    not attempted).
@@ -150,11 +150,11 @@ inradius, given `InsideStable`). What remains:
 | Lemma (limits of squares) | machine-checked |
 | Theorem (reduction) | machine-checked modulo `InsideStable φ`, `ρ(φ) > 0` and the approximation by nice curves |
 | Every Jordan curve is a uniform limit of simple polygons | paper only |
-| The identification of `inradius` with the draft's `ρ(J)` | paper only (Jordan curve theorem) |
+| The identification of `inradius` with the papers' `ρ(J)` | paper only (Jordan curve theorem) |
 
-## What formalising showed about the draft
+## What formalising showed about the papers
 
-No statement of the draft had to be corrected. Three hypotheses turned out to be weaker than the
+No statement of the papers had to be corrected. Three hypotheses turned out to be weaker than the
 draft uses:
 
 - the semicontinuity of gap pairs needs no injectivity at all, and the approximating maps need
@@ -164,25 +164,25 @@ draft uses:
 
 One thing the formal statement makes explicit: `gap r γ` is an infimum, so a lower bound for it
 needs `γ` to have at least one gap pair (otherwise the infimum of the empty set is `0` by
-convention). In the draft this is guaranteed by `g ≤ ρ`; in `gap_lowerSemicontinuous` and
+convention). In the papers this is guaranteed by `g ≤ ρ`; in `gap_lowerSemicontinuous` and
 `reduction` it is a hypothesis.
 
 From the second round:
 
 - `diam J ≥ 2ρ`, the gap pair at threshold `ρ` and `g ≤ ρ` need no injectivity: they hold for
   every continuous closed curve, with "inside" meaning "bounded component of the complement".
-- The stability of inside points under uniform perturbation, which the draft proves by a
+- The stability of inside points under uniform perturbation, which the papers proves by a
   winding-number homotopy, genuinely needs the curve to be Jordan: it is false for a circle
   traversed forwards and then backwards. The draft's proof uses "`c` lies inside `J_n` since
   `γ_n` winds around `c` as `γ` does", which is correct for Jordan curves but silently uses
   that an inside point of a Jordan curve has non-zero winding number (Jordan curve theorem) and
-  that a point with non-zero winding number is inside. It would be worth saying so in the draft.
+  that a point with non-zero winding number is inside. It would be worth saying so in the papers.
 - With the inradius equal to `0` every pair is a gap pair, so `reduction_inradius` does not need
   the nice curves to have positive inradius.
 
 ## Fifth round: the elementary parts of the new sections
 
-Five further files, 41 declarations, for the sections added to the draft after the first four
+Five further files, 41 declarations, for the sections added to the papers after the first four
 rounds (`gap_nobottle.tex`, `gap_structure.tex`, `gap_thresholds.tex`, `gap_floor.tex`). They
 are the steps that are plane geometry or real analysis. The topological theorem on which
 Section 9 rests (Theorem `loc:Mprime`, our written-out version of the general-loop case of
@@ -202,8 +202,8 @@ topology has produced it.
 | Proposition `str:profile` (1), monotone | `isGapPair_mono`, `gap_mono`, `gap_mono_of_far` | `Gap/Thresholds.lean` | `r ≤ r'` and a pair for `r'` exists ⇒ `g_r ≤ g_{r'}` |
 | Proposition `str:profile` (2), left-continuous | `gap_leftContinuous`, `continuousWithinAt_gap` | `Gap/Thresholds.lean` | `φ` continuous of period 1, `r > 0`, two points at distance `≥ r`: `r ↦ g_r` is continuous from the left at `r` |
 | Proposition `str:profile` (3), plateaus | `gap_eq_of_realising_pair`, `exists_realising_pair_of_gap_eq`, `plateau_iff` | `Gap/Thresholds.lean` | for `r ≤ r'` (two points at distance `≥ r'`): `g_{r'} = g_r` iff some pair that realises `g_r` is a gap pair for `r'` |
-| Lemma `str:floorlem` | `exists_sep_eq_height`, `square_of_abs_eq`, `floor_lemma`, `floor_lemma_curve` | `Gap/Floor.lean` | as in the draft, for any set `J` (and for `J = range φ` with `IsInscribedSquare`); the square has side `y ∈ [w, H]` |
-| Lemma `str:threelines` | `threeLines_AB_up`, `threeLines_AB_down`, `threeLines_BA_up`, `threeLines_BA_down`, `threeLines_side`; existence: `threeLines_exists_small`, `threeLines_exists_large_of_lt`, `threeLines_exists_large_of_gt` | `Gap/ThreeLines.lean` | coordinates `X = (0,0)`, `Y = (L,0)`, `Z = (p,h)`: the squares with a side on `C` and one corner on each of `A`, `B` have side `Lh/(L+h)` or `Lh/|L-h|` (then `L ≠ h`), on the sides of `C` stated in the draft, and they exist |
+| Lemma `str:floorlem` | `exists_sep_eq_height`, `square_of_abs_eq`, `floor_lemma`, `floor_lemma_curve` | `Gap/Floor.lean` | as in the papers, for any set `J` (and for `J = range φ` with `IsInscribedSquare`); the square has side `y ∈ [w, H]` |
+| Lemma `str:threelines` | `threeLines_AB_up`, `threeLines_AB_down`, `threeLines_BA_up`, `threeLines_BA_down`, `threeLines_side`; existence: `threeLines_exists_small`, `threeLines_exists_large_of_lt`, `threeLines_exists_large_of_gt` | `Gap/ThreeLines.lean` | coordinates `X = (0,0)`, `Y = (L,0)`, `Z = (p,h)`: the squares with a side on `C` and one corner on each of `A`, `B` have side `Lh/(L+h)` or `Lh/|L-h|` (then `L ≠ h`), on the sides of `C` stated in the papers, and they exist |
 | Proposition `str:threerays` | `threeRays_core` (`Gap/ThreeRaysCore.lean`), `no_square_on_three_rays`, `no_square_on_three_rays_from`, `omega_sq`, `omega_cube`, `onThreeRays_of_eq` | `Gap/ThreeRays.lean` | no square `z, z+w, z+w+iw, z+iw` with `w ≠ 0` has its four corners on the three closed rays `{t ωᵏ : t ≥ 0}`, `ω = -1/2 + (√3/2) i`; in particular none on the rays `{(r+s) ωᵏ : s ≥ 0}`, `r ≥ 0` |
 
 Not formalised from these sections: Theorem `loc:Mprime` and everything topological; Lemma
@@ -217,7 +217,7 @@ floor lemma; the lemmas on rooms and doorways. Positivity and attainment in Prop
 
 ### What formalising showed, fifth round
 
-No statement had to be corrected. Three hypotheses are weaker than the draft states:
+No statement had to be corrected. Three hypotheses are weaker than the papers states:
 
 - **Lemma `nb:S` and Lemma `nb:Sprime` do not need the 60° bound**, only the 90° bound of
   Lemma `nb:angle` (2), twice. A point `x` of the curve within `√2 ρ` of a corner is seen from
@@ -234,7 +234,7 @@ No statement had to be corrected. Three hypotheses are weaker than the draft sta
   parameter `t ≥ 0`, which contains all cases.
 
 One point about a formal statement: in `isGapPair_of_large` the reach is measured from `pᵢ`,
-as in the draft (`reach(pᵢ, pᵢ₋₁)`), and the pair is written with parameters `(sᵢ, sᵢ₋₁ + 1)`
+as in the papers (`reach(pᵢ, pᵢ₋₁)`), and the pair is written with parameters `(sᵢ, sᵢ₋₁ + 1)`
 for `i = 2, 3, 4` so that the first parameter is the smaller one.
 
 `Axioms.lean` now lists 101 theorems; each depends only on `propext`, `Classical.choice`,
@@ -253,7 +253,7 @@ hypothesis of the Lean statement (never an `axiom`).
 | Lemma `door:horn` (subsection "Convex rooms") | `no_square_on_horn`, `no_square_on_monotone_arcs`; real form `degen_of_horn`, `horn_aux` | `Gap/Horn.lean` | two sets `Γp`, `Γm` with: `Im ≥ 0` on `Γp`, `Im ≤ 0` on `Γm`; on `Γp` (on `Γm`) a point with strictly larger real part has imaginary part at least (at most) as large; two points of one set with the same non-zero imaginary part are equal. No square has its four corners in `Γp ∪ Γm`. The second form: `Γp`, `Γm` are the images of `[0,1]` under maps from the origin, monotone in the coordinates |
 | Theorem `door:two` (2), the step after the horn lemma | `diag_ge_of_two_horns`, `dist_corners_le` | `Gap/Horn.lean` | `L`, `R` carry no square and are at distance `≥ w`; a square with corners in `L ∪ R ∪ OA ∪ OB`, one corner at distance `≥ ηA` from `OA` and one at distance `≥ ηB` from `OB`, has diagonal `2‖v‖ ≥ min(w, ηA, ηB)` (side `≥ min(w, ηA, ηB)/√2`) |
 | Lemma `str:hubwall` | `hubwall`, general form `side_ge_of_separated`; `norm_side`, `norm_one_sub_I`, `norm_one_add_I` | `Gap/Hubs.lean` | wedges with tips `V i` and boundary directions `u i`, `u' i`; if boundary rays of different wedges are at distance `≥ w`, a square with its corners on the boundary rays has side `√2 ‖v‖ ≥ w` |
-| Theorem `str:equihub`, existence | `equihub_square` | `Gap/Hubs.lean` | triangle `(0,0)`, `(L,0)`, `(L/2, √3L/2)`, cuts `wa, wb ≤ (2-√3)L` at the base, `wc ≤ (2√3-3)L` at the apex: the square `(x₀,0), (x₀+s,0), (x₀+s,s), (x₀,s)`, `s = (2√3-3)L`, `x₀ = (2-√3)L`, has its corners on the three remaining pieces, at the distances stated in the draft, and `s ≥ wc`, `s ≥ √3 wa`, `s ≥ √3 wb` |
+| Theorem `str:equihub`, existence | `equihub_square` | `Gap/Hubs.lean` | triangle `(0,0)`, `(L,0)`, `(L/2, √3L/2)`, cuts `wa, wb ≤ (2-√3)L` at the base, `wc ≤ (2√3-3)L` at the apex: the square `(x₀,0), (x₀+s,0), (x₀+s,s), (x₀,s)`, `s = (2√3-3)L`, `x₀ = (2-√3)L`, has its corners on the three remaining pieces, at the distances stated in the papers, and `s ≥ wc`, `s ≥ √3 wa`, `s ≥ √3 wb` |
 | Lemma `str:corner`, Lemma `str:ramp` | `gap_le_ramp`, `isGapPair_of_corner`, `ramp_dist`, `ramp_side_a`, `ramp_side_b` | `Gap/Ramp.lean` | a closed curve that runs on a parameter arc from `a = r(c + s i)` straight to the corner `0` and along the real axis to `b = rc` (`c² + s² = 1`, `s ≥ 0`, `r > 0`) and has two points at distance `≥ 2r` has `g_r ≤ r s = r sin φ`. `isGapPair_of_corner` is the reach argument in general form |
 | Proposition `str:triangle`, the inequalities | `triangle_key` | `Gap/Ramp.lean` | for `0 < φ ≤ π/6`: `2ℓ sin(φ/2) < ℓ`; `ℓ sin φ/(1 + sin(φ/2)) ≤ ℓ sin φ ≤ ℓ/2`; `λρ ≤ ℓ/2 ≤ ℓ ≤ ℓ/cos φ` for `0 ≤ λ ≤ 2` with `ρ = ℓ sin φ/(2(1 + sin(φ/2)))`; `sin φ < 1` |
 | Lemma `nb:param`: "an arc of 120° contains at most nine of 24 directions" | `card_dirs_le_nine`; general `card_cos_le`, `card_directions_le`, `exists_int_abs_le_of_cos` | `Gap/Param.lean` | at most `δN/π + 1` of the directions `2πk/N` satisfy `cos(2πk/N - α) ≥ cos δ` (`0 ≤ δ ≤ π`); nine for `N = 24`, `δ = π/3` (this is also the count `2θ_κ N/360° + 1` of Lemma `nb:paramk`) |
@@ -282,7 +282,7 @@ hypothesis of the Lean statement (never an `axiom`).
   corners").
 
 Conclusion: `SqOut L` for some continuous `L` with `ℓs ≤ L < 1/2`, or a point of `Q` with
-`a = b` and `ℓ(x₁) ≤ lam ≤ ℓs(x₁)`. The proof is the one of the draft: the sup-convolutions
+`a = b` and `ℓ(x₁) ≤ lam ≤ ℓs(x₁)`. The proof is the one of the papers: the sup-convolutions
 `ℓ_n(t) = sup_s (ℓs(s) - n d(s,t))` are `n`-Lipschitz, decrease, lie between `ℓs` and `c`, and
 converge to `ℓs`; in Case (ii) a subsequence of the trapezoids converges, and the limit has
 `ℓ(x₁) ≤ lam` by lower semicontinuity and `lam ≤ ℓs(x₁)` by the convergence.
@@ -379,7 +379,7 @@ Not formalised in this round:
   point, and that its total change is `2π` (winding number one); "the ray meets `J`".
 * Corollary `nb:W1` (2)–(4); Remark `nb:cover` (the example with two spikes).
 
-Remarks on the proofs (no statement of the draft had to be changed):
+Remarks on the proofs (no statement of the papers had to be changed):
 
 * the formal proof of the finite case does not use cells: the depth is compared at points of the
   circle, and the sentence "a cut point that lies in `C_k` has both neighbouring cells in `C_k`"
@@ -677,3 +677,417 @@ parameters of the same point of a Jordan curve differ by an integer).
 `Axioms.lean` now lists 579 theorems (548 before; 31 new, and 5 new definitions that carry no
 proof); every one depends on at most `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no
 `axiom`. Last run: `Build completed successfully (8973 jobs)`.
+
+## Twelfth round: the midpoint gap, Lemma `sp:Vlem`, square algebra
+
+(Asked for as "Fifth round"; that heading is already taken by an earlier round, so it is
+numbered by position.) Five further files, 55 theorems in `Axioms.lean`: `Gap/Mid.lean`,
+`Gap/MidSemicont.lean`, `Gap/MidMore.lean` (the midpoint gap), `Gap/SpiralV.lean` (the lemma on
+decreasing functions behind Theorem M, and its numerical facts), `Gap/SquareAlgebra.lean`.
+Sources: `papers/gap/gap_c2_midgap.tex` (paper B), `papers/trapezoids/gap_prelim_mid.tex` and
+`gap_midneck.tex` (paper C), `papers/spirals/sp_monotone.tex`, `sp_equations.tex`, and the bead
+note `drafts/beads-candidate-decision.md` (Section 5.2).
+
+### The midpoint gap: model
+
+`IsMidPair r φ s t` is `IsGapPair r φ s t` with the distance measured from the midpoint
+`(φ s + φ t)/2` instead of from `φ s`: `s < t < s + 1` and each of the arcs `[s, t]`,
+`[t, s + 1]` has a point at distance `≥ r` from the midpoint. `gapMid r φ` is the infimum of
+`‖φ s - φ t‖` over midpoint pairs (empty infimum `0`; the papers write `+∞`). `reachMid φ s t`
+is the paper's `reachm`, and `isMidPair_iff_le_reachMid` says that a pair is midpoint-admissible
+at radius `r` exactly when `reachm ≥ r`. As before a square is given by centre and
+half-diagonal, so "side `≥ c Φ`" is "half-diagonal `≥ (c/√2) Φ`".
+
+| Paper | Lean name | File | Hypotheses actually needed |
+|---|---|---|---|
+| Def. `def:mid`: `reachm ≥ r` is the condition | `isMidPair_iff_le_reachMid` | `Mid` | `φ` continuous |
+| Lemma `mid:reach` (B), `mid:basic` (1) (C): `reach − d/2 ≤ reachm ≤ reach + d/2`, also with `reach(b,a)` | `abs_reachMid_sub_reach_le`, `abs_reachMid_sub_reach_swap_le`, `reachMid_swap` | `Mid` | `φ` continuous (`swap`: period 1); `s ≤ t ≤ s + 1` |
+| the same at the level of pairs | `IsGapPair.isMidPair`, `IsMidPair.isGapPair` | `Mid` | none: an endpoint pair for `r` is a midpoint pair for `r − d/2` and conversely |
+| Lemma `mid:comp` (1): `reachm ≥ d/2`; `d ≥ 2r` ⇒ admissible | `half_le_reachMid`, `isMidPair_of_two_mul_le` | `Mid` | continuous; the pair form needs nothing |
+| `g_mid,σ` nondecreasing in `σ` | `IsMidPair.mono`, `gapMid_mono` | `Mid` | a pair at the larger radius |
+| Lemma `mid:basic` (2) (C and B): a pair at distance exactly `2σ`; `g_mid,σ ≤ 2σ` for `0 < σ ≤ ρ`; `g_mid ≤ 2ρ` | `exists_isMidPair_of_far`, `gapMid_le`, `exists_isMidPair_of_le_inradius`, `gapMid_le_of_le_inradius`, `gapMid_inradius_le` | `Mid` | continuous, period 1; abstract form: two points at distance `≥ 2r` |
+| attained | `exists_isMidPair_eq_gapMid`, `exists_isMidPair_eq_gapMid_of_le_inradius` | `Mid` | continuous, period 1; no injectivity |
+| positivity; `0 < g_mid,σ ≤ 2σ` (Lemma `mid:radius` (3)) | `gapMid_pos`, `gapMid_pos_le_of_le_inradius` | `Mid` | `IsJordanParam φ`, `0 < σ ≤ ρ` |
+| Lemma `mid:semi` (2), `ε`–`η` form | `keyMid`, `midPair_lowerSemicontinuous`, `gapMid_lowerSemicontinuous` | `MidSemicont` | `φ` continuous, period 1; nearby maps only of period 1; radii `r' ≥ r − η` |
+| Lemma `mid:semi` (2) with the limit pair | `exists_isMidPair_of_tendsto`, `gapMid_le_of_tendsto`, `pos_of_tendsto_mid` | `MidSemicont` | as `exists_isGapPair_of_tendsto`: `γ n → φ` uniformly (arbitrary maps), `ρ n → r > 0`; the limit has a midpoint pair at distance exactly `l`; `l > 0` if `φ` is Jordan |
+| Lemma `mid:basic` (3) (B): similarities | `similarity_map_mid`, `isMidPair_comp_similarity`, `gapMid_comp_similarity`, `gapMid_inradius_smul_add`, `gapMid_inradius_smul_conj_add` | `MidMore` | any `f : ℂ → ℂ` with `‖f z − f w‖ = λ‖z − w‖`, `λ > 0` |
+| Lemma `mid:basic` (3) (C), (4) (B): the circle, `g_mid,σ = 2σ` | `gapMid_circle` (with `norm_sub_mid_sq`, `thales_circ`, `trig_thales`) | `MidMore` | `0 < r ≤ R` for the circle of radius `R`; `ρ(circle) = R` stays paper only |
+| Lemma `mid:ge` (C): `g_mid,σ ≥ g_σ`, `g_mid ≥ g` | `isGapPair_or_of_isMidPair`, `not_cover_two_discs`, `gap_le_gapMid`, `gap_inradius_le_gapMid` | `MidMore` | `φ` continuous, period 1, `0 < σ ≤ ρ`; no injectivity |
+| Theorem `mid:reduction`, abstract form | `reductionMid` | `MidSemicont` | exactly the hypotheses of `reduction` with `IsMidPair`, `gapMid` |
+| Theorem `mid:reduction` for the inradius, `Φ = g_mid` | `reductionMid_inradius` | `MidSemicont` | exactly those of `reduction_inradius`: `InsideStable φ`, `ρ(φ) > 0`, approximation |
+| Theorem `mid:reduction` with `Φ = min(kρ, g_mid)` (Lemma `mid:Msemi`; `k = √2` is `M`, `k = 1` is `min(ρ, g_mid)`) | `reductionMid_min_inradius` | `MidSemicont` | the same, `k ≥ 0` |
+
+The remaining topological hypothesis of the reduction is the same `InsideStable φ` as in the
+endpoint case (documented above): with it, the inradius is lower semicontinuous, and every
+other ingredient is a theorem.
+
+### Lemma `sp:Vlem` and the numbers of Theorem M (`Gap/SpiralV.lean`)
+
+`g : ℝ → ℝ` positive, continuous and strictly decreasing on `[θ₀, ∞)`, `g → 0`. The forward
+`q`-time and the backward halving time are unique, so the hypothesis `Λ_q(θ) < Λ⁻(θ) + C` is
+written without inverse functions: for `θ ≥ max(Θ₁, θ₀)` and all `a, b ≥ θ₀` with
+`g a = g θ / q`, `g b = 2 g θ`: `a − θ < (θ − b) + C`.
+
+| Paper | Lean name | Statement |
+|---|---|---|
+| Lemma `sp:Vlem` | `integrableOn_rpow_of_window` | `q > 1`, `c > 0`, `q^c + 2^(−c) > 2`, `C ≥ 0`, the hypothesis above ⇒ `IntegrableOn (g · ^ c) (Ici θ₀)` |
+| the case `c = 1` | `integrableOn_of_window` | `q > 3/2` ⇒ `IntegrableOn g (Ici θ₀)` |
+| "In particular" | `exists_long_flat` | `∫ g^c = ∞` ⇒ for every `C ≥ 0`, `Θ₁` some `θ ≥ Θ₁`, `θ₀` with `Λ_q(θ) ≥ Λ⁻(θ) + C` |
+| proof of Theorem M | `thmM_long_flat` | `c ≥ 1/10`, `∫ g^c = ∞` ⇒ for every `Θ₁` some `θ ≥ Θ₁` with `Λ_{48/25}(θ) ≥ Λ⁻(θ) + 7π` |
+| the weighted window sum (new) | `summable_of_window`, `exists_fine` | see below |
+| Prop. `sp:W`, `s ∈ S_{a,b}` | `spW_ineq_S` | `1 + 1/25 < 2 · 25/48`; `1.04 < 2/1.92` |
+| Prop. `sp:W`, no cliff | `spW_ineq_cliff` | `(1 − √(25/48))² < 2/25`; `671/480 < √2`; `2·480² = 460800`, `671² = 450241` |
+| Remark `sp:Wrem` (2) | `spWrem_q_lt` | `48/25 < (11 + 2√10)/9` |
+| Lemma `sp:phi10` | `phi_tenth_pos`, `phi_pos_of_ge` | `(48/25)^(1/10) + 2^(−1/10) > 2.00039` (and `1.92^(1/10) + 2^(−1/10) > 2`); `(48/25)^c + 2^(−c) − 2 > 0` for all `c ≥ 1/10` |
+
+The proof is not the paper's Fubini argument. Levels `g(θ*)/r^k` with `r = q^(1/N)` give times
+`θ_k`; the hypothesis at `θ = θ_{k+M}` (`M` least with `r^M ≥ 2`) is the window inequality
+`x_{k+M} + … + x_{k+M+N−1} ≤ x_k + … + x_{k+M−1} + C` for `x_k = θ_{k+1} − θ_k`. Summing it with
+weights `r^(−ck)` bounds `∑ x_k r^(−ck)` as soon as `∑_{i<M} u^i < ∑_{i<N} u^(M+i)`, `u = r^c`,
+which by the geometric sums is `u^M (2 − q^c) < 1`, and `u^M < 2^c q^(c/N)`; so it suffices that
+`q^c + 2^(−c) q^(−c/N) > 2`, true for large `N` because `q^c + 2^(−c) > 2`. The integral over
+`[θ_k, θ_{k+1}]` is at most `x_k g(θ_k)^c`. No measure-theoretic exchange of integrals is used.
+
+### Square algebra (`Gap/SquareAlgebra.lean`)
+
+| Source | Lean name | Statement |
+|---|---|---|
+| British flag, rectangle | `british_flag_rect`, `normSq_add_add_normSq_sub` | `‖w‖ = ‖w'‖` ⇒ `|z+w|² + |z−w|² = |z+w'|² + |z−w'|²` |
+| British flag, square, from any point `o` (`sp_equations.tex` after Lemma `sp:formI`; bead note (BF)) | `british_flag_square` | `|c+h−o|² + |c−h−o|² = |c+ih−o|² + |c−ih−o|²` |
+| bead note (BF), 5.2 | `bead_flag`, `bead_adjacent` | `|p_k − o|² = R²(1 + x_k)`, `R ≠ 0` ⇒ `x₀ + x₂ = x₁ + x₃`; with `x₂ > 0` a corner next to `p₀` has `x > x₀/2` |
+| Lemma `sp:formI`, algebra | `formI_corners`, `formI_normSq`, `formI_iff`, `corners_of_diagonal`, `eq_iff_normSq_eq_of_nonneg_mul` | in the frame rotated by `e^{−im}`: `z₀ = r₀(−s+ic)`, `z₂ = r₂(−s−ic)`, `s²+c² = 1`; the formulas for `c ± ih` and their moduli; if `w₁`, `w₃` are non-negative real multiples of `c+ih`, `c−ih`: `z₀, w₁, z₂, w₃` are the corners `c + i^k h` iff (S) and (D) |
+| Lemma `sp:formII`, algebra | `formII_normSq`, `formII_iff` | `z₀ = r₀(C+iS)`, `z₂ = r₂(C−iS)`; the same with `X = 2SC = sin 2φ` |
+
+What is not formalised there: the statements about arguments (`arg(c+ih) = π + ω₁` via
+`arctan`, which are inequalities on the signs of real and imaginary parts), and the order of the
+parameters in form II. In `formI_iff`, `formII_iff` they enter as the hypothesis "the point is a
+non-negative real multiple of `c ± ih`".
+
+### What the formalisation showed
+
+1. **Hypotheses that turned out unnecessary.**
+   * Every midpoint statement except positivity holds for continuous closed curves of period 1
+     without injectivity: existence, `g_mid,σ ≤ 2σ`, attainment, lower semicontinuity (the
+     nearby maps need not even be continuous), the limit pair, and **Lemma `mid:ge`** (paper C
+     states it for Jordan curves).
+   * The comparison `mid:reach` at the level of pairs (`IsGapPair r ⇒ IsMidPair (r − d/2)` and
+     back) and Lemma `mid:comp` (1) in pair form need no continuity at all.
+   * A map multiplying all distances by `λ` maps midpoints to midpoints without being surjective
+     and for any `λ ≥ 0` (strict convexity of the plane; no Mazur–Ulam).
+   * Lemma `sp:Vlem`: the hypothesis `g(θ₀) ≥ 2 g(Θ₁)` is not needed once the hypothesis is
+     stated for the points `a`, `b` themselves (it is vacuous where `Λ⁻` is undefined).
+   * Nothing new on the square algebra: the identities are exactly as stated.
+   No hypothesis was found to be missing from a paper statement.
+2. **Proof steps that needed a different argument.**
+   * Lemma `mid:ge`: "Let `c₀` be an incentre; every point of `J` is at distance at least `ρ`
+     from `c₀`." With the inradius as defined here (a supremum, no Jordan curve theorem) an
+     incentre need not exist. The formal proof uses a compactness margin: the largest value
+     over the curve of `min(|x − a|, |x − b|)` is `< σ`, so an inside point at distance `ρ' < σ`
+     suffices, and such a point exists. The angle step ("within less than 120° of the direction
+     of `a`") is replaced by the existing `not_two_small` (two 90° bounds, discs of radius up to
+     `√2 ρ'`), which is more than is needed.
+   * Lemma `sp:Vlem`: the Fubini/Tonelli exchange is replaced by the geometric-series
+     comparison above; the statement is the same, with the same condition `q^c + 2^(−c) > 2`
+     (no loss from the discretisation, because the condition is strict).
+   * Circle (`mid:basic` (3)/(4)): "a point of the shorter arc sees the chord under an angle of
+     at least 90°" is replaced by the identity
+     `sin²(α+β) − sin²α − sin²β = 2 sin α sin β cos(α+β)` and the median formula.
+   * Lemma `sp:phi10`: as in the paper (convexity of `exp`, bounds `1.06736`, `0.9330318`).
+   No step of a paper proof was found wrong.
+3. **False statements.** None found.
+4. **Midpoint versus endpoint.**
+   * Existence is easier: any pair at distance `≥ 2r` is admissible (both ends are at distance
+     `d/2` from the midpoint and lie on both arcs), so no arc condition has to be checked.
+   * The converse differs: an endpoint pair for `r` exists iff the curve has two points at
+     distance `≥ r`; a midpoint pair for `r` gives only two points at distance `≥ r` (not
+     `2r`), since `|x − m| ≤ max(|x − a|, |x − b|)`. It does NOT force diameter `≥ 2r`, so there
+     is no "iff" (pencil, not formalised): take the boundary of a thin corridor of width `ε`
+     in the shape of an inverted U of height `R`, and let `a`, `b` be the inner corners of its
+     two feet, at distance `2ε`. Both arcs from `a` to `b` (the inner and the outer side of
+     the U) reach distance about `R` from the midpoint, so the pair is admissible at radius
+     about `R`, while the diameter of the curve is about `R`, not `2R`. This concerns radii far
+     above the inradius (here about `ε/2`); at radii `σ ≤ ρ` a pair always exists because the
+     diameter is at least `2ρ`, so nothing in the papers depends on it.
+   * In semicontinuity the reference point moves with both ends; the perturbation constant is
+     still `2η` (`η` for the point, `(η + η)/2` for the midpoint), so the proofs are the
+     endpoint proofs with `confMid` in place of `conf`. The degenerate limits `t = s`,
+     `t = s + 1` put the midpoint on the curve and are excluded as before.
+   * `g_mid ≥ g` is the one result that is genuinely different: it needs the inradius and an
+     inside point (a ray argument); none of the endpoint results of this kind needed it.
+   * The reduction is word for word the same, with the same remaining hypothesis
+     `InsideStable`; the bound `min(kρ, g_mid)` uses `InsideStable` for both terms.
+5. **Sharper or more general statements.** `mid:ge` for all continuous closed curves (as above);
+   `g_mid` scales under every distance-scaling map; Lemma `sp:Vlem` with the weaker hypothesis;
+   `(48/25)^(1/10) + 2^(−1/10) > 2.00039` certified as the paper says.
+
+`Axioms.lean` now lists 634 theorems (579 before; 55 new); every one depends on at most
+`propext`, `Classical.choice`, `Quot.sound` (two on `[propext]` only, as before). No `sorry`, no
+`axiom`, no `native_decide`. Last run: `Build completed successfully (8978 jobs)`.
+
+## Thirteenth round: Lemma VG for a pair `(q, h)`, the rectangle constants, the bead numerics
+
+Five further files, 72 theorems in `Axioms.lean`: `Gap/SpiralVH.lean` (Lemma VG and the exponent
+`1/20`), `Gap/RectConst.lean` (the constants of Proposition WR and Theorem MR),
+`Gap/RectAlgebra.lean` (rectangle form II, Lemma R, algebraic part), `Gap/BeadsNum.lean` (the arm
+law `h(p) = exp(−8 sinh(p/2))` and every decimal of Section `sp:beads` that the list below calls
+confirmed), `Gap/BeadsCore.lean` (Lemmas `sp:BN`, `sp:BD` and the identity step of `sp:Bhair` as
+implications between numbers). Sources: `drafts/monotone-spirals-rectangles.md` with
+`referee-spiral-extensions.md` section 1 (where they differ the referee wins; here they agree),
+`papers/beads/sp_beads.tex` with `drafts/referee-beads.md` (repair R1: `1.0956`, `0.5478`).
+
+### Lemma VG and the exponent `1/20` (`Gap/SpiralVH.lean`)
+
+The hypothesis `Λ_q(θ) < Λ⁻_h(θ) + C` for weakly decreasing `g` (the note's maxima) is written
+as inequalities: for `θ ≥ max(Θ₁, θ₀)`, every `a ≥ θ` with `g a ≥ g θ / q` and every
+`b ∈ [θ₀, θ]` with `g b ≥ h g θ`: `a − θ < (θ − b) + C`. This is equivalent to the note's
+statement (the largest `a` and the largest `b` are the binding ones).
+
+| Note | Lean name | Statement / hypotheses actually needed |
+|---|---|---|
+| Lemma VG | `integrableOn_rpow_of_window_h` | `g` continuous, **antitone** (not strictly), positive on `[θ₀, ∞)`, `g → 0`; `q, h > 1`, `c > 0`, `q^c + h^(−c) > 2`, `C ≥ 0`, the hypothesis above ⇒ `g^c` integrable on `[θ₀, ∞)` |
+| old Lemma `sp:Vlem` as the case `h = 2` | `integrableOn_rpow_of_window_of_h`, `window_le_of_window_eq` | the equality form of the hypothesis implies the inequality form (IVT), so `sp:Vlem` follows from VG with `h = 2` |
+| "divergence forces the flat stretch", the form used in Theorem MR | `exists_long_flat_h` | `∫ g^c = ∞` ⇒ for all `C ≥ 0`, `Θ₁`: `θ ≥ Θ₁`, `a ≥ θ` with `g a ≥ g θ/q`, `u ∈ [θ₀, θ]` with `g u = h g θ` (exactly), `a − θ ≥ (θ − u) + C`; these are (W1), (W2) |
+| convexity in `c` | `rpow_add_rpow_neg_gt_of_ge` | `q, h > 0`, `0 < c₁ ≤ c`, `q^{c₁} + h^{−c₁} > 2` ⇒ `q^c + h^{−c} > 2` |
+| exponent `1/20` | `phi_twentieth_pos`, `phi_pos_of_ge_twentieth` | `(48/25)^(1/20) + (1961/1000)^(−1/20) > 2.00002` (bounds `1.03315`, `0.96688`), hence `> 2` for every `c ≥ 1/20` |
+| admissibility at `φ = π/2` | `admissible_square_triple` | `(1 − √(25/48))²/2 < 1/25`, `1 + 1/25 < 2/(48/25)`, `1.961 + 1/25 > 2` |
+| Theorem M, weak `g`, `c ≥ 1/20` (the forcing step) | `thmM_long_flat_twentieth` | antitone `g`, `c ≥ 1/20`, `∫ g^c = ∞` ⇒ for every `Θ₁`: `θ ≥ Θ₁`, `a ≥ θ`, `u ≤ θ` with `g a ≥ (25/48) g θ`, `g u = 1.961 g θ`, `a − θ ≥ (θ − u) + 5π` |
+
+The proof is the one of `integrableOn_rpow_of_window` with `2` replaced by `h`; the level times
+`T k` (`g(T k) = G/r^k`) are any level points, and distinct levels force `T` increasing also
+when `g` has flat stretches. The note's push-forward measure (with atoms) is not needed.
+Theorem HR (window criterion, Poincaré–Miranda) and Proposition WR are not formalised; see
+Item 5 below for what Mathlib lacks.
+
+### The rectangle constants (`Gap/RectConst.lean`)
+
+`rectTau φ = 2 sin φ/(3 − cos φ)`, `rectQmax τ = ((τ + √(τ²+4))/2)²`; `C = cos(φ/2)`,
+`S = sin(φ/2)`, `x = q^(−1/2)` written `(√q)⁻¹`.
+
+| Note | Lean name | Statement / hypotheses actually needed |
+|---|---|---|
+| `τ = σ/(1 + S²)` | `rectTau_eq_half` | `τ(φ) = 2CS/(1 + S²)`, every real `φ` |
+| "(P1) and (P2) are compatible iff `x² + τx − 1 > 0`" | `cliff_compat_identity`, `quad_pos_iff` | `(S − Cx)² − (2x² − 1) = (1 + S²)(1 − τx − x²)` (`C² + S² = 1`); for `x > 0`: `x² + τx − 1 > 0 ⇔ 1/x² < q_max(τ)` |
+| the interval for `δ₀` is non-empty iff `q < q_max(φ)` | `rect_interval_nonempty_iff` | `(S − C q^(−1/2))² < 2/q − 1 ⇔ q < q_max(τ(φ))`, for every `φ` and `q > 0` |
+| "(3q − 4)(q − 1) > 0" | `c1_condition_iff` | `q > 1`: `q + q/(3q − 2) > 2 ⇔ q > 4/3` |
+| compatibility with `c = 1` iff `q_max > 4/3` | `rect_c1_compat_iff` | `(∃ q, h, δ₀: q > 1, h > 1, (P1), (P2), (P3), q + 1/h > 2) ⇔ q_max(φ) > 4/3`, every `φ` |
+| `q_max > 4/3 ⇔ τ > √3/6` | `rectQmax_gt_iff` | every real `τ` |
+| `τ` in terms of the acute angle | `rectTau_pi_sub` | `0 < ε < π`, `u = tan(ε/2)`: `τ(π − ε) = 2u/(2 + u²)` |
+| the roots | `tau_gt_iff_u` | `u > 0`: `√3/6 < 2u/(2+u²) ⇔ 2√3 − √10 < u < 2√3 + √10` |
+| **the threshold `ε₀`** | `rect_threshold` | `0 < ε ≤ π/2`: `q_max(π − ε) > 4/3 ⇔ tan(ε/2) > 2√3 − √10 ⇔ ε > 2 arctan(2√3 − √10)` |
+| `π − φ₊ = 2 arctan(2√3 − √10)` | `threshold_reciprocal` | `(√3 + √10/2)(2√3 − √10) = 1` |
+| side ratio | `threshold_bounds` | `0.3018 < 2√3 − √10 < 0.3019` |
+| `q_max(π/2) = (11 + 2√10)/9` | `rectQmax_pi_div_two` | exact |
+| Theorem TR: `S√Q − C = 1`, `√Q = cot(φ/4)`; squares `Q = 3 + 2√2` | `thmTR_Q`, `cot_sq_pi_div_eight` | `sin(φ/2) ≠ 0`, `sin(φ/4) ≠ 0`; `cot²(π/8) = 3 + 2√2` |
+| certified triples (refrect) | `admissible_triple_two_pi_three`, `admissible_triple_four_pi_five` | `(3/2, 9/5, 27/100)` at `2π/3` and `(27/20, 153/100, 19/40)` at `4π/5`: (P1), (P2), (P3), `q + 1/h > 2`, exact |
+
+### Rectangle algebra (`Gap/RectAlgebra.lean`)
+
+| Note | Lean name | Statement |
+|---|---|---|
+| (RECT) from centre and half-diagonal | `rect_of_centre` | `P₁ = c + wh`, `P₃ = c − wh` give `P₀ + P₂ = P₁ + P₃`, `P₃ − P₁ = w(P₂ − P₀)` |
+| relabelling `φ ↦ π − φ` | `rect_relabel`, `rect_relabel_half` | (RECT) for `w ≠ 0` ⇒ (RECT) for `(P₁, P₂, P₃, P₀)` with `−w⁻¹`; for `w = (C + iS)²` on the unit circle `−w⁻¹ = (S + iC)²` |
+| `P₁ = e^{iφ/2}(C P₀ − iS P₂)`, `P₃ = e^{iφ/2}(C P₂ − iS P₀)` | `rect_corners_half` | `e = C + iS`, `C² + S² = 1`, `w = e²` |
+| sides `2|h| S`, `2|h| C` | `rect_sides` | `C, S ≥ 0` |
+| Lemma R, `B_in`, `B_out` | `lemmaR_corners` | `z₀ = r₀ e^{iβ}`, `z₂ = r₂ e^{−iβ}`: `C z₀ − iS z₂ = e^{iβ} B_in`, `C z₂ − iS z₀ = e^{−iβ} B_out` |
+| Lemma R, `N_in`, `N_out`, `N_in + N_out = g(u₀) + g(u₂)` | `lemmaR_levels`, `double_angle_sq` | `N_in = C²r₀² + S²r₂² − σ r₀ r₂ s₂`, `N_out = C²r₂² + S²r₀² + σ r₀ r₂ s₂` |
+| Lemma R, "the four points satisfy (RECT) iff `g(ψ_in) = N_in`, `g(ψ_out) = N_out`" | `lemmaR_iff` | curve points on the rays of `P₁`, `P₃` (non-negative multiples): equal to the corners iff the two level equations hold |
+| exact circle | `lemmaR_circle` | `N_in = 1 − σ s₂`, `N_out = 1 + σ s₂` |
+
+Not formalised: the offsets `ε_in`, `ε_out` and their ranges (Lemma R (a), (b); statements about
+arguments), the order of the parameters, Theorem HR.
+
+### The bead section (`Gap/BeadsNum.lean`, `Gap/BeadsCore.lean`)
+
+`hB p = exp(−8 sinh(p/2))` (the paper's `h`, the note's `x`), `ellB p = 4 cosh(p/2)`,
+`armA p = √(1 + hB p) e^{ip}`. All decimals come from Taylor enclosures of `exp`
+(`Real.exp_bound'`, `Real.sum_le_exp_of_nonneg`, 14 terms) and the Mathlib bounds for `e`,
+`π`, `log 2`.
+
+| Paper (`sp_beads.tex`) | Lean name | Statement |
+|---|---|---|
+| `h' = −ℓh`; `h` decreasing | `hasDerivAt_hB`, `hB_strictAnti` | |
+| "`log h` has derivative `−ℓ`, `ℓ` increasing" | `hB_drop`, `hB_rise` | `0 ≤ a ≤ b`: `h(b) ≤ h(a)e^{−ℓ(a)(b−a)}`, `h(a) ≤ h(b)e^{ℓ(b)(b−a)}` |
+| `ℓh` decreasing on `[0, ∞)` | `ellB_mul_hB_anti` | |
+| `8 sinh π > 92`, `ℓ(2π) < 47`, `a_k < 10⁻³⁸` | `bead_sinh_pi`, `bead_ak` | `p ≥ 2π`: `h(2π) < e^{−92}`, `ℓh/2 < 10⁻³⁸`, `arctan(sl(p)) < 10⁻³⁸` |
+| `p₀ ≥ 1.0956` | `hB_10956`, `bead_p0` | `h(1.0956) ≥ 0.01`; `h(p) ≤ 0.01 ⇒ p ≥ 1.0956` |
+| `ln 2/ℓ(p₀) ≤ 0.15020` and the parameter window | `bead_015020`, `bead_param_window` | `p₀ ≥ 1.0956`; `0 ≤ p₀ ≤ p`, `h(p) ≥ h(p₀)/2 ⇒ p − p₀ ≤ ln 2/ℓ(p₀)` |
+| `ℓh ≤ 0.04616` at `h = 0.01` | `bead_04616` | `p ≥ 0`, `h(p) ≤ 0.01 ⇒ ℓ(p)h(p) ≤ 0.04616` |
+| `a ≥ 1.5665`, bracket `≥ 3.5059`, `h_next ≤ e^{−28}h₀`, `cosh 1.5665 ≥ 2.4993` | `bead_a`, `bead_bracket`, `cosh_15665` | `y ≥ 0.5478`, `a ≥ 1.5665` |
+| `cosh(π/2) > 2.5`, `0.8 cosh 1 > 1` | `bead_cosh_pi_div_two` | |
+| the two kinds of thin squares | `square_heights_range`, `thin_case_N`, `thin_case_S`, `thin_angles` | corners `c + iᵏv` with `1 ≤ |·|² ≤ 1 + h₀` ⇒ `2√2|c||v| ≤ h₀`, `|c|² + |v|² ≥ 1`; Case N: `ϱ² ≥ 0.99997`, `|m|/ϱ ≤ 0.3537h₀`; Case S: `|m|² ≥ 0.99997`, side `≤ 0.50001h₀`, `ϱ/|m| ≤ 0.3537h₀`; `2 arcsin(0.003537) ≤ 0.0071`, `2 arcsin(0.3537h₀) ≤ 0.72h₀` |
+| Lemma `sp:BN` (a), (b), (c) | `bn_a`, `bn_b`, `bn_angles` | parameters within `0.1502` are not `π/2` apart mod `π` up to `0.0071`; `p_e ≥ 2π ⇒ h(p_e − 0.16) > 2h(p_e)`; the angle bookkeeping (see below) |
+| Lemma `sp:BD` (i), (ii) | `bd_i`, `bd_slope`, `bd_cap_sector`, `bead_eps`, `bd_tip_excl` | same arm; `sl ≤ 0.0231`, `0.0072 + 0.0231 < π/2`; cap sector `≤ 0.26h_+ < 0.13h₀` (needs radial coordinate `≥ 25/26`); `h_+/2 ≥ ε ≥ 0.49h_+`; `p₀ ≥ p_e − ω ⇒ ℓ(p_e) ≤ 1.01ℓ(p₀)` and `h₀ < 2h_+` |
+| Lemma `sp:BD` (iii)–(v) | `bd_v`, `armA_chord`, `bd_core` | **`bd_core`**: `h(p₀) ≤ 0.01`, `0 ≤ w ≤ 0.72h₀`, `|Q₀|² = 1 + h(Q₀)`, `h(Q₀) ≤ h(p₀ + π − 0.85h₀)`, `h(Q₁) > 0`, flag `h₀ + h(Q₁) = h(p₀+w) + h(Q₀)`, equal sides `|A(p₀) − Q₀| = |A(p₀) − A(p₀+w)|` ⇒ `False` |
+| Lemma `sp:Bhair`, the identity step | `hairpin_ell`, `hairpin_drop`, `bead_hminus`, `hairpin_c3`, `hairpin_final`, `hairpin_core` | `ε ≤ 0.01 ⇒ ℓ(p_e − 2ε) ≥ 0.99ℓ(p_e)`; drop `≥ 0.4ℓ(p_e)h_+²` from `s₀ ≥ 0.94ε`, `s₁ ≤ 0.06ε` (or `ζ₁` on the cap); `h_− ≤ 0.01h_+`; `s₃ ≤ 1.07ε ⇒ h(ζ₃) ≤ 2h_−` for every `p_e ≥ 2π`; `p_e ≥ 2 ⇒ h(p_e + π) < 0.2ℓ(p_e)h(p_e)²`; together with the flag: no square |
+
+Covered by Lean: every numerical step of Lemmas `sp:BN`, `sp:BD` and of the last paragraph of
+`sp:Bhair`, and the algebra of the case split N/S. On paper only: which corner lies on which
+arm, cap or strand (the hypotheses of `bn_a`, `bd_i`, `bd_core`, `hairpin_core` are what these
+geometric facts deliver), the angle deviation `arcsin(|m|/ϱ)` of a corner, the cap estimates
+(C1)–(C3), the compactness step of `sp:Bhair` and the location of the corners near `S*`
+(`0.94ε`, `0.06ε`, `1.07ε` are inputs), Lemmas `sp:Bout`, `sp:Bdisc`, `sp:Bouter` (computer).
+
+### Item 5: Poincaré–Miranda / Brouwer in Mathlib
+
+Not available at this revision: no Brouwer fixed point theorem, no Poincaré–Miranda, no
+no-retraction theorem, no degree or winding number of maps into the circle, no computation of
+`π₁(S¹)`. The hits for "Brouwer" are Heyting algebras. Available and sufficient for a
+self-contained proof of the 2-dimensional statement used by the window criterion (a continuous
+`F : [a,b] × [c,d] → ℝ²` with `F₁ < 0` on the left side, `> 0` on the right, `F₂ < 0` on the
+bottom, `> 0` on the top has a zero): covering-space theory, `Circle.isCoveringMap_exp`,
+`Complex.isCoveringMap_exp`, path lifting `IsCoveringMap.liftPath` and homotopy lifting
+(`IsCoveringMap.liftHomotopy`, `monodromy_theorem`, `liftPath_apply_one_eq_of_homotopicRel`).
+What would be needed: (1) the standard loop of the circle is not null-homotopic (lift it through
+`exp`: the end point moves by `2π`, homotopy lifting fixes end points); (2) if `F` has no zero,
+`F/|F|` restricted to the boundary is null-homotopic (the rectangle is contractible), while the
+straight-line homotopy `(1−t)F + t(x − centre)` has no zero on the boundary by the sign
+conditions, so `F/|F|` on the boundary is homotopic to the standard loop: contradiction.
+Estimated a few hundred lines; not attempted.
+
+### What the formalisation showed
+
+1. **Hypotheses that turned out unnecessary.**
+   * Lemma VG: strict monotonicity, the push-forward measure, and the hypothesis
+     `g(θ₀) ≥ h g(Θ₁)` are not needed; the geometric-series proof works for antitone `g`
+     verbatim. The old `sp:Vlem` is literally the case `h = 2`.
+   * `rect_interval_nonempty_iff`, `rect_c1_compat_iff`, `rectQmax_gt_iff`: true for every real
+     `φ` (the note restricts to `π/2 ≤ φ < π`); the restriction enters only in `rect_threshold`
+     (to drop the upper root `2√3 + √10`).
+   * Lemma `sp:BD` (v): the inequality `8[sinh(y+a) − 2 sinh y] + ln(1.92 cosh y) > 0` needs only
+     `cosh a > 2` and `y ≥ 0`; the decimal `2.4993` is not used beyond `> 2`. The bracket
+     `3.5059` is used only to make `h_next/h₀` small; `h_next ≤ 10⁻¹⁰ h₀` (or even `≤ 2·10⁻³`)
+     suffices, and `e^{−28}` is far more than needed.
+   * `armA_chord` holds for every `p₀` (no `p₀ ≥ 0`).
+2. **Hypotheses needed but implicit in the paper.**
+   * `sp:BD` (ii), "the cap lies in the sector `[π, π + 0.26h_+]` (by (C1), `σ ≤ ε/2`,
+     `ε ≤ h_+/2`)": the angle is `arctan(σ/ρ)` and the bound needs the radial coordinate
+     `ρ ≥ 25/26`; true by (C3) (`ρ ≥ r_− − 2εa₀²`), but not said.
+   * `sp:Bhair`, "`ε ≥ 0.49h_+`" needs `h_− ≤ 0.01h_+` and `h_+ ≤ 0.01`: proved
+     (`bead_hminus`: `h_− ≤ e^{−4π}h_+`), not said.
+   * `sp:Bhair`, "`s₃ ≤ 1.07ε` and `ℓ(p_e + π)ε → 0`": the limit is not needed; for every
+     `p_e ≥ 2π`, `h(ζ₃) ≤ 2h_−` (`hairpin_c3`). So the identity step holds for every `T ≥ 1`;
+     what remains non-explicit in `n₀` is only the location of the corners (`0.94ε`, `0.06ε`,
+     `1.07ε`), as the referee's supplement says.
+3. **Steps that are wrong or needed another argument.**
+   * `sp:BN` (b): "The cap lies at the angle `π` up to `10⁻³`, so `z₀` lies at the angle
+     `π ± π/2` up to `0.008`" — with these numbers the sum is `0.001 + 0.0071 = 0.0081 > 0.008`,
+     and "the corner opposite to it, at the angle `3π/2` up to `0.015`" would be `0.0152`
+     (`bn_angles`, first conjunct). With the bound the cap actually satisfies
+     (`≤ 0.26h(2π) < 10⁻³⁸`) and `2 arcsin(0.003537) ≤ 0.0070742`, both `0.008` and `0.015` hold
+     (`bn_angles`); the conclusion is unaffected (the margin to `[−0.16, π + 0.001]` is `> 1.3`).
+     Repair: replace "`10⁻³`" by "`10⁻³⁸`" (or `0.008` by `0.0081`, `0.015` by `0.016`).
+   * Case N: "`ϱ² ≥ 0.99997`" needs the intermediate step `ϱ² ≥ 1/2` (from `|m| ≤ ϱ` and
+     `|m|² + ϱ² ≥ 1`), then `|m| ≤ h₀/(2√2 ϱ) ≤ 0.005`; the direct route `|m|² ≤ ϱ|m|` only
+     gives `0.9965`. The stated constants are right; the paper does not show the step.
+   * `sp:BD` (iv): `1 − e^{−t} ≥ 0.98t` is used for `t ≤ 0.04`; the elementary bound
+     `e^{−t} ≤ 1/(1 + t)` gives only `0.96t` (and `0.47` in place of `0.48`); the Lean proof uses
+     `e^{−t} ≤ 1/(1 + t + t²/2) ≤ 1 − t + t²/2`. Correct as stated.
+   * `sp:Bhair`: "`e^{0.99·0.88ℓε}`" is right as written: it bounds `h(ζ₀)/h(ζ₁)` (not
+     `h(ζ₀)/h_+`, which would give `0.99·0.94 − 0.06`); then `e^X − 1 ≥ X` and
+     `0.8712 · 0.49 = 0.427 ≥ 0.4`.
+4. **False statements.** None. (`p₀ ≥ 1.0958` of the note was already corrected by the referee
+   to `1.0956`; the Lean proof confirms `1.0956`.)
+5. **Sharper or more general statements.** Lemma VG for antitone `g` with the weakest
+   hypothesis; the exponent `1/20` with `(48/25)^(1/20) + 1.961^(−1/20) > 2.00002`; the threshold
+   in closed form `tan(ε/2) > 2√3 − √10` (and for `0 < ε < π` the two-sided
+   `2√3 − √10 < tan(ε/2) < 2√3 + √10`); `rect_c1_compat_iff` as an exact equivalence;
+   `ℓh ≤ 0.0461562` (proof margin), `h(ζ₃) ≤ 2h_−` for every `T`.
+
+**Decimal constants of the bead section.** CONFIRMED (Lean): `p₀ ≥ 1.0956`, `y ≥ 0.5478`,
+`0.15020`, `0.04616`, `3.5059`, `2.4993`, `e^{−28}`, `a ≥ 1.5665`, `0.26h_+` (with the implicit
+`ρ ≥ 25/26`), `0.13h₀`, `8 sinh π > 92`, `ℓ(2π) < 47`, `a_k < 10⁻³⁸`, `0.99997`, `0.3537`,
+`0.0071`, `0.50001`, `0.72`, `0.1502`, `0.16`, `0.0231`, `1.01`, `e^{0.85·1.01·0.04616} < 2`,
+`2.03`, `0.98`, `0.48`, `1.92`, `0.49`, `0.99`, `0.99·0.88`, `0.87`, `0.4`, `0.2`,
+`cosh(π/2) > 2.5`, `0.8 cosh 1 > 1`. WRONG as derived (harmless): `0.008`, `0.015` in
+`sp:BN` (b) from the stated `10⁻³` (correct: `0.0081`, `0.0152`; true with the actual cap bound).
+NOT CHECKED (inputs from the geometry or the limit): `0.94ε`, `0.06ε`, `1.07ε` (the Lean
+theorems take them as hypotheses and confirm everything derived from them), and the constants of
+Sections `sp:B-arc`, `sp:B-red` (`10⁻³⁷`, `0.217`, `0.351`, `0.649`, `0.783`, `5.4143`, `0.82`,
+`196.9`, `8.11`, …), which were not in this round's list.
+
+`Axioms.lean` now lists 706 theorems (634 before; 72 new); every one depends on at most
+`propext`, `Classical.choice`, `Quot.sound` (two on `[propext]` only, as before). No `sorry`, no
+`axiom`, no `native_decide`. Last run: `Build completed successfully (8983 jobs)`.
+
+## Fourteenth round: Theorem M for strictly decreasing `g`, every `c ≥ 1/20`
+
+Three further files, 12 theorems in `Axioms.lean`: `Gap/PoincareMiranda.lean` (S1),
+`Gap/SpiralH.lean` (S2 form II with arguments, S3 window criterion), `Gap/SpiralW.lean`
+(S4 Proposition W, S5 Theorem M). Sources: `papers/spirals/sp_monotone.tex` (Theorems `sp:M`,
+`sp:H`, Propositions `sp:W`, `sp:WR`, Corollary `sp:M20`), `sp_equations.tex` (Lemma
+`sp:formII`), `drafts/referee-theorem-M.md`.
+
+Stages: S1–S5 complete. S6 (weakly decreasing `g`) not done.
+
+### The final theorem
+
+`Z(t) = √(g t) e^{it}` is `spiralPt g t`.
+
+```lean
+theorem monotone_spiral_square (g : ℝ → ℝ) (θ₀ : ℝ) (hcont : ContinuousOn g (Ici θ₀))
+    (hpos : ∀ t ∈ Ici θ₀, 0 < g t) (hmono : StrictAntiOn g (Ici θ₀))
+    (hlim : Tendsto g atTop (𝓝 0)) (c : ℝ) (hc : 1 / 20 ≤ c)
+    (hdiv : ¬ IntegrableOn (fun t => g t ^ c) (Ici θ₀)) (Θ : ℝ) :
+    ∃ t₀ t₁ t₂ t₃ : ℝ, Θ ≤ t₀ ∧ Θ ≤ t₁ ∧ Θ ≤ t₂ ∧ Θ ≤ t₃ ∧
+      t₀ ≠ t₁ ∧ t₀ ≠ t₂ ∧ t₀ ≠ t₃ ∧ t₁ ≠ t₂ ∧ t₁ ≠ t₃ ∧ t₂ ≠ t₃ ∧
+      ∃ z w : ℂ, w ≠ 0 ∧ spiralPt g t₀ = z + w ∧ spiralPt g t₁ = z + I * w ∧
+        spiralPt g t₂ = z - w ∧ spiralPt g t₃ = z - I * w
+```
+
+`monotone_spiral_square_chain` gives the same with the order `Θ ≤ t₃ < t₂ < t₀ < t₁`.
+
+| Paper | Lean name | File | Hypotheses actually needed / difference |
+|---|---|---|---|
+| Poincaré–Miranda (cited in `sp:H`) | `poincare_miranda_strict`, `side_increment` | `PoincareMiranda` | 2-dimensional, **strict** signs (`F₁ < 0` left, `> 0` right, `F₂ < 0` bottom, `> 0` top), `F` continuous on the closed rectangle; this is exactly the form used |
+| Lemma `sp:formII` with the argument step | `square_of_zero`, `pointFacts`, `arg_le_pi_div_four` | `SpiralH` | `E_out = E_in = 0`, `sin φ > 0`, `Σ > 0` ⇒ `Z(m+φ), Z(ψ_in), Z(m−φ), Z(ψ_out)` are the corners `z + iᵏw`, `w ≠ 0`; no positivity of `g` at `ψ_out`, `ψ_in` needed (it follows from `E = 0`) |
+| Theorem `sp:H`, strictly decreasing `g` | `window_criterion` (with `continuousOn_EOut_EIn`, `EIn_bot`, `EIn_top`) | `SpiralH` | as in the paper, with "`g` defined on `J`" read as `θ₀ ≤ f + π/4 − 2πa` for `g` continuous, positive, strictly decreasing on `[θ₀, ∞)`; conclusion includes `f+π/4 < m < s−π/4`, `0 < φ < π/4`, `J₀ ≤ ψ_out < m−φ < m+φ < ψ_in ≤ J₁` |
+| Proposition `sp:W` / `sp:WR` at `χ = π/2` | `propW` | `SpiralW` | `(q, h, δ₀) = (48/25, 1961/1000, 1/25)`, flat (W2) `e − θ ≥ (θ − u) + 5π`, `g(u) = 1.961 g(θ)`, `u − π/4 ≥ θ₀`; squares with all parameters `≥ u − π/4` |
+| Theorem `sp:M` + Corollary `sp:M20`, strict `g` | `monotone_spiral_square_chain`, `monotone_spiral_square` | `SpiralW` | above; any `Θ` (the paper takes `Θ ≥ θ₀`) |
+
+Differences from the paper. (1) Only strictly decreasing `g`; the weakly decreasing case
+(approximation `g_n = g(1 + e^{−θ}/n)` and a compactness argument in `sp:H`) is not formalised.
+(2) Proposition W is formalised in the form of `sp:WR` at `χ = π/2` (window for `s` shifted by
+`π/4`, flat `5π` instead of `7π`, backward factor `1.961` instead of `2`), so that one proposition
+gives every `c ≥ 1/20` through `thmM_long_flat_twentieth`; the paper's `sp:W` with `h = 2` and the
+`c ≥ 1/10` route (`thmM_long_flat`) are not separately formalised. (3) The bound on the upper end
+of the window (`z + π/2`) is not stated; only `t ≥ u − π/4` (all that Theorem M uses).
+
+### What the formalisation showed
+
+1. **Unnecessary hypotheses.** Poincaré–Miranda is needed only with strict signs, so no
+   perturbation to strict signs is needed. In `square_of_zero` the equations `E = 0` already give
+   `g(ψ) ≥ 0`. In the strict case `g(θ + 2π) < g(θ)` is implied and not assumed. Theorem M holds
+   for every `Θ`, not only `Θ ≥ θ₀`.
+2. **Hypotheses needed but implicit.** In `sp:H` "`g` is defined on `J`" has to include that
+   `g` is positive, continuous and strictly decreasing on all of `J` (used in the continuity
+   step and in every side estimate); stated here as the domain `[θ₀, ∞)` with
+   `θ₀ ≤ f + π/4 − 2πa`. None missing otherwise.
+3. **Steps that needed another argument.**
+   * Poincaré–Miranda (only cited in the paper): proved with a continuous logarithm of
+     `F₁ + iF₂` (covering map `exp : ℂ → ℂ∖{0}`, lifting from the simply connected plane, the
+     rectangle reached by clamping) and the elementary `side_increment`: along each side the
+     angle increases (one of `cos`, `sin` keeps a strict sign, corners fix the quadrants, IVT);
+     four increases round a closed loop contradict. No degree, no homotopy of loops.
+   * The paper's "`α_out ∈ [0, π/4)`" is used only as `α_out ≤ π/4` (proved from
+     `arg = arcsin(im/|v|)`); "the argument is continuous on the closed quadrant without the
+     origin" is `Complex.continuousAt_arg` on the slit plane, which contains that set.
+   * Distinctness of the parameters uses only `0 ≤ α_out ≤ π/4`, `0 ≤ α_in ≤ π/2`, `a, b ≥ 1`,
+     `φ > 0`, not the finer ranges of `sp:formII`.
+   * `sp:W` with backward factor `h < 2`: the paper's step "since `g(f + B_F) > 0`, `f ∈ F_{a,b}`"
+     needs `h = 2`. With `h = 1.961` one needs `f + B_F ≤ z`, i.e. `s ≥ f + π`, which the window
+     `[θ+A_S, θ+A_S+2π)` of `sp:W` does not give when `Λ⁻(θ) < π/4`; the window of `sp:WR`
+     (`[θ+A_S+π/4, θ+A_S+9π/4)`) does. This is what `sp:WR`/`sp:M20` do; the formalisation
+     confirms that the shift (and flat `5π`) is necessary for that route, not just convenient.
+4. **False statements.** None found.
+5. **Sharper statements.** The window criterion gives the explicit order
+   `J₀ ≤ ψ_out < m−φ < m+φ < ψ_in ≤ J₁` and the interior zero; Theorem M gives the order
+   `Θ ≤ t₃ < t₂ < t₀ < t₁` with the corners in the order `z+w, z+iw, z−w, z−iw`.
+
+Remaining: the weakly decreasing case (S6) — approximation by `g_n`, uniform convergence of
+`Z_n` on `J`, a convergent subsequence of `(m_n, φ_n, ψ_n)`, and the limit `φ > 0` via
+`g(θ + 2π) < g(θ)`.
+
+`Axioms.lean` now lists 718 theorems (706 before; 12 new); every one depends on at most
+`propext`, `Classical.choice`, `Quot.sound` (two on `[propext]` only, as before). No `sorry`, no
+`axiom`, no `native_decide`. `window_criterion` and `propW` raise `maxHeartbeats` locally.
+Last run: `Build completed successfully (8986 jobs)`.

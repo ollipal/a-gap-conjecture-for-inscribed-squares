@@ -1,0 +1,704 @@
+% parity_transfer.tex -- paper D, the transfer law: squares through a door of a polygon.
+% Sources (working notes, not part of this collection): moonshot-transfer-continuation.md
+% (Theorems A, B), chord-parity.md and its referee report (additions, in the refereed form).
+\section{Squares through a door: the transfer law}\label{sec:transfer}
+
+Replace one side of a polygon by an arc. The squares of the new curve with
+exactly one corner on the arc, and the squares of the polygon with exactly
+one corner in the open side, are read off one object that does not depend on
+the arc: the right isosceles triangles inscribed in the rest of the polygon
+and the curve traced by their fourth corners. This section proves a parity
+law that joins the two counts (Theorem~\ref{tr:B}), a form for one curve
+(Theorem~\ref{tr:Bone}), and, with the odd count of
+\cite[Theorem~\extK{el:odd}]{pK}, an identity for every polygonal arc closed
+by a chord (Theorem~\ref{tr:arc}). It then shows what these parities give for
+a curve without inscribed squares: a necessary condition of one bit at every
+admissible chord, and nothing more (Section~\ref{tr:negsec}).
+
+The law came out of an attempt that did not reach its goal: to transfer a
+square of a polygon with a short side, the \emph{door}, to the curve in which
+the door is replaced by a pocket, by following the square while its fourth
+corner moves into the pocket. The square can be lost on the way, and no
+lower bound for its side was obtained; the attempt and its exact examples
+are recorded in the report \cite{rRoutes} (the entry on transfer by
+continuation through one door). What survives is the static picture of
+Section~\ref{tr:static} and the parity law.
+
+\subsection{Doors, pockets and triples}\label{tr:static}
+
+Throughout this section $i$ is the quarter turn of the plane, identified with
+$\mathbb C$.
+
+\paragraph{Door and pocket.} Let $K$ be a Jordan curve and $[a,b]$ a straight
+sub-arc of $K$, the \emph{door}. Let $F$ be the closure of $K\setminus[a,b]$,
+an arc from $b$ to $a$, the \emph{fixed part}. A \emph{pocket} is an arc $H$
+from $a$ to $b$ with $H\cap F=\{a,b\}$; then $J=F\cup H$ is a Jordan curve. Let
+$C=H\cup[a,b]$, a closed curve, which need not be simple (the door may meet
+$H$), and let $R$ be the set of the points off $C$ about which $C$ has odd
+winding number. $R$ is open, and its boundary lies in $C$, the winding number
+being locally constant off $C$. When the door meets $H$ only in $a$ and $b$
+we call it \emph{clean}; then $C$ is a Jordan curve and $R$ its interior. The
+\emph{reach} of the pocket is
+$\varepsilon_R=\max\{\max(|x-a|,|x-b|):x\in\cl R\}$.
+For a Jordan curve $X$, a point is \emph{inside} $X$ if it lies in the
+bounded component of the complement of $X$.
+
+\paragraph{Triples.} A \emph{triple} of $F$ is $(p,q,r)\in F^3$ with
+$p\ne q$ and
+\[
+r-q=i\,(p-q);
+\]
+its \emph{fourth corner} is $c=p+r-q$ and its \emph{side} is $|p-q|$. The
+points $q,p,c,r$ are the corners of a square, in counterclockwise order, $q$
+opposite to $c$. Let $\mathcal T=\mathcal T(F)$ be the set of triples of $F$.
+An \emph{end triple} is a triple with one of its points at $a$ or at $b$.
+
+A square inscribed in $K$ with exactly one corner in the open door is a triple
+of $F$ whose fourth corner is in the open door, and conversely; given the
+corner $c$, the labels $p,q,r$ are forced, so each such square is one triple.
+In the same way a square inscribed in $J$ with exactly one corner on
+$H\setminus\{a,b\}$ is one triple of $F$ whose fourth corner is on
+$H\setminus\{a,b\}$. So the squares of all curves $F\cup H$ with one corner
+on the pocket are read off one map $c\colon\mathcal T\to\mathbb R^2$, which
+depends on $F$ alone.
+
+\begin{theorem}[Intermediate value through a door]\label{tr:A}
+Let $K$, $[a,b]$, $F$, $H$, $J$, $C$, $R$ be as above \textup{(}Jordan curves, no
+further hypothesis; the door may meet $H$\textup{)}. Let
+$x\colon[0,T]\to\mathcal T$ be continuous, $c(t)$ the fourth corner of
+$x(t)$, and suppose that
+\begin{enumerate}
+\item $c(0)$ is in the open door and $c(t)\in R$ for all small $t>0$;
+\item $c(t)\notin[a,b]$ for $0<t\le T$;
+\item $c(T)\notin R$.
+\end{enumerate}
+Then for some $t^*\in(0,T]$ the three points of $x(t^*)$ and $c(t^*)$ are the
+corners of a square inscribed in $J$, with three corners on $F$ and the
+fourth on $H\setminus\{a,b\}$; its side is at least the least side along the
+path.
+\end{theorem}
+
+\begin{proof}
+Let $t^*=\sup\{t:c((0,t))\subset R\}$, positive by (1). If $c(t^*)$ were in
+the open set $R$, then either $t^*$ would not be the supremum or $t^*=T$,
+against (3). So $c(t^*)$ is a limit of points of $R$ outside $R$: it lies on
+the boundary of $R$, hence on $C$. By (2) it is on $H$ and not on $[a,b]$, so
+it is on $H\setminus\{a,b\}$, which misses $F$. The points of $x(t^*)$ are on
+$F$ and distinct (the side is positive). So the four points are distinct
+points of $J$ and form a square.
+\end{proof}
+
+The theorem uses no parity, no general position and no smoothness: the whole
+difficulty is to produce the path and to bound the side on it, and that is
+where the attempt described above failed.
+
+\subsection{The structure for polygons}\label{tr:polysec}
+
+From now on $K$ is a simple polygon, the door is one of its sides, and $H$ is
+a polygonal arc. The vertices of $F$ are the vertices of $K$, the ends $a$,
+$b$ included; the vertices other than $a$, $b$ are the \emph{inner vertices}
+of $F$. For three sides $(e_1,e_2,e_3)$ of $F$, not all equal, the triples
+with $p\in e_1$, $q\in e_2$, $r\in e_3$ are the solutions in the cube
+$[0,1]^3$ of the side parameters of the complex linear equation
+$r-q-i(p-q)=0$, that is, of two real linear equations in three unknowns.
+
+\begin{lemma}[Rank]\label{tr:rank}
+Let $u_1,u_2,u_3$ be the directions of $e_1,e_2,e_3$. The system has rank
+less than $2$ only if $i\,u_1$, $(1-i)\,u_2$ and $u_3$ are parallel, that is,
+only if the three lines make the angles $\theta+90^\circ$, $\theta+45^\circ$,
+$\theta$ for some $\theta$.
+\end{lemma}
+
+\begin{proof}
+The columns of the system are $-i\,u_1$, $(i-1)\,u_2$ and $u_3$, as vectors of
+$\mathbb R^2$. The rank is below $2$ exactly when the three are parallel.
+\end{proof}
+
+\paragraph{General position.} We use the following conditions; the third is
+stated for a closed polygonal curve $X$, which will be $C$, $K$ or $J$.
+\begin{itemize}
+\item[(T1)] For every three sides of $F$ whose system has a solution in the
+cube, the system has rank $2$.
+\item[(T2)] No triple has two of its points at vertices of $F$, and no
+segment of solutions lies in a face of the cube.
+\item[(T3)] For $X$: the fourth corner of a triple with a point at a vertex
+of $F$ is not on $X$; the fourth corner does not pass through a vertex of
+$X$; and on a segment of solutions on which the fourth corner meets a side of
+$X$, the fourth corner is not constant and does not move parallel to that
+side.
+\end{itemize}
+(These are not the conditions (G2)--(G4) on the radius of
+Section~\ref{law:sec}.)
+
+\begin{lemma}[Structure]\label{tr:structure}
+Assume \textup{(T1)} and \textup{(T2)}. Then $\mathcal T$ is a
+one-dimensional manifold with boundary, a union of finitely many straight
+segments; along each segment the fourth corner moves on a straight line and
+the squared side is a quadratic polynomial in the parameter. Its boundary
+points are the end triples. Its only non-compact ends are \emph{collapses}:
+$p$, $q$, $r$ tend to an inner vertex $v$ of $F$ along a homothety about $v$,
+and $c$ tends to $v$.
+\end{lemma}
+
+\begin{proof}
+In the open cube of three sides the solutions form a segment, by (T1). At a
+triple with exactly one point at an inner vertex $v$, common to the sides $e$
+and $e'$, the triple solves the systems of both cubes; each has a line of
+solutions through it, not in the face (T2), and exactly one half of each
+line lies in its cube: a manifold point. At $a$ or $b$ there is only one side
+of $F$, so an end triple is a boundary point. If the side tends to $0$ along
+$\mathcal T$, the three points tend to one point, which is not interior to a
+side (three distinct collinear points are not a triple) and is not $a$ or
+$b$ (one side there): it is an inner vertex $v$, the two sides there lie on
+lines through $v$, the equations are homogeneous about $v$, and the family is
+a homothety about $v$.
+\end{proof}
+
+\begin{lemma}[Collapse ends come in pairs]\label{tr:mirror}
+Assume \textup{(T1)} and \textup{(T2)}, and let $v$ be an inner vertex of $F$.
+The collapse ends at $v$ are even in number; more precisely, if $\sigma$ is
+the reflection in the bisector of the two sides of $F$ at $v$, then
+$(p,q,r)\mapsto(\sigma r,\sigma q,\sigma p)$ maps the collapse families at
+$v$ to collapse families at $v$, has no fixed family, and maps a family whose
+fourth corner is $v+\lambda w$ to one whose fourth corner is
+$v+\lambda\,\sigma w$.
+\end{lemma}
+
+\begin{proof}
+$\sigma$ exchanges the two rays from $v$ along the sides of $F$, and
+$i\sigma=\sigma i^{-1}$. So $\sigma r-\sigma q=\sigma(r-q)=\sigma i(p-q)
+=i^{-1}\sigma(p-q)$, that is, $\sigma p-\sigma q=i(\sigma r-\sigma q)$: the image
+is a triple, it is a homothety about $v$ with its points on the two rays, and
+its fourth corner is $\sigma(p+r-q)$. A fixed family would have $\sigma q=q$,
+so $q$ would be on the bisector, which meets the two rays only in $v$ (also
+at a straight vertex, where the bisector is the perpendicular).
+\end{proof}
+
+By a direct count the number of collapse families at $v$ is $6$, $2$ or $0$
+according as the angle of $F$ at $v$ is below $45^\circ$, between $45^\circ$
+and $90^\circ$, or above $90^\circ$; only the evenness is used.
+
+\subsection{The transfer law}\label{tr:lawsec}
+
+Let $N_{\rm door}$ be the number of squares inscribed in $K$ with exactly one
+corner in the open door, $N_H$ the number of squares inscribed in $J$ with
+exactly one corner on $H\setminus\{a,b\}$, and $E_R$ the number of end
+triples whose fourth corner lies in $R$. A square inscribed in a curve is
+\emph{cyclic} if its corners are met along the curve in their order round the
+square; an upper index ${}^{\rm c}$ or ${}^{\rm n}$ restricts a count to
+cyclic or to non-cyclic squares. A triple is of \emph{cyclic type} if $q$
+lies between $p$ and $r$ along $F$; $E_R^{\rm c}$, $E_R^{\rm n}$ count the end
+triples of cyclic and of non-cyclic type.
+
+\begin{theorem}[Transfer law]\label{tr:B}
+Let $K$ be a simple polygon, $[a,b]$ one of its sides, $F$ the rest of $K$, and
+$H$ a polygonal pocket. Assume \textup{(T1)}, \textup{(T2)} for $F$ and
+\textup{(T3)} for $C$. Then
+\[
+N_H\equiv N_{\rm door}+E_R\pmod2,
+\]
+and separately $N_H^{\rm c}\equiv N_{\rm door}^{\rm c}+E_R^{\rm c}$ and
+$N_H^{\rm n}\equiv N_{\rm door}^{\rm n}+E_R^{\rm n}\pmod2$.
+\end{theorem}
+
+\begin{proof}
+Add to each component of $\mathcal T$ the limit points of its collapse ends,
+where $c=v$ is an inner vertex of $F$. Then each component is a compact arc
+or a circle (Lemma~\ref{tr:structure}), and $c$ is piecewise linear on it.
+The points where $c$ is on $C$ are isolated, and at each of them $c$ crosses
+$C$ (T3); an end triple has its fourth corner off $C$ (T3), and an inner
+vertex $v$ of $F$ is off $C$, since $v\notin H$ and, $K$ being simple,
+$v\notin[a,b]$. Along an arc the parity of the winding number of $C$ about
+$c$ changes exactly at the crossings, so the number of crossings is congruent
+modulo $2$ to the number of ends of the arc that lie in $R$; along a circle it
+is even. Summing over the components, the number of crossings is congruent to
+the number of end triples with $c\in R$ plus the number of collapse ends in
+$R$. The collapse ends at $v$ all have $c\to v$ and are even in number
+(Lemma~\ref{tr:mirror}), so they contribute an even number, whatever the
+index of $v$. A crossing is on the open door or on $H\setminus\{a,b\}$, by
+(T3); it is a square of $K$ with exactly one corner in the open door, or a
+square of $J$ with exactly one corner on the pocket, one triple per square
+(Section~\ref{tr:static}). A point of the door that lies on $H$ and is passed
+by $c$ is a crossing with both and gives a square of $K$ and one of $J$. This
+proves the first congruence.
+
+Along a component of $\mathcal T$ the three points stay distinct, so their
+order along $F$ is constant, and every component is of cyclic type or not.
+A triple whose fourth corner $c$ lies off $F$ on a closed curve that runs
+along $F$ and then through $c$ is a cyclic square of that curve exactly when
+$c$ has $p$ and $r$ as its neighbours along the curve, that is, when $q$ lies
+between $p$ and $r$ along $F$. Collapse ends at $v$ of cyclic type are paired
+with collapse ends of cyclic type, the map of Lemma~\ref{tr:mirror} keeping
+the middle point in the middle. So the count above can be made over the
+components of each type separately.
+\end{proof}
+
+The first congruence is Theorem~B of the working note recorded in
+\cite{rRoutes}, where it
+is proved under the further hypothesis
+\begin{itemize}
+\item[(A)] $F\setminus\{a,b\}$ lies outside $R$,
+\end{itemize}
+which is used there to exclude collapse ends in $R$. By
+Lemma~\ref{tr:mirror} the congruence does not need (A). It is no finer than
+stated: the congruences by type fail, in exact cases, for the two senses of
+the cyclic type separately (counterclockwise squares and clockwise ones; see
+the computations at the end of this section). Hypothesis (A) does give a description of how
+the square of a door is continued.
+
+\begin{proposition}[Excursions]\label{tr:exc}
+In Theorem~\ref{tr:B} let the door be clean and assume \textup{(A)}. For a
+square $Q$ of $K$ with exactly one corner in the open door, its
+\emph{excursion} is the part of its component of $\mathcal T$ that starts at
+$Q$ on the side where $c$ enters $R$ and runs until $c$ meets $C$ again or
+the component ends. Every excursion ends in exactly one of three ways:
+\begin{enumerate}
+\item on $H\setminus\{a,b\}$: a square of $J$ with one corner on the pocket;
+\item on the open door: another such square $Q'$ of $K$, whose excursion is
+the same path reversed;
+\item at an end triple with $c\in R$; its side is at most $\varepsilon_R$.
+\end{enumerate}
+No excursion ends in a collapse.
+\end{proposition}
+
+\begin{proof}
+As the door is clean, $R$ is the interior of the Jordan curve $C$ and lies on
+one side of the door near $c(Q)$. Inside $R$ the excursion cannot reach a
+collapse: by (A) an inner vertex of $F$ has a neighbourhood outside $R$. So it
+meets $C$ again or ends at an end triple in $R$. At an end triple with, say,
+$p=a$ (or $q=a$, or $r=a$), $|c-a|$ is a side or the diagonal of the square,
+so the side is at most $|c-a|\le\varepsilon_R$; the same at $b$.
+\end{proof}
+
+In case (3) the square is lost; exact examples of all three cases, and of
+excursions along which the side becomes small, are in \cite{rRoutes}.
+
+\paragraph{One curve.} For a simple polygon $X$, an arc $F$ of $X$ made of sides
+of $X$ with ends $a$, $b$, let $n_1(X;F)$ be the number of squares inscribed
+in $X$ with exactly three corners on $F$, and $e_X(F)$ the number of end
+triples of $F$ whose fourth corner is inside $X$.
+
+\begin{theorem}[One-curve form]\label{tr:Bone}
+Let $X$ be a simple polygon and $F$ an arc of $X$ made of sides of $X$, with
+ends $a$, $b$. Assume \textup{(T1)}, \textup{(T2)} for $F$ and \textup{(T3)} for $X$.
+Then
+\[
+n_1(X;F)\equiv e_X(F)\pmod 2,
+\]
+and the same holds for the squares and the end triples of cyclic type alone,
+and of non-cyclic type alone.
+\end{theorem}
+
+\begin{proof}
+Cut each collapse end at a small parameter. Then $c$ is a piecewise linear
+map of finitely many compact arcs and circles, crossing $X$ at isolated
+points (T3), so the number of crossings with $X$ is congruent to the number of
+ends strictly inside $X$. The ends are the end triples and the cut collapse
+ends. At a collapse end $c=v+\lambda w$, with $w$ not along either side of $F$
+at $v$ (otherwise $c$ would run along a side of $X$, against (T3)); the
+paired end has direction $\sigma w$ (Lemma~\ref{tr:mirror}), and $\sigma$ maps
+the interior angle of $X$ at $v$ to itself. So the two ends of a pair are
+both inside $X$ or both outside, and the cut collapse ends contribute an even
+number. A crossing with $X\setminus F$ is a square counted by $n_1(X;F)$, one
+triple per square. A crossing with $F$ is a square with four corners on $F$;
+it gives four triples, one for each choice of the corner $c$, hence four
+crossings.
+
+By type: the components are of one type each, as in the proof of
+Theorem~\ref{tr:B}, and so are mirror pairs. For a square with its four
+corners on $F$, at positions $1<2<3<4$ along $F$, the four triples are: for
+the order $(1,2,3,4)$ of the corners round the square (a cyclic square), two
+of cyclic type and two not; for $(1,2,4,3)$ (diagonals nested along $F$), two
+and two; for $(1,3,2,4)$ (diagonals disjoint along $F$), none and four; and
+the same for the mirror orders. So each type receives an even number of
+crossings from squares on $F$.
+\end{proof}
+
+Theorem~\ref{tr:B} is the sum of Theorem~\ref{tr:Bone} for $X=K$ and $X=J$
+when (T3) holds for $K$ and $J$: modulo $2$, as $1$-chains, $J+K=C$, so for a
+point off $K\cup J$ the winding number of $C$ is that of $J$ plus that of $K$,
+and $E_R\equiv e_K(F)+e_J(F)$; and $n_1(K;F)=N_{\rm door}$, $n_1(J;F)=N_H$.
+
+\begin{remark}[Condition (T3) for the polygon]\label{tr:Z3}
+For $X=K$ the working notes behind Theorem~\ref{tr:Bone} give the
+following argument that the condition (Z3) of
+\cite[Definition~\extK{el:gp}]{pK} for $K$ implies (T3) for $K$. Every crossing of
+$c$ with $K$, and every triple with a point at a vertex whose fourth corner is
+on $K$, is an inscribed square of $K$; by (Z3) its corners are in open sides,
+which gives the first two parts of (T3). The third part is read off the
+$4\times4$ system of the four sides: (Z3) makes it invertible; it is the
+$2\times3$ system of the three sides of the triple together with ``$c$ is on
+the line of the fourth side''; and it is singular exactly when the $2\times3$
+system has rank below $2$ or the velocity of $c$ along its kernel is zero or
+parallel to the fourth side. The identification of the matrix of (Z3), which
+is written in \cite{pB} with the distance map $\tilde F$, with this linear
+system is asserted in that argument without proof; we do not use the remark, and state
+(T3) as a hypothesis wherever it is needed.
+\end{remark}
+
+\subsection{A curve without squares on an arc}\label{tr:freesec}
+
+Let $J$ be a Jordan curve and $F$ a closed sub-arc of $J$ with ends $a$, $b$
+such that $F$ is a polygonal arc and the open segment $(a,b)$ does not meet
+$F$. Let $H$ be the other arc of $J$, and $K=F\cup[a,b]$, a simple polygon
+with the door $[a,b]$. Here $H$ is an arbitrary arc. Write $N_{\rm door}$,
+$E_R$ as before, and $e_K=e_K(F)$, $e_J=e_J(F)$ for the numbers of end triples
+whose fourth corner is inside $K$, inside $J$.
+
+\begin{theorem}[No square on the fixed part]\label{tr:free}
+In this situation assume that $J$ has no inscribed square with three or more
+corners on $F$; that $F$ satisfies \textup{(T1)}, \textup{(T2)}; and that
+\textup{(T3)} holds at the door: no triple with a point at a vertex of $F$
+\textup{(}$a$ and $b$ included\textup{)} has its fourth corner on $[a,b]$, and on a
+segment of solutions on which the fourth corner meets the door it is not
+constant and does not move parallel to the door. Then
+\[
+N_{\rm door}\equiv e_K,\qquad e_J\equiv0,\qquad\text{hence}\qquad
+N_{\rm door}\equiv E_R\pmod2,
+\]
+and each of these holds for the cyclic and the non-cyclic type separately. No
+regularity and no general position is asked of $H$.
+\end{theorem}
+
+\begin{proof}
+A triple of $F$ whose fourth corner is on $J$ would be a square of $J$ with
+at least three corners on $F$ ($c$ differs from $p$, $q$, $r$). So $c$ maps
+$\mathcal T$ into the complement of $J$; in particular $c$ never meets $F$.
+
+First, $K$. Condition (T3) for $K$ asks nothing on $F$, which $c$ does not
+meet, and the vertices of $K$ lie on $F$; so (T3) for $K$ is the condition
+assumed at the door, and Theorem~\ref{tr:Bone} for $X=K$ gives
+$N_{\rm door}\equiv e_K$, by type.
+
+Second, $J$. Each component of $\mathcal T$ is mapped by $c$ into the
+complement of $J$, so the two ends of a component that is an arc are both
+inside $J$ or both outside. The ends are end triples and collapse ends. Near
+an inner vertex $v$ of $F$ the curve $J$ consists of the two sides of $F$ at
+$v$, $H$ being at positive distance from $v$; so the two ends of a mirror pair
+(Lemma~\ref{tr:mirror}) are on the same side of $J$, and the collapse ends
+inside $J$ are even in number. Hence $e_J$ is even, by type as well. No
+transversality is used here: there are no crossings.
+
+Third, the winding number of $C$ about a point off $K\cup J$ is the sum
+modulo $2$ of those of $J$ and $K$: $J$ is the concatenation of $F$ and $H$,
+$K$ that of $F$ and the door, and $C$ that of $H$ and the door. The fourth
+corners of the end triples are off $J$ (first paragraph) and off $K$ (they
+miss $F$, and the door by hypothesis). So $E_R\equiv e_K+e_J$, by type.
+\end{proof}
+
+For a curve whose fixed part is not polygonal the theorem applies to
+inscribed polygons, under a general position hypothesis that we cannot
+prove.
+
+\begin{proposition}[Fixed part of class $C^1$]\label{tr:C1}
+Let $J$ be a Jordan curve without inscribed square and $F$ a closed sub-arc
+with ends $a$, $b$ that is $C^1$ with non-vanishing derivative up to its ends,
+such that the open segment $(a,b)$ does not meet $F$; let $H$ be the other
+arc, and assume that $J$ is $C^1$ in a neighbourhood of $a$ and of $b$. Let
+$F_n$ be polygonal arcs inscribed in $F$ \textup{(}vertices on $F$ in order, the
+first $b$, the last $a$\textup{)} with mesh tending to $0$, $K_n=F_n\cup[a,b]$
+and $J_n=F_n\cup H$. Then there is $n_*$ such that for $n\ge n_*$:
+\begin{enumerate}
+\item every triple of $F_n$ has diameter at least $\varepsilon$, where
+$\varepsilon>0$ does not depend on $n$;
+\item $K_n$ and $J_n$ are Jordan curves; $K_n$ has no inscribed square with
+four corners on $F_n$; $J_n$ has no inscribed square with three or more
+corners on $F_n$;
+\item for every $n\ge n_*$ for which $F_n$ satisfies \textup{(T1)},
+\textup{(T2)} and \textup{(T3)} at the door, the conclusions of
+Theorem~\ref{tr:free} hold for $J_n$, $F_n$, by type.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $F$ is an injective $C^1$ arc with non-vanishing derivative on a compact
+interval, so there are $m>0$ and $l_0>0$ such that points of $F$ at distance
+$d$ are within $d/m$ of each other along $F$, and on sub-arcs of length at
+most $l_0$ the tangents are within $\pi/8$ of each other. Two points of $F_n$
+at distance $d$ lie on sides whose vertices are within the mesh of them, so
+the piece of $F_n$ between these vertices is inscribed in a sub-arc of $F$ of
+length at most $(d+4\,\mathrm{mesh})/m$, which is below $l_0$ for small $d$ and
+large $n$. All sides of that piece are chords of that sub-arc and so lie
+within $\pi/8$ of one direction; every chord of the piece is a positive
+combination of its sides and lies within $\pi/8$ of the same direction. If
+a triple had small diameter, its three points would lie on one such piece;
+but $p-q$ and $r-q$ are perpendicular chords. So the diameter of a triple is
+bounded below, uniformly in $n$.
+
+(2) $K_n$ is simple for large $n$, since $F$ does not meet the open chord and
+so lies on one side of the line of the chord near $a$ and near $b$. As $J$ is
+$C^1$ near $a$ and $b$, the sides of $F_n$ at $a$ and $b$ meet $H$ only in $a$
+and $b$ for large $n$, and $J_n$ is a Jordan curve. A sequence of squares with
+three corners on $F_n$ and the fourth on $F_n$ or on $H$ has side bounded
+below by (1); a subsequence converges to four distinct points of $J$ that form
+a square, which $J$ does not have.
+
+(3) Theorem~\ref{tr:free} for $(J_n,F_n)$.
+\end{proof}
+
+Without the hypothesis that $J$ is $C^1$ near $a$ and $b$, (2) can fail: for
+$F$ the parabola $y=x^2$ from $a=0$ and $H$ leaving $a$ along $y=2x^2$ into
+$x>0$, the chord from $a$ to $(h,h^2)$ meets $H$ at $x=h/2$, for every $h$. In
+that case one may instead read ``inside $J_n$'' as ``of odd winding number
+about $J_n$'': the proof of Theorem~\ref{tr:free} on the side of $J$ uses only
+that $c(\mathcal T)$ misses $J_n$, that near an inner vertex of $F_n$ the curve
+$J_n$ consists of two sides of $F_n$, and additivity of the winding number.
+That inscribed polygons with fixed ends can be chosen to satisfy (T1), (T2)
+and (T3) at the door is \emph{not proved}: the genericity theorem
+\cite[Theorem~\extK{el:generic}]{pK} moves all vertices freely in the plane,
+and (T1), (T2) have no genericity theorem at all. If it fails for an arc $F$,
+Proposition~\ref{tr:C1} says nothing about that arc. For a fixed part that is
+only rectifiable, small triples and small squares on $F_n$ can occur near
+every point where $F$ is not $C^1$, and the law for the approximants carries
+two unknown terms.
+
+\subsection{With the odd count}\label{tr:arcsec}
+
+For a simple polygon $K$ with a side $[a,b]$ and $F$ the rest, let $n_0$ be
+the number of squares inscribed in $K$ with all four corners on $F$, and
+$n_{\rm s}$, $n_{\rm d}$ the numbers of squares with two corners in the open
+door, adjacent in the square (a side on the chord) or opposite (a diagonal on
+the chord); three corners in the door are impossible. $N_{\rm door}$ and
+$e_K=e_K(F)$ are as before.
+
+\begin{theorem}[Arc identity]\label{tr:arc}
+Let $K$ be a simple polygon with $n\ge5$ vertices satisfying \textup{(Z3)},
+$[a,b]$ one of its sides and $F$ the rest. Assume \textup{(T1)},
+\textup{(T2)} for $F$ and \textup{(T3)} for $K$. Then
+\[
+n_0^{\rm c}+n_{\rm s}^{\rm c}+e_K^{\rm c}\equiv1\pmod2 .
+\]
+\end{theorem}
+
+\begin{proof}
+A square with a diagonal on the chord is not cyclic: its two corners in the
+door are neighbours along $K$ and opposite in the square. So the cyclic
+squares of $K$ number $n_0^{\rm c}+N_{\rm door}^{\rm c}+n_{\rm s}^{\rm c}$,
+which is odd by \cite[Theorem~\extK{el:odd}]{pK}, and
+$N_{\rm door}^{\rm c}\equiv e_K^{\rm c}$ by Theorem~\ref{tr:Bone} for $X=K$ and
+the cyclic type.
+\end{proof}
+
+No second curve occurs: the identity gives the parity of the number of
+cyclic squares inscribed in an open polygonal arc in terms of its chord.
+
+\begin{remark}[All orders: not proved]\label{tr:allorders}
+After the proof of \cite[Theorem~\extK{el:odd}]{pK} it is remarked that the same
+proof shows the non-cyclic squares to be even in number; that remark is not
+proved there separately and is not used there. Given it, the same argument
+with Theorem~\ref{tr:Bone} for the non-cyclic type would give
+$n_0^{\rm n}+n_{\rm s}^{\rm n}+n_{\rm d}+e_K^{\rm n}\equiv0$, and so
+\[
+n_0+n_{\rm s}+n_{\rm d}+e_K\equiv1\pmod2 .
+\]
+This identity for all orders is \emph{not proved}; it holds in every exact
+case computed (below). Every statement of this paper that follows uses the
+cyclic form only.
+\end{remark}
+
+\begin{corollary}[Necessary conditions at a chord]\label{tr:nec}
+In the situation of Theorem~\ref{tr:free}, assume also that $K$ has at least
+five vertices \textup{(}declaring further points of its sides to be vertices if
+necessary\textup{)} and satisfies \textup{(Z3)}. Then
+\[
+n_{\rm s}^{\rm c}+e_K^{\rm c}\equiv1,\qquad
+N_{\rm door}\equiv e_K,\qquad e_J\equiv0,\qquad
+n_{\rm s}^{\rm c}+E_R^{\rm c}\equiv1\pmod2 .
+\]
+In particular $K$ has an odd number of cyclic squares with one or two corners
+in the open door.
+\end{corollary}
+
+\begin{proof}
+A square of $K$ with four corners on $F$ is a square of $J$, so $n_0=0$.
+Theorem~\ref{tr:arc} gives the first congruence, Theorem~\ref{tr:free} the
+second and third, and the fourth follows from
+$N_{\rm door}^{\rm c}\equiv E_R^{\rm c}\equiv e_K^{\rm c}$. The cyclic squares of
+$K$ are odd in number and none has four corners on $F$.
+\end{proof}
+
+\subsection{A local bit at every chord, and what the parities do not give}\label{tr:negsec}
+
+\paragraph{The bit is local.} Put the chord on the real axis from $0$ to $l$.
+A square with a side on the chord has corners $(u,0)$, $(u+s,0)$,
+$(u+s,\pm s)$, $(u,\pm s)$ with $0<u<u+s<l$; so $n_{\rm s}$ is the number of
+points $z$ of $F$ with $0<|\operatorname{Im}z|<l$,
+$0<\operatorname{Re}z<l-|\operatorname{Im}z|$ and $z+|\operatorname{Im}z|$ on $F$.
+A square with a diagonal on the chord has corners $(u,0)$, $(u+d,0)$,
+$(u+d/2,\pm d/2)$; so $n_{\rm d}$ is the number of points $z$ of $F$ with
+$\operatorname{Im}z>0$ in the open square that has the chord as a diagonal
+whose mirror image in the line of the chord is on $F$. Both are read off the
+part of $F$ in the box $|\operatorname{Im}z|<l$ over the chord; whether a
+square with a side on the chord is cyclic depends on the order of its two
+other corners along $F$. The number $E_R$ is local at the scale
+$\varepsilon_R$:
+
+\begin{proposition}[$E_R$ is local]\label{tr:local}
+An end triple with $c\in R$ has side at most $\varepsilon_R$, and its points
+lie within $2\varepsilon_R$ of the end of the door at which it has a point.
+If the sides $e_a$, $e_b$ of $F$ at $a$ and $b$ are longer than
+$3\varepsilon_R$ and no other part of $F$ comes within $2\varepsilon_R$ of $a$
+or of $b$, then the end triples with a point at $a$ and $c\in R$ have their two
+other points on $e_a\cup e_b$, not both on $e_a$; they are at most eight, and
+likewise at $b$. So $E_R$ is determined by the two sides of $F$ at the ends of
+the door and by the region $R$.
+\end{proposition}
+
+\begin{proof}
+If $p=a$ (or $q=a$, or $r=a$), then $|c-a|$ is a side or the diagonal of the
+square, so the side is at most $|c-a|\le\varepsilon_R$, and all corners are
+within $\sqrt2\,\varepsilon_R$ of $a$. Under the hypothesis, the points of $F$
+within $2\varepsilon_R$ of $a$ lie on $e_a\cup e_b$; two further points on
+$e_a$ would be collinear with $a$. The list, with $h$ the distance from $a$ to
+the line of $e_b$: two squares with a side on that line and a corner at $a$,
+and one with a diagonal on it; one square with a side $az$ on $e_a$ and a
+corner of $e_b$ on the perpendicular to $e_a$ at $a$; and, for each of the two
+rays from $a$ at $45^\circ$ to $e_a$ that meets $e_b$, at a point $w$, the square
+with the diagonal $az$ on $e_a$ and the corner $w$, and the square with a side
+$az'$ on $e_a$ and $w$ over $z'$. Each has an explicit fourth corner.
+\end{proof}
+
+So for a curve without inscribed squares whose fixed part is polygonal near
+the cut points, the quantity
+\[
+\lambda(a,b)=n_{\rm s}^{\rm c}+E_R^{\rm c}\pmod2
+\]
+is computed from the part of the curve in the box over the chord, the two
+sides at its ends and the region $R$, and by Corollary~\ref{tr:nec} it equals
+$1$ at every chord to which Theorem~\ref{tr:free} and (Z3) apply. This is a
+checkable necessary condition of one bit on a candidate curve. Its
+contrapositive is an existence criterion:
+
+\begin{corollary}[Existence from one bit]\label{tr:exist}
+Let $F$ be a polygonal arc with ends $a$, $b$ whose open chord $(a,b)$ does
+not meet $F$, satisfying \textup{(T1)}, \textup{(T2)}, and let
+$K=F\cup[a,b]$ have at least five vertices and satisfy \textup{(Z3)} and
+\textup{(T3)}. If
+\[
+n_0^{\rm c}+n_{\rm s}^{\rm c}+E_R^{\rm c}\ \text{is even},
+\]
+then for every arc $H$ from $a$ to $b$ that meets $F$ only in $a$, $b$ and
+gives this value of $E_R^{\rm c}$, the curve $F\cup H$ has an inscribed square
+with at least three corners on $F$.
+\end{corollary}
+
+\begin{proof}
+Otherwise $n_0=0$, and Theorem~\ref{tr:free} gives
+$N_{\rm door}^{\rm c}\equiv E_R^{\rm c}$, while
+\cite[Theorem~\extK{el:odd}]{pK} gives that
+$n_0^{\rm c}+N_{\rm door}^{\rm c}+n_{\rm s}^{\rm c}$ is odd.
+\end{proof}
+
+This criterion is not new in kind: it is Theorem~\ref{tr:A} and the parity of
+the door squares of Theorem~\ref{tr:B} put together, with that parity now
+computable. It does not touch a curve without squares: $\lambda=1$ is what
+such a curve looks like at every chord. A circular segment shows the value
+$1$ (no triple, one square with a side on the chord), and along a family of
+chords the value cannot change without a square of the curve with three
+corners on the fixed part appearing (Remark~\ref{tr:moving}).
+
+\paragraph{The parities exclude no class of bad points.} The congruences of
+Theorem~\ref{tr:free} and Corollary~\ref{tr:nec} are the conditions that a
+curve without inscribed squares imposes at a chord. They cannot be played
+against each other. Every one of them follows from Theorems~\ref{tr:Bone}
+and~\ref{tr:arc}, which hold for every polygonal arc closed by a chord and
+every second arc, together with $n_0=0$ and the absence of squares of $J$
+with three corners on $F$; and the latter are realised by polygons. We record
+this as a computation, not as a theorem. In the run of the second program
+named below on $30$ random octagons, $344$ of the $986$ decided cases (a
+polygon $K$, a side as door, a polygonal pocket $H$) have no square of $J$
+with three or more corners on $F$ (the number $344$ was read off that run; the
+saved output prints the $986$ decided cases and not this sub-count); all relations of
+Corollary~\ref{tr:nec} hold in them, and in every one of the $344$ the number
+of cyclic squares of $J$ with two or more corners on $H$ is odd, as
+\cite[Theorem~\extK{el:odd}]{pK} demands. So the parities, together with ``no
+square with three corners on the fixed part'', are satisfiable, and what they
+leave over is that the odd square has two or more corners on the removed arc.
+For a curve without squares and polygonal approximations of its removed arc
+around a bad set, this says that the approximants have an odd number of
+cyclic squares with two or more corners on the removed arc, all shrinking
+into the bad set: the odd count and the known localisation of hung squares,
+nothing more. The content of the parities for such a curve is that the curve
+of fourth corners of the fixed part misses the curve, read modulo $2$, and
+the odd count of the plugged polygon; a contradiction would need an
+independent evaluation of one of $e_K$, $e_J$, $n_{\rm s}$, $n_{\rm d}$,
+$N_{\rm door}$, and the parities provide none.
+
+\begin{remark}[Moving the chord]\label{tr:moving}
+Let the ends $a$, $b$ move continuously along a curve without inscribed
+squares, with a polygonal fixed part in general position at all but isolated
+positions. The relations of Theorem~\ref{tr:free} and Corollary~\ref{tr:nec}
+hold at every position in general position, so every change of a count is
+matched by changes of the others. The events at which the counts change
+include the following; we do not claim that the list is complete.
+\begin{enumerate}
+\item \emph{A corner at an end.} A square with a corner at $a$ (or $b$), two
+corners on $F$ away from the end and the fourth in the open door. On one side
+of the event the square has two corners in the open door, on the other one:
+$N_{\rm door}$, $n_{\rm s}+n_{\rm d}$ and $e_K$ change by one, and
+$N_{\rm door}+n_{\rm s}+n_{\rm d}$ does not.
+\item \emph{Corners at both ends.} A triple with points at $a$ and $b$; the
+counts $e_K$, $e_J$ change by $0$ or $2$.
+\item \emph{Tangencies and folds.} The curve of fourth corners touches the
+door, two end triples merge, or two squares with two corners in the door
+merge: a count changes by $2$.
+\item \emph{An end passes a vertex of angle below $90^\circ$.} At an inner
+vertex $v$ of $F$ of angle below $90^\circ$ there are two or six collapse
+families (Lemma~\ref{tr:mirror}). When $a$ moves past $v$ onto the next side,
+these families are cut off at $a$ and become end triples of size comparable
+to $|a-v|$, and the polygon $K$ can gain squares of that size at $v$. At the
+passage they have size $0$, so no square with a corner at $a$ occurs, and
+$N_{\rm door}$, $n_{\rm s}+n_{\rm d}$ and $e_K$ can each change by one.
+\end{enumerate}
+An exact instance of event~(4): $F$ runs from $b=(-300,60)$ to $(300,0)$ to
+$v=(0,0)$ and then towards $(300,100)$, so that the angle at $v$ is
+$\arctan(1/3)$. With $a$ on the side from $(300,0)$ to $v$, at $3/1000$
+before $v$: $n_0=0$, $N_{\rm door}=1$, $n_{\rm s}=n_{\rm d}=0$, $e_K=1$. With $a$
+on the side from $v$ towards $(300,100)$, at $3/1000$ after $v$: $n_0=0$,
+$N_{\rm door}=2$ (one of side less than $1/10$), $n_{\rm s}=1$, $n_{\rm d}=0$,
+$e_K=4$. In both positions all relations hold. For a fixed part that is $C^1$
+near the cut points this event does not occur, the angles of inscribed
+polygons there being near $180^\circ$. No event forces a corner of a square
+onto the curve: a square with a corner at an end of the chord has its fourth
+corner in the open chord, within the length of the chord of the curve.
+\end{remark}
+
+\paragraph{The computations.} All counts below are exact, in rational
+arithmetic. (1) The program \file{transfer} (\file{results/transfer/},
+validated on $15$ cases with answers known by hand, printed first) builds
+$\mathcal T$, checks (T1) to (T3), and compares $N_{\rm door}$ and $N_H$, with
+the lists of the sides, against an independent enumeration of the inscribed
+squares of $K$ and $J$. On the $68$ doors of $64$ cores (in the sense of the core-lemma entry of
+\cite{rRoutes}: $64$ of the $115$ residual polygons of the census whose core
+has a large cyclic square with a corner on a chord; the doors are the chords
+of these cores that are not on the polygon, each with the part of the polygon
+behind it as pocket) and on hand-made examples it reports no violation of general
+position, the lists agree, and the law of Theorem~\ref{tr:B} holds (totals
+over the $68$ doors: $N_{\rm door}=130$, $N_H=728$, $E_R=56$). On the
+rectangular room of the source note, which is not in general position
+(sliding families), the program reports the case as undecided, and the law
+fails there, as it may. (2) The programs \file{chordparity} and
+\file{ref_chordparity}, written independently of each other and kept with the
+working notes (directory \file{drafts/scratch/}; not part of this
+collection), test the statements of this section. The first, validated on
+$12$ cases, counts the squares of $K$ and $J$ with the enumeration of
+the project's library and the end triples directly; on $6475$ decided cases (random
+star-shaped polygons with integer vertices and $6$ to $14$ vertices, every
+chord between two vertices that leaves $K$ simple, both choices of the fixed
+part; $483$ of them with (A) false) Theorems~\ref{tr:B} and~\ref{tr:Bone} by
+type, Theorem~\ref{tr:arc} and the identity of Remark~\ref{tr:allorders} hold
+in all; on $138$ cases its counts agree with those of \file{transfer}. The
+second, validated on $14$ cases and sharing no code with the first, finds the
+squares itself as crossings of the curve of fourth corners, checks (T1), (T2)
+and transversality at every crossing, and decides a case only when they hold;
+on $4258$ decided cases (random simple polygons that are not star-shaped in
+general, with $6$ to $12$ vertices, and a polygonal double spiral) every
+statement above holds; a collapse end at a vertex of odd winding number about
+$C$, the case of Lemma~\ref{tr:mirror} not covered by (A), occurs in $229$ of
+them. The congruence of Theorem~\ref{tr:Bone} fails for the two senses of the
+cyclic type separately in $35$ of these cases, which is the sense in which
+the laws by type are no finer;
+the cause is that a non-cyclic square on $F$ with nested diagonals gives one
+triple of each sense. The second program also gives the exact instance of
+event~(4) above. On the $155$ cases with pockets of three or more vertices
+run by both programs, both decide $141$ and all their counts agree.

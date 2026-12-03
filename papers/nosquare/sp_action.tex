@@ -1,0 +1,326 @@
+\section{Actions of shrinking squares}\label{sp:action}
+
+\emph{Recalled notation.} Let $\Gamma:I\to\mathbb C$ be a $C^1$ embedding of an
+interval and $P_k=\Gamma(t_k)$, $k=0,\dots,3$, the corners of a parallelogram
+in cyclic order. With $S(o;a\to b)=\frac12\int_a^b[\Gamma-o,\Gamma']\,dt$, the
+signed area swept about a point $o$, the \emph{local action} is
+$U=S(o;t_0\to t_1)+S(o;t_2\to t_3)$. By
+\cite[the lemma on the local action]{pF}: (1) $U$ does not depend on $o$;
+(2) with $F(t)=S(o;t_*\to t)$ for any fixed $o,t_*$,
+$U=[F(t_1)+F(t_3)]-[F(t_0)+F(t_2)]$; (3) the cyclic relabellings starting at
+$P_1$ or at $P_3$ give $-U$, the one starting at $P_2$ gives $U$, and
+reversing the cyclic order does not change these values. So a square on an
+arc has exactly two local actions, $U$ and $-U$, and on a polar arc
+$r^2=g(\theta)$, with $o$ the pole, $S(o;a\to b)=\frac12\int_a^bg$. We call
+these facts (1)--(3) of the local action. \emph{Theorem~A} is
+\cite[the theorem on the spiral $r=\theta^{-1/2}$]{pF}: on
+$Z(u)=u^{-1/2}e^{iu}$, for every integer $j\ge1$, there are
+$\psi_3<u_2<u_0<\psi_1$ with $6\pi j^2\le\frac{u_0+u_2}2\le12\pi j^2$ such
+that $Z(u_0),Z(\psi_1),Z(u_2),Z(\psi_3)$ are, in this order, the corners of a
+square; in its proof $\psi_1=m+\pi+2\pi j+\omega_1$ and
+$\psi_3=m-2\pi j-\omega_3$ with $m=\frac{u_0+u_2}2$ and angles
+$\omega_1,\omega_3>0$ given by \cite[the lemma ``form~I'']{pF}, and the
+square is found in a rectangle $Q_j$ of the variables
+$(m,\eta)$, $\eta=u_0-u_2-\pi$.
+
+\begin{remark}[Greene and Lobb's action]\label{sp:GL}
+In \cite[Section~3]{gl-floer} Greene and Lobb attach an action to a
+non-degenerate inscribed rectangle $Q$ of a real analytic Jordan curve
+$\gamma$; in \cite{gl-graphs} the construction is extended to smooth Jordan
+curves. For an inscribed $\theta$-rectangle the action is
+$\theta\,\mathrm{Rad}(Q)^2$, where $\mathrm{Rad}(Q)$ is half the diagonal,
+minus the symplectic area of a preferred capping of the trajectory of the
+rectangle (the path in $\mathbb C^2$ that rotates one diagonal onto the
+other). In the proof of their No shrinkout lemma
+\cite[Lemma~5.1]{gl-floer} this capping term is computed modulo the area $A$
+enclosed by $\gamma$ from a path in $\gamma\times\gamma$ joining the ends of
+the trajectory, as the sum of the areas bounded by the two projected loops.
+That expression makes sense for every piecewise $C^1$ Jordan curve, and it is
+what we compare with. For a
+square ($\theta=\pi/2$) with corners $P_k=c+i^kh$ the two projected loops are
+the quarter circle about $c$ from $P_0$ to $P_1$ followed by the arc of
+$\gamma$ from $P_1$ back to $P_0$, and the quarter circle from $P_2$ to $P_3$
+followed by the arc back to $P_2$. Their signed areas, computed about $c$, are
+$\frac\pi4|h|^2-S(c;t_0\to t_1)$ and $\frac\pi4|h|^2-S(c;t_2\to t_3)$; so
+the capping term is $\frac\pi2|h|^2-U$ and the expression is $U$ modulo $A$.
+We did not trace the orientation conventions of \cite{gl-floer} beyond this
+computation. It agrees with their description in the case they work out, a
+rectangle whose corners are joined in pairs by short arcs of $\gamma$
+\cite[Figures~6 to~9]{gl-floer}: there the action is the positive area of
+the two regions bounded by two half-diagonals and an arc of $\gamma$, which
+for a counter-clockwise labelled square is $S(c;t_0\to t_1)+S(c;t_2\to
+t_3)=U$; for a square inscribed in the circle of radius $1$ both give
+$\pi/2$. No proof below uses this remark; the statements are about $U$.
+\end{remark}
+
+\subsection{Monotone spirals}
+
+In this subsection $g$ is positive, continuous and strictly decreasing on
+$[\theta_0,\infty)$ with $g\to0$, and $Z=\sqrt g\,e^{iu}$. A sequence of squares
+with corners $Z(t_k^{(n)})$ \emph{shrinks to the centre} if
+$\min_kt_k^{(n)}\to\infty$. Then $U=\frac12\big(\int_{t_0}^{t_1}g+\int_{t_2}^{t_3}g\big)$.
+
+\begin{proposition}\label{sp:U2}
+Let $t_{\min}=\min_kt_k$.
+\begin{enumerate}
+\item If $\int_{\theta_0}^\infty g<\infty$, then $|U|\le\int_{t_{\min}}^\infty g$; so
+on a Liouville regular monotone spiral the actions of squares shrinking to the
+centre tend to $0$.
+\item If $|t_k-t_l|\le T$ for all $k,l$, then $|U|\le T\,g(t_{\min})$; so on
+every monotone spiral, regular or not, squares that shrink to the centre and
+span a bounded number of turns have actions tending to $0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each of the two integrals is over a sub-interval of $[t_{\min},\infty)$, of
+length at most $T$ in (2), and $g\le g(t_{\min})$ there.
+\end{proof}
+
+\begin{proposition}\label{sp:U3}
+Let $g(u)=1/u$, $Z(u)=u^{-1/2}e^{iu}$. For a rectangle with corners
+$P_k=Z(t_k)$ in cyclic order,
+\[
+U=\tfrac12\log\frac{t_1t_3}{t_0t_2}=\tfrac12\log\frac{t_1+t_3}{t_0+t_2},
+\]
+and for a square $P_k=c+i^kh$ with shape $\sigma=c/h$,
+\[
+U=u(\sigma):=\log\frac{|\sigma^2-1|}{|\sigma^2+1|}.
+\]
+$u(\sigma)=0$ if and only if $|\Real\sigma|=|\Imag\sigma|$.
+\end{proposition}
+
+\begin{proof}
+The primitive of $\frac12g$ is $\frac12\log$. The diagonals of a rectangle
+have a common midpoint and equal length, so
+$|P_0|^2+|P_2|^2=|P_1|^2+|P_3|^2$, that is $1/t_0+1/t_2=1/t_1+1/t_3$, which
+says $t_1t_3/(t_0t_2)=(t_1+t_3)/(t_0+t_2)$. For a square,
+$1/t_k=|P_k|^2=|h|^2|\sigma+i^k|^2$, so
+$t_1t_3/(t_0t_2)=|\sigma+1|^2|\sigma-1|^2/(|\sigma+i|^2|\sigma-i|^2)
+=|\sigma^2-1|^2/|\sigma^2+1|^2$. Finally $|\sigma^2-1|=|\sigma^2+1|$ iff
+$\Real(\sigma^2)=0$.
+\end{proof}
+
+\begin{corollary}\label{sp:Uj}
+For the squares of Theorem~A, labelled $Z(u_0),Z(\psi_1),Z(u_2),Z(\psi_3)$,
+\[
+U_j=\tfrac12\log\Big(1+\frac{\pi+\tau_j}{2m_j}\Big),\qquad
+m_j=\frac{u_0+u_2}2\in[6\pi j^2,12\pi j^2],\quad \tau_j=\omega_1-\omega_3,
+\]
+with $0\le\tau_j\le0.113$, and $\tau_j\le0.0162$ for $j\ge2$. Hence $U_j>0$,
+$U_j\to0$ and $U_jm_j\to\pi/4$.
+\end{corollary}
+
+\begin{proof}
+$\psi_1+\psi_3=2m_j+\pi+\tau_j$ and $u_0+u_2=2m_j$; apply
+Proposition~\ref{sp:U3}. The bounds on $\tau_j$ and $m_j$ are those of the
+proof of Theorem~A, and $\tau_j\le\omega_1\le1.51\pi/(4u_2)\to0$ for
+$j\ge2$.
+\end{proof}
+
+So the actions of the squares of Theorem~A have the single limit $0$.
+On the logarithmic spiral $g=e^{-2\kappa u}$ the primitive of $\frac12 g$ is
+$-g/(4\kappa)$, and by fact (2) of the local action every rectangle with corners on
+the spiral has
+$U=(|P_0|^2+|P_2|^2-|P_1|^2-|P_3|^2)/(4\kappa)=0$, by the British flag identity.
+
+\subsection{Squares of prescribed approximate shape on power spirals}
+
+Fix $\alpha>0$, $\beta=1/(2\alpha)$, and $Z(t)=t^{-\alpha}e^{it}$, $t>0$. For
+$\sigma=x+iy\in\mathbb C\setminus\{1,i,-1,-i\}$ put $N_k(\sigma)=|\sigma+i^k|^2$,
+$a_k=1/N_k$ ($k=0,\dots,3$) and $\Pi=1+x^2+y^2$, so that $N_0=\Pi+2x$,
+$N_1=\Pi+2y$, $N_2=\Pi-2x$, $N_3=\Pi-2y$.
+
+\begin{lemma}\label{sp:param}
+Let $R>0$, $\phi$ real, and $b_k$ a determination of $\arg(\sigma+i^k)$. If
+\[
+(\mathrm E_k)\qquad (Ra_k(\sigma))^\beta-\phi-b_k\in2\pi\mathbb Z\qquad(k=0,1,2,3),
+\]
+then with $h=R^{-1/2}e^{i\phi}$ the four points $h(\sigma+i^k)$ are the points
+$Z(t_k)$, $t_k=(Ra_k(\sigma))^\beta$, and they are the corners, in
+counter-clockwise order, of the square with centre $h\sigma$ and half-diagonal
+$h$.
+\end{lemma}
+
+\begin{proof}
+$|h(\sigma+i^k)|=(Ra_k)^{-1/2}=t_k^{-\alpha}$ as $\alpha\beta=1/2$, and the
+argument is $\phi+b_k\equiv t_k$ modulo $2\pi$.
+\end{proof}
+
+We call $\sigma_0=x_0+iy_0$ \emph{generic} if $|x_0|\ne|y_0|$ and
+$|\sigma_0|\ne1$.
+
+\begin{theorem}\label{sp:S}
+Let $\sigma_0$ be generic. There are $C,R_*>0$, depending on $\alpha$ and
+$\sigma_0$, such that for every $R_0\ge R_*$ the system $(\mathrm E)$ has a
+solution $(R,\phi,\sigma)$ with $|R/R_0-1|\le CR_0^{-\beta}$ and
+$|\sigma-\sigma_0|\le CR_0^{-\beta}$. So the spiral $r=\theta^{-\alpha}$ has,
+for every large $R_0$, an inscribed square of side $\sqrt{2/R}$ whose shape
+is within $CR_0^{-\beta}$ of $\sigma_0$; its corners tend to the centre as
+$R_0\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Fix continuous determinations $b_k$ near $\sigma_0$ (possible since
+$\sigma_0+i^k\ne0$). Substitute $R=R_0(1+\nu R_0^{-\beta})$,
+$\sigma=\sigma_0+\zeta R_0^{-\beta}$, $y=(\nu,\phi,\zeta_1,\zeta_2)\in\mathbb R^4$,
+and let $G_k(y)$ be the left side of $(\mathrm E_k)$. The functions
+$\psi_k(\varepsilon,z)=[(1+\varepsilon)a_k(\sigma_0+z)]^\beta$ are smooth on a
+neighbourhood $V$ of $0$ on which the $a_k$ are positive and the $b_k$ are
+defined, and $(Ra_k(\sigma))^\beta=R_0^\beta\psi_k(\nu R_0^{-\beta},\zeta R_0^{-\beta})$.
+Taylor's formula of order two gives
+\[
+G(y)=v+Ly+E(y),\qquad v_k=R_0^\beta a_k(\sigma_0)^\beta-b_k(\sigma_0),
+\]
+where $L$ is the matrix with rows
+$\big(\beta a_k^\beta,\ -1,\ \beta a_k^{\beta-1}\partial_xa_k,\ \beta a_k^{\beta-1}\partial_ya_k\big)$
+at $\sigma_0$, and $E$ is continuous with $|E(y)|\le C_1(1+|y|^2)R_0^{-\beta}$
+whenever $(\nu R_0^{-\beta},\zeta R_0^{-\beta})\in V$ (the term
+$b_k(\sigma)-b_k(\sigma_0)$ is $O(|\zeta|R_0^{-\beta})$; $\phi$ enters
+linearly). By Lemma~\ref{sp:D}, $L$ is invertible; let $M_L=\|L^{-1}\|$ and
+$r=M_L(2\pi+1)$, which does not depend on $R_0$. Choose $R_*$ such that
+$(\nu R_*^{-\beta},\zeta R_*^{-\beta})\in V$ whenever $|y|\le r$, and
+$C_1(1+r^2)R_*^{-\beta}\le1$. For $R_0\ge R_*$ choose $p\in2\pi\mathbb Z^4$ with
+each coordinate of $p-v$ in $[-\pi,\pi]$, so $|p-v|\le2\pi$. The map
+$y\mapsto L^{-1}(p-v-E(y))$ is continuous and maps the closed ball of radius $r$
+into itself; by Brouwer's theorem it has a fixed point, which solves $G(y)=p$.
+Then $|\nu|,|\zeta|\le r$, which gives the bounds with $C=r$. Since $\sigma$ is
+near $\sigma_0$, $\sigma+i^k\ne0$, so the four corners are distinct, and so are
+their parameters.
+\end{proof}
+
+\begin{lemma}\label{sp:D}
+At $\sigma_0=x+iy$,
+\[
+\det L=8\beta^3(N_0N_1N_2N_3)^{-(\beta+1)}\big(\Phi(2x)-\Phi(2y)\big)(1-x^2-y^2),
+\qquad \Phi(s)=(\Pi+s)^{\beta+1}+(\Pi-s)^{\beta+1},
+\]
+and $\det L\ne0$ if and only if $\sigma_0$ is generic.
+\end{lemma}
+
+\begin{proof}
+$\partial a_k=-\partial N_k/N_k^2$, and half the gradient of $N_k$ is
+$(x+c_k,y+s_k)$, where $i^k=c_k+is_k$. Multiplying row $k$ of $L$ by
+$N_k^{\beta+1}$ gives $(\beta N_k,-N_k^{\beta+1},-2\beta(x+c_k),-2\beta(y+s_k))$;
+dividing the columns by $\beta,-1,-2\beta,-2\beta$ gives the matrix $\rho$ with
+rows $\rho_k=(N_k,N_k^{\beta+1},x+c_k,y+s_k)$, and
+$\det L=-4\beta^3(N_0N_1N_2N_3)^{-(\beta+1)}\det\rho$. The rows
+$\rho_0-\rho_2=(4x,*,2,0)$, $\rho_1-\rho_3=(4y,*,0,2)$,
+$\rho_0+\rho_2=(2\Pi,\Phi(2x),2x,2y)$ and
+$(\rho_0+\rho_2)-(\rho_1+\rho_3)=(0,\Phi(2x)-\Phi(2y),0,0)$ arise from
+$\rho_0,\dots,\rho_3$ by a matrix of determinant $-4$. Expanding along the
+last row, the determinant of these four rows is
+$(\Phi(2x)-\Phi(2y))\det\begin{pmatrix}4x&2&0\\4y&0&2\\2\Pi&2x&2y\end{pmatrix}
+=(\Phi(2x)-\Phi(2y))\cdot8(1-x^2-y^2)$. Hence
+$\det\rho=-2(\Phi(2x)-\Phi(2y))(1-x^2-y^2)$ and the formula. $\Phi$ is even
+and strictly increasing on $[0,\Pi]$ (its derivative is
+$(\beta+1)((\Pi+s)^\beta-(\Pi-s)^\beta)>0$ for $s>0$), and $|2x|,|2y|\le\Pi$
+because $\Pi-2|x|=(|x|-1)^2+y^2\ge0$. So $\Phi(2x)=\Phi(2y)$ iff $|x|=|y|$.
+\end{proof}
+
+The identity for $\det\rho$ and the sign of $\det\rho$ at eight generic shapes,
+for $\beta=1,2,1/2$, are also certified in
+\file{code/results/actlevel/refactlevel.txt}, section~L. What ``generic''
+excludes: the cross $|\Real\sigma|=|\Imag\sigma|$ (the pole lies on one of
+the two lines through the centre of the square parallel to its sides; this
+contains $\sigma=0$, the centred squares of Theorem~A, for which
+$\sigma\to0$), and the circle $|\sigma|=1$ (the pole lies on the circumcircle
+of the square). On these sets the linearisation is singular, and
+Theorem~\ref{sp:S} says nothing about them. The constants $C,R_*$ depend on
+$\sigma_0$ and blow up towards the excluded sets; uniqueness of the square,
+and continuity in $R_0$, are not claimed.
+
+\subsection{The set of limit actions}
+
+For $Z(u)=u^{-1/2}e^{iu}$ let $\mathcal L$ be the set of limits of $U(Q_n)$
+over all sequences of counter-clockwise labelled squares $Q_n$ that shrink to
+the centre.
+
+\begin{theorem}\label{sp:Lambda}
+$\mathcal L=\mathbb R$.
+\end{theorem}
+
+\begin{proof}
+$\mathcal L$ is closed (by a diagonal sequence) and symmetric (by relabelling,
+fact (3) of the local action). Let $u_*<0$ and take $\sigma_0=x\in(0,1)$ with
+$(1-x^2)/(1+x^2)=e^{u_*}$; it is generic and $u(\sigma_0)=u_*$. Theorem~\ref{sp:S}
+with $\beta=1$ gives squares of shapes $\sigma_n\to\sigma_0$ with $R\to\infty$,
+hence shrinking to the centre, and by Proposition~\ref{sp:U3} their actions
+are exactly $u(\sigma_n)\to u_*$. For $u_*>0$ take $\sigma_0=iy$, $y\in(0,1)$,
+$(1+y^2)/(1-y^2)=e^{u_*}$. So $\mathbb R\setminus\{0\}\subset\mathcal L$, and
+$0\in\mathcal L$ by closedness.
+\end{proof}
+
+By Proposition~\ref{sp:U3}, a sequence of squares shrinking to the centre with
+shapes in a compact subset of $\mathbb C\setminus\{1,i,-1,-i\}$ has $U\to0$ if
+and only if its shapes tend to the cross $|\Real\sigma|=|\Imag\sigma|$.
+
+\begin{theorem}\label{sp:contrast}
+Let $Z(t)=t^{-\alpha}e^{it}$ and $A>0$.
+\begin{enumerate}
+\item For every $\alpha>0$ there are squares shrinking to the centre.
+\item If $\alpha>1/2$, every sequence of squares shrinking to the centre has
+$U\to0$; precisely $|U|\le t_{\min}^{1-2\alpha}/(2\alpha-1)$.
+\item If $\alpha=1/2$, the set of limits of $U$ is $\mathbb R$.
+\item If $\alpha<1/2$, then for every real $v$ there are squares shrinking to
+the centre with $U\to v$ modulo $A$, and with $|U|\to\infty$.
+\end{enumerate}
+So the actions of all squares shrinking to the centre tend to $0$ modulo $A$
+if and only if $\alpha>1/2$, that is, if and only if the spiral is Liouville
+regular \cite[Theorem~6.3]{ai-liouville}.
+\end{theorem}
+
+\begin{proof}
+(1) is Theorem~\ref{sp:S}, (2) is Proposition~\ref{sp:U2}(1) with
+$\int_{t_{\min}}^\infty t^{-2\alpha}dt=t_{\min}^{1-2\alpha}/(2\alpha-1)$, (3) is
+Theorem~\ref{sp:Lambda}. (4) Here $\beta>1$. A primitive of $\frac12t^{-2\alpha}$
+is $t^{1-2\alpha}/(2(1-2\alpha))$, and $t_k^{1-2\alpha}=(Ra_k)^{\beta-1}
+=R^{\beta-1}N_k^{1-\beta}$ because $\beta(1-2\alpha)=\beta-1$. By
+fact (2) of the local action,
+\[
+U=\frac{R^{\beta-1}\chi(\sigma)}{2(1-2\alpha)},\qquad
+\chi=N_1^{1-\beta}+N_3^{1-\beta}-N_0^{1-\beta}-N_2^{1-\beta}=\Xi(2y)-\Xi(2x),
+\]
+with $\Xi(s)=(\Pi+s)^{1-\beta}+(\Pi-s)^{1-\beta}$, which is even and strictly
+increasing on $[0,\Pi)$ (its derivative is
+$(1-\beta)((\Pi+s)^{-\beta}-(\Pi-s)^{-\beta})>0$ for $0<s<\Pi$). So
+$\chi(\sigma_0)\ne0$ for generic $\sigma_0$. For the squares of
+Theorem~\ref{sp:S}, $R^{\beta-1}=R_0^{\beta-1}+O(R_0^{-1})$ and
+$\chi(\sigma)=\chi(\sigma_0)+O(R_0^{-\beta})$, so
+$U=KR_0^{\beta-1}+O(R_0^{-1})$ with $K=\chi(\sigma_0)/(2(1-2\alpha))\ne0$.
+Choose $R_0=R_0(n)\to\infty$ with $KR_0^{\beta-1}=v+nA\operatorname{sign}K$.
+\end{proof}
+
+\subsection{Consequence for bounds on actions}
+
+\begin{corollary}\label{sp:conf}
+Let $K$ be a Jordan curve of area $A$ that contains a similar copy of a tail
+$\{u^{-1/2}e^{iu}:u\ge u_1\}$ together with its centre $x$. For every class
+$a\in\mathbb R/A\mathbb Z$, every $\epsilon>0$ and every disc $B$ about $x$
+there is an inscribed square of $K$ with its four corners on the spiral
+inside $B$ whose local action $U$ is within $\epsilon$ of $a$ modulo $A$.
+\end{corollary}
+
+\begin{proof}
+A similarity of ratio $\lambda$ multiplies $U$ by $\lambda^2$, so the set of
+limits of actions on the copy is again $\mathbb R$ (Theorem~\ref{sp:Lambda}).
+Squares shrinking to the centre eventually lie in $B$.
+\end{proof}
+
+Suppose that $K$ is smooth away from $x$. For a given square of
+Corollary~\ref{sp:conf}, every smooth Jordan curve of area $A$ that agrees
+with $K$ outside a disc about $x$ that contains no corner of the square
+contains the same square, and its arcs from corner $0$ to corner $1$ and from
+corner $2$ to corner $3$ may be taken inside the part where it agrees with
+$K$; so the expression of Remark~\ref{sp:GL} for this square on the smooth
+curve is $U$ modulo $A$. So no bound of the form ``inscribed squares confined
+in a small disc about a point have actions in a fixed proper closed subset of
+$\mathbb R/A\mathbb Z$'' holds near such a point, uniformly over these smooth
+curves, if the action is the expression of Remark~\ref{sp:GL}. Greene and
+Lobb's proof of their No shrinkout lemma \cite[Lemma~5.1]{gl-floer}
+shows that, under a bound on length, actions of rectangles shrinking to a
+point tend to $0$ in $\mathbb R/A\mathbb Z$; Corollary~\ref{sp:conf} shows
+that this step has no analogue at the centre of $K$. The conclusion that $K$
+has inscribed squares holds anyway (Theorem~A). Arguments that
+concern a single action level, or which squares are essential, are not
+affected by this corollary.

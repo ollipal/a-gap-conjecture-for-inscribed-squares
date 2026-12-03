@@ -1,0 +1,62 @@
+area2 K 325.098000, area2 J 325.348000
+== pent2: K n 6, door side 5 from (0.050000, 0.500000) to (0.500000, 0.000000) (length 0.672681202), pocket corners 1, J n 7
+three-corner family of the fixed part: 50 segments, 56 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 1 (sides ["5.013744142"]); N_H 1 (sides ["1.818181818"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 1), match true; squares of J with exactly one corner on the pocket 1 (families 3), match true
+squares: K 7 (largest 14.493045261; largest with no corner in the door 14.493045261); J 7 (largest 14.493045261); by number of corners on the pocket: 0: 6, 1: 1, 2+: 0
+phi(F, R) = least side of a triple with fourth corner in R: 1.810964384; eps_R = reach of R from the door ends: 0.672681202
+EXCURSION from the door square of side 5.013744142 (side^2 = 20497450/815409) at (0.166113, 0.370986): ends at POCKET side 1 (a square of J), fourth corner (0.181818, 0.000000); terminal side 1.818181818 (ratio 0.362640); least side on the way 1.810964384 (ratio 0.361200); 2 segments
+PATH from door square side 5.013744142 dir +: (0.166113, 0.370986) -> (0.060000, 0.134000) s 1.8110 e[4, 2, 0] -> (1.500000, -1.450000) s 2.4300 e[4, 3, 0] END(deg 1)
+PATH from door square side 5.013744142 dir -: (0.166113, 0.370986) -> (0.480000, 1.072000) s 14.4877 e[4, 2, 0] -> (-3.902862, 5.902862) s 15.2831 e[4, 1, 0] -> (5.902862, -3.902862) s 14.6274 e[3, 1, 0] -> (5.875969, -3.427969) s 14.5266 e[3, 1, 1] -> (10.422856, -7.521637) s 12.5678 e[3, 2, 1] -> (16.000000, 14.448000) s 0.0000 e[2, 2, 1] -> (10.373879, -2.665039) s 9.9882 e[2, 1, 1] -> (4.684697, 11.315303) s 11.7409 e[2, 1, 0] -> (20.000000, 0.000000) s 0.0000 e[1, 1, 0] -> (1.552000, 14.448000) s 14.4480 e[1, 0, 0] -> (0.500000, 4.654639) s 4.6546 e[2, 0, 0] END(deg 1)
+squares of K (side, corners in the open door): ["14.493045261 [0]", "14.213904535 [0]", "14.097137901 [0]", "8.432744060 [0]", "8.388295402 [0]", "8.265016551 [0]", "5.013744142 [1]"]
+squares of J (side, corners on the pocket): ["14.493045261 [0]", "14.213904535 [0]", "14.097137901 [0]", "8.432744060 [0]", "8.388295402 [0]", "8.265016551 [0]", "1.818181818 [1]"]
+SUMMARY pent2: UNDECIDED (non-transversal events or sliding families: see above) ; S(K) 14.493045261 S(J) 14.493045261 ; N_door 1 N_H 1 E_R 0 law true ; cross-check true
+area2 K 294.168200, area2 J 294.418200
+== pent3: K n 6, door side 5 from (0.050000, 0.500000) to (0.500000, 0.000000) (length 0.672681202), pocket corners 1, J n 7
+three-corner family of the fixed part: 65 segments, 72 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 3 (sides ["0.265154597", "0.336686156", "5.013744142"]); N_H 0 (sides []); E_R 1 (ends inside R: ["(0.016077, 0.035906) side 0.485253050"])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 3 (families 0), match true; squares of J with exactly one corner on the pocket 0 (families 0), match true
+squares: K 15 (largest 14.493045261; largest with no corner in the door 14.493045261); J 13 (largest 14.493045261); by number of corners on the pocket: 0: 12, 1: 0, 2+: 1
+phi(F, R) = least side of a triple with fourth corner in R: 0.265154597; eps_R = reach of R from the door ends: 0.672681202
+EXCURSION from the door square of side 5.013744142 (side^2 = 20497450/815409) at (0.166113, 0.370986): ends at END of the family (node of degree 1), fourth corner (0.016077, 0.035906); terminal side 0.485253050 (ratio 0.096785); least side on the way 0.485253050 (ratio 0.096785); 1 segments
+EXCURSION from the door square of side 0.336686156 (side^2 = 38264211109626135821/337553211853168260049) at (0.237985, 0.291128): ends at DOOR (another square of K with a corner in the door); terminal side 0.265154597 (ratio 0.787542); least side on the way 0.265154597 (ratio 0.787542); 2 segments
+EXCURSION from the door square of side 0.265154597 (side^2 = 1110542789725446392912025/15795630856710785800300441) at (0.053289, 0.496346): ends at DOOR (another square of K with a corner in the door); terminal side 0.336686156 (ratio 1.269773); least side on the way 0.265154597 (ratio 1.000000); 2 segments
+PATH from door square side 5.013744142 dir +: (0.166113, 0.370986) -> (0.016077, 0.035906) s 0.4853 e[4, 2, 0] END(deg 1)
+PATH from door square side 5.013744142 dir -: (0.166113, 0.370986) -> (0.480000, 1.072000) s 14.4877 e[4, 2, 0] -> (-3.902862, 5.902862) s 15.2831 e[4, 1, 0] -> (1.199198, 0.352802) s 14.4523 e[3, 1, 0] -> (2.821884, -2.521884) s 3.7629 e[3, 2, 0] -> (10.051829, -8.983199) s 13.4039 e[2, 2, 0] -> (16.000000, 14.448000) s 0.0000 e[2, 2, 1] -> (10.373879, -2.665039) s 9.9882 e[2, 1, 1] -> (4.684697, 11.315303) s 11.7409 e[2, 1, 0] -> (20.000000, 0.000000) s 0.0000 e[1, 1, 0] -> (1.552000, 14.448000) s 14.4480 e[1, 0, 0] -> (0.500000, 4.654639) s 4.6546 e[2, 0, 0] END(deg 1)
+PATH from door square side 0.336686156 dir +: (0.237985, 0.291128) -> (0.033082, 0.293900) s 0.2679 e[4, 3, 2] -> (2.000000, 20.000000) s 0.0000 e[4, 3, 3] END(deg 6)
+PATH from door square side 0.336686156 dir -: (0.237985, 0.291128) -> (14.508836, 0.098089) s 14.4272 e[4, 3, 2] -> (14.698301, -1.031943) s 14.7282 e[4, 3, 1] END(deg 1)
+PATH from door square side 0.265154597 dir +: (0.053289, 0.496346) -> (2.000000, 20.000000) s 0.0000 e[4, 3, 3] END(deg 6)
+PATH from door square side 0.265154597 dir -: (0.053289, 0.496346) -> (0.033082, 0.293900) s 0.2679 e[4, 3, 3] -> (14.508836, 0.098089) s 14.4272 e[4, 3, 2] -> (14.698301, -1.031943) s 14.7282 e[4, 3, 1] END(deg 1)
+squares of K (side, corners in the open door): ["14.493045261 [0]", "14.488322629 [0]", "14.453307506 [0]", "14.445235981 [0]", "14.442357907 [0]", "13.017588750 [0]", "10.340129882 [0]", "8.432744060 [0]", "8.388295402 [0]", "8.265016551 [0]", "5.013744142 [1]", "0.392463272 [0]", "0.378505626 [0]", "0.336686156 [1]", "0.265154597 [1]"]
+squares of J (side, corners on the pocket): ["14.493045261 [0]", "14.488322629 [0]", "14.453307506 [0]", "14.445235981 [0]", "14.442357907 [0]", "13.017588750 [0]", "10.340129882 [0]", "8.432744060 [0]", "8.388295402 [0]", "8.265016551 [0]", "0.392463272 [0]", "0.378505626 [0]", "0.272882575 [3]"]
+SUMMARY pent3: DECIDED (transversal, complete lists) ; S(K) 14.493045261 S(J) 14.493045261 ; N_door 3 N_H 0 E_R 1 law true ; cross-check true
+area2 K 58.619400, area2 J 58.869400
+== star2: K n 7, door side 6 from (0.050000, 0.500000) to (0.500000, 0.000000) (length 0.672681202), pocket corners 1, J n 8
+three-corner family of the fixed part: 99 segments, 103 nodes; non-transversal events 0 Flags { rank_family: 0, resting: 0, point_piece: 0, bad_cross: 0, big_node: 0, end_on_bd: 0 }
+N_door 1 (sides ["5.013744142"]); N_H 1 (sides ["1.000301389"]); E_R 0 (ends inside R: [])
+LAW N_H = N_door + E_R mod 2: holds
+cross-check (independent enumeration): squares of K with exactly one corner in the open door 1 (families 0), match true; squares of J with exactly one corner on the pocket 1 (families 0), match true
+squares: K 7 (largest 12.454749331; largest with no corner in the door 12.454749331); J 7 (largest 12.454749331); by number of corners on the pocket: 0: 6, 1: 1, 2+: 0
+phi(F, R) = least side of a triple with fourth corner in R: 0.996030411; eps_R = reach of R from the door ends: 0.672681202
+EXCURSION from the door square of side 5.013744142 (side^2 = 20497450/815409) at (0.166113, 0.370986): ends at POCKET side 1 (a square of J), fourth corner (0.100030, 0.000000); terminal side 1.000301389 (ratio 0.199512); least side on the way 0.996030411 (ratio 0.198660); 2 segments
+PATH from door square side 5.013744142 dir +: (0.166113, 0.370986) -> (0.033000, 0.073700) s 0.9960 e[5, 3, 0] -> (0.602818, -0.552818) s 1.1891 e[5, 4, 0] END(deg 1)
+PATH from door square side 5.013744142 dir -: (0.166113, 0.370986) -> (0.420000, 0.938000) s 12.6768 e[5, 3, 0] -> (-6.402641, 7.881006) s 10.4765 e[5, 2, 0] END(deg 1)
+squares of K (side, corners in the open door): ["12.454749331 [0]", "8.345003243 [0]", "7.539378925 [0]", "5.013744142 [1]", "2.321139240 [0]", "1.438441922 [0]", "1.436639408 [0]"]
+squares of J (side, corners on the pocket): ["12.454749331 [0]", "8.345003243 [0]", "7.539378925 [0]", "2.321139240 [0]", "1.438441922 [0]", "1.436639408 [0]", "1.000301389 [1]"]
+SUMMARY star2: DECIDED (transversal, complete lists) ; S(K) 12.454749331 S(J) 12.454749331 ; N_door 1 N_H 1 E_R 0 law true ; cross-check true
+SQUARE of K side 12.454749331 sides-of-polygon [0, 2, 5, 5] corners (12.516868, 0.000000) (13.756162, 12.392939) (1.363223, 13.632233) (0.123929, 1.239294)
+SQUARE of K side 8.345003243 sides-of-polygon [0, 0, 2, 4] corners (1.448116, 0.000000) (9.793119, 0.000000) (9.793119, 8.345003) (1.448116, 8.345003)
+SQUARE of K side 7.539378925 sides-of-polygon [0, 2, 4, 5] corners (7.553815, 0.000000) (8.887912, 7.420406) (1.467506, 8.754502) (0.133410, 1.334097)
+SQUARE of K side 5.013744142 sides-of-polygon [0, 3, 5, 6] corners (5.166113, 0.000000) (5.537099, 5.000000) (0.537099, 5.370986) (0.166113, 0.370986)
+SQUARE of K side 2.321139240 sides-of-polygon [0, 1, 2, 3] corners (3.234685, 0.000000) (5.399560, 0.837260) (4.562300, 3.002135) (2.397425, 2.164875)
+SQUARE of K side 1.438441922 sides-of-polygon [0, 0, 2, 3] corners (1.592959, 0.000000) (3.031401, 0.000000) (3.031401, 1.438442) (1.592959, 1.438442)
+SQUARE of K side 1.436639408 sides-of-polygon [0, 1, 3, 3] corners (2.143617, 0.000000) (3.209871, 0.962827) (2.247044, 2.029081) (1.180790, 1.066254)
+SQUARE of J side 12.454749331 sides-of-polygon [0, 2, 5, 5] corners (12.516868, 0.000000) (13.756162, 12.392939) (1.363223, 13.632233) (0.123929, 1.239294)
+SQUARE of J side 8.345003243 sides-of-polygon [0, 0, 2, 4] corners (1.448116, 0.000000) (9.793119, 0.000000) (9.793119, 8.345003) (1.448116, 8.345003)
+SQUARE of J side 7.539378925 sides-of-polygon [0, 2, 4, 5] corners (7.553815, 0.000000) (8.887912, 7.420406) (1.467506, 8.754502) (0.133410, 1.334097)
+SQUARE of J side 2.321139240 sides-of-polygon [0, 1, 2, 3] corners (3.234685, 0.000000) (5.399560, 0.837260) (4.562300, 3.002135) (2.397425, 2.164875)
+SQUARE of J side 1.438441922 sides-of-polygon [0, 0, 2, 3] corners (1.592959, 0.000000) (3.031401, 0.000000) (3.031401, 1.438442) (1.592959, 1.438442)
+SQUARE of J side 1.436639408 sides-of-polygon [0, 1, 3, 3] corners (2.143617, 0.000000) (3.209871, 0.962827) (2.247044, 2.029081) (1.180790, 1.066254)
+SQUARE of J side 1.000301389 sides-of-polygon [0, 4, 5, 7] corners (1.100332, 0.000000) (1.100332, 1.000301) (0.100030, 1.000301) (0.100030, 0.000000)

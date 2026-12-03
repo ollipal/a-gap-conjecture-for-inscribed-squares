@@ -1,0 +1,53 @@
+qsearch round 2 (2026-12-02). Program code/rust/src/bin/qsearch2.rs (copy of qsearch.rs plus
+list / tpoly / tfam / hubfam / csearch). Same validation block as round 1, all PASS.
+Status words: certified = exact squares (no families) + rho enclosure; float = unconfirmed.
+
+1. T-room 12-gon of open-case-iota.md (jitter 0.001 for general position; list_troom_P100.txt)
+   11 squares, all cyclic, 3 m-large; F in [2.206050, 2.206072] (certified).
+   The 3 m-large squares (side 1.96, 1.44, 1.42 rho) are squares of the BODY (corners on edges
+   0,1,10,11 / 0,1,3,11): the room does not touch them.  All 8 squares with a corner in the room
+   are confined (mu/rho 0.11 - 0.49), including the square astride the door (side 0.415 rho,
+   edges 2,5,7,10, mu/rho 0.4826: its arc T0 through the T-bar stays within 0.48 rho).
+   Family (door 5..30, depth 5..80, neck 4..16, bar width 12..80, bar height 2..25): squares
+   5..17, m-large always exactly 3, F always 2.2060-2.2063 (family_map.txt).  Certified.
+2. Unequal-rooms hub, P-geometry with room scales (big 100, the other two k):
+   which arcs of P(100): its one square has corners on edges 1,5,8,10; the short arcs G_i
+   contain room S, room E, nothing (hub vertex 9), room N.  So each T_i contains at least two
+   whole rooms; the T_i whose G_i holds room S is the only one that can avoid the big room.
+   Map (family_map.txt; squares / cyclic / m-large / F, certified):
+     big S: k=1.00 1/1/1/3.146; 0.70 13/11/11/2.978; 0.50 13/11/11/2.711; 0.35 11/9/9/2.393;
+            0.25 11/7/1/2.160; 0.15 11/7/1/2.188; 0.10 9/7/1/2.207
+     big E: 1.00 1/1/1/3.146; 0.70 5/5/5/3.168; 0.50 3/3/3/2.755; 0.35 3/3/3/2.547; smaller: no
+            general position found by the jitter (not evaluated)
+     big N: 1.00 1/1/1/3.146; 0.70 5/5/5/3.174; 0.50 3/3/3/2.590; smaller: not evaluated
+   big S, k <= 0.25 (lists hub_s100_25 / _10 below): ALL hub squares are confined
+   (mu/rho 0.83-0.87 at k=0.25, 0.34-0.36 at k=0.10; the confining arc is T1, the one
+   avoiding room S, exactly as predicted).  The ONE m-large square is the big room's own square
+   (corners on edges 0,2,3,4, side 1.53 / 1.79 rho, mu/rho 2.16 / 2.21).
+   Search from these two seeds (1500 s each): both go to the 5/3 plateau of round 1
+   (s_hub10_best F in [1.666724,1.666726], s_hub25_best [1.666678,1.666680], one square,
+   side 1.4907 rho), certified.
+3. Checkpointed search on the library minima (float filter, exact check every 15 float
+   accepts, rollback otherwise; 2700 s each):
+     greedy/best_q          1.501986 -> cs_best_q.poly  F in [1.473699, 1.473714], 7 m-large
+     flooranat/.../q1_max    1.502094 -> cs_q1_max.poly  F in [1.468263, 1.468278], 9 m-large
+   LOWEST CERTIFIED F OVERALL: 1.468263 (cs_q1_max.poly).  Nothing below 1.02.
+   Anatomy of greedy/best_q (list_best_q.txt): 21 squares, 15 cyclic, 7 m-large.  Six of the
+   m-large squares are only just m-large (mu/rho 1.01-1.16): each has one arc (T0, edges 9..37
+   or 77..86) that stays at 1.01-1.16 rho from its side midpoint - a room whose far wall is just
+   beyond rho.  The square that sets F = 1.502 (#10, side 0.53 rho) has corners on edges
+   0,11,36,77, spread over the body; its smallest arc is 1.50 rho.  The 8 confined squares sit
+   in small rooms/teeth (mu/rho 0.02-0.93).
+
+OBSERVATIONS (not proved)
+ - T-room: a room confines all squares that have a corner in it; the body keeps its own
+   squares, untouched, and they are m-large.
+ - Unequal hub: shrinking two rooms confines the hub squares (as designed), but the big room
+   is itself a body and carries its own m-large square; the descent from there removes the
+   rooms and lands on the 5/3 one-square plateau.
+ - Library minima: F < 5/3 is reached by having many squares each nearly confined (smallest
+   arc 1.0-1.5 rho), never all of them below rho.  In every family the last m-large square is
+   a square of the largest piece (the part carrying the incircle).
+NOT DONE: hub-position parameter on the big room's wall (only the size ratio was mapped);
+  big E / big N with k <= 0.35 (jitter did not reach general position); dovetail seeds;
+  G not recomputed for the new polygons.

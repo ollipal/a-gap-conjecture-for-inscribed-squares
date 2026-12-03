@@ -1,0 +1,371 @@
+% gap_c7_earlier.tex -- paper C, Section 7: the earlier form (the endpoint gap g_end, with the disc centred at a).
+\section{The earlier form}\label{sec:earlier}
+
+Version~1 of this paper \cite{v1} stated the conjecture for a different
+quantity, the endpoint gap $\gE$, in which the disc of radius $\rho$ is centred
+at one end of the chord: every simple polygon has an inscribed square of
+side at least $\gE$. Since $\gm\ge \gE$ and $\gE\le\rho$, this is now a
+consequence of Conjecture~\ref{conj:mid}
+(Proposition~\ref{mid:cons}). For curves with $\gE\ge\rho/\sqrt2$ the earlier
+form is now a theorem (Theorem~\ref{c:M}(6), from \cite{pB}); it is open for
+$\gE<\rho/\sqrt2$. This
+section defines $\gE$, compares it with the midpoint gap, and collects what is
+proved and certified for it. The proofs that are not in the companion papers
+are in Appendix~\ref{app:earlier}.
+
+\subsection{The endpoint gap \texorpdfstring{$\gE$}{g\_end}}
+
+For $a\ne b$ in $J$, with the two arcs $A_1,A_2$ from $a$ to $b$,
+\[
+\reach(a,b)=\min_{i=1,2}\ \max_{x\in A_i}|x-a| ,\qquad
+\gE(J)=\inf\bigl\{\,|a-b| \;:\; a\ne b\in J,\ \reach(a,b)\ge\rho(J)\,\bigr\}.
+\]
+This is the reach and the endpoint gap of \cite[Definition~\extB{def:reach}]{pB},
+where the following is proved (\cite[Lemma~\extB{lem:basic}]{pB}):
+$0<\gE(J)\le\rho(J)$, the infimum is attained, $\gE$ is homogeneous of degree
+$1$, and $\gE=\rho$ for a circle. The reach is measured from its first
+argument and is not symmetric. A pair with $\reach(a,b)\ge\rho$ is called
+\emph{endpoint-admissible}, and a \emph{neck} (without qualification; the
+endpoint notion of \cite{pB}) if moreover $|a-b|<\rho$; so $\gE=\rho$ when
+there is no neck. More generally
+$\gEr{r}$ is defined with a radius $r$ in the place of $\rho$. An inscribed
+square is \emph{non-local} if two of its neighbouring corners, in one of the
+two orders, form an endpoint-admissible pair; its side is then at least $\gE$.
+Figure~\ref{fig:gapintro} shows the definition on an $11$-gon.
+
+\begin{figure}[ht]\centering
+\figorbox[0.72\textwidth]{figures/endpoint.pdf}
+\caption{The endpoint gap $\gE$ of an $11$-gon.\protect\footnotemark{} The
+dashed discs are centred at $a$ and at $a'$, not at midpoints. Exact or
+certified values (program \file{figmid}, result file
+\file{results/figmid/endpoint.txt}): five inscribed squares, the largest of
+side $S=\sqrt{100861/2178}=6.80507\ldots$; $\rho\in[4.131183,\,4.131226]$;
+$\gE\in[1.999979,\,2]$, attained by the pair $a,b$. On this polygon the
+midpoint gap is attained by the same pair: $\gm\in[1.998,\,2]$.}\label{fig:gapintro}
+\end{figure}
+\footnotetext{Vertices $(0,2)$, $(7,0)$, $(9,4)$, $(13,3)$, $(18,1)$,
+$(21,6)$, $(17,12)$, $(12,7)$, $(9,6)$, $(6,10)$, $(1,9)$.}
+
+\begin{conjecture}[The earlier form; version~1 \cite{v1}]\label{conj:sharp}
+Every simple polygon $P$ has an inscribed square of side at least $\gE(P)$.
+\end{conjecture}
+
+Version~1 \cite{v1} also stated the weak form, with a constant $c>0$ in front of
+$\gE(P)$. Both are open; Conjecture~\ref{conj:sharp} is proved for the
+polygons, and the Jordan curves, with $\gE\ge\rho/\sqrt2$
+(Theorem~\ref{c:M}(6)). Conjecture~\ref{conj:mid} implies
+Conjecture~\ref{conj:sharp}, and Conjecture~\ref{conj:midweak} implies its
+weak form with the same constant (Proposition~\ref{mid:cons}). The statement that every simple polygon has a
+non-local inscribed square implies Conjecture~\ref{conj:sharp}, and it is
+equivalent to the same statement for all Jordan curves
+(Proposition~\ref{str:dense}).
+
+\subsection{Comparison with the midpoint gap}
+
+For every Jordan curve
+\[
+\gE\ \le\ \gm\qquad\text{and, more generally,}\qquad \gEr{\sigma}\le\gms{\sigma}
+\quad(0<\sigma\le\rho)
+\]
+\cite[Lemma~\extB{mid:ge}]{pB}. By Lemma~\ref{mid:reach}, for a pair at
+distance $d$,
+\[
+\reach(a,b)-\tfrac d2\ \le\ \reachm(a,b)\ \le\ \reach(a,b)+\tfrac d2 .
+\]
+So a midpoint-admissible pair is endpoint-admissible at the
+radius $\rho-\frac d2$, and a pair that is endpoint-admissible at the radius
+$\rho+\frac d2$ is midpoint-admissible. The two quantities have different ranges,
+$0<\gE\le\rho$ and $0<\gm\le2\rho$, and for the circle $\gE=\rho$ and
+$\gm=2\rho$, while $S=\sqrt2\,\rho$: the circle has $S/\gE=\sqrt2$ and
+$S/\gm=1/\sqrt2$, and $S=\min(\sqrt2\,\rho,\gm)$.
+
+Conjecture~\ref{conj:mid} implies Conjecture~\ref{conj:sharp}:
+$\min(\sqrt2\,\rho,\gm)\ge \gE$, because $\gm\ge \gE$ and $\gE\le\rho$
+(Proposition~\ref{mid:cons}). The converse is not known. From
+Conjecture~\ref{conj:sharp} one would get the bound of
+Conjecture~\ref{conj:mid}, up to a constant, if $\gE\ge c\,\gm$ held for all
+curves with some $c>0$; for the circle $\gm=2\gE$, a polygon of
+Section~\ref{sec:evidence} has $\gm>2.06\,\gE$, and we do not know whether
+$\gm/\gE$ is bounded. The two conditions ``no neck'' compare as follows. If
+$\gE=\rho$, then $\gm\ge\rho$, so the curve is in the class of
+Theorem~\ref{c:M}, and $S\ge\min(\sqrt2\,\rho,\gm)\ge\rho$; but $\gE=\rho$
+does not imply $\gm=2\rho$: the $26$-gon below has $\gE=\rho$ and
+$\gm<1.034\,\rho$. Whether $\gm=2\rho$ implies $\gE=\rho$ is not known
+(Section~\ref{sec:open}). Where the conjecture is proved for $\gm$, the
+earlier form follows: Theorem~\ref{c:M}(2) gives $S\ge \gE$ for every Jordan
+curve with $\gE>\frac2{\sqrt5}\rho$. The earlier form is proved in a larger
+range than this, by a theorem of \cite{pB} that does not pass through the
+midpoint gap: $S\ge \gE$ for every Jordan curve with
+$\gE\ge\rho/\sqrt2=0.7071\ldots\rho$ (Theorem~\ref{c:M}(6)). In the range
+$\rho/\sqrt2\le \gE\le\frac2{\sqrt5}\rho$ this gives $S\ge \gE$ and not the
+bound $\min(\sqrt2\,\rho,\gm)$ of Conjecture~\ref{conj:mid}.
+
+\subsection{What is proved for \texorpdfstring{$\gE$}{g\_end}}
+
+\begin{itemize}
+\item \emph{Reduction.} $\gE$ is lower semicontinuous under uniform
+convergence, and if every simple polygon has an inscribed square of side at
+least $c\,\gE$, then so has every Jordan curve (Lemma~\ref{lem:semi},
+Theorem~\ref{thm:reduction}). The property of having a non-local inscribed
+square passes to uniform limits (Theorem~\ref{str:limit}).
+\item \emph{Grid form.} It suffices to consider the Jordan curves made of
+unit edges of the integer grid (Proposition~\ref{grid:equiv}), and the bound
+holds for each of the $15\,334\,987$ such curves with at most $16$ cells
+(Proposition~\ref{grid:small}, computer-assisted).
+\item \emph{Classes.} For convex curves $S\ge\sqrt2\,\rho\ge\sqrt2\,\gE$
+(Theorem~\ref{c:convex} and $\gE\le\rho$). For centrally symmetric curves
+$S\ge \gE$ (Theorem~\ref{cls:symsharp}; also Theorem~\ref{c:symref} with
+$\gm\ge \gE$). For curves in Matschke's annulus
+$S\ge(2-\sqrt2)\,\gE$ (Proposition~\ref{c:annulus} and $\gE\le\rho$).
+\item \emph{Curves with $\gE\ge\rho/\sqrt2$.} For these $S\ge \gE$, and there
+is a non-local inscribed square, with corners in cyclic order, that is
+$\rho$-large (Theorem~\ref{c:M}(6), from
+\cite[Corollary~\extB{nb:Rgap}]{pB}; the same holds at every radius
+$r\le\rho$: if $\gEr{r}\ge r/\sqrt2$, then $S\ge \gEr{r}$). So
+Conjecture~\ref{conj:sharp} is a theorem in the range
+$\gE\ge\rho/\sqrt2=0.7071\ldots\rho$, and a counterexample to it has
+$\gE<\rho/\sqrt2$. We do not know whether the constant $1/\sqrt2$ can be
+lowered. The integer $41$-gon of Proposition~\ref{prop:constant}, which
+shows that the constant $1$ in front of $\gE$ cannot be raised above
+$1.00002$, has $\gE/\rho\in[0.763788,\,0.763804]$ and lies in this range.
+\item \emph{Curves with $\gE>\frac2{\sqrt5}\rho$.} For these the bound is
+better:
+$S\ge\min(\sqrt2\,\rho,\gm)\ge \gE$ (Theorem~\ref{c:M}(2), from
+\cite[Corollary~\extB{mid:endpoint}]{pB}). This contains the curves without
+a neck, $\gE=\rho$, for which $S\ge\rho$ was proved by first exits
+\cite[Theorem~\extB{nb:main}]{pB}.
+\item \emph{First exits.} $S\ge \gE$ holds for $C^2$ curves
+with curvature less than $2/\rho$, for polygons with all sides at least
+$\rho$ and all interior angles in $[90^\circ,270^\circ]$, and for polygons all
+of whose sides are longer than $2\rho$. These are corollaries of the theorem
+on first exits of \cite[Section~\extB{sec:nobottle}]{pB}.
+These three classes contain curves with arbitrarily narrow necks.
+\item \emph{The hub families.} For every real $m\ge28$ the polygon $H(m)$,
+and for every real $m\ge6$ the polygon $P(m)$, has a non-local inscribed
+square, so $S\ge \gE$ (Theorem~\ref{hub:g}, computer-assisted).
+\item \emph{Every polygon.} A bound for the side of an inscribed square of
+every simple polygon, and a local form of the theorems on first exits, are
+in the note \cite{nPolygons}; stability near tame curves is in
+\cite{nStability}.
+\end{itemize}
+
+\begin{theorem}[$H(m)$ and $P(m)$, earlier form; computer-assisted]\label{hub:g}
+For every real $m\ge28$ the inscribed square of $H(m)$ of
+Theorem~\ref{hub:mid}(1) is non-local: for three of its four pairs of
+neighbouring corners $a,b$, in both orders,
+$\reach(a,b)>\sqrt{\operatorname{Area}(H(m))/3}>\rho(H(m))$. For every real
+$m\ge6$ the inscribed square of $P(m)$ of Theorem~\ref{hub:mid}(2) is
+non-local: three of its four pairs of neighbouring corners, taken in a
+suitable order $(a,b)$, have
+$\reach(a,b)>\sqrt{\operatorname{Area}(P(m))/3}>\rho(P(m))$. Hence
+$S\ge \gE$ for these polygons.
+\end{theorem}
+
+\begin{proof}
+Program \file{hubproof}, exact rational arithmetic, result files in
+\file{results/hubproof/}; the method is that of the proof of
+Theorem~\ref{hub:mid}, with the distances measured from the corner $a$ and
+not from the midpoint, and the pairs and far vertices are listed in
+Appendix~\ref{app:hubs}. The program \file{hubmid} repeats this computation
+before its own (item~4 of its output).
+\end{proof}
+
+\subsection{The constant}
+
+\begin{proposition}[computer-assisted]\label{prop:constant}
+There is a simple $41$-gon $P$ with integer vertices and
+\[
+1\le\frac{S(P)}{\gE(P)}<1.00002 .
+\]
+Hence the constant in the weak form of Conjecture~\ref{conj:sharp} is at most
+$1.00002$.
+\end{proposition}
+
+\begin{proof}
+The proof is a computation in exact rational arithmetic (program \file{gapx}; result file
+\file{results/gap/descent_41_fine.txt}; the polygon is the file
+\file{results/gap/descent_41.poly}). The polygon, called the
+\emph{integer $41$-gon}, has the vertices, in order,
+\begin{quote}\small\raggedright
+$(8520,\,-1441)$, $(17459,\,-4193)$, $(30139,\,1602)$, $(21612,\,13029)$, $(10958,\,16301)$, $(4355,\,11492)$, $(4206,\,14777)$, $(8674,\,16950)$, $(4012,\,33252)$, $(-5419,\,27858)$, $(-14962,\,26447)$, $(-12853,\,15853)$, $(-10853,\,11937)$, $(-9463,\,9051)$, $(-8578,\,7327)$, $(-12850,\,7854)$, $(-24104,\,11256)$, $(-28006,\,12388)$, $(-29796,\,12453)$, $(-30989,\,12790)$, $(-34348,\,9764)$, $(-43770,\,1122)$, $(-43787,\,-34682)$, $(-30718,\,-46792)$, $(-29249,\,-47797)$, $(-24963,\,-32803)$, $(-22278,\,-35428)$, $(-23704,\,-33123)$, $(-22752,\,-29458)$, $(-20621,\,-26211)$, $(-13215,\,-19965)$, $(-4413,\,-5606)$, $(-3134,\,-11741)$, $(7122,\,-28338)$, $(11304,\,-17428)$, $(10864,\,-17782)$, $(10409,\,-18194)$, $(14003,\,-13943)$, $(11583,\,-9233)$, $(13766,\,-11204)$, $(13156,\,-10186)$.
+\end{quote}
+It has seven inscribed squares, no choice of four sides leaves a one-parameter
+family of inscribed squares, and the largest has side $S=13587.1157\ldots$ Two
+of its neighbouring corners are the vertices $a=(8520,-1441)$ and
+$b=(4355,11492)$ of the polygon, so $S=|a-b|$. The inradius is enclosed by
+$\rho_-\le\rho\le\rho_+$ with $\rho_-=17788.755\ldots$ and
+$\rho_+=17788.933\ldots$ The reach of the pair $(a,b)$ is
+$21832.1\ldots\ge\rho_+$, so the pair is endpoint-admissible and
+$\gE\le|a-b|=S$. A covering
+of all pairs of points on different sides by $3698$ cells shows that every
+such pair at distance less than $13586.9798$ has reach less than
+$\rho_-\le\rho$; for two points on one side the reach equals the distance,
+which is then less than $\rho_-$; so
+$\gE\ge13586.9798$ and $S/\gE<1.00002$.
+\end{proof}
+
+The computation does not decide whether $S=\gE$ for this polygon. We know of
+no polygon for which $S<\gE$ is proved, and of none for which $S=\gE$ is
+proved. By the enclosures in the proof,
+\[
+\frac{\gE(P)}{\rho(P)}\in[0.763788,\,0.763804]
+\]
+(from $13586.9798\le \gE\le S\le13587.1158$ and
+$17788.755\le\rho\le17788.934$, with outward rounding), and
+$0.763788>1/\sqrt2$. So the integer $41$-gon lies in the
+range $\gE\ge\rho/\sqrt2$ in which $S\ge \gE$ is a theorem
+(Theorem~\ref{c:M}(6)): for it the inequality $S\ge \gE$ is a case of that
+theorem, and the theorem cannot be improved to $S\ge C\,\gE$ with a constant
+$C\ge1.00002$ in its range. The certified values of $S/\gE$ are no test of
+the theorem, since no certified polygon at all has $S<\gE$.
+
+For the same polygon the midpoint gap is enclosed by
+$\gm\in[13573.52,\,13587.12]$, so that $S/\gm\in[1,\,1.0011]$ (program
+\file{gapmid}, result file \file{results/verify/gapmid_gon41.txt}). With
+$\gm\ge \gE$ this enclosure improves to $\gm\in[13586.97,\,13587.12]$: for
+this polygon, found by a descent on $S/\gE$, the two gaps agree within the
+enclosure, $\gm<\sqrt2\,\rho$, and $1\le S/\gm<1.00002$
+(Proposition~\ref{mid:sharp2}). It is the polygon closest to equality in
+Conjecture~\ref{conj:mid} that we know, and it lies in the range
+$\gm\le\frac2{\sqrt5}\rho$ that Theorem~\ref{c:M}(1) does not cover. It has
+a marginal pair (program \file{margcert}, result file
+\file{results/marginal/named.out.txt}), so Theorem~\ref{c:M}(5) does not
+apply to it; the scale version, Theorem~\ref{c:M}(3), gives
+$S\ge0.9925\,\gm$ for it (Section~\ref{sec:census}).
+
+\emph{The $26$-gon.} For curves with $\gE=\rho$, \cite[Theorem~\extB{nb:main}]{pB} gives
+$S\ge\rho$, and the constant cannot be raised above $1.0863$: a simple
+$26$-gon has $\gE=\rho$ and $1.0862779\le S/\rho\le1.0862791$ (\cite[Proposition~\extB{nb:25}]{pB}; computer-assisted, program
+\texttt{sqrt2n certify}, result file
+\file{results/gap/nonarrow_26b_certificate.txt}). For its midpoint gap,
+$\gm/\rho\in[1.032837,\,1.033882]$, and $S/\gm\ge1.0506$ (program
+\file{gapmid}, result file \file{results/verify/gapmid_nonarrow_26b.txt}). So
+this polygon has no neck and has a midpoint neck; Theorem~\ref{c:M}
+applies to it and gives $S\ge\gm$, in agreement with the computation. For
+curves with $\gE=\rho$ the bound $S\ge\min(\sqrt2\,\rho,\gm)$ of
+Theorem~\ref{c:M}(2) is therefore better than $S\ge\rho$, here by $3.3$ per
+cent, and the $26$-gon shows that $\gm$ can be as small as $1.034\,\rho$
+when $\gE=\rho$.
+
+\subsection{The grid form}\label{grid:sec}
+
+A \emph{grid curve} is a Jordan curve that is a union of unit edges of the
+integer grid, and a \emph{scaled grid curve} is $\frac1NJ$ for a grid curve
+$J$ and a positive integer $N$. Grid curves are simple polygons.
+
+\begin{lemma}[Approximation by grid curves]\label{grid:approx}
+Every Jordan curve is a uniform limit of scaled grid curves.
+\end{lemma}
+
+The proof replaces each side of a simple polygon with rational vertices by a
+staircase; it is given, with an explicit bound, in
+Appendix~\ref{app:earlier} (Section~\ref{grid:proofs}).
+
+\begin{proposition}[Grid form of the earlier conjecture]\label{grid:equiv}
+Let $c>0$. The following are equivalent.
+\begin{enumerate}
+\item Every simple polygon has an inscribed square of side at least $c\,\gE$.
+\item Every grid curve has an inscribed square of side at least $c\,\gE$.
+\item Every grid curve has an inscribed square with lattice corners of side
+at least $c\,\gE$.
+\item Every Jordan curve has an inscribed square of side at least $c\,\gE$.
+\end{enumerate}
+Moreover, if every grid curve has a non-local inscribed square, then every
+Jordan curve has one, and $S\ge \gE$ for every Jordan curve.
+\end{proposition}
+
+\begin{proof}
+(4) implies (1), and (1) implies (2), because polygons are Jordan curves and
+grid curves are simple polygons. (3) implies (2) trivially, and (2) implies
+(3) by \cite[Theorem~2]{pto}: for every square inscribed in a grid curve
+there is an inscribed square with lattice corners whose side is not smaller.
+(2) implies (4): let $J$ be a Jordan curve and $J_k\to J$ scaled grid curves
+(Lemma~\ref{grid:approx}). The quantities $S$ and $\gE$ are homogeneous of
+degree $1$, so $S(J_k)\ge c\,\gE(J_k)$ by (2); as in
+the proof of Theorem~\ref{thm:reduction}, Lemmas~\ref{lem:semi}
+and~\ref{mid:usc} give an inscribed square of $J$ of side at least
+$c\,\gE(J)$. For the last statement, the property of having a non-local
+inscribed square is invariant under scaling, and Lemma~\ref{grid:approx} and
+Theorem~\ref{str:limit} apply.
+\end{proof}
+
+\begin{remark}[The midpoint gap on grid curves]\label{grid:mid}
+Statements (1) to (4) of Proposition~\ref{grid:equiv} with $\gm$, or with
+$\min(\sqrt2\,\rho,\gm)$, in the
+place of $\gE$ are equivalent as well (the last statement of that proposition,
+on non-local squares, is not claimed for $\gm$, since ``non-local'' is
+defined through $\gE$): the proof of the equivalence uses, of the quantity
+$\gE$, only that it is positive, homogeneous of degree $1$ and lower
+semicontinuous under uniform convergence, and all three hold for $\gm$ and
+for $\min(\sqrt2\,\rho,\gm)$
+(Lemma~\ref{mid:Msemi});
+positivity is needed in the step from (2) to (4), where
+Lemma~\ref{mid:usc} requires a positive lower bound $c\,\gm(J)>0$. The grid curves with at most $15$ cells satisfy
+Conjecture~\ref{conj:mid} (computer-assisted, Section~\ref{sec:gridtest});
+the next proposition is for $\gE$ only.
+\end{remark}
+
+\begin{proposition}[computer-assisted]\label{grid:small}
+Each of the $15\,334\,987$\footnote{Version~1 \cite{v1} printed $15\,335\,987$, a misprint: the numbers of curves with $1,\dots,16$ cells are $1$, $1$, $2$, $5$, $12$, $35$, $107$, $363$, $1248$, $4460$, $16094$, $58937$, $217117$, $805475$, $3001127$, $11230003$, with sum $15\,334\,987$ (result files \file{results/gridall/n01.txt} to \file{n15.txt} and \file{results/gridall/run2/n16.txt}).} grid curves with at most $16$ cells, counted up to
+rotation and reflection, has $S\ge1.6\,\gE$, has a $\rho$-large cyclic square
+in each of the two directions, and has a non-local inscribed square.
+\end{proposition}
+
+Here a cyclic square is \emph{$\rho$-large} if, for each of its corners $p$,
+the arc from $p$ through the other three corners is not contained in the
+open disc $B(p,\rho)$ (\cite[Definition~\extB{def:large}]{pB}).
+
+\begin{proof}
+Programs \file{gridall} and \file{gridall2}, integer and rational
+arithmetic, result files \file{results/gridall/} (curves with at most $15$
+cells) and \file{results/gridall/run2/} (curves with $16$ cells, and the
+checks below). The curves are the boundaries of the polyominoes without
+holes. For each curve the program lists all squares whose four corners are
+lattice points of the curve, encloses $\rho^2$ and $\gE^2$ between rational
+numbers, and compares; every comparison was decided. The squares tested are
+the lattice squares only. This decides $S$ by \cite[Theorem~2]{pto}, and for
+the other two properties a lattice square that has the property was found on
+every curve. That the lattice squares are all the inscribed squares was also
+checked by machine, against an exact enumeration of the inscribed squares
+over all quadruples of edges, on every curve with at most $10$ cells and on
+$9817$ sampled curves with $11$ to $15$ cells, with no exception
+(\file{run2/lemma_full_1_10.txt}, \file{run2/lemma_samples_11_15.txt}). The
+curves were enumerated by Redelmeier's algorithm and, for at most $15$
+cells, a second time by an independent enumeration (growth cell by cell
+with a canonical form, \file{run2/enum2.txt}); the two agree, in particular
+on the numbers of curves with $11$ to $15$ cells ($16\,094$, $58\,937$,
+$217\,117$, $805\,475$ and $3\,001\,127$). The $11\,230\,003$ curves with
+$16$ cells were obtained by one enumeration (\file{run2/n16.txt}).
+\end{proof}
+
+By \cite[Theorem~4]{pto}, a computer verification by those authors,
+Conjecture~C holds for every grid curve $J$ in a box of side at most $13$;
+for such a curve $S\ge i(J)/\sqrt2\ge\rho\ge \gE$, where $i(J)$ is the side of
+a largest axis-parallel square in the interior, so
+Conjecture~\ref{conj:sharp} holds for it. Conjecture~C fails on Devigili's
+grid curve in a $22\times23$ box \cite{devigili-grid}. On that curve
+\file{gridall} confirms $S^2=41$ and $i=10$, and gives $\rho=5$ and
+$4.339393\le \gE^2\le4.339395$, so that $S/\gE>3.07$ (certified; for the value of
+$\gE$ on this curve there is no second, independent computation), a
+$\rho$-large cyclic square in each direction and a non-local square
+(\file{results/gridall/devigili.txt}). These curves are far from the
+polygons on which the conjecture is hard: the curves of
+Proposition~\ref{grid:small} have $\gE>0.59\,\rho$, and they satisfy even
+$S\ge1.6\,\rho$. In \cite{pto} the statement for $i(J)/\sqrt2$ is reduced
+further, to grid curves without chords \cite[Theorem~3]{pto}; we have no
+such reduction for $\gE$ (Section~\ref{grid:proofs}).
+
+\subsection{Searches and certified values for \texorpdfstring{$\gE$}{g\_end}}
+
+Appendix~\ref{app:earlier} contains three tables, all for the quantity $\gE$:
+certified values of $S/\gE$ for seventeen polygons (Table~\ref{tab:gap}); the
+polygons of the retracted bottleneck conjecture, with $S/\gE\ge6.64$ on
+Devigili's family $G(m)$ for $m\in\{100,300,10^3,10^4,10^6\}$
+(Table~\ref{tab:bottle}); and $53$ families of polygons, $5928$ polygons in
+all, designed to make every inscribed square local
+(Table~\ref{tab:attacks}). No search or construction gave $S/\gE<1$; the
+lowest certified value is that of Proposition~\ref{prop:constant}. The
+searches are described in the appendix, and at greater length in the reports
+\cite{rStructure} and \cite{rRoutes}, which also treat the structure of the
+open case for $\gE$: rooms and hubs, the squares that are large at the scale
+of the inradius, and the routes to a proof that did not work.

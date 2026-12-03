@@ -1,0 +1,41 @@
+VALIDATE ok   rectangle 4x1: lambda0^2 = 1
+VALIDATE ok   NEGATIVE rectangle 4x1: lambda0^2 != 16
+VALIDATE ok   rectangle 2x3: lambda0^2 = 4
+VALIDATE ok   L-shape: lambda0^2 = 1
+VALIDATE ok   thin L: lambda0^2 = 1/4
+VALIDATE ok   triangle: lambda0 = +inf
+VALIDATE ok   square 4: lambda0^2 = 16
+VALIDATE ok   crossing segments distance 0 (a)
+VALIDATE ok   crossing segments distance 0 (b)
+VALIDATE ok   skew segments d^2 = 5 (b)
+VALIDATE ok   triangle around c: not h-set
+VALIDATE ok   arc to the right of c: h-set
+VALIDATE ok   NEGATIVE: half circle through c's line (c on hull boundary): not h-set
+VALIDATE ok   nearly half circle, strictly above: h-set
+VALIDATE ok   segment through c: not h-set
+VALIDATE ok   rectangle 4x1: (L) holds (S=1 >= min(1, 1/2))
+VALIDATE ok   3-4-5 triangle: (L) holds (S = 12/7 >= rho = 1)
+VALIDATE ok   3-4-5 triangle: S = 12/7 exactly
+VALIDATE ok   3-4-5 triangle: rho = 1 enclosed
+VALIDATE ok   NEGATIVE: fake S=sqrt(0.1) < min(1, 1/2) detected as failure
+VALIDATE ok   square 4: deep point depth^2 >= 3.99
+VALIDATE ok   rectangle: unit corner square has exactly 3 h-set short arcs about (2,1/2)
+VALIDATE ok   NEGATIVE: the long arc carries the two far vertices
+VALIDATE ok   open-square test
+VALIDATE all passed
+INPUT 4 polygons; duplicates 0; more than 70 vertices 0; unreadable 0
+ROW	results/jointtest/attack_H300all.poly	16	squares=5	families=0	S=80.995364122	lambda0=57.265831164	pair=4,7	rho=[885.475823671,886.361299495]	S/min(lam,rho)=1.414375(float)	lam/rho=0.0647(float)	L_HOLDS_PROVED
+ZROW	results/jointtest/attack_H300all.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 5, 0]	noncyclic_small=0
+ROW	results/jointtest/attack_ngon8.poly	8	squares=1	families=0	S=1.289897682	lambda0=0.755695244	pair=2,4	rho=[0.906092806,0.906998898]	S/min(lam,rho)=1.706902(float)	lam/rho=0.8340(float)	L_HOLDS_PROVED
+ZROW	results/jointtest/attack_ngon8.poly	r_c/rho_lo=1.000079095	census(0..4 h-set arcs)=[0, 0, 0, 0, 0]	noncyclic_small=0
+ROW	results/jointtest/attack_nonarrow26b.poly	26	squares=1	families=0	S=1.307918437	lambda0=0.227090018	pair=8,10	rho=[1.186999322,1.188186321]	S/min(lam,rho)=5.759471(float)	lam/rho=0.1913(float)	L_HOLDS_PROVED
+ZROW	results/jointtest/attack_nonarrow26b.poly	r_c/rho_lo=1.000000000	census(0..4 h-set arcs)=[0, 0, 0, 1, 0]	noncyclic_small=0
+ROW	results/jointtest/attack_P300all.poly	13	squares=3	families=0	S=15.087136707	lambda0=10.614707413	pair=0,2	rho=[890.418628147,891.309046775]	S/min(lam,rho)=1.421343(float)	lam/rho=0.0119(float)	L_HOLDS_PROVED
+ZROW	results/jointtest/attack_P300all.poly	r_c/rho_lo=0.999978488	census(0..4 h-set arcs)=[0, 0, 0, 3, 0]	noncyclic_small=0
+SUMMARY (L): HOLDS_PROVED 4 FAILS_PROVED 0 UNDECIDED 0 SKIPPED 0 (with sliding families: 0)
+SUMMARY (L): smallest S/min(lambda0,rho) (float ranking):
+  1.414375  results/jointtest/attack_H300all.poly
+  1.421343  results/jointtest/attack_P300all.poly
+  1.706902  results/jointtest/attack_ngon8.poly
+  5.759471  results/jointtest/attack_nonarrow26b.poly
+SUMMARY (Z): violations (four h-set short arcs, s^2 < 2 r_c^2) 0; census of cyclic squares with s^2 < 2 r_c^2 by number of h-set short arcs 0..4: [0, 0, 0, 9, 0]; non-cyclic/degenerate small squares 0

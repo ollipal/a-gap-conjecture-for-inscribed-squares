@@ -1,0 +1,351 @@
+=== VALIDATION (aborts on failure) ===
+  sin(1) enclosure [0.8414709848078927, 0.8414709848079003] known 0.8414709848078965 : ok
+  cos(1) enclosure [0.5403023058681355, 0.5403023058681435] known 0.5403023058681398 : ok
+  sin(100) enclosure [-0.5063656411098059, -0.5063656411097175] known -0.5063656411097588 : ok
+  exp(1) enclosure [2.7182818284590238, 2.7182818284590655] known 2.718281828459045 : ok
+  exp(-10) enclosure [0.000045399929762478464, 0.00004539992976249151] known 0.000045399929762484854 : ok
+  pw log spiral g(3) = e^(-1.5) enclosure [0.22313016014842518, 0.22313016014843415] known 0.22313016014842982 : ok
+  pw log spiral g(-2) = e enclosure [2.7182818284590216, 2.7182818284591037] known 2.718281828459045 : ok
+  pw kink g(0.5) = e^(-1.5) enclosure [0.22313016014842518, 0.22313016014843415] known 0.22313016014842982 : ok
+  pw kink g(-0.5) = e^(0.5) enclosure [1.6487212707001206, 1.6487212707001457] known 1.6487212707001282 : ok
+  recip g(8) = 1/8 enclosure [0.12499999999999997, 0.12500000000000006] known 0.125 : ok
+  derivative refused on a box containing a kink, given on a smooth box: ok
+  level: 1/theta, u for theta = 60 in [29.99999999999994, 30.00000000000006] contains 30: true
+  level: e^(-theta/2), halving point in [1.3862943611198424, 1.3862943611199312] contains 2 log 2 = 1.3862943611198906: true
+  known square on 1/theta, t0 in [11.768443130196706, 11.7684431302204] meets the spiralcert enclosure [11.768443130196589, 11.76844313022049]: true
+  known square on 1/theta, t1 in [6.904664570510987, 6.904664570534899] meets the spiralcert enclosure [6.904664570510866, 6.90466457053499]: true
+  known square on 1/theta, t2 in [8.20755927526548, 8.207559275289922] meets the spiralcert enclosure [8.207559275265355, 8.207559275290016]: true
+  known square on 1/theta, t3 in [16.133643385508595, 16.13364338553317] meets the spiralcert enclosure [16.133643385508467, 16.13364338553326]: true
+  NEGATIVE 1: box of radius 5e-9 around the solution with t0 moved by 0.01: rejected (correct)
+  NEGATIVE 2: same square with the opposite orientation (not a zero of this system): rejected (correct)
+  NEGATIVE 3: no-cliff test on an interval containing a cliff: not certified (correct)
+  POSITIVE: no-cliff test on e^(-theta/2), b = 1, [0, 5]: certified (pencil: (1 - e^(-pi/8))^2 = 0.105 < 2 e^(-7 pi/8) = 0.128)
+  NEGATIVE 4: no-cliff test on e^(-0.6 theta), b = 1: not certified (pencil: 0.141 > 0.074, every point is a cliff)
+  NEGATIVE: logarithmic spiral g = e^(-0.001 theta): Lambda_q >= P + 7 pi certified false at 200 of 200 points
+  NEGATIVE: logarithmic spiral g = e^(-0.01 theta): Lambda_q >= P + 7 pi certified false at 200 of 200 points
+  NEGATIVE: logarithmic spiral g = e^(-0.2 theta): Lambda_q >= P + 7 pi certified false at 200 of 200 points
+  NEGATIVE: logarithmic spiral g = e^(-2 theta): Lambda_q >= P + 7 pi certified false at 200 of 200 points
+  NEGATIVE: logarithmic spiral g = e^(-20 theta): Lambda_q >= P + 7 pi certified false at 200 of 200 points
+  W on 1/theta: certified false at theta = 52, certified true at theta = 52.7 (exact threshold 7 pi/0.42 = 52.36): ok
+=== VALIDATION PASSED ===
+
+=== CONSTANTS of Proposition W and Theorem M+ (interval / integer arithmetic) ===
+  1 + 1/25 < 2 * 25/48  iff  26 * 24 = 624 < 25 * 25 = 625: true
+  (1 - sqrt(25/48))^2 in [0.07745766035926858, 0.07745766035926924] < 2/25 = 0.08: true
+  3 x^2 + 2 x - 3 at x = sqrt(25/48) in [0.005875672974060108, 0.005875672974068547] > 0: true
+  e^0.65232 < 48/25 and e^-0.69315 < 1/2, hence 1.92^(1/10) + 2^(-1/10) - 2 >= 0.00043936247323062 > 0: true
+  e^0.65233 > 48/25 and e^-0.69314 > 1/2, hence 1.92^(9/100) + 2^(-9/100) - 2 <= -0.000009301237454018006 < 0: true
+  (so Lemma V with q = 48/25 gives nothing for c = 9/100: 1/10 is close to the limit of this q)
+
+=== E1: g = 1/theta (divergent, the standard example) ===
+  theta = 60, L = 55
+  g(theta) in [0.01666666666666666, 0.016666666666666673]
+  u (g(u) = 2 g(theta)) in [29.99999999999994, 30.00000000000006];  P(theta) in [29.999999999999936, 30.000000000000064]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.5217391304347819, 0.5217391304347834]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [51.99114857512847, 51.99114857512864]
+  a = 6 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [36.128315516282605, 36.12831551628264]
+  f = u + A_P >= theta                                       certified  f in [66.12831551628253, 66.12831551628271]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [1499.9999999999966, 1500.0000000000025]
+  z > theta + L                                              certified  
+  b = 223, B_N in [1398.794129010855, 1398.794129010856], s = z - B_N in [101.20587098914051, 101.20587098914758]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [98.48451000647493, 98.484510006475]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 66.12831551628261, s = 101.20587098914405 with (a, b) = (6, 223):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.22621633723577503, 0.22621633723578205]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.18909006878494822, 0.18909006878495174]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 4.667e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -5.018e-3 / 3.308e-3 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 3.2e-10): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [78.09891058705857, 78.09891058737931]   g(t)/g(theta) in [0.7682565550369646, 0.7682565550401211]
+    t1 = psi_in   in [1478.6018482787838, 1478.6018482791085]   g(t)/g(theta) in [0.04057887528669857, 0.04057887528670757]
+    t2 = m - phi  in [76.85316088028446, 76.85316088060587]   g(t)/g(theta) in [0.7807095936263714, 0.7807095936296378]
+    t3 = psi_out  in [39.777583024362364, 39.77758302468279]   g(t)/g(theta) in [1.5083872733737678, 1.5083872733859214]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.5271576011958977, 0.5271576018211254], diagonal^2/g(theta) in [1.0543152022228564, 1.0543152038110917]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [77.47603573367148, 77.47603573399263]
+  phi in (0, pi/4)                                           certified  phi in [0.6228748532263492, 0.6228748535474228]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0006591334472361153, 0.0006591340888491005]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.024510955610367088, 0.0245109562572452]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [29.214601836602615, 1501.5707963267912]
+  square: 7 certified, 0 undecided
+  scan E1: theta in [10, 200], 381 grid points: Lambda_q >= P + 7 pi certified at 296, certified false at 85, undecided 0
+    grid runs where it holds: [52.500, 200.000]
+
+=== E2: tight margins (fall by 1.9197 within a quarter turn just before s; L - P - 7 pi small) ===
+  theta = 0, L = 24.4
+  g(theta) in [0.9999999999999971, 1.0000000000000058]
+  u (g(u) = 2 g(theta)) in [-1.980420515885623, -1.9804205158854964];  P(theta) in [1.9804205158854962, 1.9804205158856232]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.5208470551078173, 0.5208470551078316]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [23.971569091014032, 23.971569091014192]
+  a = 1 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [4.712388980384687, 4.712388980384693]
+  f = u + A_P >= theta                                       certified  f in [2.731968464499064, 2.731968464499197]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [24.647582389819203, 24.647582389819252]
+  z > theta + L                                              certified  
+  b = 3, B_N in [16.493361431346404, 16.493361431346425], s = z - B_N in [8.154220958472775, 8.15422095847285]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [7.068583470577028, 7.068583470577042]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 2.7319684644991304, s = 8.154220958472813 with (a, b) = (1, 3):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.5210154390047503, 0.5210154390048279]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.0019213566585077634, 0.001921356658555889]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 2.607e-3
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -1.154e0 / 4.821e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 1.0e-12): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [5.415072876657829, 5.415072876658367]   g(t)/g(theta) in [0.9998452956000465, 0.9998452956000615]
+    t1 = psi_in   in [24.014823195513568, 24.014823195514158]   g(t)/g(theta) in [0.5208493811211772, 0.5208493811211915]
+    t2 = m - phi  in [4.915473697548487, 4.915473697549029]   g(t)/g(theta) in [0.9998595677558778, 0.9998595677558928]
+    t3 = psi_out  in [-1.1179099022669297, -1.1179099022664196]   g(t)/g(theta) in [1.4788554822346043, 1.478855482234904]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.12220730827130247, 0.12220730827219775], diagonal^2/g(theta) in [0.24441461654276328, 0.24441461654423355]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [5.1652732871031555, 5.165273287103701]
+  phi in (0, pi/4)                                           certified  phi in [0.2497995895544002, 0.24979958955493997]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0000021178089546491914, 0.000002117810013135824]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.000006013127748616397, 0.0000060131289032483446]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [-2.765818679282944, 26.218378716614094]
+  square: 7 certified, 0 undecided
+  scan E2: theta in [-9, 24], 661 grid points: Lambda_q >= P + 7 pi certified at 6, certified false at 655, undecided 0
+    grid runs where it holds: [0.000, 0.250]
+
+=== E3: staircase, drops by the factor 992 within 1/64 radian, flat of 40 radians ===
+  theta = 0, L = 39
+  g(theta) in [0.9999999999999971, 1.0000000000000058]
+  u (g(u) = 2 g(theta)) in [-0.0015696267675733427, -0.0015696267675713426];  P(theta) in [0.0015696267675713424, 0.001569626767573343]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.9902973771492322, 0.9902973771492471]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [21.99271820189611, 21.992718201896142]
+  a = 1 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [4.712388980384687, 4.712388980384693]
+  f = u + A_P >= theta                                       certified  f in [4.710819353617112, 4.710819353617123]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [40.00726647605265, 40.007266476052735]
+  z > theta + L                                              certified  
+  b = 5, B_N in [29.059732045705577, 29.059732045705598], s = z - B_N in [10.94753443034705, 10.94753443034716]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [7.068583470577028, 7.068583470577042]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 4.710819353617118, s = 10.947534430347105 with (a, b) = (1, 5):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.9931684348710109, 0.9931684348765875]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9555029841836912, 0.9555029841844747]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -9.915e2 / 9.949e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 1.0e-12): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [6.287082382089734, 6.287082382089843]   g(t)/g(theta) in [0.9984294639889586, 0.9984294639889737]
+    t1 = psi_in   in [37.69909677549697, 37.69909677549714]   g(t)/g(theta) in [0.9906194997904781, 0.9906194997904932]
+    t2 = m - phi  in [6.27925908270141, 6.27925908270152]   g(t)/g(theta) in [0.9984314167440218, 0.9984314167440369]
+    t3 = psi_out  in [-0.00001408963811375034, -0.000014089638113515924]   g(t)/g(theta) in [1.0062413809424398, 1.006241380942578]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.00003055381962513506, 0.00003055381962998498], diagonal^2/g(theta) in [0.000061107639253282, 0.00006110763925686468]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [6.283170732395569, 6.283170732395686]
+  phi in (0, pi/4)                                           certified  phi in [0.003911649694106953, 0.003911649694216648]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0000004851457860175094, 0.0000004851459052678376]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.0000004927963530576561, 0.0000004927966656964601]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [-0.7869677901650192, 41.57806280284754]
+  square: 7 certified, 0 undecided
+  scan E3: theta in [-50, 39], 891 grid points: Lambda_q >= P + 7 pi certified at 91, certified false at 800, undecided 0
+    grid runs where it holds: [0.000, 9.000]
+
+=== E3b: the same spiral, theta = 8 inside the flat (P about 8, a = 2) ===
+  theta = 8, L = 31
+  g(theta) in [0.9980019986673302, 0.998001998667336]
+  u (g(u) = 2 g(theta)) in [-0.0015650977820660938, -0.0015650977820640937];  P(theta) in [8.001565097782063, 8.001565097782068]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.9922799538193446, 0.9922799538193569]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [29.9927136729106, 29.992713672910636]
+  a = 2 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [10.99557428756427, 10.995574287564281]
+  f = u + A_P >= theta                                       certified  f in [10.994009189782203, 10.994009189782219]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [40.00727100503815, 40.007271005038234]
+  z > theta + L                                              certified  
+  b = 3, B_N in [16.493361431346404, 16.493361431346425], s = z - B_N in [23.51390957369172, 23.513909573691834]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [21.351768777756607, 21.351768777756636]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 10.994009189782211, s = 23.513909573691777 with (a, b) = (2, 3):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.9958551757083903, 0.9958551757178872]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9527984575070902, 0.9527984575078711]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -9.915e2 / 9.902e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 1.0e-12): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [12.568717475067338, 12.568717475067453]   g(t)/g(theta) in [0.9988584726698104, 0.9988584726698226]
+    t1 = psi_in   in [31.415922441218402, 31.4159224412185]   g(t)/g(theta) in [0.9941631205479601, 0.9941631205479722]
+    t2 = m - phi  in [12.564016154726286, 12.564016154726401]   g(t)/g(theta) in [0.9988596466589141, 0.9988596466589263]
+    t3 = psi_out  in [-0.000003507007945843115, -0.0000035070079456089925]   g(t)/g(theta) in [1.0035549987807033, 1.0035549987808383]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.000011038577547099904, 0.000011038577549356525], diagonal^2/g(theta) in [0.000022077155095265677, 0.000022077155097635878]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [12.566366814896806, 12.566366814896934]
+  phi in (0, pi/4)                                           certified  phi in [0.0023506601704683648, 0.0023506601705838306]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0000002924542905437148, 0.00000029245442400460114]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.0000002952170596870473, 0.0000002952173012715776]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [-0.7869632611795119, 41.57806733183304]
+  square: 7 certified, 0 undecided
+
+  E4 flats start at [0.0, 20.25, 59.5, 135.75, 284.25, 573.625]
+
+=== E4: staircase with drops by 1.9503 at all scales, theta at the start of the flat k = 2 ===
+  theta = 59.5, L = 76.125
+  g(theta) in [0.2623698839581213, 0.2623698839581308]
+  u (g(u) = 2 g(theta)) in [20.240962881526947, 20.24096288152699];  P(theta) in [39.259037118473, 39.25903711847306]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.7153380863524779, 0.7153380863526421]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [61.25018569360154, 61.25018569360163]
+  a = 7 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [42.41150082346219, 42.41150082346223]
+  f = u + A_P >= theta                                       certified  f in [62.65246370498913, 62.65246370498922]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [2237.5777978386463, 2237.577797838651]
+  z > theta + L                                              certified  
+  b = 339, B_N in [2127.6436246436865, 2127.643624643689], s = z - B_N in [109.93417319495755, 109.9341731949644]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [104.26769531365451, 104.26769531365458]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 62.652463704989174, s = 109.93417319496098 with (a, b) = (7, 339):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.06885485814925449, 0.06885485814960701]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9587477813333531, 0.9587477813337967]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -4.924e-1 / 2.528e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 3.2e-11): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [103.83503632520747, 103.8350363252151]   g(t)/g(theta) in [0.9994168143777211, 0.9994168143777944]
+    t1 = psi_in   in [2233.2360013172984, 2233.2360013173356]   g(t)/g(theta) in [0.06876941130790783, 0.06876941130791973]
+    t2 = m - phi  in [102.63736978453134, 102.63736978453898]   g(t)/g(theta) in [0.9994325640818023, 0.9994325640818751]
+    t3 = psi_out  in [59.253906648270295, 59.253906648274764]   g(t)/g(theta) in [1.9300799671401292, 1.9300799671632847]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.6351027669232306, 0.63510276696979], diagonal^2/g(theta) in [1.2702055338682736, 1.2702055339177039]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [103.23620305486936, 103.2362030548771]
+  phi in (0, pi/4)                                           certified  phi in [0.5988332703342462, 0.598833270341878]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0000007436502897917307, 0.0000007436625253376407]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.000020871412289125143, 0.000020871459582849642]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [19.455564718129544, 2239.148594165441]
+  square: 7 certified, 0 undecided
+
+=== E4b: the same spiral, theta at the start of the flat k = 3 ===
+  theta = 135.75, L = 148.375
+  g(theta) in [0.13439124424524418, 0.13439124424525328]
+  u (g(u) = 2 g(theta)) in [59.49096288152691, 59.490962881527025];  P(theta) in [76.25903711847296, 76.2590371184731]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.7153380863524028, 0.71533808635272]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [98.2501856936015, 98.25018569360168]
+  a = 13 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [80.11061266653971, 80.11061266653977]
+  f = u + A_P >= theta                                       certified  f in [139.6015755480666, 139.60157554806682]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [4382.077797838644, 4382.077797838653]
+  z > theta + L                                              certified  
+  b = 663, B_N in [4163.395664169871, 4163.395664169876], s = z - B_N in [218.68213366876805, 218.68213366878174]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [218.21680715673202, 218.21680715673216]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 139.6015755480667, s = 218.6821336687749 with (a, b) = (13, 663):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.06882354134113469, 0.06882354134173958]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9588846370494324, 0.958884637050287]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -2.522e-1 / 1.295e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 3.2e-10): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [216.88229654728374, 216.88229654759925]   g(t)/g(theta) in [0.9994528829672671, 0.9994528829674048]
+    t1 = psi_in   in [4382.005240619494, 4382.005240619768]   g(t)/g(theta) in [0.04855767870343594, 0.04855767873908332]
+    t2 = m - phi  in [215.62449425693788, 215.6244942571437]   g(t)/g(theta) in [0.9994613626938008, 0.9994613626939365]
+    t3 = psi_out  in [134.57198674345491, 134.571986743718]   g(t)/g(theta) in [1.950356566939841, 1.9503565669400527]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.6917156926775329, 0.6917156935915144], diagonal^2/g(theta) in [1.383431385429693, 1.3834313871084778]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [216.25339540211073, 216.2533954023716]
+  phi in (0, pi/4)                                           certified  phi in [0.6289011450700169, 0.6289011453306873]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.00000033441790492361173, 0.00000033494197282379906]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.000013442406270769423, 0.00001344294651062228]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [58.70556471812959, 4383.648594165438]
+  square: 7 certified, 0 undecided
+  scan E4: theta in [0, 573.625], 2001 grid points: Lambda_q >= P + 7 pi certified at 324, certified false at 1677, undecided 0
+    grid runs where it holds: [59.370, 66.827] [135.662, 160.615] [284.231, 343.601] [573.625, 573.625]
+
+  E5 flats start at [0.0, 16.0625, 48.125, 112.1875, 240.25, 496.3125]
+  scan E5: theta in [0, 496.3125], 2001 grid points: Lambda_q >= P + 7 pi certified at 881, certified false at 1120, undecided 0
+    grid runs where it holds: [16.130, 53.105] [112.167, 293.073] [496.312, 496.312]
+
+=== E5: drops alternately by 2.014 and 1.896 within 1/16 radian, flats doubling; theta = start of flat 2 + 1 ===
+  theta = 49.125, L = 62
+  g(theta) in [0.2615819101742888, 0.2615819101742983]
+  u (g(u) = 2 g(theta)) in [16.0578000564232, 16.057800056423236];  P(theta) in [33.06719994357676, 33.0671999435768]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.9995157422905959, 0.9995157422906692]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [55.058348518705294, 55.05834851870538]
+  a = 6 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [36.128315516282605, 36.12831551628264]
+  f = u + A_P >= theta                                       certified  f in [52.186115572705795, 52.18611557270588]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [2032.4228913961917, 2032.4228913961958]
+  z > theta + L                                              certified  
+  b = 309, B_N in [1939.1480654282993, 1939.1480654283005], s = z - B_N in [93.27482596789126, 93.27482596789652]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [87.60951000647493, 87.609510006475]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 52.18611557270584, s = 93.27482596789389 with (a, b) = (6, 309):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.06844158967080972, 0.06844158967189033]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9593545372269219, 0.959354537227685]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -4.943e-1 / 2.525e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 1.0e-11): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [54.35942180648473, 54.359421806489294]   g(t)/g(theta) in [0.9999591069157456, 0.9999591069158195]
+    t1 = psi_in   in [1995.2642690019395, 1995.2642690019586]   g(t)/g(theta) in [0.06839373398024043, 0.06839373398025206]
+    t2 = m - phi  in [53.16062124613082, 53.16062124613551]   g(t)/g(theta) in [0.9999684722059906, 0.9999684722060642]
+    t3 = psi_out  in [16.060910123821603, 16.060910123822193]   g(t)/g(theta) in [1.931533845135093, 1.9315338451479602]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.6365015329703463, 0.6365015329961646], diagonal^2/g(theta) in [1.2730030659522553, 1.2730030659806948]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [53.76002152630776, 53.76002152631243]
+  phi in (0, pi/4)                                           certified  phi in [0.5994002801746096, 0.5994002801792359]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.0000004405866818046888, 0.00000044059196824264296]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.00001244284089807479, 0.000012442865681805417]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [15.27240189302579, 2033.9936877229864]
+  square: 7 certified, 0 undecided
+
+=== E5b: the same, theta = start of flat 3 + 1 (the drop behind is by 1.896 < 2) ===
+  theta = 113.1875, L = 126
+  g(theta) in [0.12983330685894431, 0.12983330685895303]
+  u (g(u) = 2 g(theta)) in [112.12561220765079, 112.12561220765102];  P(theta) in [1.0618877923489831, 1.061887792349211]
+  (W1) g(theta + L) >= (25/48) g(theta)                      certified  g(theta+L)/g(theta) in [0.9995079336043313, 0.9995079336044664]
+  (W2) L >= P(theta) + 7 pi                                  certified  P + 7 pi in [23.05303636747752, 23.05303636747778]
+  a = 1 (least integer >= 1 with 2 pi a - pi/2 >= P: certified), A_P in [4.712388980384687, 4.712388980384693]
+  f = u + A_P >= theta                                       certified  f in [116.83800118803546, 116.83800118803572]
+  f < theta + 2 pi                                           certified  
+  z (g(z) = g(theta)/25) in [4080.489880833113, 4080.4898808331213]
+  z > theta + L                                              certified  
+  b = 630, B_N in [3956.0505490329465, 3956.0505490329488], s = z - B_N in [124.43933180016437, 124.43933180017486]
+  s in [theta + A_N, theta + A_N + 2 pi), b >= 2 integer     certified  theta + A_N in [120.25608347057701, 120.25608347057705]
+  s <= theta + L - 9 pi/4 (proof of W)                       certified  
+  Theorem H is checked at the f64 points f = 116.83800118803559, s = 124.43933180016961 with (a, b) = (1, 630):
+  f in F: g(f - A_P) + g(f + B_P) - 2 g(f) > 0               certified  value/g(theta) in [0.06842082043467006, 0.06842082043552855]
+  s in S: 2 g(s) - g(s - A_N) - g(s + B_N) > 0               certified  value/g(theta) in [0.9599284376755293, 0.9599284376769214]
+  s >= f + pi/2                                              certified  
+  no cliff in [f, s - pi/2]                                  certified  1 pieces, least margin/g(theta) >= 8.000e-2
+  hypotheses: 11 certified, 0 undecided  => Theorem H applies (if it is a theorem); now the square itself:
+  floating point, unconfirmed: S_0 on the curve E_in = 0 at the left / right side of Q: -1.067e-2 / 1.251e-1 (Theorem H predicts - / +)
+  float sign changes on a grid of 601 values of m: 1 (floating point, unconfirmed)
+  CERTIFIED SQUARE (Krawczyk, box radius 1.0e-11): exactly one solution of
+  P0 + P2 = P1 + P3, P3 - P1 = i (P2 - P0), P_j = r(t_j) e^(i t_j), with
+    t0 = m + phi  in [119.01130959042146, 119.01130959042327]   g(t)/g(theta) in [0.9999772510024839, 0.9999772510026185]
+    t1 = psi_in   in [4076.818643135678, 4076.8186431356926]   g(t)/g(theta) in [0.06839228793216263, 0.06839228793217719]
+    t2 = m - phi  in [117.81250207783089, 117.8125020778327]   g(t)/g(theta) in [0.9999819337487643, 0.9999819337488992]
+    t3 = psi_out  in [112.128720747239, 112.12872074723946]   g(t)/g(theta) in [1.9315668968141388, 1.9315668968241777]
+  four parameters pairwise distinct                          certified  
+  side^2 > 0 (non-degenerate)                                certified  side^2/g(theta) in [0.6365180684609063, 0.6365180684728907], diagonal^2/g(theta) in [1.2730361369277914, 1.2730361369402636]
+  m in (f + pi/4, s - pi/4)                                  certified  m in [118.41190583412613, 118.41190583412805]
+  phi in (0, pi/4)                                           certified  phi in [0.5994037562943785, 0.599403756296191]
+  psi_out - (m - 2 pi a) in [0, pi/4)                        certified  in [0.00000022029051649496975, 0.0000002202929323402714]
+  (m + 2 pi b) - psi_in in [0, pi/2]                         certified  in [0.000006221572220965753, 0.0000062215908656071414]
+  all parameters in [u - pi/4, z + pi/2] (Proposition W)     certified  window contains [111.34021404425359, 4082.0606771599078]
+  square: 7 certified, 0 undecided
+
+=== SUMMARY ===
+  all runs fully certified: true

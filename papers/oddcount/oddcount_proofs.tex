@@ -1,0 +1,161 @@
+% oddcount_proofs.tex -- paper K, appendix: proofs of the general-position statements of
+% Sections 2 and 3 (moved from paper B, gap_x_genpos.tex).
+\section{General position: proofs}\label{el:genpos-proofs}
+
+This appendix contains the proofs of Lemma~\ref{el:rank} (rank), of
+Lemma~\ref{el:T} (transversality), of Theorem~\ref{el:generic} (general
+position holds outside a closed nowhere dense set of polygons), of
+Lemma~\ref{el:local} (local invariance of the parity) and of the
+last statement of Lemma~\ref{el:tri}. The
+notation is that of Section~\ref{od:setting}: the maps $F$ and $H$, the open
+set $O$, incidence types with their rows $c_i$, and the corners $X(s,v)$. The
+proofs use nothing that comes after the statement they prove in
+Sections~\ref{od:setting} and~\ref{el:oddsec}. In these proofs ``type''
+means incidence type.
+
+\begin{proof}[Proof of Lemma~\ref{el:rank}]
+Let $\lambda\in\mathbb R^3$ with $\lambda\cdot dF_X=0$. The part of
+$\lambda\cdot dF_X$ that belongs to variations of $x_1$ is
+$2\lambda_1(x_1-x_2)+2\lambda_3(x_1-x_3)$; as $x_1,x_2,x_3$ are not collinear,
+$\lambda_1=\lambda_3=0$. The part that belongs to $x_4$ is then
+$-2\lambda_2(x_4-x_3)$, so $\lambda_2=0$. For $H$ at a square let
+$\nu\cdot d\tilde F_X=0$. The part belonging to $x_1$ is
+$2[\nu_1(x_1-x_2)+\nu_3(x_1-x_3)-\nu_4(x_1-x_4)]$ with
+$x_1-x_3=(x_1-x_2)+(x_1-x_4)$, so $\nu_1+\nu_3=0$ and $\nu_3-\nu_4=0$. The part
+belonging to $x_4$ is
+$2[-\nu_2(x_4-x_3)-\nu_3(x_4-x_2)+\nu_4((x_4-x_3)-(x_4-x_1))]$ with
+$x_4-x_2=(x_4-x_3)+(x_4-x_1)$, so $-\nu_2-\nu_3+\nu_4=0$ and
+$-\nu_3-\nu_4=0$. Hence $\nu=0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{el:T}]
+Let $\lambda$ annihilate the image and put $w=\lambda\cdot dF_X$ (or
+$\lambda\cdot d\tilde F_X$), $w=(w_1,\dots,w_4)$ with $w_i\in\mathbb R^2$. Varying the
+vertex $v_m$ gives (i) $\sum_ic_{i,m}w_i=0$ for every $m$; varying $s_i$ gives
+(ii) $w_i\cdot e_{k_i}=0$ for every corner in an open side, where
+$e_k=v_{k+1}-v_k$, the derivative of $(1-s)v_k+sv_{k+1}$ in $s$, is the
+direction of the side $k$. By
+Lemma~\ref{el:rank} it suffices to show $w=0$. By (i) the two coordinate
+vectors of $w$ lie in the left kernel of the $4\times n$ matrix $C=(c_{i,m})$.
+
+\emph{The rank of $C$.} Let $\sum_i\alpha_ic_i=0$ with
+$A=\{i:\alpha_i\ne0\}\ne\emptyset$, and let $U$ be the union of the supports of
+the rows $c_i$, $i\in A$. Every vertex of $U$ lies in the supports of at least
+two rows of $A$, so $2|U|\le8$ and $|U|\le4<n$: in the cycle of the $n$
+vertices, $U$ is a union of paths. Let $m,m+1,\dots,m+p$ be one of them. The
+rows of $A$ whose support contains $m$ have support $\{m\}$ or $\{m,m+1\}$, so
+they are corners on the closed side $[v_m,v_{m+1}]$; there are at least two,
+hence exactly two, and not both at $v_m$. The same holds at the other end
+$m+p$.
+\begin{itemize}
+\item $p=0$: two corners at one vertex; excluded.
+\item $p=1$: the two corners on the closed side $m$ each cover both $m$ and
+$m+1$, so both are in the open side, and their rows $(1-s,s)$, $(1-s',s')$ with
+$s\ne s'$ are independent; impossible.
+\item $p\ge2$: the two rows covering $m$ and the two covering $m+p$ are four
+different rows, so $A$ is all four corners and $U$ is this path. An interior
+vertex of the path is covered by these rows only, whose supports lie in
+$\{m,m+1\}\cup\{m+p-1,m+p\}$; so $p\le3$. If $p=3$, the vertex $m+1$ is covered
+only by the two corners of the side $m$, which are then both in the open side,
+and their rows would have to cancel in the coordinates $m$ and $m+1$;
+impossible as for $p=1$. So $p=2$: two corners on the closed side
+$[v_m,v_{m+1}]$, two on $[v_{m+1},v_{m+2}]$, none at $v_{m+1}$.
+\end{itemize}
+So $C$ has rank $4$, and $w=0$, except in this last case.
+
+\emph{The last case.} The rows of the side $m$ span the coordinate plane
+$(m,m+1)$, those of the side $m+1$ the plane $(m+1,m+2)$, so $C$ has rank $3$
+and its left kernel is spanned by one vector $\alpha$. For the two corners
+$i,j$ of the side $m$, $\alpha_ic_i+\alpha_jc_j$ is a multiple of the basis
+vector of the coordinate $m+1$; neither $c_i$ nor $c_j$ is such a multiple,
+since no corner is at $v_{m+1}$, so $\alpha_i,\alpha_j\ne0$. The same holds on
+the side $m+1$. Hence $w_i=\alpha_iu$ for one $u\in\mathbb R^2$ with all
+$\alpha_i\ne0$. Each of the two closed sides has at most one corner at its
+outer end, so it has a corner in the open side, and (ii) gives
+$u\cdot e_m=0=u\cdot e_{m+1}$. If $e_m$ and $e_{m+1}$ were parallel the four
+corners would be on a line, which $O$ excludes. So $u=0$ and $w=0$.
+\end{proof}
+
+The hypothesis $n\ge5$ is used only for $|U|<n$. Straight angles at
+vertices are allowed in a simple $n$-gon, so the lemma covers polygons with
+straight vertices.
+
+Lemma~\ref{el:T} was also tested by an exact computation (program
+\file{rankcheck}, arithmetic in the field of $2^{61}-1$ elements): for every
+incidence type with $n=5,6,7$, at three random instances each, the rank is $3$ at
+$136\,152$ zeros of $F$ and at $137\,124$ arbitrary configurations in $O$, and
+$4$ for $H$ at $135\,180$ squares, with no exception; the matrix $C$ has rank
+less than $4$ exactly in the last case of the proof. This tests the general
+point of each incidence type and does not replace the proof.
+
+\begin{proof}[Proof of Theorem~\ref{el:generic}]
+Fix an incidence type with $k$ free parameters, let $G(s,v)=F(X(s,v))$ (or $H$), and let
+$D$ be the open semialgebraic set of all $(s,v)$ with $s\in(0,1)^k$ and
+$X(s,v)\in O$. By Lemma~\ref{el:T}, $0$ is a regular value of $G$ on $D$ (the
+zeros of $H$ in $O$ are the squares). By the transversality theorem
+\cite[Chapter~2, \S3]{gp}, for all $v$ outside a set of measure zero, $0$ is a
+regular value of $s\mapsto G(s,v)$; when $k$ is smaller than the number of
+equations this means that $G(\cdot,v)$ has no zero. The exceptional set of $v$
+is the projection of the semialgebraic set of the $(s,v)\in D$ with $G=0$ at
+which the derivative in $s$ is not onto, so it is semialgebraic
+\cite{bcr}; a semialgebraic set of measure zero in $\mathbb R^{2n}$ has dimension
+at most $2n-1$, and so has its closure \cite{bcr}.
+
+Applied to $F$: for the types with four free parameters this gives (Z1); for
+those with at most two free parameters, three equations in at most two
+unknowns, the first half of (Z2); for those with three, the second half.
+Applied to $H$: for four free parameters, the invertibility in (Z3); for at
+most three, that no square has a corner at a vertex. Incidence types with two corners on
+one side are treated like the others. There are finitely many incidence types; let $B_n$
+be the intersection of $\cP_n$ with the union of the closures of the exceptional
+sets.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{el:local}]
+Let $V$ be the convex open subset of $\cP_n$ in the statement, which contains
+$P_0$ and $P_1$. For small $u\in\mathbb R^{2n}$ put
+$P_\tau(u)=(1-\tau)P_0+\tau P_1+\tau(1-\tau)u$, $0\le\tau\le1$; these polygons
+lie in a compact subset of $V$. Let $W(u)$ be the set of pairs $(\tau,q)$ with
+$q$ a cyclic square of $P_\tau(u)$.
+
+For $0<\tau<1$ the derivative of $H$ in $u$ is $\tau(1-\tau)$ times its
+derivative in the vertices, so by Lemma~\ref{el:T}, which holds also for
+polygons with straight vertices (Section~\ref{el:genpos-proofs}), the map $(s,\tau,u)\mapsto H$ has $0$ as a
+regular value, for every incidence type. By the transversality theorem, for almost every
+$u$: for the types with four free parameters, $0$ is a regular value of
+$(s,\tau)\mapsto H$, five variables and four equations, so $W(u)$ is a smooth
+curve where all corners are in open sides; no point of $W(u)$ has two corners
+at vertices, three variables and four equations; and where one corner is at a
+vertex the $4\times4$ matrix of the derivatives in the other three side
+parameters and $\tau$ is invertible. This matrix does not depend on the side
+from which the corner approaches the vertex, since at the vertex the corner is
+$v_m(\tau)$ from either side. So, by the implicit function theorem on each
+side, $W(u)$ is near such a point the graph of a continuous function of the
+position of that corner along the polygon: there is exactly one continuation
+through the vertex. Fix such a $u$.
+
+Near $\tau=0$ and $\tau=1$: the squares of $P_0$ and $P_1$ are non-degenerate
+with corners in open sides, by (Z3), so by the implicit function theorem each
+of them lies on one arc of $W(u)$, which is a graph over $\tau$, and by
+Lemma~\ref{el:nosmall} and its consequence there are no other points of $W(u)$
+with $\tau$ near $0$ or $1$. And $W(u)$ is compact, again by
+Lemma~\ref{el:nosmall}: a limit of cyclic squares is a cyclic square.
+
+So $W(u)$ is a compact $1$-manifold whose boundary consists of the cyclic
+squares of $P_0$ and those of $P_1$. A compact $1$-manifold has an
+even number of boundary points.
+\end{proof}
+
+\begin{proof}[Proof of the last statement of Lemma~\ref{el:tri}]
+The kernel of $d\tilde F_X$ at a square has dimension $4$ by
+Lemma~\ref{el:rank} and contains the infinitesimal similarities
+$\xi(x)=t+\omega\,Rx+\sigma x$ ($R$ the rotation by $90^\circ$), which form a
+space of dimension $4$; so it consists of them. The matrix is singular exactly
+if some $\xi\ne0$ is tangent, at each corner, to the side through it. Put the
+base on the line $y=0$, with corners $(p,0)$, $(q,0)$, $p\ne q$. Tangency there
+gives $t_y+\omega p=t_y+\omega q=0$, so $\omega=0$ and $t_y=0$. If $\sigma=0$,
+then $\xi=(t_x,0)$ is parallel to the two other sides, which are not parallel
+to the base, so $t_x=0$. If $\sigma\ne0$, then $\xi(x)=\sigma(x-z)$ with $z$ on
+the line of the base, and tangency at the two upper corners puts $z$ on the
+lines of both other sides; so $z$ is the apex, which is not on that line.
+\end{proof}

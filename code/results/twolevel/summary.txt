@@ -1,0 +1,58 @@
+Two-level hub attempt on the gap conjecture S >= min(sqrt2 rho, G)   (program: code/rust/src/bin/twolevel.rs;
+certification: midattack eval = gapx/gapmid branch and bound; descent: midattack descend)
+Status labels: PROVED exact / certified (proved enclosure) / floating point, unconfirmed.
+
+RESULT: no counterexample.  Smallest certified S/G = 2.6679 (H(1000) + 2 hairs + 10 min descent), far above 1.
+
+1. Baseline (base.txt, base_eval.txt)
+  P(30)  1 square  S 33.996843 edges [1,5,8,10]   rho [90.8963,90.8972]   G [1.254718,1.255974]   S/G >= 27.068   certified
+  P(100) 1 square  S 31.469394 edges [1,5,8,10]   rho [300.8816,300.8846] G [1.242274,1.243518]   S/G >= 25.307   certified
+  H(30)  15 squares S 242.685902                  rho [87.9665,87.9674]   G [13.138215,13.151367] S/G >= 18.453   certified
+  H(100)  9 squares S 575.627354                  rho [297.6734,297.6764] G [13.752356,13.766123] S/G >= 41.815   certified
+  H(1000) 7 squares S 40.716513 edges [0,6,11,11] rho [2997.572,2997.602] G [13.963371,13.977349] S/G >= 2.913    certified
+  (square counts and edge lists PROVED exact; no sliding families)
+  Observation (exact): in H(1000) the G-pair a=(39,-5987) (vertex), b on e7 is spanned by a square of side 14.013474
+  whose first two corners are (38.964,-5987.000) and (52.977,-5986.972): a square sitting on the narrowest admissible pair.
+
+2. One door + room at a corner of the hub square (door_P100.txt, door_H1000.txt, multi_H1000.txt)
+  On P(100) the hub-square corners on edges 1 and 5 lie on thin exterior wedges (walls between rooms, thickness < 1
+  near the hub): no room of size >= G/2 fits (NOT SIMPLE, exact).  Corners on edges 8, 10: the square survives in every
+  family (w = G/4..G/20, M = 0.5G..20G, triangle/quad/tilted): its corner passes the door and lands on the first room
+  wall; S 31.469 -> 31.69..32.04 (exact), number of squares 1 -> 7..19, all new ones of side ~31.
+  On H(1000) only corner 3 (edge 11) admits a room; the square GROWS with the room: S 40.72 -> 47.7 (M=G/2) -> 100 (M=5G)
+  -> 141 (quad, M=5G).  Multi-door versions: all NOT SIMPLE (walls too thin).
+  Two-level copies of P(2),P(4),P(8) spliced at a hub corner (two.txt): S 31.5..32.4 (P100), 51..128 (H1000). Never below.
+
+3. Mechanism (exact square lists along one-parameter families; directions floating point)
+  With three corners on fixed lines, the free corner moves on a line L and the side is affine along L
+  (rate lambda = dS/d|corner|: P(100) corners: -1.420, +1.4145, +1.402, +1.407; H(1000): +0.91, -0.995, +0.92, +2.00).
+  A room behind a door at that corner is a Jordan arc from jamb A to jamb B; L crosses AB once, so it must leave the room
+  through the arc: the square continues with side S + lambda * (distance along L to the arc).  Rooms in the growing
+  direction enlarge S (H(1000): 40.7 -> 141); rooms of diameter D change S by at most |lambda| D.
+  The useful version is a HAIR (thin slit of width G/1000 along L in the shrinking direction):
+  P(100), hair at corner 0 (edge 1), length L: S = 31.469 -> 31.382 (0.05G), 30.774 (0.4G), 28.687 (1.6G), 25.906 (3.2G),
+  20.650 (6.4G) [exact], linear with slope -1.42 until another corner reaches the end of its edge (reach 7.6 float).
+  Certified: P100_hair_s0: 17-gon, 5 squares, S = 20.649567, G in [1.243274,1.244519], rho unchanged, S/G >= 16.592.
+  After that the square has two corners at hub vertices; every further hair leaves it at 20.650 (exact): stop.
+  H(1000): the hub squares come as a cluster (40.72, 39.07, 39.02 on edges {0,1}x{6,7}x11x11); shrinking one hair
+  makes another member the largest, and hairs give birth to new members near 39.1: S 40.717 -> 39.340 and no further.
+  Certified: H1000_hair_s1: S 39.339607, G [13.963371,13.977349], S/G >= 2.8145.
+
+4. Descent 10 min (descend.txt; float objective, exact constraints), endpoints certified (descended_eval.txt):
+  P100_hair_s0_t1_desc  S 20.649567  G [1.693877,1.695572]  S/G >= 12.1785  certified
+  H1000_hair_s1_t0_desc S 39.339041  G [14.730392,14.745137] S/G >= 2.6679 certified   <- smallest certified S/G here
+  Both gains came from INCREASING G (thickening the wall where the G-pair lives), not from lowering S.
+
+5. Certification of S/G < 1.02: nothing qualified.
+
+6. Pattern (observation, not proved): a hub square is never removed by structure attached at one of its corners:
+  it follows L into the new structure and stops on its boundary (Jordan-arc argument above, which is elementary and
+  could be made a lemma: if the polygon is changed only by replacing a segment AB containing one corner of a square
+  whose other three corners lie in edge interiors at distance > |lambda'| D from the edge ends, a square of side
+  within |lambda| D survives).  Squares die only in pairs (folds), which needs a partner square of the SAME size,
+  i.e. structure at the scale of the square, not at the scale of the door.  So level 2 with rooms M << S1 cannot
+  remove the level-1 hub square; rooms M ~ S1 can, but then they carry squares of size ~M themselves.
+  The best reduction tool found (hairs) shrinks a square only until its corners reach hub vertices; the hub vertices
+  of P(m) span ~12-25 units (fixed offsets), which sets S ~ 20 >> G ~ 1.24.
+  Not tried: hairs that switch to the adjacent edge at a vertex (continuation past reach 0), hairs on cluster
+  partners simultaneously, rooms of size ~S1 arranged as a full second hub, longer descents.

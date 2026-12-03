@@ -46,3 +46,16 @@ import Gap.HubPFinal
 import Gap.AreaIdentity
 import Gap.ThreePoints
 import Gap.Transfer
+import Gap.Mid
+import Gap.MidSemicont
+import Gap.MidMore
+import Gap.SpiralV
+import Gap.SquareAlgebra
+import Gap.SpiralVH
+import Gap.RectConst
+import Gap.RectAlgebra
+import Gap.BeadsNum
+import Gap.BeadsCore
+import Gap.PoincareMiranda
+import Gap.SpiralH
+import Gap.SpiralW

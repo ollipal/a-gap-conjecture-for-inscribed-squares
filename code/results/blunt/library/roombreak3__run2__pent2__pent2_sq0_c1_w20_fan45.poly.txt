@@ -1,0 +1,13 @@
+# bluntloop: blunt loops for Theorem G' (the theorem is UNREFEREED; this file is about whether its hypothesis is met).
+# All statuses below are exact/certified unless labelled float.
+polygon roombreak3__run2__pent2__pent2_sq0_c1_w20_fan45.poly: 9 corners
+rho in [1.043254173, 1.043264605] PROVED
+G = g_mid in [0.036847773, 0.036847773] (certified by gapmid / refined)   G/rho <= 0.035320
+corners with interior angle < 48.19 deg (tip pairs sharp): [3:42.2]
+levels: N = 69: cells: no loop, nodes: loop (refine);  |  N = 132: cells: no loop, nodes: loop (refine);  |  N = 260: NO LOOP on node grid (exact);  |  N = 517: NO LOOP on node grid (exact);
+QUESTION A: NO LOOP ON THE GRID
+N = 517: 8-connected path of 268 SHARP node pairs (each exact: 5 d^2 <= 4 F^2) from the bottom to the top; the blunt nodes contain no 4-connected loop going once round
+path features (compressed): (p on edge 2, q on edge 3, F at v3) (p on edge 1, q on edge 3, F at v3) (p on edge 1, q on edge 4, F at v3) (p on edge 0, q on edge 4, F at v3) (p on edge 0, q on edge 5, F at v3) (p on edge 0, q on edge 6, F at v3) (p on edge 8, q on edge 6, F at v3) (p on edge 7, q on edge 6, F at v3) (p on edge 7, q on edge 7, F at v3)
+corners attaining F on the path: v3 (angle 42.2)
+QUESTION B: no certified graph loop with forward arc < L/2: no bound
+ROW	roombreak3__run2__pent2__pent2_sq0_c1_w20_fan45.poly	9	1.043254173	0.036847773	0.036847773	NO LOOP ON THE GRID	noBloop	-	-	517	0.3s

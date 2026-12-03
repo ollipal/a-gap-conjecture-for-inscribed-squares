@@ -1,0 +1,490 @@
+%======================================================================
+\section{A Jordan curve with every point bad}\label{pf:rough}
+
+In this section $|\cdot|_\infty$ is the maximum norm of the plane, and
+$N_w(A)$ is the closed $|\cdot|_\infty$-neighbourhood of radius $w$ of a set
+$A$. For a rectifiable arc $\alpha$ from $u$ to $v$ the \emph{anomaly} is
+$\Lambda(\alpha)=\int_\alpha\lambda-\int_{[u,v]}\lambda$, $[u,v]$ the
+segment \cite[Section~7]{nVariation}; it is the integral of $\lambda$ over
+the closed curve ``$\alpha$, then the segment back'', so it does not change
+under translations and rotations and is multiplied by $h^2$ under a
+similarity of ratio $h$ that preserves orientation. We use Green's formula
+in the form: for a rectifiable Jordan curve $C$, $|\oint_C\lambda|$ is the
+area of the bounded component of $\R^2\setminus C$. Of the theory of
+Asano and Ike this section uses only the definition of Liouville regularity
+\cite[Definition~1.5]{ai-liouville} and, for the corollaries in
+Theorem~\ref{pf:nowhere}, \cite[Lemma~2.2 and Corollary~3.5]{ai-liouville}
+(sub-arcs of Liouville regular arcs are Liouville regular; rectifiable
+arcs are Liouville regular). It does not use \cite[Theorem~1.3]{ai-rect}.
+
+\subsection{A crosscut lemma and a test for non-regularity}
+
+The following lemma is the argument of the proof of
+\cite[Lemma~6.2]{ai-liouville} without the $C^1$ piece that is assumed
+there.
+
+\begin{lemma}[crosscuts]\label{pf:R}
+Let $\gamma\colon[a,b]\to\R^2$ be a Liouville regular Jordan arc with
+Liouville primitive $f$, and $Q$ a closed Jordan domain with polygonal
+boundary such that $\gamma([s,t])$ lies in the interior of $Q$ for some
+$a<s\le t<b$, and $\gamma(a),\gamma(b)\notin Q$. Then there are $s^*<s$
+and $t^*>t$ with $\gamma(s^*),\gamma(t^*)\in\partial Q$ and
+$\gamma([s^*,t^*])\subset Q$ such that for each of the two arcs $\beta$ of
+$\partial Q$ from $\gamma(t^*)$ to $\gamma(s^*)$
+\[
+\Bigl|f(t^*)-f(s^*)+\int_\beta\lambda\Bigr|\ \le\ \Area(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\gamma_n$ be $C^1$ embeddings of $[a,b]$ with $\gamma_n\to\gamma$ and
+$f_n\to f$ uniformly, $f_n(u)=\int_a^u\gamma_n^*\lambda$.
+(1) $\gamma([s,t])$ is a compact subset of the open set $\operatorname{int}Q$
+and the complement of $Q$ is open; so for large $n$, $\gamma_n([s,t])$ lies
+in $\operatorname{int}Q$ and $\gamma_n(a),\gamma_n(b)\notin Q$.
+(2) Let $s_n$ be the largest parameter $\le s$ with
+$\gamma_n(s_n)\in\partial Q$ and $t_n$ the smallest one $\ge t$. They exist
+by (1), $s_n<s$, $t_n>t$, and $\gamma_n$ maps $(s_n,t_n)$ into
+$\operatorname{int}Q$: the image is connected, meets $\operatorname{int}Q$
+and misses $\partial Q$.
+(3) Let $\beta_n$ be either arc of $\partial Q$ from $\gamma_n(t_n)$ to
+$\gamma_n(s_n)$ (distinct points, $\gamma_n$ being injective). The curve
+``$\gamma_n$ on $[s_n,t_n]$, then $\beta_n$'' is a piecewise $C^1$ Jordan
+curve in $Q$. The complement of $Q$ is connected, unbounded and disjoint
+from it, so it lies in the unbounded component, and the interior of the
+curve lies in $Q$. Green's formula gives
+$|f_n(t_n)-f_n(s_n)+\int_{\beta_n}\lambda|\le\Area(Q)$.
+(4) Pass to a subsequence with $s_n\to s^*$, $t_n\to t^*$. Then
+$\gamma(s^*)=\lim\gamma_n(s_n)\in\partial Q$, so $s^*\ne s$ and $s^*<s$;
+likewise $t^*>t$. Every $u\in(s^*,t^*)$ lies in $(s_n,t_n)$ for large $n$,
+so $\gamma(u)\in Q$. By uniform convergence and continuity of $f$,
+$f_n(t_n)-f_n(s_n)\to f(t^*)-f(s^*)$. As $\gamma(s^*)\ne\gamma(t^*)$, the
+arcs of $\partial Q$ between $\gamma_n(t_n)$ and $\gamma_n(s_n)$ that run
+the same way round converge to the two arcs between $\gamma(t^*)$ and
+$\gamma(s^*)$, and the integral of $\lambda$ over an arc of a fixed polygon
+is continuous in its end points.
+\end{proof}
+
+The points $s^*,t^*$ depend on the approximating sequence and on a
+subsequence; a user of the lemma must control all pairs that it can
+produce. The test below does this through a hypothesis on $\gamma$ and $Q$
+alone.
+
+\begin{lemma}[tubes]\label{pf:tubelemma}
+Let $Q$ be a closed Jordan domain with polygonal boundary, $\eta$ a
+rectifiable Jordan arc from $a$ to $b$ with $a,b\in\partial Q$ and the rest
+of $\eta$ in $\operatorname{int}Q$, and $E_a,E_b$ two disjoint straight
+segments contained in $\partial Q$ with $a\in E_a$, $b\in E_b$. Let $p\in
+E_a$, $q\in E_b$ and $\beta$ one of the two arcs of $\partial Q$ from $q$
+to $p$. Then, with $M=\max_Q|\xi|$,
+\[
+\Bigl|\int_\beta\lambda+\int_\eta\lambda\Bigr|\ \le\ \Area(Q)+M\,(\operatorname{length}E_a+\operatorname{length}E_b).
+\]
+\end{lemma}
+
+\begin{proof}
+The circle $\partial Q$ consists of $E_a$, an arc $\sigma_+$, $E_b$ and an
+arc $\sigma_-$, in this cyclic order. The arc $\beta$ runs from $q$ along
+$E_b$ to one end of $E_b$, then along the whole of $\sigma_+$ (say), then
+along $E_a$ from its end to $p$. On a straight segment the integral of
+$\lambda$ is additive with sign: $\int_{[b,q]}\lambda+\int_{[q,e]}\lambda
+=\int_{[b,e]}\lambda$ for any three points $b,q,e$ of the segment. Hence
+$\int_\eta\lambda+\int_{[b,q]}\lambda+\int_\beta\lambda+\int_{[p,a]}\lambda$
+is the integral of $\lambda$ over the Jordan curve $C_+$ formed by $\eta$
+and the arc of $\partial Q$ from $b$ to $a$ through $\sigma_+$. $C_+$ lies
+in $Q$, so its interior does, and $|\oint_{C_+}\lambda|\le\Area(Q)$. The
+two segment integrals are at most $M$ times the lengths of $E_b$ and $E_a$.
+\end{proof}
+
+Combined with Lemma~\ref{pf:R}: if $\gamma(s^*)=p\in E_a$ and
+$\gamma(t^*)=q\in E_b$, then
+\begin{equation}\label{pf:11}
+\Bigl|f(t^*)-f(s^*)-\int_\eta\lambda\Bigr|\ \le\ 2\Area(Q)+M\,(\operatorname{length}E_a+\operatorname{length}E_b).
+\end{equation}
+
+\begin{proposition}[the tube test]\label{pf:tube}
+Let $\gamma\colon[\alpha,\beta]\to\R^2$ be a Jordan arc. Suppose there is
+$c>0$ such that for every $\epsilon>0$ there are:
+\begin{enumerate}
+\item[(T1)] a closed Jordan domain $Q$ with polygonal boundary, a
+rectifiable crosscut $\eta$ of $Q$ from $a$ to $b$ (as in
+Lemma~\ref{pf:tubelemma}), and disjoint straight segments $E_a\ni a$,
+$E_b\ni b$ in $\partial Q$;
+\item[(T2)] closed parameter intervals $U_a,U_b\subset(\alpha,\beta)$ and a
+parameter $u'$ with $\max U_a<u'<\min U_b$ and $\max U_b-\min U_a<\epsilon$,
+such that $\gamma(u')\in\operatorname{int}Q$, $\gamma(\alpha),\gamma(\beta)
+\notin Q$, every parameter $u$ with $\gamma(u)\in\partial Q$ lies in $U_a$ or
+in $U_b$, $\gamma(U_a)$ meets $\partial Q$ only in $E_a$, and $\gamma(U_b)$
+only in $E_b$;
+\item[(T3)] $|\Lambda(\eta)|\ge c+2\Area(Q)+M\,(\operatorname{length}E_a
++\operatorname{length}E_b+|a-b|)$, $M=\max_Q|\xi|$.
+\end{enumerate}
+Then $\gamma$ is not Liouville regular.
+\end{proposition}
+
+\begin{proof}
+Suppose $\gamma$ is Liouville regular, and fix one Liouville primitive $f$
+and one approximating sequence. For given $\epsilon$ take the data and apply
+Lemma~\ref{pf:R} with $s=t=u'$. It gives $s^*<u'<t^*$ with
+$\gamma(s^*),\gamma(t^*)\in\partial Q$. By (T2), $s^*$ lies in $U_a$ or
+$U_b$ and is smaller than $u'$, so $s^*\in U_a$ and $\gamma(s^*)\in E_a$;
+likewise $t^*\in U_b$ and $\gamma(t^*)\in E_b$. The chord $[a,b]$ need not
+lie in $Q$, but $\xi$ on it lies between $\xi(a)$ and $\xi(b)$, and $a,b\in
+Q$; so $|\int_{[a,b]}\lambda|\le M|a-b|$. With \eqref{pf:11} and (T3),
+$|f(t^*)-f(s^*)|\ge c$, while $t^*-s^*<\epsilon$. As $\epsilon\to0$ this
+contradicts the uniform continuity of $f$, which does not depend on
+$\epsilon$.
+\end{proof}
+
+\subsection{The lattice bead}\label{pf:beadsec}
+
+All points in this subsection have integer coordinates $(X,Y)$. For an
+integer $r\ge1$ the \emph{turn} $\tau_r$ is the polygonal path
+\[
+(-(r+2),r)\to(r,r)\to(r,-r)\to(-r,-r)\to(-r,r-2)
+\]
+(top, right, bottom and left side; clockwise; it ends where $\tau_{r-2}$
+starts). For an integer $T\ge1$ the \emph{lattice bead} $B_T$ is the
+polygonal path through the following points, in this order:
+\begin{itemize}
+\item entry: $(-(2T+4),0)$, $(-(2T+3),0)$, $(-(2T+3),2T+1)$;
+\item in-arm: $\tau_{2T+1},\tau_{2T-1},\dots,\tau_3$, then
+$(-3,1)\to(1,1)\to(1,-1)\to(0,-1)\to(0,0)$;
+\item out-arm: $(0,0)\to(-2,0)$, then $\tau_2,\tau_4,\dots,\tau_{2T}$, each
+traversed backwards;
+\item exit: $(-(2T+2),2T)\to(-(2T+2),-(2T+2))\to(2T+2,-(2T+2))\to(2T+2,0)\to(2T+4,0)$.
+\end{itemize}
+For $T=1$ the vertices are $(-6,0)$, $(-5,0)$, $(-5,3)$, $(3,3)$, $(3,-3)$,
+$(-3,-3)$, $(-3,1)$, $(1,1)$, $(1,-1)$, $(0,-1)$, $(0,0)$, $(-2,0)$,
+$(-2,-2)$, $(2,-2)$, $(2,2)$, $(-4,2)$, $(-4,-4)$, $(4,-4)$, $(4,0)$,
+$(6,0)$. The in-arm runs on the squares of odd sup-radius, the out-arm on
+those of even sup-radius, and the two arms are joined at the centre. Put
+$a=(0,2T+1)$, $b=(0,1)$, and let $\eta_T$ be the part of the in-arm from
+$a$ to $b$.
+
+\begin{lemma}\label{pf:bead}
+\textup{(a)} $B_T$ is a simple lattice path from $(-(2T+4),0)$ to
+$(2T+4,0)$; all its other points have $|\cdot|_\infty<2T+4$.
+\textup{(b)} $a$ and $b$ are interior points of straight runs of $B_T$.
+\textup{(c)} $S(T):=\int_{\eta_T}Y\,dX=\frac13(16T^3+42T^2+32T)$; the chord
+from $a$ to $b$ is vertical, so $S(T)=\Lambda(\eta_T)$. The length of
+$\eta_T$ is at most $8(T+1)^2$.
+\end{lemma}
+
+\begin{proof}
+(a) Points of $\tau_r$ have sup norm $r$, except those of the half-open
+piece $[-(r+2),-r)\times\{r\}$ of the top side (the overhang), which have
+second coordinate $r$ and first coordinate less than $-r$. Let $r<r'$ and
+$z\in\tau_r\cap\tau_{r'}$. Every point of $\tau_{r'}$ has sup norm at least
+$r'>r$, so $z=(x,r)$ with $-(r+2)\le x<-r$, a point of the overhang of
+$\tau_r$. It is not on the top side or the overhang of $\tau_{r'}$ (second
+coordinate $r'\ne r$), nor on its bottom or right side (second coordinate
+$-r'$, or first coordinate $r'>0$). So it is on the left side: $x=-r'$ and
+$r\le r'-2$; with $r'=-x\le r+2$ this gives $r'=r+2$ and
+$z=(-(r+2),r)$, the common end point of the two turns. Each single turn is
+simple (its left side stops at height $r-2<r$). Hence the turns of one arm
+follow each other without other contacts, and the two arms are disjoint. The
+centre piece $(0,-1)\to(0,0)\to(-2,0)$ has norm at most $2$, meets $\tau_2$
+only in $(-2,0)$ and the truncated $\tau_1$ only in $(0,-1)$. The entry lies
+on $X=-(2T+3)$ with $0\le Y\le2T+1$ and on the stub; the only other point of
+the path with norm at least $2T+3$ and $X<0$ is the end $(-(2T+3),2T+1)$ of
+the top side of $\tau_{2T+1}$, which is the junction. The exit lies on the
+square of norm $2T+2$ and on the stub with $X>0$; the only other points of
+that norm on the path are $(-(2T+2),2T+1)$ on the top side of
+$\tau_{2T+1}$, which is not on the exit (whose left side has $Y\le2T$), and
+the end $(-(2T+2),2T)$ of $\tau_{2T}$, which is the junction.
+(b) $a$ lies on the top side of $\tau_{2T+1}$, which runs from $X=-(2T+3)$
+to $X=2T+1$; $b$ on the run from $(-3,1)$ to $(1,1)$.
+(c) Only horizontal sides contribute. The partial turn $R=2T+1$ from $a$:
+top $R\cdot R$, bottom $(-R)(-2R)$, together $3R^2$. A full turn $\tau_r$:
+$r(2r+2)+2r^2=4r^2+2r$, for $r=3,5,\dots,2T-1$. The run from $(-3,1)$ to
+$(0,1)$: $3$. With $\sum_{r\text{ odd}\le2T-1}r^2=T(4T^2-1)/3$ and
+$\sum_{r\text{ odd}\le2T-1}r=T^2$,
+\[
+S(T)=3(2T+1)^2+4\Bigl(\frac{T(4T^2-1)}3-1\Bigr)+2(T^2-1)+3
+=\frac{16T^3+42T^2+32T}3 ;
+\]
+for instance $S(1)=9+18+3=30$. A full turn $\tau_r$ has length $8r$; the
+sum of $8r$ over odd $r\le2T+1$ is $8(T+1)^2$.
+\end{proof}
+
+An exact integer program confirmed (a), (b) and the values of (c) for
+$T=1,\dots,200$; the construction below uses $T$ far beyond this range, and
+for those values the proof above is what counts.
+
+\subsection{The construction}
+
+\paragraph{Parameters.} $H_0=1$ and for $n\ge1$
+\[
+T_n=2^{13}H_{n-1}^2,\quad N_n=128\,T_n,\quad H_n=N_nH_{n-1}=2^{20}H_{n-1}^3,\quad h_n=1/H_n,\quad m_n=2T_n+4 .
+\]
+So $H_n=2^{10(3^n-1)}$, $T_1=2^{13}$, $h_1=2^{-20}$, and for every $n$
+\begin{equation}\label{pf:par}
+T_n^3h_n^2=\tfrac12,\qquad m_n\le N_n/32,\qquad 2T_nh_n=\frac1{64H_{n-1}} .
+\end{equation}
+(With $H_n=2^{a_n}$, $a_n=3a_{n-1}+20$: $T_n^3h_n^2=2^{39+6a_{n-1}}/2^{40+6a_{n-1}}$;
+$m_n\le4T_n=N_n/32$ as $T_n\ge2$; $2T_nh_n=2^{14+2a_{n-1}}/2^{20+3a_{n-1}}$.)
+
+\paragraph{Base.} $\Gamma_0$ is a simple closed polygon with vertices in
+$\Z^2$ and sides parallel to the axes, for instance the boundary of the unit
+square, oriented. A \emph{unit segment of stage $n$} is a segment of
+$\Gamma_n$ of length $h_n$ between two neighbouring points of the lattice
+$h_n\Z^2$.
+
+\paragraph{Planting.} $\Gamma_n$ is obtained from $\Gamma_{n-1}$ as follows.
+For every unit segment $e$ of stage $n-1$, directed by the orientation, with
+unit direction $d$, midpoint $c$, and $d'$ the direction $d$ turned by
+$+90^\circ$, remove from $e$ the open segment between $c-m_nh_nd$ and
+$c+m_nh_nd$ and put in its place the image of $B_{T_n}$ under
+$(X,Y)\mapsto c+h_n(Xd+Yd')$. ($c\in h_n\Z^2$ because $N_n$ is even.) The
+closed $|\cdot|_\infty$-ball of radius $m_nh_n$ about $c$ is the \emph{box}
+of $e$.
+
+\begin{lemma}\label{pf:stages}
+Every $\Gamma_n$ is a simple closed polygon on the lattice $h_n\Z^2$ with
+sides parallel to the axes. Two unit segments of stage $n$ that are not
+consecutive are disjoint and have $|\cdot|_\infty$-distance at least $h_n$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$. Two disjoint closed unit segments of one square lattice of
+mesh $h$ have sup distance at least $h$: on one line there is a gap of at
+least $h$; on parallel lines the lines are at least $h$ apart; for
+$\{x_0\}\times[y_0,y_0+h]$ and $[x_1,x_1+h]\times\{y_1\}$ the distance is
+the larger of $\dist(x_0,[x_1,x_1+h])$ and $\dist(y_1,[y_0,y_0+h])$, which
+is $0$ or at least $h$. In a simple closed lattice polygon two unit
+segments with a common point are consecutive. The box of $e$ has half side
+$m_nh_n\le h_{n-1}/32$ by \eqref{pf:par}; its centre has sup distance at
+least $h_{n-1}/2$ from every other unit segment of stage $n-1$. So boxes of
+different unit segments are disjoint and the box of $e$ meets $\Gamma_{n-1}$
+only in the removed piece of $e$ and its end points. By
+Lemma~\ref{pf:bead}(a) the bead is a simple path in its box that meets the
+boundary of the box only in the two end points of the removed piece. The
+vertices of $\Gamma_{n-1}$ and the midpoints are in $h_n\Z^2$.
+\end{proof}
+
+\paragraph{Parametrisation.} $\gamma_0\colon\T\to\Gamma_0$ has constant
+speed. $\gamma_n=\gamma_{n-1}$ outside the parameter intervals $I'_e$ of the
+removed pieces, and on $I'_e$ it runs through the bead with constant speed.
+Then $\gamma_n$ has constant speed on every unit segment of stage $n$. Let
+$\mu_n$ be the largest parameter length of a unit segment of stage $n$. A
+unit segment of stage $n$ lies in an unremoved part of some $e$ (parameter
+length $|I_e|/N_n$) or in a bead (at most
+$|I'_e|=2m_n|I_e|/N_n\le|I_e|/16$), so
+\begin{equation}\label{pf:mu}
+\mu_n\le\mu_{n-1}/16,\qquad\text{and every $I'_e$ of stage $n$ has length at most }\mu_{n-1}/16 .
+\end{equation}
+Since $\gamma_n(u)$ and $\gamma_{n-1}(u)$ are equal or lie in one box,
+$|\gamma_n(u)-\gamma_{n-1}(u)|_\infty\le2m_nh_n\le h_{n-1}/16$, and for
+$m\ge n$
+\begin{equation}\label{pf:move}
+|\gamma_m(u)-\gamma_n(u)|_\infty\ \le\ \sum_{k>n}h_{k-1}/16\ \le\ h_n/8 .
+\end{equation}
+
+\begin{proposition}\label{pf:limit}
+$\gamma=\lim\gamma_n$ exists uniformly and is a Jordan curve $J$ of plane
+measure zero, with $|\gamma(u)-\gamma_n(u)|_\infty\le h_n/8$ for all $n$ and
+$u$. Every point of $\Gamma_n\cap h_n\Z^2$ is a point of $J$, and
+$\gamma=\gamma_n$ at its parameter.
+\end{proposition}
+
+\begin{proof}
+Uniform convergence and the bound follow from \eqref{pf:move}.
+Injectivity: let $u\ne v$. By \eqref{pf:mu} there is $n\ge1$ with $2\mu_n$
+smaller than both arcs of $\T$ between $u$ and $v$. Then the unit segments
+of stage $n$ that carry $\gamma_n(u)$ and $\gamma_n(v)$ are distinct and not
+consecutive, so they have sup distance at least $h_n$ (Lemma~\ref{pf:stages}),
+while $\gamma(u),\gamma(v)$ are within $h_n/8$ of them; so
+$|\gamma(u)-\gamma(v)|_\infty\ge3h_n/4>0$. Measure: $J$ lies in
+$N_{h_n/8}(\Gamma_n)$, whose area is at most $(h_n/4)L_n+h_n^2/16$, $L_n$
+the length of $\Gamma_n$. A bead of stage $n$ has at most $(2m_n+1)^2$
+lattice points and passes through each at most once, so its length is at
+most $(2m_n+1)^2h_n\le N_n^2h_n/128=N_nh_{n-1}/128$; there are
+$L_{n-1}/h_{n-1}$ beads, so $L_n\le L_{n-1}(1+N_n/128)\le L_{n-1}N_n/64$,
+that is, $L_nh_n\le L_{n-1}h_{n-1}/64\to0$. Lattice points: a point of
+$\Gamma_n$ in $h_n\Z^2$ is an end point of unit segments of every later
+stage and lies in no later box (boxes are centred at midpoints of unit
+segments and have half side less than half the mesh); so
+$\gamma_m=\gamma_n$ at its parameter for all $m\ge n$.
+\end{proof}
+
+\begin{lemma}[strips]\label{pf:strip}
+Let $h>0$ and let $e_0,e_1,\dots,e_k,e_{k+1}$, $k\ge3$, be consecutive unit
+segments of a simple lattice path or simple closed lattice polygon $\Gamma$
+of mesh $h$, with $e_0,e_1$ collinear and $e_k,e_{k+1}$ collinear. Let $a$
+be the common point of $e_0,e_1$, $b$ that of $e_k,e_{k+1}$,
+$\eta=e_1\cup\dots\cup e_k$, and $\eta^-$ the set $\eta$ without the two
+half-open end pieces of length $h/4$ at $a$ and at $b$. Put
+$Q=N_{h/4}(\eta^-)$, and let $E_a,E_b$ be the segments of length $h/2$
+through $a$ and $b$ perpendicular to $e_1$ and $e_k$, with midpoints $a$ and
+$b$. Then:
+\begin{enumerate}
+\item[(a)] $Q$ is a closed Jordan domain with polygonal boundary, $E_a$ and
+$E_b$ are disjoint segments of its boundary, $\eta$ is a crosscut of $Q$
+from $a$ to $b$, and $\Area(Q)\le(kh^2+h^2/2)/2$;
+\item[(b)] every $z$ with $|z-y|_\infty\le h/8$ for some $y\in\eta^-$ lies
+in the interior of $Q$;
+\item[(c)] if $y$ is a point of $\Gamma$ on a unit segment other than
+$e_0,\dots,e_{k+1}$ and $|z-y|_\infty\le h/8$, then $z\notin Q$;
+\item[(d)] if $y\in e_0\cup\eta\cup e_{k+1}$, $|z-y|_\infty\le h/8$ and
+$z\in\partial Q$, then either $y\in e_0\cup e_1$ and $z\in E_a$, or $y\in
+e_k\cup e_{k+1}$ and $z\in E_b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $l_1,\dots,l_j$ be the maximal straight runs of $\eta^-$, and let
+$R_i$ be the closed $h/4$-neighbourhood of $l_i$, a rectangle of width $h/2$. For
+consecutive runs meeting at a corner $v$, $R_i\cap R_{i+1}$ is exactly the
+square of half side $h/4$ about $v$. Runs $l_i,l_{i'}$ with $i'\ge i+2$
+consist of unit segments that are pairwise not consecutive (at least one
+unit segment of $l_{i+1}$ lies between them, and $e_0$, $e_{k+1}$ keep $e_1$
+and $e_k$ from being neighbours), so they are at sup distance at least $h$
+and $R_i,R_{i'}$ are disjoint; this includes the U-turn along three sides
+of a lattice square, whose parallel strands are $h$ apart and whose
+rectangles are $h/2$ apart. So $R_{i+1}$ meets $R_1\cup\dots\cup R_i$ only
+in the corner square, and $R_{i+1}$ minus that square is a rectangle glued
+along a segment of the boundary: by induction the union is a closed disc
+with polygonal boundary. $E_a$ is the short side of $R_1$ through $a$;
+nothing but $R_1$ comes within $h/2$ of it ($R_2$ lies at distance at least
+$3h/4$ from $a$ in the direction of $e_1$, and $R_i$, $i\ge3$, are
+neighbourhoods of segments at distance at least $h$ from $e_1$), so $E_a$
+lies on the boundary; likewise $E_b$, and $E_a\cap E_b=\emptyset$. The set
+$\eta\setminus\{a,b\}$ is within less than $h/4$ of $\eta^-$, so it lies in
+the interior of $Q$. Area: the neighbourhood of each unit segment adds at
+most $(h/2)h$ to the union of the previous ones, plus one square
+$(h/2)^2$ at the start.
+(b) $\dist_\infty(z,\eta^-)\le h/8<h/4$.
+(c) The unit segment of $y$ is disjoint from and not consecutive to each of
+$e_1,\dots,e_k$, so $\dist_\infty(y,\eta)\ge h$ and
+$\dist_\infty(z,\eta^-)\ge7h/8>h/4$.
+(d) By (b), $y\notin\eta^-$. So $y$ lies in $e_0$ or in the end piece of
+$e_1$ at $a$, or in the corresponding pieces at $b$; say at $a$. Take
+coordinates with $a=0$, $e_0\cup e_1$ on the first axis,
+$e_1=[0,h]\times\{0\}$. Then $y=(y_1,0)$ with $-h\le y_1<h/4$, and
+$z=(z_1,z_2)$ with $|z_2|\le h/8$, $z_1<3h/8$. As $z\in Q$ there is
+$q\in\eta^-$ with $|z-q|_\infty\le h/4$. If $q\in e_j$ with $j\ge2$, then
+$q$ has first coordinate at least $h$ when $j=2$ ($e_2$ starts at $(h,0)$
+and is collinear or perpendicular), and $\dist_\infty(q,e_0\cup e_1)\ge h$
+when $j\ge3$; in both cases $|z-q|_\infty\ge h-3h/8>h/4$. So $q=(q_1,0)$
+with $h/4\le q_1\le h$, and $z_1\ge0$. If $0<z_1<3h/8$, then
+$|z-(h/4,0)|_\infty<h/4$ and $z$ is an interior point of $Q$. So $z_1=0$
+and $z\in E_a$.
+\end{proof}
+
+\begin{theorem}[every point bad]\label{pf:nowhere}
+No sub-arc of the Jordan curve $J$ of Proposition~\ref{pf:limit} is
+Liouville regular. Hence every point of $J$ is bad, $L(J)=J$; $J$ is not
+Liouville regular; and $J$ contains no rectifiable sub-arc and no $C^1$
+sub-arc.
+\end{theorem}
+
+\begin{proof}
+Let $[\alpha,\beta]$ be a parameter interval of positive length and
+$M_0=\max|\xi|$ on $N_1(\Gamma_0)$. By \eqref{pf:mu} we may take $n$ so large
+that $[\alpha,\beta]$ contains in its interior the closed parameter interval
+$I_e$ of a unit segment $e$ of stage $n-1$; then it contains the interval
+$I'_e$ of the bead of stage $n$ planted on $e$, of length at most
+$\mu_{n-1}/16$. Work with $\Gamma_n$, $h=h_n$, $T=T_n$. In this bead let
+$\eta$ be the image of $\eta_T$, let $a,b$ be the images of $(0,2T+1)$ and
+$(0,1)$, $e_1,\dots,e_k$ the unit segments of $\eta$, and $e_0,e_{k+1}$ the
+unit segments of the bead before $a$ and after $b$. By
+Lemma~\ref{pf:bead}(b) the hypotheses of Lemma~\ref{pf:strip} hold
+($k\ge22$). Let $Q,E_a,E_b$ be as there, $U_a$ the parameter interval of
+$e_0\cup e_1$, $U_b$ that of $e_k\cup e_{k+1}$ (for $\gamma_n$), and $u'$ a
+parameter with $\gamma_n(u')\in e_3$.
+
+(T1) is Lemma~\ref{pf:strip}(a). (T2): $U_a<u'<U_b$, all inside $I'_e$, so
+$\max U_b-\min U_a\le\mu_{n-1}/16$. By Proposition~\ref{pf:limit},
+$|\gamma(u)-\gamma_n(u)|_\infty\le h/8$ for every $u$. So $\gamma(u')$ is in
+the interior of $Q$ (Lemma~\ref{pf:strip}(b)); $\gamma(u)\notin Q$ when
+$\gamma_n(u)$ lies on a unit segment other than $e_0,\dots,e_{k+1}$
+(Lemma~\ref{pf:strip}(c)), in particular for $u=\alpha,\beta$, which lie
+outside $I_e$; and if $\gamma(u)\in\partial Q$, then
+$\gamma_n(u)\in e_0\cup\eta\cup e_{k+1}$, and by Lemma~\ref{pf:strip}(d)
+either $u\in U_a$ and $\gamma(u)\in E_a$, or $u\in U_b$ and
+$\gamma(u)\in E_b$ ($U_a$ is the full preimage of $e_0\cup e_1$ under the
+injective $\gamma_n$). (T3): the map from bead coordinates is a similarity
+of ratio $h$ that preserves orientation, so
+$\Lambda(\eta)=S(T)h^2\ge\frac{16}3T^3h^2=\frac83$ by
+Lemma~\ref{pf:bead}(c) and \eqref{pf:par}. On the other side $k\le8(T+1)^2$,
+so $\Area(Q)\le(4(T+1)^2+\frac14)h^2\le6T^2h^2=3/T$ (this uses $T\ge5$;
+here $T\ge2^{13}$); $\operatorname{length}E_a+\operatorname{length}E_b=h$;
+$|a-b|=2Th=1/(64H_{n-1})$; and $Q$ lies within $\frac18+h$ of $\Gamma_0$, so
+$M\le M_0$. Hence (T3) holds with $c=2$ for all large $n$:
+$\frac83\ge2+\frac6{T_n}+M_0\bigl(h_n+\frac1{64H_{n-1}}\bigr)$ for large $n$
+(for the unit square as base, $M_0\le2$ and it holds for every $n\ge1$).
+The data exist for all large $n$, with $\max U_b-\min U_a\to0$, and
+Proposition~\ref{pf:tube} applies to $\gamma$ restricted to
+$[\alpha,\beta]$. The restriction of $\gamma$ to any parameter interval is
+not Liouville regular, which is the statement $L(J)=J$; $J$ is not Liouville
+regular because sub-arcs of regular arcs are regular
+\cite[Lemma~2.2]{ai-liouville}, and rectifiable arcs (in particular $C^1$
+arcs) are regular \cite[Corollary~3.5]{ai-liouville}.
+\end{proof}
+
+\begin{remark}\label{pf:roughrem}
+(1) The proof uses neither uniqueness of the Liouville primitive nor any
+existence theorem for rectangles; it shows that a would-be primitive has
+increments at least $2$ over parameter intervals of length at most
+$16^{-n}$, in every parameter interval. (2) What the proof needs from the
+construction is that every parameter interval contains whole beads of all
+large stages, and that all later motion stays within an eighth of the
+mesh; it does not need beads on every unit segment. (3) A bead of stage $n$
+has diameter about $4T_nh_n$ and $T_n$ turns, and $T_n(4T_nh_n)^2=8$: the
+curve winds of order $d^{-2}$ times at scale $d$, as it must by
+\cite[Corollary~7]{nVariation}. (4) By \cite[Theorem~4, Corollaries~5
+and~7]{nVariation} (contrapositives, with no premise), no sub-arc of $J$ has
+finite $2$-variation and every sub-arc carries unbounded winding.
+\end{remark}
+
+\subsection{It has squares everywhere}
+
+\begin{theorem}\label{pf:roughsq}
+\textup{(a)} Every sub-arc of $J$ contains the four corners of a square.
+\textup{(b)} $J$ contains the corners of squares of side $h_n$ for every
+$n\ge1$, and for every bead of stage $n$ and every $r=2,\dots,2T_n+1$ the
+four points $(\pm r,\pm r)$ of that bead, in its coordinates.
+\textup{(c)} If $\Gamma_0$ is the boundary of the unit square, $J$ is
+invariant under the rotation by a quarter turn about its centre, and every
+point of $J$ is a corner of an inscribed square.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{pf:limit} all points of $\Gamma_n\cap h_n\Z^2$ lie on
+$J$. In bead coordinates the points $(0,3),(1,3)$ lie on the top side of
+$\tau_3$ and $(0,2),(1,2)$ on the top side of $\tau_2$; both turns occur for
+every $T\ge1$: a square of side $h_n$. For $2\le r\le2T+1$ the turn
+$\tau_r$ is a complete turn of the bead; its corners $(r,r),(r,-r),(-r,-r)$
+are on the bead and so is $(-r,r)$, a point of its top side. Every sub-arc
+of $J$ contains $\gamma(I'_e)$ for a whole bead (as in the proof of
+Theorem~\ref{pf:nowhere}), and the lattice points of that bead are
+$\gamma(u)=\gamma_n(u)$, $u\in I'_e$. (c) The planting rule commutes with
+translations of the lattice and with rotations by a quarter turn ($d'$ is
+$d$ turned, for every direction $d$), so every $\Gamma_n$, and $J$, is
+invariant under the quarter turn about $(\frac12,\frac12)$; for $p\in J$ the
+four points of the orbit of $p$ are the corners of a square with centre
+$(\frac12,\frac12)$, which is not on $J$.
+\end{proof}
+
+So non-regularity, even at every point, is by itself no obstacle to
+squares, and rows~27 to~31 of Table~\ref{pf:tab} hold at every point of a
+curve that has squares. The reason for the squares here is structural: the
+lattice points of every stage are never moved. The same reason is general.
+
+\begin{proposition}[survivors]\label{pf:survivors}
+Let $\gamma_n\to\gamma$ be parametrised Jordan curves, uniformly, such that
+$\gamma_m=\gamma_n$ outside an open parameter set $O_n$ for all $m\ge n$.
+Then $K_n=\gamma_n(\T\setminus O_n)$ lies on $J=\gamma(\T)$, and every
+inscribed square of $\gamma_n(\T)$ with four corners in $K_n$ is an
+inscribed square of $J$. So if $J$ is square-free, then for every $n$ every
+inscribed square of $\gamma_n(\T)$ has a corner in $\gamma_n(O_n)$.
+\end{proposition}
+
+\begin{proof}
+On $\T\setminus O_n$ all $\gamma_m$, $m\ge n$, agree with $\gamma_n$, hence
+so does the limit.
+\end{proof}
+
+This condition is necessary and far from sufficient; Section~\ref{pf:persist}
+gives the working condition (Corollary~\ref{pf:P2}).

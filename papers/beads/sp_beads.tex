@@ -1,0 +1,652 @@
+\section{A non-regular arc with no inscribed square near its singular point}\label{sp:beads}
+
+The companion paper on spirals \cite[Theorem~M]{pF} gives squares near the
+centre of every monotone spiral that is not Liouville regular. This section shows that the conclusion does
+not extend to non-regular arcs of other shapes. The arc is a string of
+``beads'': on the way to its end point $x$ it coils, more and more often,
+about centres that it never reaches and that converge to $x$. Each bead is a
+double coil converging to a circle, closed by a hairpin. One part of the
+proof is a computation in interval arithmetic, done by two independent
+programs (Section~\ref{sp:data-beads}).
+
+Throughout this section $x$ is a point of the plane (the end point of the
+arc), and
+\[
+h(p)=\exp\!\big(-8\sinh(p/2)\big),\quad r(p)=\sqrt{1+h(p)},\quad
+\ell(p)=-\frac{h'(p)}{h(p)}=4\cosh(p/2)\quad(p\in\mathbb R).
+\]
+The function $h$ is real analytic and strictly decreasing from $\infty$ to
+$0$, with $h(0)=1$; $\ell$ is increasing on $[0,\infty)$. For a point $z$ of
+a bead in the coordinates of the bead (centre $0$, radius $1$) we call
+$h(z)=|z|^2-1$ its \emph{height}; on the arm below, $h(r(p)e^{ip})=h(p)$. In
+the notation of the rest of the paper the arm is the polar graph
+$r^2=g(\theta)$ with $g=1+h$, strictly decreasing to $1$, not to $0$.
+
+\subsection{The construction}
+
+\emph{The model bead with $T$ turns.} Let $T\ge1$ be an integer and
+$p_e=2\pi T$.
+\begin{itemize}
+\item Arm $A$: $A(p)=r(p)e^{ip}$, $-1\le p\le p_e+\pi$. Arm $B$:
+$B(p)=-A(p)$, $-1\le p\le p_e$.
+\item The cap. Let $P_0=A(p_e+\pi)$ and $P_1=B(p_e)$. Both lie on the
+negative real axis, $|P_1|=r_+:=r(p_e)$ and $|P_0|=r_-:=r(p_e+\pi)<r_+$. Put
+$h_\pm=r_\pm^2-1$ and $\epsilon=r_+-r_-$. Let $t_0,t_1$ be the unit tangents
+of $A$ at $p_e+\pi$ and of $B$ at $p_e$, in the direction of increasing $p$.
+The cap is the cubic Hermite curve
+\[
+H(\tau)=(2\tau^3-3\tau^2+1)P_0+(3\tau^2-2\tau^3)P_1
++2\epsilon\big[\tau(1-\tau)^2t_0+\tau^2(1-\tau)t_1\big],\qquad0\le\tau\le1,
+\]
+so $H(0)=P_0$, $H'(0)=2\epsilon t_0$, $H(1)=P_1$, $H'(1)=-2\epsilon t_1$.
+\item The legs. The slope of the arm is $-r'/r=\mathrm{sl}(p):=\ell(p)h(p)/(2(1+h(p)))>0$.
+Let $\psi=-1-\frac\pi2+\arctan\mathrm{sl}(-1)$, the direction of the outward
+tangent $-A'(-1)$, and $u=e^{i\psi}$, $v=iu$. In the coordinates $z=tu+yv$,
+$A(-1)=(t_J,\delta)$ with $t_J=r(-1)\cos(-1-\psi)$ and
+$\delta=r(-1)\sin(-1-\psi)$. The file \file{beads/beads_cert.txt}
+certifies $\psi\in[-1.423078108,-1.423078107]$,
+$r(-1)\in[8.101568,8.101570]$, $t_J>7.38$ and
+$\delta\in[3.326253,3.326255]$. The leg of $A$ is the segment
+$\{(t,\delta):t_J\le t\le10\}$ of the tangent line of $A$ at $A(-1)$; then
+the S-bend
+\[
+\{(t,\delta(1-s((t-10)/80))):10\le t\le90\},
+\]
+with
+$s(w)=3w^2-2w^3$; then the axis $\{(t,0):t\ge90\}$. The leg, S-bend and axis
+of $B$ are the images of those of $A$ under $z\mapsto-z$.
+\end{itemize}
+The model bead $M_T$ is traversed: axis, S-bend and leg of $A$ (with $t$
+decreasing), $A$ inwards ($p$ increasing), the cap, $B$ outwards ($p$
+decreasing), leg, S-bend and axis of $B$. It coincides with the line
+$\mathbb Ru$ where $|t|\ge90$.
+
+\emph{The arc.} For $n\ge1$ put $R_n=10^{-3n}$, $T_n=10^{6n}$ (so
+$T_nR_n^2=1$) and $c_n=x+200R_nu$. \emph{Bead $n$} is the image of the part
+$|t|\le90$ of $M_{T_n}$ under $z\mapsto c_n+R_nz$. The arc $\gamma$ starts at
+$x+400R_1u$, runs along the line $x+\mathbb Ru$ towards $x$, through bead~1,
+along the line again, through bead~2, and so on, and ends at $x$. Bead $n$
+occupies the slab $|t-200R_n|\le90R_n$ (with $t$ now measured from $x$
+along $u$), and $290R_{n+1}<110R_n$, so the beads are disjoint and come in
+this order. For $n\ge1$ let $\gamma_n$ be the sub-arc of $\gamma$ from
+$x+290R_nu$, where bead $n$ begins, to $x$. Every point of $\gamma$ outside
+$\gamma_n$ has $t\ge290R_n$, so $\gamma\cap B(x,290R_n)\subset\gamma_n$.
+Figure~\ref{sp:fig-bead} shows one bead.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.3,
+  declare function={hh(\p)=exp(-8*sinh(\p/2)); rr(\p)=sqrt(1+hh(\p));}]
+  \fill (0,0) circle (2.5pt);
+  % arm A: true shape from p=-1 to p=2, then (height below 1e-4) the circle
+  \draw[curveC,thick,domain=-1:2,samples=160,smooth,variable=\p]
+    plot ({rr(\p)*cos(deg(\p))},{rr(\p)*sin(deg(\p))});
+  \draw[curveC,thick] (114.59:1) arc[start angle=114.59,end angle=360,radius=1];
+  % arm B = -A
+  \draw[outC,thick,domain=-1:2,samples=160,smooth,variable=\p]
+    plot ({-rr(\p)*cos(deg(\p))},{-rr(\p)*sin(deg(\p))});
+  \draw[outC,thick] (294.59:1) arc[start angle=294.59,end angle=540,radius=1];
+  % legs along the tangent lines at p=-1, to t=10
+  \draw[curveC,thick] (4.377,-6.817) -- (4.762,-9.401);
+  \draw[outC,thick] (-4.377,6.817) -- (-4.762,9.401);
+  \node[right] at (4.6,-7.6) {\small leg of $A$};
+  \node[left] at (-4.6,7.6) {\small leg of $B$};
+  \node[right] at (4.1,-5.2) {\small $A$};
+  \node[left] at (-4.1,5.2) {\small $B$};
+  % the limit circle, drawn last so that it is visible on top of the arms
+  \draw[discC,dashed,very thick] (0,0) circle (1);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=1.7,
+  declare function={rs(\p)=1+0.6*exp(-0.15*\p);}]
+  \draw[discC,dashed] (0,0) circle (1);
+  \fill (0,0) circle (0.9pt);
+  \draw[curveC,thick,domain=0:3*pi,samples=200,smooth,variable=\p]
+    plot ({rs(\p)*cos(deg(\p))},{rs(\p)*sin(deg(\p))});
+  \draw[outC,thick,domain=0:2*pi,samples=150,smooth,variable=\p]
+    plot ({-rs(\p)*cos(deg(\p))},{-rs(\p)*sin(deg(\p))});
+  \draw[markC,very thick] (-1.1459,0) .. controls (-1.1459,-0.14) and (-1.2338,-0.14) .. (-1.2338,0);
+  \draw[markC,->] (-1.75,-0.55) node[below] {\small cap} -- (-1.22,-0.12);
+  \node[right] at (1.6,0) {\small $A$};
+  \node[left] at (-1.6,0) {\small $B$};
+  \node[below] at (0,-1.75) {\small schematic, gaps exaggerated};
+\end{tikzpicture}
+\caption{Left: the true shape of the entry of a model bead (arms from $p=-1$
+to $p=2\pi$, legs to $t=10$; dashed, drawn over the arms: the limit circle $|z|=1$). From $p=2$
+on the height is below $10^{-4}$ and the arms cannot be told from the
+circle at this scale. Right: a schematic of the double coil, with one turn
+and the gaps between the strands greatly exaggerated; the cap joins the
+innermost turn of $A$ to the innermost turn of $B$.}
+\label{sp:fig-bead}
+\end{figure}
+
+\begin{theorem}\label{sp:Bd}
+The arc $\gamma$ is a Jordan arc ending at $x$. It is $C^1$ with non-zero
+velocity off $x$, and on every sub-arc not containing $x$ it is a finite
+union of real analytic pieces. It is not Liouville regular
+\cite[Definition~1.5]{ai-liouville}; every sub-arc of $\gamma$ that ends at
+$x$ is not Liouville regular either, and every sub-arc that does not
+contain $x$ is. There is $n_0$ such that $\gamma_{n_0}$ contains no four
+points that are the corners of a square.
+\end{theorem}
+
+\begin{corollary}\label{sp:Bdcor}
+There is a Jordan arc, $C^1$ off one of its end points $x$ and not Liouville
+regular, that has no inscribed square at all: $\gamma_{n_0}$. In particular
+the arc $\gamma$ has no inscribed square with all four corners in the disc
+$B(x,290R_{n_0})$.
+\end{corollary}
+
+The proof gives no value of $n_0$; see Remark~\ref{sp:Bn0}. It occupies the
+rest of this section: the arc and its regularity
+(Section~\ref{sp:B-arc}), the reduction of a square to one bead
+(Section~\ref{sp:B-red}), and one bead (Section~\ref{sp:B-one}).
+
+\subsection{Jordan arc, smoothness, non-regularity}\label{sp:B-arc}
+
+\emph{Arms.} A ray from $0$ at angle $\theta$ meets $A$ at the parameters
+$\theta+2\pi j$ and $B$ at $\theta+\pi+2\pi j$. Since $h$ is injective, two
+points of the arms with the same modulus have the same parameter, and then
+their angles differ by $0$ (same point) or by $\pi$ (one on each arm, not on
+the same ray). So $A$ and $B$ are simple and disjoint.
+
+\emph{Legs.} The leg of $A$ lies on the tangent line of $A$ at $A(-1)$ and is
+traversed away from the foot of the perpendicular from $0$ ($t_J>0$), so $|z|$
+increases along it from $r(-1)>8.1$; the S-bend and the axis have $|t|\ge10$.
+Points of the arms with $p>-1$ have $|z|<r(-1)$, and the cap has $|z|\le r_+$
+by (C2) below. So a leg (with its S-bend and axis) meets the arms and the cap
+only at its foot $\pm A(-1)$, inside the disc $|z|<8.1$ the model bead consists
+of the arms and the cap only, and the two legs (with S-bends and axis) are
+separated by the line $\mathbb Rv$.
+
+\emph{The cap.} Let $e_r=-1$ and $e_t=-i$ be the radial and the
+counter-clockwise unit vectors at the angle $\pi$, and write
+$t_k=\cos a_k\,e_t-\sin a_k\,e_r$ with $\tan a_0=\mathrm{sl}(p_e+\pi)$, $\tan
+a_1=\mathrm{sl}(p_e)$, $0<a_k$. Since $\ell h$ is decreasing on $[0,\infty)$
+($(\log\ell h)'=\frac12\tanh(p/2)-\ell<0$) and $h(2\pi)=e^{-8\sinh\pi}$ with
+$8\sinh\pi>92$, $\ell(2\pi)<47$, we have $a_k\le\ell(p_e)h_+/2<10^{-38}$ for
+every $T\ge1$. With $\rho=H\cdot e_r$ and $\sigma=H\cdot e_t$:
+\begin{align*}
+\rho(\tau)&=r_-+\epsilon(3\tau^2-2\tau^3)-2\epsilon\big[\tau(1-\tau)^2\sin a_0+\tau^2(1-\tau)\sin a_1\big],\\
+\sigma(\tau)&=2\epsilon\big[\tau(1-\tau)^2\cos a_0+\tau^2(1-\tau)\cos a_1\big].
+\end{align*}
+(C1) $\sigma>0$ on $(0,1)$, and $\sigma\le2\epsilon\tau(1-\tau)$: the cap lies
+in the sector of angles $(\pi,\pi+\epsilon]$ except for its ends.
+(C2) $h(H(\tau))\le h_+$, with equality only at $\tau=1$: as
+$r_-+\epsilon(3\tau^2-2\tau^3)=r_+-\epsilon(1-\tau)^2(1+2\tau)$, we have
+$\rho\le r_+-\epsilon(1-\tau)^2$, and $\sigma\le2\epsilon(1-\tau)$, so
+$|H|^2\le r_+^2-(1-\tau)^2\epsilon(2r_+-5\epsilon)\le r_+^2$.
+(C3) $h(H(\tau))>0$: from $3\tau^2-2\tau^3\ge\tau^2$, $\sin a_k\le a_k$ and
+$2a_1\le\frac12$ we get $\rho\ge r_-+\epsilon\tau^2/2-2\epsilon a_0\tau\ge
+r_--2\epsilon a_0^2$, hence $h(H)\ge h_--4r_-\epsilon a_0^2>0$, because
+$\epsilon\le h_+/2$ and $a_0\le\ell(p_e+\pi)h_-/2$ make
+$4r_-\epsilon a_0^2\le h_-\cdot h_+\ell(p_e+\pi)^2h_-<h_-$.
+
+In the sector $(\pi,\pi+\epsilon]$ the points of $A$ have parameters at most
+$p_e-\pi+\epsilon$ and those of $B$ at most $p_e-2\pi+\epsilon$, so they have
+height at least $h(p_e-\pi+\epsilon)>h_+$; by (C1) and (C2) the cap meets the
+arms only at its two ends.
+
+The cap is simple. In the coordinates
+$(\xi,\eta)=\big((z-P_0)\cdot e_t,(z-P_0)\cdot e_r\big)/\epsilon$ it is
+\[
+\xi=2\big[\tau(1-\tau)^2\cos a_0+\tau^2(1-\tau)\cos a_1\big],\qquad
+\eta=3\tau^2-2\tau^3-2\big[\tau(1-\tau)^2\sin a_0+\tau^2(1-\tau)\sin a_1\big],
+\]
+and up to a $C^1$ error below $10^{-37}$, $\xi'=2-4\tau$ and
+$\eta'=6\tau(1-\tau)$. So $\xi$ is strictly increasing on $[0,0.4]$ and
+strictly decreasing on $[0.6,1]$, and $\eta$ is strictly increasing on
+$[0.3,0.7]$. Two parameters in one of these three intervals give different
+points. Otherwise one parameter is below $0.3$ and the other above $0.4$,
+and then $\eta\le0.217$ for the first and $\eta\ge0.351$ for the second; or
+one is in $[0.3,0.6)$ and the other above $0.7$, and then $\eta\le0.649$ and
+$\eta\ge0.783$. The velocity of the cap never vanishes ($\xi'$ and $\eta'$ do
+not vanish together).
+
+\emph{The arc.} Beads lie in disjoint slabs, and in each slab the arc is one
+bead; so $\gamma$ is injective, and it is continuous at $x$ because the beads
+shrink to $x$. All junctions are $C^1$ by construction: the leg is tangent to
+the arm, $s'(0)=s'(1)=0$, and the cap has the Hermite data of the arms. Every
+piece (arm, cap, leg, S-bend, segment) is real analytic with non-zero
+velocity, and a sub-arc not containing $x$ meets finitely many beads.
+
+\emph{Not Liouville regular.} Let $(X,Y)$ be Cartesian coordinates and
+$\lambda=Y\,dX$ the Liouville form of \cite{ai-liouville}. We have
+$Y\,dX=\frac12d(XY)-\frac12(X\,dY-Y\,dX)$, and about $c_n$ the form
+$X\,dY-Y\,dX$ is $|z-c_n|^2\,d\theta_n$ ($\theta_n$ the angle about $c_n$) plus
+the exact form $d(X_{c_n}Y-Y_{c_n}X)$. On bead $n$ the primitives of the two
+exact forms vary by $O(R_n)$. Along the arm $A$ of bead $n$ from $p=0$ to
+$p=p_e$ the classical primitive $F$ of $\gamma^*\lambda$ therefore changes by
+\[
+-\tfrac12R_n^2\int_0^{2\pi T_n}\big(1+h(p)\big)\,dp+O(R_n)
+=-\pi T_nR_n^2+O(R_n)=-\pi+O(R_n),
+\]
+as $\int_0^\infty h\,dp<\infty$. Both points tend to $x$ as $n\to\infty$, so
+$F$ has no limit at the end of the arc. By \cite[Lemma~6.2]{ai-liouville} a
+Liouville primitive $f$ of a regular arc differs from $F$ by a constant on
+the open interval where the arc is a $C^1$ embedding, and $f$ is continuous
+on the closed interval. So $\gamma$ is not Liouville regular, and the same
+argument applies to every sub-arc ending at $x$. A sub-arc not containing
+$x$ is a $C^1$ embedding, hence regular (take the constant sequence of
+approximating curves in the definition).
+
+\subsection{Reduction to one bead}\label{sp:B-red}
+
+\begin{lemma}[cone lemma]\label{sp:Bcone}
+Let $D$ be a closed arc of directions of length less than $\pi/2$. A set in
+which every chord has direction in $D\cup(-D)$ contains no three corners of
+a square. A $C^1$ arc whose velocity has direction in $D$ everywhere is such
+a set.
+\end{lemma}
+
+\begin{proof}
+Three corners of a square contain two perpendicular chords, and two
+directions in $D\cup(-D)$ make an angle less than $\pi/2$ modulo $\pi$. A
+chord of the arc is the integral of its velocity, and $D$ spans a convex
+cone.
+\end{proof}
+
+In this subsection we use the frame $(t,y)$ of $u,v$ with origin $x$. The
+\emph{core} $K_n$ of bead $n$ is the image of the arms with $p\ge0$ and the
+cap; as $h(0)=1$ and by (C2), $K_n$ lies in the closed disc of radius
+$\sqrt2R_n$ about $c_n$. Let $\mathrm{Out}$ be $\gamma$ without all cores
+(it contains $x$).
+
+\begin{lemma}\label{sp:Bout}
+$\mathrm{Out}$ does not contain three corners of a square.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the arc of directions $[-1.4855,0]$ (angles measured from the
+positive real axis); its length is below $\pi/2$. We claim: if $P$ comes
+before $Q$ on $\gamma$ and both lie in $\mathrm{Out}$, then $P-Q$ has
+direction in $D$. Between two consecutive cores, $\mathrm{Out}$ is a $C^1$
+arc, and its reversed velocity has direction in $D$: on the segments and the
+legs it is $u$; on the S-bend of $A$ and on that of $B$ it is $u-mv$ with
+$0\le m\le\delta\cdot\frac32/80$ ($\max s'=\frac32$); on $A$ with $-1\le p<0$,
+traversed inwards, it is the outward tangent of $A$, and on $B$ with $-1\le
+p<0$, traversed outwards, it is the same vector. Certified in
+\file{beads/refbeads.txt} without any arctangent: the outward tangents of
+$A(p)$, $-1\le p\le0$, and the directions $u-mv$,
+$0\le m\le\delta\cdot\frac32/80<0.0624$, all lie in $D$. Across a core,
+the chord from the image of $A(0)$ to that of $B(0)$ is
+$R_n(A(0)-B(0))=2\sqrt2R_n$, of direction $0\in D$. Sums of vectors with
+directions in $D$ have direction in $D$, $D$ is closed, and $x$ is a limit
+of points of $\mathrm{Out}$. Now apply Lemma~\ref{sp:Bcone}.
+\end{proof}
+
+\begin{lemma}\label{sp:Bdisc}
+Let four points of $\gamma$ be the corners of a square. Then at least two of
+them lie in one core $K_n$, and all four lie in the disc
+$B(c_n,5.4143R_n)$. The part of $\gamma$ in that disc is contained in the
+images of the arms of bead $n$ with $p>-0.82$ and of its cap.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{sp:Bout} at least two corners are in cores. Suppose two of
+them, $P_i\in K_i$ and $P_j\in K_j$, lie in cores $i<j$. Then
+$D_0:=|P_i-P_j|\ge200(R_i-R_j)-2\sqrt2R_i\ge196.9R_i$ and $D_0\le203R_i$, and
+the side is at least $D_0/\sqrt2>139R_i$. A third core corner in $K_i$ or
+$K_j$ would be within $2\sqrt2R_i$ of $P_i$ or $P_j$: impossible. A third
+core corner in $K_m$ with $m>i$, $m\ne j$, would be within $0.41R_i$ of
+$P_j$, since both are within $0.202R_i$ of $x$: impossible. One in $K_m$ with
+$m<i$ would be at distance at least $196.9R_m\ge196900R_i$ from $P_i$, while
+any two corners of the square are at most $\sqrt2D_0<288R_i$ apart:
+impossible. So the other two corners $Q,Q'$ are in $\mathrm{Out}$, within
+$288R_i$ of $P_i$ and so within $290R_i$ of $c_i$. In $B(c_i,290R_i)$ every
+point of $\gamma$ is within $8.11R_i$ of the line $x+\mathbb Ru$ (bead $i-1$,
+if any, begins $110\,000R_i$ from $x$). But $P_j-P_i=-D'u+ev$ with
+$D'\ge196.8R_i$ and $|e|\le2.83R_i$, and $|y(P_i)|\le1.42R_i$. If $P_iP_j$ is
+a side, the other two corners are $P_i\pm i(P_j-P_i)$ and $P_j\pm
+i(P_j-P_i)$, with $|y|\ge D'-2.83R_i-1.42R_i>190R_i$; if it is a diagonal,
+they are $\frac12(P_i+P_j)\pm\frac i2(P_j-P_i)$, with $|y|\ge
+D'/2-1.42R_i-1.42R_i>95R_i$. Both contradict $|y|\le8.11R_i$.
+
+Hence all core corners lie in one core $K_n$, and there are at least two.
+They are at most $2\sqrt2R_n$ apart, so the side is at most $2\sqrt2R_n$,
+the diagonal at most $4R_n$, and every corner lies within
+$(4+\sqrt2)R_n<5.4143R_n$ of $c_n$. In this disc the arc has no point of the
+legs, S-bends or segments ($|z-c_n|\ge8.1R_n$ there, and bead $n\pm1$ is far
+away), and an arm point $c_n\pm R_nr(p)e^{ip}$ in it has $p>-0.82$, since
+$r(-0.82)\ge5.4914$ (certified in both result files).
+\end{proof}
+
+So it remains to consider one model bead $M_T$, $T\ge1$, and squares with
+all corners in $|z|<5.4143$, on the arms with $p>-0.82$ or on the cap. Note
+that every corner has height $h>0$ (on the arms because $h>0$; on the cap by
+(C3)): no point of the bead lies on or inside the circle $|z|=1$.
+
+\subsection{One bead}\label{sp:B-one}
+
+We use the British flag identity: for the corners $z_0,z_1,z_2,z_3$ of a
+square in cyclic order and any point $o$,
+$|z_0-o|^2+|z_2-o|^2=|z_1-o|^2+|z_3-o|^2$. With $o=0$ and $h_k=h(z_k)$:
+\begin{equation}\label{sp:Bflag}
+h_0+h_2=h_1+h_3 .
+\end{equation}
+Let $z_0$ be a corner of largest height $h_0$. Let $h_F$ be the certified
+upper bound of $h(3)$ in \file{beads/beads_cert.txt} (about
+$4.0006\cdot10^{-8}$; all that is used is $2h_F<0.01$), and
+\[
+E_0=\{A(p),B(p):-0.82\le p\le3\},\qquad F=\{z:0\le h(z)\le h_F\}.
+\]
+As $p_e\ge2\pi>3$, the points of the arms with $p>3$ lie in $F$, and so does
+the whole cap by (C2), (C3). So all corners lie in $E_0\cup F$, a set that
+does not depend on $T$ and is symmetric under $z\mapsto-z$. Also
+$h_+=h(2\pi T)\le h(2\pi)<0.01$.
+
+\paragraph{The outer zone, $h_0\ge0.01$.}
+
+\begin{lemma}\label{sp:Bouter}
+There is no square with corners on $M_T$ in $|z|<5.4143$ whose largest
+height is at least $0.01$.
+\end{lemma}
+
+\begin{proof}
+The cap has height at most $h_+<0.01$, so $z_0$ is on an arm; by the symmetry
+of $E_0\cup F$ we may take $z_0=A(p_a)$ with $-0.82<p_a$ and $h(p_a)\ge0.01$.
+If the three other corners were in $F$, (\ref{sp:Bflag}) would give
+$h_0=h_1+h_3-h_2\le2h_F<0.01$. So another corner $b$ lies in $E_0\setminus
+F$; it is $A(p_b)$ or $B(p_b)$ with $p_b\le3$, and $p_b\ge p_a$ because
+$h(b)\le h_0$. It is adjacent or opposite to $z_0$, and the two remaining
+corners lie in $E_0\cup F$ with height at most $h_0$. The computation of
+Section~\ref{sp:data-beads} certifies that no such square exists.
+\end{proof}
+
+What the computation proves is exactly this: \emph{there is no square with
+corners $a,b,Q_1,Q_2$ such that $a=A(p_a)$, $p_a\ge-0.82$, $h(a)\ge0.01$;
+$b=A(p_b)$ or $B(p_b)$ with $p_a\le p_b\le3$; $ab$ is a side (with the other
+two corners on either side of it) or a diagonal; and $Q_1,Q_2\in E_0\cup F$
+with $h(Q_k)\le h(a)$.}
+
+\paragraph{The thin zone, $h_0\le0.01$: two kinds of squares.} All corners
+have $0<h\le h_0$. Write them as $m+\varrho e^{i(\phi+k\pi/2)}$,
+$k=0,\dots,3$, with $\varrho>0$. Then
+$|z_k|^2=|m|^2+\varrho^2+2\varrho|m|\cos(\phi'+k\pi/2)$ for some $\phi'$; the
+four cosines are $C,-S,-C,S$, whose range is at least $\sqrt2$. So
+$2\sqrt2\,\varrho|m|\le h_0$, and $|m|^2+\varrho^2\ge1$ (the mean of the
+$|z_k|^2$). Hence, as $h_0\le0.01$:
+\begin{itemize}
+\item \emph{Case N} ($|m|\le\varrho$, nearly inscribed in the circle):
+first $\varrho^2\ge\frac12$, so $|m|\le h_0/(2\sqrt2\varrho)\le h_0/2\le0.005$;
+then $\varrho^2\ge1-|m|^2\ge0.99997$ and $|m|/\varrho=|m|\varrho/\varrho^2\le
+0.3537h_0$. The polar angle of the corner $m+\varrho e^{i\alpha}$ differs
+from $\alpha$ by at most $\arcsin(|m|/\varrho)$, so the polar angles of
+adjacent corners differ by $\pi/2$, and those of opposite corners by $\pi$, up
+to $2\arcsin(0.003537)\le0.0071$.
+\item \emph{Case S} ($|m|>\varrho$, small): in the same way
+$|m|^2\ge0.99997$ and $\varrho/|m|\le0.3537h_0$; the side $\sqrt2\varrho$ is
+at most $0.50001h_0$, and the polar angles of any two corners differ by at
+most $2\arcsin(0.3537h_0)\le0.72h_0$.
+\end{itemize}
+These constants, and the other decimal constants of this section that are
+not read from the result files of Section~\ref{sp:data-beads}, are checked in
+interval arithmetic in \file{beads/refbeadconst.txt}.
+Let $p_0$ be defined by $h(p_0)=h_0$. A point of an arm with $h\le h_0$ has
+parameter at least $p_0$, and $p_0\ge1.0956$, because $h(1.0956)\ge0.01$
+(certified, \file{beads/refbeads.txt}). Since $\log h$ has derivative
+$-\ell$ and $\ell$ is increasing on $[0,\infty)$, a point of an arm with
+$h_0/2\le h\le h_0$ has parameter in $[p_0,p_0+\ln2/\ell(p_0)]$, and
+$\ln2/\ell(p_0)\le0.15020$ (certified).
+
+\begin{lemma}\label{sp:BN}
+There is no square of Case~N.
+\end{lemma}
+
+\begin{proof}
+By (\ref{sp:Bflag}) and $h_2>0$, $h_1+h_3>h_0$, so a corner $c$ adjacent to
+$z_0$ has $h(c)\ge h_0/2$.
+(a) $z_0$ and $c$ on arms. Their parameters lie in $[p_0,p_0+0.1502]$ and
+$A(p)$, $B(p)$ have polar angles $p$, $p+\pi$; so their polar angles differ by
+at most $0.1502$ modulo $\pi$. But they differ by $\pi/2$ up to $0.0071$.
+(b) $c$ on the cap, $z_0$ on an arm. The cap lies at the angle $\pi$ up to
+$\epsilon\le h_+/2<10^{-38}$ by (C1), so $z_0$ lies at the angle $\pi\pm\pi/2$
+up to $0.008$, and $h_0\le2h(c)\le2h_+$. The points of the bead with
+$h\le2h_+$ are the cap and the arm points with parameter at least $p_e-0.16$
+($h(p_e-0.16)\ge h_+e^{0.16\ell(p_e-0.16)}>2h_+$, because
+$\ell(p_e-0.16)\ge\ell(6)>40$): $A(p)$ for $p\in[p_e-0.16,p_e+\pi]$, at
+angles in $[-0.16,\pi]$, and $B(p)$ for $p\in[p_e-0.16,p_e]$, at angles in
+$[\pi-0.16,\pi]$. All these angles lie in $[-0.16,\pi+0.001]$ modulo $2\pi$.
+So $z_0$ is at the angle $\pi/2$, and the corner opposite to it, at the angle
+$3\pi/2$ up to $0.008+0.0071<0.016$, has $h\le h_0$; there is no such point.
+(c) $z_0$ on the cap. Then every corner has $h\le h_+$, and the corners
+adjacent to $z_0$ lie at the angles $\pi\pm\pi/2$ up to $0.008$; again
+there is no point at the angle near $3\pi/2$.
+\end{proof}
+
+\begin{lemma}\label{sp:BD}
+There is no square of Case~S for which $h_0>2h_+$ or no corner lies on the
+cap.
+\end{lemma}
+
+\begin{proof}
+By (\ref{sp:Bflag}) a corner $z_1$ adjacent to $z_0$ has $h_1\ge h_0/2$.
+
+(i) $z_0$ is on an arm: otherwise a corner is on the cap and $h_0>2h_+$,
+while the cap has $h\le h_+$. Also $z_1$ is on an arm (if a corner is on the
+cap then $h_1\ge h_0/2>h_+$). Its parameter lies in $[p_0,p_0+0.1502]$ and
+its polar angle within $0.72h_0\le0.0072$ of that of $z_0$; so $z_1$ is on
+the same arm, at the parameter $p_0+w$ with $0<w\le0.72h_0$.
+
+(ii) Let $Q_0$ and $Q_1$ be the corners adjacent to $z_0$ and to $z_1$;
+the cyclic order is $Q_0,z_0,z_1,Q_1$. Put $\omega=0.85h_0$ and
+$h_{\rm next}=h(p_0+\pi-\omega)$. We claim $h(Q_0)\le h_{\rm next}$. The
+corner $Q_0$ has $h\le h_0$ and polar angle within $0.72h_0$ of that of
+$z_0$. If $Q_0$ is on an arm, its parameter $q\ge p_0$ is congruent to $p_0$
+modulo $\pi$ up to $0.72h_0$; so either $q\in[p_0,p_0+0.72h_0]$ on the arm of
+$z_0$, or $q\ge p_0+\pi-0.72h_0$, and then $h(Q_0)\le h_{\rm next}$. The first
+is impossible: the tangent direction of an arm at the parameter $p$ is
+$p+\frac\pi2+\arctan\mathrm{sl}(p)$ up to orientation, $\mathrm{sl}\le\ell
+h/2\le0.0231$ for $p\ge p_0$ ($\ell h$ is decreasing and $\ell h\le0.04616$ at
+$h=0.01$, certified), so over a parameter interval of length $0.0072$ the
+tangent directions vary by less than $0.0072+0.0231<\pi/2$, and by
+Lemma~\ref{sp:Bcone} that piece of the arm does not contain the three corners
+$z_0,z_1,Q_0$. If $Q_0$ is on the cap (then $h_0>2h_+$): the cap lies in the
+sector of angles $[\pi,\pi+0.26h_+]$ (by (C1), $\sigma\le\epsilon/2$,
+$\epsilon\le h_+/2$, and the radial coordinate $\rho\ge r_--2\epsilon
+a_0^2\ge\frac{25}{26}$ from the proof of (C3)), and $0.26h_+<0.13h_0$, so $z_0$ is at the angle $\pi$
+up to $0.72h_0+0.13h_0=\omega$, and $p_0$ is congruent to $\pi$ (on $A$) or
+to $0$ (on $B$) modulo $2\pi$ up to $\omega$, with $p_0<p_e$. If
+$p_0\ge p_e-\omega$, then $\ell(p_e)\le1.01\ell(p_0)$ and
+\[
+h_0\le h_+e^{\ell(p_e)\omega}\le h_+e^{0.85\cdot1.01\cdot0.04616}<2h_+,
+\]
+excluded. So $p_0\le p_e-\pi+\omega$, and $h(Q_0)\le h_+=h(p_e)\le h_{\rm next}$. This proves the claim (and if no point of the bead can be $Q_0$ there
+is nothing to prove).
+
+(iii) By (\ref{sp:Bflag}) and $h(Q_1)>0$: $\mathrm{Drop}:=h_0-h_1=
+h(Q_0)-h(Q_1)<h_{\rm next}$.
+
+(iv) A lower bound for $\mathrm{Drop}$. With $y=p_0/2\ge0.5478$ and
+$a=(\pi-\omega)/2\ge1.5665$,
+$h_{\rm next}/h_0=\exp(-8[\sinh(y+a)-\sinh y])$, and the bracket is
+increasing in $y$ and $a$ and at least $3.5059$ (certified); so $h_{\rm
+next}\le e^{-28}h_0$. The side $s$ satisfies $s=|z_0-Q_0|\ge|z_0|-|Q_0|\ge
+(h_0-h_{\rm next})/(2\sqrt{1+h_0})$ and $s=|z_0-z_1|\le\sqrt{1+h_0}\,w+
+\mathrm{Drop}/2$. With (iii), $w\ge(h_0-2.01h_{\rm next})/(2(1+h_0))\ge
+h_0/2.03$. Then, since $\log h$ has derivative $-\ell\le-\ell(p_0)$ on
+$[p_0,\infty)$,
+\[
+\mathrm{Drop}=h_0\Big(1-\frac{h(p_0+w)}{h(p_0)}\Big)\ge h_0\big(1-e^{-\ell(p_0)w}\big)
+\ge0.98\,\ell(p_0)w\,h_0\ge0.48\,\ell(p_0)h_0^2,
+\]
+using $\ell(p_0)w\le0.04616\cdot0.72<0.04$ and $1-e^{-t}\ge t-t^2/2\ge0.98t$
+for $0\le t\le0.04$.
+
+(v) But $h_{\rm next}<0.48\,\ell(p_0)h_0^2$. Taking logarithms, with
+$h_0=e^{-8\sinh y}$ and $\ell(p_0)=4\cosh y$, this is
+\[
+8\big[\sinh(y+a)-2\sinh y\big]+\ln(1.92\cosh y)>0,
+\]
+and $\sinh(y+a)-2\sinh y=\sinh y(\cosh a-2)+\cosh y\sinh a>0$ because $\cosh
+a\ge\cosh1.5665\ge2.4993$ (certified), while $1.92\cosh y>1$. This
+contradicts (iii).
+\end{proof}
+
+The identity (\ref{sp:Bflag}) is exact (heights are $|z|^2-1$, nothing is
+linearised), so the curvature of the circle, which is of the same order as
+$\mathrm{Drop}$, is accounted for.
+
+\paragraph{The hairpin.} It remains: Case~S, $h_0\le2h_+$, and a corner on
+the cap. The side is at most $0.50001h_0\le1.0001h_+$, so all corners are
+within $1.5h_+$ of the cap and have $h\le2h_+$. By the list in the proof of
+Lemma~\ref{sp:BN}(b), the only points of the bead with $h\le2h_+$ at angles
+so close to $\pi$ are those of the \emph{tip curve}
+\[
+U_T=\beta\cup\text{cap}\cup\alpha,\qquad\beta=\{B(p):p\text{ near }p_e\},\quad
+\alpha=\{A(p):p\text{ near }p_e+\pi\}.
+\]
+We use the scaled coordinates $(\xi,\eta)$ of the cap paragraph. The scaled
+side is at most $1.0001h_+/\epsilon$, and $\epsilon=(h_+-h_-)/(r_++r_-)\ge
+0.49h_+$ (as $h_-\le e^{-4\pi}h_+$, because $\ell\ge4$, and $r_\pm^2\le1+h_+$),
+so the corners stay in a bounded set.
+
+\emph{The limit object.} As $T\to\infty$, $U_T$ converges in $C^1$, on every
+bounded set and as a parametrised regular curve, to
+\[
+U_0=\{\eta=1,\ \xi\le0\}\cup\{(2\tau(1-\tau),\,3\tau^2-2\tau^3):0\le\tau\le1\}\cup\{\eta=0,\ \xi\le0\}.
+\]
+Indeed, the point $B(p_e-\epsilon\varsigma)$ has $\xi=-r\sin(\epsilon\varsigma)/\epsilon$
+and $\eta-1=(r\cos(\epsilon\varsigma)-r_+)/\epsilon$, where
+$0\le r-r_+\le h_+(e^{\ell(p_e)\epsilon\varsigma}-1)/2$; as $\epsilon\to0$
+and $\ell(p_e)h_+\to0$, these tend to $-\varsigma$ and $0$ with their
+derivatives, uniformly for bounded $\varsigma$; $\alpha$ is the same with
+$r_-$, $h_-$; and the cap converges by the formulas above, as $a_0,a_1\to0$.
+
+\emph{Squares of $U_0$ with a corner on the closed cap.} The cap of $U_0$ is
+the graph $\xi=f(\eta)$, $0\le\eta\le1$, of a strictly concave function
+($d\xi/d\eta=(1-2\tau)/(3\tau(1-\tau))$ is strictly decreasing). It contains
+no four corners of a square: for a square, the corners of least and of
+largest $\eta$ are unique (two corners with equal $\eta$ cannot lie on a
+graph over $\eta$), and then they are opposite; the other two corners lie on
+both sides of the diagonal joining them, while all points of a strictly
+concave graph between the ends of a chord lie on one side of it. Otherwise a corner $P=(a,0)$,
+$a<0$, lies on an open ray, say the lower one ($U_0$ is symmetric under
+$\eta\mapsto1-\eta$). Its neighbours are $P+w$ and $P+Jw$, $w=(w_1,w_2)$,
+$Jw=(-w_2,w_1)$. All points of $U_0$ have $0\le\eta\le1$, so $w_1,w_2\ge0$.
+$P+Jw=(a-w_2,w_1)$ has $\xi<0$, so it lies on a ray: $w_1=1$, and then $w_2=0$
+and the square is $[a,a+1]\times[0,1]$ with $a+1\le0$; or $w_1=0$, and then
+$P+w=(a,w_2)$ lies on a ray, $w_2=1$, and the square is $[a-1,a]\times[0,1]$.
+So the squares of $U_0$ are the unit squares $[b,b+1]\times[0,1]$, $b\le-1$,
+and the only one with a corner on the closed cap is $S^*=[-1,0]\times[0,1]$.
+
+\begin{lemma}\label{sp:Bhair}
+There is $T_0$ such that for $T\ge T_0$ no square of Case~S with $h_0\le2h_+$
+has a corner on the cap.
+\end{lemma}
+
+\begin{proof}
+Suppose there are such squares for a sequence $T\to\infty$. In scaled
+coordinates their corners stay in a bounded set; pass to a convergent
+subsequence. If the sides tend to $0$, the four corners converge to one point
+of $U_0$; since $U_0$ is embedded and the convergence is $C^1$, for large $T$
+they lie on a piece of $U_T$ whose tangent directions vary by less than
+$\pi/2$, which Lemma~\ref{sp:Bcone} excludes. Otherwise the limit is a square
+of $U_0$ with a corner on the closed cap, that is $S^*$. For large $T$ the
+corners are, in cyclic order: $\zeta_0$ within $0.05$ of $(-1,1)$, on $\beta$;
+$\zeta_1$ within $0.05$ of $(0,1)$, on $\beta$ or on the cap; $\zeta_2$ within
+$0.05$ of $(0,0)$; $\zeta_3$ within $0.05$ of $(-1,0)$, on $\alpha$. This step
+only locates the squares; it does not claim that they exist. It is the only
+step of the proof of Theorem~\ref{sp:Bd} that is not explicit in $T$.
+
+The squares near $S^*$ are excluded for every $T\ge1$ by an exact identity,
+not by the limit. Write $\zeta_0=B(p_e-s_0)$, $\zeta_3=A(p_e+\pi-s_3)$ and, if
+$\zeta_1$ is on $\beta$, $\zeta_1=B(p_e-s_1)$, with $0\le s_k<\frac\pi2$. By
+the formula for $\xi$ on $\beta$ and on $\alpha$, $|\xi|=|z|\sin s/\epsilon$
+with $1\le|z|\le\sqrt{1+2h_+}$; so $\xi(\zeta_0)\le-0.95$ gives
+$s_0\ge\sin s_0\ge0.94\epsilon$, $\xi(\zeta_1)\ge-0.05$ gives
+$s_1\le0.06\epsilon$, and $\xi(\zeta_3)\ge-1.05$ gives $s_3\le1.07\epsilon$
+(using $\arcsin x\le x/\sqrt{1-x^2}$). By (\ref{sp:Bflag}) and $h(\zeta_2)>0$,
+\[
+h(\zeta_0)-h(\zeta_1)=h(\zeta_3)-h(\zeta_2)<h(\zeta_3)\le2h_- ,
+\]
+the last because $h(\zeta_3)\le h_-e^{\ell(p_e+\pi)s_3}$ and
+$\ell(p_e+\pi)\cdot1.07\epsilon\le\ell(3\pi)h(2\pi)<10^{-37}$ (the function
+$\ell(p+\pi)h(p)$ decreases on $[0,\infty)$, like $\ell h$). On the other
+side, either $\zeta_1$ is on the cap, where $h\le h_+$ by (C2), or
+$s_1\le0.06\epsilon$. In both cases, as $\log h$ has derivative $-\ell$,
+$\ell(p_e-2\epsilon)\ge0.99\ell(p_e)$ and $\epsilon\ge0.49h_+$,
+\[
+h(\zeta_0)-h(\zeta_1)\ge h_+\big(e^{0.99\cdot0.88\,\ell(p_e)\epsilon}-1\big)
+\ge0.87\,\ell(p_e)h_+\epsilon\ge0.4\,\ell(p_e)h_+^2 .
+\]
+So $h(p_e+\pi)>0.2\,\ell(p_e)h(p_e)^2$. This is false: with $y=p_e/2=\pi T\ge1$,
+taking logarithms as in Lemma~\ref{sp:BD}(v), the reverse strict inequality is
+$8[\sinh(y+\frac\pi2)-2\sinh y]+\ln(0.8\cosh y)>0$, true since
+$\cosh\frac\pi2>2.5$ and $0.8\cosh1>1$. So the sequence cannot exist.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sp:Bd}]
+The statements on the arc are proved in Section~\ref{sp:B-arc}. Let four
+points of $\gamma_n$ be the corners of a square. By Lemma~\ref{sp:Bdisc}
+they lie on one bead $m\ge n$, within $5.4143R_m$ of its centre, so on the
+arms with $p>-0.82$ and the cap of a scaled copy of $M_{T_m}$. If the largest
+height is at least $0.01$, Lemma~\ref{sp:Bouter} excludes the square.
+Otherwise it is of Case~N, excluded by Lemma~\ref{sp:BN}, or of Case~S; in
+Case~S, Lemma~\ref{sp:BD} excludes it if $h_0>2h_+$ or no corner is on the
+cap, and Lemma~\ref{sp:Bhair} excludes the rest if $T_m\ge T_0$. These cases
+are exhaustive. Choose $n_0$ with $T_{n_0}\ge T_0$.
+\end{proof}
+
+\subsection{Remarks}
+
+\begin{remark}[$n_0$]\label{sp:Bn0}
+Only Lemma~\ref{sp:Bhair} depends on $n$; Lemmas~\ref{sp:Bouter},
+\ref{sp:BN} and~\ref{sp:BD} hold for every bead, and in the proof of
+Lemma~\ref{sp:Bhair} the identity that excludes the squares near $S^*$ holds
+for every $T\ge1$. What is not explicit is the compactness step, which places
+the corners within $0.05$ of those of $S^*$. A supplementary computation
+(\file{beads/refbeads.txt}, the part ``TIP'') together with one page of
+explicit estimates for the $C^1$ closeness of $U_T$ to $U_0$ indicates that
+Lemma~\ref{sp:Bhair} holds for every $T\ge1$, that is $n_0=1$: the whole arc
+$\gamma$ would have no inscribed square. The computation certifies that every
+square of side between $0.1$ and $2.001$ with a corner within $10^{-10}$ of
+the cap of $U_0$ and all corners within $10^{-10}$ of $U_0$ has its corners
+within $0.02$ of those of $S^*$, and that smaller squares there are excluded
+by the cone lemma. This supplement has not been checked independently, and
+no statement of this paper depends on it.
+\end{remark}
+
+\begin{remark}[what Theorem~\ref{sp:Bd} means]\label{sp:Bmean}
+Non-regularity at a point does not force inscribed squares near the point,
+even for arcs that are $C^1$ off the point. So \cite[Theorem~M]{pF} is a
+statement about the shape of the spiral, not about non-regularity alone.
+Theorem~\ref{sp:Bd} is \emph{not} a counterexample to the inscribed square
+problem: it concerns squares with all four corners on $\gamma_{n_0}$, and a
+Jordan curve containing $\gamma_{n_0}$ has other arcs, on which squares are
+not excluded; for one way of closing the arc a square is found in
+Remark~\ref{sp:Bclose}. Nor can beads remove a non-degenerate inscribed square from a
+curve that is $C^1$ near the corners of the square: inserting beads in a small
+enough ball changes a parametrisation of
+the curve by little in the uniform norm, and such a square persists under
+such a change by \cite[the theorem on coils converging in shape]{pF} (a degree argument).
+\end{remark}
+
+\begin{remark}[how the bead escapes the theorems of the companion paper]\label{sp:Besc}
+Each arm is a monotone polar graph about the centre of its bead, $r^2=g$ with
+$g=1+h$, but $g$ decreases to $1$, not to $0$, so \cite[Theorem~M]{pF} does not
+apply, and its proof does not either. The window criterion in the form of
+\cite[the proposition on flat stretches]{pF} needs an inner strand at the level $g(\theta)/25$,
+that is a point $z$ with $g(z)=g(\theta)/25$. Since $g>1$, this requires
+$g(\theta)>25$, which on the arm happens only for $p<0$ ($g(0)=2$), within
+the first turn; and its condition (W1) asks for $g(\theta+L)\ge\frac{25}{48}g(\theta)>13$,
+so $\theta+L<0$ and $L<1$, against its condition (W2). All the area swept by an arm, about
+$\pi T$, is collected where $1<g\le1+h_F$, at the bottom of the range of
+$g$. \cite[the theorem on coils converging in shape]{pF} does not apply because the limit shapes have only
+degenerate families of squares: the limit of the thin zone is a circle, the
+limit of the tip is $U_0$, whose squares form the one-parameter family of
+unit squares between the two rays ($S^*$ is its end), and at the scale of
+the string the limit is a segment. A non-degenerate square with corners on
+the explicit arms and on the limit circle would persist by
+\cite[the theorem on coils converging in shape]{pF}; Lemma~\ref{sp:Bouter} excludes exactly such squares, since
+the annulus $F$ contains the circle.
+\end{remark}
+
+\begin{remark}[the rate matters]\label{sp:Brate}
+The arm law $h(p)=\exp(-2k\sinh(cp))$ with $c=k=\frac12$ in place of
+$c=\frac12$, $k=4$ gives a bead with squares. Both programs of
+Section~\ref{sp:data-beads} certify such squares by the Krawczyk test, with
+four corners on the arms (Section~\ref{sp:data-beads}). So the phenomenon depends
+on how fast the arms approach the limit circle; Section~\ref{sp:Bcoil}
+gives criteria. Where the dividing line lies is open
+(Section~\ref{sp:Bopen}).
+\end{remark}

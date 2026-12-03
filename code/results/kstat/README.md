@@ -1,6 +1,6 @@
 # Statement (K): admissibility and special trapezoids of loops above first exit
 
-Note: `/home/olli/projects/2026-inscribed-square-solution/drafts/statement-K.md`.
+Note: the author's working notes (`statement-K.md`, not part of this repository).
 Program: `src/bin/kstat.rs` (floating point; exploration, not proof). Exact counts in the
 `*_exact_scan.tsv` files are rows of `bridgex` (see `src/bin/bridgex.rs` for the columns:
 column 4 direction, 6 the factor f, 7 the radius r = f * rho_float, 15 jump points, 17 special

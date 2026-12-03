@@ -1,0 +1,280 @@
+% gap_thresholds.tex -- \input from gap_structure.tex, after Remark str:noreduction.
+
+\subsection{The endpoint gap as a function of the radius: ramps and plateaus}\label{str:thresholds}
+
+This subsection studies the function $r\mapsto \gEr{r}$. Whether the gap is
+attained at a locally shortest neck or by a tight pair
+(Proposition~\ref{str:where}) can be read from it, and it shows that no other
+multiple of the inradius in place of $\rho$ removes the tight pairs. As in
+the preliminaries of \cite{pB}, for $0<r\le\diam J$,
+$\gEr{r}(J)=\inf\{|a-b|:a\ne b\in J,\ \reach(a,b)\ge r\}$, so that $\gE=\gEr{\rho}$.
+
+\begin{proposition}[The profile of the endpoint gap]\label{str:profile}
+Let $J$ be a Jordan curve.
+\begin{enumerate}
+\item For $0<r\le\diam J$: $0<\gEr{r}\le r$, the infimum is attained, and $\gEr{r}$ is
+nondecreasing in $r$.
+\item $r\mapsto \gEr{r}$ is continuous from the left.
+\item For $0<r<\diam J$ the following are equivalent: \textup{(a)} some pair
+that realises $\gEr{r}$ has reach greater than $r$; \textup{(b)} $\gEr{r'}=\gEr{r}$ for
+some $r'>r$. Consequently every pair that realises $\gEr{r}$ has reach exactly $r$
+if and only if $\gEr{r'}>\gEr{r}$ for all $r'>r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The set of pairs with reach at least $r$ shrinks as $r$ grows. Let $x,y\in
+J$ with $|x-y|=\diam J\ge r$; as $J$ is connected there is $b\in J$ with
+$|x-b|=r$, and $\reach(x,b)\ge|x-b|=r$ (the lemma $\reach(a,b)\ge|a-b|$ of \cite{pB}), so
+$\gEr{r}\le r$. Positivity and attainment are proved as in
+part~(2) of the basic lemma on the gap of \cite{pB}, with $r$ in place of $\rho$.
+
+(2) Let $r_k\uparrow r$ and let $(a_k,b_k)$ realise $\gEr{r_k}$. Their distances
+are at least $\gEr{r_1}>0$, so along a subsequence they converge to a pair
+$(a,b)$ with $a\ne b$, and by the continuity of the reach
+$\reach(a,b)\ge\lim r_k=r$. Hence $\gEr{r}\le|a-b|=\lim \gEr{r_k}\le \gEr{r}$.
+
+(3) If $(a,b)$ realises $\gEr{r}$ and $r'=\reach(a,b)>r$, then
+$\gEr{r'}\le|a-b|=\gEr{r}\le \gEr{r'}$. Conversely, if $\gEr{r'}=\gEr{r}$ with $r'>r$, a pair
+that realises $\gEr{r'}$ has reach at least $r'>r$ and distance $\gEr{r}$.
+\end{proof}
+
+So the graph of $r\mapsto \gEr{r}$ consists of \emph{plateaus}, on which one pair
+of some width holds the value for all radii up to its reach, and of
+\emph{ramps}, on which the value increases strictly and every realising pair
+has reach exactly equal to the radius; at the right end of a plateau the
+function may jump. In the terms of Proposition~\ref{str:where}: some realising
+pair is in case (II) exactly when $\rho$ is the left end or an interior point
+of a plateau below the diagonal, and all realising pairs are in case (III)
+exactly when $\gE$ increases strictly to the right of $\rho$.
+
+A sharp vertex produces a ramp of constant slope.
+
+\begin{lemma}[Ramp at a sharp vertex]\label{str:ramp}
+Suppose that $J$ contains two segments $[v,p]$ and $[v,q]$ that are consecutive
+along $J$ and make an angle $\varphi<\pi/2$ at $v$. Then
+$\gEr{r}\le r\sin\varphi$ for every
+$r\le\min\bigl(|v-p|,\ |v-q|/\cos\varphi,\ \tfrac12\diam J\bigr)$.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{str:corner} with $r$ in place of $\rho$: it uses $\rho$
+only through the existence of two points of $J$ at distance at least $2\rho$,
+and here there are two at distance at least $2r$.
+\end{proof}
+
+\begin{proposition}[No radius removes case (III)]\label{str:triangle}
+Let $J$ be an isosceles triangle with apex angle $\varphi\le30^\circ$. For every
+$\lambda\in(0,2]$, $\gEr{\lambda\rho}\le\lambda\rho\sin\varphi<\lambda\rho$, and
+every pair that realises $\gEr{\lambda\rho}$ has reach exactly $\lambda\rho$.
+\end{proposition}
+
+\begin{proof}
+Let $d$ be the length of the two equal sides; the third side is
+$2d\sin(\varphi/2)<d$, so $\diam J=d$. The area is
+$\frac12d^2\sin\varphi$ and half the perimeter is
+$d(1+\sin(\varphi/2))$, so
+$2\rho=d\sin\varphi/(1+\sin(\varphi/2))\le d\sin\varphi\le d/2$.
+Lemma~\ref{str:ramp} at the apex gives $\gEr{r}\le r\sin\varphi$ for $r\le d/2$,
+in particular for $r\le2\rho$.
+
+Let $(a,b)$ realise $\gEr{r}$ and suppose $\reach(a,b)>r$. As in the proof of
+Proposition~\ref{str:where}, $(a,b)$ is then a local minimum of the distance,
+with $a$ and $b$ varying independently on $J$. A triangle has no such pair with
+$a\ne b$. If $a$ is interior to a side, the segment $ab$ is perpendicular to
+that side; so if both points are interior to sides, the two sides are parallel,
+or equal with $ab$ along the side, and neither is possible. If $a$ is a vertex
+and $b$ is interior to a side, to which $ab$ is then perpendicular, that side
+is the one opposite to $a$, and moving $a$ along a side towards an end of the
+opposite side decreases $|a-b|$ to first order; the same holds with $a$ and $b$
+exchanged. If both are vertices, moving $a$ along the
+side $ab$ towards $b$ decreases the distance.
+\end{proof}
+
+So there is no multiple of the inradius, up to $2\rho$, at which tight
+pairs disappear. (Above $2\rho$ there need be no pair with that reach: on a
+circle the largest reach is $2\rho$.) Nor can a tight pair at a vertex be
+treated by an argument near the vertex: two rays from a point carry no
+inscribed square, as the proof of Lemma~\ref{str:hubwall} shows.
+
+\begin{remark}[The radius cannot be raised beyond $\sqrt2\,\rho$]\label{str:sqrt2}
+On a circle of radius $\rho$, $\reach(a,b)=|a-b|$ for all pairs, by the proof
+of part~(5) of the basic lemma on the gap of \cite{pB}, so $\gEr{r}=r$ for $r\le2\rho$, while
+$S=\sqrt2\,\rho$: for the circle $S/\gEr{\lambda\rho}=\sqrt2/\lambda$. The same
+holds in the limit for polygons. Let $P_n$ be the regular $n$-gon, $n$ even,
+inscribed in the unit circle; its inradius is $\rho(P_n)=\cos(\pi/n)$, and radial
+projection onto the circle is a homeomorphism that moves no point by more than
+$\varepsilon_n=1-\cos(\pi/n)$. If $a,b\in P_n$ have $\reach(a,b)\ge r$, their
+projections $a',b'$ have reach at least $r-2\varepsilon_n$ on the circle, so
+$|a'-b'|\ge r-2\varepsilon_n$ and $|a-b|\ge r-4\varepsilon_n$. A square with
+corners in the closed unit disc has side at most $\sqrt2$. Hence
+\[
+\frac{S(P_n)}{\gEr{\lambda\rho(P_n)}(P_n)}\ \le\
+\frac{\sqrt2}{\lambda\cos(\pi/n)-4\varepsilon_n}\ \longrightarrow\
+\frac{\sqrt2}{\lambda}\qquad(0<\lambda\le2).
+\]
+So an inequality $S\ge \gEr{\lambda\rho}$ with the constant $1$ is false for
+$\lambda>\sqrt2$, and at $\lambda=\sqrt2$ the circle is a case of equality.
+For $\lambda\le1$ the inequality follows from
+the gap conjecture in its earlier form ($S\ge \gE$, \cite{pC}), since $\gEr{\lambda\rho}\le \gE$.
+\end{remark}
+
+\paragraph{The examples (floating point, unconfirmed).}
+The following was computed in floating point (program \file{threshold},
+$200$ to $300$ sample points on each side); none of it is proved. In the
+polygons with a tight pair at a sharp vertex the gap is proportional to
+the radius over a long range, as in Lemma~\ref{str:ramp} with equality: for
+the pentagon of Schwartz and Szab\'o, $\gEr{\lambda\rho}/(\lambda\rho)=0.4481$,
+the sine of its sharp angle, for every $\lambda$ tried from $0.5$ to $2.5$.
+The ramp ends at a plateau, and the pair that holds that plateau is, or nearly is, a
+side of the largest inscribed square (Table~\ref{str:ramptab}).
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+Polygon & $S/\gE$ at the radius $\rho$ & the ramp ends at $r=$ & $S/\gEr{r}$ there\\
+\midrule
+pentagon of Schwartz and Szab\'o & $2.544$ & $2.54\,\rho$ & $1.0000$\\
+ring octagon & $1.898$ & $1.9\,\rho$ & $1.0000$\\
+Pochuev's $10$-gon & $2.026$ & $2.01\,\rho$ & $1.0070$\\
+$40$-gon from the search & $1.130$ & $1.13\,\rho$ & $1.0014$\\
+\bottomrule
+\end{tabular}
+\caption{Tight pairs at sharp vertices: where the ramp of
+$r\mapsto \gEr{r}$ through $r=\rho$ ends, and the ratio of the largest square to
+the endpoint gap at that radius (floating point, unconfirmed).}\label{str:ramptab}
+\end{table}
+
+Since $\gEr{r}$ is nondecreasing, $S\ge c\,\gEr{r'}$ for some $r'\ge\rho$ implies
+$S\ge c\,\gE$; in these four polygons the inequality $S\ge \gE$ is inherited in
+this way from the pair at the end of the ramp, which carries
+the largest square. This describes the examples and is not a reduction of
+case (III) to case (II): the ramp need not end
+(Proposition~\ref{str:triangle}), and it may end above $\sqrt2\,\rho$, as in
+the pentagon, where by Remark~\ref{str:sqrt2} the inequality with constant $1$
+is false for other curves. In $P(40)$ the ramp of the tip of the long arm lasts
+to just under $2\rho$, and what follows is not a plateau at the size of the
+square ($S/\gEr{2\rho}$ is about $4$).
+
+Over $52$ polygons (those of the collection of the section on searches and data of version~1 \cite{v1} of \cite{pC} with
+at most $60$ sides, the polygons at which the searches stopped, $P(40)$ and
+$P(200)$), the smallest value of $S/\gEr{\lambda\rho}$ was $1.42$ for
+$\lambda=0.5$ and $0.75$; $1.000$ to three decimals for every $\lambda$ tried
+in $[1,\sqrt2]$, at the integer $41$-gon of the proposition on a $41$-gon of \cite{pC}; and
+$\sqrt2/\lambda$ for $\lambda>\sqrt2$, at the round polygons. At every
+$\lambda$ tried between $0.5$ and $2$, between $21$ and $33$ of the $52$ had
+all their realising pairs tight. We keep the radius $\rho$. A smaller
+one gives a weaker conjecture; a larger one, up to $\sqrt2\,\rho$, gives a
+stronger conjecture that is supported only by the same data.
+
+\paragraph{A question.} For an inscribed square the pair that matters is a
+pair of neighbouring corners, and the largest reach of such a pair, over all
+inscribed squares of the curve, is at least $\rho$ exactly when the curve has a
+non-local square. For the circle it is $\sqrt2\,\rho$, and for a convex curve
+it is at least $S\ge\sqrt2\,\rho$ (the theorem on squares with corners on the convex hull of \cite{pC},
+the lemma $\reach(a,b)\ge|a-b|$ of \cite{pB}). The question is:
+\begin{quote}
+Does every simple polygon have an inscribed
+square two neighbouring corners $a,b$ of which satisfy
+$\reach(a,b)\ge\sqrt2\,\rho$?
+\end{quote}
+A positive answer would give $S\ge \gEr{\sqrt2\rho}\ge \gE$. In
+the $52$ polygons above the largest such reach was at least $1.4142\,\rho$,
+the smallest values being those of the round polygons, and at least
+$1.70\,\rho$ for every polygon with $S<\sqrt2\,\rho$ (floating point, unconfirmed). A search
+by annealing for a polygon with $S<\gEr{\sqrt2\rho}$, $21$ runs of about a
+quarter of an hour from $12$ starting polygons, found none; ten runs ended
+within $0.11$ per cent above $1$. A longer search of the same kind, $580$ runs from $113$ starting
+polygons, minimised the largest reach of a pair of neighbouring corners
+directly: its smallest value was $1.41424\,\rho$, at round polygons, and
+$1.706\,\rho$ among polygons all of whose inscribed squares are smaller than
+$1.3\,\rho$ (floating point, unconfirmed). We state this as a question and not as a
+conjecture. Four things bear on it.
+
+(1) The answer is yes whenever $S\ge\sqrt2\,\rho$, because
+$\reach(a,b)\ge|a-b|$. This covers convex curves, and it covers every
+triangle: a triangle has an inscribed square of side at least
+$\tfrac85\rho$. Indeed, let $a$ be its longest side, $h$ the height on it and
+$b,c$ the other sides. The angles at the ends of $a$ are acute, so the square
+with a side on $a$ is inscribed, of side $ah/(a+h)$ (the lemma on triangles of \cite{pK}); and
+$\rho=ah/(a+b+c)$. Since $b+c\ge\sqrt{a^2+4h^2}$ (reflect one end of $a$ in the
+parallel to $a$ through the apex),
+\[
+\frac S\rho\ \ge\ \frac{a+b+c}{a+h}\ \ge\ \frac{1+\sqrt{1+4t^2}}{1+t},\qquad
+t=\frac ha .
+\]
+The function on the right tends to $2$ for $t\to0$ and $t\to\infty$, and its
+derivative vanishes only where $u=\sqrt{1+4t^2}$ satisfies $u+u^2=4t+4t^2$,
+that is $u=4t-1$, $t=2/3$; its value there is $8/5$. So sharp vertices alone do
+not produce a counterexample.
+
+(2) A curve that satisfies the hypothesis \textup{(T)} of
+the theorem on first exit at a radius above the inradius of \cite{pB} at a radius $r\in[\rho,\sqrt2\,\rho)$ has an inscribed
+square of side at least $\rho$ or with two neighbouring corners of reach at
+least $r$.
+
+(3) Curves with $\gE=\rho$ are not covered by (1): there is a $26$-gon with
+$\gE=\rho$ and $S=1.0863\,\rho$ (the proposition of \cite{pB} that the constant is not $\sqrt2$). Its largest reach of
+a pair of neighbouring corners is more than $3.68\,\rho$, and for the two
+other polygons mentioned after that proposition it is more than
+$3.76\,\rho$ and $4.26\,\rho$ (certified in rational arithmetic; the
+enclosures are given after the proposition), so that the question has the
+answer yes for them, by a factor of more than $2.6$: the reach measures how far the curve goes
+between two corners, not how far apart they are.
+
+(4) The corresponding question for all pairs of corners, opposite ones
+included, has the answer no. The circle suggests the value $2\rho$, attained
+by opposite corners, and annealing runs that minimise the largest reach over
+all pairs of corners of inscribed squares end at round polygons with the value
+$2.00\,\rho$ (floating point, unconfirmed). But a $69$-gon, found by a nearly greedy descent from the
+integer $41$-gon of the proposition on a $41$-gon of \cite{pC}, has no inscribed square two
+corners of which have reach above $1.7445\,\rho$. This is computed in
+rational arithmetic throughout: the polygon is simple; its $29$ inscribed
+squares are enumerated, with no one-parameter family of inscribed squares; its inradius is enclosed,
+$16.373099\le\rho\le16.373264$; and the reaches of all pairs of corners, which
+are maxima of distances to vertices of the polygon and to corners of the squares, are compared exactly, the
+largest being $28.5623$, between opposite corners of one square, so that the
+largest reach is between $1.744448\,\rho$ and $1.744465\,\rho$ (polygon in
+\file{results/reach2/counterexample_69.poly}, report in
+\file{results/greedy/cert_gon69.txt}). A $60$-gon of another kind, a hub
+with one dominant room, has the largest reach between $1.793500\,\rho$ and
+$1.793518\,\rho$, by the same computation
+(\file{results/greedy/cert_gon60.txt}). So not
+every simple polygon has an inscribed square two corners of which have reach
+at least $2\rho$. For neighbouring corners the same computation gives, for these two
+polygons, largest reaches of at most $1.734922\,\rho$ and $1.789177\,\rho$:
+above $\sqrt2\,\rho$, but not by much.
+
+The lowest values reported by the searches depend on their schedule. Annealing at the
+temperature used here ($0.02$) lets a run drift to round shapes, where these
+quantities take the values of the circle, and a lowest value reached in that way is
+evidence about round shapes only; nearly greedy descents from hub polygons go
+lower, as the $69$-gon shows. The value $1.41424\,\rho$ above for neighbouring
+corners comes from annealing.
+
+Nearly greedy descents aimed at
+the neighbouring-corner reach itself, from hub polygons, went lower than the
+$1.735\,\rho$ of the $69$-gon. One sequence of such descents ended at an $80$-gon with $23$ inscribed
+squares, no one-parameter family of inscribed squares, and largest reach of neighbouring corners at most
+$1.679954\,\rho$, in rational arithmetic with a certified enclosure of the
+inradius (file \file{results/greedy/cert_round1_best_q.txt}). Its
+continuation reached $1.605441\,\rho$, an $87$-gon with $21$
+inscribed squares and no one-parameter family of inscribed squares (file
+\file{results/greedy/cert_best_q.txt}), and the values were still
+decreasing when it was stopped. That is still above $\sqrt2\,\rho$, but no
+lower bound can be claimed for hub polygons, and the question for
+neighbouring corners is much less well tested than the figure $580$ suggests.
+
+The same figure $1.6054$ appears in the section on searches and data of version~1 \cite{v1} of \cite{pC}
+as the larger of the two values $\phi^+$, $\phi^-$ of this polygon. The two quantities
+are different by definition: the largest reach of neighbouring corners is a
+maximum, over all squares and their four pairs of neighbouring corners, of
+the smaller of two arc maxima, and $\phi$ is, for one direction, the maximum
+over the cyclic squares of the least height $\mu(Q)$, divided by $\rho$; for a circle the
+first is $\sqrt2\,\rho$ and the second gives $\phi\rho=2\rho$. For this $87$-gon they
+coincide: in the exact output (\file{results/greedy/check_best_q.txt})
+both maxima are attained at the same cyclic square, of side $0.530\,\rho$,
+where the largest reach of a neighbouring pair and $\mu^-(Q)$ are the same number to the nine decimals given, and the same
+agreement holds, with the larger of the two directions, for each of its $15$
+cyclic squares. We know no reason why this must be so; it is a property of
+this polygon read from the output, not an identity.

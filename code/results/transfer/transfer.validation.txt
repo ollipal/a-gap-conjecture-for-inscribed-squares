@@ -1,0 +1,17 @@
+validation: transfer: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: one segment: triangle (0,0),(10,0),(2,3), p left side, q right side, r base, at q.x = 4 (hand: c = (11/8, 3/8), side^2 = 333/64): expected c = (11/8, 3/8), side^2 = 333/64, got c = (11/8, 3/8), side^2 = 333/64: PASS
+validation: NEGATIVE exact fan (p on the y axis, q on the diagonal, r on the x axis: every p, r has its apex q on the diagonal, a two-parameter family): no segment, reported as a rank-1 family: expected segment none, rank-1 family flagged 1, got segment none, rank-1 family flagged 1: PASS
+validation: three concurrent lines (y = 0, y = x, y = -10 x): the segment is a homothety about the origin: expected collinear with the origin true, ratio constant true, got collinear with the origin true, ratio constant true: PASS
+validation: NEGATIVE three collinear sides: no segment of triples: expected none, got none: PASS
+validation: pipeline, triangle with the room of 4.2(a): N_door = 1 with side^2 = 900/169: expected 1, [900/169], got 1, ["900/169"]: PASS
+validation: pipeline, the same: the crossings of the pocket agree with the squares of J found by inscribed_squares (independent method), and the law holds: expected match true, law true, flags 0, got match true, law true, flags 0: PASS
+validation: NEGATIVE door [5, 51/10] of the triangle: no square of the triangle has a corner there: expected N_door 0, got N_door 0: PASS
+validation: NEGATIVE pocket through the opposite side: refused: expected Err, got Err: PASS
+validation: pocket_from recovers the 6 corners of the room from J: expected 6, equal, got 6, equal: PASS
+validation: transfer: 15 of 15 cases PASS
