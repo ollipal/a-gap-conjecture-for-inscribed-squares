@@ -34,7 +34,7 @@
 set -e
 mkdir -p build
 for f in small/small annulus/annulus notes/polygons/polygons \
-         notes/stability/stability variation/variation spirals/spirals nosquare/nosquare beads/beads onepoint/onepoint profile/profile reports/structure/structure reports/routes/routes \
+         notes/stability/stability notes/gridcurves/gridcurves variation/variation spirals/spirals nosquare/nosquare beads/beads onepoint/onepoint profile/profile reports/structure/structure reports/routes/routes \
          reports/literature/literature reports/computations/computations; do
   (cd "$(dirname $f)" && tectonic --outdir "$OLDPWD/build" "$(basename $f).tex")
 done
