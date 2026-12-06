@@ -610,7 +610,7 @@ fn local(path: &str, tmax: usize, threads: usize) {
             let (mut tested, mut simple) = (0u64, 0u64); let mut better = vec![]; let mut equal = std::collections::HashSet::new();
             let mut test = |g: &G, tested: &mut u64, simple: &mut u64, st: &mut u32, on: &mut Vec<u32>, better: &mut Vec<(usize, Vec<C>)>, equal: &mut std::collections::HashSet<Vec<C>>| {
                 *tested += 1; *st = st.wrapping_add(1); if *st == 0 { on.iter_mut().for_each(|v| *v = 0); *st = 1 }
-                if let Some(e) = eval_pen(g, bbox(g), on, *st) { *simple += 1; if e.2 == 0 && e.1 >= k { if e.0 < n0 { better.push((e.0, e.4)) } else if e.0 == n0 { equal.insert(canon(&g.cells())); } } }
+                if let Some(e) = eval_pen(g, bbox(g), on, *st) { *simple += 1; if e.2 == 0 { if e.0 < n0 { better.push((e.0, e.4)) } else if e.0 == n0 { equal.insert(canon(&g.cells())); } } } // violators of every i(J) are counted
             };
             loop { let a = next.fetch_add(1, Ordering::Relaxed); if a >= cand.len() { break }
                 let ia = (cand[a].1 * W + cand[a].0) as usize; let da: i32 = if g.c[ia] { -1 } else { 1 };
@@ -633,7 +633,7 @@ fn local(path: &str, tmax: usize, threads: usize) {
     }
     for h in hs { h.join().unwrap() }
     let o = out.lock().unwrap();
-    println!("  tested {} toggle sets, {} simple curves; violators with fewer cells: {}; distinct violators with {} cells (incl. start): {}", o.0, o.1, o.2.len(), n0, o.3.len());
+    println!("  tested {} toggle sets, {} simple curves; violators with fewer cells: {}; distinct violators with {} cells (the start itself is never tested): {}", o.0, o.1, o.2.len(), n0, o.3.len());
     for (n, p) in o.2.iter().take(5) { println!("  FEWER: cells {n} (exact recheck pending)"); write_pts(&format!("local_fewer_{n}.txt"), p, "tvrooms local") }
 }
 

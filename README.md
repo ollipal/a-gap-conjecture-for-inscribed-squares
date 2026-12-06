@@ -149,9 +149,11 @@ smooth approximating curves.
   the smaller of e/(6√2) and the endpoint gap measured with discs of radius e/6 in place of ρ.
 - **[Stability (note)](papers/pdf/stability.pdf).** Every curve that stays within a small distance η of a well-behaved curve has a cyclic square of explicit
   size. For example, a curve within η of a rectangle with sides L ≥ 2R, where η ≤ R/41, has one of side at least R − 5η.
-- **[Smaller grid curves violating Conjecture C (note)](papers/pdf/gridcurves.pdf).** A grid curve enclosing 227 cells (100 boundary
-  edges, 20×21 box, i = 9, S² = 40) violates Conjecture C of Pettersson, Tverberg and Östergård, down from 289; another has
-  98 boundary edges. Both verified in integer arithmetic; the 227-cell curve is a strict local minimum within three changed cells.
+- **[Smaller grid curves violating Conjecture C (note)](papers/pdf/gridcurves.pdf).** A grid curve enclosing 214 cells (100 boundary
+  edges, 19×20 box, i = 8, S² = 29) violates Conjecture C of Pettersson, Tverberg and Östergård, down from 289; it was found by
+  local searches from Devigili's curve followed by SAT searches. Verified in integer
+  arithmetic; unsatisfiability proofs checked by drat-trim show that no smaller counterexample agrees with it outside the cells
+  along its boundary, and that none with i = 8 fits in a 14×14 box.
 
 ### What rests on what
 
@@ -184,7 +186,7 @@ the page counts below and the checksums in `papers/common/SHA256SUMS`.
 | M | [What a counterexample to the inscribed square problem must look like](papers/pdf/profile.pdf) | 36 | `papers/profile` | B, C, D, F, G, H, J, K, L | [zenodo.24785018](https://doi.org/10.5281/zenodo.24785018) |
 | note | [A bound for every polygon, and a local form](papers/pdf/polygons.pdf) | 12 | `papers/notes/polygons` | B | [zenodo.24785051](https://doi.org/10.5281/zenodo.24785051) |
 | note | [Inscribed squares near tame curves](papers/pdf/stability.pdf) | 10 | `papers/notes/stability` | B | [zenodo.24785059](https://doi.org/10.5281/zenodo.24785059) |
-| note | [Smaller grid curves violating Conjecture C](papers/pdf/gridcurves.pdf) | 6 | `papers/notes/gridcurves` | A, B | — |
+| note | [Smaller grid curves violating Conjecture C](papers/pdf/gridcurves.pdf) | 8 | `papers/notes/gridcurves` | A, B | — |
 | report | [Structure of the open case](papers/pdf/structure.pdf) | 64 | `papers/reports/structure` | A, B, C, D | [zenodo.24785067](https://doi.org/10.5281/zenodo.24785067) |
 | report | [Routes that did not work](papers/pdf/routes.pdf) | 48 | `papers/reports/routes` | B, C | [zenodo.24785073](https://doi.org/10.5281/zenodo.24785073) |
 | report | [Relations to the literature](papers/pdf/literature.pdf) | 25 | `papers/reports/literature` | all | [zenodo.24785082](https://doi.org/10.5281/zenodo.24785082) |
@@ -231,10 +233,9 @@ notes, which are not part of this repository.
 
 ## How this was produced and checked
 
-I am a software engineer, not a mathematician. Every statement, proof, computation and summary
-of the literature in this collection was produced by AI systems, and the proofs were refereed
-only by AI referees. Much of it goes into mathematics I cannot fully follow; some of it may be wrong, and I
-cannot vouch for it myself. What can be
+I did this research with AI assistance. The statements, proofs,
+computations and literature summaries in this collection were developed with AI systems under my
+direction, and the proofs were refereed by AI referees. Some of it may still contain errors. What can be
 checked by machine has been: the certified computations use exact rational or interval
 arithmetic and are reproducible from `code/`, and part of the mathematics is formalised in Lean
 (the reports say exactly which part). I am making the work public because someone who can judge

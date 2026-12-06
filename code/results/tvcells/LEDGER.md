@@ -14,12 +14,15 @@ all-edge-quadruple cross-check), validation passed, unless marked otherwise.
 | author by hand | 280 | 110 | 23x22 | 10 | | | best_280_hand.txt |
 | search (from 280) | 271 | 104 | 23x21 | 10 | 41 | 82 < 100 | best_edges104_box23x21.* |
 | search (from 280) | 258 | 116 | 23x21 | 10 | 45 | 90 < 100 | best_cells258.* |
-| **this session (from 258)** | **227** | **100** | **21x20** | **9** | **40** | **80 < 81** | records/n227_i9.* |
+| session of 2026-12-04 (from 258) | 227 | 100 | 21x20 | 9 | 40 | 80 < 81 | records/n227_i9.* |
+| **SAT descent from 227 (2026-12-04/05)** | **214** | **100** | **19x20** | **8** | **29** | **58 < 64** | records/n214_i8.* |
 
 258: no single cell can be removed keeping a violator (local minimum of the search).
 
 ## Lower bounds (proved)
 - No violator with <= 16 cells; none inside a 13x13 box (literature / earlier runs).
+- Certified by SAT with drat-trim checked proofs (see the SAT section below): none in an 11x11
+  box; none in a 12x12 box with i not in {4, 5}; none with i = 8 in a 14x14 box.
 
 ## Family runs (tvrooms, exact; "nothing in family" is exact for the stated ranges)
 | Date | Family | Members | Violators | Best near miss | Time |
@@ -146,3 +149,48 @@ Every set of at most 3 cell toggles with net cell change <= 0, among cells withi
 other violator with 227 cells. The 227 is a strict local minimum within 3 cell changes.
 Validation: 258 with 1 toggle reproduces "no single removal"; from two different 228-cell
 violators the same search finds a 227 within 2 toggles (positive control).
+
+## Attach runs (2026-12-04; recorded 2026-12-05 from the first version of the note)
+`tvrooms attach` on the i = 8 near misses: a rectangular room of width w = 2..10 and depth
+d = 1..10 attached across a midpoint of a side of the block. No violator; in every case tried,
+removing the (4,4) square created another at a neighbouring corner of the block.
+
+## SAT searches (2026-12-04/05; program `code/sat/`, see its README)
+Every UNSAT is CaDiCaL 3.1.0 or kissat 4.0.4 with a DRAT proof checked by drat-trim
+(`s VERIFIED`) against the exact CNF solved; time-outs are UNDECIDED. The encoder is trusted.
+Every SAT model is re-evaluated by tvsat and checked by `tverberg check`.
+
+Local mode (free = band, or band plus cells within L1 distance D; cells elsewhere fixed):
+| Start | Free | K | Cap | Result |
+|---|---|---|---|---|
+| J227 (records/n227_i9) | band, 156 cells | 7..11 | 226 | certified UNSAT (any i) |
+| J228 (records/n228_e98_i9) | band, 154 | 7..11 | 226 | certified UNSAT (any i) |
+| near194_i8.txt (2 rows, 2 cols deleted from 227) | band, 140 | 8 | 226 | certified UNSAT |
+| near194_i8.txt | D = 1 | 8 | 226 | certified UNSAT |
+| J227 | D = 1, 292 cells | 8 | 226 | SAT (30 min, CaDiCaL): a 226-cell violator, i 8, S^2 29 |
+| J227 | D = 1 | 5, 9 | 226 | UNDECIDED (30 min) |
+| J228 | D = 1 | 8 | 226 | SAT: another 226-cell violator, i 8, S^2 29 |
+| descent (K 8, cap n-1, D = 0 then 1) | | 8 | | 226 -> 225 -> 224 -> 222 -> ... -> 215 -> 214 (records/n2xx_i8.*); from the J228 seed the same 214 up to symmetry (records/b_n2xx_i8.*) |
+| J214 (records/n214_i8) | band, 158 | 6..10 | 213 | certified UNSAT (any i) |
+| J214 | D = 1, 293 | 9 | 213 | certified UNSAT |
+| J214 | D = 1 | 7, 8 | 213 | UNDECIDED (30 min; K 8 with both solvers) |
+| J214, windows (step 4) | D,S = 1,8; 1,12; 2,12; 1,16 (49 each); 4,10 (64); 3,12; 6,12 (81 each) | 8 | 213 | all certified UNSAT |
+| J214, windows | D,S = 2,16 | 8 | 213 | 48 of 49 certified UNSAT, 1 UNDECIDED |
+| J214, windows | D,S = 8,14 | 8 | 213 | 15 certified UNSAT, 4 UNDECIDED, 30 not run |
+
+Box mode (chord clauses off): 10x10 and 11x11 all K certified UNSAT; 12x12 by the span reduction
+certified for K in {1, 2, 3, 6, ..., 12}, UNDECIDED for K = 4, 5; K = 8 in 14x14 certified UNSAT;
+K = 8 span 15 UNDECIDED; K = 7 in 14x14 UNDECIDED.
+
+i = 7 (tvsat4, chord clauses on): design 15x16, block at (8, 2), cap 213: certified UNSAT;
+16x17 and 17x18 with the block against the right side: UNDECIDED. Relaxed T = 26 (S^2 <= 25):
+SAT with 76 cells (`tverberg check`: i 7, S^2 25, not a violator). Row/column deletions of J214:
+254 shrinks, 168 with i = 7, best S^2 29, no violator. Scaled skeletons of J214 (7/8) and J227
+(7/9), R <= 2: 40 of 41 classes certified UNSAT, 1 UNDECIDED.
+
+Summary: smallest known violator 214 cells (i 8, S^2 29, 100 edges, box 19x20).
+
+Rerun 2026-12-05 with the i >= k filter of `local` removed (referee finding F1): 5,373,120 sets,
+311,913 simple curves, no violator of any i(J) other than the start.
+
+- 2026-12-05: `span 7 12 12` rerun (the proof of the original run was deleted early): CNF 331 vars / 3258 clauses, kissat UNSAT 83.5 s, drat-trim 63.9 s `s VERIFIED`. Certified.

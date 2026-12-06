@@ -9,17 +9,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Pettersson, Tverberg and \"Ostergård conjectured that every grid curve $J$ has an
-inscribed lattice square of side $S\ge i(J)/\sqrt2$, where $i(J)$ is the side of
-the largest block of cells it encloses (Conjecture~C of \cite{pto}). Devigili's
-counterexample \cite{devigili-grid} encloses $319$ cells; the smallest one known
-before this note encloses $289$ \cite{pA}. We give a counterexample enclosing $227$
-cells, with $100$ boundary edges, in a $20\times21$ box, with $i(J)=9$ and $S^2=40$,
-and one with $98$ boundary edges ($228$ cells), which is the $227$-cell curve with one cell
-added. Both are verified in integer arithmetic. The $227$-cell curve is a strict local minimum: no counterexample
-differs from it in at most three cells and has fewer cells. We describe the
-searches that found them, record the searches that found nothing, and explain why
-these searches do not reach $i(J)=8$. Whether a smaller counterexample exists is open.
+Conjecture~C of Pettersson, Tverberg and \"Ostergård \cite{pto}, a form of a conjecture of
+Tverberg \cite{tverberg}, says that every grid curve $J$ has an inscribed lattice square of
+side $S\ge i(J)/\sqrt2$, where $i(J)$ is the side of the largest block of cells it encloses. Devigili's
+counterexample \cite{devigili-grid} encloses $319$ cells; the smallest one published
+before this note encloses $289$ \cite{pA}. We give a counterexample enclosing $214$
+cells, with $100$ boundary edges, in a $19\times20$ box, with $i(J)=8$ and $S^2=29$
+($2\cdot29<64$). It was found by local searches that led from Devigili's curve to
+counterexamples with $i(J)=9$, followed by SAT-based searches from those, and it is verified in integer arithmetic. Unsatisfiability proofs checked by
+a proof checker show that no counterexample with fewer cells agrees with it outside
+the cells along its boundary, and give further exact statements about its neighbourhood and
+about counterexamples in small boxes; in particular none with $i(J)=8$ fits in a $14\times14$
+box. We prove a necessary condition at the largest block and report where the attempts at
+$i(J)=7$ fail. Whether a smaller counterexample exists is open.
 \end{abstract}
 
 \section{Setting and results}\label{gc:intro}
@@ -28,43 +30,30 @@ A \emph{grid curve} is a simple closed curve made of unit edges of the square
 lattice. For a grid curve $J$, $i(J)$ is the largest $k$ such that a $k\times k$ block
 of cells lies inside $J$, and $S(J)$ is the largest side of a square whose four
 corners are lattice points of $J$ (in any orientation). Conjecture~C of \cite{pto}
-says $2S(J)^2\ge i(J)^2$. It was checked by computer for all grid curves in a
+says $2S(J)^2\ge i(J)^2$. Tverberg's original form \cite{tverberg} asks for
+$S(J)^2\ge m^2+(m+1)^2$ when $i(J)=2m+1$, which is slightly stronger for odd $i(J)$; the
+curves in this note have even $i(J)$ and violate both forms. It was checked by computer for all grid curves in a
 $13\times13$ box \cite{pto}, it holds for all grid curves enclosing at most $16$
-cells (the exhaustive enumeration of \cite{pC}), and it is false: Devigili found a
-counterexample enclosing $319$ cells \cite{devigili-grid}, and a search reported in
-\cite{pA} found one enclosing $289$. How small a counterexample can be is open; this
-note lowers the upper end.
+cells (\cite{pA}, from the exhaustive enumeration of \cite{pC}), and it is false:
+Devigili found a counterexample enclosing $319$ cells \cite{devigili-grid}, and a
+search reported in \cite{pA} found one enclosing $289$. How small a counterexample
+can be is open; this note lowers the upper end.
 
 \begin{proposition}[computer-assisted]\label{gc:main}
-\begin{enumerate}
-\item The grid curve $J_{227}$ of Figure~\ref{gc:fig} (left) encloses $227$ cells,
-has $100$ boundary edges, lies in a $20\times21$ box, and has $i(J)=9$ and
-$S(J)^2=40$. Since $2\cdot40=80<81$, it violates Conjecture~C.
-\item The grid curve $J_{228}$ of Figure~\ref{gc:fig} (right) encloses $228$ cells,
-has $98$ boundary edges, lies in a $20\times21$ box, and has $i(J)=9$ and
-$S(J)^2=34$, so $2S^2=68<81$. It is $J_{227}$ with one cell added; that cell
-removes both squares of side $\sqrt{40}$.
-\end{enumerate}
+The grid curve $J_{214}$ of Figure~\ref{gc:fig} encloses $214$ cells, has
+$100$ boundary edges, lies in a $19\times20$ box, and has $i(J)=8$ and $S(J)^2=29$.
+Since $2\cdot29=58<64$, it violates Conjecture~C.
 \end{proposition}
 
-\begin{proposition}[computer-assisted]\label{gc:local}
-No grid curve obtained from $J_{227}$ by changing at most three cells
-(adding or removing them, with no more added than removed) violates Conjecture~C,
-apart from $J_{227}$ itself. In particular none of them violates it with fewer
-cells.
-\end{proposition}
-
-The counterexamples known before had $i(J)=10$; these are the first with
-$i(J)=9$, and they improve the records for cells, boundary edges and box at the same
-time:
+How it was found is told in Section~\ref{gc:methods}. The counterexamples known
+before had $i(J)=10$:
 
 \begin{center}
 \begin{tabular}{lrrcrr}
 curve & cells & edges & box & $i$ & $S^2$\\\hline
 Devigili \cite{devigili-grid} & 319 & 114 & $22\times23$ & 10 & 41\\
 search of \cite{pA} & 289 & 120 & $22\times23$ & 10 & 41\\
-$J_{227}$ & 227 & 100 & $20\times21$ & 9 & 40\\
-$J_{228}$ & 228 & 98 & $20\times21$ & 9 & 34\\
+$J_{214}$ & 214 & 100 & $19\times20$ & 8 & 29\\
 \end{tabular}
 
 \smallskip{\small Here $i$ is the side of the largest block of cells inside the curve and $S^2$
@@ -72,199 +61,365 @@ the squared side of the largest inscribed lattice square; a curve violates
 Conjecture~C when $2S^2<i^2$.}
 \end{center}
 
-The two new curves are almost the same: $J_{228}$ is $J_{227}$ with one cell added
-(row $14$, column $13$ in Appendix~\ref{gc:data}). The cell fills a notch of $J_{227}$
-one cell wide, so two lattice points leave the curve and the boundary loses two
-edges. The two squares of side $\sqrt{40}$ of $J_{227}$ share a corner, and it is one of
-these two points; so both squares disappear, and the largest square drops to $S^2=34$. One cell more buys the fewest edges;
-one cell less, the fewest cells.
-
-\begin{figure}[ht]\centering\input{fig_gridcurves_new}
-\caption{The curves $J_{227}$ (left) and $J_{228}$ (right) on the unit grid. The dark
-block is the largest block of cells, $9\times9$, so $i(J)=9$. The dashed squares are the
-largest inscribed lattice squares: two of side $\sqrt{40}$ on the left and one of side
-$\sqrt{34}$ on the right, all smaller than $9/\sqrt2$, as $2\cdot40<81$. Vertices from
-\file{results/tvcells/records/n227\_i9\_oriented.txt} and \file{n228\_e98\_i9.txt}; both curves
-are drawn in the same orientation.}\label{gc:fig}
+\begin{figure}[ht]\centering\input{fig_gridcurves_devigili}\hspace{1.2em}\input{fig_gridcurves_new}
+\caption{Left: Devigili's curve \cite{devigili-grid}, with $319$ cells; the dark block is its
+only block of $10\times10$ cells, and the dashed squares are its two largest inscribed lattice
+squares, of side $\sqrt{41}$, smaller than $10/\sqrt2$ as $2\cdot41<100$. Vertices from \file{results/gridall/devigili_curve.txt},
+translated. Right: the curve $J_{214}$, in the same orientation. The dark block is its only
+block of $8\times8$ cells, so $i(J)=8$. The dashed squares are its two largest inscribed
+lattice squares, of side $\sqrt{29}$, smaller than $8/\sqrt2$ as $2\cdot29<64$. Vertices from
+\file{results/tvcells/records/n214_i8.txt}, reflected in a diagonal ($x$ and $y$
+exchanged) and translated.}\label{gc:fig}
 \end{figure}
+
+\begin{proposition}[computer-assisted; encoder trusted, proofs checked]\label{gc:nbhd}
+Call the \emph{band} of a grid curve the set of cells that have an edge on it.
+\begin{enumerate}
+\item No grid curve with at most $213$ cells violates Conjecture~C and agrees with
+$J_{214}$ outside its band ($158$ cells), whatever its $i(J)$.
+\item No grid curve with $i(J)=9$ and at most $213$ cells violates Conjecture~C and
+agrees with $J_{214}$ outside the $293$ cells within distance $1$ of its band.
+\end{enumerate}
+Here distance is the $\ell^1$ distance between cells.
+\end{proposition}
+
+Further statements of the same kind, about windows around $J_{214}$, are in
+Section~\ref{gc:descent}; the bounds on small boxes are in Section~\ref{gc:lower}.
+
+The following reductions are used by the SAT searches of Section~\ref{gc:sat}.
+
+\begin{remark}[unit chords, after {\cite[Theorem~3]{pto}}]\label{gc:chord}
+Let $A,B$ be lattice points of a grid curve $J$ at distance $1$ such that the segment $AB$
+is not an edge of $J$.
+\begin{enumerate}
+\item If $AB$ lies outside $J$, filling the pocket that $AB$ cuts off gives a grid curve
+$J'$ whose lattice points are lattice points of $J$, so $S(J')\le S(J)$, and
+$i(J')\ge i(J)$; it has more cells and fewer edges. Hence a counterexample with the
+fewest edges has no such outer chord.
+\item If $AB$ lies inside $J$ and $i(J)=k\ge2$, the segment cuts $J$ into two grid
+curves. A unit edge in the interior of a $k\times k$ block has an end in the open block, which
+is not on $J$; so each $k\times k$ block of $J$ lies on one side; let $J_1$ be the piece that contains a given block. It has
+$i(J_1)=k$, fewer cells, and lattice points among those of $J$, so $S(J_1)\le S(J)$.
+Hence, for each $k\ge2$, a counterexample with $i(J)=k$ and the fewest cells, among
+those in a given box with a $k\times k$ block at a given place, has no inner chord.
+\end{enumerate}
+\end{remark}
 
 \emph{Proof of Proposition~\ref{gc:main}.} The program \file{tverberg} (command \texttt{check})
 reads the boundary lattice points, recovers the enclosed cells by a parity count,
 traces the boundary again from the cells and rejects the curve unless it is simple
 and the two agree; it computes $i(J)$ by dynamic programming and again by brute
 force, and lists every square with four corners among the boundary lattice points,
-all in integer arithmetic. As an independent cross-check it computes all inscribed
-squares of the polygon from all quadruples of edges in rational arithmetic and
-confirms that none is larger than the largest lattice square. Before each check the
-program runs its validation (unit square, $2\times2$ and $3\times3$ blocks, the
-L-tromino, the plus pentomino, a $5\times3$ rectangle, rejected pinched and
+all in integer arithmetic. As a cross-check it computes the isolated inscribed
+squares of the polygon from all quadruples of edges in rational arithmetic and confirms
+that each is a lattice square already listed; the remaining inscribed squares lie in
+sliding families between lattice squares and are not larger (by the proof of \cite[Theorem~2]{pto}).
+Before each check the program runs its validation (unit square, $2\times2$ and $3\times3$
+blocks, the L-tromino, the plus pentomino, a $5\times3$ rectangle, rejected pinched and
 holed shapes, and Devigili's curve with $114$ boundary points, $319$ cells, $i=10$,
-$S^2=41$). The reports are \file{records/n227\_i9.check} and
-\file{records/n228\_e98\_i9.check}. \qed
+$S^2=41$). The report is \file{records/n214_i8.check}. For $J_{214}$ it lists $14$ lattice squares, two
+with $S^2=29$ and three with $S^2=25$, and $12$ isolated inscribed squares, all lattice
+squares. \qed
 
-\emph{Proof of Proposition~\ref{gc:local}.} A changed cell at grid distance more than two from the
-cells next to the boundary cannot belong to a set of at most three changes that
-gives a simple curve: removing it alone leaves a hole, adding it alone leaves a
-separate piece, and joining it to the boundary takes at least as many further
-changes as its distance. The program \file{tvrooms} (command \texttt{local})
-enumerates every set of at most three changes among the remaining $416$ cells
-with no more cells added than removed ($5\,373\,120$ sets) and evaluates each exactly:
-it traces the boundary, rejects pinches and holes, computes $i(J)$, and tests every
-pair of boundary points for a completing square, in integers. Of the
-$311\,913$ simple curves obtained, none violates the conjecture. As a positive
-control, the same search started from two other violating curves with $228$ cells
-finds a violating curve with $227$ cells within two changes in both cases. \qed
+\emph{Proof of Proposition~\ref{gc:nbhd}.} Each item is the unsatisfiability of
+formulas of Section~\ref{gc:sat} (local mode, one formula for each value of $i$ that the
+fixed cells allow, $6\le i\le10$ in item~1), each with an unsatisfiability proof checked by \texttt{drat-trim}. The
+fixed cells force $i(J)$ into the stated ranges, because $i(J)$ lies between the largest
+block of the fixed inside cells and the largest block of the fixed inside and free
+cells. \qed
 
 \section{How the curves were found}\label{gc:methods}
 
-All searches use floating point only to choose moves; whether a curve qualifies is
-decided in integers, and every curve reported is checked again by \texttt{tverberg check}.
+Floating point is used only to choose moves; whether a curve qualifies is decided in
+integers or Booleans, and every curve reported is checked again by \texttt{tverberg check}.
+
+The search had two stages. Local searches over cell sets, started from Devigili's curve
+and from other counterexamples with $i=10$, reached counterexamples with $i=9$; the smallest
+of them had $227$ cells (\file{results/tvcells/records/n227_i9.txt}). SAT searches in the
+neighbourhoods of these curves then reached $i=8$ and descended to $J_{214}$.
+
+\subsection{Local searches (\texorpdfstring{$i=10$ to $i=9$}{i = 10 to i = 9})}
 
 \emph{Penalty descent.} A simulated annealing over cell sets (\texttt{tverberg sa}) whose
 objective is the number of cells plus $\lambda\cdot\max(0,\,2S^2-i^2+1)$, with
 moves that add or remove a cell next to the boundary and that delete or duplicate a
 row or column. With $\lambda=0$ it walks only through counterexamples; with
-$\lambda\in[0.3,2]$ it may pass through curves that are not. Started from a
-counterexample with $258$ cells and $i=10$, the penalised walk reached $J_{227}$,
-with $i=9$, within a minute. Started from Devigili's curve it reached the same curve
-$J_{227}$, up to rotation and reflection; started from curves with $280$ and $289$
-cells it reached counterexamples with $i=9$ and $228$ and $229$ cells. About $600$
-further runs from the counterexamples with $i=9$ found nothing smaller than $227$. The pool of starting curves was kept free of duplicates by a canonical
-form (the least of the eight images under rotations and reflections).
-$J_{228}$ is one of $275$ distinct counterexamples saved by these runs.
+$\lambda\in[0.3,2]$ it may pass through curves that are not. Started from Devigili's curve and
+from other counterexamples with $i=10$ (with $258$ to $289$ cells, some of them unpublished
+intermediate curves of the same search; files in \file{results/tvcells/}), the penalised
+walk reached counterexamples with $i=9$; about $600$ further runs from these found nothing smaller than $227$ cells.
+The pool of starting curves was kept free of duplicates by a canonical form
+(the least of the eight images under rotations and reflections).
 
-\emph{Families.} A block of side $k$ with two rectangular rooms (sides up to $9$,
-corners cut by staircases of depth up to $3$) gave no counterexample among
-$249\,571\,311$ members for $k=10$. A block with one room (sides up to $16$, cuts
-up to depth $5$, all placements within distance $8$) gave none for any
-$k=7,\dots,12$ ($1\,089\,363$ members in all). Both are exact for the families
-stated.
+\emph{Families.} A $10\times10$ block with two rooms, each a rectangle with sides $2$ to
+$9$ whose four corners are cut by a staircase of one depth $0$ to $3$, placed anywhere
+inside the block enlarged by $3$ cells on each side: none of the $249\,571\,311$ pairs of
+rooms gives a counterexample. A $k\times k$ block with one such room (sides $2$ to $16$,
+depth up to $5$, inside the block enlarged by $8$ cells): none of $1\,089\,363$ rooms for
+$k=7,\dots,12$. Both statements are exact for the families stated; the families are small,
+and the first does not contain curves shaped like the curves with $i=9$ found above.
 
 \emph{Local tools.} Deleting sets of rows and columns (\texttt{shrink}); a beam
 search over single-cell changes ranked by the sum of the excesses $2s^2-i^2+1$ over
 all too large squares (\texttt{repair}); and an exhaustive search over all fillings
-of a set of up to $30$ cells, the rest of the curve fixed (\texttt{window}).
+of a set of up to $30$ cells, the rest of the curve fixed (\texttt{window}). None of
+these reached $i=8$.
 
-\section{Why these curves stop at \texorpdfstring{$i=9$}{i = 9}}\label{gc:hub}
+\subsection{SAT encoding}\label{gc:sat}
 
-All the counterexamples found have the same layout: the $k\times k$ block and two
-rooms, joined near a corner of the block. In
-$J_{227}$ the squares of side $\sqrt{40}$ have their corners in the two rooms. Near
-the junction there are squares with side vector $(4,4)$, $S^2=32$, centred at a
-corner of the block, with two corners at midpoints of the block's sides and two
-in the rooms; at $i=9$ they are harmless ($2\cdot32<81$). The rooms are not
-removable: without the lower room the largest square has $S^2=113$, without the
-upper room $S^2=185$.
+The program \file{tvsat} states ``there is a grid curve of a given class with
+$i(J)=k$ and all lattice squares of $s^2<T$'', with $T=\lceil k^2/2\rceil$, as a
+propositional formula. There is one variable for each cell of a box (inside or not)
+and one for each lattice point (on the curve or not). The clauses are necessary
+conditions for a curve $J$ of the class, with cells $X$ and lattice points $P(J)$,
+under the assignment $[c\in X]$, $[p\in P(J)]$:
+\begin{enumerate}
+\item some $k\times k$ block is inside (a selector for each position; positions may be
+reduced by symmetries of the box that preserve the class);
+\item every $(k+1)\times(k+1)$ block has a cell outside;
+\item if two edge-adjacent cells at a lattice point $p$ differ, then $p$ is on the curve
+(in box mode cells beyond the box are outside, so this also holds at the border);
+\item no four points on the curve are the corners of a square with $s^2\ge T$;
+\item no $2\times2$ checkerboard of cells (the curve would pass twice through its centre);
+\item optionally a cap on the number of cells (a sequential counter \cite{sinz}), and
+optionally, where the class allows it (Remark~\ref{gc:chord}(2)), no inner unit chord.
+\end{enumerate}
+\emph{Modes.} In box mode the curve lies in a $W\times H$ box. In local mode the cells of
+a given curve are fixed outside a set of free cells (its band, possibly with the cells
+within distance $D$ of the band, possibly only inside a square window), with a cell cap;
+chord clauses are not used there, since the class is not closed under cutting.
 
-Deleting two rows and two columns of $J_{227}$, or of other counterexamples with
-$i=9$, and repairing gives curves with $i=8$ and $185$ to $195$ cells which fail the inequality only by a square of
-vector $(4,4)$: $2\cdot32=64=i^2$. This square does not shrink with the rooms. The
-following exact searches on these near misses found no counterexample with $i\ge8$:
-all fillings of a $5\times5$ window about each of the four corners of that square
-($4\cdot2^{25}$ fillings); of $4\times3$ windows about each pair of corners
-($6\cdot2^{24}$); of the $27$ cells next to the boundary in a $10\times10$ window about the
-square ($2^{27}$); and of the $30$ boundary cells nearest the square in a second near
-miss ($2^{30}$). Neither did shifting any rectangle of the curve by one unit,
-deleting a row or column on one side of a cut only, nor attaching a rectangular
-room across a midpoint of the block's side: removing one such square creates another
-at a neighbouring corner of the block. Within reach of these changes, a
-counterexample with $i=8$ needs a different junction of rooms and block.
+\emph{Lazy connectivity cuts.} The clauses do not say that the inside is connected and
+has no holes. When the solver returns a model, the program looks at the $4$-connected
+components of cells of each state. A component $C$ of outside cells that does not touch
+the border of the box gives the clause ``some cell of $C$ inside, or some inside cell next
+to $C$ outside''. A curve of the class satisfies it: otherwise $C$ would be a bounded
+component of the complement of its interior, which is connected and unbounded. A component
+$C$ of inside cells that is not the only one gives the clause ``some cell of $C$ outside,
+or some outside cell next to $C$ inside''; a curve $J$ violating it would have $X=C$,
+because $X$ is connected, and the cut is added only when $C$ itself is not a curve of the
+class (checked exactly); otherwise $C$ is returned as a solution. So every curve of
+the class satisfies every cut, the cuts are added and the whole formula is solved again,
+and the final formula contains all of them.
 
-The same holds for $i=7$: the shrunk curves carry the same square with $S^2=32$,
-above the bound $24$.
+\emph{Solvers and proof checking.} Each formula is written in DIMACS form and solved by
+CaDiCaL~3.1.0 \cite{cadical} or kissat~4.0.4 \cite{kissat}, which write a DRAT proof
+when the formula is unsatisfiable. The proof is checked by \texttt{drat-trim}
+\cite{drat-trim} against the same file. An answer counts as unsatisfiable only if
+\texttt{drat-trim} prints \texttt{s VERIFIED}; a time-out or an unchecked proof counts
+as undecided. A satisfying model is evaluated again by an independent routine of the
+program, and a model that is a counterexample is checked by \texttt{tverberg check}. What is
+trusted is the encoder (the clauses above and the cut code) and the statement it encodes,
+the compiler, and \texttt{drat-trim}; the solvers are not trusted.
 
-\section{What is open}\label{gc:open}
+\emph{Validation.} Each build of the program was validated before its runs, and the program repeats the validation at the start of every run unless it is told to skip it: in box mode the answer equals
+brute force over all cell sets of the boxes $3\times3$, $4\times3$, $4\times4$ and
+$5\times3$, for $k=1,2,3$, nine thresholds, with and without chord clauses, four caps
+and both rules for block positions ($1728$ cases, $1096$ satisfiable, $632$ not, every
+unsatisfiable answer with a checked proof); Devigili's curve and two of the intermediate
+counterexamples (with $227$ and $258$ cells) are accepted with their cells fixed and rejected
+when $T$ is lowered to their own $S^2$. In local mode, the $227$-cell curve is found again
+from its own band and from the band of a $228$-cell counterexample that contains it.
 
-No counterexample with fewer than $227$ cells is known, and none with $i\le8$.
-The lower bound is unchanged: every counterexample encloses at least $17$ cells
-\cite{pC} and does not fit in a $13\times13$ box \cite{pto}. Proving a minimum by
-enumeration is out of reach with the programs used here. The search evidence
-suggests only that $227$ is the end of this layout at $i=9$; it proves nothing beyond
-Proposition~\ref{gc:local}. A counterexample with
-$i=8$ would need fewer than about $3.5$ cells per cell of its block to beat $227$;
-the near misses with $185$ cells suggest that such curves, if they exist, could be
-much smaller.
+\subsection{The descent to \texorpdfstring{$J_{214}$}{J214}}\label{gc:descent}
+
+\emph{The descent.} With the cells within distance $1$ of the band of the $227$-cell curve free
+($292$ cells), $k=8$ and at most $226$ cells, CaDiCaL found a model after $30$ minutes: a
+counterexample with $226$ cells, $i=8$ and $S^2=29$, confirmed by \texttt{tverberg check}.
+From there, local mode with $k=8$ and the cap one below the current number of cells,
+first on the band and then on the band with distance~$1$, lowered the number of cells
+step by step to $214$ (each step from $0.2$ to $30$ seconds with kissat; each intermediate
+curve is checked by \texttt{tverberg check} and is in \file{results/tvcells/records/}).
+At $214$ the band gives no further step (Proposition~\ref{gc:nbhd}(1)). The same search
+started from a $228$-cell counterexample with $i=9$ (\file{records/n228_e98_i9.txt}) ended
+at the same curve $J_{214}$, up to rotation, reflection and translation (compared exactly by
+canonical forms of the cell sets).
+
+\emph{Windows around $J_{214}$.} With $k=8$ and at most $213$ cells, the band is left free
+and the cells within distance $D$ of the band are freed only inside a window of $s\times s$
+cells, the windows stepping by $4$ cells over the curve. Every window gave a checked
+unsatisfiability proof for $(D,s)=(1,8)$, $(1,12)$, $(2,12)$, $(1,16)$ ($49$ windows each),
+$(4,10)$ ($64$ windows), $(3,12)$ and $(6,12)$ ($81$ windows each); with $D=6$ a window
+frees a whole room together with the band around it. For $(D,s)=(2,16)$, $48$ of the $49$
+windows were decided this way, and one is undecided. Whether a counterexample with at most $213$ cells and
+$i(J)\ne9$ agrees with $J_{214}$ outside the cells within distance $1$ of its band is open
+(for $i=7$ and $i=8$ the solvers time out after $30$ minutes, the other values were not
+run); for $i=9$ the answer is no (Proposition~\ref{gc:nbhd}(2)).
+
+\section{The block lemma, and \texorpdfstring{$i=7$}{i = 7}}\label{gc:hub}
+
+\begin{lemma}\label{gc:block}
+Let $J$ be a grid curve with $i(J)=k$ that violates Conjecture~C, and let $B=[0,k]^2$ be a
+$k\times k$ block of cells inside $J$. For $t=0,\dots,k-1$ let $Q_t$ be the square with
+corners $(t,0)$, $(k,t)$, $(k-t,k)$, $(0,k-t)$. Then each $Q_t$ has a corner in the
+interior of $J$. So at least one point in each orbit of the lattice points on the boundary of $B$ under the rotation of $B$ by $90^\circ$
+about its centre, and at least $k$ of the $4k$ lattice points on the boundary of $B$, are
+interior points of $J$.
+\end{lemma}
+
+\begin{proof}
+$Q_t$ is a lattice square with $s^2=t^2+(k-t)^2\ge k^2/2$. Its corners lie on the boundary
+of $B$, so each is on $J$ or in the interior of $J$. If all four were on $J$, then
+$2S(J)^2\ge k^2$. The four corners of $Q_t$ form one orbit of the rotation.
+\end{proof}
+
+A lattice point inside $J$ has its four cells inside. So rooms must be attached to the
+block across at least one point of every orbit, while each of the four $(k+1)$-blocks
+containing $B$ keeps a cell outside. In $J_{214}$ (coordinates of Figure~\ref{gc:fig}, block
+$[11,19]\times[2,10]$) the interior points of the block's boundary are the corner $(11,10)$ and
+$(12,10),\dots,(17,10)$ on the top side, $(12,2),(13,2),(14,2)$ on the bottom side and
+$(11,4)$ on the left side; together they meet all eight orbits. The room along the top
+side meets the orbits $t=0$ and $t=2,\dots,7$, the room below meets $t=1$. The two largest
+squares lie in the rooms on the left, away from the block.
+For each $k$, the values $s^2(Q_t)$ are
+\[
+k=8:\ 64,50,40,34,32,34,40,50;\qquad k=7:\ 49,37,29,25,25,29,37 .
+\]
+
+\emph{Why $i=7$ is harder.} At $i=8$ the bound is $S^2\le31$, and $J_{214}$ uses squares
+with side vectors $(5,2)$ ($s^2=29$), $(5,0)$ and $(4,3)$ ($s^2=25$). At $i=7$ the bound is
+$S^2\le24$: every axis-parallel $5\times5$ square and every square with vector $(4,3)$ is
+forbidden, and the orbits $t=3,4$ have squares of exactly $s^2=25$. The following exact
+results describe the obstacle.
+\begin{itemize}
+\item With the bound relaxed to $S^2\le25$, a curve with $i=7$ is easy: a search with the block fixed in a
+$16\times17$ box found one with $76$ cells and $S^2=25$ in seconds (\texttt{tverberg check}: $i=7$, $S^2=25$; not a
+counterexample, as $2\cdot25=50\ge49$). The step from $S^2\le25$ to $S^2\le24$ is the obstacle.
+\item No counterexample with $i=7$ and at most $213$ cells lies in a $15\times16$ box with
+its block against the right side and two rows above the bottom (block cells in columns
+$8$ to $14$ and rows $2$ to $8$, counted from $0$ from the bottom), as in $J_{214}$ up to rotation and reflection
+(checked proof; with the chord clauses of Remark~\ref{gc:chord}(2)).
+\item Deleting one row and/or one column of cells of $J_{214}$ gives $254$ distinct simple
+curves; $168$ have $i=7$, and the smallest $S^2$ among them is $29$. None is a counterexample.
+\item Scaling the cells of $J_{214}$ by $7/8$ or of the $227$-cell curve of Section~\ref{gc:methods} by $7/9$, with the block fixed at
+its image, a cell fixed inside (outside) when all source cells within $\ell^\infty$ distance $R\le2$ of its
+source cell are inside (outside), and the rest free, gives no
+counterexample with $i=7$: $40$ of $41$ such classes have checked proofs of
+unsatisfiability, one is undecided.
+\end{itemize}
+Whether a counterexample with $i=7$ exists is open; the box mode for $i=7$ in a $14\times14$
+box, and the $15\times16$ box with the block at other places, are undecided after $30$
+minutes.
+
+\section{Lower bounds, and what is open}\label{gc:lower}
+
+Every counterexample encloses at least $17$ cells (\cite{pA}, from the enumeration of
+\cite{pC}) and does not fit in a $13\times13$ box \cite{pto}; since a curve with $P$ edges
+fits in a box of side $P/2-1$, it has at least $30$ boundary edges. In box mode, with every
+unsatisfiability proof checked and without chord clauses:
+\begin{itemize}
+\item no counterexample fits in a $10\times10$ or an $11\times11$ box (all $k$; this
+reproduces part of \cite[Theorem~4]{pto} independently);
+\item no counterexample with $i(J)\notin\{4,5\}$ fits in a $12\times12$ box (by the span
+reduction: a curve in an $N\times N$ box not in an $(N-1)\times(N-1)$ box has, up to a
+transposition, width exactly $N$; the cases $i=4,5$ are undecided after $30$ minutes);
+\item no counterexample with $i(J)=8$ fits in a $14\times14$ box.
+\end{itemize}
+The last is new: \cite{pto} covers the $13\times13$ box. The case $i=8$ in a $15\times15$
+box is undecided. Whether every counterexample has $i(J)\ge3$ is open here, and so is
+whether one with fewer than $214$ cells or with $i(J)\le7$ exists. The searches show only that
+$J_{214}$ is not improved within the neighbourhoods of Section~\ref{gc:descent}.
 
 \emph{Data and programs.} In the repository of this collection:
 \begin{itemize}
-\item \file{code/results/tvcells/}: the curves, the check reports, and the ledger
-\file{LEDGER.md}, which lists every search with its ranges and outcome;
-\item \file{code/rust/src/bin/tvrooms.rs}: commands \texttt{validate}, \texttt{run},
+\item \file{code/results/tvcells/}: the curves, the check reports (in \file{records/},
+including the intermediate curves of the descents), and
+the ledger \file{LEDGER.md}, which lists the searches with their ranges and outcomes;
+\item \file{code/rust/src/bin/tvrooms.rs}: commands include \texttt{validate}, \texttt{run},
 \texttt{anneal}, \texttt{shrink}, \texttt{repair}, \texttt{window}, \texttt{local},
-\texttt{canon}.
+\texttt{canon};
+\item \file{code/sat/}: the SAT encoder \texttt{tvsat} (box, local, window and span modes)
+and \texttt{tvsat4} (block fixed in a box), with build instructions; they call
+CaDiCaL, kissat and \texttt{drat-trim}.
 \end{itemize}
-Proposition~\ref{gc:local} is reproduced, from the directory \file{code/}, by
-\begin{center}\texttt{tvrooms local results/tvcells/records/n227\_i9.txt 3 6}\end{center}
+Item~1 of Proposition~\ref{gc:nbhd} is reproduced, from the directory \file{code/}, by
+\begin{center}\texttt{TV\_EXT=1 tvsat lns results/tvcells/records/n214\_i8.txt K 0 213}\end{center}
+for $K=6,\dots,10$ (\file{code/sat/README.md}).
 
 \appendix
-\section{The two curves as rows of cells}\label{gc:data}
+\section{The curves as rows of cells}\label{gc:data}
 
 Each row lists the cells of one row of the bounding box, from the top, with $1$ for a
-cell inside the curve; the boundary of the cells marked $1$ is the curve. Both curves
-are printed in the same orientation; they differ only in row $14$, column $13$.
+cell inside the curve; the boundary of the cells marked $1$ is the curve. Devigili's curve
+\cite{devigili-grid} and $J_{214}$ are printed as in Figure~\ref{gc:fig}. The $10\times10$ block of
+Devigili's curve is in rows $1$ to $10$ and columns $2$ to $11$; the $8\times8$ block of $J_{214}$ is
+in rows $1$ to $8$ and columns $3$ to $10$.
 
 \begin{center}
-\begin{minipage}[t]{0.45\textwidth}\centering $J_{227}$ ($20$ columns)\\[4pt]
-{\footnotesize\begin{verbatim}
-00111111111000000000
-00111111111000000000
-00111111111100000000
-01111111111100000000
-11111111111100000000
-11111111111100000000
-11111111111110000000
-11111111111111000000
-00111111111111100000
-00000000111111110000
-00000000111111111111
-00000111111111111111
-00000111111111111111
-00000111111101111110
-00000111111100111110
-00000111111100111110
-00000111111100111110
-00000011111100111110
-00000001111000111100
-00000000000000111100
-00000000000000001100
+\begin{minipage}[t]{0.36\textwidth}\centering Devigili's curve ($22$ columns)\\[4pt]
+{\scriptsize\begin{verbatim}
+1111111111100000000000
+1111111111110000000000
+1111111111111000000000
+1111111111111000000000
+1111111111111000000000
+1111111111111000000000
+1111111111111000000000
+1111111111111111000000
+1111111111111111110000
+0111111111111111110000
+0000000001111111110000
+0000000001111111111111
+0000011111111111111111
+0011111111111111111111
+0011111111111111111111
+0011111111111111111111
+0011111111111001111111
+0000111111111001111111
+0000111111111001111111
+0000111111111000111110
+0000000011110000111110
+0000000000000000111110
+0000000000000000001110
 \end{verbatim}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\textwidth}\centering $J_{228}$ ($20$ columns)\\[4pt]
-{\footnotesize\begin{verbatim}
-00111111111000000000
+\end{minipage}\hspace{3em}
+\begin{minipage}[t]{0.32\textwidth}\centering $J_{214}$ ($20$ columns)\\[4pt]
+{\scriptsize\begin{verbatim}
+00111111110000000000
 00111111111000000000
 00111111111100000000
+00111111111100000000
 01111111111100000000
-11111111111100000000
-11111111111100000000
-11111111111110000000
-11111111111111000000
-00111111111111100000
-00000000111111110000
-00000000111111111111
-00000111111111111111
-00000111111111111111
-00000111111111111110
-00000111111100111110
-00000111111100111110
-00000111111100111110
-00000011111100111110
-00000001111000111100
-00000000000000111100
-00000000000000001100
+01111111111111000000
+01111111111111100000
+11111111111111110000
+11011000011111111111
+00000000011111111111
+00000011111111111111
+00000011111111111111
+00000011111110011111
+00000011111110011111
+00000001111110011111
+00000001111110011111
+00000001111110011111
+00000000111100011111
+00000000000000000111
 \end{verbatim}}
 \end{minipage}
 \end{center}
 
 {\small\begin{thebibliography}{9}
+\bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt,
+CaDiCaL~2.0, in: Computer Aided Verification (CAV 2024), Lecture Notes in Comput.\ Sci.\
+14681, Springer, 2024, 133--152; software \url{https://github.com/arminbiere/cadical}.
 \bibitem{devigili-grid} F.~Devigili, \emph{A counterexample to Conjecture~C of
 Pettersson, Tverberg and \"Osterg\aa rd} (2026),
 \url{https://github.com/fededevi/grid-square-peg-counterexample}.
+\bibitem{kissat} A.~Biere et al., \emph{kissat} (SAT solver), version~4.0.4,
+\url{https://github.com/arminbiere/kissat}.
 \bibitem{pA} O.~Paloviita, \emph{Inscribed squares can be small}, this collection, \href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
 \bibitem{pC} O.~Paloviita, \emph{A gap conjecture for inscribed squares}, this collection, \href{https://doi.org/10.5281/zenodo.24784965}{doi:10.5281/zenodo.24784965}.
+\bibitem{tverberg} H.~Tverberg, A conjecture on polyominoes, with consequences for Toeplitz' ``square on a Jordan curve'' problem (1911), Oberwolfach Rep.\ 8 (2011), no.~1, 362--363.
+
 \bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd,
 A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), no.~3,
 722--728.
+\bibitem{sinz} C.~Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints,
+in: Principles and Practice of Constraint Programming (CP 2005), Lecture Notes in Comput.\
+Sci.\ 3709, Springer, 2005, 827--831.
+\bibitem{drat-trim} N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt, DRAT-trim: efficient checking
+and trimming using expressive clausal proofs, in: Theory and Applications of Satisfiability
+Testing (SAT 2014), Lecture Notes in Comput.\ Sci.\ 8561, Springer, 2014, 422--429.
 \end{thebibliography}}
 
 \end{document}
